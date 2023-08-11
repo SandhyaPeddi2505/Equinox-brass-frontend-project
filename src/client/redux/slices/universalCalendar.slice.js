@@ -306,4 +306,10 @@ export const calendarFilter = createAsyncThunk("calendarFilter", (data) => {
     return response;
   });
 });
+
+export const addOtherAppointment = createAsyncThunk("addOtherAppointment", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.addOtherAppointment(data), method: "POST", data }).then((response) => {
+    return response;
+  });
+});
 export default universalCalendarSlice.reducer;

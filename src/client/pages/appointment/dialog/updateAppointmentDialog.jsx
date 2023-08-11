@@ -14,21 +14,16 @@ import { useDispatch, useSelector } from "react-redux";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
-import {
-  checkPractitionerData,
-  getAllValidServices,
-  getAllFathers,
-  getAllParentServiceNames
-} from "@utils/appointment";
+import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
 import { first as _first, get, uniq as _uniq, last as _last } from "lodash";
 import {
   getAddonNames,
   getCustomerName,
   getLocationName,
   getPractionerNames,
-  getServicesNames
+  getServicesNames,
+  hasPractitionerData
 } from "@utils/appointmentTabs";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
 
 const UpdateAppointmentDialog = ({
   appointmentDetails,
@@ -36,11 +31,11 @@ const UpdateAppointmentDialog = ({
   onClose,
   handleClose,
   handleAppointmentSuccess,
-  setSuccessData
+  setSuccessData,
+  handleParentClose
 }) => {
   const formRef = useRef();
   const dispatch = useDispatch();
-  const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [currentStep, setCurrentStep] = useState(4);
@@ -107,12 +102,7 @@ const UpdateAppointmentDialog = ({
     }
   }, [currentStep, isFormEditMode]);
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (appointmentDetails && Object.keys(appointmentDetails)?.length) {
       setIsFormEditMode(true);
       setIsShowAddAppointmentLine(true);
@@ -134,42 +124,31 @@ const UpdateAppointmentDialog = ({
         });
 
         setSelectUserApproach(USER_APPROACH.EXISTING);
-        const service = appointmentDetails.customer?.serviceDetail;
-        delete service.practitioner;
+        const service = JSON.parse(JSON.stringify(appointmentDetails.customer?.serviceDetail));
         if (service) {
-          const addons = service?.addOn?.length
-            ? service?.addOn.map((item) => {
-                return { ...item, serviceId: service?.id };
+          const parentServiceName = appointmentDetails?.parentServiceName;
+          const updatedService = {
+            ...service,
+            parentServiceName,
+            basePrice: service?.rate,
+            eventGroupId: service?.serviceGroupId,
+            duration: service?.totalDuration
+          };
+          const addons = service?.addons?.length
+            ? service?.addons.map((item) => {
+                return { ...item, serviceId: service?.id, parentServiceName, serviceName: service?.name };
               })
             : [];
           setServiceAddOns(addons);
-          if (service?.serviceGroupId) {
-            dispatch(getServiceGroups(service?.serviceGroupId))
-              .unwrap()
-              .then((resp) => {
-                if (resp?.data?.services) {
-                  const parentServiceIdList = getAllFathers(service.id, resp.data.services, []);
-                  const parentServiceName = getAllParentServiceNames(resp.data.services, parentServiceIdList);
-                  const updatedService = {
-                    parentServiceName: parentServiceName?.length ? _last(_uniq(parentServiceName)) : "",
-                    ...service,
-                    basePrice: service?.rate,
-                    eventGroupId: service?.serviceGroupId
-                  };
-                  setServiceSelectionGrouped([
-                    {
-                      serviceGroupName: service?.serviceGroupName,
-                      serviceGroupId: service?.serviceGroupId,
-                      services: [updatedService]
-                    }
-                  ]);
-                  setServiceSelection([updatedService]);
-                }
-              })
-              .catch((err) => {
-                console.log(err);
-              });
-          }
+          delete updatedService.practitioner;
+          setServiceSelectionGrouped([
+            {
+              serviceGroupName: service?.serviceGroupName,
+              serviceGroupId: service?.serviceGroupId,
+              services: [updatedService]
+            }
+          ]);
+          setServiceSelection([updatedService]);
         }
       }
     }
@@ -189,18 +168,20 @@ const UpdateAppointmentDialog = ({
 
   const onSubmit = () => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
-      delete appointmentDetails.customer;
-
+      const copiedAppointmentDetails = JSON.parse(JSON.stringify(appointmentDetails));
+      delete copiedAppointmentDetails.customer;
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectedCustomer,
         appointmentDate: selectedDate,
-        appointmentDetails
+        appointmentDetails: copiedAppointmentDetails,
+        clientCardsList: copiedAppointmentDetails?.cardOnFile
       });
       setIsShowBookingSummary(true);
     }
   };
   const handleCloseDialog = () => {
+    handleParentClose();
     onClose();
   };
   const handleLocationChange = () => {
@@ -324,6 +305,7 @@ const UpdateAppointmentDialog = ({
           setHookFormName={setHookFormName}
           setSelectedStates={setSelectedStates}
           handleClose={handleCloseDialog}
+          isUpdateAppointment={true}
         />
       )
     },
@@ -387,6 +369,7 @@ const UpdateAppointmentDialog = ({
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
           handleClose={handleCloseDialog}
+          serviceSelection={serviceSelection}
         />
       )
     },
@@ -411,7 +394,6 @@ const UpdateAppointmentDialog = ({
           setSelectedPractitionerId={setSelectedPractitionerId}
           currentStep={currentStep}
           isFormEditMode={isFormEditMode}
-          practitionerId={appointmentDetails?.customer?.serviceDetail?.practitioner}
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
           defaultService={serviceSelection?.length && _first(serviceSelection)}
@@ -436,6 +418,7 @@ const UpdateAppointmentDialog = ({
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
           handleClose={handleCloseDialog}
+          serviceAddOns={serviceAddOns}
         />
       )
     }
@@ -461,16 +444,6 @@ const UpdateAppointmentDialog = ({
     setIsShowBookingSummary(false);
   };
 
-  const hasPractitionerData =
-    serviceSelectionGrouped?.length &&
-    serviceSelectionGrouped.some((group) => {
-      if (group.services?.length) {
-        return group.services?.some((service) => {
-          return service.practitioner;
-        });
-      }
-    });
-
   const isShowNextButton = (step) => {
     switch (step) {
       case 0:
@@ -480,7 +453,9 @@ const UpdateAppointmentDialog = ({
       case 2:
         return serviceSelectionGrouped?.length > 0;
       case 4:
-        return Boolean(anyPractitioner.length > 0 || hasPractitionerData);
+        return Boolean(
+          anyPractitioner.length + hasPractitionerData(serviceSelectionGrouped)?.length === serviceSelection?.length
+        );
       case 5:
         return (
           !recurringCheckState?.data &&
@@ -529,6 +504,7 @@ const UpdateAppointmentDialog = ({
           handleAddOnChange={handleAddOnChange}
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
           isUpdateAppointment={true}
+          handleCloseDialog={handleCloseDialog}
         />
       ) : (
         <Dialog

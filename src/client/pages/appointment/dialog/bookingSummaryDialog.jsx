@@ -1,23 +1,23 @@
 import { Box, Button, Dialog, DialogContent, Grid, Paper, TextareaAutosize, Typography } from "@mui/material";
-import { Close } from "@mui/icons-material";
-
-import AppointmentStyles from "../AppointmentStyleConstants";
-import NotesIcon from "@assets/images/svg/notesIcon.svg";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import { locales } from "@translations";
-import { useSelector, useDispatch } from "react-redux";
-import { getServicesTotalAmount, getPriceFormat, getServicesTotalTax } from "@utils/appointment";
-import { GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
-import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
-import { createAppointment } from "@redux/slices/appointmentSlice";
-import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
-import PaymentDetails from "./paymentDetails";
-import { getCachedUser } from "@config/msal-auth";
-import { showSnackBar } from "@redux/slices/global";
-import { updateAppointment } from "../../../redux/slices/appointmentSlice";
-import { getYearMonthDateFormat } from "@utils/date";
-import { getNumberOfAppointments } from "@utils/recurringAppointment";
+import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
+import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
+import { useDispatch, useSelector } from "react-redux";
+import { calculateServiceDuration } from "@utils/calender";
+import AppointmentStyles from "../AppointmentStyleConstants";
 import Backdrop from "@components/loader";
+import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
+import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
+import { Close } from "@mui/icons-material";
+import NotesIcon from "@assets/images/svg/notesIcon.svg";
+import PaymentDetails from "./paymentDetails";
+import { createAppointment, updateAppointment } from "@redux/slices/appointmentSlice";
+import { getCachedUser } from "@config/msal-auth";
+import { getNumberOfAppointments } from "@utils/recurringAppointment";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { encryptData } from "@utils/common";
 
 const BookingSummaryDialog = ({
   open,
@@ -30,27 +30,32 @@ const BookingSummaryDialog = ({
   handleAppointmentSuccess,
   handleAddOnChange,
   services,
-  isUpdateAppointment
+  isUpdateAppointment,
+  handleCloseDialog
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { appointmentDate, customerDetails, location, appointmentDetails } = bookingSummaryData;
+  const { appointmentDate, customerDetails, location, appointmentDetails, clientCardsList } = bookingSummaryData;
   const createdBy = getCachedUser()?.username;
-  const gratuityPercentages = [15, 18, 20];
   const [isLoading, setIsLoading] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");
   const [recurringCharges, setRecurringCharges] = useState(0);
   const [isShowRecurringCharges, setIsShowRecurringCharges] = useState(false);
   const [gratuityType, setGratuityType] = useState(GRATUITY.PERCENT);
-  const [gratuityPercent, setGratuityPercent] = useState(15);
+  const [gratuityPercent, setGratuityPercent] = useState(DEFAULT_GRATUITY_PERCENTAGE);
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const [servicesTotalAmount, setServicesTotalAmount] = useState(0);
   const [customGratuityValue, setCustomGratuityValue] = useState(0);
   const [servicesWithRecurring, setServicesWithRecurring] = useState([]);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
+  const [cardSelected, setCardSelected] = useState(null);
+  const handleCardChange = (event) => {
+    if (event?.target?.value) setCardSelected(event.target.value);
+    else setCardSelected(null);
+  };
 
   const recurringDetails = multiRecurringPayload?.data;
   //calculating gratuity
@@ -134,7 +139,7 @@ const BookingSummaryDialog = ({
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate: getYearMonthDateFormat(appointmentDate),
+    appointmentDate: convertDateToUTC(appointmentDate),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
@@ -162,13 +167,13 @@ const BookingSummaryDialog = ({
                 trainerPref: service.trainerPref,
                 timeSlots: [
                   {
-                    start: service.timeSlots?.start,
-                    end: service.timeSlots?.end,
+                    start: convertTimeToUTC(service.timeSlots?.start),
+                    end: convertTimeToUTC(calculateServiceDuration(service)),
                     isRecurring: Boolean(serviceRecurring),
                     recurring: recurringData
                       ? {
-                          start: getYearMonthDateFormat(recurringData.start),
-                          end: getYearMonthDateFormat(recurringData.end),
+                          start: convertDateToUTC(recurringData.start),
+                          end: convertDateToUTC(recurringData.end),
                           recurring_frequency: recurringData.recurring_frequency,
                           recurring_type: recurringData.recurring_type,
                           recurring_type_selections: {
@@ -203,9 +208,8 @@ const BookingSummaryDialog = ({
         grandTotal: calculateGrandTotal()
       }
     },
-    notes,
-    createdBy,
-    modifiedBy: createdBy
+    notes: notes ? encryptData(notes) : "",
+    createdBy
   };
 
   const handleApiResponse = (resp, isUpdate) => {
@@ -242,7 +246,8 @@ const BookingSummaryDialog = ({
         ...appointmentPayload,
         appointmentId: appointmentDetails.appointmentId,
         appointmentSeriesId: appointmentDetails.appointmentSeriesId,
-        appointmentStateId: appointmentDetails.appointmentStateId
+        appointmentStateId: appointmentDetails.appointmentStateId,
+        modifiedBy: createdBy
       };
 
       dispatch(updateAppointment(updateAppointmentPayload))
@@ -284,14 +289,7 @@ const BookingSummaryDialog = ({
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
-    <Dialog
-      disableEscapeKeyDown
-      open={open}
-      onClose={onClose}
-      fullWidth
-      maxWidth="xl"
-      PaperProps={AppointmentStyles().dialogBoxPaperProps}
-    >
+    <Dialog disableEscapeKeyDown open={open} onClose={onClose} fullWidth maxWidth="xl">
       <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px" }}>
         <Box>
           <Grid container>
@@ -304,7 +302,7 @@ const BookingSummaryDialog = ({
                 <Typography sx={AppointmentStyles().bookingSummaryTitle}>
                   {locales[language].BOOKING_SUMMARY}
                 </Typography>
-                <Button onClick={onClose} sx={AppointmentStyles().summaryClose}>
+                <Button onClick={() => handleCloseDialog()} sx={AppointmentStyles().summaryClose}>
                   <Close />
                 </Button>
               </Box>
@@ -325,7 +323,6 @@ const BookingSummaryDialog = ({
                     tax={tax}
                     isOpenGratuity={isOpenGratuity}
                     setIsOpenGratuity={setIsOpenGratuity}
-                    gratuityPercentages={gratuityPercentages}
                     services={services}
                     setCustomGratuityValue={setCustomGratuityValue}
                     customGratuityValue={customGratuityValue}
@@ -338,7 +335,12 @@ const BookingSummaryDialog = ({
                   />
                 </Grid>
                 <Grid item lg={5} md={5}>
-                  <PaymentDetails grandTotal={calculateGrandTotal()} />
+                  <PaymentDetails
+                    grandTotal={calculateGrandTotal()}
+                    clientCardsList={clientCardsList}
+                    handleCardChange={handleCardChange}
+                    cardSelected={cardSelected}
+                  />
                 </Grid>
                 <Grid item lg={12} md={12}>
                   <Paper elevation={0} sx={AppointmentStyles().notesSummaryPaper}>

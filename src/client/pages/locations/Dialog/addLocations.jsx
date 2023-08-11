@@ -114,7 +114,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
       addressLine2: "",
       countryId: "",
       stateId: "",
-      cityId: "",
+      city: "",
       locationCode: "",
       zip: "",
       notes: ""
@@ -338,32 +338,24 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                   </Grid>
                   <Grid item lg={3} md={3}>
                     <Controller
-                      name="cityId"
+                      name="city"
                       control={control}
-                      rules={{ required: locales[language].CITYREQUIRED }}
-                      render={({ field: { onChange, value }, fieldState: { error } }) => (
-                        <FormControl fullWidth error={Boolean(error)}>
-                          <InputLabel id="demo-simple-select-label">{locales[language].CITY}</InputLabel>
-                          <Select
-                            value={value}
-                            onChange={(value) => {
-                              onChange(value);
-                              handleCityChange(value);
-                            }}
-                            label="City Location"
-                            labelId="cityLocation"
-                            MenuProps={CommonStyleConstants().selectDropDownBG}
-                          >
-                            {Object.values(listCities).map((city) => (
-                              <MenuItem key={city.id} value={city.id} sx={CommonStyleConstants().selectListItem}>
-                                {city.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                          {error && <FormHelperText>{error.message}</FormHelperText>}
-                        </FormControl>
-                      )}
+                      rules={{
+                        required: locales[language].CITYREQUIRED,
+                        minLength: { value: 2, message: locales[language].MINCITYPATTERN },
+                        maxLength: { value: 50, message: locales[language].MAXCITYPATTERN }
+                      }} 
                       defaultValue=""
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={locales[language].CITY}
+                          variant="outlined"
+                          fullWidth
+                          error={!!errors.city}
+                          helperText={errors.city ? errors.city.message : null}
+                        />
+                      )}
                     />
                   </Grid>
                   <Grid item lg={3} md={3}>

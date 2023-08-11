@@ -129,7 +129,6 @@ const AppointmentStyles = () => {
     "&.Mui-checked": {
       color: "#8C71DF"
     },
-
     "&.MuiTreeItem-label": { color: "#232429", fontSize: "12px", fontWeight: "400" }
   };
   const otherAppointmentDialogPaper = {
@@ -176,12 +175,16 @@ const AppointmentStyles = () => {
   };
   const otherAppointmentTabButtonActive = {
     width: "152px",
-    color: "#84858F",
+    color: (theme) => theme.palette.button.contrastText,
     fontSize: "14px",
     fontWeight: "500",
     padding: "8px 20px",
     border: "0.50px #84858F solid",
-    textTransform: "capitalize"
+    textTransform: "capitalize",
+    bgcolor: (theme) => theme.palette.button.main,
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
   };
   const otherAppointmentSubmitButton = {
     bgcolor: (theme) => theme.palette.button.main,
@@ -498,7 +501,7 @@ const AppointmentStyles = () => {
     marginRight: "8px",
     verticalAlign: "sub"
   };
-  const newAppointmentBox = { margin: "60px", marginTop: "28px" };
+  const newAppointmentBox = { margin: { lg: "60px", md: "6px" }, marginTop: "28px" };
   const dividerStyle = { margin: "18px 0" };
   const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
   const widthFull = { width: "100%" };
@@ -513,13 +516,16 @@ const AppointmentStyles = () => {
     color: "rgba(35, 36, 41, 1)",
     paddingRight: "8px",
     fontWeight: "400",
-    fontSize: "12px"
+    fontSize: "12px",
+    display: "flex",
+    paddingTop: "5px"
   };
   const linkStyle = {
     textDecoration: "none",
     fontWeight: "600",
     fontSize: "12px",
-    color: "#8C71DF"
+    color: "#8C71DF",
+    marginTop: "-10px"
   };
   const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "9px" };
   const userDialogContainerWidth = {
@@ -644,7 +650,7 @@ const AppointmentStyles = () => {
       color: "#fff",
       width: "20px",
       height: "20px",
-      marginBottom: "13px",
+      marginTop: "13px",
       borderRadius: "50%",
       backgroundColor: "#8C71DF",
       "&.Mui-disabled": { opacity: 0 }
@@ -667,7 +673,7 @@ const AppointmentStyles = () => {
       color: "#FFF",
       width: "20px",
       height: "20px",
-      marginBottom: "13px",
+      marginTop: "13px",
       borderRadius: "50%",
       backgroundColor: "#8C71DF",
       "&.Mui-disabled": { opacity: 0 }
@@ -815,7 +821,11 @@ const AppointmentStyles = () => {
     "&:hover": { backgroundColor: "transparent" }
   };
   const appointmentClose = { color: (theme) => theme.palette.secondary.main, fontSize: 25 };
-  const titleCloseBoxAppointment = { display: "flex", justifyContent: "space-between" };
+  const titleCloseBoxAppointment = {
+    display: "flex",
+    justifyContent: "space-between",
+    width: { lg: "100%", md: "94%" }
+  };
   const memberChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.success.vividCyan,
@@ -855,6 +865,22 @@ const AppointmentStyles = () => {
     pr: 0,
     fontWeight: "500",
     fontSize: "12px"
+  };
+  const cardOptionDropdownStyle = {
+    fontSize: "14px"
+  };
+  const cardMenuLabelStyle = {
+    fontSize: "13px",
+    fontWeight: "500"
+  };
+  const paymentCardBox = {
+    display: "flex",
+    justifyContent: "space-between",
+    border: 1,
+    borderColor: "#EBEBED",
+    borderRadius: "4px",
+    mt: 2,
+    pr: 1
   };
   return {
     dialogBoxMaxWidth,
@@ -1010,7 +1036,10 @@ const AppointmentStyles = () => {
     otherAppointmentTabSection,
     otherAppointmentTabButtonActive,
     otherAppointmentTabButton,
-    otherAppointmentSubmitButton
+    otherAppointmentSubmitButton,
+    cardOptionDropdownStyle,
+    cardMenuLabelStyle,
+    paymentCardBox
   };
 };
 export default AppointmentStyles;

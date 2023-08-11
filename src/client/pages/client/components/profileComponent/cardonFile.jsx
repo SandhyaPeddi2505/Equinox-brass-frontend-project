@@ -1,32 +1,11 @@
 import React, { useState } from "react";
-import { Grid, Box, Button, Typography, Radio, RadioGroup, FormControlLabel } from "@mui/material";
+import { Grid, Box, Button, Typography, RadioGroup } from "@mui/material";
 import ClientStyles from "../../ClientStyleConstants";
 import { instanceOf } from "prop-types";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { CARD_TYPES } from "@config/app-config";
-import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
-import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import { withCookies, Cookies } from "react-cookie";
-import visaIcon from "@assets/images/svg/visa.svg";
-import amexIcon from "@assets/images/svg/AmericanExpress.svg";
-import masterIcon from "@assets/images/svg/Mastercard.svg";
-import discoverIcon from "@assets/images/svg/Discover.svg";
-
-const cardIcon = (type) => {
-  const cardType = type?.toUpperCase();
-
-  switch (cardType) {
-    case CARD_TYPES.VISA?.toUpperCase():
-      return visaIcon;
-    case CARD_TYPES.MASTER?.toUpperCase():
-      return masterIcon;
-    case CARD_TYPES.DISCOVER?.toUpperCase():
-      return discoverIcon;
-    case CARD_TYPES.AMEX?.toUpperCase():
-      return amexIcon;
-  }
-};
+import CardFile from "./cardFile";
 
 function cardonFile(props) {
   const [isCardSelected, setCardSelected] = useState(null);
@@ -69,85 +48,8 @@ function cardonFile(props) {
             cardOnFileData.length > 0 &&
             cardOnFileData.map((card, index) => (
               <Grid item lg={4} md={4} key={card.cardType}>
-                <Box
-                  sx={{
-                    display: "flex",
-                    pr: 1,
-                    pl: 1,
-                    justifyContent: "space-between",
-                    border: 1,
-                    borderColor: "#EBEBED",
-                    borderRadius: "4px",
-                    mr: 2
-                  }}
-                >
-                  <Box>
-                    <Typography sx={ClientStyles().cardType} gutterBottom>
-                      {card.cardType}
-                    </Typography>
-                    <Typography
-                      sx={{ fontSize: "12px", fontWeight: "500", color: (theme) => theme.palette.secondary.grey }}
-                      gutterBottom
-                    >
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <></>{" "}
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
-                      />
-                      {card.cardNumber?.slice(-4)}
-                    </Typography>
-                  </Box>
-                  {cardIcon(card.cardType) ? (
-                    <img src={cardIcon(card.cardType)} />
-                  ) : (
-                    <Box sx={{ marginTop: "12px" }}>
-                      <CreditCardOutlinedIcon />
-                    </Box>
-                  )}
+                <Box sx={ClientStyles().paymentCardBox}>
+                  <CardFile card={card} />
                 </Box>
               </Grid>
             ))}
@@ -180,73 +82,7 @@ function cardonFile(props) {
                     minWidth: "300px"
                   }}
                 >
-                  <FormControlLabel sx={ClientStyles().cardOnRadio} value={card?.cardNumber} control={<Radio />} />
-                  <Box>
-                    <Typography sx={ClientStyles().cardType} gutterBottom>
-                      {card.cardType}
-                    </Typography>
-                    <Typography
-                      sx={{ fontSize: "12px", fontWeight: "500", color: (theme) => theme.palette.secondary.grey }}
-                      gutterBottom
-                    >
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="43px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ color: (theme) => theme.palette.secondary.main }}
-                      />
-                      <FiberManualRecordRoundedIcon
-                        fontSize="3px"
-                        sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
-                      />
-                      {card.cardNumber?.slice(-4)}
-                    </Typography>
-                  </Box>
-                  {cardIcon(card.cardType) ? (
-                    <img src={cardIcon(card.cardType)} />
-                  ) : (
-                    <Box sx={{ marginTop: "12px" }}>
-                      <CreditCardOutlinedIcon />
-                    </Box>
-                  )}
+                  <CardFile card={card} isEdit={enableEdit} />
                 </Box>
               ))}
           </RadioGroup>

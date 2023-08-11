@@ -239,6 +239,9 @@ export const UNIVERSAL_CALENDAR = {
   },
   calendarFilter:()=>{
     return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`
+  },
+  addOtherAppointment:()=>{
+    return `${API_BASE_ENDPOINT}event-manager-service/events/timeslot/calendar/save`
   }
 };
 export const PERMISSIONS = {

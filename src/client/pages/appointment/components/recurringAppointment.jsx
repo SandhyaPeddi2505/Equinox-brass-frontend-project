@@ -15,7 +15,7 @@ import {
   setMultiRecurringPayload,
   popMultiRecurringPayload
 } from "@redux/slices/appointmentSlice";
-
+import { convertTimeToUTC } from "@utils/date";
 import {
   Box,
   Checkbox,
@@ -305,7 +305,6 @@ const RecurringAppointment = ({
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
-        console.log(resp);
         if (resp?.availability) {
           setIsLoading(false);
           dispatch(settRecurringPayload({ state: "Success", data: payload }));
@@ -345,8 +344,8 @@ const RecurringAppointment = ({
       employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
       locationId: selectedStates.location.id,
       timeSlot: {
-        start: timesSlot?.length ? timesSlot?.startTime : dataDisplay[0]?.timeData.start,
-        end: timesSlot?.length ? timesSlot?.endTime : dataDisplay[0]?.timeData.end
+        start: convertTimeToUTC(timesSlot?.length ? timesSlot?.startTime : dataDisplay[0]?.timeData.start),
+        end: convertTimeToUTC(timesSlot?.length ? timesSlot?.endTime : dataDisplay[0]?.timeData.end)
       },
       recurring: {
         start: moment(startDate).format(DATE_CONFIG.YEAR_FORMAT),
@@ -660,10 +659,10 @@ const RecurringAppointment = ({
     <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px", marginTop: "6px" }}>
       <Typography sx={AppointmentStyles().repeatTypography}>{locales[language].REPEAT}</Typography>
       <Grid container spacing={1}>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Typography sx={AppointmentStyles().recurringTimeText}>Start</Typography>
         </Grid>
-        <Grid item lg={9}>
+        <Grid item lg={9} md={9}>
           <Box sx={{ paddingLeft: "20px", marginTop: "15px" }}>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DatePicker
@@ -683,7 +682,7 @@ const RecurringAppointment = ({
             )}
           </Box>
         </Grid>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Typography
             sx={{
               fontWeight: "400",
@@ -696,7 +695,7 @@ const RecurringAppointment = ({
             {locales[language].REPEAT_EVERY}
           </Typography>
         </Grid>
-        <Grid item lg={9}>
+        <Grid item lg={9} md={9}>
           <Box sx={{ paddingLeft: "22px", marginTop: "15px" }}>
             <Input
               type="tel"
@@ -725,14 +724,14 @@ const RecurringAppointment = ({
             </Box>
           </Box>
         </Grid>
-        <Grid item lg={2}></Grid>
-        <Grid item lg={10}>
+        <Grid item lg={2} md={12}></Grid>
+        <Grid item lg={10} md={12}>
           {renderRadioButtons()}
         </Grid>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Typography sx={AppointmentStyles().recurringTimeText}>End</Typography>
         </Grid>
-        <Grid item lg={9}>
+        <Grid item lg={9} md={9}>
           <Box sx={{ paddingLeft: "20px", marginTop: "15px" }}>
             <Box>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -753,12 +752,12 @@ const RecurringAppointment = ({
             )}
           </Box>
         </Grid>
-        <Grid item lg={3}></Grid>
-        <Grid item lg={9} sx={{ paddingLeft: "20px" }}>
+        <Grid item lg={3} md={12}></Grid>
+        <Grid item lg={9} md={12} sx={{ paddingLeft: "20px" }}>
           <Box sx={AppointmentStyles().recurringSelectLine}>{renderselectedLine()}</Box>
         </Grid>
         {errorString && (
-          <Grid item lg={12}>
+          <Grid item lg={12} md={12}>
             <Box sx={{ display: "flex", justifyContent: "start" }}>
               <img style={{ marginRight: "8px", textAlign: "center", paddingTop: "12px" }} src={Caution} />
               <Box sx={AppointmentStyles().recurringSelectLine}>{errorString}</Box>

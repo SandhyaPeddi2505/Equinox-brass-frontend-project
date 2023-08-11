@@ -1,35 +1,95 @@
-import React, { Suspense } from "react";
+import React, { useState, lazy } from "react";
 
 import { Box, Button } from "@mui/material";
 import CalendarStyles from "../../calendarStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import AddIcon from "@mui/icons-material/Add";
-import SuspenseLoader from "@components/loaders/SuspenseLoader";
-
-export default function ShowAddEventPopover({ event, onClose }) {
+import AddOtherDialog from "../../../appointment/dialog/otherAppointmentDialog";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
+const NewAppointmentDialog = lazy(() => import("../../../appointment/dialog//newAppointmentDialog"));
+export default function ShowAddEventPopover({
+  event,
+  onClose,
+  trainerId,
+  handleCloseShowAddEvent,
+  fetchEvents,
+  selectedLocation,
+  isAppointmentOpen,
+  setAppointmentOpen,
+  isOpenSuccessPopup,
+  setIsOpenSuccessPopup,
+  selectedService,
+  setSelectedService,
+  successData,
+  setSuccessData
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const [showOtherAppointment, setShowOther] = useState(false);
   const handleAddAppointment = () => {};
-  const handleOther = () => {};
+  const handleOther = () => {
+    setShowOther(true);
+  };
+  const handleOtherClose = () => {
+    setShowOther(false);
+    handleCloseShowAddEvent();
+  };
+
+  const handleDialogOpen = (service) => {
+    setAppointmentOpen(!isAppointmentOpen);
+    if (service) {
+      setSelectedService(service);
+    }
+  };
+  const handleAppointmentSuccess = () => {
+    setIsOpenSuccessPopup(true);
+    setAppointmentOpen(false);
+  };
 
   return (
     <>
-      <Suspense fallback={<SuspenseLoader />}>
-        <Box>
-          <Button onClick={handleAddAppointment} sx={CalendarStyles().buttonAppointment}>
-            <AddIcon sx={{}} />
-            {locales[language].APPOIINTMENT}
-          </Button>
-        </Box>
-        <Box>
-          <Button onClick={handleOther} sx={CalendarStyles().buttonAppointment}>
-            <AddIcon sx={{}} />
-            {locales[language].OTHER}
-          </Button>
-        </Box>
-      </Suspense>
+      {showOtherAppointment && (
+        <AddOtherDialog
+          trainerId={trainerId}
+          open={showOtherAppointment}
+          close={handleOtherClose}
+          event={event}
+          handleOtherClose={handleOtherClose}
+          fetchEvents={fetchEvents}
+          selectedLocation={selectedLocation}
+        />
+      )}
+      {isOpenSuccessPopup && (
+        <SuccessPopUp
+          open={isOpenSuccessPopup}
+          onClose={() => setIsOpenSuccessPopup(false)}
+          successData={successData}
+        />
+      )}
+      {isAppointmentOpen && (
+        <NewAppointmentDialog
+          isOpen={isAppointmentOpen}
+          onClose={handleDialogOpen}
+          defaultServiceGroup={selectedService}
+          handleAppointmentSuccess={handleAppointmentSuccess}
+          setSuccessData={(data) => setSuccessData(data)}
+          event={event}
+          trainerId={trainerId}
+        />
+      )}
+      <Box>
+        <Button onClick={handleDialogOpen} sx={CalendarStyles().buttonAppointment}>
+          <AddIcon sx={{}} />
+          {locales[language].APPOIINTMENT}
+        </Button>
+      </Box>
+      <Box>
+        <Button onClick={handleOther} sx={CalendarStyles().buttonAppointmentOther}>
+          <AddIcon sx={{}} />
+          {locales[language].OTHER}
+        </Button>
+      </Box>
     </>
   );
 }

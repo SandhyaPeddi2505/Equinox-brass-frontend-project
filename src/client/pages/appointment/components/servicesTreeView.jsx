@@ -44,6 +44,7 @@ function ServicesTreeView({
   };
 
   const renderTree = (nodes) => {
+    const isDisabled = nodes.isServiceGroup || isDisableFormValues;
     const isServiceGroup =
       nodes.isServiceGroup ||
       (serviceSelection?.length && Boolean(serviceSelection?.find((e) => e.id === nodes.id)?.id));
@@ -54,6 +55,7 @@ function ServicesTreeView({
         onClick={() => handleExpandClick(nodes.id)}
         label={
           <Box
+            sx={isDisabled ? { pointerEvents: "none" } : ""}
             onClick={(event) => {
               if (!nodes.isServiceGroup) {
                 handleServiceGroup(event, {
@@ -64,9 +66,8 @@ function ServicesTreeView({
             }}
           >
             <Checkbox
-              disableRipple
               disableElevation
-              disabled={nodes.isServiceGroup ? true : isDisableFormValues}
+              disabled={nodes.isServiceGroup || isDisableFormValues}
               sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : AppointmentStyles().checkBoxStyle}
               checked={isServiceGroup}
               tabIndex={-1}

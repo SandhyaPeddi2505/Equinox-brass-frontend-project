@@ -1,22 +1,22 @@
-import React, { useState, useEffect } from "react";
+import { Box, Chip, Divider, Grid, IconButton, Paper, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { find as _find, first as _first, isEmpty } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Typography, Box, Grid, Paper, Divider, Chip, IconButton } from "@mui/material";
-import { find as _find, first as _first, isEmpty } from "lodash";
-import { locales } from "@translations";
-import CloseIcon from "@mui/icons-material/Close";
-import DateCalendarNotes from "./dateCalendarNotes";
 import AppointmentStyles from "../AppointmentStyleConstants";
-import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
-import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
-import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
 import AvailabilityTabs from "./availabilityTabs";
 import AvailabilityTimeSlots from "./availabilityTimeSlots";
-import { getYearMonthDateFormat } from "@utils/date";
-import { DATE_CONFIG } from "@config/app-config";
-import moment from "moment";
 import Backdrop from "@components/loader";
+import CloseIcon from "@mui/icons-material/Close";
+import { DATE_CONFIG } from "@config/app-config";
+import DateCalendarNotes from "./dateCalendarNotes";
+import calendarIcon from "@assets/images/svg/calendar-icon.svg";
+import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
+import { getYearMonthDateFormat } from "@utils/date";
+import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
+import { locales } from "@translations";
+import moment from "moment";
+import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 
 const SelectDateTime = ({
   selectedStates,
@@ -29,7 +29,8 @@ const SelectDateTime = ({
   selectedDate,
   setSelectedDate,
   servicesWithPractitioners,
-  setServicesWithPractitioners
+  setServicesWithPractitioners,
+  serviceAddOns
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -141,7 +142,7 @@ const SelectDateTime = ({
     setSelectedCriteria({ groupId, serviceId });
   };
   const handleAppointmentDate = (value) => {
-    setSelectedDate(new Date(value));
+    setSelectedDate(value);
     setSelectedSlots([]);
   };
   const handleDateChange = (isIncrement) => {
@@ -222,6 +223,7 @@ const SelectDateTime = ({
                 setSelectedSlots={setSelectedSlots}
                 setAllTabsPayload={setAllTabsPayload}
                 allTabsPayload={allTabsPayload}
+                serviceAddOns={serviceAddOns}
               />
             </div>
           </Grid>

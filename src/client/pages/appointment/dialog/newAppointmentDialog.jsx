@@ -22,7 +22,8 @@ import {
   getCustomerName,
   getLocationName,
   getPractionerNames,
-  getServicesNames
+  getServicesNames,
+  hasPractitionerData
 } from "@utils/appointmentTabs";
 import AppointmentStyles from "../AppointmentStyleConstants";
 const NewAppointmentDialog = ({
@@ -115,7 +116,8 @@ const NewAppointmentDialog = ({
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
-        appointmentDate: selectedDate
+        appointmentDate: selectedDate,
+        clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
       });
       setIsShowBookingSummary(true);
     }
@@ -142,8 +144,10 @@ const NewAppointmentDialog = ({
     reset();
   };
   const handleAddOnChange = (addon) => {
-    if (serviceAddOns?.length && serviceAddOns.find((e) => e.id === addon.id)) {
-      setServiceAddOns((prev) => prev.filter((node) => ![addon.id].includes(node.id)));
+    const index = serviceAddOns.findIndex((item) => item.id === addon.id && item.serviceId === addon.serviceId);
+    if (serviceAddOns?.length && index !== -1) {
+      serviceAddOns.splice(index, 1);
+      setServiceAddOns([...serviceAddOns]);
     } else {
       setServiceAddOns((prev) => [...prev].concat(addon));
     }
@@ -308,6 +312,7 @@ const NewAppointmentDialog = ({
           handleClose={handleCloseDialog}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
+          serviceSelection={serviceSelection}
         />
       )
     },
@@ -354,6 +359,7 @@ const NewAppointmentDialog = ({
           setSelectedDate={setSelectedDate}
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
+          serviceAddOns={serviceAddOns}
         />
       )
     }
@@ -361,7 +367,7 @@ const NewAppointmentDialog = ({
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
 
   async function validateFields(proceed) {
-    const fieldsToBeValidated = ["firstName", "lastName", "email"];
+    const fieldsToBeValidated = ["firstName", "lastName", "email", "phone"];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
       if (currentStep < maxStepsCount) {
@@ -379,16 +385,6 @@ const NewAppointmentDialog = ({
     setIsShowBookingSummary(false);
   };
 
-  const hasPractitionerData =
-    serviceSelectionGrouped?.length &&
-    serviceSelectionGrouped.some((group) => {
-      if (group.services?.length) {
-        return group.services.some((service) => {
-          return service.practitioner;
-        });
-      }
-    });
-
   const isShowNextButton = (step) => {
     switch (step) {
       case 0:
@@ -400,7 +396,9 @@ const NewAppointmentDialog = ({
       case 2:
         return serviceSelectionGrouped?.length > 0;
       case 4:
-        return Boolean(anyPractitioner.length > 0 || hasPractitionerData);
+        return Boolean(
+          anyPractitioner.length + hasPractitionerData(serviceSelectionGrouped)?.length === serviceSelection?.length
+        );
       case 5:
         return (
           !recurringCheckState?.data &&
@@ -440,8 +438,8 @@ const NewAppointmentDialog = ({
       {isShowBookingSummary ? (
         <BookingSummaryDialog
           maxWidth={dialogStyle().dialogBoxMaxWidth}
-          PaperProps={dialogStyle().dialogBoxPaperPropsAppointment}
           fullWidth
+          handleCloseDialog={handleCloseDialog}
           open={isShowBookingSummary}
           onClose={() => setIsShowBookingSummary(false)}
           bookingSummaryData={bookingSummaryData}
@@ -454,12 +452,7 @@ const NewAppointmentDialog = ({
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
         />
       ) : (
-        <Dialog
-          maxWidth={dialogStyle().dialogBoxMaxWidth}
-          PaperProps={dialogStyle().dialogBoxPaperPropsAppointment}
-          fullWidth
-          open={isOpen}
-        >
+        <Dialog maxWidth={dialogStyle().dialogBoxMaxWidth} fullWidth open={isOpen}>
           <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
             <Stepper
               stepDefinations={stepDefinations}

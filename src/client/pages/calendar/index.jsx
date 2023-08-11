@@ -3,7 +3,7 @@ import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from "
 import { useDispatch, useSelector } from "react-redux";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
+import { getFullName, getInitials, getTrainerPrefColors, getOtherAppointmentName } from "@utils/appointment";
 
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
@@ -29,16 +29,26 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { useLocation } from "react-router-dom";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
+import { convertDateToUTC, getYearMonthDateFormat, getTimeZoneAbbreviation } from "@utils/date";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
-const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
-const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
+import AppointmentPopover from "./components/popover/appointmentPopover";
+import ShowAddEventPopover from "./components/popover/showAddEventPopover";
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
 
-const CalenderView = () => {
+const CalenderView = ({
+  isAppointmentOpen,
+  setAppointmentOpen,
+  isOpenSuccessPopup,
+  setIsOpenSuccessPopup,
+  selectedService,
+  setSelectedService,
+  successData,
+  setSuccessData
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -67,10 +77,9 @@ const CalenderView = () => {
   const fetchEventsList = (date) => {
     setIsLoading(true);
     const tempEvents = [];
+    const dates = date ? date : defaultDate;
     const params = {
-      date: date
-        ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-        : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      date: convertDateToUTC(dates),
       locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesList(params))
@@ -134,7 +143,11 @@ const CalenderView = () => {
   const [anchorElMenu, setAnchorElMenu] = useState(null);
   const [openFilter, setOpenFilter] = useState(false);
 
+  const [slotAnchorEl, setSlotAnchorEl] = useState(null);
+  const openSlotPopover = Boolean(slotAnchorEl);
+  const idSlotPopover = openSlotPopover ? "simple-popover-slot" : undefined;
   const handleSelectSlot = (event, e) => {
+    setSlotAnchorEl(event.currentTarget);
     setSelectedEmptySlot(event);
     setShowAddEvent(true);
     const position = {
@@ -145,15 +158,16 @@ const CalenderView = () => {
   };
   const handleCloseShowAddEvent = () => {
     setShowAddEvent(false);
+    setSlotAnchorEl(null);
   };
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
-      background: getTrainerPrefColors(event.trainerPref).primaryColor,
+      background: getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).primaryColor,
       borderRadius: "4px",
       border: "none",
       margin: "3px",
       padding: "0px 6px 4px 0px",
-      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
+      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).secondaryColor}`
     };
 
     return {
@@ -270,7 +284,7 @@ const CalenderView = () => {
     return (
       <>
         <Box
-        /* For Hover Effect
+        /* For Hover Effect 
             // component="div"
             // onMouseOver={(e) => {
             //   setSelectedEvent(event);
@@ -280,10 +294,16 @@ const CalenderView = () => {
         >
           <Box
             component="div"
-            sx={event?.isPaid ? CalendarStyles().paidClientDetailsBox : CalendarStyles().clientDetailsBox}
+            sx={
+              event?.isPaid && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0
+                ? CalendarStyles().paidClientDetailsBox
+                : CalendarStyles().clientDetailsBox
+            }
           >
-            {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
-            {event?.isFirstAppointment ? (
+            {event?.isPaid && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
+              <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
+            )}
+            {event?.isFirstAppointment && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
               </Box>
@@ -299,12 +319,14 @@ const CalenderView = () => {
                   lineHeight: "18px",
                   paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
-                  color: getTrainerPrefColors(event?.trainerPref).secondaryColor
+                  color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >
-                {getFullName(event?.clientFirstName, event?.clientLastName)}
+                {!event?.otherAppointmentName
+                  ? getFullName(event?.clientFirstName, event?.clientLastName)
+                  : getOtherAppointmentName(event.otherAppointmentTypeId, event.otherAppointmentName)}
               </Typography>
-              {event?.trainerPref ? (
+              {event?.trainerPref && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
                   {event?.trainerPref}
                 </Typography>
@@ -313,17 +335,25 @@ const CalenderView = () => {
               )}
             </Box>
 
-            <Typography component="span" sx={CalendarStyles().clientTypeText}>
-              {event?.clientType}
-            </Typography>
-            <Typography sx={CalendarStyles().eventServiceText}>
-              {getEventServicesFormatted(event?.services, language)}
-            </Typography>
+            {!event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
+              <>
+                <Typography component="span" sx={CalendarStyles().clientTypeText}>
+                  {event?.clientType}
+                </Typography>
+                <Typography sx={CalendarStyles().eventServiceText}>
+                  {getEventServicesFormatted(event?.services, language, event?.parentServiceName)}
+                </Typography>
+                <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
+              </>
+            )}
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>
+              {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
+            </Typography>
           </Box>
-          {event?.isRecurring && (
+          {event?.isRecurring && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
             <Box sx={CalendarStyles().shuffelIcon}>
               <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
@@ -404,10 +434,18 @@ const CalenderView = () => {
     fetchFilteredEvents(req);
   };
 
-  const fetchFilteredEvents = (requset) => {
+  const fetchFilteredEvents = (request) => {
+    const reqParam = {
+      customerId: request?.customerId?.clientId,
+      date: convertDateToUTC(request.date),
+      gender: request.gender,
+      locationId: request.locationId,
+      practitionerIds: request.practitionerIds,
+      service: [...new Set(request.service)]
+    };
     setIsLoading(true);
     const tempEvents = [];
-    dispatch(calendarFilter(requset))
+    dispatch(calendarFilter(reqParam))
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
@@ -640,7 +678,9 @@ const CalenderView = () => {
             selectable
             resizable
             onSelectSlot={(event, e) => handleSelectSlot(event, e)}
-            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+            onSelectEvent={(event, e) => {
+              event?.otherAppointmentName === null && handleSelectedEvent(event, e);
+            }}
             components={{
               event: CustomEvent // Override the default Event component
             }}
@@ -680,14 +720,32 @@ const CalenderView = () => {
         {/* For Showing ADD Event and Other */}
         <Popover
           open={showAddEvent}
-          anchorEl={showAddEvent}
+          id={idSlotPopover}
+          anchorEl={slotAnchorEl}
           onClose={handleCloseShowAddEvent}
           anchorOrigin={{
             vertical: popOverPosition?.y,
             horizontal: popOverPosition?.x
           }}
+          sx={{
+            ".MuiPaper-root": { borderRadius: "4px", boxShadow: "none" }
+          }}
         >
-          <ShowAddEventPopover event={selectedEmptySlot} onClose={handleCloseShowAddEvent} />
+          <ShowAddEventPopover
+            event={selectedEmptySlot}
+            onClose={handleCloseShowAddEvent}
+            handleCloseShowAddEvent={handleCloseShowAddEvent}
+            fetchEvents={fetchEventsList}
+            selectedLocation={selectedSPALocation?.locationId}
+            isAppointmentOpen={isAppointmentOpen}
+            setAppointmentOpen={setAppointmentOpen}
+            isOpenSuccessPopup={isOpenSuccessPopup}
+            setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+            selectedService={selectedService}
+            setSelectedService={setSelectedService}
+            successData={successData}
+            setSuccessData={setSuccessData}
+          />
         </Popover>
       </Box>
     </>

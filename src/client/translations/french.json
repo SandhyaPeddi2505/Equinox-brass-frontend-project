@@ -419,8 +419,9 @@
   "SET_RECURRING": "Définissez cet événement sur Récurrent",
   "DAY_REQUIRED": "jour est requis",
   "REPEAT": "Répéter",
+  "EXPIRATION_DATE":"Date d'expiration",
   "REPEAT_EVERY": "Répéter chaque",
-  "SEARCH_MEMBER_ID_NAME":"Rechercher l'identifiant du membre, le nom",
+  "SEARCH_MEMBER_ID_NAME": "Rechercher l'identifiant du membre, le nom",
   "CHECK_AVAILABILITY": "Voir les disponibilités",
   "ON": "Sur",
   "ONTHE": "Sur le",
@@ -451,7 +452,7 @@
   "APPLY": "Appliquer",
   "ADD_FILTERS": "Ajouter des filtres",
   "CLEAR_FILTER": "Effacer les filtres",
-   "CLEAR_ALL": "Tout effacer",
+  "CLEAR_ALL": "Tout effacer",
   "SLOTS": "Le créneau horaire est disponible",
   "RESCHEDULE": "Rééchelonner",
   "UPDATE_APPOINTMENT": "Mettre à jour le rendez-vous",
@@ -475,5 +476,7 @@
   "ADDNOTES":"Ajouter des remarques",
   "COMMENTS":"commentaires",
   "STAFF_NAME": "Nom du personnel",
-  "CANCEL_REASON": "Motif d'annulation"
+  "CANCEL_REASON": "Motif d'annulation",
+  "RESCHEDULE_APPOINTMENT": "Reporter un rendez-vous",
+  "LAST_PRACTITIONER": "Dernier praticien"
 }
