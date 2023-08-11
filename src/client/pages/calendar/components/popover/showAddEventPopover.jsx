@@ -7,23 +7,19 @@ import { locales } from "@translations";
 import AddIcon from "@mui/icons-material/Add";
 import AddOtherDialog from "../../../appointment/dialog/otherAppointmentDialog";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
-const NewAppointmentDialog = lazy(() => import("../../../appointment/dialog//newAppointmentDialog"));
+const NewAppointmentDialog = lazy(() => import("../../../appointment/dialog/newAppointmentDialog"));
 export default function ShowAddEventPopover({
   event,
   onClose,
   trainerId,
   handleCloseShowAddEvent,
   fetchEvents,
-  selectedLocation,
-  isAppointmentOpen,
-  setAppointmentOpen,
-  isOpenSuccessPopup,
-  setIsOpenSuccessPopup,
-  selectedService,
-  setSelectedService,
-  successData,
-  setSuccessData
+  selectedLocation
 }) {
+  const [isAppointmentOpen, setAppointmentOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState(null);
+  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
+  const [successData, setSuccessData] = useState(null);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [showOtherAppointment, setShowOther] = useState(false);
@@ -74,8 +70,8 @@ export default function ShowAddEventPopover({
           defaultServiceGroup={selectedService}
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={(data) => setSuccessData(data)}
-          event={event}
-          trainerId={trainerId}
+          // trainerId={event?.resourceId || props?.trainerId}
+          trainerId={"111113"}
         />
       )}
       <Box>

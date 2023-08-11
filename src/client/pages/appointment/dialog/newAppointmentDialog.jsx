@@ -31,7 +31,8 @@ const NewAppointmentDialog = ({
   handleClose,
   defaultServiceGroup,
   handleAppointmentSuccess,
-  setSuccessData
+  setSuccessData,
+  trainerId
 }) => {
   const formRef = useRef();
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
@@ -61,8 +62,11 @@ const NewAppointmentDialog = ({
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
   const [anyPractitioner, setAnyPractitioner] = useState([]);
-  const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
-
+  const [selectedPractitionerId, setSelectedPractitionerId] = useState(() => {
+    const initialState = (trainerId && trainerId.toString()) || null;
+    return initialState;
+  });
+  console.log(selectedPractitionerId, trainerId);
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -292,6 +296,7 @@ const NewAppointmentDialog = ({
           servicePackageSelection={servicePackageSelection}
           handleRemoveService={handleRemoveService}
           allTabsPayload={allTabsPayload}
+          trainerId={trainerId}
         />
       )
     },
@@ -338,6 +343,7 @@ const NewAppointmentDialog = ({
           currentStep={currentStep}
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
+          trainerId={trainerId}
         />
       )
     },
