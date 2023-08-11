@@ -19,7 +19,7 @@ import popoverBgImage from "@assets/images/appointment-details-popup.png";
 import { locales } from "@translations";
 import { DATE_CONFIG } from "@config/app-config";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import { getTimeSlots, getInitials, getFullName, convertTime12to24 } from "@utils/appointment";
+import { getTimeSlots, getInitials, getFullName, convertTime12to24, getFullServiceName } from "@utils/appointment";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
@@ -32,6 +32,7 @@ import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { first as _first } from "lodash";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
+import { decryptData } from "@utils/common";
 
 export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated, isAppointmentCheckedIn }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -336,12 +337,29 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
             </Grid>
           </Grid>
           <Box sx={CalendarStyles().serviceContainer}>
-            <Typography component="div" sx={CalendarStyles().serviceTitles}>
-              {locales[language].SERVICES}
-            </Typography>
-            <Typography component="div" sx={CalendarStyles().serviceText}>
-              {selectedEvent?.services ? selectedEvent?.services?.map((x) => x?.name) : ""}
-            </Typography>
+            <Grid container>
+              <Grid item lg={6}>
+                <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                  {locales[language].SERVICES}
+                </Typography>
+
+                <Typography component="div" sx={CalendarStyles().serviceText}>
+                  {selectedEvent?.services
+                    ? selectedEvent?.services?.map((x) =>
+                        getFullServiceName({ parentServiceName: selectedEvent?.parentServiceName, name: x?.name })
+                      )
+                    : ""}
+                </Typography>
+              </Grid>
+              <Grid item lg={6}>
+                <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                  {locales[language].LOCATION}
+                </Typography>
+                <Typography component="div" sx={CalendarStyles().serviceText}>
+                  {selectedEvent?.locationName || ""}
+                </Typography>
+              </Grid>
+            </Grid>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
             <Typography component="div" sx={CalendarStyles().serviceTitles}>
@@ -350,7 +368,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
             <Typography component="div" sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}>
               {selectedEvent?.services &&
                 _first(selectedEvent?.services)
-                  .addOn?.map((x) => x.name)
+                  ?.addOn?.map((x) => x.name)
                   .join(", ")}
             </Typography>
           </Box>
@@ -359,7 +377,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
               {locales[language].NOTES}
             </Typography>
             <Typography component="div" sx={CalendarStyles().serviceTextNotes}>
-              {selectedEvent?.appointmentNotes && selectedEvent?.appointmentNotes?.notes}
+              {selectedEvent?.appointmentNotes?.notes && decryptData(selectedEvent?.appointmentNotes?.notes)}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().footerButtons}>

@@ -4,14 +4,15 @@ import { locales } from "@translations";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { toLower as _toLower, trim as _trim, toUpper as _toUpper } from "lodash";
 import { MEMBERSHIP_TYPE } from "@config/app-config";
+import { getFullServiceName } from "./appointment";
 
-export const getEventServicesFormatted = (services, language) => {
+export const getEventServicesFormatted = (services, language, parentServiceName) => {
   let serviceName = "";
   if (services?.length > 0) {
     services?.forEach((item) => {
       const addOnsLength = item?.addOn?.length;
       const addonsInfo = addOnsLength > 0 ? `+ ${addOnsLength} ${locales[language].ADDONS}` : "";
-      serviceName = `${item?.name} ${addonsInfo}`;
+      serviceName = `${getFullServiceName({ parentServiceName, name: item?.name })} ${addonsInfo}`;
 
       return serviceName;
     });
