@@ -1,5 +1,17 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Dialog, DialogContent, DialogTitle, Typography, Divider, TextField } from "@mui/material";
+import {
+  Box,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Typography,
+  Divider,
+  TextField,
+  Select,
+  InputLabel,
+  MenuItem
+} from "@mui/material";
 import { Close } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useSelector, useDispatch } from "react-redux";
@@ -13,63 +25,53 @@ import FormControl from "@mui/material/FormControl";
 import Alert from "@mui/material/Alert";
 import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT, errorMessage } from "@config/app-config";
-import _ from "lodash";
+import _, { first as _first } from "lodash";
 import { getCachedUser } from "@config/msal-auth";
-
+import { convertDateToUTC } from "@utils/date";
 import { cancelEvent } from "@redux/slices/universalCalendar.slice";
-import { getCancelReasons } from "../../../../redux/slices/universalCalendar.slice";
 
-const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess }) => {
+const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess, cancellationReasons }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
-  const [response, setResponse] = useState({});
-  const [reason, setReason] = useState("");
+  const [staffName, setStaffName] = useState("");
+  const [cancelReason, setCancelReason] = useState("");
   // handling penalty
-  const targetDate = customerData?.serviceDetails?.date_and_time; // date props
+  const targetDate = customerData?.start; // date props
   const { language } = globalReducer;
   const { control, handleSubmit } = useForm();
-  const eventCancelledBy = getCachedUser();
 
-  const isWithin24Hours = (dateString) => {
+  const lessThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "LESS_24");
+  const greaterThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "GREATER_24");
+  const isLessThan24Hours = (dateString) => {
     const currentDate = new Date();
-    const targetDate = new Date(dateString);
-    // Calculate the difference in milliseconds between the current date and the target date
-    const differenceInMilliseconds = currentDate - targetDate;
-    // Calculate the number of milliseconds in 24 hours
-    const millisecondsIn24Hours = 24 * 60 * 60 * 1000;
-    // Check if the difference is less than 24 hours
-    const isWithin24Hours = differenceInMilliseconds >= 0 && differenceInMilliseconds < millisecondsIn24Hours;
-    return isWithin24Hours;
+    const difference = currentDate.getTime() - new Date(dateString).getTime();
+    const hoursInMilliSeconds = 1000 * 60 * 60 * 24; // milliseconds * seconds * minutes
+    if (Math.abs(difference) < hoursInMilliSeconds) {
+      return true;
+    } else {
+      return false;
+    }
+  };
+  const isLessThan24 = isLessThan24Hours(targetDate);
+  const getUserName = () => {
+    return getCachedUser().username;
   };
 
-  // Get Cancellation Reasons
-
-  useEffect(() => {
-    dispatch(getCancelReasons())
-      .unwrap()
-      .then((res) => {
-        console.log("Cancellation Reasons----", res);
-      })
-      .catch(() => {});
-  }, []);
-
-  const isDateCrossed = isWithin24Hours(targetDate);
-  console.log(isDateCrossed, "IsDate Crossed ");
   const onSubmit = (data) => {
     const isRecurring = data.appointment === "recurring";
     const requestPaylaod = {
       eventInstanceId: customerData?.id,
       clientId: customerData?.customerId,
-      cancelledBy: eventCancelledBy?.username?.toLowerCase(),
-      cancellationReason: data.reason,
-      isRecurring
+      cancelledBy: getUserName(),
+      cancellationReason: data?.cancelReason?.id,
+      date: convertDateToUTC(customerData?.start),
+      isRecurring,
+      cancellationRemarks: data?.notes
     };
-
-    // get form data from data
     dispatch(cancelEvent(requestPaylaod))
       .unwrap()
       .then((resp) => {
-        setResponse(resp);
+        // setResponse(resp);
         setAppointmentSuccess(true);
         onClose();
       });
@@ -101,10 +103,10 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                   {customerData?.clientFirstName} {customerData?.clientLastName}
                 </Typography>
                 {/* Need to check it after appointments are available */}
-                <Typography sx={DialogStyles().appointmentClientName}> 
+                <Typography sx={DialogStyles().appointmentClientName}>
                   {moment(customerData?.date).format(`${DATE_CONFIG.DATE_FORMAT} `)} |{" "}
-                  {moment(customerData?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}- 
-                  {moment(customerData?.timeSlot?.endTime).format(TIME_FORMAT.TIME)} 
+                  {moment(customerData?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}-
+                  {moment(customerData?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
                 </Typography>
                 <Typography sx={DialogStyles().appointmentDataboxTypography}>
                   {_.get(customerData, "services[0].name")} {_.get(customerData, "services[0].serviceType")}{" "}
@@ -116,6 +118,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                 <Alert severity="error">{locales[language].CANCELLATION_WARNING}</Alert>
               </Box>
               <form onSubmit={handleSubmit(onSubmit)}>
+                {/* Check for whether an appointment is recurred or not */}
                 {customerData?.isRecurring ? (
                   <FormControl fullWidth>
                     <Controller
@@ -143,13 +146,82 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                 ) : (
                   " "
                 )}
+
+                <Box>
+                  <Typography variant="div">
+                    {" "}
+                    {locales[language].STAFF_NAME} - {getCachedUser().name}{" "}
+                  </Typography>
+                  <br />
+                  <br />
+                </Box>
+                {/* Check for whether an appointment is scheduled for lessthan 24hours or not */}
+                {isLessThan24 ? (
+                  <Box>
+                    <Controller
+                      name="cancelReason"
+                      control={control}
+                      rules={{
+                        required: errorMessage.Required
+                      }}
+                      onChange={(e) => {
+                        setCancelReason(e.target.value);
+                      }}
+                      render={({ field, fieldState: { error } }) => (
+                        <>
+                          <FormControl fullWidth>
+                            <InputLabel id="demo-simple-select-label">{locales[language].CANCEL_REASON}</InputLabel>
+                            <Select
+                              value={cancelReason}
+                              label="{locales[language].CANCEL_REASON}"
+                              fullWidth
+                              {...field}
+                              error={error}
+                              helperText={error ? error.message : null}
+                            >
+                              {lessThan24Reasons?.map((option, key) => {
+                                return (
+                                  <MenuItem key={key} value={option}>
+                                    {option?.reasonDescription}
+                                  </MenuItem>
+                                );
+                              })}
+                            </Select>
+                          </FormControl>
+                        </>
+                      )}
+                    />
+                  </Box>
+                ) : (
+                  <Box>
+                    <FormControl fullWidth>
+                      <InputLabel id="demo-simple-select-label">{locales[language].CANCEL_REASON}</InputLabel>
+                      <Select
+                        value={cancelReason}
+                        label="{locales[language].CANCEL_REASON}"
+                        onChange={(e) => {
+                          setCancelReason(e.target.value);
+                        }}
+                        fullWidth
+                        defaultValue={_first(greaterThan24Reasons)}
+                      >
+                        {greaterThan24Reasons?.map((option, key) => {
+                          return (
+                            <MenuItem key={key} value={option}>
+                              {option?.reasonDescription}
+                            </MenuItem>
+                          );
+                        })}
+                      </Select>
+                    </FormControl>
+                  </Box>
+                )}
                 <Controller
-                  name="reason"
+                  name="notes"
                   control={control}
                   rules={{
                     required: errorMessage.Required
                   }}
-                  onChange={(e) => setReason(e.target.value)}
                   render={({ field, fieldState: { error } }) => (
                     <>
                       <TextField
@@ -158,9 +230,9 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                         sx={DialogStyles().commentTextBox}
                         id="reason"
                         name="reason"
-                        label={locales[language].COMMENTS}
+                        label={locales[language].NOTES}
                         variant="outlined"
-                        placeholder={locales[language].CANCELLATION_REASON}
+                        placeholder={locales[language].NOTES}
                         fullWidth
                         {...field}
                         error={error}
@@ -172,11 +244,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                     </>
                   )}
                 />
-                <Button
-                  type="submit"
-                  autoFocus
-                  sx={DialogStyles().appointmentCancelBtn}
-                >
+                <Button type="submit" autoFocus sx={DialogStyles().appointmentCancelBtn}>
                   {locales[language].CANCEL_APPOINTMENT}
                 </Button>
               </form>

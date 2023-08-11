@@ -423,6 +423,7 @@
   "CANCELLATION_REASON": "Reason for cancelling the appointment...",
   "CANCEL_RECURRING": "Cancel the entire recurring appointment",
   "CANCEL_CURRENT": "Cancel current appointment",
+  "CANCEL_VALIDATE_MSG": "Please select cancellation reason",
   "ONLY_MY_CALENDAR": "Only my Calendar",
   "DAY_VIEW": "Day View",
   "WEEK_VIEW": "Week View",
@@ -496,5 +497,7 @@
   "PRACTITIONERS_AND_SERVICES":"Practitioners and Services",
   "PRACTITIONER_AND_SERVICE":"Practitioner and Service",
   "ADDNOTES":"Add Notes",
-  "COMMENTS":"Comments"
+  "COMMENTS":"Comments",
+  "STAFF_NAME": "Staff Name",
+  "CANCEL_REASON": "Cancellation Reason"
 }

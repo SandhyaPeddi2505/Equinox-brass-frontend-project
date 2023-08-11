@@ -400,6 +400,7 @@
   "CANCELLATION_REASON": "Raison de l'annulation du rendez-vous...",
   "CANCEL_RECURRING": "Annuler l'intégralité du rendez-vous récurrent",
   "CANCEL_CURRENT": "Annuler le rendez-vous en cours",
+  "CANCEL_VALIDATE_MSG": "Veuillez sélectionner le motif d'annulation",
   "ONLY_MY_CALENDAR": "Uniquement mon calendrier",
   "DAY_VIEW": "Vue quotidienne",
   "WEEK_VIEW": "Vue hebdomadaire",
@@ -472,5 +473,7 @@
   "PRACTITIONERS_AND_SERVICES":"Praticiens et Services",
   "PRACTITIONER_AND_SERVICE":"Praticien et service",
   "ADDNOTES":"Ajouter des remarques",
-  "COMMENTS":"commentaires"
+  "COMMENTS":"commentaires",
+  "STAFF_NAME": "Nom du personnel",
+  "CANCEL_REASON": "Motif d'annulation"
 }
