@@ -77,7 +77,7 @@ export function convertToLocalTime(utcDateTime, inputFormat, timezone) {
     second: "2-digit",
     hour12: false
   };
-  // Parse the UTC datetime string and get the UTC timestamp
+  // Parse the UTC datetime string and get the UTC  timestamp
   const utcTimestamp = Date.parse(utcDateTime);
   // If a specific timezone is provided, convert to that timezone
   if (timezone) {
