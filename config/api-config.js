@@ -234,11 +234,11 @@ export const UNIVERSAL_CALENDAR = {
   weekAppointments: (locationId, start, end, practitionerId) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/${locationId}/${start}/${end}/${practitionerId}`;
   },
-  calendarFilter:()=>{
-    return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`
+  calendarFilter: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`;
   },
-  addOtherAppointment:()=>{
-    return `${API_BASE_ENDPOINT}event-manager-service/events/timeslot/calendar/save`
+  addOtherAppointment: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/timeslot/calendar/save`;
   }
 };
 export const PERMISSIONS = {
@@ -474,6 +474,9 @@ export const APPOINTMENTS = {
   },
   fetchServicesByLocation: (locationId) => {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;
+  },
+  fetchServicesByLocationAndTrainer: (locationId, trainerId) => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}/?employeeId=${trainerId}`;
   },
   updateAppointment: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/rescheduleEvent`;
