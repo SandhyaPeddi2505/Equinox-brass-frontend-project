@@ -170,7 +170,7 @@ const Roles = () => {
     dispatch(getUserRoles(res))
     .unwrap()
     .then((resp) => {
-        resp&&localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+        resp && localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
        const selectedSpaLocaion = _first(resp?.locationRoles);
         localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(selectedSpaLocaion));
     })
