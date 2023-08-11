@@ -317,8 +317,9 @@ const CalenderView = () => {
               {event?.clientType}
             </Typography>
             <Typography sx={CalendarStyles().eventServiceText}>
-              {getEventServicesFormatted(event?.services, language)}
+              {getEventServicesFormatted(event?.services, language, event?.parentServiceName)}
             </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
@@ -409,12 +410,12 @@ const CalenderView = () => {
 
   const fetchFilteredEvents = (request) => {
     const reqParam = {
-      customerId: request.customerId,
+      customerId: request?.customerId?.clientId,
       date: convertDateToUTC(request.date),
       gender: request.gender,
       locationId: request.locationId,
       practitionerIds: request.practitionerIds,
-      service: request.service
+      service: [...new Set(request.service)]
     };
     setIsLoading(true);
     const tempEvents = [];
