@@ -276,7 +276,7 @@ const Notes = (props) => {
               .then((resp) => {
                 if (viewOnlyGeneralNotes) {
                   setAllNotes(modifyNotesList(resp?.data.filter((note) => note?.type === 2)));
-                  setSelectedList(_first(resp?.data));
+                  setSelectedList(_first(modifyNotesList(resp?.data)));
                 } else {
                   setAllNotes(modifyNotesList(resp?.data));
                   setSelectedList(_first(modifyNotesList(resp?.data)));
