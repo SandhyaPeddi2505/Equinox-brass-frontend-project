@@ -435,6 +435,9 @@ const userLocations2 = (props) => {
           props.handleClose();
           dispatch(getUsers());
           getUsersList(true);
+          getUserName().then((res) => {
+            response && locationDropUpdate(res); 
+          });
           dispatch(
             showSnackBar({
               open: true,
