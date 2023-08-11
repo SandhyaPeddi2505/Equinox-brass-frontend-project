@@ -188,7 +188,6 @@ const Roles = () => {
     const userId = getCachedUser().username;
     const selRoleID = has(selectRole, "roleId") ? selectRole.roleId : _first(rolesData)?.roleId;
     setLoading(true);
-    localStorage.removeItem("selectedSpaLocation");
     if (selectedPermissions.length === 0) {
       dispatch(
         showSnackBar({
@@ -256,6 +255,7 @@ const Roles = () => {
     dispatch(updateUserRolesData(payload))
       .unwrap()
       .then((resp) => {
+        localStorage.removeItem("selectedSpaLocation");
         dispatch(
           showSnackBar({
             open: true,
@@ -281,9 +281,6 @@ const Roles = () => {
           })
         );
         setIsLoading(false);
-        getUserName().then((res) => {
-          locationDropUpdate(res); 
-         });
       });     
   };
 

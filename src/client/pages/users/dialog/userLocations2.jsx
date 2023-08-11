@@ -332,7 +332,7 @@ const userLocations2 = (props) => {
     const { userData, getUsersList, userVals } = props;
     const userRolesLocations = [];
     
-    localStorage.removeItem("userLocationRoles");
+    
     if (props.validPhone) {
       setIsLoading(false);
       return;
@@ -415,6 +415,7 @@ const userLocations2 = (props) => {
       dispatch(createUser(payload))
         .unwrap()
         .then((response) => {
+          localStorage.removeItem("userLocationRoles");
           setIsLoading(false);
           getUserName().then((res) => {
             response && locationDropUpdate(res); 
@@ -435,9 +436,6 @@ const userLocations2 = (props) => {
           props.handleClose();
           dispatch(getUsers());
           getUsersList(true);
-          getUserName().then((res) => {
-            response && locationDropUpdate(res); 
-          });
           dispatch(
             showSnackBar({
               open: true,
