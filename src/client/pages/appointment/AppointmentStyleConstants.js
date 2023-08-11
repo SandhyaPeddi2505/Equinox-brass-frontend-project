@@ -175,12 +175,16 @@ const AppointmentStyles = () => {
   };
   const otherAppointmentTabButtonActive = {
     width: "152px",
-    color: "#84858F",
+    color: (theme) => theme.palette.button.contrastText,
     fontSize: "14px",
     fontWeight: "500",
     padding: "8px 20px",
     border: "0.50px #84858F solid",
-    textTransform: "capitalize"
+    textTransform: "capitalize",
+    bgcolor: (theme) => theme.palette.button.main,
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
   };
   const otherAppointmentSubmitButton = {
     bgcolor: (theme) => theme.palette.button.main,
@@ -497,7 +501,7 @@ const AppointmentStyles = () => {
     marginRight: "8px",
     verticalAlign: "sub"
   };
-  const newAppointmentBox = { margin: "60px", marginTop: "28px" };
+  const newAppointmentBox = { margin: { lg: "60px", md: "6px" }, marginTop: "28px" };
   const dividerStyle = { margin: "18px 0" };
   const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
   const widthFull = { width: "100%" };
@@ -817,7 +821,11 @@ const AppointmentStyles = () => {
     "&:hover": { backgroundColor: "transparent" }
   };
   const appointmentClose = { color: (theme) => theme.palette.secondary.main, fontSize: 25 };
-  const titleCloseBoxAppointment = { display: "flex", justifyContent: "space-between" };
+  const titleCloseBoxAppointment = {
+    display: "flex",
+    justifyContent: "space-between",
+    width: { lg: "100%", md: "94%" }
+  };
   const memberChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.success.vividCyan,

@@ -75,6 +75,7 @@ module.exports = {
     selectGender: "Please select the gender.",
     notAvailable: "not available",
     emailExist: "Entered email is already exist.",
+    selectReason: "Please Select the reason.",
     phoneNumberLength: "Phone number should have exactly 10 digits"
   },
   successMessage: {
@@ -172,8 +173,12 @@ module.exports = {
     DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
     TIME_FORMAT: "h:mm A",
     YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD",
+    DAY_DATE_FORMAT: "ddd, DD MMMM YYYY",
+    TIME_FORMAT_AM_PM: "hh:mm A",
+    TIME_24_HRS: "HH:mm",
     HOUR_MINUTE: "HH:mm",
-    HOUR_MINUTE_SECOND: "HH:mm:ss"
+    HOUR_MINUTE_SECOND: "HH:mm:ss",
+    ADD_MINUTES: "minutes"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -506,6 +511,16 @@ module.exports = {
     SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
     TIME_SLOT_INTERVAL: 15
   },
+  DURATIONS: {
+    0: { id: 0, duration: 24, unit: "hr", displayText: "All Day" },
+    1: { id: 1, duration: 30, unit: "min", displayText: "30 Min" },
+    2: { id: 2, duration: 60, unit: "min", displayText: "1 Hr" }
+  },
+  OTHER_MEETINGS: [
+    { id: 1, name: "Meal Break" },
+    { id: 2, name: "Team Meetings" },
+    { id: 3, name: "Personal Engagements" }
+  ],
   GRATUITY_PERCENTAGES: [15, 18, 20],
   DEFAULT_GRATUITY_PERCENTAGE: 20,
   TIME_UNITS: {
