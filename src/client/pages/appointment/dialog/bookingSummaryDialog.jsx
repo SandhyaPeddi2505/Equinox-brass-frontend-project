@@ -208,7 +208,7 @@ const BookingSummaryDialog = ({
         grandTotal: calculateGrandTotal()
       }
     },
-    notes: encryptData(notes),
+    notes: notes ? encryptData(notes) : "",
     createdBy
   };
 
