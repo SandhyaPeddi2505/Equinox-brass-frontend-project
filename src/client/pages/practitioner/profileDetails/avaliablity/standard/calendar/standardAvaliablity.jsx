@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG, dayOfWeek } from "@config/app-config";
 import { Divider, Button, Box, Typography } from "@mui/material";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
 import Popover from "@mui/material/Popover";
@@ -11,7 +11,6 @@ import { standardAvailabilityList } from "@redux/slices/standardAvailability.sli
 import { getDayNameFromDate, getMilitaryTime, getDateTime, convertTimeToUTC } from "@utils/date";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import map from "lodash.map";
-import find from "lodash.find";
 import flatten from "lodash.flatten";
 import "./react-big-calendar-practitioner.scss";
 import { locales } from "@translations";
@@ -74,6 +73,25 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
     };
   }, [updateView]);
 
+  const getDateByDay = (day) => {
+    switch (day.toLowerCase()) {
+      case dayOfWeek.SUNDAY.toLowerCase():
+        return "2023-05-07";
+      case dayOfWeek.MONDAY.toLowerCase():
+        return "2023-05-08";
+      case dayOfWeek.TUESDAY.toLowerCase():
+        return "2023-05-09";
+      case dayOfWeek.WEDNESDAY.toLowerCase():
+        return "2023-05-10";
+      case dayOfWeek.THRUSDAY.toLowerCase():
+        return "2023-05-11";
+      case dayOfWeek.FRIDAY.toLowerCase():
+        return "2023-05-12";
+      case dayOfWeek.SATURDAY.toLowerCase():
+        return "2023-05-13";
+    }
+  };
+
   const getScheduleSlotsByLocations = (standardAvaliabilityRecords, locationId) => {
     if (locationId && standardAvailabilityList) {
       const currentLocationDetails = standardAvaliabilityRecords?.empWorkingHours?.find(
@@ -83,7 +101,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
       setWorkingHoursId(currentLocationDetails?.id);
       const locationName = currentLocationDetails?.locationName ? currentLocationDetails?.locationName : "";
       const scheduledData = map(currentLocationDetails?.avalabilities, (availability, key) => {
-        const availabilityDate = moment(availability?.activeFromDate).format(DATE_CONFIG.FORMAT);
+        const availabilityDate = moment(getDateByDay(availability?.dayOfWeek)).format(DATE_CONFIG.FORMAT);
         return map(availability?.timeSlots, (timeSlots, key) => {
           const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
           const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
@@ -107,7 +125,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
       const locationId = record.locationId;
       setWorkingHoursId(record.id);
       return map(record.avalabilities, (availability, key) => {
-        const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);
+        const availabilityDate = moment(getDateByDay(availability?.dayOfWeek)).format(DATE_CONFIG.FORMAT);
         return map(availability.timeSlots, (timeSlots, key) => {
           const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
           const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
