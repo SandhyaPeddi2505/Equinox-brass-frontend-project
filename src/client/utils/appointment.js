@@ -415,9 +415,11 @@ export const getAllParentServiceNames = (services, parentServiceIdList, list = [
   return list;
 };
 
-export const getFullServiceName = (service) => {
+export const getFullServiceName = (service, separator) => {
   return (
     service &&
-    (service?.parentServiceName ? service?.parentServiceName + " - " + service?.name : "" + service?.name || "")
+    (service?.parentServiceName
+      ? service?.parentServiceName + (separator || " ") + service?.name
+      : "" + service?.name || "")
   );
 };
