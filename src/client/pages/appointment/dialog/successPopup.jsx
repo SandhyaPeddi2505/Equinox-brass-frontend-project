@@ -66,7 +66,7 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
               <Box sx={AppointmentStyles().appointmentDataBox}>
                 {successData?.length ? (
                   <Typography sx={AppointmentStyles().appointmentClientName}>
-                    {successData[0]?.clientFirstName} {successData[0]?.clientLastName}
+                    {_first(_first(successData)?.clients)?.firstName} {_first(_first(successData)?.clients)?.lastName}
                   </Typography>
                 ) : (
                   ""
@@ -84,7 +84,7 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
                                 {joinEventTypesWithAddons(eachResponse)}{" "}
-                                {eachResponse.recurringDates ? `(${locales[language].RECURRING_EVENT})` : ""}
+                                {eachResponse.eventSeriesId ? `(${locales[language].RECURRING_EVENT})` : ""}
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
                                 {locales[language].PRACTITIONERS} : {eachResponse.practitionerFirstName}{" "}

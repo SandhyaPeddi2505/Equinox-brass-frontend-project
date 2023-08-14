@@ -9,9 +9,10 @@ import miconselected from "@assets/images/svg/miconselected.svg";
 import wiconselected from "@assets/images/svg/wiconselected.svg";
 import ticonselected from "@assets/images/svg/ticonselected.svg";
 import ficonselected from "@assets/images/svg/ficonselected.svg";
-import { REGEX, dayOfWeek, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
+import { dayOfWeek, constants, week } from "@config/app-config";
 import { locales } from "@translations";
-import { RECURRING_TYPES } from "../../../config/app-config";
+import { RECURRING_TYPES, RECURRING_TYPES_V2 } from "@config/app-config";
+import { convertDateToUTC } from "./date";
 
 export const daysCheckBoxes = [
   {
@@ -173,4 +174,27 @@ export const getNumberOfAppointments = (recurringData) => {
   }
 
   return totalAppointments;
+};
+export const getRecurringTypeData = (recurringData) => {
+  let recurrenceType = {
+    instances: 0,
+    interval: recurringData.recurring_frequency,
+    endsOnDate: convertDateToUTC(recurringData.end, true),
+    values: []
+  };
+  const recurringTypeSelections = recurringData?.recurring_type_selections;
+  if (recurringData.recurring_type === RECURRING_TYPES.DAY) {
+    recurrenceType.type = RECURRING_TYPES_V2.DAILY;
+  } else if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
+    recurrenceType.type = RECURRING_TYPES_V2.WEEKLY;
+    recurrenceType.values = [recurringData.week];
+  } else if (recurringTypeSelections?.day_of_month) {
+    recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
+    recurrenceType.values = [recurringTypeSelections?.date_of_month?.day];
+    recurrenceType.weekIndex = [recurringTypeSelections?.date_of_month?.week];
+  } else if (recurringTypeSelections?.date_of_month) {
+    recurrenceType.type = RECURRING_TYPES_V2.DATE_OF_MONTH;
+    recurrenceType.values = [recurringTypeSelections?.date_of_month];
+  }
+  return recurrenceType;
 };
