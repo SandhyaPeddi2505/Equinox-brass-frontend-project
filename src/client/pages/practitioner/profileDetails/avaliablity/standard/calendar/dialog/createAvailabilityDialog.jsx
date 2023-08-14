@@ -149,7 +149,6 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
     let avalabilities = map(daysCheckBoxesData, (daysData) => {
       if (daysData.isChecked) {
         return {
-          activeFromDate: moment(daysData.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
           dayOfWeek: daysData.name,
           timeSlots
         };

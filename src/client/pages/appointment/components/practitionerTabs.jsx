@@ -76,13 +76,7 @@ function PractitionerGroupTabs({
               practitioner: pId !== "" && practitioner,
               selectedAnyIds: pId < 0 && !any && getSpecificPractioners(practitionerData, [{ id: pId }]),
               unSelectedIds:
-                (pId < 0 &&
-                  getSpecificPractioners(
-                    practitionerData,
-                    ANY_PRACTITIONER_IDS.filter((e) => {
-                      return pId != e.id;
-                    })
-                  )) ||
+                (pId < 0 && []) ||
                 practitionerData.filter((e) => {
                   return pId != e.id;
                 })
