@@ -118,88 +118,146 @@ const Home = () => {
           setSuccessData={setSuccessData}
         />
         <Grid item lg={12} md={12} sm={12} disablePadding>
-          <Typography>
+          <Typography sx={{ color: "#151734", fontSize: "12px", fontWeight: "400" }}>
             Timeframe{" "}
-            <Link variant="body1" href="#" sx={{ color: (theme) => theme.palette.button.main }}>
+            <Link href="#" sx={{ color: (theme) => theme.palette.button.main, textDecoration: "none" }}>
               01 March 2023 - 31 March 2023{" "}
               <IconButton edge="start">
-                <KeyboardArrowDownOutlinedIcon sx={{ mr: 1 }} />
+                <KeyboardArrowDownOutlinedIcon />
               </IconButton>
             </Link>{" "}
           </Typography>
         </Grid>
-        <Grid item lg={8} md={12} sm={12} disablePadding>
+        <Grid item lg={8} md={12} sm={12} sx={{ paddingTop: "0" }}>
           <Grid container spacing={3}>
-            <Grid item lg={3} md={6} sm={12}>
+            <Grid item lg={3} md={3} sm={12}>
               <Paper
                 elevation={0}
                 style={{
                   backgroundImage: `url(${bookingImage})`,
                   backgroundRepeat: "no-repeat",
                   textAlign: "center",
-                  padding: "12px",
-                  minHeight: "182px"
+                  padding: "26px",
+                  minHeight: "182px",
+                  width: "161px"
                 }}
               >
-                <img src={bookingIcon} alt="dashboard-icon" width="56" height="56" />
-                <Typography variant="h4" pt={1} pb={2}>
+                <img
+                  src={bookingIcon}
+                  alt="dashboard-icon"
+                  style={{
+                    backgroundColor: "#56D8B7",
+                    padding: "16px",
+                    borderRadius: "50%",
+                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)"
+                  }}
+                />
+                <Typography
+                  sx={{ color: "#232429", fontSize: "24px", fontWeight: "700", lineHeight: "1" }}
+                  pt={1}
+                  pb={2}
+                >
                   90
                 </Typography>
-                <Typography variant="body2">Today’s Bookings</Typography>
+                <Typography sx={{ color: "#232429", fontSize: "12px", fontWeight: "500" }}>Today’s Bookings</Typography>
               </Paper>
             </Grid>
-            <Grid item lg={3} md={6} sm={12}>
+            <Grid item lg={3} md={3} sm={12}>
               <Paper
                 elevation={0}
                 sx={{
                   backgroundImage: `url(${waitlistImage})`,
                   backgroundRepeat: "no-repeat",
                   textAlign: "center",
-                  padding: "12px",
+                  padding: "26px",
+                  width: "161px",
                   minHeight: "182px"
                 }}
               >
-                <img src={waitlistIcon} alt="dashboard-icon" width="56" height="56" />
-                <Typography variant="h4" pt={1} pb={2}>
+                <img
+                  src={waitlistIcon}
+                  alt="dashboard-icon"
+                  style={{
+                    backgroundColor: "#A590EE",
+                    padding: "16px",
+                    borderRadius: "50%",
+                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)"
+                  }}
+                />
+                <Typography
+                  sx={{ color: "#232429", fontSize: "24px", fontWeight: "700", lineHeight: "1" }}
+                  pt={1}
+                  pb={2}
+                >
                   10
                 </Typography>
-                <Typography variant="body2">Waiting List</Typography>
+                <Typography sx={{ color: "#232429", fontSize: "12px", fontWeight: "500" }}>Waiting List</Typography>
               </Paper>
             </Grid>
-            <Grid item lg={3} md={6} sm={12}>
+            <Grid item lg={3} md={3} sm={12}>
               <Paper
                 elevation={0}
                 sx={{
                   backgroundImage: `url(${cancelImage})`,
                   backgroundRepeat: "no-repeat",
                   textAlign: "center",
-                  padding: "10px",
-                  minHeight: "182px"
+                  padding: "26px 10px",
+                  minHeight: "182px",
+                  width: "161px"
                 }}
               >
-                <img src={cancelIcon} alt="dashboard-icon" width="56" height="56" />
-                <Typography variant="h4" pt={1} pb={2}>
+                <img
+                  src={cancelIcon}
+                  alt="dashboard-icon"
+                  style={{
+                    backgroundColor: "#FFBF45",
+                    padding: "16px",
+                    borderRadius: "50%",
+                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)"
+                  }}
+                />
+                <Typography
+                  sx={{ color: "#232429", fontSize: "24px", fontWeight: "700", lineHeight: "1" }}
+                  pt={1}
+                  pb={2}
+                >
                   05
                 </Typography>
-                <Typography variant="body2">Cancelled Bookings</Typography>
+                <Typography sx={{ color: "#232429", fontSize: "12px", fontWeight: "500" }}>
+                  Cancelled Bookings
+                </Typography>
               </Paper>
             </Grid>
-            <Grid item lg={3} md={6} sm={12}>
+            <Grid item lg={3} md={3} sm={12}>
               <Paper
                 elevation={0}
                 sx={{
                   backgroundImage: `url(${noImage})`,
                   backgroundRepeat: "no-repeat",
                   textAlign: "center",
-                  padding: "12px",
-                  minHeight: "182px"
+                  padding: "26px",
+                  minHeight: "182px",
+                  width: "161px"
                 }}
               >
-                <img src={noIcon} alt="dashboard-icon" width="56" height="56" />
-                <Typography variant="h4" pt={1} pb={2}>
+                <img
+                  src={noIcon}
+                  alt="dashboard-icon"
+                  style={{
+                    backgroundColor: "#DF4970",
+                    padding: "16px",
+                    borderRadius: "50%",
+                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)"
+                  }}
+                />
+                <Typography
+                  sx={{ color: "#232429", fontSize: "24px", fontWeight: "700", lineHeight: "1" }}
+                  pt={1}
+                  pb={2}
+                >
                   03
                 </Typography>
-                <Typography variant="body2">No Show</Typography>
+                <Typography sx={{ color: "#232429", fontSize: "12px", fontWeight: "500" }}>No Show</Typography>
               </Paper>
             </Grid>
             <Grid item lg={12} md={6} sm={12}>
@@ -207,55 +265,113 @@ const Home = () => {
                 variant="outlined"
                 sx={{
                   padding: "18px 20px",
+                  borderRadius: "8px",
                   backgroundColor: (theme) => theme.palette.primary.contrastText
                 }}
               >
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                  <Typography variant="h5">Today’s Schedule </Typography>
-                  <Link variant="body1" href="#" sx={{ color: (theme) => theme.palette.button.main }}>
+                  <Typography sx={{ color: "#151734", fontSize: "16px", fontWeight: "700" }}>
+                    Today’s Schedule{" "}
+                  </Typography>
+                  <Link
+                    href="#"
+                    sx={{
+                      color: "#592BE7",
+                      fontSize: "12px",
+                      fontWeight: "600",
+                      textDecoration: "none"
+                    }}
+                  >
                     View All
                   </Link>
                 </Box>
-                <Typography variant="body2" sx={{ color: (theme) => theme.palette.error.main, marginBottom: "12px" }}>
+                <Typography
+                  sx={{
+                    color: (theme) => theme.palette.error.main,
+                    marginBottom: "12px",
+                    fontSize: "12px",
+                    fontWeight: "400"
+                  }}
+                >
                   30 Appointments today
                 </Typography>
               </Paper>
             </Grid>
           </Grid>
         </Grid>
-        <Grid item lg={4} md={12} sm={12}>
+        <Grid item lg={4} md={12} sm={12} sx={{ paddingTop: "0" }}>
           <Paper
             variant="outlined"
             sx={{
-              padding: "18px 20px",
+              padding: "18px 18px 0 18px",
               backgroundColor: (theme) => theme.palette.primary.contrastText,
-              width: { lg: "352px", sm: "100%" }
+              width: "100%",
+              borderRadius: "8px"
             }}
           >
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-              <Typography variant="h5">Notifications</Typography>
-              <Link variant="body1" href="#" sx={{ color: (theme) => theme.palette.button.main }}>
+              <Typography sx={{ color: "#151734", fontSize: "16px", fontWeight: "700" }}>Notifications</Typography>
+              <Link
+                href="#"
+                sx={{
+                  color: "#592BE7",
+                  fontSize: "12px",
+                  fontWeight: "600",
+                  textDecoration: "none"
+                }}
+              >
                 View All
               </Link>
             </Box>
-            <Typography variant="body2" sx={{ color: (theme) => theme.palette.error.main, marginBottom: "12px" }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: (theme) => theme.palette.error.main,
+                fontSize: "12px",
+                fontWeight: "400"
+              }}
+            >
               10 Important notifications
             </Typography>
-            <Typography variant="body2" sx={{ color: (theme) => theme.palette.secondary.main }}>
+            <Typography
+              sx={{
+                color: "rgba(116,116,116,0.80)",
+                fontSize: "12px",
+                fontWeight: "400",
+                lineHeight: "0",
+                padding: "10px 0"
+              }}
+            >
               <IconButton edge="start">
                 <CircleRoundedIcon sx={{ mr: 1, color: "#EF4770", fontSize: "5px" }} />
               </IconButton>
-              New appointment request from<b>Isabella Smith</b>
+              New appointment request from <b> Isabella Smith</b>
             </Typography>
             <Divider></Divider>
-            <Typography variant="body2" sx={{ color: (theme) => theme.palette.secondary.main }}>
+            <Typography
+              sx={{
+                color: "rgba(116,116,116,0.80)",
+                fontSize: "12px",
+                fontWeight: "400",
+                lineHeight: "0",
+                padding: "10px 0"
+              }}
+            >
               <IconButton edge="start">
                 <CircleRoundedIcon sx={{ mr: 1, color: "#EF4770", fontSize: "5px" }} />
               </IconButton>
               Submit Monthly Report{" "}
             </Typography>
             <Divider></Divider>
-            <Typography variant="body2" sx={{ color: (theme) => theme.palette.secondary.main }}>
+            <Typography
+              sx={{
+                color: "rgba(116,116,116,0.80)",
+                fontSize: "12px",
+                fontWeight: "400",
+                lineHeight: "0",
+                padding: "10px 0"
+              }}
+            >
               <IconButton edge="start">
                 <CircleRoundedIcon sx={{ mr: 1, color: "#FFBF45", fontSize: "5px" }} />
               </IconButton>
@@ -265,13 +381,18 @@ const Home = () => {
           <Paper
             variant="outlined"
             sx={{
-              padding: "18px 20px",
+              padding: "18px",
               marginTop: "28px",
               backgroundColor: (theme) => theme.palette.primary.contrastText,
-              width: { lg: "352px", sm: "100%" }
+              width: "100%",
+              borderRadius: "8px"
             }}
           >
-            <Typography variant="h5">Monthly Target</Typography>
+            <Typography
+              sx={{ color: "#151734", fontSize: "16px", fontWeight: "700", lineHeight: "1", marginBottom: "20px" }}
+            >
+              Monthly Target
+            </Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
               <Typography
                 variant="body2"
@@ -303,7 +424,7 @@ const Home = () => {
                 </Typography>
               </Typography>
             </Box>
-            <Box sx={{ flexGrow: 1, margin: "0 18px", display: "flex" }}>
+            <Box sx={{ flexGrow: 1, margin: "0 18px" }}>
               <BorderLinearProgressGreen variant="determinate" value={80} />
             </Box>
             <Box sx={{ flexGrow: 1, margin: "0 18px" }}>
