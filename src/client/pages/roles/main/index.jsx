@@ -17,7 +17,9 @@ import React, { useEffect, useState } from "react";
 import { deleteUserRole, getUserRolesData, updateUserRolesData } from "@redux/slices/userRoleData";
 import { has, isUndefined, first as _first } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
-
+import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
+import { triggerLogout, getCachedUser } from "@config/msal-auth";
+import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import Backdrop from "@components/loader";
@@ -29,7 +31,6 @@ import RolesStyles from "./rolesStyleConstants";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import TextFieldInput from "@components/textField";
 import { emitter } from "@utils/emitter";
-import { getCachedUser } from "@config/msal-auth";
 import { getUserPermissions } from "@redux/slices/userPermissions";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -53,7 +54,10 @@ const Roles = () => {
       roleDescription: selectRole ? selectRole?.roleDescription : _first(rolesData)?.roleDescription
     }
   });
-
+  const getUserName = async () => {
+    const username = await getCachedUser()?.username?.toLowerCase();
+    return username;
+  };
   const [open, setOpen] = useState(false);
   const [rolesCompleteList, setRolesCompleteList] = useState(rolesData);
   // *** STATE TO HIDE/SHOW FORM WHEN CLICKED ON PENCIL
@@ -162,12 +166,28 @@ const Roles = () => {
       return [...obj];
     });
   };
-
+  const locationDropUpdate=(res)=>{
+    dispatch(getUserRoles(res))
+    .unwrap()
+    .then((resp) => {
+        resp && localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+       const selectedSpaLocaion = _first(resp?.locationRoles);
+        localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(selectedSpaLocaion));
+    })
+    .catch((err) => {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: err.message,
+          type: "error"
+        })
+      );
+    });
+}
   const onSubmit = (data) => {
     const userId = getCachedUser().username;
     const selRoleID = has(selectRole, "roleId") ? selectRole.roleId : _first(rolesData)?.roleId;
     setLoading(true);
-
     if (selectedPermissions.length === 0) {
       dispatch(
         showSnackBar({
@@ -235,6 +255,7 @@ const Roles = () => {
     dispatch(updateUserRolesData(payload))
       .unwrap()
       .then((resp) => {
+        localStorage.removeItem("selectedSpaLocation");
         dispatch(
           showSnackBar({
             open: true,
@@ -247,6 +268,9 @@ const Roles = () => {
         setFormInputState(false);
         setFormChipsState(false);
         setIsLoading(false);
+        getUserName().then((res) => {
+          locationDropUpdate(res); 
+         });
       })
       .catch((err) => {
         dispatch(
@@ -257,7 +281,7 @@ const Roles = () => {
           })
         );
         setIsLoading(false);
-      });
+      });     
   };
 
   const handleChange = (prop) => (event) => {
