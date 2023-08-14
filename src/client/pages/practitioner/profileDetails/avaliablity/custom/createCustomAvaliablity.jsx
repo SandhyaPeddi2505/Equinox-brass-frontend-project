@@ -97,12 +97,17 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
           effectiveStartDate: convertDateToUTC(data.fromDate, timezone),
           effectiveEndDate: convertDateToUTC(data.toDate, timezone),
           isDayOff,
-          startTime: convertTimeToUTC(data.startTime, timezone),
-          endTime: convertTimeToUTC(data.endTime, timezone),
+          ...(isDayOff
+            ? {}
+            : {
+                startTime: convertTimeToUTC(data.startTime, timezone),
+                endTime: convertTimeToUTC(data.endTime, timezone)
+              }),
           note: data.note
         }
       ]
     };
+
     dispatch(createAvaiablity(payload))
       .unwrap()
       .then((response) => {
