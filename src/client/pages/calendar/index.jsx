@@ -68,7 +68,7 @@ const CalenderView = ({
   const [isReschuduled, setIsReschuduled] = useState(false);
   const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
   const [scrollToLeft, setScrollToLeft] = useState(0);
-  const [scrollToRight, setScrollToRight] = useState(true);
+  const [scrollWidth, setScrollWidth] = useState();
 
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -125,6 +125,10 @@ const CalenderView = ({
     if (isSkip.current) {
       isSkip.current = false;
       return;
+    }
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      setScrollWidth(element.clientWidth);
     }
     if (defaultDate || isReschuduled) {
       fetchEventsList();
@@ -235,6 +239,7 @@ const CalenderView = ({
     if (element) {
       element.scrollLeft += 200;
       setScrollToLeft(element.scrollLeft);
+      setScrollWidth(element.clientWidth);
     }
   };
 
@@ -653,7 +658,7 @@ const CalenderView = ({
             <img src={leftScroll} />
           </Button>
         )}
-        {scrollToRight && (
+        {scrollToLeft <= scrollWidth && (
           <Button onClick={handleScrollRight} disableRipple disableElevation sx={CalendarStyles().rightScrollButton}>
             <img src={rightScroll} />
           </Button>
