@@ -204,8 +204,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
         slotDate: moment(slotDate).format(DATE_CONFIG.DATE_DAY_FORMAT)
       },
       body: {
-        startTimeUtc: convertTimeToUTC(startTime, timezone),
-        endTimeUtc: convertTimeToUTC(endTime, timezone)
+        startTime: convertTimeToUTC(startTime, timezone),
+        endTime: convertTimeToUTC(endTime, timezone)
       }
     };
     dispatch(deleteAvailability(data))
