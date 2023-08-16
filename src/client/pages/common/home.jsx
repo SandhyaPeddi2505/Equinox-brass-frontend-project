@@ -395,24 +395,36 @@ const Home = () => {
             </Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
               <Typography
-                variant="body2"
-                sx={{ color: (theme) => theme.palette.secondary.contrastText, marginBottom: "12px" }}
+                sx={{
+                  color: (theme) => theme.palette.secondary.contrastText,
+                  marginBottom: "12px",
+                  fontSize: "12px",
+                  fontWeight: "400"
+                }}
               >
                 Target
                 <br></br>
                 <Typography sx={{ color: "#151734", fontSize: "20px", fontWeight: "500" }}>450</Typography>
               </Typography>
               <Typography
-                variant="body2"
-                sx={{ color: (theme) => theme.palette.secondary.contrastText, marginBottom: "12px" }}
+                sx={{
+                  color: (theme) => theme.palette.secondary.contrastText,
+                  marginBottom: "12px",
+                  fontSize: "12px",
+                  fontWeight: "400"
+                }}
               >
                 Completed
                 <br></br>
                 <Typography sx={{ color: "#151734", fontSize: "20px", fontWeight: "500" }}>210</Typography>
               </Typography>
               <Typography
-                variant="body2"
-                sx={{ color: (theme) => theme.palette.secondary.contrastText, marginBottom: "12px" }}
+                sx={{
+                  color: (theme) => theme.palette.secondary.contrastText,
+                  marginBottom: "12px",
+                  fontSize: "12px",
+                  fontWeight: "400"
+                }}
               >
                 Completion Percentage<br></br>
                 <Typography sx={{ color: "#151734", fontSize: "20px", fontWeight: "500" }}>
