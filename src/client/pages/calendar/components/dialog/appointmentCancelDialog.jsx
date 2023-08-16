@@ -64,7 +64,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
 
     const newReqPayload = {
       applyToSeries: isRecurring,
-      cancellationReasonId: 1,
+      cancellationReasonId: data?.cancelReason?.id,
       notes: data?.notes,
       clientIds: [customerData?.customerId],
       cancelledBy: currentUserId,
