@@ -130,6 +130,10 @@ const DialogStyles = () => {
     display: "flex"
   };
   const appointmentFooter = { display: "flex", justifyContent: "flex-end" };
+  const validationText = {
+    color: "red",
+    fontSize: "12px"
+  };
   return {
     appointmentDivider,
     dialogSuccessBoxPaperProps,
@@ -156,7 +160,8 @@ const DialogStyles = () => {
     appointmentCloseBtn,
     appointmentClientName,
     appointmentCancelOutlinedBtn,
-    appointmentFooter
+    appointmentFooter,
+    validationText
   };
 };
 export default DialogStyles;

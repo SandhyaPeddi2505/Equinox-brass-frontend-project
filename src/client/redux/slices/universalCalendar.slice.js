@@ -13,7 +13,9 @@ const initialState = {
   updateCheckIn: { loading: false, data: [], error: "" },
   availableSlots: { loading: false, data: [], error: "" },
   weeklyEvents: { loading: false, data: [], error: "" },
-  updateEvent: { loading: false, data: [], error: "" }
+  updateEvent: { loading: false, data: [], error: "" },
+  cancelReasons: { loading: false, data: [], error: "" }
+
 };
 
 export const universalCalendarSlice = createSlice({
@@ -79,6 +81,24 @@ export const universalCalendarSlice = createSlice({
       state.resourceList.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
       state.resourceList.error = ""; // action.error.message;
       state.resourceList.data = [];
+    });
+    builder.addCase(getCancelReasons.pending, (state) => {
+      state.cancelReasons.loading = true;
+      state.cancelReasons.error = "";
+      state.cancelReasons.success = "";
+      state.cancelReasons.data = [];
+    });
+    builder.addCase(getCancelReasons.fulfilled, (state, action) => {
+      state.cancelReasons.loading = false;
+      state.cancelReasons.success = "success";
+      state.cancelReasons.data = action.payload;
+      state.cancelReasons.error = "";
+    });
+    builder.addCase(getCancelReasons.rejected, (state, action) => {
+      state.cancelReasons.loading = false;
+      state.cancelReasons.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.cancelReasons.error = ""; // action.error.message;
+      state.cancelReasons.data = [];
     });
     builder.addCase(getAvailableSlots.pending, (state) => {
       state.availableSlots.loading = true;
@@ -246,9 +266,17 @@ export const getEventDetails = createAsyncThunk("getEventDetails", (data) => {
 });
 
 export const cancelEvent = createAsyncThunk("cancelEvent", (payload) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.cancelEvent(payload), method: "PUT", data: payload }).then((response) => {
+  return apiCall({
+    url: UNIVERSAL_CALENDAR.cancelEvent(payload.eventInstanceId),
+    method: "PUT",
+    data: payload.newReqPayload
+  }).then((response) => {
     return response;
   });
+});
+
+export const getCancelReasons = createAsyncThunk("getCancelReasons", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.getCancelReasons(), method: "GET" }).then((response) => response);
 });
 
 export const { registerResources, clearRegisterResources } = universalCalendarSlice.actions;

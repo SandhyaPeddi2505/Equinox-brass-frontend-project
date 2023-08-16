@@ -1,0 +1,66 @@
+{
+    "status": "Success",
+    "data": [
+        {
+            "id": 4,
+            "reasonDescription": "Mistake",
+            "reasonVisibility": "LESS_24"
+        },
+        {
+            "id": 5,
+            "reasonDescription": "No Show",
+            "reasonVisibility": "LESS_24"
+        },
+        {
+            "id": 6,
+            "reasonDescription": "Therapist Sick",
+            "reasonVisibility": "LESS_24"
+        },
+        {
+            "id": 7,
+            "reasonDescription": "Training",
+            "reasonVisibility": "LESS_24"
+        },
+        {
+            "id": 8,
+            "reasonDescription": "Other",
+            "reasonVisibility": "LESS_24"
+        },
+        {
+            "id": 9,
+            "reasonDescription": "Cancellation - Billable",
+            "reasonVisibility": "LESS_24"
+        },
+        {
+            "id": 10,
+            "reasonDescription": "Late Cancellation",
+            "reasonVisibility": "LESS_24"
+        },
+        {
+            "id": 16,
+            "reasonDescription": "Cancellation with Notice",
+            "reasonVisibility": "GREATER_24"
+        },
+        {
+            "id": 17,
+            "reasonDescription": "Mistake",
+            "reasonVisibility": "GREATER_24"
+        },
+        {
+            "id": 18,
+            "reasonDescription": "Therapist Sick",
+            "reasonVisibility": "GREATER_24"
+        },
+        {
+            "id": 19,
+            "reasonDescription": "Training",
+            "reasonVisibility": "GREATER_24"
+        },
+        {
+            "id": 20,
+            "reasonDescription": "Other",
+            "reasonVisibility": "GREATER_24"
+        }
+    ],
+    "count": 12
+}
