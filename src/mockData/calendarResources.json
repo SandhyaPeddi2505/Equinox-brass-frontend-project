@@ -25,10 +25,10 @@
                       "practitioner": null
                   }
               ],
-              "date": "2023-07-02 00:00:00",
+              "date": "2023-08-11 00:00:00",
               "timeSlot": {
-                  "startTime": "2023-07-02 00:00:00",
-                  "endTime": "2023-07-02 00:00:00"
+                  "startTime": "2023-08-11 00:00:00",
+                  "endTime": "2023-08-11 00:00:00"
               },
               "notes": null,
               "customerId": 215,
@@ -63,10 +63,10 @@
                       "practitioner": null
                   }
               ],
-              "date": "2023-07-02 00:00:00",
+              "date": "2023-08-11 00:00:00",
               "timeSlot": {
-                  "startTime": "2023-07-02 17:30:50",
-                  "endTime": "2023-07-02 18:30:50"
+                  "startTime": "2023-08-11 17:30:50",
+                  "endTime": "2023-08-11 18:30:50"
               },
               "notes": "ddddd",
               "customerId": 212,
@@ -97,10 +97,10 @@
                       "practitioner": null
                   }
               ],
-              "date": "2023-07-02 00:00:00",
+              "date": "2023-08-11 00:00:00",
               "timeSlot": {
-                  "startTime": "2023-07-02 00:00:00",
-                  "endTime": "2023-07-02 00:00:00"
+                  "startTime": "2023-08-11 00:00:00",
+                  "endTime": "2023-08-11 00:00:00"
               },
               "notes": "sssss",
               "customerId": 213,
@@ -131,10 +131,10 @@
                       "practitioner": null
                   }
               ],
-              "date": "2023-07-02 00:00:00",
+              "date": "2023-08-11 00:00:00",
               "timeSlot": {
-                  "startTime": "2023-07-02 00:00:00",
-                  "endTime": "2023-07-02 00:00:00"
+                  "startTime": "2023-08-11 00:00:00",
+                  "endTime": "2023-08-11 00:00:00"
               },
               "notes": null,
               "customerId": 214,
@@ -165,10 +165,10 @@
                       "practitioner": null
                   }
               ],
-              "date": "2023-07-02 00:00:00",
+              "date": "2023-08-11 00:00:00",
               "timeSlot": {
-                  "startTime": "2023-07-02 00:00:00",
-                  "endTime": "2023-07-02 00:00:00"
+                  "startTime": "2023-08-11 00:00:00",
+                  "endTime": "2023-08-11 00:00:00"
               },
               "notes": null,
               "customerId": 214,
