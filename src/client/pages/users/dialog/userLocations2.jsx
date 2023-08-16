@@ -20,7 +20,6 @@ import { uniqBy as _uniqBy, isEmpty } from "lodash";
 import { createUser, deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
 import DeleteBlueAction from "@assets/images/svg/delete-icon-user.svg";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
