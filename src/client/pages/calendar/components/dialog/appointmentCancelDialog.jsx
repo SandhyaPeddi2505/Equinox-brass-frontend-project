@@ -33,6 +33,8 @@ import { cancelEvent } from "@redux/slices/universalCalendar.slice";
 const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess, cancellationReasons }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
+  const navigations = useSelector((state) => state.navigationMenus);
+  const currentUserId = navigations?.data?.userId;
   const [staffName, setStaffName] = useState("");
   const [cancelReason, setCancelReason] = useState("");
   // handling penalty
@@ -61,8 +63,8 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
     const isRecurring = data.appointment === "recurring";
     const requestPaylaod = {
       eventInstanceId: customerData?.id,
-      clientId: customerData?.customerId,
-      cancelledBy: getUserName(),
+      clientId: [customerData?.customerId],
+      cancelledBy: currentUserId,
       cancellationReason: data?.cancelReason?.id,
       date: convertDateToUTC(customerData?.start),
       isRecurring,
