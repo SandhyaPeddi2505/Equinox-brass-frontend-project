@@ -400,9 +400,7 @@ const Home = () => {
               >
                 Target
                 <br></br>
-                <Typography variant="h5" sx={{ color: (theme) => theme.palette.dark.main }}>
-                  450
-                </Typography>
+                <Typography sx={{ color: "#151734", fontSize: "20px", fontWeight: "500" }}>450</Typography>
               </Typography>
               <Typography
                 variant="body2"
@@ -410,16 +408,14 @@ const Home = () => {
               >
                 Completed
                 <br></br>
-                <Typography variant="h5" sx={{ color: (theme) => theme.palette.dark.main }}>
-                  210
-                </Typography>
+                <Typography sx={{ color: "#151734", fontSize: "20px", fontWeight: "500" }}>210</Typography>
               </Typography>
               <Typography
                 variant="body2"
                 sx={{ color: (theme) => theme.palette.secondary.contrastText, marginBottom: "12px" }}
               >
                 Completion Percentage<br></br>
-                <Typography variant="h5" sx={{ color: (theme) => theme.palette.dark.main }}>
+                <Typography sx={{ color: "#151734", fontSize: "20px", fontWeight: "500" }}>
                   46% <img src={completedIcon} alt="dashboard-icon" />
                 </Typography>
               </Typography>
