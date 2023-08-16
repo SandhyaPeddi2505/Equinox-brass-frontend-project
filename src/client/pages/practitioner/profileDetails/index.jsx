@@ -97,6 +97,7 @@ const PractitionerEdit = () => {
   const { employeeId } = useParams();
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState([]);
+  const [searchInputValue, setSearchInputValue] = useState("");
 
   const getTechniciansData = (loading) => {
     if (!loading) setIsLoading(true);
@@ -105,6 +106,7 @@ const PractitionerEdit = () => {
       .then((response) => {
         setTechnicianDetails(response.data);
         setSelectedLocation(response?.data?.locations[0]?.id);
+        setSelectedLocationTZ(response?.data?.locations[0]?.timezone);
         dispatch(getServicesByLocationId(response?.data?.locations[0]?.id))
           .unwrap()
           .then((resp) => {
@@ -164,7 +166,8 @@ const PractitionerEdit = () => {
             <Button
               sx={{
                 textTransform: "capitalize !important",
-                padding: "8px 28px",
+                padding: { lg: "8px 28px", md: "1px 0px" },
+                minWidth: { lg: "64px", md: "88px" },
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
                 "&:hover": {
@@ -181,18 +184,19 @@ const PractitionerEdit = () => {
             setCustomUpdateView={setCustomUpdateView}
             locationId={selectedLocation}
             employeeId={employeeId}
+            timezone={selectedLocationTZ}
           />
         </>
       );
     }
   }
 
-  const getLocation = (e) => {
+  const getLocation = (e, timeZone) => {
     if (employeeDetails === true) {
       setEmployeeDetails(!employeeDetails);
     }
     setSelectedLocation(e.target.id);
-    setSelectedLocationTZ(e.target.timezone);
+    setSelectedLocationTZ(timeZone);
     setIsLoading(true);
     dispatch(getServicesByLocationId(e.target.id))
       .unwrap()
@@ -208,14 +212,27 @@ const PractitionerEdit = () => {
     setEmployeeDetails(!employeeDetails);
   };
   const searchValue = (event) => {
+    const searchVal = event.target.value;
+    setSearchInputValue(event.target.value);
+    if (searchVal === "") {
+      setFilteredList(technicianDetails?.locations);
+      return;
+    }
+    const filterBySearch = technicianDetails?.locations?.filter((item) => {
+      if (item?.name.toLowerCase().includes(searchVal.toLowerCase())) {
+        return item;
+      }
+    });
+    setFilteredList(filterBySearch);
     searchLocation(event, technicianDetails, setSearchedValue, setFilteredList);
   };
+
   const locationsList = () => {
     if (filteredList?.length > 0) {
       return filteredList;
-    } else if (searchedValue !== "" && filteredList?.length < 1) {
+    } else if (searchInputValue !== "" && filteredList?.length < 1) {
       return [];
-    } else return technicianDetails?.locations || [];
+    } else return technicianDetails?.locations;
   };
   const locations = locationsList() || [];
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
@@ -241,7 +258,7 @@ const PractitionerEdit = () => {
               }}
             >
               <List sx={{ pt: "0px" }}>
-                <ListItem sx={{ paddingLeft: "0px" }}>
+                <ListItem sx={{ paddingLeft: "0px", paddingRight: { lg: "16px", md: "0" } }}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
                       <Avatar sx={styleData.avatarStyle}></Avatar>
@@ -315,12 +332,11 @@ const PractitionerEdit = () => {
                     }
                   >
                     <ListItemButton
-                      onClick={getLocation}
+                      onClick={(e) => getLocation(e, loc.timezone)}
                       disablePadding
                       disableRipple
                       disableFocusRipple
                       id={loc.id}
-                      timezone={loc.timezone}
                       sx={{
                         paddingLeft: "11px",
                         "&:hover": {

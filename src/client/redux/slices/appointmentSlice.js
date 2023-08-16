@@ -80,7 +80,7 @@ export const appointmentSlice = createSlice({
       state.recurringError = "";
     });
     builder.addCase(fetcCheckAvailiblityServices.rejected, (state, action) => {
-      state.loading = false; 
+      state.loading = false;
       state.recurringError = action.payload; // action.error.message;
     });
     builder.addCase(createAppointment.pending, (state) => {
@@ -119,6 +119,24 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(fetchServicesByLocationIdAndTrainer.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(fetchServicesByLocationIdAndTrainer.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(fetchServicesByLocationIdAndTrainer.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
   }
 });
 
@@ -142,6 +160,13 @@ export const fetcCheckAvailiblityServices = createAsyncThunk("fetcCheckAvailibli
 });
 export const fetchServicesByLocationId = createAsyncThunk("fetchAddonsByServices", (locationId) => {
   return apiCall({ url: APPOINTMENTS.fetchServicesByLocation(locationId), method: "GET" }).then((response) => response);
+});
+
+export const fetchServicesByLocationIdAndTrainer = createAsyncThunk("fetchAddonsByServicesByTrainer", (payload) => {
+  return apiCall({
+    url: APPOINTMENTS.fetchServicesByLocationAndTrainer(payload.locationId, payload.trainerId),
+    method: "GET"
+  }).then((response) => response);
 });
 
 export const {

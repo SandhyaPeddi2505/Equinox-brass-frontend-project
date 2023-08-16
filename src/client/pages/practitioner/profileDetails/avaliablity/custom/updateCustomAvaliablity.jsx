@@ -20,8 +20,7 @@ import {
   getDateTime,
   getDurationBetweenTime,
   convertDateToUTC,
-  convertTimeToUTC,
-  getYearMonthDateFormat
+  convertTimeToUTC
 } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -112,15 +111,11 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           workinghoursId: customUpdateView.data.id,
           employeeId,
           locationId,
-          effectiveStartDate: getYearMonthDateFormat(
-            convertDateToUTC(moment(data.fromDate).format("YYYY-MM-DD"), timezone)
-          ),
-          effectiveEndDate: getYearMonthDateFormat(
-            convertDateToUTC(moment(data.toDate).format("YYYY-MM-DD"), timezone)
-          ),
+          effectiveStartDate: convertDateToUTC(data.fromDate, timezone),
+          effectiveEndDate: convertDateToUTC(data.toDate, timezone),
           isDayOff: data.isDayOff,
-          startTime: convertTimeToUTC(timeSlots.start, timezone),
-          endTime: convertTimeToUTC(timeSlots.end, timezone),
+          startTime: timeSlots.start ? convertTimeToUTC(timeSlots.start, timezone) : "",
+          endTime: timeSlots.end ? convertTimeToUTC(timeSlots.end, timezone) : "",
           note: data.note
         }
       ]
@@ -152,7 +147,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   return (
     <>
       <Grid container spacing={2}>
-        <Grid item xl={6} lg={6} md={6}>
+        <Grid item xl={6} lg={6} md={12}>
           <form onSubmit={handleSubmit(onSubmit)} style={{ marginRight: "18px" }}>
             <Typography sx={styleData.customAvaiablityTitles}>{locales[language].START_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -323,13 +318,18 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
             </Box>
           </form>
         </Grid>
-        <Grid item xl={6} lg={6} md={6}>
+        <Grid item xl={6} lg={6} md={12}>
           <Paper variant="outlined" sx={styleData.paperForDateCalender}>
             <DateCalendarNotes locationId={locationId} employeeId={employeeId} />
           </Paper>
         </Grid>
       </Grid>
-      <Dialog open={openSuccessDialog} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
+      <Dialog
+        open={openSuccessDialog}
+        maxWidth="sm"
+        fullWidth
+        sx={{ padding: "20px", ".MuiPaper-root": { maxWidth: "465px" } }}
+      >
         <DialogContent>
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
             <img src={successDialogIcon} height="150" />

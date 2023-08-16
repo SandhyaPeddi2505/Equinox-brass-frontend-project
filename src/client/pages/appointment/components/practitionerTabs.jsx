@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import {
   Box,
   Checkbox,
@@ -23,16 +23,13 @@ import Backdrop from "@components/loader";
 
 function PractitionerGroupTabs({
   searchParam,
-  serviceGroups,
   selectedGroupId,
   control,
   setSelectedGender,
   selectedGender,
   serviceSelectionGrouped,
-  setServiceSelectionGrouped,
   practitionerData,
   serviceId,
-  practitionerDetails,
   setPractitionerDetails,
   selectedCriteria,
   getGroupData,
@@ -42,9 +39,9 @@ function PractitionerGroupTabs({
   setSelectedPractitionerId,
   isLoading,
   practitionerValues,
-  isFormEditMode,
   practitionerId,
-  setSelectedSlots
+  setSelectedSlots,
+  trainerId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -79,13 +76,7 @@ function PractitionerGroupTabs({
               practitioner: pId !== "" && practitioner,
               selectedAnyIds: pId < 0 && !any && getSpecificPractioners(practitionerData, [{ id: pId }]),
               unSelectedIds:
-                (pId < 0 &&
-                  getSpecificPractioners(
-                    practitionerData,
-                    ANY_PRACTITIONER_IDS.filter((e) => {
-                      return pId != e.id;
-                    })
-                  )) ||
+                (pId < 0 && []) ||
                 practitionerData.filter((e) => {
                   return pId != e.id;
                 })
@@ -103,11 +94,25 @@ function PractitionerGroupTabs({
     setPractitionerDetails(updatedServiceSelectionGrouped);
   };
 
+  //to preselect practitioner for appointment from calender
+  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (isFormEditMode && practitionerId && serviceId) {
-      updatePractitionerId(serviceId, false, practitionerId?.id, practitionerId);
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
     }
-  }, [isFormEditMode, serviceId, practitionerId]);
+    if (trainerId && practitionerData?.length && serviceSelectionGrouped?.length) {
+      serviceSelectionGrouped.forEach((element) => {
+        if (element?.services?.length) {
+          element?.services.forEach((eachService) => {
+            if (!eachService?.practitioner) {
+              updatePractitionerId(eachService?.id, false, trainerId);
+            }
+          });
+        }
+      });
+    }
+  }, [serviceSelectionGrouped, practitionerData, trainerId]);
 
   const handleRadioChange = (pId) => {
     setSelectedGender(pId);
@@ -134,7 +139,7 @@ function PractitionerGroupTabs({
 
   const selectedServiceGroup = serviceSelectionGrouped.find((e) => e.serviceGroupId === selectedCriteria.groupId);
 
-  const getRadioOptions = (data, label, field) => {
+  const getRadioOptions = (data, label) => {
     return data?.length ? (
       <Box sx={{ marginRight: "50px" }}>
         <Typography sx={AppointmentStyles().checkBoxTitle}>
@@ -280,7 +285,7 @@ function PractitionerGroupTabs({
           <>
             {serviceSelectionGrouped.map((group) => {
               if (group.services) {
-                return group.services.map((service, key) => {
+                return group.services.map((service) => {
                   if (service.id === serviceId) {
                     return (
                       <React.Fragment key={service.id}>

@@ -253,6 +253,7 @@
   "MEMBER": "MEMBER",
   "NON_MEMBER": "NON MEMBER",
   "EXPIRED": "EXPIRED",
+  "EXPIRATION_DATE":"Expiration Date",
   "NO_CHANGE_IN_TIME": "No Change In Start and End Time",
   "EDIT_AVAILABILITY": "Edit Availability",
   "ALL_LOCATIONS": "All Locations",
@@ -263,7 +264,9 @@
   "SEARCH_CLIENT": "Search Client",
   "LOCATIONREQ": "Location is required",
   "MINLOCATIONPATTERN": "Location must be at least 2 characters",
+  "MINCITYPATTERN": "City must be at least 2 characters",
   "MAXLOCATIONPATTERN": "Location must not exceed 15 characters",
+  "MAXCITYPATTERN": "City must not exceed 50 characters",
   "ADDRESS1": "Address line 1 is required",
   "MINADDRESS1PATTERN": "Address line 1 must be at least 3 characters",
   "MAXADDRESS1PATTERN": "Address line 1 must not exceed 50 characters",
@@ -497,5 +500,6 @@
   "PRACTITIONER_AND_SERVICE": "Practitioner and Service",
   "ADDNOTES": "Add Notes",
   "COMMENTS": "Comments",
-  "RESCHEDULE_APPOINTMENT": "Reschedule Appointment"
+  "RESCHEDULE_APPOINTMENT": "Reschedule Appointment",
+  "LAST_PRACTITIONER": "Last practitioner"
 }

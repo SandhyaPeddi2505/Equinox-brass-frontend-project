@@ -22,7 +22,8 @@ import {
   getCustomerName,
   getLocationName,
   getPractionerNames,
-  getServicesNames
+  getServicesNames,
+  hasPractitionerData
 } from "@utils/appointmentTabs";
 import AppointmentStyles from "../AppointmentStyleConstants";
 const NewAppointmentDialog = ({
@@ -31,7 +32,8 @@ const NewAppointmentDialog = ({
   handleClose,
   defaultServiceGroup,
   handleAppointmentSuccess,
-  setSuccessData
+  setSuccessData,
+  trainerId
 }) => {
   const formRef = useRef();
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
@@ -61,8 +63,10 @@ const NewAppointmentDialog = ({
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
   const [anyPractitioner, setAnyPractitioner] = useState([]);
-  const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
-
+  const [selectedPractitionerId, setSelectedPractitionerId] = useState(() => {
+    const initialState = (trainerId && String(trainerId)) || null;
+    return initialState;
+  });
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -292,6 +296,7 @@ const NewAppointmentDialog = ({
           servicePackageSelection={servicePackageSelection}
           handleRemoveService={handleRemoveService}
           allTabsPayload={allTabsPayload}
+          trainerId={trainerId}
         />
       )
     },
@@ -338,6 +343,7 @@ const NewAppointmentDialog = ({
           currentStep={currentStep}
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
+          trainerId={trainerId}
         />
       )
     },
@@ -384,16 +390,6 @@ const NewAppointmentDialog = ({
     setIsShowBookingSummary(false);
   };
 
-  const hasPractitionerData =
-    serviceSelectionGrouped?.length &&
-    serviceSelectionGrouped.some((group) => {
-      if (group.services?.length) {
-        return group.services.some((service) => {
-          return service.practitioner;
-        });
-      }
-    });
-
   const isShowNextButton = (step) => {
     switch (step) {
       case 0:
@@ -405,7 +401,9 @@ const NewAppointmentDialog = ({
       case 2:
         return serviceSelectionGrouped?.length > 0;
       case 4:
-        return Boolean(anyPractitioner.length > 0 || hasPractitionerData);
+        return Boolean(
+          anyPractitioner.length + hasPractitionerData(serviceSelectionGrouped)?.length === serviceSelection?.length
+        );
       case 5:
         return (
           !recurringCheckState?.data &&
