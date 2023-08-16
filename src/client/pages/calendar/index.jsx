@@ -86,6 +86,7 @@ const CalenderView = ({
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
+          setScrollWidth(resp?.length > 5 ? 1 : 0);
           const reso = [];
           resp.forEach((resource) => {
             reso.push({
@@ -126,10 +127,11 @@ const CalenderView = ({
       isSkip.current = false;
       return;
     }
-    const element = document.querySelector(".rbc-time-content");
-    if (element) {
-      setScrollWidth(element.clientWidth);
-    }
+    // const element = document.querySelector(".rbc-time-content");
+    // if (element) {
+    //   console.log(element.scrollWidth, "fdkjs")
+    //   setScrollWidth(element.scrollWidth);
+    // }
     if (defaultDate || isReschuduled) {
       fetchEventsList();
     }
@@ -239,7 +241,7 @@ const CalenderView = ({
     if (element) {
       element.scrollLeft += 200;
       setScrollToLeft(element.scrollLeft);
-      setScrollWidth(element.clientWidth);
+      setScrollWidth(element.scrollWidth - element.clientWidth);
     }
   };
 
@@ -454,6 +456,7 @@ const CalenderView = ({
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
+          setScrollWidth(resp?.length > 5 ? 1 : 0);
           const reso = [];
           resp.forEach((resource) => {
             reso.push({
@@ -658,7 +661,10 @@ const CalenderView = ({
             <img src={leftScroll} />
           </Button>
         )}
-        {scrollToLeft <= scrollWidth && (
+        {scrollWidth}
+        <div></div>
+        {scrollToLeft}
+        {Math.ceil(scrollToLeft) < scrollWidth && (
           <Button onClick={handleScrollRight} disableRipple disableElevation sx={CalendarStyles().rightScrollButton}>
             <img src={rightScroll} />
           </Button>
