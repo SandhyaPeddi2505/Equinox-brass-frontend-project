@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 import { getYearMonthDateFormat } from "@utils/date";
 import { first as _first } from "lodash";
 import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
+import { getFullServiceName } from "@utils/appointment";
 
 const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -27,9 +28,8 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
     }
   };
   const joinEventTypesWithAddons = (service) => {
-    let serviceName = service.parentServiceName
-      ? `${service.parentServiceName} + ${service.eventTypeName}`
-      : `${service.eventTypeName}`;
+    const serviceData = { ...service, name: service.eventTypeName };
+    let serviceName = getFullServiceName(serviceData);
     if (service?.addOns?.length) {
       service.addOns.forEach((eachAddon) => {
         serviceName = serviceName + ` + ${locales[language].ADD_ON} ${eachAddon.name}`;
