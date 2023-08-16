@@ -232,7 +232,7 @@ export const UNIVERSAL_CALENDAR = {
     return `${API_BASE_ENDPOINT}event-manager-service/events/cancelEvent`;
   },
   getCancelReasons: () => {
-    return `${BASE_URI_LOCAL_TEST}/cancelReasons`;
+    return `${API_BASE_ENDPOINT}event-manager-service/events/cancellationReasons`;
   },
   weekAppointments: (locationId, start, end, practitionerId) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/${locationId}/${start}/${end}/${practitionerId}`;
