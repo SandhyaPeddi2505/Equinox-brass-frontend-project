@@ -61,16 +61,21 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
 
   const onSubmit = (data) => {
     const isRecurring = data.appointment === "recurring";
-    const requestPaylaod = {
-      eventInstanceId: customerData?.id,
-      clientId: [customerData?.customerId],
+
+    const newReqPayload = {
+      applyToSeries: isRecurring,
+      cancellationReasonId: 1,
+      notes: data?.notes,
+      clientIds: [customerData?.customerId],
       cancelledBy: currentUserId,
-      cancellationReason: data?.cancelReason?.id,
-      date: convertDateToUTC(customerData?.start),
-      isRecurring,
-      cancellationRemarks: data?.notes
+      eligibleForPenalty: isLessThan24
     };
-    dispatch(cancelEvent(requestPaylaod))
+    const eventInstanceId = customerData?.id;
+    const payload = {
+      newReqPayload,
+      eventInstanceId
+    };
+    dispatch(cancelEvent(payload))
       .unwrap()
       .then((resp) => {
         // setResponse(resp);

@@ -266,7 +266,11 @@ export const getEventDetails = createAsyncThunk("getEventDetails", (data) => {
 });
 
 export const cancelEvent = createAsyncThunk("cancelEvent", (payload) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.cancelEvent(payload), method: "PUT", data: payload }).then((response) => {
+  return apiCall({
+    url: UNIVERSAL_CALENDAR.cancelEvent(payload.eventInstanceId),
+    method: "PUT",
+    data: payload.newReqPayload
+  }).then((response) => {
     return response;
   });
 });
