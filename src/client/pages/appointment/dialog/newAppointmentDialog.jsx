@@ -400,7 +400,7 @@ const NewAppointmentDialog = ({
       )
         .unwrap()
         .then((resp) => {
-          setCustomerId(resp?.externalId);
+          setCustomerId(resp?.data?.externalId);
           typeof proceed === "function" && proceed();
         })
         .catch((err) => {
