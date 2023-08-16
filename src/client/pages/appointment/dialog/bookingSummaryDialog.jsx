@@ -136,8 +136,9 @@ const BookingSummaryDialog = ({
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
   };
+  let successDataServices = [];
   const appointmentPayloadV2 = {
-    validationOnly: true,
+    validationOnly: false,
     locationId: location?.id,
     appointmentNotes: notes ? encryptData(notes) : "",
     createdBy,
@@ -148,13 +149,14 @@ const BookingSummaryDialog = ({
             multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
           const recurringData = serviceRecurring?.recurring;
           const addons = service.addOns?.length ? service.addOns.map((eachItem) => eachItem.id) : [];
+          const startDate = recurringData
+            ? convertDateToUTC(recurringData.start, true)
+            : convertDateToUTC(appointmentDate, true);
           const eventDetails = {
             eventTypeId: serviceId,
             serviceProviderPref: service.trainerPref,
             addons,
-            startDate: recurringData
-              ? convertDateToUTC(recurringData.start, true)
-              : convertDateToUTC(appointmentDate, true),
+            startDate,
             startTime: service.timeSlots?.start,
             employees: [service.selectedPractitioner?.id],
             clients: [
@@ -165,7 +167,7 @@ const BookingSummaryDialog = ({
                   paySourceId: null,
                   gratuity: {
                     type: gratuityType?.toLowerCase(),
-                    value: gratuityPercent
+                    value: gratuityPercent?.toString()
                   }
                 }
               }
@@ -174,6 +176,19 @@ const BookingSummaryDialog = ({
           if (recurringData) {
             eventDetails.recurrenceType = recurringData ? getRecurringTypeData(recurringData) : null;
           }
+          successDataServices.push({
+            name: service.name,
+            appointmentDate: startDate,
+            isRecurring: Boolean(recurringData),
+            startTime: service.timeSlots?.start,
+            endTime: service.timeSlots?.end,
+            addOns: service.addOns?.length
+              ? service.addOns.map((eachItem) => {
+                  return { name: eachItem.name };
+                })
+              : [],
+            practitionerName: service?.selectedPractitioner?.name
+          });
           return eventDetails;
         })
       : ""
@@ -253,20 +268,8 @@ const BookingSummaryDialog = ({
   //   createdBy
   // };
   const handleApiResponse = (resp, isUpdate) => {
-    if (resp) {
-      const updatedResponse = [];
-      if (resp?.result?.length) {
-        resp.result.forEach((item) => {
-          const getTrimmedText = (name) => name?.toLowerCase()?.trim();
-          const appointmentService =
-            services?.length && services.find((e) => getTrimmedText(e.name) === getTrimmedText(item.eventTypeName));
-          if (appointmentService) {
-            updatedResponse.push({ ...item, ...appointmentService });
-          } else {
-            updatedResponse.push({ ...item });
-          }
-        });
-      }
+    if (resp?.eventSeriesId?.length) {
+      const updatedResponse = { customerDetails, services: successDataServices };
       setSuccessData(updatedResponse);
       handleAppointmentSuccess(true);
     } else {
@@ -294,7 +297,6 @@ const BookingSummaryDialog = ({
         applyToSeries: false,
         rescheduledBy: createdBy
       };
-
       dispatch(updateAppointment(updateAppointmentPayload, appointmentDetails.appointmentId))
         .unwrap()
         .then((resp) => {
