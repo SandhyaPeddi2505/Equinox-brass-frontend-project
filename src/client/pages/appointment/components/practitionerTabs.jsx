@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import {
   Box,
   Checkbox,
@@ -39,9 +39,9 @@ function PractitionerGroupTabs({
   setSelectedPractitionerId,
   isLoading,
   practitionerValues,
-  isFormEditMode,
   practitionerId,
-  setSelectedSlots
+  setSelectedSlots,
+  trainerId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -76,13 +76,7 @@ function PractitionerGroupTabs({
               practitioner: pId !== "" && practitioner,
               selectedAnyIds: pId < 0 && !any && getSpecificPractioners(practitionerData, [{ id: pId }]),
               unSelectedIds:
-                (pId < 0 &&
-                  getSpecificPractioners(
-                    practitionerData,
-                    ANY_PRACTITIONER_IDS.filter((e) => {
-                      return pId != e.id;
-                    })
-                  )) ||
+                (pId < 0 && []) ||
                 practitionerData.filter((e) => {
                   return pId != e.id;
                 })
@@ -100,11 +94,25 @@ function PractitionerGroupTabs({
     setPractitionerDetails(updatedServiceSelectionGrouped);
   };
 
+  //to preselect practitioner for appointment from calender
+  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (isFormEditMode && practitionerId && serviceId) {
-      updatePractitionerId(serviceId, false, practitionerId?.id, practitionerId);
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
     }
-  }, [isFormEditMode, serviceId, practitionerId]);
+    if (trainerId && practitionerData?.length && serviceSelectionGrouped?.length) {
+      serviceSelectionGrouped.forEach((element) => {
+        if (element?.services?.length) {
+          element?.services.forEach((eachService) => {
+            if (!eachService?.practitioner) {
+              updatePractitionerId(eachService?.id, false, trainerId);
+            }
+          });
+        }
+      });
+    }
+  }, [serviceSelectionGrouped, practitionerData, trainerId]);
 
   const handleRadioChange = (pId) => {
     setSelectedGender(pId);

@@ -17,7 +17,7 @@ import {
 } from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
-import { fetchServicesByLocationId } from "@redux/slices/appointmentSlice";
+import { fetchServicesByLocationId, fetchServicesByLocationIdAndTrainer } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
 import { first as _first, isEmpty, uniq as _uniq } from "lodash";
 
@@ -37,7 +37,8 @@ const SelectServices = ({
   isFormEditMode,
   isDisableFormValues,
   handleRemoveService,
-  allTabsPayload
+  allTabsPayload,
+  trainerId
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -68,7 +69,10 @@ const SelectServices = ({
       return;
     }
     if (locationId) {
-      dispatch(fetchServicesByLocationId(locationId));
+      if (trainerId) {
+        const payload={locationId, trainerId}
+        dispatch(fetchServicesByLocationIdAndTrainer(payload));
+      } else dispatch(fetchServicesByLocationId(locationId));
     }
   }, [locationId]);
 
