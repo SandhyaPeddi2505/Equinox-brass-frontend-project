@@ -12,11 +12,10 @@ import { Close } from "@mui/icons-material";
 
 const AddNewUser = ({ control, setIsShowAddAppointmentLine, getValues, watch, setHookFormName, handleClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
-  const addNewClientLoading = useSelector((state) => state.addNewClientSlice);
+  const addNewClientLoading = useSelector((state) => state.addNewClientReducer?.addClientListing?.loading);
   const { language } = globalReducer;
   const { firstName, lastName, email, phone } = getValues();
-  const [isLoading, setIsLoading] = useState(false);
-  console.log(addNewClientLoading);
+
   useEffect(() => {
     watch("firstName");
     watch("lastName");
@@ -46,8 +45,8 @@ const AddNewUser = ({ control, setIsShowAddAppointmentLine, getValues, watch, se
     }
   };
 
-  return isLoading ? (
-    <Backdrop open={isLoading} />
+  return addNewClientLoading ? (
+    <Backdrop open={addNewClientLoading} />
   ) : (
     <form>
       <Box sx={AppointmentStyles().newAppointmentBox}>
