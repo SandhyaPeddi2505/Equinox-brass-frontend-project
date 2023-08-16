@@ -154,8 +154,7 @@ export const SAMPLE_CRUD = {
 
 export const USERS = {
   usersList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}?firstName_like=${data}`;
-    else return `${API_BASE_ENDPOINT}user-access-service/v1/users/1`;
+     return `${API_BASE_ENDPOINT}user-access-service/v1/users/1?locationId=${data}`;
   },
   createUsers: () => {
     return `${API_BASE_ENDPOINT}user-access-service/v1/users/user`;

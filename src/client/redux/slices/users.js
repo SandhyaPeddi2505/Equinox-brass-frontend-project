@@ -102,7 +102,7 @@ export const users = createSlice({
 });
 
 export const getUsers = createAsyncThunk("getUsers", (data) => {
-  return apiCall({ url: USERS.usersList(), method: "GET", data }).then((response) => response);
+  return apiCall({ url: USERS.usersList(data), method: "GET", data }).then((response) => response);
 });
 
 export const deleteUser = createAsyncThunk("deleteUser", async (userId) => {
