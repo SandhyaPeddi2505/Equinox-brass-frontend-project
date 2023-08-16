@@ -228,11 +228,8 @@ export const UNIVERSAL_CALENDAR = {
   updateCheckIn: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}/${data?.updatedBy}`;
   },
-  // cancelEvent: () => {
-  //   return `${API_BASE_ENDPOINT}event-manager-service/events/cancelEvent`;
-  // },
   cancelEvent: (eventInstanceId) => {
-    return `${API_BASE_ENDPOINT}v1/events/${eventInstanceId}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${eventInstanceId}/cancel`;
   },
   getCancelReasons: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/cancellationReasons`;
