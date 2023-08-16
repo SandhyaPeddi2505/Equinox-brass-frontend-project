@@ -2,30 +2,19 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Typography, Box, Grid, TextField, IconButton } from "@mui/material";
 import TextFieldInput from "@components/textField";
-import { get as _get, isEmpty } from "lodash";
+import { get as isEmpty } from "lodash";
 import { locales } from "@translations";
 import { REGEX, errorMessage } from "@config/app-config";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
-import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import Backdrop from "@components/loader";
 import { Close } from "@mui/icons-material";
 
-const AddNewUser = ({
-  control,
-  errors,
-  register,
-  setIsShowAddAppointmentLine,
-  getValues,
-  watch,
-  setHookFormName,
-  handleClose
-}) => {
+const AddNewUser = ({ control, setIsShowAddAppointmentLine, getValues, watch, setHookFormName, handleClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const addNewClientLoading = useSelector((state) => state.addNewClientReducer?.addClientListing?.loading);
   const { language } = globalReducer;
   const { firstName, lastName, email, phone } = getValues();
-  const dispatch = useDispatch();
-  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     watch("firstName");
@@ -53,29 +42,11 @@ const AddNewUser = ({
   const validateEmailExists = async (email) => {
     if (!REGEX.EMAILVALID.test(email)) {
       return errorMessage.validEmail;
-    } else {
-      const paginationData = {
-        searchData: email || "*",
-        page: 0,
-        pageSize: 0
-      };
-      let emailExists = false;
-      setIsLoading(true);
-      try {
-        const response = await dispatch(fetchSearchClientList(paginationData));
-        const data = await response;
-        const customers = _get(data, "payload.data.filteredClient");
-        emailExists = customers?.length > 0 && customers?.some((customer) => customer.email === email);
-        setIsLoading(false);
-      } catch (error) {
-        setIsLoading(false);
-      }
-      return emailExists ? errorMessage.emailExist : true;
     }
   };
 
-  return isLoading ? (
-    <Backdrop open={isLoading} />
+  return addNewClientLoading ? (
+    <Backdrop open={addNewClientLoading} />
   ) : (
     <form>
       <Box sx={AppointmentStyles().newAppointmentBox}>

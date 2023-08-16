@@ -15,7 +15,7 @@ import { locales } from "@translations";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { first as _first, isEmpty } from "lodash";
 import {
   getAddonNames,
@@ -26,6 +26,11 @@ import {
   hasPractitionerData
 } from "@utils/appointmentTabs";
 import AppointmentStyles from "../AppointmentStyleConstants";
+import { addNewClient } from "@redux/slices/addNewClient";
+import { closeSnackBar } from "@redux/slices/global";
+import { getCachedUser } from "@config/msal-auth";
+import { decryptBase64ToJSONArray } from "@utils/common";
+
 const NewAppointmentDialog = ({
   isOpen,
   onClose,
@@ -36,6 +41,7 @@ const NewAppointmentDialog = ({
   trainerId
 }) => {
   const formRef = useRef();
+  const dispatch = useDispatch();
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -50,6 +56,10 @@ const NewAppointmentDialog = ({
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [hookFormName, setHookFormName] = useState("");
   const [isClientDetails, setIsClientDetails] = useState(null);
+  let defaultLocation = null;
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
   /* -----location tab utils----- */
   const [preferredLocationName, setPreferredLocationName] = useState(null);
 
@@ -118,7 +128,8 @@ const NewAppointmentDialog = ({
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       setBookingSummaryData({
         location: selectedStates?.location,
-        customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
+        customerDetails:
+          selectUserApproach === USER_APPROACH.NEW ? { ...data, clientId: customerId } : selectedCustomer,
         appointmentDate: selectedDate,
         clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
       });
@@ -375,15 +386,42 @@ const NewAppointmentDialog = ({
     const fieldsToBeValidated = ["firstName", "lastName", "email", "phone"];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
-      if (currentStep < maxStepsCount) {
-        typeof proceed === "function" && proceed();
-      } else {
-        formRef.current.requestSubmit();
-      }
+      const { firstName, lastName, email, phone } = getValues();
+      const createdBy = getCachedUser()?.username;
+      dispatch(
+        addNewClient({
+          firstName,
+          lastName,
+          phoneNo: phone,
+          email,
+          createdBy,
+          defaultLocation: defaultLocation?.locationName
+        })
+      )
+        .unwrap()
+        .then((resp) => {
+          setCustomerId(resp?.externalId);
+          typeof proceed === "function" && proceed();
+        })
+        .catch((err) => {
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err?.message,
+              type: "error"
+            })
+          );
+        });
     }
   }
   const onSubmitCallBack = (proceed) => {
-    validateFields(proceed);
+    if (currentStep === 0 && selectUserApproach === USER_APPROACH.NEW) {
+      validateFields(proceed);
+    } else if (currentStep < maxStepsCount) {
+      typeof proceed === "function" && proceed();
+    } else {
+      formRef.current.requestSubmit();
+    }
   };
   const handleServiceAddMore = () => {
     setCurrentStep(2);

@@ -6,12 +6,12 @@ import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import moment from "moment";
-import { TIME_FORMAT, DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG } from "@config/app-config";
 import { useNavigate } from "react-router-dom";
 import { getYearMonthDateFormat } from "@utils/date";
-import { first as _first } from "lodash";
+import { first as _first, get as _get, isEmpty } from "lodash";
 import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
-import { getFullServiceName } from "@utils/appointment";
+import { getFullServiceName, renderSlot } from "@utils/appointment";
 
 const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -20,7 +20,7 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
   //to handle navigation
   const handleClose = () => {
     onClose();
-    if (isRescheduling && successData?.length) {
+    if (isRescheduling && !isEmpty(successData)) {
       const selectedDate = getYearMonthDateFormat(_first(successData)?.startTime);
       if (selectedDate) {
         navigate(APPOINTMENT_PATH, { state: { selectedDate } });
@@ -28,8 +28,7 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
     }
   };
   const joinEventTypesWithAddons = (service) => {
-    const serviceData = { ...service, name: service.eventTypeName };
-    let serviceName = getFullServiceName(serviceData);
+    let serviceName = getFullServiceName(service);
     if (service?.addOns?.length) {
       service.addOns.forEach((eachAddon) => {
         serviceName = serviceName + ` + ${locales[language].ADD_ON} ${eachAddon.name}`;
@@ -64,32 +63,31 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
               </Box>
 
               <Box sx={AppointmentStyles().appointmentDataBox}>
-                {successData?.length ? (
+                {!isEmpty(successData) ? (
                   <Typography sx={AppointmentStyles().appointmentClientName}>
-                    {successData[0]?.clientFirstName} {successData[0]?.clientLastName}
+                    {_get(successData, "customerDetails.firstName")} {_get(successData, "customerDetails.lastName")}
                   </Typography>
                 ) : (
                   ""
                 )}
                 <Grid container sx={{ justifyContent: "center" }}>
-                  {successData?.length
-                    ? successData.map((eachResponse, index) => {
+                  {!isEmpty(successData) && successData?.services?.length
+                    ? successData.services.map((eachResponse, index) => {
                         return (
-                          <Grid item lg={12} md={12} key={eachResponse.bookigID} sx={{ padding: "0 20px" }}>
+                          <Grid item lg={12} md={12} key={eachResponse.id} sx={{ padding: "0 20px" }}>
                             <>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                                {moment(eachResponse.startTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-                                {moment(eachResponse.startTime).format(TIME_FORMAT.TIME)} -{" "}
-                                {moment(eachResponse.endTime).format(TIME_FORMAT.TIME)}
+                                {moment(eachResponse.appointmentDate).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
+                                {renderSlot(eachResponse.startTime)} - {renderSlot(eachResponse.endTime)}
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
                                 {joinEventTypesWithAddons(eachResponse)}{" "}
-                                {eachResponse.recurringDates ? `(${locales[language].RECURRING_EVENT})` : ""}
+                                {eachResponse.isReccuring ? `(${locales[language].RECURRING_EVENT})` : ""}
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                                {locales[language].PRACTITIONERS} : {eachResponse.practitionerFirstName}{" "}
+                                {locales[language].PRACTITIONERS} : {eachResponse.practitionerName}{" "}
                               </Typography>
-                              {index + 1 < successData?.length && (
+                              {index + 1 < successData.services.length && (
                                 <Divider variant="middle" light={false} sx={{ marginBottom: "20px" }} />
                               )}
                             </>
