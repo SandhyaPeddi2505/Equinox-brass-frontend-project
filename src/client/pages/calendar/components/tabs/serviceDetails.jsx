@@ -20,7 +20,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].ADD_ONS}
             </Typography>
             <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
-              {service?.addOn?.length && service?.addOn?.map((addOn) => addOn?.name)?.join(", ")}
+              {service?.addons?.length && service?.addons?.map((addOn) => addOn?.name)?.join(", ")}
             </Typography>
           </Box>
         </Grid>
@@ -30,7 +30,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].TOTAL_DURATION}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {`${service?.totalDuration ? service?.totalDuration : 0} ${TIME_FORMAT.MIN}`}
+              {`${service?.totalDuration ? Number(service?.totalDuration || 0) : 0} ${TIME_FORMAT.MIN}`}
             </Typography>
           </Box>
         </Grid>
@@ -40,7 +40,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].ADD_ONS} {locales[language].ADD_ON_DURATION}
             </Typography>
             <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
-              {service?.addOn?.length && service?.addOn ? getSumOfDuration(service?.addOn) : "0"} {TIME_FORMAT.MIN}
+              {service?.addons?.length && service?.addons ? getSumOfDuration(service?.addons) : "0"} {TIME_FORMAT.MIN}
             </Typography>
           </Box>
         </Grid>

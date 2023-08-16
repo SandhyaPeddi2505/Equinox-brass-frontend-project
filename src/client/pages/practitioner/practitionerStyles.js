@@ -79,7 +79,7 @@ export const styleData = {
   },
   profileDataLabel: {
     marginBottom: "6px",
-    fontSize: "12px",
+    fontSize: { lg: "12px", md: "10px" },
     fontWeight: "400",
     color: (theme) => theme.palette.secondary.main
   },
@@ -106,7 +106,7 @@ export const styleData = {
   avatarStyle: {
     width: "55px",
     height: "55px",
-    marginRight: "10px"
+    marginRight: { lg: "10px", md: "0" }
   },
   listStyle: {
     bgcolor: (theme) => theme.palette.background.default,

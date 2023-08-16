@@ -11,7 +11,7 @@ module.exports = {
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
     EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
     ZIP_CODE: /^[A-Za-z0-9 ]{5,10}$/,
-    NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
+    NAME: /^[A-Za-z\s'-]*$/,
     PHONE_NUMBER:
       /^(?!0)(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})|\+?1\s?\(\d{3}\)\s?\d{3}[-]\d{4}$/,
     CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g,
@@ -74,7 +74,9 @@ module.exports = {
     validLastName: "Please enter valid name.",
     selectGender: "Please select the gender.",
     notAvailable: "not available",
-    emailExist: "Entered email is already exist."
+    emailExist: "Entered email is already exist.",
+    selectReason: "Please Select the reason.",
+    phoneNumberLength: "Phone number should have exactly 10 digits"
   },
   successMessage: {
     userCreated: "User Created Successfully!",
@@ -171,8 +173,12 @@ module.exports = {
     DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
     TIME_FORMAT: "h:mm A",
     YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD",
+    DAY_DATE_FORMAT: "ddd, DD MMMM YYYY",
+    TIME_FORMAT_AM_PM: "hh:mm A",
+    TIME_24_HRS: "HH:mm",
     HOUR_MINUTE: "HH:mm",
-    HOUR_MINUTE_SECOND: "HH:mm:ss"
+    HOUR_MINUTE_SECOND: "HH:mm:ss",
+    ADD_MINUTES: "minutes"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -504,5 +510,30 @@ module.exports = {
     EMPLOYEE_NAME: "employeeName",
     SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
     TIME_SLOT_INTERVAL: 15
+  },
+  DURATIONS: {
+    0: { id: 0, duration: 24, unit: "hr", displayText: "All Day" },
+    1: { id: 1, duration: 30, unit: "min", displayText: "30 Min" },
+    2: { id: 2, duration: 60, unit: "min", displayText: "1 Hr" }
+  },
+  OTHER_MEETINGS: [
+    { id: 1, name: "Meal Break" },
+    { id: 2, name: "Team Meetings" },
+    { id: 3, name: "Personal Engagements" }
+  ],
+  GRATUITY_PERCENTAGES: [15, 18, 20],
+  DEFAULT_GRATUITY_PERCENTAGE: 20,
+  TIME_UNITS: {
+    MIN: "min",
+    M: "m",
+    SEC: "sec"
+  },
+  CALCULATION_UNITS: {
+    PERCENT: "%"
+  },
+  COUNTRY_CODES: {
+    UK: "GBP",
+    IN: "INR",
+    US: "USD"
   }
 };

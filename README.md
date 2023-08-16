@@ -87,6 +87,6 @@ The consts are exported from the file individually so you can access `PORT` & `H
 
 1. npm install (To install all node modules)
 2. To run test:
-   npm run cypress open (Cypress test runner window will be opened. There select spec.js file to run tests.)
+   npm run cypress open (Cypress test runner window will be opened. There select spec.js file to run tests)
 3. Check Coverage Report in Project Directory:
    coverage/lcov-report/index.html

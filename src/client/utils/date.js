@@ -1,8 +1,7 @@
-import map from "lodash.map";
 import { DATE_CONFIG } from "@config/app-config";
-import { isEmpty } from "lodash";
-
 import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { isEmpty } from "lodash";
+import map from "lodash.map";
 
 const moment = require("moment");
 require("moment-timezone");
@@ -67,17 +66,6 @@ export const getTimeStampFormat = (date) => {
   return givenDate.toISOString().slice(0, 19).replace("T", " ") + ".000";
 };
 
-// Function to convert local date and time to UTC using moment.js
-export function convertDateToUTC(localDateTime, timeZone = null) {
-  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
-    selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
-  }
-  return moment
-    .tz(localDateTime, DATE_CONFIG.YEAR_DATE_FORMAT, timeZone || selectedSpaLocaion?.timezone)
-    .utc()
-    .format(DATE_CONFIG.YEAR_DATE_FORMAT);
-}
-
 // Converting to local date time with and without given timezone
 export function convertToLocalTime(utcDateTime, inputFormat, timezone) {
   const options = {
@@ -104,12 +92,20 @@ export function convertToLocalTime(utcDateTime, inputFormat, timezone) {
   }
 }
 
+// Function to convert local date and time to UTC using moment.js
+export function convertDateToUTC(localDateTime, timeZone) {
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
+  }
+
+  return moment(localDateTime).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+}
+
 // Converting to UTC
 export function convertTimeToUTC(inputTime, timeZone = null) {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
-
   return moment
     .tz(inputTime, DATE_CONFIG.HOUR_MINUTE, timeZone || selectedSpaLocaion?.timezone)
     .utc()

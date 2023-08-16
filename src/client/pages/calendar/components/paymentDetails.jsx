@@ -1,17 +1,13 @@
 import React, { useState, useEffect } from "react";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import CalendarStyles from "../calendarStyleConstants";
-import AppointmentStyles from "../../appointment/AppointmentStyleConstants";
 
 import {
   Box,
-  Chip,
   Dialog,
   Paper,
-  Tab,
   Typography,
   MenuItem,
-  Tabs,
   Grid,
   Divider,
   Button,
@@ -22,7 +18,7 @@ import {
   FormControl,
   InputAdornment
 } from "@mui/material";
-import { successMessage, DATE_CONFIG, REGEX, GRATUITY } from "@config/app-config";
+import { successMessage, GRATUITY_PERCENTAGES, REGEX, GRATUITY } from "@config/app-config";
 import { useForm } from "react-hook-form";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
@@ -55,7 +51,6 @@ export default function PaymentDetails({
   const [isServicePaymentExpanded, setIsServicePaymentExpanded] = useState(false);
   const [updatedBy, setUpdatedBy] = useState("");
   const [invoiceId, setInvoiceId] = useState("");
-  const [gratuityPercentages, setGratuityPercentages] = useState([15, 18, 20]);
   const [customGratuityValue, setCustomGratuityValue] = useState("");
   const [gratuityAmount, setGratuityAmount] = useState(servicePaymentDetails?.gratuity?.gratuityAmount);
   const dispatch = useDispatch();
@@ -158,10 +153,10 @@ export default function PaymentDetails({
   };
 
   const calculateGrandTotal = () => {
-    return (
+    return getPriceFormat(
       subTotal +
-      (parseFloat(servicePaymentDetails?.tax) ? parseFloat(servicePaymentDetails?.tax) : 0) +
-      parseFloat(gratuityAmount)
+        (parseFloat(servicePaymentDetails?.tax) ? parseFloat(servicePaymentDetails?.tax) : 0) +
+        parseFloat(gratuityAmount)
     );
   };
 
@@ -509,7 +504,7 @@ export default function PaymentDetails({
             <Collapse in={isEdit} timeout="auto" unmountOnExit>
               <Grid item lg={12} md={12} sx={{ paddingTop: "10px" }}>
                 <Box sx={{ display: "flex", gap: "8px" }}>
-                  {gratuityPercentages.map((item) => {
+                  {GRATUITY_PERCENTAGES.map((item) => {
                     return (
                       <Box
                         sx={

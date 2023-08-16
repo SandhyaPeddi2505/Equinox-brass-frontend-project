@@ -32,7 +32,8 @@ const SelectPractitioner = ({
   practitionerId,
   locationId,
   setSelectedSlots,
-  defaultService
+  defaultService,
+  trainerId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -225,6 +226,7 @@ const SelectPractitioner = ({
               isFormEditMode={isFormEditMode}
               practitionerId={practitionerId}
               setSelectedSlots={setSelectedSlots}
+              trainerId={trainerId}
             />
           </Grid>
         </>

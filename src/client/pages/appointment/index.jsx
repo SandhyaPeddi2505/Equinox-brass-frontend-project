@@ -33,7 +33,30 @@ const Appointment = () => {
         setSuccessData={setSuccessData}
       />
 
-      {!isAppointmentOpen && (isPractitioner ? <StaffCalendar /> : <CalendarView />)}
+      {!isAppointmentOpen &&
+        (isPractitioner ? (
+          <StaffCalendar
+            isAppointmentOpen={isAppointmentOpen}
+            setAppointmentOpen={setAppointmentOpen}
+            isOpenSuccessPopup={isOpenSuccessPopup}
+            setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+            selectedService={selectedService}
+            setSelectedService={setSelectedService}
+            successData={successData}
+            setSuccessData={setSuccessData}
+          />
+        ) : (
+          <CalendarView
+            isAppointmentOpen={isAppointmentOpen}
+            setAppointmentOpen={setAppointmentOpen}
+            isOpenSuccessPopup={isOpenSuccessPopup}
+            setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+            selectedService={selectedService}
+            setSelectedService={setSelectedService}
+            successData={successData}
+            setSuccessData={setSuccessData}
+          />
+        ))}
     </>
   );
 };

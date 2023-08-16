@@ -18,7 +18,7 @@ import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel";
 import dialogUserImg from "@assets/images/user-img.png";
 import { getCachedUser } from "@config/msal-auth";
-import { getCapitalizedText } from "@utils/appointment";
+import { getCapitalizedText, getFullServiceName } from "@utils/appointment";
 import { getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -48,6 +48,7 @@ const AppointmentDetails = () => {
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
+  const [updateAppointmentData, setUpdateAppointmentData] = useState(null);
   const [isPaid, setIsPaid] = useState(false);
   const navigate = useNavigate();
 
@@ -67,7 +68,7 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
-          setAppointmentDetails(resp);
+          setUpdateAppointmentData(resp);
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
@@ -150,6 +151,9 @@ const AppointmentDetails = () => {
     emitter.setHeaderButtonAttr({});
   }, []);
 
+  const handleParentClose = () => {
+    setAppointmentDetails(null);
+  };
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -170,6 +174,7 @@ const AppointmentDetails = () => {
           isOpenSuccessPopup={isOpenSuccessPopup}
           setIsOpenSuccessPopup={setIsOpenSuccessPopup}
           successData={successData}
+          handleParentClose={handleParentClose}
         />
       )}
       <Box sx={CalendarStyles().backButtonContainer}>
@@ -231,7 +236,12 @@ const AppointmentDetails = () => {
                   </Tabs>
                 </Box>
                 <TabPanel value="1">
-                  <Typography sx={CalendarStyles().notesListTitle}>{customerData?.serviceDetail?.name}</Typography>
+                  <Typography sx={CalendarStyles().notesListTitle}>
+                    {getFullServiceName({
+                      parentServiceName: updateAppointmentData?.parentServiceName,
+                      name: customerData?.serviceDetail?.name
+                    })}
+                  </Typography>
                   <ServiceDetails service={customerData?.serviceDetail} selectedEvent={selectedEvent} />
                 </TabPanel>
                 <TabPanel value="2">
@@ -275,7 +285,13 @@ const AppointmentDetails = () => {
               </Button>
             )}
             {hasAccess(PERMISSIONS.RescheduleBooking, userLocations) && (
-              <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
+              <Button
+                onClick={() => {
+                  setIsOpenAppointmentDialog(true);
+                  setAppointmentDetails(updateAppointmentData);
+                }}
+                sx={DialogStyles().proceedButtons}
+              >
                 {locales[language].RESCHEDULE}
               </Button>
             )}

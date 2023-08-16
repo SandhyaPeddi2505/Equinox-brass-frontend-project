@@ -444,6 +444,7 @@ const ServiceMeta = ({
                         selectedDataIDs={
                           updatedAddOnServiceIds?.length ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
                         }
+                        alterSelectedTabIds={updatedComplementryServiceIds?.length? updatedComplementryServiceIds : serviceDetails?.complementoryEventTypeIds}
                         editable={true}
                       />
                     </TabPanel>
@@ -459,6 +460,7 @@ const ServiceMeta = ({
                             ? updatedComplementryServiceIds
                             : serviceDetails?.complementoryEventTypeIds
                         }
+                        alterSelectedTabIds={updatedAddOnServiceIds?.length ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds}
                         editable={true}
                       />
                     </TabPanel>

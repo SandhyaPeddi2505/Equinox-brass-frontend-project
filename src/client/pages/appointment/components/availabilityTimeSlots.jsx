@@ -20,7 +20,12 @@ import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 import { get, isEmpty } from "lodash";
-import { breakTimingsIntoSlots, isTimeGreaterThanOrEqual, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
+import {
+  breakTimingsIntoSlots,
+  getTotalServiceDuration,
+  isTimeGreaterThanOrEqual,
+  sortTimeSlots
+} from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
 
 function AvailabilityTimeSlots({
@@ -73,11 +78,10 @@ function AvailabilityTimeSlots({
       ) {
         setIsRecurring(true);
       } else {
-        setIsRecurring(false);
-        dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+        setIsRecurring(true);
       }
     } else {
-      setIsRecurring(false);
+      setIsRecurring(true);
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
     }
   };
@@ -107,9 +111,13 @@ function AvailabilityTimeSlots({
               sx={{
                 paddingLeft: "13px",
                 marginTop: "14px",
-                "&.MuiFormControlLabel-label": {
-                  fontSize: "14px",
-                  fontWeight: "500"
+                marginLeft: "0",
+                backgroundColor: "#F5F6FA",
+                width: "41%",
+                ".MuiFormControlLabel-label": {
+                  color: "#232429",
+                  fontSize: "13px",
+                  fontWeight: "600"
                 }
               }}
               control={
@@ -203,23 +211,14 @@ function AvailabilityTimeSlots({
                   item.employeeId,
                   selectedCriteria.serviceId
                 );
-                const selectedServiceAddOns = serviceAddOns?.length
-                  ? serviceAddOns.filter((e) => e.serviceId === selectedServiceId)
-                  : [];
-                const selectedServiceAddOnsDuration = selectedServiceAddOns?.length
-                  ? selectedServiceAddOns.reduce((sum, addOn) => sum + Number(addOn.duration), 0)
-                  : 0;
-                const serviceDuration = getServiceBasedOnId(allTabsPayload, selectedServiceId)?.duration;
-                //filtering selected employee slots to hide overlapped slots with other practitioners in different services
+                const selectedService = getServiceBasedOnId(allTabsPayload, selectedServiceId);
+                const totalDuration = getTotalServiceDuration(selectedService, serviceAddOns);
+
+                // filtering selected employee slots to hide overlapped slots with other practitioners in different services
                 const employeeSlots = selectedSlots?.length
                   ? selectedSlots.filter((e) => e.serviceId !== selectedCriteria.serviceId)
                   : [];
-                const timeSpans = breakTimingsIntoSlots(
-                  eachSlot,
-                  Number(serviceDuration + selectedServiceAddOnsDuration) || 30,
-                  employeeSlots,
-                  item.employeeId
-                );
+                const timeSpans = breakTimingsIntoSlots(eachSlot, totalDuration, employeeSlots, item.employeeId);
                 if (timeSpans?.length) {
                   timeSpans.forEach((eachItem) => {
                     const slot = {
@@ -229,8 +228,8 @@ function AvailabilityTimeSlots({
                       employeeId: item.employeeId,
                       serviceId: selectedServiceId
                     };
-                    /*pushing into the stack only if it is selectedslot for that service or
-                     slot which is not overlapping with selected slot with same practitioner*/
+                    /* pushing into the stack only if it is selectedslot for that service or
+                     slot which is not overlapping with selected slot with same practitioner */
                     if (
                       (isSlotSelected(slot, selectedSlots) || isUniquePractitionerTimeSlot(slot, selectedSlots)) &&
                       isTimeGreaterThanOrEqual(selectedDate, slot?.startTime)
