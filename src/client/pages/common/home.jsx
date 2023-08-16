@@ -432,26 +432,68 @@ const Home = () => {
                 </Typography>
               </Typography>
             </Box>
-            <Box sx={{ flexGrow: 1, margin: "0 18px" }}>
-              <BorderLinearProgressGreen variant="determinate" value={80} />
+            <Box sx={{ display: "flex", justifyContent: "space-around", marginBottom: "8px" }}>
+              <Typography sx={{ color: "#747474", fontSize: "12px", fontWeight: "400" }}>Bodywork</Typography>
+              <BorderLinearProgressGreen
+                variant="determinate"
+                value={80}
+                sx={{ width: "158px", margin: "6px 8px 12px 8px" }}
+              />
+              <Typography sx={{ color: "rgba(116,116,116,0.70)", fontSize: "12px", fontWeight: "400" }}>121</Typography>
             </Box>
-            <Box sx={{ flexGrow: 1, margin: "0 18px" }}>
-              <BorderLinearProgressGreen variant="determinate" value={50} />
+            <Box sx={{ display: "flex", justifyContent: "space-around", marginBottom: "8px" }}>
+              <Typography sx={{ color: "#747474", fontSize: "12px", fontWeight: "400" }}>Prenatal Massage</Typography>
+              <BorderLinearProgressGreen
+                variant="determinate"
+                value={50}
+                sx={{ width: "158px", margin: "6px 8px 12px 8px" }}
+              />
+              <Typography sx={{ color: "rgba(116,116,116,0.70)", fontSize: "12px", fontWeight: "400" }}>80</Typography>
             </Box>
-            <Box sx={{ flexGrow: 1, margin: "0 18px" }}>
-              <BorderLinearProgressYellow variant="determinate" value={24} />
+            <Box sx={{ display: "flex", justifyContent: "space-around", marginBottom: "8px" }}>
+              <Typography sx={{ color: "#747474", fontSize: "12px", fontWeight: "400" }}>HydraFacial</Typography>
+              <BorderLinearProgressYellow
+                variant="determinate"
+                value={24}
+                sx={{ width: "158px", margin: "6px 8px 12px 8px" }}
+              />
+              <Typography sx={{ color: "rgba(116,116,116,0.70)", fontSize: "12px", fontWeight: "400" }}>25</Typography>
             </Box>
-            <Box sx={{ flexGrow: 1, margin: "0 18px" }}>
-              <BorderLinearProgressYellow variant="determinate" value={45} />
+            <Box sx={{ display: "flex", justifyContent: "space-around", marginBottom: "8px" }}>
+              <Typography sx={{ color: "#747474", fontSize: "12px", fontWeight: "400" }}>HydraFacial Dex.</Typography>
+              <BorderLinearProgressYellow
+                variant="determinate"
+                value={45}
+                sx={{ width: "158px", margin: "6px 8px 12px 8px" }}
+              />
+              <Typography sx={{ color: "rgba(116,116,116,0.70)", fontSize: "12px", fontWeight: "400" }}>10</Typography>
             </Box>
-            <Box sx={{ flexGrow: 1, margin: "0 18px" }}>
-              <BorderLinearProgressPink variant="determinate" value={4} />
+            <Box sx={{ display: "flex", justifyContent: "space-around", marginBottom: "8px" }}>
+              <Typography sx={{ color: "#747474", fontSize: "12px", fontWeight: "400" }}>Refresh Facial</Typography>
+              <BorderLinearProgressPink
+                variant="determinate"
+                value={4}
+                sx={{ width: "158px", margin: "6px 8px 12px 8px" }}
+              />
+              <Typography sx={{ color: "rgba(116,116,116,0.70)", fontSize: "12px", fontWeight: "400" }}>4</Typography>
             </Box>
-            <Box sx={{ flexGrow: 1, margin: "0 18px" }}>
-              <BorderLinearProgressPink variant="determinate" value={14} />
+            <Box sx={{ display: "flex", justifyContent: "space-around", marginBottom: "8px" }}>
+              <Typography sx={{ color: "#747474", fontSize: "12px", fontWeight: "400" }}>Renew Facial</Typography>
+              <BorderLinearProgressPink
+                variant="determinate"
+                value={14}
+                sx={{ width: "158px", margin: "6px 8px 12px 8px" }}
+              />
+              <Typography sx={{ color: "rgba(116,116,116,0.70)", fontSize: "12px", fontWeight: "400" }}>4</Typography>
             </Box>
-            <Box sx={{ flexGrow: 1, margin: "0 18px" }}>
-              <BorderLinearProgressPink variant="determinate" value={7} />
+            <Box sx={{ display: "flex", justifyContent: "space-around", marginBottom: "8px" }}>
+              <Typography sx={{ color: "#747474", fontSize: "12px", fontWeight: "400" }}>AHA/BHA Peel</Typography>
+              <BorderLinearProgressPink
+                variant="determinate"
+                value={7}
+                sx={{ width: "158px", margin: "6px 8px 12px 8px" }}
+              />
+              <Typography sx={{ color: "rgba(116,116,116,0.70)", fontSize: "12px", fontWeight: "400" }}>4</Typography>
             </Box>
           </Paper>
         </Grid>
