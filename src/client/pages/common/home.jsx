@@ -137,7 +137,7 @@ const Home = () => {
                   backgroundImage: `url(${bookingImage})`,
                   backgroundRepeat: "no-repeat",
                   textAlign: "center",
-                  padding: "26px",
+                  padding: "8px 26px",
                   minHeight: "182px",
                   width: "161px"
                 }}
@@ -146,15 +146,13 @@ const Home = () => {
                   src={bookingIcon}
                   alt="dashboard-icon"
                   style={{
-                    backgroundColor: "#56D8B7",
-                    padding: "16px",
-                    borderRadius: "50%",
-                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)"
+                    height: "88px",
+                    width: "88px"
                   }}
                 />
                 <Typography
                   sx={{ color: "#232429", fontSize: "24px", fontWeight: "700", lineHeight: "1" }}
-                  pt={1}
+                  pt={0}
                   pb={2}
                 >
                   90
@@ -169,7 +167,7 @@ const Home = () => {
                   backgroundImage: `url(${waitlistImage})`,
                   backgroundRepeat: "no-repeat",
                   textAlign: "center",
-                  padding: "26px",
+                  padding: "8px 26px",
                   width: "161px",
                   minHeight: "182px"
                 }}
@@ -178,15 +176,13 @@ const Home = () => {
                   src={waitlistIcon}
                   alt="dashboard-icon"
                   style={{
-                    backgroundColor: "#A590EE",
-                    padding: "16px",
-                    borderRadius: "50%",
-                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)"
+                    height: "88px",
+                    width: "88px"
                   }}
                 />
                 <Typography
                   sx={{ color: "#232429", fontSize: "24px", fontWeight: "700", lineHeight: "1" }}
-                  pt={1}
+                  pt={0}
                   pb={2}
                 >
                   10
@@ -201,7 +197,7 @@ const Home = () => {
                   backgroundImage: `url(${cancelImage})`,
                   backgroundRepeat: "no-repeat",
                   textAlign: "center",
-                  padding: "26px 10px",
+                  padding: "8px 10px",
                   minHeight: "182px",
                   width: "161px"
                 }}
@@ -210,15 +206,13 @@ const Home = () => {
                   src={cancelIcon}
                   alt="dashboard-icon"
                   style={{
-                    backgroundColor: "#FFBF45",
-                    padding: "16px",
-                    borderRadius: "50%",
-                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)"
+                    height: "88px",
+                    width: "88px"
                   }}
                 />
                 <Typography
                   sx={{ color: "#232429", fontSize: "24px", fontWeight: "700", lineHeight: "1" }}
-                  pt={1}
+                  pt={0}
                   pb={2}
                 >
                   05
@@ -235,7 +229,7 @@ const Home = () => {
                   backgroundImage: `url(${noImage})`,
                   backgroundRepeat: "no-repeat",
                   textAlign: "center",
-                  padding: "26px",
+                  padding: "8px 26px",
                   minHeight: "182px",
                   width: "161px"
                 }}
@@ -244,15 +238,13 @@ const Home = () => {
                   src={noIcon}
                   alt="dashboard-icon"
                   style={{
-                    backgroundColor: "#DF4970",
-                    padding: "16px",
-                    borderRadius: "50%",
-                    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)"
+                    height: "88px",
+                    width: "88px"
                   }}
                 />
                 <Typography
                   sx={{ color: "#232429", fontSize: "24px", fontWeight: "700", lineHeight: "1" }}
-                  pt={1}
+                  pt={0}
                   pb={2}
                 >
                   03

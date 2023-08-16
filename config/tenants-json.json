@@ -14,7 +14,8 @@
       }
     },
     "typography": {
-      "fontFamily": "Poppins, sans-serif"
+      "fontFamily": "Poppins, sans-serif",
+      "fontFamilyInter": "Inter, sans-serif"
     },
     "translationSupport": false,
     "logo": {
