@@ -78,7 +78,6 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
     dispatch(cancelEvent(payload))
       .unwrap()
       .then((resp) => {
-        // setResponse(resp);
         setAppointmentSuccess(true);
         onClose();
       });
