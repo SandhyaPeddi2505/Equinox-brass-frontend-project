@@ -466,8 +466,11 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/practitioner/timeslotdetails`;
   },
   createAppointment: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events`;
   },
+  // createAppointment: () => {
+  //   return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
+  // },
   fetchAddonsByServices: () => {
     return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`;
   },
@@ -480,9 +483,12 @@ export const APPOINTMENTS = {
   fetchServicesByLocationAndTrainer: (locationId, trainerId) => {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}/?employeeId=${trainerId}`;
   },
-  updateAppointment: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/rescheduleEvent`;
+  updateAppointment: (appointmentId) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}/reschedule`;
   }
+  // updateAppointment: () => {
+  //   return `${API_BASE_ENDPOINT}event-manager-service/events/rescheduleEvent`;
+  // }
 };
 
 export const User = {};
