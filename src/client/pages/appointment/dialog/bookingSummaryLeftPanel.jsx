@@ -36,7 +36,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
               </Typography>
               <Typography sx={AppointmentStyles().summarySubTitle}>
                 {" "}
-                {locales[language].MEMBER_ID} -{customerDetails?.clientId || ""}
+                {locales[language].MEMBER_ID} -{customerDetails?.externalId || ""}
               </Typography>
             </Box>
           </Box>

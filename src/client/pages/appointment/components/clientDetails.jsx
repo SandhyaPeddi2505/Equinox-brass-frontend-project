@@ -41,7 +41,7 @@ const ClientDetails = ({ detailsData }) => {
               <Typography sx={AppointmentStyles().userHeaderContent}>
                 <img src={memberIdIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
                 {locales[language].MEMBER_ID} -{" "}
-                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.clientId}</span>
+                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.externalId}</span>
               </Typography>
               <Typography sx={AppointmentStyles().userHeaderContent}>
                 {renderMemberStatus(detailsData?.membershipStatus)}
