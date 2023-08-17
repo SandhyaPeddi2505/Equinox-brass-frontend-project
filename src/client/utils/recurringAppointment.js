@@ -16,7 +16,7 @@ import { first as _first } from "lodash";
 
 export const daysCheckBoxes = [
   {
-    id: 1,
+    id: 7,
     name: dayOfWeek.SUNDAY,
     icon: sicon,
     iconChecked: siconselected,
@@ -24,7 +24,7 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 2,
+    id: 1,
     name: dayOfWeek.MONDAY,
     icon: micon,
     iconChecked: miconselected,
@@ -32,7 +32,7 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 3,
+    id: 2,
     name: dayOfWeek.TUESDAY,
     icon: ticon,
     iconChecked: ticonselected,
@@ -40,7 +40,7 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 4,
+    id: 3,
     name: dayOfWeek.WEDNESDAY,
     icon: wicon,
     iconChecked: wiconselected,
@@ -48,7 +48,7 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 5,
+    id: 4,
     name: dayOfWeek.THRUSDAY,
     icon: ticon,
     iconChecked: ticonselected,
@@ -56,7 +56,7 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 6,
+    id: 5,
     name: dayOfWeek.FRIDAY,
     icon: ficon,
     iconChecked: ficonselected,
@@ -64,7 +64,7 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 7,
+    id: 6,
     name: dayOfWeek.SATURDAY,
     icon: sicon,
     iconChecked: siconselected,
@@ -175,6 +175,13 @@ export const getNumberOfAppointments = (recurringData) => {
 
   return totalAppointments;
 };
+const getAppointmentRecurrenceValue = (values) => {
+  // recurrence week values
+  // actual consideration in entire app : appointment payload consideration
+  //monday as 1 : //sunday as 1
+  const reccurenceValues = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 1 };
+  return values.map((item) => reccurenceValues[item]);
+};
 export const getRecurringTypeData = (recurringData) => {
   let recurrenceType = {
     instances: 0,
@@ -187,10 +194,10 @@ export const getRecurringTypeData = (recurringData) => {
     recurrenceType.type = RECURRING_TYPES_V2.DAILY;
   } else if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
     recurrenceType.type = RECURRING_TYPES_V2.WEEKLY;
-    recurrenceType.values = recurringTypeSelections.week;
+    recurrenceType.values = getAppointmentRecurrenceValue(recurringTypeSelections.week);
   } else if (recurringTypeSelections?.day_of_month) {
     recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
-    recurrenceType.values = [recurringTypeSelections?.date_of_month?.day];
+    recurrenceType.values = getAppointmentRecurrenceValue[recurringTypeSelections?.date_of_month?.day];
     recurrenceType.weekIndex = [recurringTypeSelections?.date_of_month?.week];
   } else if (recurringTypeSelections?.date_of_month) {
     recurrenceType.type = RECURRING_TYPES_V2.DATE_OF_MONTH;
@@ -207,10 +214,6 @@ function formDateWithSameMonthAndYear(givenDateValue, date) {
   const newDate = new Date(year, month, givenDateValue);
 
   return newDate;
-}
-function getWeekdayIndex(weekdayName) {
-  const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  return weekdays.indexOf(weekdayName);
 }
 export function getWeekdayOrderInMonth(inputDate) {
   const date = new Date(inputDate);
@@ -231,7 +234,7 @@ function getDateFromWeekOrderAndWeekday(inputDate, weekOrder, weekday) {
   const date = new Date(inputDate);
   const [year, month] = [date.getFullYear(), date.getMonth()];
   const firstDayOfMonth = new Date(year, month, 1);
-  const dayOfWeek = firstDayOfMonth.getDay();
+  const dayOfWeek = (firstDayOfMonth.getDay() + 6) % 7;
   const daysToAdd = weekday - dayOfWeek + (weekOrder - 1) * 7;
 
   const targetDate = new Date(year, month, 1 + daysToAdd);
@@ -271,7 +274,7 @@ export const getRecurringStartDate = (recurringData) => {
       return getDateFromWeekOrderAndWeekday(
         startDate,
         recurringTypeSelections?.day_of_month?.week,
-        recurringTypeSelections?.day_of_month?.day - 1
+        recurringTypeSelections?.day_of_month?.day
       );
     }
   }

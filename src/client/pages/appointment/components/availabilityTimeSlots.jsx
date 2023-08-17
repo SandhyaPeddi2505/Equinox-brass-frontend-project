@@ -14,7 +14,7 @@ import {
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
-import { getDayNameFromDate, isDateInRange } from "@utils/date";
+import { getDayNameFromDate, isDateInRange, getYearMonthDateFormat } from "@utils/date";
 import moment from "moment";
 import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -196,9 +196,10 @@ function AvailabilityTimeSlots({
           item.avalabilities.forEach((availabilityData) => {
             sortTimeSlots(availabilityData.timeSlots).forEach((eachSlot) => {
               const selectedDay = getDayNameFromDate(selectedDate).toUpperCase();
-              const startDate = new Date(availabilityData.activeFromDate);
-              const endDate = new Date(availabilityData.activeEndDate);
-              const currentDate = new Date(selectedDate);
+              const startDate = getYearMonthDateFormat(availabilityData.activeFromDate);
+              const endDate = getYearMonthDateFormat(availabilityData.activeEndDate);
+              const currentDate = getYearMonthDateFormat(selectedDate);
+
               if (
                 eachSlot.startTime &&
                 eachSlot.endTime &&
