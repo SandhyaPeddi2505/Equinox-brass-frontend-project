@@ -56,6 +56,7 @@ const NewAppointmentDialog = ({
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [hookFormName, setHookFormName] = useState("");
   const [isClientDetails, setIsClientDetails] = useState(null);
+  const [externalId, setExternalId] = useState(null);
   let defaultLocation = null;
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
@@ -129,7 +130,9 @@ const NewAppointmentDialog = ({
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails:
-          selectUserApproach === USER_APPROACH.NEW ? { ...data, clientId: customerId } : selectedCustomer,
+          selectUserApproach === USER_APPROACH.NEW
+            ? { ...data, externalId: externalId, clientId: customerId }
+            : { ...selectedCustomer, clientId: customerId },
         appointmentDate: selectedDate,
         clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
       });
@@ -381,42 +384,54 @@ const NewAppointmentDialog = ({
     }
   ];
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
-
+  const createNewClient = (payload, proceed) => {
+    dispatch(addNewClient(payload))
+      .unwrap()
+      .then((resp) => {
+        setCustomerId(resp?.data?.clientId);
+        setExternalId(resp?.data?.externalId);
+        typeof proceed === "function" && proceed();
+      })
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
+  };
   async function validateFields(proceed) {
     const fieldsToBeValidated = ["firstName", "lastName", "email", "phone"];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
       const { firstName, lastName, email, phone } = getValues();
       const createdBy = getCachedUser()?.username;
-      dispatch(
-        addNewClient({
+      createNewClient(
+        {
           firstName,
           lastName,
           phoneNo: phone,
           email,
           createdBy,
           defaultLocation: defaultLocation?.locationName
-        })
-      )
-        .unwrap()
-        .then((resp) => {
-          setCustomerId(resp?.data?.externalId);
-          typeof proceed === "function" && proceed();
-        })
-        .catch((err) => {
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: err?.message,
-              type: "error"
-            })
-          );
-        });
+        },
+        proceed
+      );
     }
   }
   const onSubmitCallBack = (proceed) => {
-    if (currentStep === 0 && selectUserApproach === USER_APPROACH.NEW) {
-      validateFields(proceed);
+    if (currentStep === 0) {
+      if (selectUserApproach === USER_APPROACH.NEW) {
+        validateFields(proceed);
+      } else {
+        const { firstName, lastName, email, phoneNo } = selectedCustomer;
+        createNewClient(
+          { firstName, lastName, email, phoneNo, createdBy, defaultLocation: defaultLocation?.locationName },
+          proceed
+        );
+      }
     } else if (currentStep < maxStepsCount) {
       typeof proceed === "function" && proceed();
     } else {
