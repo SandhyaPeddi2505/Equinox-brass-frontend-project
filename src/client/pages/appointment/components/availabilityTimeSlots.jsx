@@ -27,6 +27,7 @@ import {
   sortTimeSlots
 } from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
+import { convertTimeToUTC } from "@utils/date";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -71,14 +72,15 @@ function AvailabilityTimeSlots({
   const matchSlot = () => {
     if (get(filteredMultiRecurringPayload[0], "employeeId", null) === selectedSlotEmpID) {
       if (
-        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start ===
+        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start)===
           get(filteredMultiRecurringPayload[0].timeSlot, "start", null) &&
-        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end ===
+          convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end) ===
           get(filteredMultiRecurringPayload[0].timeSlot, "end", null)
       ) {
         setIsRecurring(true);
       } else {
-        setIsRecurring(true);
+        setIsRecurring(false);
+        dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
       }
     } else {
       setIsRecurring(true);
