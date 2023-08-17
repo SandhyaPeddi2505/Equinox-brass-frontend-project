@@ -20,7 +20,6 @@ import { uniqBy as _uniqBy, isEmpty } from "lodash";
 import { createUser, deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
-
 import DeleteBlueAction from "@assets/images/svg/delete-icon-user.svg";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -35,11 +34,12 @@ import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { successMessage } from "@config/app-config";
+import { successMessage,constants } from "@config/app-config";
 import { triggerLogout, getCachedUser } from "@config/msal-auth";
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
+const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation))?.locationId;
 
 const filterRoles = (assignedRoles, allRoles) => {
   const filteredList = [];
@@ -421,7 +421,7 @@ const userLocations2 = (props) => {
             response && locationDropUpdate(res); 
           });
           props.handleClose();
-          dispatch(getUsers());
+          dispatch(getUsers(selectedSpaLocation))
           getUsersList(true);
           dispatch(
             showSnackBar({
@@ -434,7 +434,7 @@ const userLocations2 = (props) => {
         .catch((err) => {
           setIsLoading(false);
           props.handleClose();
-          dispatch(getUsers());
+          dispatch(getUsers(selectedSpaLocation))
           getUsersList(true);
           dispatch(
             showSnackBar({
@@ -455,7 +455,7 @@ const userLocations2 = (props) => {
           setIsLoading(false);
           props.handleClose();
           getUsersList(true);
-          dispatch(getUsers());
+          dispatch(getUsers(selectedSpaLocation))
           dispatch(
             showSnackBar({
               open: true,
@@ -468,7 +468,7 @@ const userLocations2 = (props) => {
         .catch((err) => {
           setIsLoading(false);
           props.handleClose();
-          dispatch(getUsers());
+          dispatch(getUsers(selectedSpaLocation))
           getUsersList(true);
           dispatch(
             showSnackBar({

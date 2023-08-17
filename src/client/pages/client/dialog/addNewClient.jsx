@@ -11,7 +11,8 @@ import {
   TextField,
   Typography,
   Autocomplete,
-  ListItem
+  ListItem,
+  CircularProgress,
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, genders } from "@config/app-config";
@@ -62,6 +63,7 @@ const AddNewClient = (props) => {
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
   const [findYear, setYear] = useState(false);
   const theme = useTheme();
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
@@ -164,6 +166,7 @@ const AddNewClient = (props) => {
 
   const onSubmit = (data) => {
     setaddClicked(true);
+    setLoading(true)
     const createdBy = getCachedUser().username;
     const AddNewClientObj = {
       firstName: data.first_name,
@@ -177,7 +180,7 @@ const AddNewClient = (props) => {
       defaultLocation: location,
       birthDate: data.birthDate,
       addressLine1: data.Address,
-      city:data.city,
+      city: data.city,
       countryId,
       stateId,
       zip: data.Zip,
@@ -189,8 +192,10 @@ const AddNewClient = (props) => {
       .unwrap()
       .then((resp) => {
         setOpenSuccessDialog(true);
+        setLoading(false)
       })
       .catch((err) => {
+        setLoading(false)
         dispatch(
           closeSnackBar({
             open: true,
@@ -613,14 +618,27 @@ const AddNewClient = (props) => {
                     </Grid>
 
                     <Grid item lg={6} md={6} sx={{ textAlign: "end", marginTop: "18px" }}>
-                      <Button
-                        type="submit"
-                        variant="contained"
-                        onClick={() => setaddClicked(true)}
-                        sx={CommonStyleConstants().saveChangesButton}
-                      >
-                        Add New Client
-                      </Button>
+                      {loading ? (
+                        <>
+                          <Button
+                            variant="contained"
+                            sx={CommonStyleConstants().saveChangesButton}
+                          >
+                            {locales[language].ADD_NEW_CLIENT}
+                            <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                          </Button>
+                        </>
+                      ) : (
+                        <Button
+                          type="submit"
+                          variant="contained"
+                          onClick={() => setaddClicked(true)}
+                          sx={CommonStyleConstants().saveChangesButton}
+                        >
+                          {locales[language].ADD_NEW_CLIENT}
+                        </Button>
+                      )}
+
                     </Grid>
                   </Grid>
                 </Box>

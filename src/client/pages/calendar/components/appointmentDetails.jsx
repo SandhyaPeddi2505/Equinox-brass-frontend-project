@@ -19,7 +19,7 @@ import TabPanel from "@mui/lab/TabPanel";
 import dialogUserImg from "@assets/images/user-img.png";
 import { getCachedUser } from "@config/msal-auth";
 import { getCapitalizedText, getFullServiceName } from "@utils/appointment";
-import { getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
+import { getEventDetails, updateCheckIn, getCancelReasons } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
@@ -50,6 +50,7 @@ const AppointmentDetails = () => {
   const [appointmentDetails, setAppointmentDetails] = useState(null);
   const [updateAppointmentData, setUpdateAppointmentData] = useState(null);
   const [isPaid, setIsPaid] = useState(false);
+  const [cancellationReasons, setCancellationReasons] = useState([]);
   const navigate = useNavigate();
 
   let userLocations = [];
@@ -58,6 +59,16 @@ const AppointmentDetails = () => {
     userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
   }
 
+  
+  // Get Cancellation Reasons
+  useEffect(() => {
+    dispatch(getCancelReasons())
+      .unwrap()
+      .then((res) => {
+        setCancellationReasons(res?.data);
+      })
+      .catch(() => {});
+  }, []);
   const fetchEventDetails = () => {
     setLoading(true);
     const params = {
@@ -190,6 +201,7 @@ const AppointmentDetails = () => {
         onClose={() => setAppointmentCancel(false)}
         setAppointmentSuccess={setAppointmentSuccess}
         customerData={selectedEvent}
+        cancellationReasons={cancellationReasons}
       />
       <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
       <Grid container spacing={4}>
