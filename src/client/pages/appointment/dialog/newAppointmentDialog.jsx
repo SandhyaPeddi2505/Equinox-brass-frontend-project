@@ -426,6 +426,7 @@ const NewAppointmentDialog = ({
       if (selectUserApproach === USER_APPROACH.NEW) {
         validateFields(proceed);
       } else {
+        const createdBy = getCachedUser()?.username;
         const { firstName, lastName, email, phoneNo } = selectedCustomer;
         createNewClient(
           { firstName, lastName, email, phoneNo, createdBy, defaultLocation: defaultLocation?.locationName },
