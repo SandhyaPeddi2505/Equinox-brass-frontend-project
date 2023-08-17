@@ -348,32 +348,6 @@ const details = (props) => {
             />
           </Grid>
           <Grid item lg={4} md={4}>
-            {/* <Controller
-              name="license"
-              control={control}
-              rules={{
-                required: errorMessage.Required
-              }}
-              defaultValue=""
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  label={locales[language].LICENCE}
-                  variant="outlined"
-                  fullWidth
-                  margin="dense"
-                  size="medium"
-                  width="100%"
-                  error={!!errors.license}
-                  helperText={errors.license ? errors.license.message : null}
-                  inputProps={{
-                    style: {
-                      height: "12px"
-                    }
-                  }}
-                />
-              )}
-            /> */}
             <Controller
               name="license"
               control={control}
