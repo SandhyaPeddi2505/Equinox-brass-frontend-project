@@ -9,14 +9,14 @@ import miconselected from "@assets/images/svg/miconselected.svg";
 import wiconselected from "@assets/images/svg/wiconselected.svg";
 import ticonselected from "@assets/images/svg/ticonselected.svg";
 import ficonselected from "@assets/images/svg/ficonselected.svg";
-import { dayOfWeek, constants, week } from "@config/app-config";
+import { dayOfWeek, constants, week, RECURRING_TYPES, RECURRING_TYPES_V2 } from "@config/app-config";
 import { locales } from "@translations";
-import { RECURRING_TYPES, RECURRING_TYPES_V2 } from "@config/app-config";
-import { convertDateToUTC } from "./date";
+import { convertDateToUTC, getDayNameFromDate } from "./date";
+import { first as _first } from "lodash";
 
 export const daysCheckBoxes = [
   {
-    id: 7,
+    id: 1,
     name: dayOfWeek.SUNDAY,
     icon: sicon,
     iconChecked: siconselected,
@@ -24,15 +24,15 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 1,
+    id: 2,
     name: dayOfWeek.MONDAY,
     icon: micon,
     iconChecked: miconselected,
     readOnly: false,
-    isChecked: true
+    isChecked: false
   },
   {
-    id: 2,
+    id: 3,
     name: dayOfWeek.TUESDAY,
     icon: ticon,
     iconChecked: ticonselected,
@@ -40,7 +40,7 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 3,
+    id: 4,
     name: dayOfWeek.WEDNESDAY,
     icon: wicon,
     iconChecked: wiconselected,
@@ -48,7 +48,7 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 4,
+    id: 5,
     name: dayOfWeek.THRUSDAY,
     icon: ticon,
     iconChecked: ticonselected,
@@ -56,7 +56,7 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 5,
+    id: 6,
     name: dayOfWeek.FRIDAY,
     icon: ficon,
     iconChecked: ficonselected,
@@ -64,7 +64,7 @@ export const daysCheckBoxes = [
     isChecked: false
   },
   {
-    id: 6,
+    id: 7,
     name: dayOfWeek.SATURDAY,
     icon: sicon,
     iconChecked: siconselected,
@@ -187,7 +187,7 @@ export const getRecurringTypeData = (recurringData) => {
     recurrenceType.type = RECURRING_TYPES_V2.DAILY;
   } else if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
     recurrenceType.type = RECURRING_TYPES_V2.WEEKLY;
-    recurrenceType.values = [recurringData.week];
+    recurrenceType.values = recurringTypeSelections.week;
   } else if (recurringTypeSelections?.day_of_month) {
     recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
     recurrenceType.values = [recurringTypeSelections?.date_of_month?.day];
@@ -197,4 +197,83 @@ export const getRecurringTypeData = (recurringData) => {
     recurrenceType.values = [recurringTypeSelections?.date_of_month];
   }
   return recurrenceType;
+};
+
+function formDateWithSameMonthAndYear(givenDateValue, date) {
+  const currentDate = new Date(date);
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+
+  const newDate = new Date(year, month, givenDateValue);
+
+  return newDate;
+}
+function getWeekdayIndex(weekdayName) {
+  const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  return weekdays.indexOf(weekdayName);
+}
+export function getWeekdayOrderInMonth(inputDate) {
+  const date = new Date(inputDate);
+  let occurrence = 0;
+  let firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+  while (firstDayOfMonth.getDate() !== date.getDate()) {
+    firstDayOfMonth.setDate(firstDayOfMonth.getDate() + 1);
+  }
+  let currentDate = new Date(firstDayOfMonth);
+
+  while (currentDate.getMonth() === date.getMonth()) {
+    occurrence++;
+    currentDate.setDate(currentDate.getDate() - 7);
+  }
+  return occurrence;
+}
+function getDateFromWeekOrderAndWeekday(inputDate, weekOrder, weekday) {
+  const date = new Date(inputDate);
+  const [year, month] = [date.getFullYear(), date.getMonth()];
+  const firstDayOfMonth = new Date(year, month, 1);
+  const dayOfWeek = firstDayOfMonth.getDay();
+  const daysToAdd = weekday - dayOfWeek + (weekOrder - 1) * 7;
+
+  const targetDate = new Date(year, month, 1 + daysToAdd);
+
+  if (targetDate.getMonth() !== month) {
+    targetDate.setDate(targetDate.getDate() - 7);
+  }
+
+  return targetDate;
+}
+export const getRecurringStartDate = (recurringData) => {
+  let startDate = recurringData.start;
+  const recurringTypeSelections = recurringData?.recurring_type_selections;
+
+  if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
+    const weekData = [...recurringTypeSelections.week];
+    weekData.sort((a, b) => a - b);
+
+    const selectedDay = getDayNameFromDate(startDate);
+    let selectedDayId = daysCheckBoxes.find((e) => e.name.toLowerCase() === selectedDay.toLowerCase())?.id;
+    while (selectedDayId !== _first(weekData) && !weekData.includes(selectedDayId)) {
+      const currentDate = new Date(startDate);
+      const nextDay = new Date(startDate);
+      nextDay.setDate(currentDate.getDate() + 1);
+      startDate = nextDay;
+      if (selectedDayId >= 7) {
+        selectedDayId = 1;
+      } else {
+        selectedDayId++;
+      }
+    }
+    return startDate;
+  } else if (recurringData.recurring_type === RECURRING_TYPES.MONTH) {
+    if (recurringTypeSelections?.date_of_month) {
+      return formDateWithSameMonthAndYear(recurringTypeSelections?.date_of_month, recurringData.start);
+    } else if (recurringTypeSelections?.day_of_month) {
+      return getDateFromWeekOrderAndWeekday(
+        startDate,
+        recurringTypeSelections?.day_of_month?.week,
+        recurringTypeSelections?.day_of_month?.day - 1
+      );
+    }
+  }
+  return startDate;
 };
