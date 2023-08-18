@@ -425,10 +425,7 @@ const NewAppointmentDialog = ({
       if (selectUserApproach === USER_APPROACH.NEW) {
         validateFields(proceed);
       } else {
-        const firstName = selectedCustomer?.firstName || detailsData?.firstName;
-        const lastName = selectedCustomer?.lastName || detailsData?.lastName;
-        const email = selectedCustomer?.email || detailsData?.email;
-        const phoneNo = selectedCustomer?.phoneNo || detailsData?.phoneNo;
+        const { firstName, lastName, email, phoneNo } = detailsData;
         createNewClient(
           { firstName, lastName, email, phoneNo, createdBy, defaultLocation: defaultLocation?.locationName },
           proceed
