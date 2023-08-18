@@ -120,7 +120,6 @@ const NewAppointmentDialog = ({
   useEffect(() => {
     clearErrors();
   }, [currentStep]);
-
   useEffect(() => {
     setIsShowAddAppointmentLine(Boolean(externalId));
   }, [externalId]);
@@ -153,6 +152,7 @@ const NewAppointmentDialog = ({
     setIsClientDetails(false);
     setIsShowAddAppointmentLine(false);
     setCustomerId(null);
+    setExternalId(null);
     setSelectedCustomer(null);
     setCustomers([]);
     setSelectUserApproach(false);

@@ -178,7 +178,7 @@ const BookingSummaryDialog = ({
           successDataServices.push({
             name: service.name,
             appointmentDate: startDate,
-            isRecurring: Boolean(recurringData),
+            isReccuring: Boolean(recurringData),
             startTime: service.timeSlots?.start,
             endTime: service.timeSlots?.end,
             addOns: service.addOns?.length
