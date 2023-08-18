@@ -36,7 +36,6 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.userId;
   const [staffName, setStaffName] = useState("");
-  const [cancelReason, setCancelReason] = useState("");
   // handling penalty
   const targetDate = customerData?.start; // date props
   const { language } = globalReducer;
@@ -170,15 +169,11 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                       rules={{
                         required: errorMessage.Required
                       }}
-                      onChange={(e) => {
-                        setCancelReason(e.target.value);
-                      }}
                       render={({ field, fieldState: { error } }) => (
                         <>
                           <FormControl fullWidth>
                             <InputLabel id="demo-simple-select-label">{locales[language].CANCEL_REASON}</InputLabel>
                             <Select
-                              value={cancelReason}
                               label="{locales[language].CANCEL_REASON}"
                               fullWidth
                               {...field}
@@ -205,21 +200,17 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                     rules={{
                       required: errorMessage.Required
                     }}
-                    onChange={(e) => {
-                      setCancelReason(e.target.value);
-                    }}
                     render={({ field, fieldState: { error } }) => (
                       <>
                         <Box>
                           <FormControl fullWidth>
                             <InputLabel id="demo-simple-select-label">{locales[language].CANCEL_REASON}</InputLabel>
                             <Select
-                              value={cancelReason}
                               label="{locales[language].CANCEL_REASON}"
-                              onChange={(e) => {
-                                setCancelReason(e.target.value);
-                              }}
                               fullWidth
+                              error={error}
+                              helperText={error ? error.message : null}
+                              {...field}
                               defaultValue={_first(greaterThan24Reasons)}
                             >
                               {greaterThan24Reasons?.map((option, key) => {
