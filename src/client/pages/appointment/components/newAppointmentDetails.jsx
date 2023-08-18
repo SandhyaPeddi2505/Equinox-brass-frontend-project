@@ -37,7 +37,6 @@ const NewAppointmentDetails = ({ externalId }) => {
     locales[language].TOTAL_AMOUNT,
     locales[language].STATUS
   ];
-  console.log(externalId);
   const isFirstRun = useRef(true);
   useEffect(() => {
     if (isFirstRun.current) {

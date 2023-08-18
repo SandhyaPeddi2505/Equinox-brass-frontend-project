@@ -14,6 +14,7 @@ import { DATE_CONFIG } from "@config/app-config";
 import { first as _first, takeRight as _takeRight } from "lodash";
 import { renderMemberStatus } from "@utils/calender";
 import { renderCardIcon } from "@utils/client";
+import ClientStyles from "../../client/ClientStyleConstants";
 
 const ClientDetails = ({ detailsData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -25,31 +26,29 @@ const ClientDetails = ({ detailsData }) => {
 
   return (
     <>
-      <Box sx={AppointmentStyles().userHeaderBoxContent}>
-        <Box>
+      <div style={{ marginTop: "10px" }}>
+        <Box sx={ClientStyles().userHeaderBoxContent}>
           <img
             src={detailsData?.profileImage || dialogUserImg}
             alt="logo-icon"
-            style={AppointmentStyles().profileImageStyle}
+            style={ClientStyles().profileImageStyle}
           />
-        </Box>
-        <Box>
-          <Typography sx={AppointmentStyles().profileTypography}>
-            {detailsData?.firstName} {detailsData?.lastName}
+          <Typography sx={ClientStyles().profileTypography}>
+            {`${detailsData?.firstName} ${detailsData?.lastName}`}
             <br />
-            <Box sx={{ display: "flex", mt: 0.5 }}>
-              <Typography sx={AppointmentStyles().userHeaderContent}>
-                <img src={memberIdIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
-                {locales[language].MEMBER_ID} -{" "}
-                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.externalId}</span>
+            <Box sx={{ display: "flex", mt: 1 }}>
+              <Typography sx={ClientStyles().userHeaderContent}>
+                {locales[language].CLIENT_ID} -{" "}
+                <span style={{ color: "rgba(35, 36, 41, 1)", marginRight: 15 }}>{detailsData?.externalId}</span>
               </Typography>
-              <Typography sx={AppointmentStyles().userHeaderContent}>
+
+              <Typography sx={ClientStyles().userHeaderContent}>
                 {renderMemberStatus(detailsData?.membershipStatus)}
               </Typography>
             </Box>
           </Typography>
         </Box>
-      </Box>
+      </div>
       <Divider sx={AppointmentStyles().dividerStyle} />
       <Grid container spacing={2} mb={3}>
         <Grid item lg={2} md={2}>
