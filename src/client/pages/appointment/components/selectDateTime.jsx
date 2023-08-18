@@ -12,7 +12,7 @@ import { DATE_CONFIG } from "@config/app-config";
 import DateCalendarNotes from "./dateCalendarNotes";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
-import { getYearMonthDateFormat } from "@utils/date";
+import { convertDateToUTC } from "@utils/date";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
 import moment from "moment";
@@ -40,6 +40,7 @@ const SelectDateTime = ({
   const [availabilities, setAvailabilities] = useState([]);
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
   const locationId = selectedStates?.location?.id;
+  const timeZone = selectedStates?.location?.timeZone;
   // selecting only services which are having practitioners
   useEffect(() => {
     const serviceGroups = [];
@@ -134,7 +135,7 @@ const SelectDateTime = ({
 
   useEffect(() => {
     if (!isEmpty(availabilitiesPayload)) {
-      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getYearMonthDateFormat(selectedDate) });
+      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: convertDateToUTC(selectedDate, timeZone) });
     }
   }, [availabilitiesPayload, selectedDate]);
 
@@ -224,13 +225,14 @@ const SelectDateTime = ({
                 setAllTabsPayload={setAllTabsPayload}
                 allTabsPayload={allTabsPayload}
                 serviceAddOns={serviceAddOns}
+                timeZone={timeZone}
               />
             </div>
           </Grid>
           <Grid item lg={4} sx={{ marginTop: "20px" }}>
             <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
               <DateCalendarNotes
-                locationId={selectedStates?.location?.id}
+                locationId={locationId}
                 employeeId={
                   selectedSlots?.length &&
                   selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId

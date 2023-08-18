@@ -154,7 +154,7 @@ export const SAMPLE_CRUD = {
 
 export const USERS = {
   usersList: (data) => {
-     return `${API_BASE_ENDPOINT}user-access-service/v1/users/1?locationId=${data}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/1?locationId=${data}`;
   },
   createUsers: () => {
     return `${API_BASE_ENDPOINT}user-access-service/v1/users/user`;
@@ -481,7 +481,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;
   },
   fetchServicesByLocationAndTrainer: (locationId, trainerId) => {
-    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}/?employeeId=${trainerId}`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}?employeeId=${trainerId}`;
   },
   updateAppointment: (appointmentId) => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}/reschedule`;

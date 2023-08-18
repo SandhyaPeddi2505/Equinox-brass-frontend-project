@@ -266,15 +266,15 @@ export const getRecurringStartDate = (recurringData) => {
         selectedDayId++;
       }
     }
-    return startDate;
   } else if (recurringData.recurring_type === RECURRING_TYPES.MONTH) {
-    if (recurringTypeSelections?.date_of_month) {
-      return formDateWithSameMonthAndYear(recurringTypeSelections?.date_of_month, recurringData.start);
-    } else if (recurringTypeSelections?.day_of_month) {
-      return getDateFromWeekOrderAndWeekday(
+    const monthData = recurringTypeSelections?.month;
+    if (monthData?.date_of_month) {
+      startDate = formDateWithSameMonthAndYear(monthData.date_of_month, recurringData.start);
+    } else if (monthData?.day_of_month) {
+      startDate = getDateFromWeekOrderAndWeekday(
         startDate,
-        recurringTypeSelections?.day_of_month?.week,
-        recurringTypeSelections?.day_of_month?.day
+        monthData?.day_of_month?.week,
+        monthData?.day_of_month?.day - 1
       );
     }
   }
