@@ -525,7 +525,6 @@ const UpdateAppointmentDialog = ({
               currentStepInParent={currentStep}
               submitButtonText={locales[language].BOOKING_SUMMARY}
             /> */}
-            <h1>Hello</h1>
             <RescheduleAppointment
               control={control}
               setSelectedGender={setSelectedGender}
@@ -538,6 +537,7 @@ const UpdateAppointmentDialog = ({
               setSelectedPractitionerId={setSelectedPractitionerId}
               locationId={selectedStates?.location?.id}
               setSelectedSlots={setSelectedSlots}
+              appointmentDetails={appointmentDetails}
             />
             <button type="submit">Reschedule</button>
           </form>

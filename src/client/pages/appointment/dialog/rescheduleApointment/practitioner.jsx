@@ -9,16 +9,29 @@ import AppointmentStyles from "../../AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
 import { showSnackBar } from "@redux/slices/global";
 
-const Practitioner = ({ control, setSelectedGender, selectedGender, locationId }) => {
+const Practitioner = ({
+  control,
+  setSelectedGender,
+  selectedGender,
+  locationId,
+  appointmentDetails,
+  practitioner,
+  setPractitioner,
+  practitionerData,
+  setPractitionerData,
+  isLoading,
+  setIsLoading,
+  disableRadio,
+  setDisableRadio
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-  const [practitioner, setPractitioner] = useState([]);
-  const [practitionerData, setPractitionerData] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
+  const initialServiceId = appointmentDetails?.customer?.serviceDetail?.id;
+
   //   const locationId = 3339;
-  const serviceId = 995; // 309
+  const serviceId = initialServiceId; // 995
 
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
@@ -55,7 +68,7 @@ const Practitioner = ({ control, setSelectedGender, selectedGender, locationId }
       setPractitioner(data?.practitioners || []);
     }
   }, [serviceId, practitionerData]);
-
+  console.log(practitioner, "practitioner");
   useEffect(() => {
     if (practitioner.length) {
       const male = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
@@ -99,7 +112,8 @@ const Practitioner = ({ control, setSelectedGender, selectedGender, locationId }
     lastName: ""
   };
 
-  const handleRadioChange = (pId) => {
+  const handleRadioChange = (pId, data) => {
+    // const selectedPractitioner = data?.find((item) => item.id === parseInt(pId));
     setSelectedGender(pId);
   };
 
@@ -127,13 +141,14 @@ const Practitioner = ({ control, setSelectedGender, selectedGender, locationId }
             defaultValue="Any"
             name="radio-buttons-group"
             value={selectedGender}
-            onChange={(e) => handleRadioChange(e.target.value)}
+            onChange={(e) => handleRadioChange(e.target.value, data)}
           >
             {!isEmpty(data) &&
               data.map((item) => {
                 return (
                   <>
                     <FormControlLabel
+                      disabled={disableRadio}
                       key={item.id}
                       value={item.id}
                       control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
@@ -162,8 +177,10 @@ const Practitioner = ({ control, setSelectedGender, selectedGender, locationId }
             // checked={anyPractitioner.includes(serviceId)}
             onChange={(e) => {
               if (e.target.checked) {
+                setDisableRadio(true);
                 // setAnyPractitioner((prev) => [...prev, service.id]);
               } else {
+                setDisableRadio(false);
                 // const updateArr = anyPractitioner.filter((item) => item !== serviceId);
                 // setAnyPractitioner(updateArr);
               }
