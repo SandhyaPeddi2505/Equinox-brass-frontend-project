@@ -14,7 +14,7 @@ import {
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
-import { getDayNameFromDate, isDateInRange } from "@utils/date";
+import { getDayNameFromDate, isDateInRange, getYearMonthDateFormat } from "@utils/date";
 import moment from "moment";
 import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -27,6 +27,7 @@ import {
   sortTimeSlots
 } from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
+import { convertTimeToUTC } from "@utils/date";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -37,7 +38,8 @@ function AvailabilityTimeSlots({
   selectedCriteria,
   setSelectedSlots,
   selectedStates,
-  serviceAddOns
+  serviceAddOns,
+  timeZone
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -71,14 +73,15 @@ function AvailabilityTimeSlots({
   const matchSlot = () => {
     if (get(filteredMultiRecurringPayload[0], "employeeId", null) === selectedSlotEmpID) {
       if (
-        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start ===
+        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start) ===
           get(filteredMultiRecurringPayload[0].timeSlot, "start", null) &&
-        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end ===
+        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end) ===
           get(filteredMultiRecurringPayload[0].timeSlot, "end", null)
       ) {
         setIsRecurring(true);
       } else {
-        setIsRecurring(true);
+        setIsRecurring(false);
+        dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
       }
     } else {
       setIsRecurring(true);
@@ -144,6 +147,7 @@ function AvailabilityTimeSlots({
             selecteSerId={selectedCriteria?.serviceId}
             selectedSlots={selectedSlots}
             selectedSlotEmpID={selectedSlotEmpID}
+            timeZone={timeZone}
           />
         ) : (
           isRecurring &&
@@ -157,6 +161,7 @@ function AvailabilityTimeSlots({
               selecteSerId={selectedCriteria?.serviceId}
               selectedSlots={selectedSlots}
               selectedSlotEmpID={selectedSlotEmpID}
+              timeZone={timeZone}
             />
           )
         )}
@@ -196,9 +201,10 @@ function AvailabilityTimeSlots({
           item.avalabilities.forEach((availabilityData) => {
             sortTimeSlots(availabilityData.timeSlots).forEach((eachSlot) => {
               const selectedDay = getDayNameFromDate(selectedDate).toUpperCase();
-              const startDate = new Date(availabilityData.activeFromDate);
-              const endDate = new Date(availabilityData.activeEndDate);
-              const currentDate = new Date(selectedDate);
+              const startDate = getYearMonthDateFormat(availabilityData.activeFromDate);
+              const endDate = getYearMonthDateFormat(availabilityData.activeEndDate);
+              const currentDate = getYearMonthDateFormat(selectedDate);
+
               if (
                 eachSlot.startTime &&
                 eachSlot.endTime &&

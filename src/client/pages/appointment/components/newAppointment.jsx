@@ -18,12 +18,12 @@ const NewAppointment = ({
   control,
   watch,
   handleClose,
-  customerId,
+  externalId,
   customers,
   errors,
   getValues,
   register,
-  setCustomerId,
+  setExternalId,
   setCustomers,
   selectedCustomer,
   setSelectedCustomer,
@@ -60,7 +60,7 @@ const NewAppointment = ({
             const modifiedData = resp.data.filteredClient.map((item) => {
               return {
                 ...item,
-                value: item.clientId,
+                value: item.externalId,
                 name: `${item.firstName} ${item.lastName}`
               };
             });
@@ -110,7 +110,7 @@ const NewAppointment = ({
                 setSelectUserApproach(USER_APPROACH.EXISTING);
                 setIsShowBackButton(true);
                 setSelectedCustomer(value);
-                setCustomerId(value.clientId);
+                setExternalId(value.externalId);
                 setSelectedStates({});
                 setPreferredLocationName(null);
               }
@@ -121,12 +121,12 @@ const NewAppointment = ({
             getSuggestions={getSuggestions}
             value={selectedCustomer}
             options={customers}
-            optionId={"clientId"}
+            optionId={"externalId"}
             optionLabel={"name"}
             noOptionsText={locales[language].NOCOUSTOMER}
           />
           {selectUserApproach === USER_APPROACH.EXISTING ? (
-            <NewAppointmentDetails customerId={customerId} />
+            <NewAppointmentDetails externalId={externalId} />
           ) : (
             !selectUserApproach && (
               <>

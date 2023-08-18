@@ -146,7 +146,7 @@ const Client = (props) => {
                       <Typography sx={ClientStyles().userHeaderContent}>
                         {locales[language].CLIENT_ID} -{" "}
                         <span style={{ color: "rgba(35, 36, 41, 1)", marginRight: 15 }}>
-                          {personalDetails?.clientId}
+                          {personalDetails?.externalId}
                         </span>
                       </Typography>
 

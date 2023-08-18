@@ -1,10 +1,9 @@
 import { Box, Button, Dialog, DialogContent, Grid, Paper, TextareaAutosize, Typography } from "@mui/material";
-import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import { convertDateToUTC, convertTimeToUTC } from "@utils/date";
+import { convertDateToUTC } from "@utils/date";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import { calculateServiceDuration } from "@utils/calender";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
@@ -13,8 +12,7 @@ import { Close } from "@mui/icons-material";
 import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import PaymentDetails from "./paymentDetails";
 import { createAppointment, updateAppointment } from "@redux/slices/appointmentSlice";
-import { getCachedUser } from "@config/msal-auth";
-import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
+import { getNumberOfAppointments, getRecurringTypeData, getRecurringStartDate } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { encryptData } from "@utils/common";
@@ -36,8 +34,9 @@ const BookingSummaryDialog = ({
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const { appointmentDate, customerDetails, location, appointmentDetails, clientCardsList } = bookingSummaryData;
-  const createdBy = getCachedUser()?.username;
   const [isLoading, setIsLoading] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");
@@ -150,7 +149,7 @@ const BookingSummaryDialog = ({
           const recurringData = serviceRecurring?.recurring;
           const addons = service.addOns?.length ? service.addOns.map((eachItem) => eachItem.id) : [];
           const startDate = recurringData
-            ? convertDateToUTC(recurringData.start, true)
+            ? convertDateToUTC(getRecurringStartDate(recurringData), true)
             : convertDateToUTC(appointmentDate, true);
           const eventDetails = {
             eventTypeId: serviceId,
