@@ -14,7 +14,7 @@ import { REDUX_KEYS } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 
-const NewAppointmentDetails = ({ customerId }) => {
+const NewAppointmentDetails = ({ externalId }) => {
   const dispatch = useDispatch();
   const [activeTab, setActiveTab] = useState("1");
 
@@ -23,6 +23,7 @@ const NewAppointmentDetails = ({ customerId }) => {
   };
   const globalReducer = useSelector((state) => state.globalReducer);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+  const addNewClientLoading = useSelector((state) => state.addNewClientReducer?.addClientListing?.loading);
   const detailsDataLoading = useSelector((state) => state.clientDetails?.loading);
   const appointmentHistoryLoading = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]?.loading);
   const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data.data;
@@ -36,25 +37,27 @@ const NewAppointmentDetails = ({ customerId }) => {
     locales[language].TOTAL_AMOUNT,
     locales[language].STATUS
   ];
-
+  console.log(externalId);
   const isFirstRun = useRef(true);
   useEffect(() => {
     if (isFirstRun.current) {
       isFirstRun.current = false;
       return;
     }
-    if (customerId) {
-      dispatch(getClientDetails(customerId));
-      dispatch(appointmentHistoryList(customerId));
-      dispatch(getServicePackageGroups(customerId));
+    if (externalId) {
+      dispatch(getClientDetails(externalId));
+      dispatch(appointmentHistoryList(externalId));
+      dispatch(getServicePackageGroups(externalId));
     }
-  }, [customerId]);
+  }, [externalId]);
 
   return (
     <>
       <>
-        {detailsDataLoading || appointmentHistoryLoading || servicePackagesDataLoading ? (
-          <Backdrop open={detailsDataLoading || appointmentHistoryLoading || servicePackagesDataLoading} />
+        {detailsDataLoading || appointmentHistoryLoading || servicePackagesDataLoading || addNewClientLoading ? (
+          <Backdrop
+            open={detailsDataLoading || appointmentHistoryLoading || servicePackagesDataLoading || addNewClientLoading}
+          />
         ) : (
           <Box sx={AppointmentStyles().newAppointmentDetailsWrapper}>
             <ClientDetails detailsData={detailsData} />
