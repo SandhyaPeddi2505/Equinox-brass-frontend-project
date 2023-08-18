@@ -12,7 +12,6 @@ import { Close } from "@mui/icons-material";
 import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import PaymentDetails from "./paymentDetails";
 import { createAppointment, updateAppointment } from "@redux/slices/appointmentSlice";
-import { getCachedUser } from "@config/msal-auth";
 import { getNumberOfAppointments, getRecurringTypeData, getRecurringStartDate } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -35,8 +34,9 @@ const BookingSummaryDialog = ({
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const { appointmentDate, customerDetails, location, appointmentDetails, clientCardsList } = bookingSummaryData;
-  const createdBy = getCachedUser()?.username;
   const [isLoading, setIsLoading] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");

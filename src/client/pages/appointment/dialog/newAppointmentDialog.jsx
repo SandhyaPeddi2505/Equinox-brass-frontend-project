@@ -28,7 +28,6 @@ import {
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { closeSnackBar } from "@redux/slices/global";
-import { getCachedUser } from "@config/msal-auth";
 import { decryptBase64ToJSONArray } from "@utils/common";
 
 const NewAppointmentDialog = ({
@@ -61,6 +60,8 @@ const NewAppointmentDialog = ({
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   /* -----location tab utils----- */
   const [preferredLocationName, setPreferredLocationName] = useState(null);
 
@@ -96,7 +97,6 @@ const NewAppointmentDialog = ({
     reset,
     formState: { errors },
     getValues,
-    setValue,
     watch,
     trigger,
     clearErrors
@@ -106,7 +106,7 @@ const NewAppointmentDialog = ({
     }
   });
   useEffect(() => {
-    if (!isEmpty(detailsData) && detailsData?.clientId) {
+    if (!isEmpty(detailsData)) {
       setIsClientDetails(true);
     } else {
       setIsClientDetails(false);
@@ -122,8 +122,8 @@ const NewAppointmentDialog = ({
   }, [currentStep]);
 
   useEffect(() => {
-    setIsShowAddAppointmentLine(Boolean(customerId));
-  }, [customerId]);
+    setIsShowAddAppointmentLine(Boolean(externalId));
+  }, [externalId]);
 
   const onSubmit = (data) => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
@@ -252,9 +252,9 @@ const NewAppointmentDialog = ({
           handleClose={handleCloseDialog}
           watch={watch}
           register={register}
-          customerId={customerId}
+          externalId={externalId}
           setIsShowAddAppointmentLine={setIsShowAddAppointmentLine}
-          setCustomerId={setCustomerId}
+          setExternalId={setExternalId}
           setIsShowBackButton={setIsShowBackButton}
           selectUserApproach={selectUserApproach}
           setSelectUserApproach={setSelectUserApproach}
@@ -407,7 +407,6 @@ const NewAppointmentDialog = ({
     const result = await trigger(fieldsToBeValidated);
     if (result) {
       const { firstName, lastName, email, phone } = getValues();
-      const createdBy = getCachedUser()?.username;
       createNewClient(
         {
           firstName,
@@ -426,8 +425,10 @@ const NewAppointmentDialog = ({
       if (selectUserApproach === USER_APPROACH.NEW) {
         validateFields(proceed);
       } else {
-        const createdBy = getCachedUser()?.username;
-        const { firstName, lastName, email, phoneNo } = selectedCustomer;
+        const firstName = selectedCustomer?.firstName || detailsData?.firstName;
+        const lastName = selectedCustomer?.lastName || detailsData?.lastName;
+        const email = selectedCustomer?.email || detailsData?.email;
+        const phoneNo = selectedCustomer?.phoneNo || detailsData?.phoneNo;
         createNewClient(
           { firstName, lastName, email, phoneNo, createdBy, defaultLocation: defaultLocation?.locationName },
           proceed
