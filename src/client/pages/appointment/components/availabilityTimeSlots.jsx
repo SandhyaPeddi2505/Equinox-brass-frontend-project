@@ -38,7 +38,8 @@ function AvailabilityTimeSlots({
   selectedCriteria,
   setSelectedSlots,
   selectedStates,
-  serviceAddOns
+  serviceAddOns,
+  timeZone
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -72,9 +73,9 @@ function AvailabilityTimeSlots({
   const matchSlot = () => {
     if (get(filteredMultiRecurringPayload[0], "employeeId", null) === selectedSlotEmpID) {
       if (
-        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start)===
+        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start) ===
           get(filteredMultiRecurringPayload[0].timeSlot, "start", null) &&
-          convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end) ===
+        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end) ===
           get(filteredMultiRecurringPayload[0].timeSlot, "end", null)
       ) {
         setIsRecurring(true);
@@ -146,6 +147,7 @@ function AvailabilityTimeSlots({
             selecteSerId={selectedCriteria?.serviceId}
             selectedSlots={selectedSlots}
             selectedSlotEmpID={selectedSlotEmpID}
+            timeZone={timeZone}
           />
         ) : (
           isRecurring &&
@@ -159,6 +161,7 @@ function AvailabilityTimeSlots({
               selecteSerId={selectedCriteria?.serviceId}
               selectedSlots={selectedSlots}
               selectedSlotEmpID={selectedSlotEmpID}
+              timeZone={timeZone}
             />
           )
         )}
