@@ -15,7 +15,7 @@ import {
   setMultiRecurringPayload,
   popMultiRecurringPayload
 } from "@redux/slices/appointmentSlice";
-import { convertTimeToUTC, getDayNameFromDate } from "@utils/date";
+import { convertTimeToUTC, convertDateToUTC, getDayNameFromDate } from "@utils/date";
 import {
   Box,
   Checkbox,
@@ -46,7 +46,8 @@ const RecurringAppointment = ({
   timesSlot,
   selectedDate,
   selectedStates,
-  selectedSlotEmpID
+  selectedSlotEmpID,
+  timeZone
 }) => {
   const dataDisplay = selectedSlots.filter((e) => e.serviceId === selecteSerId);
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -340,12 +341,15 @@ const RecurringAppointment = ({
       employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
       locationId: selectedStates.location.id,
       timeSlot: {
-        start: convertTimeToUTC(timesSlot?.length ? timesSlot?.startTime : _first(dataDisplay)?.timeData.start),
-        end: convertTimeToUTC(timesSlot?.length ? timesSlot?.endTime : _first(dataDisplay)?.timeData.end)
+        start: convertTimeToUTC(
+          timesSlot?.length ? timesSlot?.startTime : _first(dataDisplay)?.timeData.start,
+          timeZone
+        ),
+        end: convertTimeToUTC(timesSlot?.length ? timesSlot?.endTime : _first(dataDisplay)?.timeData.end, timeZone)
       },
       recurring: {
-        start: moment(startDate).format(DATE_CONFIG.YEAR_FORMAT),
-        end: moment(endDate).format(DATE_CONFIG.YEAR_FORMAT),
+        start: convertDateToUTC(startDate, timeZone),
+        end: convertDateToUTC(endDate, timeZone),
         recurring_frequency: customInterval,
         recurring_type: repeatInterval,
         recurring_type_selections: {}
