@@ -36,6 +36,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.userId;
   const [staffName, setStaffName] = useState("");
+  const [cancelReason, setCancelReason] = useState("");
   // handling penalty
   const targetDate = customerData?.start; // date props
   const { language } = globalReducer;
@@ -160,73 +161,50 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                   <br />
                   <br />
                 </Box>
-                {/* Check for whether an appointment is scheduled for lessthan 24hours or not */}
-                {isLessThan24 ? (
-                  <Box>
-                    <Controller
-                      name="cancelReason"
-                      control={control}
-                      rules={{
-                        required: errorMessage.Required
-                      }}
-                      render={({ field, fieldState: { error } }) => (
-                        <>
-                          <FormControl fullWidth>
-                            <InputLabel id="demo-simple-select-label">{locales[language].CANCEL_REASON}</InputLabel>
-                            <Select
-                              label="{locales[language].CANCEL_REASON}"
-                              fullWidth
-                              {...field}
-                              error={error}
-                              helperText={error ? error.message : null}
-                            >
-                              {lessThan24Reasons?.map((option, key) => {
-                                return (
-                                  <MenuItem key={key} value={option}>
-                                    {option?.reasonDescription}
-                                  </MenuItem>
-                                );
-                              })}
-                            </Select>
-                          </FormControl>
-                        </>
-                      )}
-                    />
-                  </Box>
-                ) : (
+                <Box>
                   <Controller
                     name="cancelReason"
                     control={control}
                     rules={{
                       required: errorMessage.Required
                     }}
+                    onChange={(e) => {
+                      setCancelReason(e.target.value);
+                    }}
                     render={({ field, fieldState: { error } }) => (
                       <>
-                        <Box>
-                          <FormControl fullWidth>
-                            <InputLabel id="demo-simple-select-label">{locales[language].CANCEL_REASON}</InputLabel>
-                            <Select
-                              label="{locales[language].CANCEL_REASON}"
-                              fullWidth
-                              error={error}
-                              helperText={error ? error.message : null}
-                              {...field}
-                              defaultValue={_first(greaterThan24Reasons)}
-                            >
-                              {greaterThan24Reasons?.map((option, key) => {
-                                return (
-                                  <MenuItem key={key} value={option}>
-                                    {option?.reasonDescription}
-                                  </MenuItem>
-                                );
-                              })}
-                            </Select>
-                          </FormControl>
-                        </Box>
+                        <FormControl fullWidth>
+                          <InputLabel id="demo-simple-select-label">{locales[language].CANCEL_REASON}</InputLabel>
+                          <Select
+                            value={cancelReason}
+                            label="{locales[language].CANCEL_REASON}"
+                            fullWidth
+                            {...field}
+                            error={error}
+                            helperText={error ? error.message : null}
+                          >
+                            <MenuItem>{locales[language].SELECT_REASON}</MenuItem>
+                            {isLessThan24
+                              ? lessThan24Reasons?.map((option, key) => {
+                                  return (
+                                    <MenuItem key={key} value={option}>
+                                      {option?.reasonDescription}
+                                    </MenuItem>
+                                  );
+                                })
+                              : greaterThan24Reasons?.map((option, key) => {
+                                  return (
+                                    <MenuItem key={key} value={option}>
+                                      {option?.reasonDescription}
+                                    </MenuItem>
+                                  );
+                                })}
+                          </Select>
+                        </FormControl>
                       </>
                     )}
                   />
-                )}
+                </Box>
                 <Controller
                   name="notes"
                   control={control}
