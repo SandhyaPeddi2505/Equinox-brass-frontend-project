@@ -59,7 +59,6 @@ const AppointmentDetails = () => {
     userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
   }
 
-  
   // Get Cancellation Reasons
   useEffect(() => {
     dispatch(getCancelReasons())
@@ -218,7 +217,7 @@ const AppointmentDetails = () => {
                     <Box sx={CalendarStyles().customerIdContainer}>
                       <Typography sx={CalendarStyles().userHeaderContent}>
                         {locales[language].CLIENT_ID}
-                        <span style={CalendarStyles().customerIdText}> - {customerData?.customerId}</span>
+                        <span style={CalendarStyles().customerIdText}> - {customerData?.externalId}</span>
                       </Typography>
 
                       <Typography sx={CalendarStyles().userHeaderContent}>
