@@ -171,7 +171,7 @@ const Client = (props) => {
                     <Profile />
                   </TabPanel>
                   <TabPanel value="2">
-                    <ClientPreferences currentClientId={detailsData?.clientId} setIsLoading={setIsLoading} />
+                    <ClientPreferences currentClientId={detailsData?.externalId} setIsLoading={setIsLoading} />
                   </TabPanel>
                   <TabPanel value="3">
                     <ClientHistory setIsLoading={setIsLoading} />
