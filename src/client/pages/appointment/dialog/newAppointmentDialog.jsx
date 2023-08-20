@@ -1,22 +1,9 @@
 import "../index.scss";
-import React, { useRef, useEffect, useState } from "react";
-import { Dialog } from "@mui/material";
-import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
-import SelectAddons from "@pages/appointment/components/selectAddons";
-import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
-import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
-import SelectPractitioner from "@pages/appointment/components/selectPractitioner";
-import SelectServices from "@pages/appointment/components/selectServices";
-import Stepper from "@pages/appointment/stepper";
-import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
-import get from "lodash.get";
-import { useForm } from "react-hook-form";
-import { locales } from "@translations";
-import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
-import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
-import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
-import { useDispatch, useSelector } from "react-redux";
+
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH } from "@config/app-config";
+import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
+import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
 import {
   getAddonNames,
   getCustomerName,
@@ -25,10 +12,25 @@ import {
   getServicesNames,
   hasPractitionerData
 } from "@utils/appointmentTabs";
+import { useDispatch, useSelector } from "react-redux";
+
 import AppointmentStyles from "../AppointmentStyleConstants";
+import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
+import { Dialog } from "@mui/material";
+import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
+import SelectAddons from "@pages/appointment/components/selectAddons";
+import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
+import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
+import SelectPractitioner from "@pages/appointment/components/selectPractitioner";
+import SelectServices from "@pages/appointment/components/selectServices";
+import Stepper from "@pages/appointment/stepper";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { closeSnackBar } from "@redux/slices/global";
 import { decryptBase64ToJSONArray } from "@utils/common";
+import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
+import get from "lodash.get";
+import { locales } from "@translations";
+import { useForm } from "react-hook-form";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -406,7 +408,7 @@ const NewAppointmentDialog = ({
     const fieldsToBeValidated = ["firstName", "lastName", "email", "phone"];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
-      const { firstName, lastName, email, phone } = getValues();
+      const { firstName, lastName, email, phone, membershipStatus } = getValues();
       createNewClient(
         {
           firstName,
@@ -425,7 +427,7 @@ const NewAppointmentDialog = ({
       if (selectUserApproach === USER_APPROACH.NEW) {
         validateFields(proceed);
       } else {
-        const { firstName, lastName, email, phoneNo, externalId } = detailsData;
+        const { firstName, lastName, email, phoneNo, externalId, membershipStatus } = detailsData;
         createNewClient(
           {
             firstName,
@@ -433,6 +435,7 @@ const NewAppointmentDialog = ({
             email,
             phoneNo,
             createdBy,
+            membershipStatus,
             defaultLocation: defaultLocation?.locationName,
             externalId
           },
