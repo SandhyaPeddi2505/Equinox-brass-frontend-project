@@ -504,5 +504,6 @@
   "STAFF_NAME": "Staff Name",
   "CANCEL_REASON": "Cancellation Reason",
   "RESCHEDULE_APPOINTMENT": "Reschedule Appointment",
-  "LAST_PRACTITIONER": "Last practitioner"
+  "LAST_PRACTITIONER": "Last practitioner",
+  "SELECT_REASON": "Select Reason"
 }
