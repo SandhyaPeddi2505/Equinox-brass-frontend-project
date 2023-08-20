@@ -171,8 +171,10 @@ const ClientTable = (props) => {
   const navigate = useNavigate();
 
   const searchValue = (event) => {
-    setsearchedValue(event.target.value);
-    setController({ ...controller, page: 0 });
+    if (event?.target?.value?.length > 2) {
+      setsearchedValue(event.target.value);
+      setController({ ...controller, page: 0 });
+    }
   };
 
   const handlePageChange = (event, newPage) => {
