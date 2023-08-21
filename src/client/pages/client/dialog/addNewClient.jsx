@@ -12,7 +12,7 @@ import {
   Typography,
   Autocomplete,
   ListItem,
-  CircularProgress,
+  CircularProgress
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, genders } from "@config/app-config";
@@ -34,6 +34,7 @@ import { locales } from "@translations";
 import moment from "moment/moment";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
+import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
 
 const AddNewClient = (props) => {
   const {
@@ -163,10 +164,11 @@ const AddNewClient = (props) => {
 
   const items = JSON.parse(localStorage.getItem("app_meta"));
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+  const defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
 
   const onSubmit = (data) => {
     setaddClicked(true);
-    setLoading(true)
+    setLoading(true);
     const createdBy = getCachedUser().username;
     const AddNewClientObj = {
       firstName: data.first_name,
@@ -177,7 +179,7 @@ const AddNewClient = (props) => {
       location,
       phoneNo: data.phone,
       alternatePhone: data.alternatePhone,
-      defaultLocation: location,
+      defaultLocation: defaultLocation?.locationName,
       birthDate: data.birthDate,
       addressLine1: data.Address,
       city: data.city,
@@ -192,10 +194,10 @@ const AddNewClient = (props) => {
       .unwrap()
       .then((resp) => {
         setOpenSuccessDialog(true);
-        setLoading(false)
+        setLoading(false);
       })
       .catch((err) => {
-        setLoading(false)
+        setLoading(false);
         dispatch(
           closeSnackBar({
             open: true,
@@ -296,40 +298,18 @@ const AddNewClient = (props) => {
                       <Controller
                         name="default_location"
                         control={control}
+                        defaultValue=""
                         render={({ field }) => (
-                          <Autocomplete
-                            {...field}
-                            id="default location"
-                            clearIcon={""}
-                            options={locations || []}
-                            sx={ClientStyles().dropdownInputStyle}
-                            ListboxProps={{
-                              style: {
-                                backgroundColor: "#fff",
-                                paddingTop: "12px",
-                                "&:hover": {
-                                  backgroundColor: "transparent"
-                                }
-                              }
-                            }}
-                            getOptionLabel={(option) => option?.name}
-                            renderInput={(params) => (
-                              <TextField {...params} label={locales[language].DEFAULT_LOCATION} />
-                            )}
-                            onChange={(value) => {
-                              handleLocationChange(value);
-                            }}
-                            renderOption={(props, option) => (
-                              <ListItem {...props} key={option?.id} sx={CommonStyleConstants().selectListItem}>
-                                {option?.name}
-                              </ListItem>
-                            )}
+                          <TextField
+                            value={defaultLocation?.locationName}
+                            disabled
+                            label={locales[language].DEFAULT_LOCATION}
+                            variant="outlined"
+                            fullWidth
+                            sx={ClientStyles().dialogTextField}
                           />
                         )}
                       />
-                      <Box sx={ClientStyles().errorMessage}>
-                        {!location && addClicked ? locales[language].DEFAULTlOCATION : ""}
-                      </Box>
                     </Grid>
                     <Grid item lg={3} md={3}>
                       <Controller
@@ -616,10 +596,7 @@ const AddNewClient = (props) => {
                     <Grid item lg={6} md={6} sx={{ textAlign: "end", marginTop: "18px" }}>
                       {loading ? (
                         <>
-                          <Button
-                            variant="contained"
-                            sx={CommonStyleConstants().saveChangesButton}
-                          >
+                          <Button variant="contained" sx={CommonStyleConstants().saveChangesButton}>
                             {locales[language].ADD_NEW_CLIENT}
                             <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
                           </Button>
@@ -634,7 +611,6 @@ const AddNewClient = (props) => {
                           {locales[language].ADD_NEW_CLIENT}
                         </Button>
                       )}
-
                     </Grid>
                   </Grid>
                 </Box>
