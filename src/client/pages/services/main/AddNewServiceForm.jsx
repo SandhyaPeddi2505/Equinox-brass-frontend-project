@@ -38,13 +38,15 @@ const AddNewServiceForm = ({
   showSwitchBtn,
   setSubServiceGroupCheckbox,
   setGroupId,
-  subServiceGroupCheckbox
+  subServiceGroupCheckbox,
+  selectedGroupId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const handleChange = (event) => {
     setGroupId(event.target.value);
   };
+
   return (
     <>
       <Box>
@@ -106,7 +108,7 @@ const AddNewServiceForm = ({
                   <Select
                     disabled={subServiceGroupCheckbox}
                     labelId="serviceGroupId-helper-label"
-                    value={groupId}
+                    value={groupId === 0 ? selectedGroupId : groupId}
                     label={locales[language].SERVICE_GROUP}
                     onChange={(value) => {
                       onChange(value);
