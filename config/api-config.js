@@ -482,7 +482,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;
   },
   fetchServicesByLocationAndTrainer: (locationId, trainerId) => {
-    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}/?employeeId=${trainerId}`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}?employeeId=${trainerId}`;
   },
   updateAppointment: (appointmentId) => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}/reschedule`;

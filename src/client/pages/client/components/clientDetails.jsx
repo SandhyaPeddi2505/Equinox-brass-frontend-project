@@ -146,7 +146,7 @@ const Client = (props) => {
                       <Typography sx={ClientStyles().userHeaderContent}>
                         {locales[language].CLIENT_ID} -{" "}
                         <span style={{ color: "rgba(35, 36, 41, 1)", marginRight: 15 }}>
-                          {personalDetails?.clientId}
+                          {personalDetails?.externalId}
                         </span>
                       </Typography>
 
@@ -171,7 +171,7 @@ const Client = (props) => {
                     <Profile />
                   </TabPanel>
                   <TabPanel value="2">
-                    <ClientPreferences currentClientId={detailsData?.clientId} setIsLoading={setIsLoading} />
+                    <ClientPreferences currentClientId={detailsData?.externalId} setIsLoading={setIsLoading} />
                   </TabPanel>
                   <TabPanel value="3">
                     <ClientHistory setIsLoading={setIsLoading} />

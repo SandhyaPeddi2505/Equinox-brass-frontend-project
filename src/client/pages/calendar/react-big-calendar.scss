@@ -813,7 +813,8 @@ scrollbar-width: none;
 }
 
 .universalCalendar .rbc-day-slot.rbc-time-column, .universalCalendar .rbc-time-header-content {
-  min-width: 15.2vw;
+  min-width: 15.2vw !important;
+  margin-left: -1px !important;
 }
 
 .rbc-event-label {
@@ -851,18 +852,18 @@ scrollbar-width: none;
 // Responsive calendar view
 @media screen and (min-width: 744px) and (max-width: 1249px) {
  .universalCalendar .rbc-day-slot.rbc-time-column, .universalCalendar .rbc-time-header-content {
-  min-width: 17.6vw;
+  min-width: 17.6vw !important;
 }
 }
 
 @media screen and (min-width: 1856px) {
   .universalCalendar .rbc-day-slot.rbc-time-column, .universalCalendar .rbc-time-header-content {
-  min-width: 16.5vw;
+  min-width: 16.5vw !important;
 }
 }
 
 @media screen and (min-width: 3072px) {
   .universalCalendar .rbc-day-slot.rbc-time-column, .universalCalendar .rbc-time-header-content {
-  min-width: 18.2vw;
+  min-width: 18.2vw !important;
 }
 }

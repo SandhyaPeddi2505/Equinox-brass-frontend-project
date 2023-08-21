@@ -12,7 +12,6 @@ import { Close } from "@mui/icons-material";
 import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import PaymentDetails from "./paymentDetails";
 import { createAppointment, updateAppointment } from "@redux/slices/appointmentSlice";
-import { getCachedUser } from "@config/msal-auth";
 import { getNumberOfAppointments, getRecurringTypeData, getRecurringStartDate } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -35,8 +34,10 @@ const BookingSummaryDialog = ({
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const clientDetailsData = useSelector((state) => state.clientDetails?.data?.data);
+  const createdBy = navigations?.data?.userId;
   const { appointmentDate, customerDetails, location, appointmentDetails, clientCardsList } = bookingSummaryData;
-  const createdBy = getCachedUser()?.username;
   const [isLoading, setIsLoading] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");
@@ -163,7 +164,9 @@ const BookingSummaryDialog = ({
                 clientId: customerDetails.clientId || 0,
                 notes: "",
                 payment: {
-                  paySourceId: null,
+                  paySourceId: clientDetailsData?.cardOnFile?.length
+                    ? clientDetailsData?.cardOnFile?.find((card) => card?.cardNumber === cardSelected)?.cardId
+                    : null,
                   gratuity: {
                     type: gratuityType?.toLowerCase(),
                     value: gratuityPercent?.toString()
@@ -178,7 +181,7 @@ const BookingSummaryDialog = ({
           successDataServices.push({
             name: service.name,
             appointmentDate: startDate,
-            isRecurring: Boolean(recurringData),
+            isReccuring: Boolean(recurringData),
             startTime: service.timeSlots?.start,
             endTime: service.timeSlots?.end,
             addOns: service.addOns?.length
