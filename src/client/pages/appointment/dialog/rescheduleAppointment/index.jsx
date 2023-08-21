@@ -169,7 +169,9 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         }}
       >
         <Box sx={RescheduleStyles().header}>
-          <Typography>{locales[language].RESCHEDULE_APPOINTMENT}</Typography>
+          <Typography mt={3} sx={RescheduleStyles().mainHeading}>
+            {locales[language].RESCHEDULE_APPOINTMENT}
+          </Typography>
           <Box sx={stepperStyle().stepperCloseButtonsRight}>
             <IconButton onClick={onClose} aria-label="close">
               <CloseIcon />
@@ -180,16 +182,31 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
           <Grid container sx={RescheduleStyles().containerBox}>
             <SelectDateTime control={control} appointmentDate={appointmentDate} setTime={setTime} />
             <Grid item md={12}>
-              <Typography>{locales[language].SELECT_PRACTITIONER}</Typography>
-              <Typography>
-                {locales[language].PRACTITIONER_PREF} : {initialPractitioner?.trainerPref}
+              <Typography mt={4} sx={RescheduleStyles().mainHeading}>
+                {locales[language].SELECT_PRACTITIONER}
+              </Typography>
+              <Typography mt={2} sx={RescheduleStyles().captionSpan}>
+                {locales[language].PRACTITIONER_PREF} :{" "}
+                <Typography variant="span" sx={RescheduleStyles().captionSpanData}>
+                  {initialPractitioner?.trainerPref}
+                </Typography>
               </Typography>
               {!isEditPractitioner && (
                 <>
-                  <Typography>
-                    {locales[language].SELECTED_PRACTITIONER} : {initialPractitioner?.name}
+                  <Typography mt={2} sx={RescheduleStyles().captionSpan}>
+                    {locales[language].SELECTED_PRACTITIONER} :{" "}
+                    <Typography variant="span" sx={RescheduleStyles().captionSpanData}>
+                      {initialPractitioner?.name}
+                    </Typography>
+                    <Typography
+                      sx={RescheduleStyles().captionSpanEdit}
+                      variant="span"
+                      onClick={() => setIsEditPractitioner(true)}
+                    >
+                      {" "}
+                      {locales[language].EDIT}
+                    </Typography>
                   </Typography>
-                  <Typography onClick={() => setIsEditPractitioner(true)}>{locales[language].EDIT}</Typography>
                 </>
               )}
             </Grid>
@@ -227,7 +244,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
             <Grid item md={12}>
               <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>
-            <Box display="flex" justifyContent="center" alignItems="center">
+            <Box mt={3} sx={RescheduleStyles().btnWrapper}>
               {selectedPractitioner && selectedTimeSlot && appointmentDate && (
                 <Button sx={RescheduleStyles().proceedButtons} type="submit">
                   {locales[language].RESCHEDULE}

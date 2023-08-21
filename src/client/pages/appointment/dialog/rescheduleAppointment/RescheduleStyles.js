@@ -4,10 +4,12 @@ const RescheduleStyles = () => {
   };
   const header = { display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "40px" };
   const datepickerStyle = {
-    svg: { color: "#8C71DF" }
+    svg: { color: "#8C71DF" },
+    width: "100%",
+    paddingRight: "10px"
   };
   const autoCompleteText = {
-    width: 180,
+    width: "100%",
     marginRight: "12px",
     ".MuiInputBase-root": {
       fontSize: "12px"
@@ -33,6 +35,62 @@ const RescheduleStyles = () => {
     width: "100%"
     // marginRight: "8px"
   };
+  const mainHeading = {
+    fontSize: "16px",
+    fontWeight: "600"
+  };
+  const captionSpan = {
+    color: "#7b7b7b",
+    fontSize: "14px"
+  };
+  const captionSpanData = {
+    color: "#333",
+    fontSize: "14px",
+    marginLeft: "10px",
+    fontWeight: "500"
+  };
+  const captionSpanEdit = {
+    color: "#8C71DF",
+    fontSize: "14px",
+    marginLeft: "10px",
+    fontWeight: "500",
+    cursor: "pointer"
+  };
+  const warningText = {
+    color: "#ff0000",
+    fontSize: "12px",
+    fontWeight: "500"
+  };
+  const activeSlotButton = {
+    backgroundColor: "#6391FC",
+    color: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 20px",
+    fontSize: "12px",
+    borderColor: "#6391FC",
+    textTransform: "capitalize",
+    "&:hover": {
+      color: "#6391FC"
+    },
+    width: "100%"
+  };
+  const borderBlueButtonsSmall = {
+    color: "#6391FC",
+    backgroundColor: "#FAFAFA",
+    border: 1,
+    padding: "8px 20px",
+    fontSize: "12px",
+    borderColor: "#6391FC",
+    textTransform: "capitalize",
+    width: "100%"
+  };
+  const btnWrapper = {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: "auto",
+    marginRight: "auto"
+  };
   return {
     containerBox,
     header,
@@ -40,7 +98,15 @@ const RescheduleStyles = () => {
     autoCompleteText,
     autoCompleteTextFeild,
     proceedButtons,
-    startTime
+    startTime,
+    mainHeading,
+    captionSpan,
+    captionSpanData,
+    captionSpanEdit,
+    warningText,
+    activeSlotButton,
+    borderBlueButtonsSmall,
+    btnWrapper
   };
 };
 export default RescheduleStyles;

@@ -10,6 +10,7 @@ import { APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import RescheduleStyles from "./RescheduleStyles";
 
 function Availabilities({
   availabilities,
@@ -23,6 +24,7 @@ function Availabilities({
   const [uniqueTimeSlots, setUniqueTimeSlots] = useState(null);
   const totalDuration = serviceDetails?.totalDuration;
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [slotWarning, setSlotWarning] = useState(false);
   const { language } = globalReducer;
 
   const isSlotSelected = (slot) => {
@@ -88,22 +90,34 @@ function Availabilities({
     }
   }, [availabilities, selectedPractitioner, appointmentDate]);
 
-  const isTimeSlotIncluded = (slot, timeSlots) => {
-    appointmentSlot;
+  const isTimeSlotIncluded = (slotSelected, timeSlots) => {
+    const selectedIdTimeSlots = timeSlots.selectedIdTimeSlots;
+    for (const employeeName in selectedIdTimeSlots) {
+      const timeSlots = selectedIdTimeSlots[employeeName];
+      const foundTimeSlot = timeSlots.find((slot) => slot.startTime === slotSelected);
+      if (foundTimeSlot) {
+        return true;
+      }
+    }
     return false;
   };
+
   return (
     <>
       {appointmentDate && uniqueTimeSlots ? (
         isEmpty(uniqueTimeSlots?.selectedIdTimeSlots) ? (
-          <Typography>No slots are available for your prefered practitioner on the selected Date</Typography>
+          <Typography mt={3} sx={RescheduleStyles().warningText}>
+            No slots are available for your prefered practitioner on the selected Date
+          </Typography>
         ) : (
           <Grid container>
-            {!isTimeSlotIncluded(appointmentSlot, uniqueTimeSlots) && (
-              <Typography>
+            {!isTimeSlotIncluded(appointmentSlot, uniqueTimeSlots) && !isEmpty(appointmentSlot) ? (
+              <Typography mt={3} sx={RescheduleStyles().warningText}>
                 The practitioner is not available at the time you requested; however, the fallowing time slots are
                 available when your preferred practitioner is
               </Typography>
+            ) : (
+              ""
             )}
             <>
               {customFilterForPractitioners(uniqueTimeSlots.selectedIdTimeSlots, false).map((item) => {
@@ -115,7 +129,7 @@ function Availabilities({
                         {locales[language].SELECTED_PRACTITIONERS} - {item?.name}{" "}
                       </Typography>
                     )}
-                    <Grid container spacing={2} mb={2}>
+                    <Grid container spacing={2} mb={2} mt={3}>
                       {item.timeSlots?.length
                         ? item.timeSlots.map((timeSlot) => {
                             return (
@@ -124,8 +138,8 @@ function Availabilities({
                                   <Button
                                     sx={
                                       isSlotSelected(timeSlot)
-                                        ? AppointmentStyles().activeSlotButton
-                                        : CommonStyleConstants().borderBlueButtonsSmall
+                                        ? RescheduleStyles().activeSlotButton
+                                        : RescheduleStyles().borderBlueButtonsSmall
                                     }
                                     onClick={() => handleSlotSelection(timeSlot, isSlotSelected(timeSlot))}
                                   >

@@ -28,6 +28,7 @@ const SelectDateTime = ({ control, appointmentDate, setTime }) => {
                 value={value}
                 label={locales[language].SELECT_DATE}
                 sx={RescheduleStyles().datepickerStyle}
+                pr={2}
                 onChange={(event) => {
                   onChange(event);
                 }}
@@ -44,6 +45,7 @@ const SelectDateTime = ({ control, appointmentDate, setTime }) => {
           render={({ field: { onChange, value } }) => (
             <Autocomplete
               freeSolo
+              sx={{ paddingLeft: "10px" }}
               options={timeSlots}
               onChange={(event, values) => {
                 onChange(values);
