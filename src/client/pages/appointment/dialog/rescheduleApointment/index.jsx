@@ -6,9 +6,18 @@ const RescheduleAppointment = ({ control, setSelectedGender, selectedGender, loc
   const [practitioner, setPractitioner] = useState([]);
   const [practitionerData, setPractitionerData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [disableRadio, setDisableRadio] = useState(false);
+  const [isAny, setIsAny] = useState(false);
   const [showPractitioner, setShowPractitioner] = useState(false);
+  const [selectedPractitionerTypes, setSelectedPractitionerTypes] = useState({
+    anyGenderSpecific: [],
+    selectedPractitioner: [],
+    unSelectedPractitioner: [],
+    allPractitioner: [],
+    isAny: false
+  });
   const initialPractitioner = appointmentDetails?.customer?.serviceDetail?.practitioner;
+
+  console.log(selectedPractitionerTypes, "selectedPractitionerTypes");
   return (
     <>
       <Typography>Select Practitioner</Typography>
@@ -32,8 +41,10 @@ const RescheduleAppointment = ({ control, setSelectedGender, selectedGender, loc
           setPractitionerData={setPractitionerData}
           isLoading={isLoading}
           setIsLoading={setIsLoading}
-          disableRadio={disableRadio}
-          setDisableRadio={setDisableRadio}
+          isAny={isAny}
+          setIsAny={setIsAny}
+          setSelectedPractitionerTypes={setSelectedPractitionerTypes}
+          selectedPractitionerTypes={selectedPractitionerTypes}
         />
       )}
     </>

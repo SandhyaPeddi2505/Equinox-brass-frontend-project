@@ -8,6 +8,7 @@ import { Box, Checkbox, FormControl, FormControlLabel, Typography, RadioGroup, R
 import AppointmentStyles from "../../AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
 import { showSnackBar } from "@redux/slices/global";
+import { SettingsSystemDaydreamOutlined } from "@mui/icons-material";
 
 const Practitioner = ({
   control,
@@ -21,8 +22,9 @@ const Practitioner = ({
   setPractitionerData,
   isLoading,
   setIsLoading,
-  disableRadio,
-  setDisableRadio
+  isAny,
+  setIsAny,
+  setSelectedPractitionerTypes
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -68,7 +70,7 @@ const Practitioner = ({
       setPractitioner(data?.practitioners || []);
     }
   }, [serviceId, practitionerData]);
-  console.log(practitioner, "practitioner");
+
   useEffect(() => {
     if (practitioner.length) {
       const male = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
@@ -113,8 +115,17 @@ const Practitioner = ({
   };
 
   const handleRadioChange = (pId, data) => {
-    // const selectedPractitioner = data?.find((item) => item.id === parseInt(pId));
     setSelectedGender(pId);
+    const selectedPractitioner = practitioner?.find((item) => item.id === parseInt(pId));
+    const unSelectedPractitioner = practitioner?.filter((item) => item.id !== parseInt(pId));
+    const anyGenderSpecific = data?.filter((item) => item.firstName !== "Any");
+    setSelectedPractitionerTypes({
+      anyGenderSpecific,
+      selectedPractitioner,
+      unSelectedPractitioner,
+      allPractitioner: practitioner,
+      isAny
+    });
   };
 
   const getRadioOptions = (data, label) => {
@@ -148,7 +159,7 @@ const Practitioner = ({
                 return (
                   <>
                     <FormControlLabel
-                      disabled={disableRadio}
+                      disabled={isAny}
                       key={item.id}
                       value={item.id}
                       control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
@@ -177,10 +188,10 @@ const Practitioner = ({
             // checked={anyPractitioner.includes(serviceId)}
             onChange={(e) => {
               if (e.target.checked) {
-                setDisableRadio(true);
+                setIsAny(true);
                 // setAnyPractitioner((prev) => [...prev, service.id]);
               } else {
-                setDisableRadio(false);
+                setIsAny(false);
                 // const updateArr = anyPractitioner.filter((item) => item !== serviceId);
                 // setAnyPractitioner(updateArr);
               }
