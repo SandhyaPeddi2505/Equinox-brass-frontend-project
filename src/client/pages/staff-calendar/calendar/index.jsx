@@ -93,7 +93,6 @@ const CalenderView = ({
     setIsLoading(true);
     const tempEvents = [];
     const dates = date || defaultDate;
-    console.log("Fetching events", selectedLocation);
     const params = {
       date: convertDateToUTC(dates),
       employeeId: currentUserId,
