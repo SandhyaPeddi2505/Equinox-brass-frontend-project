@@ -9,6 +9,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { errorMessage } from "@config/app-config";
 import { timeSlots } from "@utils/countDownTimer";
+import { getYearMonthDateFormat } from "@utils/date";
 
 const SelectDateTime = ({ control, appointmentDate, setTime }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -20,11 +21,11 @@ const SelectDateTime = ({ control, appointmentDate, setTime }) => {
           name={"appointmentDate"}
           control={control}
           rules={{ required: errorMessage.required }}
-          defaultValue={appointmentDate}
+          defaultValue={getYearMonthDateFormat(appointmentDate)}
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DatePicker
-                defaultValue={appointmentDate}
+                value={value}
                 label={locales[language].SELECT_DATE}
                 sx={RescheduleStyles().datepickerStyle}
                 onChange={(event) => {

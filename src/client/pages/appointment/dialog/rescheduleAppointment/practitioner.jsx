@@ -3,7 +3,7 @@ import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
-import { isEmpty } from "lodash";
+import { isEmpty, first as _first } from "lodash";
 import { Box, Checkbox, FormControl, FormControlLabel, Typography, RadioGroup, Radio, FormGroup } from "@mui/material";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
@@ -25,7 +25,6 @@ const Practitioner = ({
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
   const [isLoading, setIsLoading] = useState(false);
   const [practitionerData, setPractitionerData] = useState([]);
-  const [practitioner, setPractitioner] = useState([]);
 
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
@@ -40,7 +39,7 @@ const Practitioner = ({
         .then((resp) => {
           setIsLoading(false);
           if (resp) {
-            const data = resp?.data?.find((val) => val.id === serviceId);
+            const data = _first(resp.data)?.practitioners;
             setPractitionerData(data);
           }
         })
@@ -78,7 +77,7 @@ const Practitioner = ({
         nonBinary: []
       });
     }
-  }, [practitioner]);
+  }, [practitionerData]);
 
   const anyFemalePractitioner = {
     firstName: locales[language].ANY,
@@ -167,18 +166,20 @@ const Practitioner = ({
         <Backdrop open={isLoading} />
       ) : (
         <React.Fragment>
-          <FormGroup sx={AppointmentStyles().radioGroups}>
-            <FormControlLabel
-              sx={AppointmentStyles().anyPractitioner}
-              control={<Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
-              value=""
-              label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
-              onChange={(e) => {
-                setIsAny(e.target.checked);
-                setSelectedPractitioner("");
-              }}
-            />
-          </FormGroup>
+          {practitionerData?.length > 0 && (
+            <FormGroup sx={AppointmentStyles().radioGroups}>
+              <FormControlLabel
+                sx={AppointmentStyles().anyPractitioner}
+                control={<Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
+                value=""
+                label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
+                onChange={(e) => {
+                  setIsAny(e.target.checked);
+                  setSelectedPractitioner("");
+                }}
+              />
+            </FormGroup>
+          )}
 
           <Box sx={{ display: "flex" }}>
             {Object.values(practitionerValues).length &&

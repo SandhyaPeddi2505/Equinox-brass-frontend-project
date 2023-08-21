@@ -2,7 +2,7 @@ const RescheduleStyles = () => {
   const containerBox = {
     padding: "20px 40px"
   };
-  const header = { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 40px" };
+  const header = { display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "40px" };
   const datepickerStyle = {
     svg: { color: "#8C71DF" }
   };

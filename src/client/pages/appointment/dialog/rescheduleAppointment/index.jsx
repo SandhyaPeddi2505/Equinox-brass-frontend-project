@@ -16,8 +16,8 @@ import Availabilities from "./availabilities";
 import { locales } from "@translations";
 import Backdrop from "@components/loader";
 import { showSnackBar } from "@redux/slices/global";
-
 import SelectDateTime from "./dateTime";
+
 const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppointmentSuccess, setSuccessData }) => {
   const {
     register,
@@ -49,8 +49,9 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
   const createdBy = navigations?.data?.userId;
   const [isLoading, setIsLoading] = useState(false);
   const [isAny, setIsAny] = useState(false);
-  const [selectedPractitioner, setSelectedPractitioner] = useState({});
-  const [showPractitioner, setShowPractitioner] = useState(false);
+  const [selectedPractitioner, setSelectedPractitioner] = useState([]);
+  const [unSelectedPractitioner, setUnSelectedPractitioner] = useState([]);
+  const [isEditPractitioner, setIsEditPractitioner] = useState(false);
   const [availabilities, setAvailabilities] = useState([]);
   const [notes, setNotes] = useState("");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState({});
@@ -73,13 +74,15 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
       setValue("locationId", appointmentDetails?.locationId);
       setValue("initialPractitioner", practitionerDetails);
       setValue("appointmentDate", new Date(getYearMonthDateFormat(_first(practitionerDetails?.timeSlots)?.start)));
+      setSelectedPractitioner(practitionerDetails?.id);
     }
   }, [setValue, appointmentDetails]);
 
   useEffect(() => {
-    if (initialPractitioner?.id && locationId && appointmentDate) {
+    if (selectedPractitioner && locationId && appointmentDate) {
+      setAvailabilities({});
       const apiPayload = {
-        selectedIds: [initialPractitioner?.id],
+        selectedIds: [selectedPractitioner],
         unselectedIds: [],
         any: false,
         locationId,
@@ -97,8 +100,8 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
           setAvailabilities([]);
         });
     }
-  }, [appointmentDate, locationId, initialPractitioner, appointmentSlot]);
-  console.log(appointmentDate);
+  }, [appointmentDate, locationId, initialPractitioner, appointmentSlot, selectedPractitioner]);
+
   const onSubmit = (data) => {
     const reschedulePayload = {
       applyToSeries: false,
@@ -176,12 +179,12 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
               <Typography>
                 {locales[language].PRACTITIONER_PREF} : {initialPractitioner?.trainerPref}
               </Typography>
-              {!showPractitioner && (
+              {!isEditPractitioner && (
                 <>
                   <Typography>
                     {locales[language].SELECTED_PRACTITIONER} : {initialPractitioner?.name}
                   </Typography>
-                  <Typography onClick={() => setShowPractitioner(true)}>{locales[language].EDIT}</Typography>
+                  <Typography onClick={() => setIsEditPractitioner(true)}>{locales[language].EDIT}</Typography>
                 </>
               )}
             </Grid>
@@ -190,7 +193,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
             ) : (
               <>
                 <Grid item md={12}>
-                  {showPractitioner && (
+                  {isEditPractitioner && (
                     <Practitioner
                       control={control}
                       setSelectedPractitioner={setSelectedPractitioner}
@@ -199,16 +202,18 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
                       serviceId={serviceId}
                       isAny={isAny}
                       setIsAny={setIsAny}
+                      setUnSelectedPractitioner={setUnSelectedPractitioner}
                     />
                   )}
                 </Grid>
                 <Availabilities
                   serviceDetails={appointmentDetails?.customer?.serviceDetail}
-                  timeSlotDetails={availabilities}
+                  availabilities={availabilities}
                   appointmentDate={appointmentDate}
                   appointmentSlot={appointmentSlot}
                   selectedTimeSlot={selectedTimeSlot}
                   setSelectedTimeSlot={setSelectedTimeSlot}
+                  selectedPractitioner={selectedPractitioner}
                 />
               </>
             )}
