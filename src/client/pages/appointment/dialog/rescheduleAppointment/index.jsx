@@ -11,14 +11,17 @@ import CloseIcon from "@mui/icons-material/Close";
 import Notes from "@pages/appointment/components/notes";
 import RescheduleStyles from "./RescheduleStyles";
 import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
-import { convertDateToUTC } from "@utils/date";
+import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
 import { encryptData } from "@utils/common";
-import { isEmpty } from "lodash";
+import { isEmpty, first as _first } from "lodash";
 import Availabilities from "./availabilities";
 import { locales } from "@translations";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import Backdrop from "@components/loader";
 import { updateAppointment } from "@redux/slices/appointmentSlice";
+import { timeSlots } from "@utils/countDownTimer";
+import { errorMessage } from "@config/app-config";
+import { showSnackBar } from "@redux/slices/global";
 
 const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppointmentSuccess, setSuccessData }) => {
   const {
@@ -49,9 +52,6 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
-
-  const [practitioner, setPractitioner] = useState([]);
-  const [practitionerData, setPractitionerData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isAny, setIsAny] = useState(false);
   const [selectedGender, setSelectedGender] = useState({});
@@ -59,6 +59,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
   const [availabilities, setAvailabilities] = useState([]);
   const [notes, setNotes] = useState("");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState({});
+  const [time, setTime] = useState("");
   const [selectedPractitionerTypes, setSelectedPractitionerTypes] = useState({
     anyGenderSpecific: [],
     selectedPractitioner: [],
@@ -78,9 +79,12 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
 
   useEffect(() => {
     if (!isEmpty(appointmentDetails)) {
-      setValue("serviceId", appointmentDetails?.customer?.serviceDetail?.id);
+      const customerDetails = appointmentDetails?.customer;
+      const practitionerDetails = customerDetails?.serviceDetail?.practitioner;
+      setValue("serviceId", customerDetails?.serviceDetail?.id);
       setValue("locationId", appointmentDetails?.locationId);
-      setValue("initialPractitioner", appointmentDetails?.customer?.serviceDetail?.practitioner);
+      setValue("initialPractitioner", practitionerDetails);
+      setValue("appointmentDate", new Date(getYearMonthDateFormat(_first(practitionerDetails?.timeSlots)?.start)));
     }
   }, [setValue, appointmentDetails]);
 
@@ -106,6 +110,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         });
     }
   }, [appointmentDate, locationId, initialPractitioner, appointmentSlot]);
+  console.log(appointmentDate);
   const onSubmit = (data) => {
     const reschedulePayload = {
       applyToSeries: false,
@@ -113,53 +118,52 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
       rescheduledBy: createdBy,
       appointmentNotes: notes ? encryptData(notes) : "",
       event: {
-        startDate: convertDateToUTC(appointmentDate),
+        startDate: convertDateToUTC(data.appointmentDate),
         startTime: convertTimeToUTC(selectedTimeSlot.startTime),
         employees: [initialPractitioner.id]
       }
     };
-    dispatch(updateAppointment(payload, appointmentDetails?.appointmentId))
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-        if (resp) {
-          const customerDetails = appointmentDetails?.customer;
-          const serviceDetails = appointmentDetails?.customer?.serviceDetail;
+    console.log(reschedulePayload, data);
+    // setIsLoading(true);
+    // dispatch(updateAppointment(reschedulePayload, appointmentDetails?.appointmentId))
+    //   .unwrap()
+    //   .then((resp) => {
+    //     setIsLoading(false);
+    //     if (resp) {
+    //       const customerDetails = appointmentDetails?.customer;
+    //       const serviceDetails = appointmentDetails?.customer?.serviceDetail;
 
-          setSuccessData({
-            customerDetails: { firstName: customerDetails?.firstname, lastName: customerDetails?.lastname },
-            services: [
-              {
-                appointmentDate,
-                name: serviceDetails.name,
-                isReccuring: false,
-                startTime: selectedTimeSlot?.startTime,
-                endTime: selectedTimeSlot?.end,
-                addOns: [],
-                practitionerName: initialPractitioner?.name
-              }
-            ]
-          });
-          handleAppointmentSuccess();
-        }
-      })
-      .catch((err) => {
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-      });
+    //       setSuccessData({
+    //         customerDetails: { firstName: customerDetails?.firstname, lastName: customerDetails?.lastname },
+    //         services: [
+    //           {
+    //             appointmentDate,
+    //             name: serviceDetails.name,
+    //             isReccuring: false,
+    //             startTime: selectedTimeSlot?.startTime,
+    //             endTime: selectedTimeSlot?.endTime,
+    //             addOns: [],
+    //             practitionerName: initialPractitioner?.name
+    //           }
+    //         ]
+    //       });
+    //       handleAppointmentSuccess();
+    //     }
+    //   })
+    //   .catch((err) => {
+    //     setIsLoading(false);
+    //     dispatch(
+    //       showSnackBar({
+    //         open: true,
+    //         message: err?.message,
+    //         type: "error"
+    //       })
+    //     );
+    //   });
   };
-  console.log({ selectedGender, practitioner, practitionerData });
-  const timeSlot = ["07-10", "11-15"];
   return (
     <>
       <Dialog
-        // maxWidth={dialogStyle().dialogBoxMaxWidth}
         PaperProps={dialogStyle().dialogBoxPaperProps}
         fullWidth
         open={isOpen}
@@ -182,9 +186,12 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
               <Controller
                 name={"appointmentDate"}
                 control={control}
+                rules={{ required: errorMessage.required }}
+                defaultValue={appointmentDate}
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
+                      defaultValue={appointmentDate}
                       label={locales[language].SELECT_DATE}
                       sx={RescheduleStyles().datepickerStyle}
                       onChange={(event) => {
@@ -200,18 +207,26 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
               <Controller
                 control={control}
                 name={"appointmentSlot"}
-                render={({ field: { onChange } }) => (
+                render={({ field: { onChange, value } }) => (
                   <Autocomplete
                     freeSolo
-                    options={timeSlot}
-                    sx={RescheduleStyles().autoCompleteTextFeild}
-                    renderInput={(params) => (
-                      <TextField {...params} label={locales[language].SELECT_TIME} variant="outlined" />
-                    )}
-                    onChange={(e) => {
-                      console.log(e);
-                      onChange(e.target.value);
+                    options={timeSlots}
+                    onChange={(event, values) => {
+                      onChange(values);
+                      values ? setTime(values) : setTime("");
                     }}
+                    value={value}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Select Time"
+                        variant="outlined"
+                        onChange={onChange}
+                        sx={RescheduleStyles.startTime}
+                        // error={!!errors.appointmentSlot}
+                        // helperText={errors.appointmentSlot ? errors.appointmentSlot.message : null}
+                      />
+                    )}
                   />
                 )}
               />
@@ -238,10 +253,6 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
                       selectedGender={selectedGender}
                       locationId={locationId}
                       serviceId={serviceId}
-                      practitioner={practitioner}
-                      setPractitioner={setPractitioner}
-                      practitionerData={practitionerData}
-                      setPractitionerData={setPractitionerData}
                       isAny={isAny}
                       setIsAny={setIsAny}
                       setSelectedPractitionerTypes={setSelectedPractitionerTypes}

@@ -81,20 +81,27 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
             <Typography sx={AppointmentStyles().summarySubTitle}>
               {locales[language].APPOINTMENT_DATE_AND_TIME}
             </Typography>
-            <Typography sx={AppointmentStyles().summaryDataLabel}>
-              {getDateTime(bookingSummaryData?.appointmentDate, false)}
-            </Typography>
+
             {sortedServices.length
               ? sortedServices.map((item) => {
                   if (item) {
                     const displayText = sortedServices.length > 1 ? getFullServiceName(item) + " : " : "";
+                    const recurringService = _find(recurringDetails, (service) => service?.serviceId === item.id);
+
                     return (
-                      <Box key={item.id} sx={{ paddingTop: "5px" }}>
-                        <Typography sx={AppointmentStyles().summaryDataLabel}>{displayText}</Typography>
-                        <Typography sx={AppointmentStyles().summaryDataLabel}>
-                          {renderSlot(item?.timeSlots?.start)} - {renderSlot(item?.timeSlots?.end)}
+                      <>
+                        <Typography key={recurringService.serviceId} sx={AppointmentStyles().summaryDataLabel}>
+                          {recurringService
+                            ? getDateTime(recurringService.recurring?.start, false)
+                            : getDateTime(bookingSummaryData?.appointmentDate, false)}
                         </Typography>
-                      </Box>
+                        <Box key={item.id} sx={{ paddingTop: "5px" }}>
+                          <Typography sx={AppointmentStyles().summaryDataLabel}>{displayText}</Typography>
+                          <Typography sx={AppointmentStyles().summaryDataLabel}>
+                            {renderSlot(item?.timeSlots?.start)} - {renderSlot(item?.timeSlots?.end)}
+                          </Typography>
+                        </Box>
+                      </>
                     );
                   }
                   return null;
