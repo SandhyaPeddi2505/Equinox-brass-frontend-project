@@ -1,8 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
 import Practitioner from "./practitioner";
-import { Box, Dialog, Grid, IconButton, Typography } from "@mui/material";
-import { useForm } from "react-hook-form";
+import { Box, Dialog, Grid, IconButton, Typography, TextField, Autocomplete, Button } from "@mui/material";
+import { useForm, Controller } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
+import { LocalizationProvider } from "@mui/x-date-pickers";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import stepperStyle from "@components/CommonStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
@@ -12,6 +14,8 @@ import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
 import { convertDateToUTC } from "@utils/date";
 import { isEmpty } from "lodash";
 import Availabilities from "./availabilities";
+import { locales } from "@translations";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 
 const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
   const {
@@ -27,15 +31,15 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
     clearErrors
   } = useForm({
     defaultValues: {
-      selectedDate: "",
-      selectedTime: "",
+      appointmentDate: "",
+      appointmentSlot: "",
       serviceId: "",
       locationId: "",
       initialPractitioner: ""
     }
   });
 
-  const { selectedDate, selectedTime, serviceId, locationId, initialPractitioner } = getValues();
+  const { appointmentDate, appointmentSlot, serviceId, locationId, initialPractitioner } = getValues();
   const formRef = useRef();
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -57,7 +61,8 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
   });
 
   useEffect(() => {
-    watch("selectedDate");
+    watch("appointmentDate");
+    watch("appointmentSlot");
     watch("selectedTime");
     watch("serviceId");
     watch("locationId");
@@ -73,13 +78,13 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
   }, [setValue, appointmentDetails]);
 
   useEffect(() => {
-    if (initialPractitioner?.id && locationId) {
+    if (initialPractitioner?.id && locationId && appointmentDate && appointmentSlot) {
       const apiPayload = {
         selectedIds: [initialPractitioner?.id],
         unselectedIds: [],
         any: false,
         locationId,
-        selectedDate: convertDateToUTC("2023-08-21")
+        selectedDate: convertDateToUTC(appointmentDate)
       };
       dispatch(getPractitionersAvailabilities(apiPayload))
         .unwrap()
@@ -92,10 +97,11 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
           setAvailabilities([]);
         });
     }
-  }, [selectedDate, locationId, initialPractitioner]);
-  const onSubmit = () => {
-    console.log("submit");
+  }, [appointmentDate, locationId, initialPractitioner, appointmentSlot]);
+  const onSubmit = (data) => {
+    console.log(data, "submit");
   };
+  const timeSlot = ["07-10", "11-15"];
   return (
     <>
       <Dialog
@@ -118,6 +124,44 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
         </Box>
         <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
           <Grid container sx={RescheduleStyles().containerBox}>
+            <Grid item md={6}>
+              <Controller
+                name={"appointmentDate"}
+                control={control}
+                render={({ field: { onChange, value }, fieldState: { error } }) => (
+                  <LocalizationProvider dateAdapter={AdapterDateFns}>
+                    <DatePicker
+                      label={locales[language].SELECT_DATE}
+                      sx={RescheduleStyles().datepickerStyle}
+                      onChange={(event) => {
+                        onChange(event);
+                      }}
+                      renderInput={(params) => <TextField {...params} />}
+                    />
+                  </LocalizationProvider>
+                )}
+              />
+            </Grid>
+            <Grid item md={6}>
+              <Controller
+                control={control}
+                name={"appointmentSlot"}
+                render={({ field: { onChange } }) => (
+                  <Autocomplete
+                    freeSolo
+                    options={timeSlot}
+                    sx={RescheduleStyles().autoCompleteTextFeild}
+                    renderInput={(params) => (
+                      <TextField {...params} label={locales[language].SELECT_TIME} variant="outlined" />
+                    )}
+                    onChange={(e) => {
+                      console.log(e);
+                      onChange(e.target.value);
+                    }}
+                  />
+                )}
+              />
+            </Grid>
             <Grid item md={12}>
               <Typography>Select Practitioner</Typography>
               <Typography>Practitioner Preference : {initialPractitioner?.trainerPref}</Typography>
@@ -150,10 +194,17 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
             <Availabilities
               serviceDetails={appointmentDetails?.customer?.serviceDetail}
               timeSlotDetails={availabilities?.selectedIdTimeSlots}
+              appointmentDate={appointmentDate}
+              appointmentSlot={appointmentSlot}
             />
             <Grid item md={12}>
               <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>
+            <Box display="flex" justifyContent="center" alignItems="center">
+              <Button sx={RescheduleStyles().proceedButtons} type="submit">
+                {locales[language].RESCHEDULE}
+              </Button>
+            </Box>
           </Grid>
         </form>
       </Dialog>

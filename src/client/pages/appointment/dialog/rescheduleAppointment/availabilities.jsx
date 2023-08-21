@@ -6,7 +6,7 @@ import { renderSlot } from "@utils/appointment";
 import AppointmentStyles from "../../AppointmentStyleConstants";
 import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 
-function Availabilities({ timeSlotDetails, selectedDate, serviceDetails }) {
+function Availabilities({ timeSlotDetails, appointmentDate, serviceDetails, appointmentSlot }) {
   const [timeSlots, setTimeSlots] = useState([]);
   const totalDuration = serviceDetails?.totalDuration;
 
@@ -16,15 +16,15 @@ function Availabilities({ timeSlotDetails, selectedDate, serviceDetails }) {
     return false;
   };
   useEffect(() => {
-    if (timeSlotDetails?.length) {
+    if (timeSlotDetails?.length && appointmentDate) {
       let availabilities = [];
       timeSlotDetails.forEach((item) => {
         item.avalabilities.forEach((availabilityData) => {
           sortTimeSlots(availabilityData.timeSlots).forEach((eachSlot) => {
-            const selectedDay = getDayNameFromDate(selectedDate).toUpperCase();
+            const selectedDay = getDayNameFromDate(appointmentDate).toUpperCase();
             const startDate = getYearMonthDateFormat(availabilityData.activeFromDate);
             const endDate = getYearMonthDateFormat(availabilityData.activeEndDate);
-            const currentDate = getYearMonthDateFormat(selectedDate);
+            const currentDate = getYearMonthDateFormat(appointmentDate);
 
             if (
               eachSlot.startTime &&
@@ -45,32 +45,37 @@ function Availabilities({ timeSlotDetails, selectedDate, serviceDetails }) {
       });
       setTimeSlots(availabilities);
     }
-  }, [timeSlotDetails, selectedDate]);
+  }, [timeSlotDetails, appointmentDate]);
+
   return (
     <>
-      {!timeSlots?.length ? (
-        <Typography>No slots are available for your prefered practitioner on the selected Date</Typography>
+      {appointmentDate && appointmentSlot ? (
+        !timeSlots?.length ? (
+          <Typography>No slots are available for your prefered practitioner on the selected Date</Typography>
+        ) : (
+          <Grid container>
+            {timeSlots.map((item) => {
+              return (
+                <Grid item md={4} lg={4}>
+                  <Box sx={{ paddingBottom: "10px" }}>
+                    <Button
+                      sx={
+                        isSlotSelected(item, selectedSlots)
+                          ? AppointmentStyles().activeSlotButton
+                          : CommonStyleConstants().borderBlueButtonsSmall
+                      }
+                      onClick={() => handleSlotSelection(item, isSlotSelected(item, selectedSlots))}
+                    >
+                      {renderSlot(item.startTime)} - {renderSlot(item.endTime)}{" "}
+                    </Button>
+                  </Box>
+                </Grid>
+              );
+            })}
+          </Grid>
+        )
       ) : (
-        <Grid container>
-          {timeSlots.map((item) => {
-            return (
-              <Grid item md={4} lg={4}>
-                <Box>
-                  <Button
-                    sx={
-                      isSlotSelected(item, selectedSlots)
-                        ? AppointmentStyles().activeSlotButton
-                        : CommonStyleConstants().borderBlueButtonsSmall
-                    }
-                    onClick={() => handleSlotSelection(item, isSlotSelected(item, selectedSlots))}
-                  >
-                    {renderSlot(item.startTime)} - {renderSlot(item.endTime)}{" "}
-                  </Button>
-                </Box>
-              </Grid>
-            );
-          })}
-        </Grid>
+        ""
       )}
     </>
   );
