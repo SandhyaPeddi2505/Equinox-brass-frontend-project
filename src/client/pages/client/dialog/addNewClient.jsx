@@ -255,8 +255,6 @@ const AddNewClient = (props) => {
                         rules={{
                           required: locales[language].FIRSTNAME,
                           pattern: { value: REGEX.ALPHABATES, message: locales[language].FIRSTNAMEPATTERN },
-                          minLength: { value: 3, message: locales[language].MINFIRSTNAMEPATTERN },
-                          maxLength: { value: 50, message: locales[language].MAXFIRSTNAMEPATTERN }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -279,8 +277,6 @@ const AddNewClient = (props) => {
                         rules={{
                           required: locales[language].LASTNAME,
                           pattern: { value: REGEX.NAME, message: locales[language].LASTNAMEPATTERN },
-                          minLength: { value: 3, message: locales[language].MINLASTNAMEPATTERN },
-                          maxLength: { value: 50, message: locales[language].MAXLASTNAMEPATTERN }
                         }}
                         defaultValue=""
                         render={({ field }) => (
