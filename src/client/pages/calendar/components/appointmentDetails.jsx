@@ -31,6 +31,8 @@ import { styleData } from "@pages/practitioner/practitionerStyles";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { renderMemberStatus } from "@utils/calender";
 import { hasAccess } from "@utils/client";
+import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
+import { getYearMonthDateFormat } from "@utils/date";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -153,7 +155,8 @@ const AppointmentDetails = () => {
     setIsOpenAppointmentDialog(false);
   };
   const handleBackButton = () => {
-    navigate("/appointment");
+    const selectedDate = getYearMonthDateFormat(selectedEvent?.date);
+    navigate(APPOINTMENT_PATH, { state: { selectedDate } });
   };
 
   // RESETTING UP HEADER BUTTON
@@ -202,7 +205,11 @@ const AppointmentDetails = () => {
         customerData={selectedEvent}
         cancellationReasons={cancellationReasons}
       />
-      <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
+      <AppointmentSuccessDialog
+        open={appointmentSuccess}
+        appointmentDate={selectedEvent?.date}
+        onClose={() => setAppointmentSuccess(false)}
+      />
       <Grid container spacing={4}>
         <Grid item lg={8} md={8}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>

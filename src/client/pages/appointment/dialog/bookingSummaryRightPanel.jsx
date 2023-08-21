@@ -22,7 +22,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import { renderRecurringText } from "@utils/recurringAppointment";
-import { getYearMonthDateFormat } from "@utils/date";
+import { getDateTime } from "@utils/date";
 import { find as _find } from "lodash";
 
 function BookingSummaryRightPanel({
@@ -226,9 +226,8 @@ function BookingSummaryRightPanel({
                             {locales[language].DURATION}
                           </Typography>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
-                            {locales[language].TO}{" "}
-                            {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                            {getDateTime(item.recurring.start, false)} {locales[language].TO}{" "}
+                            {getDateTime(item.recurring.end, false)}{" "}
                           </Typography>
                         </Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
