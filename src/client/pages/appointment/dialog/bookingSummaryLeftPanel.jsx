@@ -89,22 +89,19 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                     const recurringService = _find(recurringDetails, (service) => service?.serviceId === item.id);
 
                     return (
-                      <>
-                        <Typography
-                          key={recurringService?.serviceId || item.id}
-                          sx={AppointmentStyles().summaryDataLabel}
-                        >
+                      <div key={item.id}>
+                        <Typography sx={AppointmentStyles().summaryDataLabel}>
                           {recurringService
                             ? getDateTime(recurringService.recurring?.start, false)
                             : getDateTime(bookingSummaryData?.appointmentDate, false)}
                         </Typography>
-                        <Box key={item.id} sx={{ paddingTop: "5px" }}>
+                        <Box sx={{ paddingTop: "5px" }}>
                           <Typography sx={AppointmentStyles().summaryDataLabel}>{displayText}</Typography>
                           <Typography sx={AppointmentStyles().summaryDataLabel}>
                             {renderSlot(item?.timeSlots?.start)} - {renderSlot(item?.timeSlots?.end)}
                           </Typography>
                         </Box>
-                      </>
+                      </div>
                     );
                   }
                   return null;
