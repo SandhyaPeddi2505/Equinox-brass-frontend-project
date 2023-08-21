@@ -90,7 +90,10 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
 
                     return (
                       <>
-                        <Typography key={recurringService.serviceId} sx={AppointmentStyles().summaryDataLabel}>
+                        <Typography
+                          key={recurringService?.serviceId || item.id}
+                          sx={AppointmentStyles().summaryDataLabel}
+                        >
                           {recurringService
                             ? getDateTime(recurringService.recurring?.start, false)
                             : getDateTime(bookingSummaryData?.appointmentDate, false)}

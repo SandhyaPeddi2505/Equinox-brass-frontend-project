@@ -12,13 +12,12 @@ import Backdrop from "@components/loader";
 
 const Practitioner = ({
   control,
-  setSelectedGender,
-  selectedGender,
+  setSelectedPractitioner,
+  selectedPractitioner,
   locationId,
   serviceId,
   isAny,
-  setIsAny,
-  setSelectedPractitionerTypes
+  setIsAny
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -41,7 +40,8 @@ const Practitioner = ({
         .then((resp) => {
           setIsLoading(false);
           if (resp) {
-            setPractitionerData(resp.data);
+            const data = resp?.data?.find((val) => val.id === serviceId);
+            setPractitionerData(data);
           }
         })
         .catch((err) => {
@@ -58,17 +58,10 @@ const Practitioner = ({
   }, [serviceId, locationId]);
 
   useEffect(() => {
-    if (practitionerData?.length !== 0) {
-      const data = practitionerData?.find((val) => val.id === serviceId);
-      setPractitioner(data?.practitioners || []);
-    }
-  }, [serviceId, practitionerData]);
-
-  useEffect(() => {
-    if (practitioner.length) {
-      const male = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
-      const female = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
-      const nonBinary = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
+    if (practitionerData.length) {
+      const male = practitionerData.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
+      const female = practitionerData.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
+      const nonBinary = practitionerData.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
       female.length > 0 && female.unshift(anyFemalePractitioner);
       male.length > 0 && male.unshift(anyMalePractitioner);
       nonBinary.length > 0 && nonBinary.unshift(anyNonBinaryPractitioner);
@@ -108,17 +101,10 @@ const Practitioner = ({
   };
 
   const handleRadioChange = (pId, data) => {
-    setSelectedGender(pId);
-    const selectedPractitioner = practitioner?.find((item) => item.id === parseInt(pId));
-    const unSelectedPractitioner = practitioner?.filter((item) => item.id !== parseInt(pId));
+    setSelectedPractitioner(pId);
+    const selectedPractitioner = practitionerData?.find((item) => item.id === parseInt(pId));
+    const unSelectedPractitioner = practitionerData?.filter((item) => item.id !== parseInt(pId));
     const anyGenderSpecific = data?.filter((item) => item.firstName !== "Any");
-    setSelectedPractitionerTypes({
-      anyGenderSpecific,
-      selectedPractitioner,
-      unSelectedPractitioner,
-      allPractitioner: practitioner,
-      isAny
-    });
   };
 
   const getRadioOptions = (data, label) => {
@@ -148,7 +134,7 @@ const Practitioner = ({
                 aria-labelledby="demo-radio-buttons-group-label"
                 defaultValue="Any"
                 name="radio-buttons-group"
-                value={selectedGender}
+                value={selectedPractitioner}
                 onChange={(e) => handleRadioChange(e.target.value, data)}
               >
                 {!isEmpty(data) &&
@@ -187,18 +173,9 @@ const Practitioner = ({
               control={<Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
               value=""
               label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
-              // checked={anyPractitioner.includes(serviceId)}
               onChange={(e) => {
-                if (e.target.checked) {
-                  setIsAny(true);
-                  // setAnyPractitioner((prev) => [...prev, service.id]);
-                } else {
-                  setIsAny(false);
-                  // const updateArr = anyPractitioner.filter((item) => item !== serviceId);
-                  // setAnyPractitioner(updateArr);
-                }
-
-                setSelectedGender("");
+                setIsAny(e.target.checked);
+                setSelectedPractitioner("");
               }}
             />
           </FormGroup>
