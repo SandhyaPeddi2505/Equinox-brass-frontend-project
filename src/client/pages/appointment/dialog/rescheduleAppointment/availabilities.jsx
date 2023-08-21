@@ -6,15 +6,25 @@ import { renderSlot } from "@utils/appointment";
 import AppointmentStyles from "../../AppointmentStyleConstants";
 import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 
-function Availabilities({ timeSlotDetails, appointmentDate, serviceDetails, appointmentSlot }) {
+function Availabilities({
+  timeSlotDetails,
+  appointmentDate,
+  serviceDetails,
+  appointmentSlot,
+  setSelectedTimeSlot,
+  selectedTimeSlot
+}) {
   const [timeSlots, setTimeSlots] = useState([]);
   const totalDuration = serviceDetails?.totalDuration;
 
-  const selectedSlots = [];
-  const handleSlotSelection = (slot, isSelected) => {};
-  const isSlotSelected = () => {
-    return false;
+  const isSlotSelected = (slot) => {
+    return selectedTimeSlot.startTime === slot.startTime && selectedTimeSlot.endTime === slot.endTime;
   };
+
+  const handleSlotSelection = (slot, isSelected) => {
+    setSelectedTimeSlot(isSelected ? {} : slot);
+  };
+
   useEffect(() => {
     if (timeSlotDetails?.length && appointmentDate) {
       let availabilities = [];
@@ -47,24 +57,33 @@ function Availabilities({ timeSlotDetails, appointmentDate, serviceDetails, appo
     }
   }, [timeSlotDetails, appointmentDate]);
 
+  const isTimeSlotIncluded = (slot, timeSlots) => {
+    return false;
+  };
   return (
     <>
-      {appointmentDate && appointmentSlot ? (
+      {appointmentDate ? (
         !timeSlots?.length ? (
           <Typography>No slots are available for your prefered practitioner on the selected Date</Typography>
         ) : (
           <Grid container>
+            {!isTimeSlotIncluded(appointmentSlot, timeSlots) && (
+              <Typography>
+                The practitioner is not available at the time you requested; however, the fallowing time slots are
+                available when your preferred practitioner is
+              </Typography>
+            )}
             {timeSlots.map((item) => {
               return (
                 <Grid item md={4} lg={4}>
                   <Box sx={{ paddingBottom: "10px" }}>
                     <Button
                       sx={
-                        isSlotSelected(item, selectedSlots)
+                        isSlotSelected(item)
                           ? AppointmentStyles().activeSlotButton
                           : CommonStyleConstants().borderBlueButtonsSmall
                       }
-                      onClick={() => handleSlotSelection(item, isSlotSelected(item, selectedSlots))}
+                      onClick={() => handleSlotSelection(item, isSlotSelected(item))}
                     >
                       {renderSlot(item.startTime)} - {renderSlot(item.endTime)}{" "}
                     </Button>

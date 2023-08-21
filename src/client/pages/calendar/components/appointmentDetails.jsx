@@ -161,9 +161,6 @@ const AppointmentDetails = () => {
     emitter.setHeaderButtonAttr({});
   }, []);
 
-  const handleParentClose = () => {
-    setAppointmentDetails(null);
-  };
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -181,10 +178,6 @@ const AppointmentDetails = () => {
           onClose={() => setIsOpenAppointmentDialog(false)}
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={(data) => setSuccessData(data)}
-          isOpenSuccessPopup={isOpenSuccessPopup}
-          setIsOpenSuccessPopup={setIsOpenSuccessPopup}
-          successData={successData}
-          handleParentClose={handleParentClose}
         />
       )}
       <Box sx={CalendarStyles().backButtonContainer}>
