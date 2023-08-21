@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Practitioner from "./practitioner";
 import { Box, Dialog, Grid, IconButton, Typography } from "@mui/material";
 import { useForm } from "react-hook-form";
@@ -8,6 +8,10 @@ import stepperStyle from "@components/CommonStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
 import Notes from "@pages/appointment/components/notes";
 import RescheduleStyles from "./RescheduleStyles";
+import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
+import { convertDateToUTC } from "@utils/date";
+import { isEmpty } from "lodash";
+import Availabilities from "./availabilities";
 
 const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
   const {
@@ -24,9 +28,14 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
   } = useForm({
     defaultValues: {
       selectedDate: "",
-      selectedTime: ""
+      selectedTime: "",
+      serviceId: "",
+      locationId: "",
+      initialPractitioner: ""
     }
   });
+
+  const { selectedDate, selectedTime, serviceId, locationId, initialPractitioner } = getValues();
   const formRef = useRef();
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -37,6 +46,8 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
   const [isAny, setIsAny] = useState(false);
   const [selectedGender, setSelectedGender] = useState({});
   const [showPractitioner, setShowPractitioner] = useState(false);
+  const [availabilities, setAvailabilities] = useState([]);
+  const [notes, setNotes] = useState("");
   const [selectedPractitionerTypes, setSelectedPractitionerTypes] = useState({
     anyGenderSpecific: [],
     selectedPractitioner: [],
@@ -44,8 +55,44 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
     allPractitioner: [],
     isAny: false
   });
-  const initialPractitioner = appointmentDetails?.customer?.serviceDetail?.practitioner;
 
+  useEffect(() => {
+    watch("selectedDate");
+    watch("selectedTime");
+    watch("serviceId");
+    watch("locationId");
+    watch("initialPractitioner");
+  }, []);
+
+  useEffect(() => {
+    if (!isEmpty(appointmentDetails)) {
+      setValue("serviceId", appointmentDetails?.customer?.serviceDetail?.id);
+      setValue("locationId", appointmentDetails?.locationId);
+      setValue("initialPractitioner", appointmentDetails?.customer?.serviceDetail?.practitioner);
+    }
+  }, [setValue, appointmentDetails]);
+
+  useEffect(() => {
+    if (initialPractitioner?.id && locationId) {
+      const apiPayload = {
+        selectedIds: [initialPractitioner?.id],
+        unselectedIds: [],
+        any: false,
+        locationId,
+        selectedDate: convertDateToUTC("2023-08-21")
+      };
+      dispatch(getPractitionersAvailabilities(apiPayload))
+        .unwrap()
+        .then((resp) => {
+          setIsLoading(false);
+          setAvailabilities(resp);
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          setAvailabilities([]);
+        });
+    }
+  }, [selectedDate, locationId, initialPractitioner]);
   const onSubmit = () => {
     console.log("submit");
   };
@@ -73,10 +120,10 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
           <Grid container sx={RescheduleStyles().containerBox}>
             <Grid item md={12}>
               <Typography>Select Practitioner</Typography>
-              <Typography>Practitioner Preference : {initialPractitioner.trainerPref}</Typography>
+              <Typography>Practitioner Preference : {initialPractitioner?.trainerPref}</Typography>
               {!showPractitioner && (
                 <>
-                  <Typography>Selected Practitioner : {initialPractitioner.name}</Typography>
+                  <Typography>Selected Practitioner : {initialPractitioner?.name}</Typography>
                   <Typography onClick={() => setShowPractitioner(true)}>Edit</Typography>
                 </>
               )}
@@ -87,14 +134,12 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
                   control={control}
                   setSelectedGender={setSelectedGender}
                   selectedGender={selectedGender}
-                  locationId={appointmentDetails?.locationId}
-                  appointmentDetails={appointmentDetails}
+                  locationId={locationId}
+                  serviceId={serviceId}
                   practitioner={practitioner}
                   setPractitioner={setPractitioner}
                   practitionerData={practitionerData}
                   setPractitionerData={setPractitionerData}
-                  isLoading={isLoading}
-                  setIsLoading={setIsLoading}
                   isAny={isAny}
                   setIsAny={setIsAny}
                   setSelectedPractitionerTypes={setSelectedPractitionerTypes}
@@ -102,9 +147,12 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
                 />
               )}
             </Grid>
-
+            <Availabilities
+              serviceDetails={appointmentDetails?.customer?.serviceDetail}
+              timeSlotDetails={availabilities?.selectedIdTimeSlots}
+            />
             <Grid item md={12}>
-              <Notes />
+              <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>
           </Grid>
         </form>

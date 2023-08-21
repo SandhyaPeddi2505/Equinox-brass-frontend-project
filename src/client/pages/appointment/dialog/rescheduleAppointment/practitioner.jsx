@@ -15,7 +15,7 @@ const Practitioner = ({
   setSelectedGender,
   selectedGender,
   locationId,
-  appointmentDetails,
+  serviceId,
   practitioner,
   setPractitioner,
   practitionerData,
@@ -28,11 +28,7 @@ const Practitioner = ({
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
-  const initialServiceId = appointmentDetails?.customer?.serviceDetail?.id;
   const [isLoading, setIsLoading] = useState(false);
-
-  //   const locationId = 3339;
-  const serviceId = initialServiceId; // 995
 
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
