@@ -26,11 +26,11 @@ function Availabilities({
   const { language } = globalReducer;
 
   const isSlotSelected = (slot) => {
-    return selectedTimeSlot.startTime === slot.startTime && selectedTimeSlot.endTime === slot.endTime;
+    return selectedTimeSlot?.startTime === slot.startTime && selectedTimeSlot?.endTime === slot.endTime;
   };
 
   const handleSlotSelection = (slot, isSelected) => {
-    setSelectedTimeSlot(isSelected ? {} : slot);
+    setSelectedTimeSlot(isSelected ? null : slot);
   };
 
   useEffect(() => {
@@ -74,7 +74,6 @@ function Availabilities({
         });
       }
     });
-    console.log(allSelectedSlots);
     if (allSelectedSlots?.length) {
       setUniqueTimeSlots({
         selectedIdTimeSlots: _.groupBy(
@@ -84,10 +83,13 @@ function Availabilities({
           APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         )
       });
+    } else {
+      setUniqueTimeSlots(null);
     }
   }, [availabilities, selectedPractitioner, appointmentDate]);
 
   const isTimeSlotIncluded = (slot, timeSlots) => {
+    appointmentSlot;
     return false;
   };
   return (
@@ -105,7 +107,6 @@ function Availabilities({
             )}
             <>
               {customFilterForPractitioners(uniqueTimeSlots.selectedIdTimeSlots, false).map((item) => {
-                console.log({ item });
                 return (
                   <>
                     {Object.keys(uniqueTimeSlots?.selectedIdTimeSlots)?.length > 1 && (

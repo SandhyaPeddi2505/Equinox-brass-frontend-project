@@ -49,13 +49,14 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
   const createdBy = navigations?.data?.userId;
   const [isLoading, setIsLoading] = useState(false);
   const [isAny, setIsAny] = useState(false);
-  const [selectedPractitioner, setSelectedPractitioner] = useState([]);
+  const [selectedPractitioner, setSelectedPractitioner] = useState(null);
   const [unSelectedPractitioner, setUnSelectedPractitioner] = useState([]);
   const [isEditPractitioner, setIsEditPractitioner] = useState(false);
   const [availabilities, setAvailabilities] = useState([]);
   const [notes, setNotes] = useState("");
-  const [selectedTimeSlot, setSelectedTimeSlot] = useState({});
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
   const [time, setTime] = useState("");
+  const [practitionerData, setPractitionerData] = useState([]);
 
   useEffect(() => {
     watch("appointmentDate");
@@ -81,10 +82,11 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
   useEffect(() => {
     if (selectedPractitioner && locationId && appointmentDate) {
       setAvailabilities({});
+      setSelectedTimeSlot(null);
       const apiPayload = {
-        selectedIds: [selectedPractitioner],
-        unselectedIds: [],
-        any: false,
+        selectedIds: Number(selectedPractitioner) > 0 ? [selectedPractitioner] : [],
+        unselectedIds: unSelectedPractitioner,
+        any: isAny,
         locationId,
         selectedDate: convertDateToUTC(appointmentDate)
       };
@@ -100,23 +102,25 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
           setAvailabilities([]);
         });
     }
-  }, [appointmentDate, locationId, initialPractitioner, appointmentSlot, selectedPractitioner]);
+  }, [appointmentDate, locationId, isAny, appointmentSlot, selectedPractitioner]);
 
   const onSubmit = (data) => {
     const reschedulePayload = {
-      applyToSeries: false,
-      validationOnly: false,
-      rescheduledBy: createdBy,
-      appointmentNotes: notes ? encryptData(notes) : "",
-      event: {
-        startDate: convertDateToUTC(data.appointmentDate),
-        startTime: convertTimeToUTC(selectedTimeSlot.startTime),
-        employees: [initialPractitioner.id]
+      appointmentId: appointmentDetails?.appointmentId,
+      payload: {
+        applyToSeries: false,
+        validationOnly: false,
+        rescheduledBy: createdBy,
+        appointmentNotes: notes ? encryptData(notes) : "",
+        event: {
+          startDate: convertDateToUTC(data.appointmentDate),
+          startTime: convertTimeToUTC(selectedTimeSlot?.startTime),
+          employees: [selectedPractitioner]
+        }
       }
     };
-    console.log(reschedulePayload, data);
     setIsLoading(true);
-    dispatch(updateAppointment(reschedulePayload, appointmentDetails?.appointmentId))
+    dispatch(updateAppointment(reschedulePayload))
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
@@ -134,7 +138,8 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
                 startTime: selectedTimeSlot?.startTime,
                 endTime: selectedTimeSlot?.endTime,
                 addOns: [],
-                practitionerName: initialPractitioner?.name
+                practitionerName:
+                  practitionerData.find((e) => e.id === selectedPractitioner)?.firstName || initialPractitioner?.name
               }
             ]
           });
@@ -188,24 +193,25 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
                 </>
               )}
             </Grid>
-            {isLoading ? (
-              <Backdrop open={isLoading} />
-            ) : (
-              <>
-                <Grid item md={12}>
-                  {isEditPractitioner && (
-                    <Practitioner
-                      control={control}
-                      setSelectedPractitioner={setSelectedPractitioner}
-                      selectedPractitioner={selectedPractitioner}
-                      locationId={locationId}
-                      serviceId={serviceId}
-                      isAny={isAny}
-                      setIsAny={setIsAny}
-                      setUnSelectedPractitioner={setUnSelectedPractitioner}
-                    />
-                  )}
-                </Grid>
+            {isLoading && <Backdrop open={isLoading} />}
+            <>
+              <Grid item md={12}>
+                {isEditPractitioner && (
+                  <Practitioner
+                    control={control}
+                    setSelectedPractitioner={setSelectedPractitioner}
+                    selectedPractitioner={selectedPractitioner}
+                    locationId={locationId}
+                    serviceId={serviceId}
+                    isAny={isAny}
+                    setIsAny={setIsAny}
+                    setUnSelectedPractitioner={setUnSelectedPractitioner}
+                    setPractitionerData={setPractitionerData}
+                    practitionerData={practitionerData}
+                  />
+                )}
+              </Grid>
+              {selectedPractitioner && (
                 <Availabilities
                   serviceDetails={appointmentDetails?.customer?.serviceDetail}
                   availabilities={availabilities}
@@ -215,15 +221,18 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
                   setSelectedTimeSlot={setSelectedTimeSlot}
                   selectedPractitioner={selectedPractitioner}
                 />
-              </>
-            )}
+              )}
+            </>
+
             <Grid item md={12}>
               <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>
             <Box display="flex" justifyContent="center" alignItems="center">
-              <Button sx={RescheduleStyles().proceedButtons} type="submit">
-                {locales[language].RESCHEDULE}
-              </Button>
+              {selectedPractitioner && selectedTimeSlot && appointmentDate && (
+                <Button sx={RescheduleStyles().proceedButtons} type="submit">
+                  {locales[language].RESCHEDULE}
+                </Button>
+              )}
             </Box>
           </Grid>
         </form>

@@ -17,14 +17,15 @@ const Practitioner = ({
   locationId,
   serviceId,
   isAny,
-  setIsAny
+  setIsAny,
+  practitionerData,
+  setPractitionerData
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
   const [isLoading, setIsLoading] = useState(false);
-  const [practitionerData, setPractitionerData] = useState([]);
 
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
