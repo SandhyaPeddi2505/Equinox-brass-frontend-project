@@ -202,7 +202,11 @@ const AppointmentDetails = () => {
         customerData={selectedEvent}
         cancellationReasons={cancellationReasons}
       />
-      <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
+      <AppointmentSuccessDialog
+        open={appointmentSuccess}
+        appointmentDate={selectedEvent?.date}
+        onClose={() => setAppointmentSuccess(false)}
+      />
       <Grid container spacing={4}>
         <Grid item lg={8} md={8}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
