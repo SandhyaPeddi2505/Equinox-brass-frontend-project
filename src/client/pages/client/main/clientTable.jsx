@@ -16,7 +16,7 @@ import { renderMemberStatus } from "@utils/calender";
 const defaultProps = {
   columns: [],
   rows: [],
-  id: "clientId",
+  id: "externalId",
   paginationModel: { page: 0, pageSize: 10 },
   rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
   height: 372,
@@ -36,7 +36,7 @@ const ClientTable = (props) => {
 
   const columnsData = [
     {
-      field: "clientId",
+      field: "externalId",
       renderHeader: () => <Box sx={ClientStyles().tableHead}>{locales[language].CLIENT_ID}</Box>,
       headerAlign: "left",
       minWidth: 150,
@@ -165,14 +165,16 @@ const ClientTable = (props) => {
   };
 
   const handleRowClick = (row) => {
-    navigate(`/client/details/${row.row.clientId}`);
+    navigate(`/client/details/${row.row.externalId}`);
   };
 
   const navigate = useNavigate();
 
   const searchValue = (event) => {
-    setsearchedValue(event.target.value);
-    setController({ ...controller, page: 0 });
+    if (event?.target?.value?.length > 2) {
+      setsearchedValue(event.target.value);
+      setController({ ...controller, page: 0 });
+    }
   };
 
   const handlePageChange = (event, newPage) => {
