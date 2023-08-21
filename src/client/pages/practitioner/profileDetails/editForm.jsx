@@ -13,6 +13,7 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
 import { updateTechnicianDetailsData } from "@redux/slices/technicianSlice";
+import { LICENCE } from "@config/app-config";
 
 const details = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -353,24 +354,30 @@ const details = (props) => {
               rules={{
                 required: errorMessage.Required
               }}
-              defaultValue=""
               render={({ field }) => (
                 <TextField
                   {...field}
-                  label={locales[language].LICENCE}
+                  id="outlined-select-currency"
+                  sx={{ minWidth: "100%" }}
+                  select
                   variant="outlined"
                   fullWidth
                   margin="dense"
-                  size="medium"
+                  size="small"
                   width="100%"
                   error={!!errors.license}
+                  label={locales[language].LICENCE}
+                  value={String(field?.value)}
                   helperText={errors.license ? errors.license.message : null}
-                  inputProps={{
-                    style: {
-                      height: "12px"
-                    }
-                  }}
-                />
+                  SelectProps={styleData.dropdownBackground}
+                >
+                  {LICENCE &&
+                    LICENCE.map((option) => (
+                      <MenuItem key={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
+                        {option.name}
+                      </MenuItem>
+                    ))}
+                </TextField>
               )}
             />
           </Grid>

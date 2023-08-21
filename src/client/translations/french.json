@@ -478,5 +478,6 @@
   "STAFF_NAME": "Nom du personnel",
   "CANCEL_REASON": "Motif d'annulation",
   "RESCHEDULE_APPOINTMENT": "Reporter un rendez-vous",
-  "LAST_PRACTITIONER": "Dernier praticien"
+  "LAST_PRACTITIONER": "Dernier praticien",
+  "SELECT_REASON": "Sélectionnez la raison"
 }

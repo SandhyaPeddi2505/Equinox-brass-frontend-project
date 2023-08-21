@@ -35,7 +35,7 @@ const AppointmentSuccessDialog = ({ open, onClose, data }) => {
                 <Typography sx={DialogStyles().appointmentSuccessSubtitle}>
                   {locales[language].CANCELLED_APPOINTMENT}
                 </Typography>
-                <Typography sx={DialogStyles().appointmentSuccessData}>{locales[language].REFUND_TEXT}</Typography>
+                {/* <Typography sx={DialogStyles().appointmentSuccessData}>{locales[language].REFUND_TEXT}</Typography> */}
               </Box>
 
               <Button

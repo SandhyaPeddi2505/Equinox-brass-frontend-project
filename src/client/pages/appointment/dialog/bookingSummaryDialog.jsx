@@ -35,6 +35,7 @@ const BookingSummaryDialog = ({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
+  const clientDetailsData = useSelector((state) => state.clientDetails?.data?.data);
   const createdBy = navigations?.data?.userId;
   const { appointmentDate, customerDetails, location, appointmentDetails, clientCardsList } = bookingSummaryData;
   const [isLoading, setIsLoading] = useState(false);
@@ -163,7 +164,9 @@ const BookingSummaryDialog = ({
                 clientId: customerDetails.clientId || 0,
                 notes: "",
                 payment: {
-                  paySourceId: null,
+                  paySourceId: clientDetailsData?.cardOnFile?.length
+                    ? clientDetailsData?.cardOnFile?.find((card) => card?.cardNumber === cardSelected)?.cardId
+                    : null,
                   gratuity: {
                     type: gratuityType?.toLowerCase(),
                     value: gratuityPercent?.toString()
