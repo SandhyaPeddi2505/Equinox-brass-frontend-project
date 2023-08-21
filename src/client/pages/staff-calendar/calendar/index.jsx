@@ -41,7 +41,7 @@ import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-
+import { getCachedUser } from "@config/msal-auth";
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
@@ -75,6 +75,7 @@ const CalenderView = ({
   const [calendarView, setView] = useState("day");
   const [scrollToLeft, setScrollToLeft] = useState(0);
   const [scrollToRight, setScrollToRight] = useState(true);
+
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
@@ -93,7 +94,9 @@ const CalenderView = ({
     const tempEvents = [];
     const dates = date || defaultDate;
     const params = {
-      date: convertDateToUTC(dates)
+      date: convertDateToUTC(dates),
+      employeeId: currentUserId,
+      locationId: selectedLocation?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -135,7 +138,7 @@ const CalenderView = ({
     const data = {};
     data.endDate = convertDateToUTC(date);
     data.startDate = weekStart ? convertDateToUTC(weekStart) : convertDateToUTC(weekStartDate);
-    data.employeeId = navigations?.data?.employeeId;
+    data.employeeId = currentUserId;
     data.locationId = selectedLocation?.locationId;
     const tempEvents = [];
     dispatch(getWeeklyEventsList(data))
