@@ -24,7 +24,7 @@ import {
   getServicesNames,
   hasPractitionerData
 } from "@utils/appointmentTabs";
-import RescheduleAppointment from "./rescheduleApointment";
+
 const UpdateAppointmentDialog = ({
   appointmentDetails,
   isOpen,
@@ -218,13 +218,13 @@ const UpdateAppointmentDialog = ({
         setServiceSelectionGrouped([]);
         setAllTabsPayload([]);
       }
-      const allServices = [];
+      let allServices = [];
       setServiceAddOns((prev) => prev.filter((node) => ![service.id].includes(node.serviceId)));
       const modifyAllTabsPayload = [];
       if (allTabsPayload?.length) {
         allTabsPayload.forEach((item) => {
           if (item.services?.length) {
-            const modifiedServices = [];
+            let modifiedServices = [];
             item.services.forEach((eachService) => {
               if (eachService.id !== service.id) {
                 const practitionerService = checkPractitionerData(allTabsPayload, eachService.id)
@@ -514,7 +514,7 @@ const UpdateAppointmentDialog = ({
           open={isOpen}
         >
           <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
-            {/* <Stepper
+            <Stepper
               stepDefinations={stepDefinations}
               handleClose={handleClose}
               showBackButton={isShowBackButton}
@@ -524,22 +524,7 @@ const UpdateAppointmentDialog = ({
               isShowNextButton={isShowNextButton(currentStep)}
               currentStepInParent={currentStep}
               submitButtonText={locales[language].BOOKING_SUMMARY}
-            /> */}
-            <RescheduleAppointment
-              control={control}
-              setSelectedGender={setSelectedGender}
-              selectedGender={selectedGender}
-              practitionerDetails={practitionerDetails}
-              setPractitionerDetails={setPractitionerDetails}
-              anyPractitioner={anyPractitioner}
-              setAnyPractitioner={setAnyPractitioner}
-              selectedPractitionerId={selectedPractitionerId}
-              setSelectedPractitionerId={setSelectedPractitionerId}
-              locationId={selectedStates?.location?.id}
-              setSelectedSlots={setSelectedSlots}
-              appointmentDetails={appointmentDetails}
             />
-            <button type="submit">Reschedule</button>
           </form>
         </Dialog>
       )}

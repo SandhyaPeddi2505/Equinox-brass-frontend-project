@@ -5,10 +5,10 @@ import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import { isEmpty } from "lodash";
 import { Box, Checkbox, FormControl, FormControlLabel, Typography, RadioGroup, Radio, FormGroup } from "@mui/material";
-import AppointmentStyles from "../../AppointmentStyleConstants";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
 import { showSnackBar } from "@redux/slices/global";
-import { SettingsSystemDaydreamOutlined } from "@mui/icons-material";
+import Backdrop from "@components/loader";
 
 const Practitioner = ({
   control,
@@ -20,8 +20,6 @@ const Practitioner = ({
   setPractitioner,
   practitionerData,
   setPractitionerData,
-  isLoading,
-  setIsLoading,
   isAny,
   setIsAny,
   setSelectedPractitionerTypes
@@ -31,6 +29,7 @@ const Practitioner = ({
   const dispatch = useDispatch();
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
   const initialServiceId = appointmentDetails?.customer?.serviceDetail?.id;
+  const [isLoading, setIsLoading] = useState(false);
 
   //   const locationId = 3339;
   const serviceId = initialServiceId; // 995
@@ -178,43 +177,47 @@ const Practitioner = ({
 
   return (
     <>
-      <React.Fragment>
-        <FormGroup sx={AppointmentStyles().radioGroups}>
-          <FormControlLabel
-            sx={AppointmentStyles().anyPractitioner}
-            control={<Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
-            value=""
-            label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
-            // checked={anyPractitioner.includes(serviceId)}
-            onChange={(e) => {
-              if (e.target.checked) {
-                setIsAny(true);
-                // setAnyPractitioner((prev) => [...prev, service.id]);
-              } else {
-                setIsAny(false);
-                // const updateArr = anyPractitioner.filter((item) => item !== serviceId);
-                // setAnyPractitioner(updateArr);
-              }
+      {isLoading ? (
+        <Backdrop open={isLoading} />
+      ) : (
+        <React.Fragment>
+          <FormGroup sx={AppointmentStyles().radioGroups}>
+            <FormControlLabel
+              sx={AppointmentStyles().anyPractitioner}
+              control={<Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
+              value=""
+              label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
+              // checked={anyPractitioner.includes(serviceId)}
+              onChange={(e) => {
+                if (e.target.checked) {
+                  setIsAny(true);
+                  // setAnyPractitioner((prev) => [...prev, service.id]);
+                } else {
+                  setIsAny(false);
+                  // const updateArr = anyPractitioner.filter((item) => item !== serviceId);
+                  // setAnyPractitioner(updateArr);
+                }
 
-              setSelectedGender("");
-            }}
+                setSelectedGender("");
+              }}
+            />
+          </FormGroup>
+          <Controller
+            control={control}
+            name="Practitioner"
+            render={({ field }) => (
+              <Box sx={{ display: "flex" }}>
+                {Object.values(practitionerValues).length &&
+                  getRadioOptions(practitionerValues.male, PRACTITIONER_TYPES.MALE_LABEL, field)}
+                {Object.values(practitionerValues).length &&
+                  getRadioOptions(practitionerValues.female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
+                {Object.values(practitionerValues).length &&
+                  getRadioOptions(practitionerValues.nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
+              </Box>
+            )}
           />
-        </FormGroup>
-        <Controller
-          control={control}
-          name="Practitioner"
-          render={({ field }) => (
-            <Box sx={{ display: "flex" }}>
-              {Object.values(practitionerValues).length &&
-                getRadioOptions(practitionerValues.male, PRACTITIONER_TYPES.MALE_LABEL, field)}
-              {Object.values(practitionerValues).length &&
-                getRadioOptions(practitionerValues.female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
-              {Object.values(practitionerValues).length &&
-                getRadioOptions(practitionerValues.nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
-            </Box>
-          )}
-        />
-      </React.Fragment>
+        </React.Fragment>
+      )}
     </>
   );
 };
