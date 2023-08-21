@@ -29,13 +29,18 @@ const RescheduleStyles = () => {
     textTransform: "capitalize",
     ml: 1
   };
+  const startTime = {
+    width: "100%"
+    // marginRight: "8px"
+  };
   return {
     containerBox,
     header,
     datepickerStyle,
     autoCompleteText,
     autoCompleteTextFeild,
-    proceedButtons
+    proceedButtons,
+    startTime
   };
 };
 export default RescheduleStyles;

@@ -16,6 +16,7 @@ import { isEmpty } from "lodash";
 import Availabilities from "./availabilities";
 import { locales } from "@translations";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { timeSlots } from "@utils/countDownTimer";
 
 const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
   const {
@@ -44,14 +45,13 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [practitioner, setPractitioner] = useState([]);
-  const [practitionerData, setPractitionerData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isAny, setIsAny] = useState(false);
   const [selectedGender, setSelectedGender] = useState({});
   const [showPractitioner, setShowPractitioner] = useState(false);
   const [availabilities, setAvailabilities] = useState([]);
   const [notes, setNotes] = useState("");
+  const [time, setTime] = useState("");
   const [selectedPractitionerTypes, setSelectedPractitionerTypes] = useState({
     anyGenderSpecific: [],
     selectedPractitioner: [],
@@ -101,7 +101,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
   const onSubmit = (data) => {
     console.log(data, "submit");
   };
-  const timeSlot = ["07-10", "11-15"];
+
   return (
     <>
       <Dialog
@@ -146,18 +146,26 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
               <Controller
                 control={control}
                 name={"appointmentSlot"}
-                render={({ field: { onChange } }) => (
+                render={({ field: { onChange, value } }) => (
                   <Autocomplete
                     freeSolo
-                    options={timeSlot}
-                    sx={RescheduleStyles().autoCompleteTextFeild}
-                    renderInput={(params) => (
-                      <TextField {...params} label={locales[language].SELECT_TIME} variant="outlined" />
-                    )}
-                    onChange={(e) => {
-                      console.log(e);
-                      onChange(e.target.value);
+                    options={timeSlots}
+                    onChange={(event, values) => {
+                      onChange(values);
+                      values ? setTime(values) : setTime("");
                     }}
+                    value={value}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Select Time"
+                        variant="outlined"
+                        onChange={onChange}
+                        sx={RescheduleStyles.startTime}
+                        // error={!!errors.appointmentSlot}
+                        // helperText={errors.appointmentSlot ? errors.appointmentSlot.message : null}
+                      />
+                    )}
                   />
                 )}
               />
@@ -180,10 +188,6 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose }) => {
                   selectedGender={selectedGender}
                   locationId={locationId}
                   serviceId={serviceId}
-                  practitioner={practitioner}
-                  setPractitioner={setPractitioner}
-                  practitionerData={practitionerData}
-                  setPractitionerData={setPractitionerData}
                   isAny={isAny}
                   setIsAny={setIsAny}
                   setSelectedPractitionerTypes={setSelectedPractitionerTypes}

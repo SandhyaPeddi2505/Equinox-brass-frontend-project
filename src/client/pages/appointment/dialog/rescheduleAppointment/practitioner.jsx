@@ -16,10 +16,6 @@ const Practitioner = ({
   selectedGender,
   locationId,
   serviceId,
-  practitioner,
-  setPractitioner,
-  practitionerData,
-  setPractitionerData,
   isAny,
   setIsAny,
   setSelectedPractitionerTypes
@@ -29,6 +25,8 @@ const Practitioner = ({
   const dispatch = useDispatch();
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
   const [isLoading, setIsLoading] = useState(false);
+  const [practitionerData, setPractitionerData] = useState([]);
+  const [practitioner, setPractitioner] = useState([]);
 
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
@@ -142,28 +140,34 @@ const Practitioner = ({
             : ""}
         </Typography>
         <FormControl>
-          <RadioGroup
-            aria-labelledby="demo-radio-buttons-group-label"
-            defaultValue="Any"
-            name="radio-buttons-group"
-            value={selectedGender}
-            onChange={(e) => handleRadioChange(e.target.value, data)}
-          >
-            {!isEmpty(data) &&
-              data.map((item) => {
-                return (
-                  <>
-                    <FormControlLabel
-                      disabled={isAny}
-                      key={item.id}
-                      value={item.id}
-                      control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
-                      label={item.firstName + " " + item.lastName}
-                    />
-                  </>
-                );
-              })}
-          </RadioGroup>
+          <Controller
+            control={control}
+            name={"practitioner"}
+            render={({ field: { onChange, value } }) => (
+              <RadioGroup
+                aria-labelledby="demo-radio-buttons-group-label"
+                defaultValue="Any"
+                name="radio-buttons-group"
+                value={selectedGender}
+                onChange={(e) => handleRadioChange(e.target.value, data)}
+              >
+                {!isEmpty(data) &&
+                  data.map((item) => {
+                    return (
+                      <>
+                        <FormControlLabel
+                          disabled={isAny}
+                          key={item.id}
+                          value={item.id}
+                          control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
+                          label={item.firstName + " " + item.lastName}
+                        />
+                      </>
+                    );
+                  })}
+              </RadioGroup>
+            )}
+          />
         </FormControl>
       </Box>
     ) : (
@@ -198,20 +202,15 @@ const Practitioner = ({
               }}
             />
           </FormGroup>
-          <Controller
-            control={control}
-            name="Practitioner"
-            render={({ field }) => (
-              <Box sx={{ display: "flex" }}>
-                {Object.values(practitionerValues).length &&
-                  getRadioOptions(practitionerValues.male, PRACTITIONER_TYPES.MALE_LABEL, field)}
-                {Object.values(practitionerValues).length &&
-                  getRadioOptions(practitionerValues.female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
-                {Object.values(practitionerValues).length &&
-                  getRadioOptions(practitionerValues.nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
-              </Box>
-            )}
-          />
+
+          <Box sx={{ display: "flex" }}>
+            {Object.values(practitionerValues).length &&
+              getRadioOptions(practitionerValues.male, PRACTITIONER_TYPES.MALE_LABEL)}
+            {Object.values(practitionerValues).length &&
+              getRadioOptions(practitionerValues.female, PRACTITIONER_TYPES.FEMALE_LABEL)}
+            {Object.values(practitionerValues).length &&
+              getRadioOptions(practitionerValues.nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL)}
+          </Box>
         </React.Fragment>
       )}
     </>
