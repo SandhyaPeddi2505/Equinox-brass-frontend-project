@@ -479,5 +479,7 @@
   "CANCEL_REASON": "Motif d'annulation",
   "RESCHEDULE_APPOINTMENT": "Reporter un rendez-vous",
   "LAST_PRACTITIONER": "Dernier praticien",
-  "SELECT_REASON": "Sélectionnez la raison"
+  "SELECT_REASON": "Sélectionnez la raison",
+  "PRACTITIONER_PREF":"Préférence du praticien",
+  "SELECTED_PRACTITIONER":"Praticien sélectionné"
 }

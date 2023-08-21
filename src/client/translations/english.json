@@ -505,5 +505,10 @@
   "CANCEL_REASON": "Cancellation Reason",
   "RESCHEDULE_APPOINTMENT": "Reschedule Appointment",
   "LAST_PRACTITIONER": "Last practitioner",
-  "SELECT_REASON": "Select Reason"
+  "SELECT_REASON": "Select Reason",
+  "PRACTITIONER_PREF":"Practitioner Preference",
+  "SELECTED_PRACTITIONER":"Selected Practitioner"
+
+
+
 }

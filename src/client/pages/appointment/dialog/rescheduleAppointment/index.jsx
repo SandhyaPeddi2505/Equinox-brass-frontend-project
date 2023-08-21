@@ -1,28 +1,23 @@
 import React, { useState, useRef, useEffect } from "react";
 import Practitioner from "./practitioner";
 import { Box, Dialog, Grid, IconButton, Typography, TextField, Autocomplete, Button } from "@mui/material";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
-import { LocalizationProvider } from "@mui/x-date-pickers";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import stepperStyle from "@components/CommonStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
 import Notes from "@pages/appointment/components/notes";
 import RescheduleStyles from "./RescheduleStyles";
-import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
+import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
 import { encryptData } from "@utils/common";
 import { isEmpty, first as _first } from "lodash";
 import Availabilities from "./availabilities";
 import { locales } from "@translations";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import Backdrop from "@components/loader";
-import { updateAppointment } from "@redux/slices/appointmentSlice";
-import { timeSlots } from "@utils/countDownTimer";
-import { errorMessage } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
 
+import SelectDateTime from "./dateTime";
 const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppointmentSuccess, setSuccessData }) => {
   const {
     register,
@@ -173,7 +168,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         }}
       >
         <Box sx={RescheduleStyles().header}>
-          <Typography>Reschedule Appointment</Typography>
+          <Typography>{locales[language].RESCHEDULE_APPOINTMENT}</Typography>
           <Box sx={stepperStyle().stepperCloseButtonsRight}>
             <IconButton onClick={onClose} aria-label="close">
               <CloseIcon />
@@ -182,62 +177,18 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         </Box>
         <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
           <Grid container sx={RescheduleStyles().containerBox}>
-            <Grid item md={6}>
-              <Controller
-                name={"appointmentDate"}
-                control={control}
-                rules={{ required: errorMessage.required }}
-                defaultValue={appointmentDate}
-                render={({ field: { onChange, value }, fieldState: { error } }) => (
-                  <LocalizationProvider dateAdapter={AdapterDateFns}>
-                    <DatePicker
-                      defaultValue={appointmentDate}
-                      label={locales[language].SELECT_DATE}
-                      sx={RescheduleStyles().datepickerStyle}
-                      onChange={(event) => {
-                        onChange(event);
-                      }}
-                      renderInput={(params) => <TextField {...params} />}
-                    />
-                  </LocalizationProvider>
-                )}
-              />
-            </Grid>
-            <Grid item md={6}>
-              <Controller
-                control={control}
-                name={"appointmentSlot"}
-                render={({ field: { onChange, value } }) => (
-                  <Autocomplete
-                    freeSolo
-                    options={timeSlots}
-                    onChange={(event, values) => {
-                      onChange(values);
-                      values ? setTime(values) : setTime("");
-                    }}
-                    value={value}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label="Select Time"
-                        variant="outlined"
-                        onChange={onChange}
-                        sx={RescheduleStyles.startTime}
-                        // error={!!errors.appointmentSlot}
-                        // helperText={errors.appointmentSlot ? errors.appointmentSlot.message : null}
-                      />
-                    )}
-                  />
-                )}
-              />
-            </Grid>
+            <SelectDateTime control={control} appointmentDate={appointmentDate} setTime={setTime} />
             <Grid item md={12}>
-              <Typography>Select Practitioner</Typography>
-              <Typography>Practitioner Preference : {initialPractitioner?.trainerPref}</Typography>
+              <Typography>{locales[language].SELECT_PRACTITIONER}</Typography>
+              <Typography>
+                {locales[language].PRACTITIONER_PREF} : {initialPractitioner?.trainerPref}
+              </Typography>
               {!showPractitioner && (
                 <>
-                  <Typography>Selected Practitioner : {initialPractitioner?.name}</Typography>
-                  <Typography onClick={() => setShowPractitioner(true)}>Edit</Typography>
+                  <Typography>
+                    {locales[language].SELECTED_PRACTITIONER} : {initialPractitioner?.name}
+                  </Typography>
+                  <Typography onClick={() => setShowPractitioner(true)}>{locales[language].EDIT}</Typography>
                 </>
               )}
             </Grid>
