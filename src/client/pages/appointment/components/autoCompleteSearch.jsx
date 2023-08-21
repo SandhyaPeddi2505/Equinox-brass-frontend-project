@@ -49,7 +49,7 @@ function SearchField({
       disabled={disabled}
       onInputChange={(e) => {
         if (e?.target?.value) {
-          searchCustomer(e);
+          if (e?.target?.value?.length > 2) searchCustomer(e);
         } else {
           resetField();
         }

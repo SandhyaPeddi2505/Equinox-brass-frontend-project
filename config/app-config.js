@@ -535,5 +535,18 @@ module.exports = {
     UK: "GBP",
     IN: "INR",
     US: "USD"
-  }
+  },
+  RECURRING_TYPES_V2: {
+    DAILY: "DAILY",
+    WEEKLY: "WEEKLY",
+    DATE_OF_MONTH: "DATE OF MONTH",
+    DAY_OF_MONTH: "DAY OF MONTH"
+  },
+  LICENCE: [
+    { id: "LE", name: "LE" },
+    { id: "LMT", name: "LMT" },
+    { id: "D", name: "D" },
+    { id: "WS", name: "WS" },
+    { id: "LA", name: "LA" }
+  ]
 };

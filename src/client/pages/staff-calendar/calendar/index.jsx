@@ -7,10 +7,10 @@ import CustomPickersDay, {
   HeaderDateDayView,
   HeaderDateWeekView
 } from "./components/customPickersDay";
-import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
+import { PickersDay } from "@mui/x-date-pickers/PickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { calendarFilter, getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
-import { convertDateToUTC, convertTimeToUTC, getTimeZoneAbbreviation, getYearMonthDateFormat } from "@utils/date";
+import { convertDateToUTC, getTimeZoneAbbreviation } from "@utils/date";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 import { getFullName, getInitials, getOtherAppointmentName, getTrainerPrefColors } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";

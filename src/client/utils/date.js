@@ -43,8 +43,8 @@ export const getDurationBetweenTime = (startTime, endTime) => {
   const minutes = moment.utc(moment(endTime, "HH:mm").diff(moment(startTime, "HH:mm"))).format("mm");
   return { hours, minutes, duration };
 };
-export const isDateInRange = (date, startDate, endDate) => {
-  return date >= startDate && date <= endDate;
+export const isDateInRange = (inputDate, startDate, endDate) => {
+  return moment(inputDate).isBetween(startDate, endDate, null, "[]");
 };
 
 export const getDateISO = (date) => {
@@ -93,11 +93,13 @@ export function convertToLocalTime(utcDateTime, inputFormat, timezone) {
 }
 
 // Function to convert local date and time to UTC using moment.js
-export function convertDateToUTC(localDateTime, timeZone) {
+export function convertDateToUTC(localDateTime, isLocal = false, inputFormat = DATE_CONFIG.YEAR_DATE_FORMAT) {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
-
+  if (isLocal) {
+    return moment(localDateTime).format(inputFormat);
+  }
   return moment(localDateTime).format(DATE_CONFIG.YEAR_DATE_FORMAT);
 }
 

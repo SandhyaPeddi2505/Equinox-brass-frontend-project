@@ -154,8 +154,7 @@ export const SAMPLE_CRUD = {
 
 export const USERS = {
   usersList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}?firstName_like=${data}`;
-    else return `${API_BASE_ENDPOINT}user-access-service/v1/users/1`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/1?locationId=${data}`;
   },
   createUsers: () => {
     return `${API_BASE_ENDPOINT}user-access-service/v1/users/user`;
@@ -228,8 +227,11 @@ export const UNIVERSAL_CALENDAR = {
   updateCheckIn: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}/${data?.updatedBy}`;
   },
-  cancelEvent: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/cancelEvent`;
+  cancelEvent: (eventInstanceId) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${eventInstanceId}/cancel`;
+  },
+  getCancelReasons: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/cancellationReasons`;
   },
   weekAppointments: (locationId, start, end, practitionerId) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/${locationId}/${start}/${end}/${practitionerId}`;
@@ -464,8 +466,11 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/practitioner/timeslotdetails`;
   },
   createAppointment: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events`;
   },
+  // createAppointment: () => {
+  //   return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
+  // },
   fetchAddonsByServices: () => {
     return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`;
   },
@@ -476,11 +481,14 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;
   },
   fetchServicesByLocationAndTrainer: (locationId, trainerId) => {
-    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}/?employeeId=${trainerId}`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}?employeeId=${trainerId}`;
   },
-  updateAppointment: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/rescheduleEvent`;
+  updateAppointment: (appointmentId) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}/reschedule`;
   }
+  // updateAppointment: () => {
+  //   return `${API_BASE_ENDPOINT}event-manager-service/events/rescheduleEvent`;
+  // }
 };
 
 export const User = {};

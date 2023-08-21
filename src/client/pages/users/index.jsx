@@ -1,11 +1,12 @@
 import "./index.scss";
 
-import { ACTION_OPTIONS, successMessage } from "@config/app-config";
+import { ACTION_OPTIONS, successMessage,constants} from "@config/app-config";
 import { Box, Button, Checkbox, Chip, Switch, TextField } from "@mui/material";
 import { DisabledByDefaultRounded, KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 import Backdrop from "@components/loader";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
@@ -14,7 +15,6 @@ import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
@@ -35,10 +35,10 @@ const Users = () => {
   const [showInactiveUsers, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
-
+  const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation))?.locationId;
   const getUsersList = (loading, loadData) => {
     if (loading) setIsLoading(true);
-    dispatch(getUsers())
+    dispatch(getUsers(selectedSpaLocation))
       .unwrap()
       .then((response) => {
         setUserList(manageUsersData(response.users));
@@ -254,7 +254,7 @@ const Users = () => {
       .unwrap()
       .then((resp) => {
         getUsersList();
-        dispatch(getUsers());
+        dispatch(getUsers(selectedSpaLocation));
         dispatch(
           showSnackBar({
             open: true,
