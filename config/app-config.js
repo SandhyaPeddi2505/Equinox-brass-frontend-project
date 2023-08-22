@@ -546,7 +546,6 @@ module.exports = {
     { id: "LE", name: "LE" },
     { id: "LMT", name: "LMT" },
     { id: "D", name: "D" },
-    { id: "WS", name: "WS" },
-    { id: "LA", name: "LA" }
+    { id: "WS", name: "WS" }
   ]
 };

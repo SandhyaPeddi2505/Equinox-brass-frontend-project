@@ -42,6 +42,7 @@ import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { getCachedUser } from "@config/msal-auth";
+import { useLocation } from "react-router-dom";
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
@@ -65,7 +66,9 @@ const CalenderView = ({
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
-  const [defaultDate, setDefaultDate] = useState(new Date());
+  const location = useLocation();
+  const selectedDate = location?.state?.selectedDate;
+  const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [showMyCalendar, setShowMyCalendar] = useState(true);
