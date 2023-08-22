@@ -33,9 +33,9 @@ export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employe
 
   // Generate the time slots
   let slotStartTime = new Date(startDate); // Initialize slot start time with the start date
-  while (slotStartTime <= endDate) {
+  while (slotStartTime < endDate) {
     const slotEndTime = new Date(slotStartTime.getTime() + duration * 60000);
-    if (slotEndTime < endDate) {
+    if (slotEndTime <= endDate) {
       const isOverlap =
         givenTimeSlots?.length &&
         givenTimeSlots.some((existingSlot) => {
