@@ -115,8 +115,8 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         rescheduledBy: createdBy,
         appointmentNotes: notes ? encryptData(notes) : "",
         event: {
-          startDate: convertDateToUTC(data.appointmentDate),
-          startTime: convertTimeToUTC(selectedTimeSlot?.startTime),
+          startDate: convertDateToUTC(data.appointmentDate, true),
+          startTime: selectedTimeSlot?.startTime,
           employees: [selectedTimeSlot.employeeId]
         }
       }
@@ -136,6 +136,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
               {
                 appointmentDate,
                 name: serviceDetails.name,
+                parentServiceName: appointmentDetails.parentServiceName,
                 isReccuring: false,
                 startTime: selectedTimeSlot?.startTime,
                 endTime: selectedTimeSlot?.endTime,
