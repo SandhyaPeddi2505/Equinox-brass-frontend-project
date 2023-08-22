@@ -59,6 +59,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
   const [note, setNote] = useState("");
   const [availableTimeSlot, setAvailableTimeSlot] = useState([]);
   const [selectedDate, setSelectedDate] = useState("");
+  const [showCalender, setShowCalender] = useState(false);
   const [initialValue, setInitialValue] = useState(dayjs(new Date()));
   const dispatch = useDispatch();
   useEffect(() => {
@@ -66,6 +67,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
       setInitialValue(dayjs(appointmentDate));
       setNotesRecord([]);
     }
+    setShowCalender(true)
   }, [appointmentDate]);
 
   useEffect(() => {
@@ -159,7 +161,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
   }
   return (
     <>
-      <LocalizationProvider dateAdapter={AdapterDayjs}>
+     {showCalender && <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DateCalendar
           defaultValue={initialValue}
           value={initialValue}
@@ -198,7 +200,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
           disablePast={true}
           shouldDisableDate={shouldDisableDate}
         />
-      </LocalizationProvider>
+      </LocalizationProvider>}
       {(availableTimeSlot?.length || note) && (
         <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
           <Box sx={{ display: "flex" }}>
