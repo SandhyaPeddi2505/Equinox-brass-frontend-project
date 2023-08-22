@@ -83,7 +83,8 @@ const CalenderView = ({
 
   const [calendarView, setView] = useState("day");
   const [scrollToLeft, setScrollToLeft] = useState(0);
-  const [scrollToRight, setScrollToRight] = useState(true);
+  const [scrollWidth, setScrollWidth] = useState();
+
 
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
@@ -111,6 +112,7 @@ const CalenderView = ({
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
+          setScrollWidth(resp?.length > 5 ? 1 : 0);
           setResourceMap(resp);
           resp?.forEach((resource) => tempEvents?.push(resource?.appointments));
           tempEvents?.flat().forEach((event) => {
@@ -153,6 +155,7 @@ const CalenderView = ({
     dispatch(getWeeklyEventsList(data))
       .then((resp) => {
         if (resp?.payload?.length) {
+          setScrollWidth(resp?.payload?.length > 5 ? 1 : 0);
           resp?.payload?.forEach((resource) => tempEvents?.push(resource?.appointments));
           tempEvents?.flat().forEach((event) => {
             event.resourceId = event?.practitionerId;
@@ -526,6 +529,7 @@ const CalenderView = ({
     if (element) {
       element.scrollLeft += 200;
       setScrollToLeft(element.scrollLeft);
+      setScrollWidth(element.scrollWidth - element.clientWidth)
     }
   };
 
@@ -815,7 +819,7 @@ const CalenderView = ({
                   <img src={leftScroll} />
                 </Button>
               )}
-              {scrollToRight && (
+              {Math.ceil(scrollToLeft) < scrollWidth && (
                 <Button
                   onClick={handleScrollRight}
                   disableRipple
