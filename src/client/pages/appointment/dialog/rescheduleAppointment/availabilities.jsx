@@ -94,7 +94,12 @@ function Availabilities({
     const selectedIdTimeSlots = timeSlots.selectedIdTimeSlots;
     for (const employeeName in selectedIdTimeSlots) {
       const timeSlots = selectedIdTimeSlots[employeeName];
-      const foundTimeSlot = timeSlots.find((slot) => slot.startTime === slotSelected);
+      const foundTimeSlot = timeSlots.find((slot) => {
+        const startTime = slot.startTime;
+        const endTime = slot.endTime;
+        return slotSelected >= startTime && slotSelected <= endTime;
+      });
+
       if (foundTimeSlot) {
         return true;
       }
