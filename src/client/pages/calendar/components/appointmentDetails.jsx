@@ -332,6 +332,14 @@ const AppointmentDetails = () => {
                   MenuListProps={{
                     "aria-labelledby": "basic-button"
                   }}
+                  anchorOrigin={{
+                    vertical: "top",
+                    horizontal: "center"
+                  }}
+                  transformOrigin={{
+                    vertical: "bottom",
+                    horizontal: "center"
+                  }}
                 >
                   <MenuItem
                     onClick={() => {
