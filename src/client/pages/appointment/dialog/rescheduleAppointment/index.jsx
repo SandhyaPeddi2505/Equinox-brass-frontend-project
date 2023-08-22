@@ -97,7 +97,6 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
-          console.log(resp, "response");
           setAvailabilities(resp);
         })
         .catch((err) => {
