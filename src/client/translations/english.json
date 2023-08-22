@@ -510,5 +510,9 @@
   "SELECTED_PRACTITIONER": "Selected Practitioner",
   "NO_SLOTS": "No slots are available for your prefered practitioner on the selected date",
   "PREFERED_PRACTITIONER_SLOTS": "The practitioner is not available at the time you requested; however, the fallowing time slots are available when your preferred practitioner is",
-  "WEEK": "Week"
+  "WEEK": "Week",
+  "FUTURE_SESSION": "All Future Sessions",
+  "THIS_SESSION": "This Session",
+  "THIS_IS_RECURRING_EVENT": "This is recurring event",
+  "APPOINTMENTS_REMAINING": "Appointments remaining"
 }

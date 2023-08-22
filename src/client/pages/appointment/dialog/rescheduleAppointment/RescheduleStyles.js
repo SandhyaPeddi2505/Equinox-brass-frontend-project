@@ -1,8 +1,15 @@
 const RescheduleStyles = () => {
   const containerBox = {
-    padding: "20px 40px"
+    padding: "20px 40px",
+    backgroundColor: "#fff"
   };
-  const header = { display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "40px" };
+  const header = {
+    backgroundColor: "#fff",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingLeft: "40px"
+  };
   const datepickerStyle = {
     svg: { color: "#8C71DF" },
     width: "100%",
@@ -92,6 +99,15 @@ const RescheduleStyles = () => {
     marginLeft: "auto",
     marginRight: "auto"
   };
+  const recurringBox = {
+    padding: "20px",
+    width: "100%",
+    borderRadius: "5px",
+    margin: "20px 0px",
+    backgroundColor: "#FAFAFA",
+    border: 1,
+    borderColor: (theme) => theme.palette.secondary.lightGrey
+  };
   return {
     containerBox,
     header,
@@ -107,7 +123,8 @@ const RescheduleStyles = () => {
     warningText,
     activeSlotButton,
     borderBlueButtonsSmall,
-    btnWrapper
+    btnWrapper,
+    recurringBox
   };
 };
 export default RescheduleStyles;

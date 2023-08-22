@@ -1,13 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { constants as CONSTANTS, days as DAYS, RECURRING_TYPES_V2, week as WEEK } from "@config/app-config";
 import { daysCheckBoxes, getAppointmentRecurrenceValue } from "@utils/recurringAppointment";
 import { Box, Checkbox, FormControl, Input, MenuItem, Select, Typography } from "@mui/material";
 import AppointmentStyles from "../../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { useEffect } from "react";
+import RescheduleStyles from "./RescheduleStyles";
 
-function ReccuringComponent({ reccuringData }) {
+function ReccuringComponent({ reccuringData, setReccuringValues }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [weekDaysOptions, setWeekDaysOptions] = useState(daysCheckBoxes);
@@ -15,6 +15,19 @@ function ReccuringComponent({ reccuringData }) {
   const [weekDay, setWeekDay] = useState("");
   const [dateOfMonth, setDateOfMonth] = useState("");
 
+  useEffect(() => {
+    let values, weekIndex;
+    if (reccuringData.recurringType === RECURRING_TYPES_V2.WEEKLY) {
+      const selectedValues = weekDaysOptions.filter((item) => item.isChecked)?.map((item) => item.id);
+      values = getAppointmentRecurrenceValue(selectedValues);
+    } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DATE_OF_MONTH) {
+      values = [dateOfMonth];
+    } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DAY_OF_MONTH) {
+      values = [weekDay];
+      weekIndex = [weekOrder];
+    }
+    setReccuringValues({ weekIndex, values });
+  }, [weekDaysOptions, weekOrder, weekDay, dateOfMonth]);
   useEffect(() => {
     if (reccuringData?.recurringValues) {
       const values = JSON.parse(reccuringData.recurringValues);
@@ -63,12 +76,12 @@ function ReccuringComponent({ reccuringData }) {
     if (reccuringData.recurringType === RECURRING_TYPES_V2.WEEKLY) {
       return (
         <>
-          <Typography>
+          <Typography sx={RescheduleStyles().captionSpan}>
             {locales[language].REPEAT_EVERY} {reccuringData.recurringFrequency} {locales[language].WEEK}{" "}
           </Typography>
 
           {weekDaysOptions?.length > 0 &&
-            weekDaysOptions.map((option) => {
+            weekDaysOptions.map((option, index) => {
               return (
                 <>
                   <Checkbox
@@ -79,7 +92,7 @@ function ReccuringComponent({ reccuringData }) {
                     checked={option.isChecked}
                     onChange={() => handleWeekDaySelection(option.id)}
                     disabled={option.readOnly}
-                    sx={AppointmentStyles().checkBoxStyle}
+                    sx={{ ...AppointmentStyles().checkBoxStyle, paddingLeft: index === 0 ? "0px" : "9px" }}
                   />
                 </>
               );
@@ -89,7 +102,7 @@ function ReccuringComponent({ reccuringData }) {
     } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DATE_OF_MONTH) {
       return (
         <Box>
-          <Typography>
+          <Typography sx={RescheduleStyles().captionSpan}>
             {locales[language].REPEAT_EVERY} {reccuringData.recurringFrequency} {locales[language].MONTH}{" "}
           </Typography>
 
@@ -106,7 +119,7 @@ function ReccuringComponent({ reccuringData }) {
     } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DAY_OF_MONTH) {
       return (
         <Box>
-          <Typography>
+          <Typography sx={RescheduleStyles().captionSpan}>
             {locales[language].REPEAT_EVERY} {reccuringData.recurringFrequency} {locales[language].MONTH}{" "}
           </Typography>
 
@@ -133,10 +146,12 @@ function ReccuringComponent({ reccuringData }) {
     }
   };
   return (
-    <Box>
-      <Typography>This is recurring event</Typography>
+    <Box sx={RescheduleStyles().recurringBox}>
+      <Typography sx={AppointmentStyles().checkBoxTitle}>{locales[language].THIS_IS_RECURRING_EVENT} </Typography>
       {renderRecurringCriteria()}
-      <Typography>Appointments remaining 5</Typography>
+      <Typography sx={RescheduleStyles().captionSpan}>
+        {locales[language].APPOINTMENTS_REMAINING} <span style={RescheduleStyles().captionSpanData}> 5</span>
+      </Typography>
     </Box>
   );
 }

@@ -19,7 +19,14 @@ import { showSnackBar } from "@redux/slices/global";
 import SelectDateTime from "./dateTime";
 import ReccuringComponent from "./recurring";
 
-const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppointmentSuccess, setSuccessData }) => {
+const RescheduleAppointment = ({
+  appointmentDetails,
+  isOpen,
+  onClose,
+  handleAppointmentSuccess,
+  setSuccessData,
+  isRecurringReschedule
+}) => {
   const { handleSubmit, control, getValues, setValue, watch } = useForm({
     defaultValues: {
       appointmentDate: "",
@@ -47,6 +54,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
   const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
   const [practitionerData, setPractitionerData] = useState([]);
   const [reccuringData, setReccuringData] = useState(null);
+  const [reccuringValues, setReccuringValues] = useState(null);
 
   useEffect(() => {
     watch("appointmentDate");
@@ -66,7 +74,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
       setValue("initialPractitioner", practitionerDetails);
       setValue("appointmentDate", new Date(getYearMonthDateFormat(_first(practitionerDetails?.timeSlots)?.start)));
       setSelectedPractitioner(practitionerDetails?.id);
-      if (appointmentDetails.recurringType) {
+      if (appointmentDetails.recurringType && isRecurringReschedule) {
         setReccuringData({
           recurringType: appointmentDetails.recurringType,
           recurringFrequency: appointmentDetails.recurringFrequency,
@@ -74,7 +82,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         });
       }
     }
-  }, [setValue, appointmentDetails]);
+  }, [setValue, appointmentDetails, isRecurringReschedule]);
 
   useEffect(() => {
     if ((selectedPractitioner || unSelectedPractitioners?.length) && locationId && appointmentDate && appointmentSlot) {
@@ -106,7 +114,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
     const reschedulePayload = {
       appointmentId: appointmentDetails?.appointmentId,
       payload: {
-        applyToSeries: false,
+        applyToSeries: isRecurringReschedule,
         validationOnly: false,
         rescheduledBy: createdBy,
         appointmentNotes: notes ? encryptData(notes) : "",
@@ -117,6 +125,13 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         }
       }
     };
+    if (reccuringData) {
+      reschedulePayload.payload.event.recurrenceType = {
+        type: reccuringData.recurrenceType,
+        values: reccuringValues.values,
+        weekIndex: reccuringValues.weekIndex
+      };
+    }
     setIsLoading(true);
     dispatch(updateAppointment(reschedulePayload))
       .unwrap()
@@ -208,7 +223,9 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
               )}
             </Grid>
             {isLoading && <Backdrop open={isLoading} />}
-            {reccuringData && <ReccuringComponent reccuringData={reccuringData} />}{" "}
+            {reccuringData && (
+              <ReccuringComponent reccuringData={reccuringData} setReccuringValues={setReccuringValues} />
+            )}{" "}
             <>
               <Grid item md={12}>
                 {isEditPractitioner && (
