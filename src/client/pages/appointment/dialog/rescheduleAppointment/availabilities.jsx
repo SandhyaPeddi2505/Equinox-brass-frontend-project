@@ -97,10 +97,7 @@ function Availabilities({
         const endTime = slot.endTime;
         return slotSelected >= startTime && slotSelected <= endTime;
       });
-
-      if (foundTimeSlot) {
-        return true;
-      }
+      return Boolean(foundTimeSlot);
     }
     return false;
   };
