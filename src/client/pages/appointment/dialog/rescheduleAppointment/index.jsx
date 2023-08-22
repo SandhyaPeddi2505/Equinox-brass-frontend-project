@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import Practitioner from "./practitioner";
-import { Box, Dialog, Grid, IconButton, Typography, TextField, Autocomplete, Button } from "@mui/material";
+import { Box, Dialog, Grid, IconButton, Typography, Button } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
@@ -110,6 +110,7 @@ const RescheduleAppointment = ({
         });
     }
   }, [appointmentDate, locationId, isAny, appointmentSlot, unSelectedPractitioners, selectedPractitioner]);
+
   const onSubmit = (data) => {
     const reschedulePayload = {
       appointmentId: appointmentDetails?.appointmentId,
@@ -243,7 +244,7 @@ const RescheduleAppointment = ({
                   />
                 )}
               </Grid>
-              {(selectedPractitioner || unSelectedPractitioners?.length) && (
+              {(selectedPractitioner || unSelectedPractitioners?.length > 0) && (
                 <Availabilities
                   serviceDetails={appointmentDetails?.customer?.serviceDetail}
                   availabilities={availabilities}
@@ -259,7 +260,7 @@ const RescheduleAppointment = ({
               <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>
             <Box mt={3} sx={RescheduleStyles().btnWrapper}>
-              {(selectedPractitioner || unSelectedPractitioners?.length) && selectedTimeSlot && appointmentDate && (
+              {(selectedPractitioner || unSelectedPractitioners?.length > 0) && selectedTimeSlot && appointmentDate && (
                 <Button sx={RescheduleStyles().proceedButtons} type="submit">
                   {locales[language].RESCHEDULE}
                 </Button>
