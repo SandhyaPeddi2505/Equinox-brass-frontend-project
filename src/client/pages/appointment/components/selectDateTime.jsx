@@ -11,7 +11,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { DATE_CONFIG } from "@config/app-config";
 import DateCalendarNotes from "./dateCalendarNotes";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
+import { getPractitionersAvailabilities,resetMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { convertDateToUTC } from "@utils/date";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
@@ -114,6 +114,10 @@ const SelectDateTime = ({
       });
     }
   }, [locationId, selectedCriteria]);
+  const handleCloseDialogHere=()=>{
+    dispatch(resetMultiRecurringPayload());
+    handleClose();
+  }
 
   const fetchAvailabilities = (payload) => {
     const apiPayload = JSON.parse(JSON.stringify(payload));
@@ -166,7 +170,7 @@ const SelectDateTime = ({
           <IconButton
             aria-label="close"
             color="inherit"
-            onClick={handleClose}
+            onClick={handleCloseDialogHere}
             sx={AppointmentStyles().appointmentIconButton}
           >
             <CloseIcon sx={AppointmentStyles().appointmentClose} />
