@@ -147,8 +147,8 @@ export const getPractitionersAvailabilities = createAsyncThunk("practitionerTime
 export const createAppointment = createAsyncThunk("createAppointment", (data) => {
   return apiCall({ url: APPOINTMENTS.createAppointment(), method: "POST", data }).then((response) => response);
 });
-export const updateAppointment = createAsyncThunk("updateAppointment", (data, appointmentId) => {
-  return apiCall({ url: APPOINTMENTS.updateAppointment(appointmentId), method: "PUT", data }).then(
+export const updateAppointment = createAsyncThunk("updateAppointment", (data) => {
+  return apiCall({ url: APPOINTMENTS.updateAppointment(data.appointmentId), method: "POST", data: data.payload }).then(
     (response) => response
   );
 });

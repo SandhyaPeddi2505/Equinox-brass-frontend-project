@@ -22,7 +22,7 @@ import { getCapitalizedText, getFullServiceName } from "@utils/appointment";
 import { getEventDetails, updateCheckIn, getCancelReasons } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
+import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { emitter } from "@utils/emitter";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
@@ -31,6 +31,8 @@ import { styleData } from "@pages/practitioner/practitionerStyles";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { renderMemberStatus } from "@utils/calender";
 import { hasAccess } from "@utils/client";
+import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
+import { getYearMonthDateFormat } from "@utils/date";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -60,7 +62,12 @@ const AppointmentDetails = () => {
   }
 
   // Get Cancellation Reasons
+  const isSkipCancelFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipCancelFirstRun.current) {
+      isSkipCancelFirstRun.current = false;
+      return;
+    }
     dispatch(getCancelReasons())
       .unwrap()
       .then((res) => {
@@ -153,7 +160,8 @@ const AppointmentDetails = () => {
     setIsOpenAppointmentDialog(false);
   };
   const handleBackButton = () => {
-    navigate("/appointment");
+    const selectedDate = getYearMonthDateFormat(selectedEvent?.date);
+    navigate(APPOINTMENT_PATH, { state: { selectedDate } });
   };
 
   // RESETTING UP HEADER BUTTON
@@ -161,9 +169,6 @@ const AppointmentDetails = () => {
     emitter.setHeaderButtonAttr({});
   }, []);
 
-  const handleParentClose = () => {
-    setAppointmentDetails(null);
-  };
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -175,16 +180,12 @@ const AppointmentDetails = () => {
         />
       )}
       {isOpenAppointmentDialog && (
-        <UpdateAppointmentDialog
+        <RescheduleAppointment
           appointmentDetails={appointmentDetails}
           isOpen={isOpenAppointmentDialog}
           onClose={() => setIsOpenAppointmentDialog(false)}
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={(data) => setSuccessData(data)}
-          isOpenSuccessPopup={isOpenSuccessPopup}
-          setIsOpenSuccessPopup={setIsOpenSuccessPopup}
-          successData={successData}
-          handleParentClose={handleParentClose}
         />
       )}
       <Box sx={CalendarStyles().backButtonContainer}>
@@ -195,14 +196,20 @@ const AppointmentDetails = () => {
       </Box>
       <br />
       <br />
-      <AppointmentCancelDialog
-        open={appointmentCancel}
-        onClose={() => setAppointmentCancel(false)}
-        setAppointmentSuccess={setAppointmentSuccess}
-        customerData={selectedEvent}
-        cancellationReasons={cancellationReasons}
+      {appointmentCancel && (
+        <AppointmentCancelDialog
+          open={appointmentCancel}
+          onClose={() => setAppointmentCancel(false)}
+          setAppointmentSuccess={setAppointmentSuccess}
+          customerData={selectedEvent}
+          cancellationReasons={cancellationReasons}
+        />
+      )}
+      <AppointmentSuccessDialog
+        open={appointmentSuccess}
+        appointmentDate={selectedEvent?.date}
+        onClose={() => setAppointmentSuccess(false)}
       />
-      <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
       <Grid container spacing={4}>
         <Grid item lg={8} md={8}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>

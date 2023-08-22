@@ -3,8 +3,13 @@ import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from "
 import { useDispatch, useSelector } from "react-redux";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import { getFullName, getInitials, getTrainerPrefColors, getOtherAppointmentName } from "@utils/appointment";
-
+import {
+  getFullName,
+  getInitials,
+  getTrainerPrefColors,
+  getOtherAppointmentName,
+  getOtherAppointment
+} from "@utils/appointment";
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
@@ -54,12 +59,13 @@ const CalenderView = ({
 
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
-
+  const navigations = useSelector((state) => state.navigationMenus);
+  const currentUserId = navigations?.data?.practitionerId;
   const [pactitionerEvents, setPractitionerEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
-  const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
+  const [defaultDate, setDefaultDate] = useState(selectedDate ? new Date(selectedDate) : new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [showAddEvent, setShowAddEvent] = useState(false);
@@ -302,15 +308,15 @@ const CalenderView = ({
           <Box
             component="div"
             sx={
-              event?.isPaid && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0
+              event?.isPaid && event?.otherAppointmentTypeId === 0
                 ? CalendarStyles().paidClientDetailsBox
                 : CalendarStyles().clientDetailsBox
             }
           >
-            {event?.isPaid && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
+            {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
               <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
             )}
-            {event?.isFirstAppointment && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 ? (
+            {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
               </Box>
@@ -329,11 +335,14 @@ const CalenderView = ({
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >
-                {!event?.otherAppointmentName
+                {!event?.otherAppointmentTypeId
                   ? getFullName(event?.clientFirstName, event?.clientLastName)
-                  : getOtherAppointmentName(event.otherAppointmentTypeId, event.otherAppointmentName)}
+                  : getOtherAppointmentName(
+                      event.otherAppointmentTypeId,
+                      getOtherAppointment(event.otherAppointmentTypeId)
+                    )}
               </Typography>
-              {event?.trainerPref && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 ? (
+              {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
                   {event?.trainerPref}
                 </Typography>
@@ -342,7 +351,7 @@ const CalenderView = ({
               )}
             </Box>
 
-            {!event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
+            {event?.otherAppointmentTypeId === 0 && (
               <>
                 <Typography component="span" sx={CalendarStyles().clientTypeText}>
                   {event?.clientType}
@@ -360,7 +369,7 @@ const CalenderView = ({
               {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
             </Typography>
           </Box>
-          {event?.isRecurring && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
+          {event?.isRecurring && event?.otherAppointmentTypeId === 0 && (
             <Box sx={CalendarStyles().shuffelIcon}>
               <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
@@ -443,7 +452,7 @@ const CalenderView = ({
 
   const fetchFilteredEvents = (request) => {
     const reqParam = {
-      customerId: request?.customerId?.clientId,
+      customerId: request?.customerId?.externalId,
       date: convertDateToUTC(request.date),
       gender: request.gender,
       locationId: request.locationId,
@@ -689,9 +698,7 @@ const CalenderView = ({
             selectable
             resizable
             onSelectSlot={(event, e) => handleSelectSlot(event, e)}
-            onSelectEvent={(event, e) => {
-              event?.otherAppointmentName === null && handleSelectedEvent(event, e);
-            }}
+            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
             components={{
               event: CustomEvent // Override the default Event component
             }}
@@ -726,6 +733,8 @@ const CalenderView = ({
             onClose={handleClose}
             isAppointmentUpdated={isAppointmentUpdated}
             isAppointmentCheckedIn={isAppointmentCheckedIn}
+            currentUserId={currentUserId}
+            fetchEvents={fetchEventsList}
           />
         </Popover>
         {/* For Showing ADD Event and Other */}

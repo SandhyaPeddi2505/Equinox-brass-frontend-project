@@ -172,6 +172,7 @@ const AddNewServiceDialog = ({
       isServiceGroup: subServiceGroupCheckbox
     };
 
+    /* commenting as per Brass-1049
     if (
       !subServiceGroupCheckbox &&
       parseFloat(payLoad.duration) < 15 &&
@@ -185,7 +186,7 @@ const AddNewServiceDialog = ({
         })
       );
       return;
-    }
+    } */
 
     setLoading(true);
     setIsLoading(true);
@@ -239,6 +240,7 @@ const AddNewServiceDialog = ({
     renderComponent: (
       <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
         <AddNewServiceForm
+          selectedGroupId={selectedGroupId}
           serviceGroup={serviceGroup}
           handleClose={handleClose}
           setLoading={setLoading}

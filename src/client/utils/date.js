@@ -44,7 +44,11 @@ export const getDurationBetweenTime = (startTime, endTime) => {
   return { hours, minutes, duration };
 };
 export const isDateInRange = (inputDate, startDate, endDate) => {
-  return moment(inputDate).isBetween(startDate, endDate, null, "[]");
+  const momentGivenDate = moment(inputDate);
+  const momentStartDate = moment(startDate);
+  const momentEndDate = moment(endDate);
+
+  return momentGivenDate.isSameOrAfter(momentStartDate) && momentGivenDate.isSameOrBefore(momentEndDate);
 };
 
 export const getDateISO = (date) => {

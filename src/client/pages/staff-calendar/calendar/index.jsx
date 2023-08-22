@@ -12,7 +12,13 @@ import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { calendarFilter, getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
 import { convertDateToUTC, getTimeZoneAbbreviation } from "@utils/date";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
-import { getFullName, getInitials, getOtherAppointmentName, getTrainerPrefColors } from "@utils/appointment";
+import {
+  getFullName,
+  getInitials,
+  getOtherAppointmentName,
+  getTrainerPrefColors,
+  getOtherAppointment
+} from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -41,7 +47,8 @@ import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-
+import { getCachedUser } from "@config/msal-auth";
+import { useLocation } from "react-router-dom";
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
@@ -65,7 +72,9 @@ const CalenderView = ({
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
-  const [defaultDate, setDefaultDate] = useState(new Date());
+  const location = useLocation();
+  const selectedDate = location?.state?.selectedDate;
+  const [defaultDate, setDefaultDate] = useState(selectedDate ? new Date(selectedDate) : new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [showMyCalendar, setShowMyCalendar] = useState(true);
@@ -74,7 +83,8 @@ const CalenderView = ({
 
   const [calendarView, setView] = useState("day");
   const [scrollToLeft, setScrollToLeft] = useState(0);
-  const [scrollWidth, setScrollWidth] = useState();
+  const [scrollToRight, setScrollToRight] = useState(true);
+
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
@@ -93,7 +103,9 @@ const CalenderView = ({
     const tempEvents = [];
     const dates = date || defaultDate;
     const params = {
-      date: convertDateToUTC(dates)
+      date: convertDateToUTC(dates),
+      employeeId: currentUserId,
+      locationId: selectedLocation?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -136,7 +148,7 @@ const CalenderView = ({
     const data = {};
     data.endDate = convertDateToUTC(date);
     data.startDate = weekStart ? convertDateToUTC(weekStart) : convertDateToUTC(weekStartDate);
-    data.employeeId = navigations?.data?.employeeId;
+    data.employeeId = currentUserId;
     data.locationId = selectedLocation?.locationId;
     const tempEvents = [];
     dispatch(getWeeklyEventsList(data))
@@ -284,15 +296,15 @@ const CalenderView = ({
           <Box
             component="div"
             sx={
-              event?.isPaid && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0
+              event?.isPaid && event?.otherAppointmentTypeId === 0
                 ? CalendarStyles().paidClientDetailsBox
                 : CalendarStyles().clientDetailsBox
             }
           >
-            {event?.isPaid && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
+            {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
               <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
             )}
-            {event?.isFirstAppointment && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 ? (
+            {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
               </Box>
@@ -311,11 +323,14 @@ const CalenderView = ({
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >
-                {!event?.otherAppointmentName
+                {!event?.otherAppointmentTypeId
                   ? getFullName(event?.clientFirstName, event?.clientLastName)
-                  : getOtherAppointmentName(event.otherAppointmentTypeId, event.otherAppointmentName)}
+                  : getOtherAppointmentName(
+                      event.otherAppointmentTypeId,
+                      getOtherAppointment(event.otherAppointmentTypeId)
+                    )}
               </Typography>
-              {event?.trainerPref && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 ? (
+              {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
                   {event?.trainerPref}
                 </Typography>
@@ -324,7 +339,7 @@ const CalenderView = ({
               )}
             </Box>
 
-            {!event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
+            {event?.otherAppointmentTypeId === 0 && (
               <>
                 <Typography component="span" sx={CalendarStyles().clientTypeText}>
                   {event?.clientType}
@@ -342,7 +357,7 @@ const CalenderView = ({
               {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
             </Typography>
           </Box>
-          {event?.isRecurring && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
+          {event?.isRecurring && event?.otherAppointmentTypeId === 0 && (
             <Box sx={CalendarStyles().shuffelIcon}>
               <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
@@ -534,7 +549,7 @@ const CalenderView = ({
   const fetchFilteredEvents = (request) => {
     // utc
     const reqParam = {
-      customerId: request?.customerId?.clientId,
+      customerId: request?.customerId?.externalId,
       date: convertDateToUTC(request.date),
       gender: request.gender,
       locationId: request.locationId,
@@ -833,9 +848,7 @@ const CalenderView = ({
               selectable
               resizable
               onSelectSlot={(event, e) => handleSelectSlot(event, e)}
-              onSelectEvent={(event, e) => {
-                event?.otherAppointmentName === null && handleSelectedEvent(event, e);
-              }}
+              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
               components={{
                 event: CustomEvent // Override the default Event component
               }}
@@ -864,9 +877,7 @@ const CalenderView = ({
               selectable
               resizable
               onSelectSlot={(event, e) => handleSelectSlot(event, e)}
-              onSelectEvent={(event, e) => {
-                event?.otherAppointmentName === null && handleSelectedEvent(event, e);
-              }}
+              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
               components={{
                 event: CustomEvent, // Override the default Event component
 
@@ -911,6 +922,8 @@ const CalenderView = ({
             selectedEvent={selectedEvent}
             onClose={handleClose}
             isAppointmentCheckedIn={isAppointmentCheckedIn}
+            fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
+            currentUserId={currentUserId}
           />
         </Popover>
         <Popover
@@ -929,7 +942,7 @@ const CalenderView = ({
           <ShowAddEventPopover
             event={selectedEmptySlot}
             onClose={handleCloseShowAddEvent}
-            trainerId={navigations?.data?.employeeId}
+            trainerId={navigations?.data?.practitionerId}
             handleCloseShowAddEvent={handleCloseShowAddEvent}
             fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
             selectedLocation={selectedLocation?.locationId}
