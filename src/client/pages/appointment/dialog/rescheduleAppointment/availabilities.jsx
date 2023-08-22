@@ -24,7 +24,6 @@ function Availabilities({
   const [uniqueTimeSlots, setUniqueTimeSlots] = useState(null);
   const totalDuration = serviceDetails?.totalDuration;
   const globalReducer = useSelector((state) => state.globalReducer);
-  const [slotWarning, setSlotWarning] = useState(false);
   const { language } = globalReducer;
 
   const isSlotSelected = (slot) => {
@@ -52,7 +51,6 @@ function Availabilities({
               const startDate = getYearMonthDateFormat(availabilityData.activeFromDate);
               const endDate = getYearMonthDateFormat(availabilityData.activeEndDate);
               const currentDate = getYearMonthDateFormat(appointmentDate);
-
               if (
                 eachSlot.startTime &&
                 eachSlot.endTime &&
@@ -88,7 +86,7 @@ function Availabilities({
     } else {
       setUniqueTimeSlots(null);
     }
-  }, [availabilities, selectedPractitioner, appointmentDate]);
+  }, [availabilities]);
 
   const isTimeSlotIncluded = (slotSelected, timeSlots) => {
     const selectedIdTimeSlots = timeSlots.selectedIdTimeSlots;
@@ -104,17 +102,16 @@ function Availabilities({
 
   return (
     <>
-      {appointmentDate && uniqueTimeSlots ? (
-        isEmpty(uniqueTimeSlots?.selectedIdTimeSlots) ? (
-          <Typography mt={3} sx={RescheduleStyles().warningText}>
-            No slots are available for your prefered practitioner on the selected Date
-          </Typography>
-        ) : (
+      {(appointmentDate && appointmentSlot && !uniqueTimeSlots && isEmpty(uniqueTimeSlots?.selectedIdTimeSlots) && (
+        <Typography mt={3} sx={RescheduleStyles().warningText}>
+          {locales[language].NO_SLOTS}
+        </Typography>
+      )) ||
+        (uniqueTimeSlots && !isEmpty(uniqueTimeSlots?.selectedIdTimeSlots) && (
           <Grid container>
             {!isTimeSlotIncluded(appointmentSlot, uniqueTimeSlots) && !isEmpty(appointmentSlot) ? (
               <Typography mt={3} sx={RescheduleStyles().warningText}>
-                The practitioner is not available at the time you requested; however, the fallowing time slots are
-                available when your preferred practitioner is
+                {locales[language].PREFERED_PRACTITIONER_SLOTS}
               </Typography>
             ) : (
               ""
@@ -123,13 +120,11 @@ function Availabilities({
               {customFilterForPractitioners(uniqueTimeSlots.selectedIdTimeSlots, false).map((item) => {
                 return (
                   <>
-                    {Object.keys(uniqueTimeSlots?.selectedIdTimeSlots)?.length > 1 && (
-                      <Typography sx={AppointmentStyles().dateTimeText}>
-                        {locales[language].AVAILABLE_TIME_SLOTS_FOR} {locales[language].YOUR}{" "}
-                        {locales[language].SELECTED_PRACTITIONERS} - {item?.name}{" "}
-                      </Typography>
-                    )}
-                    <Grid container spacing={2} mb={2} mt={3}>
+                    <Typography sx={AppointmentStyles().dateTimeText}>
+                      {locales[language].AVAILABLE_TIME_SLOTS_FOR} {locales[language].YOUR}{" "}
+                      {locales[language].SELECTED_PRACTITIONERS} - {item?.name}{" "}
+                    </Typography>
+                    <Grid container spacing={2}>
                       {item.timeSlots?.length
                         ? item.timeSlots.map((timeSlot) => {
                             return (
@@ -156,10 +151,7 @@ function Availabilities({
               })}
             </>
           </Grid>
-        )
-      ) : (
-        ""
-      )}
+        ))}
     </>
   );
 }

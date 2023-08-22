@@ -50,7 +50,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
   const [isLoading, setIsLoading] = useState(false);
   const [isAny, setIsAny] = useState(false);
   const [selectedPractitioner, setSelectedPractitioner] = useState(null);
-  const [unSelectedPractitioner, setUnSelectedPractitioner] = useState([]);
+  const [unSelectedPractitioners, setUnSelectedPractitioners] = useState([]);
   const [isEditPractitioner, setIsEditPractitioner] = useState(false);
   const [availabilities, setAvailabilities] = useState([]);
   const [notes, setNotes] = useState("");
@@ -80,12 +80,14 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
   }, [setValue, appointmentDetails]);
 
   useEffect(() => {
-    if (selectedPractitioner && locationId && appointmentDate) {
+    if ((selectedPractitioner || unSelectedPractitioners?.length) && locationId && appointmentDate && appointmentSlot) {
       setAvailabilities({});
       setSelectedTimeSlot(null);
       const apiPayload = {
-        selectedIds: Number(selectedPractitioner) > 0 ? [selectedPractitioner] : [],
-        unselectedIds: unSelectedPractitioner,
+        selectedIds: unSelectedPractitioners?.length
+          ? unSelectedPractitioners
+          : (Number(selectedPractitioner) > 0 && [selectedPractitioner]) || [],
+        unselectedIds: [],
         any: isAny,
         locationId,
         selectedDate: convertDateToUTC(appointmentDate)
@@ -95,6 +97,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
+          console.log(resp, "response");
           setAvailabilities(resp);
         })
         .catch((err) => {
@@ -102,7 +105,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
           setAvailabilities([]);
         });
     }
-  }, [appointmentDate, locationId, isAny, appointmentSlot, selectedPractitioner]);
+  }, [appointmentDate, locationId, isAny, appointmentSlot, unSelectedPractitioners, selectedPractitioner]);
 
   const onSubmit = (data) => {
     const reschedulePayload = {
@@ -222,26 +225,24 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
                     serviceId={serviceId}
                     isAny={isAny}
                     setIsAny={setIsAny}
-                    setUnSelectedPractitioner={setUnSelectedPractitioner}
+                    setUnSelectedPractitioners={setUnSelectedPractitioners}
                     setPractitionerData={setPractitionerData}
                     practitionerData={practitionerData}
                   />
                 )}
               </Grid>
-              {selectedPractitioner && (
-                <Availabilities
-                  serviceDetails={appointmentDetails?.customer?.serviceDetail}
-                  availabilities={availabilities}
-                  appointmentDate={appointmentDate}
-                  appointmentSlot={appointmentSlot}
-                  selectedTimeSlot={selectedTimeSlot}
-                  setSelectedTimeSlot={setSelectedTimeSlot}
-                  selectedPractitioner={selectedPractitioner}
-                />
-              )}
+              <Availabilities
+                serviceDetails={appointmentDetails?.customer?.serviceDetail}
+                availabilities={availabilities}
+                appointmentDate={appointmentDate}
+                appointmentSlot={appointmentSlot}
+                selectedTimeSlot={selectedTimeSlot}
+                setSelectedTimeSlot={setSelectedTimeSlot}
+                selectedPractitioner={selectedPractitioner}
+              />
             </>
 
-            <Grid item md={12}>
+            <Grid item md={12} sx={{ paddingTop: "20px" }}>
               <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>
             <Box mt={3} sx={RescheduleStyles().btnWrapper}>

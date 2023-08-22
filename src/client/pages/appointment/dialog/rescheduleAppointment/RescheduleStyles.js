@@ -47,7 +47,8 @@ const RescheduleStyles = () => {
     color: "#333",
     fontSize: "14px",
     marginLeft: "10px",
-    fontWeight: "500"
+    fontWeight: "500",
+    textTransform: "capitalize"
   };
   const captionSpanEdit = {
     color: "#8C71DF",

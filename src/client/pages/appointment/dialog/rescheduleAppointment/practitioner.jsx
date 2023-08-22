@@ -9,6 +9,7 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
 import { showSnackBar } from "@redux/slices/global";
 import Backdrop from "@components/loader";
+import { getSpecificPractioners } from "@utils/appointment";
 
 const Practitioner = ({
   control,
@@ -19,7 +20,8 @@ const Practitioner = ({
   isAny,
   setIsAny,
   practitionerData,
-  setPractitionerData
+  setPractitionerData,
+  setUnSelectedPractitioners
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -100,11 +102,12 @@ const Practitioner = ({
     lastName: ""
   };
 
-  const handleRadioChange = (pId, data) => {
+  const handleRadioChange = (pId) => {
     setSelectedPractitioner(pId);
-    const selectedPractitioner = practitionerData?.find((item) => item.id === parseInt(pId));
-    const unSelectedPractitioner = practitionerData?.filter((item) => item.id !== parseInt(pId));
-    const anyGenderSpecific = data?.filter((item) => item.firstName !== "Any");
+    setUnSelectedPractitioners([]);
+    if (pId < 0 && !isAny) {
+      setUnSelectedPractitioners(getSpecificPractioners(practitionerData, [{ id: pId }])?.map((e) => e.id));
+    }
   };
 
   const getRadioOptions = (data, label) => {
@@ -176,6 +179,11 @@ const Practitioner = ({
                 label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
                 onChange={(e) => {
                   setIsAny(e.target.checked);
+                  if (e.target.checked) {
+                    setUnSelectedPractitioners(practitionerData.map((e) => e.id));
+                  } else {
+                    setUnSelectedPractitioners([]);
+                  }
                   setSelectedPractitioner("");
                 }}
               />
