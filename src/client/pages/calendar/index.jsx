@@ -74,7 +74,7 @@ const CalenderView = ({
   const [isReschuduled, setIsReschuduled] = useState(false);
   const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
   const [scrollToLeft, setScrollToLeft] = useState(0);
-  const [scrollToRight, setScrollToRight] = useState(true);
+  const [scrollWidth, setScrollWidth] = useState();
 
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -92,6 +92,7 @@ const CalenderView = ({
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
+          setScrollWidth(resp?.length > 5 ? 1 : 0);
           const reso = [];
           resp.forEach((resource) => {
             reso.push({
@@ -132,6 +133,7 @@ const CalenderView = ({
       isSkip.current = false;
       return;
     }
+
     if (defaultDate || isReschuduled) {
       fetchEventsList();
     }
@@ -241,6 +243,7 @@ const CalenderView = ({
     if (element) {
       element.scrollLeft += 200;
       setScrollToLeft(element.scrollLeft);
+      setScrollWidth(element.scrollWidth - element.clientWidth);
     }
   };
 
@@ -458,6 +461,7 @@ const CalenderView = ({
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
+          setScrollWidth(resp?.length > 5 ? 1 : 0);
           const reso = [];
           resp.forEach((resource) => {
             reso.push({
@@ -662,7 +666,7 @@ const CalenderView = ({
             <img src={leftScroll} />
           </Button>
         )}
-        {scrollToRight && (
+        {Math.ceil(scrollToLeft) < scrollWidth && (
           <Button onClick={handleScrollRight} disableRipple disableElevation sx={CalendarStyles().rightScrollButton}>
             <img src={rightScroll} />
           </Button>
