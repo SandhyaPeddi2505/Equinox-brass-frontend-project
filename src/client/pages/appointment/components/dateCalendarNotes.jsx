@@ -161,7 +161,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
   }
   return (
     <>
-     { showCalender&&<LocalizationProvider dateAdapter={AdapterDayjs}>
+     {showCalender && <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DateCalendar
           defaultValue={initialValue}
           value={initialValue}
