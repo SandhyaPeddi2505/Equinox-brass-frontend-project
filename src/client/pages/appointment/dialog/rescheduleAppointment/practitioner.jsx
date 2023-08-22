@@ -106,7 +106,8 @@ const Practitioner = ({
     setSelectedPractitioner(pId);
     setUnSelectedPractitioners([]);
     if (pId < 0 && !isAny) {
-      setUnSelectedPractitioners(getSpecificPractioners(practitionerData, [{ id: pId }])?.map((e) => e.id));
+      const allGendersPractioners = getSpecificPractioners(practitionerData, [{ id: pId }]).filter((e) => e.gender);
+      setUnSelectedPractitioners(allGendersPractioners?.map((e) => e.id));
     }
   };
 
@@ -138,7 +139,7 @@ const Practitioner = ({
                 defaultValue="Any"
                 name="radio-buttons-group"
                 value={selectedPractitioner}
-                onChange={(e) => handleRadioChange(e.target.value, data)}
+                onChange={(e) => handleRadioChange(e.target.value)}
               >
                 {!isEmpty(data) &&
                   data.map((item) => {
@@ -180,7 +181,9 @@ const Practitioner = ({
                 onChange={(e) => {
                   setIsAny(e.target.checked);
                   if (e.target.checked) {
-                    setUnSelectedPractitioners(practitionerData.map((e) => e.id));
+                    setUnSelectedPractitioners(
+                      practitionerData?.length ? practitionerData?.filter((e) => e.gender).map((e) => e.id) : []
+                    );
                   } else {
                     setUnSelectedPractitioners([]);
                   }
