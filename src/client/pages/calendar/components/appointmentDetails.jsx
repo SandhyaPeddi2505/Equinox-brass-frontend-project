@@ -62,7 +62,12 @@ const AppointmentDetails = () => {
   }
 
   // Get Cancellation Reasons
+  const isSkipCancelFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipCancelFirstRun.current) {
+      isSkipCancelFirstRun.current = false;
+      return;
+    }
     dispatch(getCancelReasons())
       .unwrap()
       .then((res) => {
@@ -191,13 +196,15 @@ const AppointmentDetails = () => {
       </Box>
       <br />
       <br />
-      <AppointmentCancelDialog
-        open={appointmentCancel}
-        onClose={() => setAppointmentCancel(false)}
-        setAppointmentSuccess={setAppointmentSuccess}
-        customerData={selectedEvent}
-        cancellationReasons={cancellationReasons}
-      />
+      {appointmentCancel && (
+        <AppointmentCancelDialog
+          open={appointmentCancel}
+          onClose={() => setAppointmentCancel(false)}
+          setAppointmentSuccess={setAppointmentSuccess}
+          customerData={selectedEvent}
+          cancellationReasons={cancellationReasons}
+        />
+      )}
       <AppointmentSuccessDialog
         open={appointmentSuccess}
         appointmentDate={selectedEvent?.date}

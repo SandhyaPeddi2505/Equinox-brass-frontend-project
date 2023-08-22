@@ -139,7 +139,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
                 startTime: selectedTimeSlot?.startTime,
                 endTime: selectedTimeSlot?.endTime,
                 addOns: [],
-                practitionerName: practitionerData.find((e) => e.id === selectedTimeSlot.employeeId)?.firstName
+                practitionerName: selectedTimeSlot?.employeeName
               }
             ]
           });
