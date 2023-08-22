@@ -1,6 +1,6 @@
 import Icons from "@assets/images/icons";
 import { find as _find } from "lodash";
-import { ANY_PRACTITIONER_IDS } from "../../../config/app-config";
+import { ANY_PRACTITIONER_IDS, OTHER_MEETINGS } from "../../../config/app-config";
 
 export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
@@ -417,4 +417,14 @@ export const getFullServiceName = (service, separator) => {
       ? service?.parentServiceName + (separator || " ") + service?.name
       : "" + service?.name || "")
   );
+};
+
+export const getOtherAppointment = (id) => {
+  let name = null;
+  OTHER_MEETINGS.find((m) => {
+    if (m.id === id) {
+      name = m.name;
+    }
+  });
+  return name;
 };
