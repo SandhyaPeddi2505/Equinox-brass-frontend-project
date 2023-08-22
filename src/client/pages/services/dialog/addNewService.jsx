@@ -172,6 +172,7 @@ const AddNewServiceDialog = ({
       isServiceGroup: subServiceGroupCheckbox
     };
 
+    /* commenting as per Brass-1049
     if (
       !subServiceGroupCheckbox &&
       parseFloat(payLoad.duration) < 15 &&
@@ -185,7 +186,7 @@ const AddNewServiceDialog = ({
         })
       );
       return;
-    }
+    } */
 
     setLoading(true);
     setIsLoading(true);

@@ -486,5 +486,6 @@
   "PREFERED_PRACTITIONER_SLOTS": "Le praticien n’est pas disponible à l’heure que vous avez demandée; Cependant, les plages horaires de jachère sont disponibles lorsque votre praticien préféré est",
   "WEEK": "Semaine",
   "FUTURE_SESSION": "Toutes les sessions futures",
-  "THIS_SESSION": "Cette session"
+  "THIS_SESSION": "Cette session",
+  "CANCELLATION_SUCCESSFUL": "Rendez-vous annulé avec succès"
 }

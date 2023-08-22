@@ -91,7 +91,7 @@ const RescheduleAppointment = ({
       const apiPayload = {
         selectedIds: unSelectedPractitioners?.length
           ? unSelectedPractitioners
-          : (Number(selectedPractitioner) > 0 && [selectedPractitioner]) || [],
+          : (Number(selectedPractitioner) > 0 && [Number(selectedPractitioner)]) || [],
         unselectedIds: [],
         any: isAny,
         locationId,
@@ -243,21 +243,23 @@ const RescheduleAppointment = ({
                   />
                 )}
               </Grid>
-              <Availabilities
-                serviceDetails={appointmentDetails?.customer?.serviceDetail}
-                availabilities={availabilities}
-                appointmentDate={appointmentDate}
-                appointmentSlot={appointmentSlot}
-                selectedTimeSlot={selectedTimeSlot}
-                setSelectedTimeSlot={setSelectedTimeSlot}
-                selectedPractitioner={selectedPractitioner}
-              />
+              {(selectedPractitioner || unSelectedPractitioners?.length) && (
+                <Availabilities
+                  serviceDetails={appointmentDetails?.customer?.serviceDetail}
+                  availabilities={availabilities}
+                  appointmentDate={appointmentDate}
+                  appointmentSlot={appointmentSlot}
+                  selectedTimeSlot={selectedTimeSlot}
+                  setSelectedTimeSlot={setSelectedTimeSlot}
+                  selectedPractitioner={selectedPractitioner}
+                />
+              )}
             </>
             <Grid item md={12} sx={{ paddingTop: "20px" }}>
               <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>
             <Box mt={3} sx={RescheduleStyles().btnWrapper}>
-              {selectedPractitioner && selectedTimeSlot && appointmentDate && (
+              {(selectedPractitioner || unSelectedPractitioners?.length) && selectedTimeSlot && appointmentDate && (
                 <Button sx={RescheduleStyles().proceedButtons} type="submit">
                   {locales[language].RESCHEDULE}
                 </Button>
