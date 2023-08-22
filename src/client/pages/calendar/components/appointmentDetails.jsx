@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { PERMISSIONS } from "@config/app-config";
-import { Box, Button, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Button, Grid, Paper, Tab, Tabs, Typography, Menu, MenuItem } from "@mui/material";
 import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
 import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
 import Backdrop from "@components/loader";
@@ -53,7 +53,17 @@ const AppointmentDetails = () => {
   const [updateAppointmentData, setUpdateAppointmentData] = useState(null);
   const [isPaid, setIsPaid] = useState(false);
   const [cancellationReasons, setCancellationReasons] = useState([]);
+  const [anchorEl, setAnchorEl] = React.useState(null);
   const navigate = useNavigate();
+
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
   let userLocations = [];
 
@@ -303,15 +313,38 @@ const AppointmentDetails = () => {
               </Button>
             )}
             {hasAccess(PERMISSIONS.RescheduleBooking, userLocations) && (
-              <Button
-                onClick={() => {
-                  setIsOpenAppointmentDialog(true);
-                  setAppointmentDetails(updateAppointmentData);
-                }}
-                sx={DialogStyles().proceedButtons}
-              >
-                {locales[language].RESCHEDULE}
-              </Button>
+              <>
+                <Button
+                  id="basic-button"
+                  aria-controls={open ? "basic-menu" : undefined}
+                  aria-haspopup="true"
+                  aria-expanded={open ? "true" : undefined}
+                  sx={DialogStyles().proceedButtons}
+                  onClick={handleClick}
+                >
+                  {locales[language].RESCHEDULE}
+                </Button>
+                <Menu
+                  id="basic-menu"
+                  anchorEl={anchorEl}
+                  open={open}
+                  onClose={handleClose}
+                  MenuListProps={{
+                    "aria-labelledby": "basic-button"
+                  }}
+                >
+                  <MenuItem
+                    onClick={() => {
+                      setIsOpenAppointmentDialog(true);
+                      setAppointmentDetails(updateAppointmentData);
+                      handleClose();
+                    }}
+                  >
+                    {locales[language].THIS_SESSION}
+                  </MenuItem>
+                  <MenuItem onClick={handleClose}>{locales[language].FUTURE_SESSION}</MenuItem>
+                </Menu>
+              </>
             )}
           </>
         ) : (

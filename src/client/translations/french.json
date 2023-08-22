@@ -483,5 +483,7 @@
   "PRACTITIONER_PREF": "Préférence du praticien",
   "SELECTED_PRACTITIONER": "Praticien sélectionné",
   "NO_SLOTS": "Aucun créneau n’est disponible pour votre praticienne préférée à la date sélectionnée",
-  "PREFERED_PRACTITIONER_SLOTS": "Le praticien n’est pas disponible à l’heure que vous avez demandée; Cependant, les plages horaires de jachère sont disponibles lorsque votre praticien préféré est"
+  "PREFERED_PRACTITIONER_SLOTS": "Le praticien n’est pas disponible à l’heure que vous avez demandée; Cependant, les plages horaires de jachère sont disponibles lorsque votre praticien préféré est",
+  "FUTURE_SESSION":"Toutes les sessions futures",
+  "THIS_SESSION":"Cette session"
 }
