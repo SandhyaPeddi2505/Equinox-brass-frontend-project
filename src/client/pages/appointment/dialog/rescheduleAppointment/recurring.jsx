@@ -1,11 +1,19 @@
 import React, { useEffect, useState } from "react";
-import { constants as CONSTANTS, days as DAYS, RECURRING_TYPES_V2, week as WEEK } from "@config/app-config";
+import {
+  ACTUAL_WEEK_VALUES,
+  RECURRENT_WEEK_VALUES,
+  constants as CONSTANTS,
+  days as DAYS,
+  RECURRING_TYPES_V2,
+  week as WEEK
+} from "@config/app-config";
 import { daysCheckBoxes, getAppointmentRecurrenceValue } from "@utils/recurringAppointment";
 import { Box, Checkbox, FormControl, Input, MenuItem, Select, Typography } from "@mui/material";
 import AppointmentStyles from "../../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import RescheduleStyles from "./RescheduleStyles";
+import { first as _first } from "lodash";
 
 function ReccuringComponent({ reccuringData, setReccuringValues }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -18,16 +26,24 @@ function ReccuringComponent({ reccuringData, setReccuringValues }) {
   useEffect(() => {
     let values, weekIndex;
     if (reccuringData.recurringType === RECURRING_TYPES_V2.WEEKLY) {
-      const selectedValues = weekDaysOptions.filter((item) => item.isChecked)?.map((item) => item.id);
-      values = getAppointmentRecurrenceValue(selectedValues);
-    } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DATE_OF_MONTH) {
+      const filteredDays = weekDaysOptions.filter((item) => item.isChecked);
+      const selectedValues = filteredDays?.map((item) => item.id);
+      if (selectedValues?.length) {
+        values = getAppointmentRecurrenceValue(selectedValues);
+      }
+    } else if (dateOfMonth && reccuringData.recurringType === RECURRING_TYPES_V2.DATE_OF_MONTH) {
       values = [dateOfMonth];
-    } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DAY_OF_MONTH) {
-      values = [weekDay];
+    } else if (weekDay && weekOrder && reccuringData.recurringType === RECURRING_TYPES_V2.DAY_OF_MONTH) {
+      values = [RECURRENT_WEEK_VALUES[weekDay]];
       weekIndex = [weekOrder];
     }
-    setReccuringValues({ weekIndex, values });
+    if (values || weekIndex) {
+      setReccuringValues({ weekIndex, values });
+    } else {
+      setReccuringValues(null);
+    }
   }, [weekDaysOptions, weekOrder, weekDay, dateOfMonth]);
+
   useEffect(() => {
     if (reccuringData?.recurringValues) {
       const values = JSON.parse(reccuringData.recurringValues);
@@ -45,20 +61,15 @@ function ReccuringComponent({ reccuringData, setReccuringValues }) {
         });
         setWeekDaysOptions(newCheckBoxes);
       } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DATE_OF_MONTH) {
-        setDateOfMonth(Number(_first(reccuringData?.recurringValues)));
+        setDateOfMonth(Number(_first(values)));
       } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DAY_OF_MONTH) {
-        setWeekDay(Number(_first(reccuringData?.recurringValues)));
-        setWeekOrder(Number(_first(reccuringData?.recurringValues)));
+        const value = Number(_first(values));
+        setWeekDay(ACTUAL_WEEK_VALUES[value]);
+        setWeekOrder(Number(_first(values)));
       }
     }
   }, [reccuringData]);
 
-  const handelWeekOrderChange = (id) => {
-    setWeekOrder(id);
-  };
-  const handelWeekDayChange = (id) => {
-    setWeekDay(id);
-  };
   const handleWeekDaySelection = (id) => {
     const newCheckBoxes = weekDaysOptions.map((item) => {
       if (item.id === id) {
@@ -101,20 +112,25 @@ function ReccuringComponent({ reccuringData, setReccuringValues }) {
       );
     } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DATE_OF_MONTH) {
       return (
-        <Box>
+        <>
           <Typography sx={RescheduleStyles().captionSpan}>
             {locales[language].REPEAT_EVERY} {reccuringData.recurringFrequency} {locales[language].MONTH}{" "}
           </Typography>
-
-          <Input
-            type="tel"
-            value={dateOfMonth}
-            onChange={(e) => {
-              setDateOfMonth(e.target.value);
-            }}
-            placeholder={CONSTANTS.DAY}
-          />
-        </Box>
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <Typography sx={RescheduleStyles().captionSpan}>{locales[language].ON} </Typography>
+            <Input
+              type="tel"
+              value={dateOfMonth}
+              sx={RescheduleStyles().inputStyle}
+              onChange={(e) => {
+                if (Number(e.target.value) <= 31) {
+                  setDateOfMonth(e.target.value);
+                }
+              }}
+              placeholder={CONSTANTS.DAY}
+            />
+          </Box>
+        </>
       );
     } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DAY_OF_MONTH) {
       return (
@@ -122,25 +138,27 @@ function ReccuringComponent({ reccuringData, setReccuringValues }) {
           <Typography sx={RescheduleStyles().captionSpan}>
             {locales[language].REPEAT_EVERY} {reccuringData.recurringFrequency} {locales[language].MONTH}{" "}
           </Typography>
-
-          <FormControl variant="standard">
-            <Select value={weekOrder} onChange={handelWeekOrderChange}>
-              {WEEK.map((option) => (
-                <MenuItem key={option.label} value={option.value}>
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-          <FormControl variant="standard">
-            <Select value={weekDay} onChange={handelWeekDayChange}>
-              {DAYS.map((option) => (
-                <MenuItem key={option.label} value={option.value}>
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <Typography sx={RescheduleStyles().captionSpan}>{locales[language].ONTHE} </Typography>{" "}
+            <FormControl variant="standard">
+              <Select sx={{ margin: "0 10px" }} value={weekOrder} onChange={(e) => setWeekOrder(e.target.value)}>
+                {WEEK.map((option) => (
+                  <MenuItem key={option.label} value={option.value}>
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <FormControl variant="standard">
+              <Select value={weekDay} onChange={(e) => setWeekDay(e.target.value)}>
+                {DAYS.map((option) => (
+                  <MenuItem key={option.label} value={option.value}>
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </Box>
         </Box>
       );
     }
@@ -149,7 +167,7 @@ function ReccuringComponent({ reccuringData, setReccuringValues }) {
     <Box sx={RescheduleStyles().recurringBox}>
       <Typography sx={AppointmentStyles().checkBoxTitle}>{locales[language].THIS_IS_RECURRING_EVENT} </Typography>
       {renderRecurringCriteria()}
-      <Typography sx={RescheduleStyles().captionSpan}>
+      <Typography sx={RescheduleStyles().appointmentsRemaining}>
         {locales[language].APPOINTMENTS_REMAINING} <span style={RescheduleStyles().captionSpanData}> 5</span>
       </Typography>
     </Box>

@@ -108,6 +108,14 @@ const RescheduleStyles = () => {
     border: 1,
     borderColor: (theme) => theme.palette.secondary.lightGrey
   };
+  const appointmentsRemaining = {
+    ...captionSpan,
+    paddingTop: "10px"
+  };
+  const inputStyle = {
+    width: "30px",
+    margin: "0 10px"
+  };
   return {
     containerBox,
     header,
@@ -124,7 +132,9 @@ const RescheduleStyles = () => {
     activeSlotButton,
     borderBlueButtonsSmall,
     btnWrapper,
-    recurringBox
+    recurringBox,
+    appointmentsRemaining,
+    inputStyle
   };
 };
 export default RescheduleStyles;

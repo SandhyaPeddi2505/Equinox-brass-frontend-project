@@ -127,49 +127,58 @@ const RescheduleAppointment = ({
       }
     };
     if (reccuringData) {
-      reschedulePayload.payload.event.recurrenceType = {
-        type: reccuringData.recurrenceType,
-        values: reccuringValues.values,
-        weekIndex: reccuringValues.weekIndex
+      const recurrenceType = {
+        type: reccuringData.recurringType,
+        values: reccuringValues.values
       };
+      if (reccuringValues.weekIndex) {
+        recurrenceType.weekIndex = reccuringValues.weekIndex;
+      }
+      reschedulePayload.payload.event.recurrenceType = recurrenceType;
     }
-    setIsLoading(true);
-    dispatch(updateAppointment(reschedulePayload))
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-        if (resp) {
-          const customerDetails = appointmentDetails?.customer;
-          const serviceDetails = appointmentDetails?.customer?.serviceDetail;
+    console.log(reschedulePayload);
+    // setIsLoading(true);
+    // dispatch(updateAppointment(reschedulePayload))
+    //   .unwrap()
+    //   .then((resp) => {
+    //     setIsLoading(false);
+    //     if (resp) {
+    //       const customerDetails = appointmentDetails?.customer;
+    //       const serviceDetails = appointmentDetails?.customer?.serviceDetail;
 
-          setSuccessData({
-            customerDetails: { firstName: customerDetails?.firstname, lastName: customerDetails?.lastname },
-            services: [
-              {
-                appointmentDate,
-                name: serviceDetails.name,
-                parentServiceName: appointmentDetails.parentServiceName,
-                isReccuring: false,
-                startTime: selectedTimeSlot?.startTime,
-                endTime: selectedTimeSlot?.endTime,
-                addOns: [],
-                practitionerName: selectedTimeSlot?.employeeName
-              }
-            ]
-          });
-          handleAppointmentSuccess();
-        }
-      })
-      .catch((err) => {
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-      });
+    //       setSuccessData({
+    //         customerDetails: { firstName: customerDetails?.firstname, lastName: customerDetails?.lastname },
+    //         services: [
+    //           {
+    //             appointmentDate,
+    //             name: serviceDetails.name,
+    //             parentServiceName: appointmentDetails?.parentServiceName,
+    //             isReccuring: false,
+    //             startTime: selectedTimeSlot?.startTime,
+    //             endTime: selectedTimeSlot?.endTime,
+    //             addOns: [],
+    //             practitionerName: selectedTimeSlot?.employeeName
+    //           }
+    //         ]
+    //       });
+    //       handleAppointmentSuccess();
+    //     }
+    //   })
+    //   .catch((err) => {
+    //     setIsLoading(false);
+    //     dispatch(
+    //       showSnackBar({
+    //         open: true,
+    //         message: err?.message,
+    //         type: "error"
+    //       })
+    //     );
+    //   });
+  };
+  const isShowSubmitButton = () => {
+    const isVisible =
+      (selectedPractitioner || unSelectedPractitioners?.length > 0) && selectedTimeSlot && appointmentDate;
+    return reccuringData ? isVisible && reccuringValues : isVisible;
   };
   return (
     <>
@@ -261,7 +270,7 @@ const RescheduleAppointment = ({
               <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>
             <Box mt={3} sx={RescheduleStyles().btnWrapper}>
-              {(selectedPractitioner || unSelectedPractitioners?.length > 0) && selectedTimeSlot && appointmentDate && (
+              {isShowSubmitButton() && (
                 <Button sx={RescheduleStyles().proceedButtons} type="submit">
                   {locales[language].RESCHEDULE}
                 </Button>

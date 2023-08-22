@@ -9,7 +9,15 @@ import miconselected from "@assets/images/svg/miconselected.svg";
 import wiconselected from "@assets/images/svg/wiconselected.svg";
 import ticonselected from "@assets/images/svg/ticonselected.svg";
 import ficonselected from "@assets/images/svg/ficonselected.svg";
-import { dayOfWeek, constants, week, RECURRING_TYPES, RECURRING_TYPES_V2 } from "@config/app-config";
+import {
+  ACTUAL_WEEK_VALUES,
+  RECURRENT_WEEK_VALUES,
+  dayOfWeek,
+  constants,
+  week,
+  RECURRING_TYPES,
+  RECURRING_TYPES_V2
+} from "@config/app-config";
 import { locales } from "@translations";
 import { convertDateToUTC, getDayNameFromDate } from "./date";
 import { first as _first } from "lodash";
@@ -178,13 +186,9 @@ export const getNumberOfAppointments = (recurringData) => {
 export const getAppointmentRecurrenceValue = (values, isActualValues) => {
   // recurrence week values
   // actual consideration in entire app : appointment payload consideration
-  //monday as 1 : //sunday as 1
-  const reccurenceValues = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 1 };
-  //monday as 1 : //sunday as 1
-  const actualValuesInEntireApp = { 1: 7, 2: 3, 3: 2, 4: 3, 5: 6, 6: 5, 7: 1 };
   return isActualValues
-    ? values.map((item) => actualValuesInEntireApp[item])
-    : values.map((item) => reccurenceValues[item]);
+    ? values.map((item) => ACTUAL_WEEK_VALUES[item])
+    : values.map((item) => RECURRENT_WEEK_VALUES[item]);
 };
 export const getRecurringTypeData = (recurringData) => {
   let recurrenceType = {
@@ -203,7 +207,7 @@ export const getRecurringTypeData = (recurringData) => {
     const monthData = recurringTypeSelections?.month;
     if (monthData?.day_of_month) {
       recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
-      recurrenceType.values = getAppointmentRecurrenceValue[monthData?.day_of_month?.day];
+      recurrenceType.values = getAppointmentRecurrenceValue([monthData?.day_of_month?.day]);
       recurrenceType.weekIndex = [monthData?.day_of_month?.week];
     } else if (monthData?.date_of_month) {
       recurrenceType.type = RECURRING_TYPES_V2.DATE_OF_MONTH;
