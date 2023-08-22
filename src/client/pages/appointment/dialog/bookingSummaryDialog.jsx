@@ -136,6 +136,7 @@ const BookingSummaryDialog = ({
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
   };
+  console.log(services);
   let successDataServices = [];
   const appointmentPayloadV2 = {
     validationOnly: false,
@@ -180,6 +181,7 @@ const BookingSummaryDialog = ({
           }
           successDataServices.push({
             name: service.name,
+            parentServiceName: service.parentServiceName,
             appointmentDate: startDate,
             isReccuring: Boolean(recurringData),
             startTime: service.timeSlots?.start,

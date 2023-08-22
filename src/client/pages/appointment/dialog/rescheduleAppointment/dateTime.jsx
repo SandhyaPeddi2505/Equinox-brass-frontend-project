@@ -59,8 +59,6 @@ const SelectDateTime = ({ control, appointmentDate, setTime }) => {
                   variant="outlined"
                   onChange={onChange}
                   sx={RescheduleStyles.startTime}
-                  // error={!!errors.appointmentSlot}
-                  // helperText={errors.appointmentSlot ? errors.appointmentSlot.message : null}
                 />
               )}
             />
