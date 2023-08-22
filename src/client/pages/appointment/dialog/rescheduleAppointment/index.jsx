@@ -1,0 +1,258 @@
+import React, { useState, useRef, useEffect } from "react";
+import Practitioner from "./practitioner";
+import { Box, Dialog, Grid, IconButton, Typography, TextField, Autocomplete, Button } from "@mui/material";
+import { useForm } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
+import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
+import stepperStyle from "@components/CommonStyleConstants";
+import CloseIcon from "@mui/icons-material/Close";
+import Notes from "@pages/appointment/components/notes";
+import RescheduleStyles from "./RescheduleStyles";
+import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
+import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
+import { encryptData } from "@utils/common";
+import { isEmpty, first as _first } from "lodash";
+import Availabilities from "./availabilities";
+import { locales } from "@translations";
+import Backdrop from "@components/loader";
+import { showSnackBar } from "@redux/slices/global";
+import SelectDateTime from "./dateTime";
+
+const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppointmentSuccess, setSuccessData }) => {
+  const {
+    register,
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors },
+    getValues,
+    setValue,
+    watch,
+    trigger,
+    clearErrors
+  } = useForm({
+    defaultValues: {
+      appointmentDate: "",
+      appointmentSlot: "",
+      serviceId: "",
+      locationId: "",
+      initialPractitioner: ""
+    }
+  });
+
+  const { appointmentDate, appointmentSlot, serviceId, locationId, initialPractitioner } = getValues();
+  const formRef = useRef();
+  const dispatch = useDispatch();
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
+  const [isLoading, setIsLoading] = useState(false);
+  const [isAny, setIsAny] = useState(false);
+  const [selectedPractitioner, setSelectedPractitioner] = useState(null);
+  const [unSelectedPractitioners, setUnSelectedPractitioners] = useState([]);
+  const [isEditPractitioner, setIsEditPractitioner] = useState(false);
+  const [availabilities, setAvailabilities] = useState([]);
+  const [notes, setNotes] = useState("");
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
+  const [time, setTime] = useState("");
+  const [practitionerData, setPractitionerData] = useState([]);
+
+  useEffect(() => {
+    watch("appointmentDate");
+    watch("appointmentSlot");
+    watch("selectedTime");
+    watch("serviceId");
+    watch("locationId");
+    watch("initialPractitioner");
+  }, []);
+
+  useEffect(() => {
+    if (!isEmpty(appointmentDetails)) {
+      const customerDetails = appointmentDetails?.customer;
+      const practitionerDetails = customerDetails?.serviceDetail?.practitioner;
+      setValue("serviceId", customerDetails?.serviceDetail?.id);
+      setValue("locationId", appointmentDetails?.locationId);
+      setValue("initialPractitioner", practitionerDetails);
+      setValue("appointmentDate", new Date(getYearMonthDateFormat(_first(practitionerDetails?.timeSlots)?.start)));
+      setSelectedPractitioner(practitionerDetails?.id);
+    }
+  }, [setValue, appointmentDetails]);
+
+  useEffect(() => {
+    if ((selectedPractitioner || unSelectedPractitioners?.length) && locationId && appointmentDate && appointmentSlot) {
+      setAvailabilities({});
+      setSelectedTimeSlot(null);
+      const apiPayload = {
+        selectedIds: unSelectedPractitioners?.length
+          ? unSelectedPractitioners
+          : (Number(selectedPractitioner) > 0 && [selectedPractitioner]) || [],
+        unselectedIds: [],
+        any: isAny,
+        locationId,
+        selectedDate: convertDateToUTC(appointmentDate)
+      };
+      setIsLoading(true);
+      dispatch(getPractitionersAvailabilities(apiPayload))
+        .unwrap()
+        .then((resp) => {
+          setIsLoading(false);
+          setAvailabilities(resp);
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          setAvailabilities([]);
+        });
+    }
+  }, [appointmentDate, locationId, isAny, appointmentSlot, unSelectedPractitioners, selectedPractitioner]);
+  const onSubmit = (data) => {
+    const reschedulePayload = {
+      appointmentId: appointmentDetails?.appointmentId,
+      payload: {
+        applyToSeries: false,
+        validationOnly: false,
+        rescheduledBy: createdBy,
+        appointmentNotes: notes ? encryptData(notes) : "",
+        event: {
+          startDate: convertDateToUTC(data.appointmentDate),
+          startTime: convertTimeToUTC(selectedTimeSlot?.startTime),
+          employees: [selectedTimeSlot.employeeId]
+        }
+      }
+    };
+    setIsLoading(true);
+    dispatch(updateAppointment(reschedulePayload))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        if (resp) {
+          const customerDetails = appointmentDetails?.customer;
+          const serviceDetails = appointmentDetails?.customer?.serviceDetail;
+
+          setSuccessData({
+            customerDetails: { firstName: customerDetails?.firstname, lastName: customerDetails?.lastname },
+            services: [
+              {
+                appointmentDate,
+                name: serviceDetails.name,
+                isReccuring: false,
+                startTime: selectedTimeSlot?.startTime,
+                endTime: selectedTimeSlot?.endTime,
+                addOns: [],
+                practitionerName: selectedTimeSlot?.employeeName
+              }
+            ]
+          });
+          handleAppointmentSuccess();
+        }
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
+  };
+  return (
+    <>
+      <Dialog
+        PaperProps={dialogStyle().dialogBoxPaperProps}
+        fullWidth
+        open={isOpen}
+        maxWidth="sm"
+        onClose={() => {
+          onClose();
+        }}
+      >
+        <Box sx={RescheduleStyles().header}>
+          <Typography mt={3} sx={RescheduleStyles().mainHeading}>
+            {locales[language].RESCHEDULE_APPOINTMENT}
+          </Typography>
+          <Box sx={stepperStyle().stepperCloseButtonsRight}>
+            <IconButton onClick={onClose} aria-label="close">
+              <CloseIcon />
+            </IconButton>
+          </Box>
+        </Box>
+        <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
+          <Grid container sx={RescheduleStyles().containerBox}>
+            <SelectDateTime control={control} appointmentDate={appointmentDate} setTime={setTime} />
+            <Grid item md={12}>
+              <Typography mt={4} sx={RescheduleStyles().mainHeading}>
+                {locales[language].SELECT_PRACTITIONER}
+              </Typography>
+              <Typography mt={2} sx={RescheduleStyles().captionSpan}>
+                {locales[language].PRACTITIONER_PREF} :{" "}
+                <Typography variant="span" sx={RescheduleStyles().captionSpanData}>
+                  {initialPractitioner?.trainerPref}
+                </Typography>
+              </Typography>
+              {!isEditPractitioner && (
+                <>
+                  <Typography mt={2} sx={RescheduleStyles().captionSpan}>
+                    {locales[language].SELECTED_PRACTITIONER} :{" "}
+                    <Typography variant="span" sx={RescheduleStyles().captionSpanData}>
+                      {initialPractitioner?.name}
+                    </Typography>
+                    <Typography
+                      sx={RescheduleStyles().captionSpanEdit}
+                      variant="span"
+                      onClick={() => setIsEditPractitioner(true)}
+                    >
+                      {" "}
+                      {locales[language].EDIT}
+                    </Typography>
+                  </Typography>
+                </>
+              )}
+            </Grid>
+            {isLoading && <Backdrop open={isLoading} />}
+            <>
+              <Grid item md={12}>
+                {isEditPractitioner && (
+                  <Practitioner
+                    control={control}
+                    setSelectedPractitioner={setSelectedPractitioner}
+                    selectedPractitioner={selectedPractitioner}
+                    locationId={locationId}
+                    serviceId={serviceId}
+                    isAny={isAny}
+                    setIsAny={setIsAny}
+                    setUnSelectedPractitioners={setUnSelectedPractitioners}
+                    setPractitionerData={setPractitionerData}
+                    practitionerData={practitionerData}
+                  />
+                )}
+              </Grid>
+              <Availabilities
+                serviceDetails={appointmentDetails?.customer?.serviceDetail}
+                availabilities={availabilities}
+                appointmentDate={appointmentDate}
+                appointmentSlot={appointmentSlot}
+                selectedTimeSlot={selectedTimeSlot}
+                setSelectedTimeSlot={setSelectedTimeSlot}
+                selectedPractitioner={selectedPractitioner}
+              />
+            </>
+
+            <Grid item md={12} sx={{ paddingTop: "20px" }}>
+              <Notes onChange={(e) => setNotes(e.target.value)} />
+            </Grid>
+            <Box mt={3} sx={RescheduleStyles().btnWrapper}>
+              {selectedPractitioner && selectedTimeSlot && appointmentDate && (
+                <Button sx={RescheduleStyles().proceedButtons} type="submit">
+                  {locales[language].RESCHEDULE}
+                </Button>
+              )}
+            </Box>
+          </Grid>
+        </form>
+      </Dialog>
+    </>
+  );
+};
+export default RescheduleAppointment;

@@ -22,7 +22,7 @@ import { getCapitalizedText, getFullServiceName } from "@utils/appointment";
 import { getEventDetails, updateCheckIn, getCancelReasons } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
+import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { emitter } from "@utils/emitter";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
@@ -62,7 +62,12 @@ const AppointmentDetails = () => {
   }
 
   // Get Cancellation Reasons
+  const isSkipCancelFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipCancelFirstRun.current) {
+      isSkipCancelFirstRun.current = false;
+      return;
+    }
     dispatch(getCancelReasons())
       .unwrap()
       .then((res) => {
@@ -164,9 +169,6 @@ const AppointmentDetails = () => {
     emitter.setHeaderButtonAttr({});
   }, []);
 
-  const handleParentClose = () => {
-    setAppointmentDetails(null);
-  };
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -178,16 +180,12 @@ const AppointmentDetails = () => {
         />
       )}
       {isOpenAppointmentDialog && (
-        <UpdateAppointmentDialog
+        <RescheduleAppointment
           appointmentDetails={appointmentDetails}
           isOpen={isOpenAppointmentDialog}
           onClose={() => setIsOpenAppointmentDialog(false)}
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={(data) => setSuccessData(data)}
-          isOpenSuccessPopup={isOpenSuccessPopup}
-          setIsOpenSuccessPopup={setIsOpenSuccessPopup}
-          successData={successData}
-          handleParentClose={handleParentClose}
         />
       )}
       <Box sx={CalendarStyles().backButtonContainer}>
@@ -198,13 +196,15 @@ const AppointmentDetails = () => {
       </Box>
       <br />
       <br />
-      <AppointmentCancelDialog
-        open={appointmentCancel}
-        onClose={() => setAppointmentCancel(false)}
-        setAppointmentSuccess={setAppointmentSuccess}
-        customerData={selectedEvent}
-        cancellationReasons={cancellationReasons}
-      />
+      {appointmentCancel && (
+        <AppointmentCancelDialog
+          open={appointmentCancel}
+          onClose={() => setAppointmentCancel(false)}
+          setAppointmentSuccess={setAppointmentSuccess}
+          customerData={selectedEvent}
+          cancellationReasons={cancellationReasons}
+        />
+      )}
       <AppointmentSuccessDialog
         open={appointmentSuccess}
         appointmentDate={selectedEvent?.date}

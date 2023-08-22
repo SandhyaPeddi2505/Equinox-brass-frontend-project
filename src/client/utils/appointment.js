@@ -101,14 +101,9 @@ export const getName = (userInfo) => {
 export function getUniqueObjects(arr, propertiesToCheck = []) {
   return arr.filter((obj, index, self) => {
     // Find the index of the first occurrence of the object
-    const firstIndex = self.findIndex(
-      (item) =>
-        propertiesToCheck?.length &&
-        item[propertiesToCheck[0]] === obj[propertiesToCheck[0]] &&
-        item[propertiesToCheck[1]] === obj[propertiesToCheck[1]] &&
-        item[propertiesToCheck[2]] === obj[propertiesToCheck[2]]
+    const firstIndex = self.findIndex((item) =>
+      propertiesToCheck.every((property) => item[property] === obj[property])
     );
-
     // Return true if the current index is the same as the first index
     return index === firstIndex;
   });

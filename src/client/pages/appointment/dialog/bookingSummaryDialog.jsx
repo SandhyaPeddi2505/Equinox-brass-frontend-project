@@ -1,4 +1,4 @@
-import { Box, Button, Dialog, DialogContent, Grid, Paper, TextareaAutosize, Typography } from "@mui/material";
+import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
 import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { convertDateToUTC } from "@utils/date";
@@ -9,13 +9,13 @@ import Backdrop from "@components/loader";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
-import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import PaymentDetails from "./paymentDetails";
 import { createAppointment, updateAppointment } from "@redux/slices/appointmentSlice";
 import { getNumberOfAppointments, getRecurringTypeData, getRecurringStartDate } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { encryptData } from "@utils/common";
+import Notes from "../components/notes";
 
 const BookingSummaryDialog = ({
   open,
@@ -180,6 +180,7 @@ const BookingSummaryDialog = ({
           }
           successDataServices.push({
             name: service.name,
+            parentServiceName: service.parentServiceName,
             appointmentDate: startDate,
             isReccuring: Boolean(recurringData),
             startTime: service.timeSlots?.start,
@@ -392,21 +393,7 @@ const BookingSummaryDialog = ({
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>
-                  <Paper elevation={0} sx={AppointmentStyles().notesSummaryPaper}>
-                    <Box sx={{ margin: "24px" }}>
-                      <Box sx={{ display: "flex", marginBottom: "24px", gap: 1 }}>
-                        <img src={NotesIcon} />
-                        <Typography sx={AppointmentStyles().notesTitle}>{locales[language].NOTES}</Typography>
-                      </Box>
-                      <TextareaAutosize
-                        fullWidth
-                        minRows={3}
-                        placeholder={locales[language].NOTES_ENTER}
-                        style={AppointmentStyles().notesDescription}
-                        onChange={(e) => setNotes(e.target.value)}
-                      />
-                    </Box>
-                  </Paper>
+                  <Notes onChange={(e) => setNotes(e.target.value)} />
                 </Grid>
               </Grid>
               <Box sx={{ textAlign: "end", marginTop: "12px" }}>
