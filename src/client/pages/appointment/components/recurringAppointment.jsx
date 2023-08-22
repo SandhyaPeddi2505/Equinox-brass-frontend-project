@@ -90,6 +90,8 @@ const RecurringAppointment = ({
   const daysCheked = daysCheckBoxes;
   const dispatch = useDispatch();
   const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheked);
+  const sixMonthsDates = (date) => moment(date).add(6, "months").toDate();
+
   const checkFieldsEmpty = () => {
     if (
       !startDate ||
@@ -663,6 +665,7 @@ const RecurringAppointment = ({
     setStartDate(date);
     setEndDate(handelNextDate);
   };
+  console.log(nextDate, "nextDate");
   return (
     <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px", marginTop: "6px" }}>
       <Typography sx={AppointmentStyles().repeatTypography}>{locales[language].REPEAT}</Typography>
@@ -679,6 +682,7 @@ const RecurringAppointment = ({
                 onChange={handleStartDateChange}
                 renderInput={(params) => <TextField {...params} />}
                 minDate={new Date(selectedDate)}
+                maxDate={sixMonthsDates(new Date(selectedDate))}
                 error={datePickerError}
               />
             </LocalizationProvider>
@@ -749,6 +753,7 @@ const RecurringAppointment = ({
                   onChange={handleEndDateChange}
                   renderInput={(params) => <TextField {...params} />}
                   minDate={nextDate}
+                  maxDate={sixMonthsDates(new Date(nextDate))}
                   error={endDateError}
                 />
               </LocalizationProvider>
