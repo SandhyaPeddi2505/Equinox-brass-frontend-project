@@ -59,7 +59,6 @@ function AvailabilityTimeSlots({
 
   const handleCheckboxChange = (event) => {
     setIsRecurring(event.target.checked);
-    dispatch(setEventRecurringState({ state: true, data: event.target.checked }));
     if (!event.target.checked) {
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
     }
