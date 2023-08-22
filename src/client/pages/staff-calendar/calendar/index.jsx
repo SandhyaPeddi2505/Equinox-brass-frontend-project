@@ -100,9 +100,9 @@ const CalenderView = ({
     const tempEvents = [];
     const dates = date || defaultDate;
     const params = {
-      date: convertDateToUTC(dates)
-      // employeeId: currentUserId,
-      // locationId: selectedLocation?.locationId
+      date: convertDateToUTC(dates),
+      employeeId: currentUserId,
+      locationId: selectedLocation?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()

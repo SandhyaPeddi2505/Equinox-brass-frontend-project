@@ -225,7 +225,7 @@ export default function AppointmentPopover({
         dispatch(
           showSnackBar({
             open: true,
-            message: "Appointment Canceled Successfully",
+            message: locales[language].CANCELLATION_SUCCESSFUL,
             type: "success"
           })
         );
