@@ -120,7 +120,6 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         }
       }
     };
-
     setIsLoading(true);
     dispatch(updateAppointment(reschedulePayload))
       .unwrap()
