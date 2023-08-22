@@ -86,7 +86,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
       const apiPayload = {
         selectedIds: unSelectedPractitioners?.length
           ? unSelectedPractitioners
-          : (Number(selectedPractitioner) > 0 && [selectedPractitioner]) || [],
+          : (Number(selectedPractitioner) > 0 && [Number(selectedPractitioner)]) || [],
         unselectedIds: [],
         any: isAny,
         locationId,
@@ -105,6 +105,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         });
     }
   }, [appointmentDate, locationId, isAny, appointmentSlot, unSelectedPractitioners, selectedPractitioner]);
+
   const onSubmit = (data) => {
     const reschedulePayload = {
       appointmentId: appointmentDetails?.appointmentId,
@@ -114,8 +115,8 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         rescheduledBy: createdBy,
         appointmentNotes: notes ? encryptData(notes) : "",
         event: {
-          startDate: convertDateToUTC(data.appointmentDate),
-          startTime: convertTimeToUTC(selectedTimeSlot?.startTime),
+          startDate: convertDateToUTC(data.appointmentDate, true),
+          startTime: selectedTimeSlot?.startTime,
           employees: [selectedTimeSlot.employeeId]
         }
       }
@@ -135,6 +136,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
               {
                 appointmentDate,
                 name: serviceDetails.name,
+                parentServiceName: appointmentDetails.parentServiceName,
                 isReccuring: false,
                 startTime: selectedTimeSlot?.startTime,
                 endTime: selectedTimeSlot?.endTime,
@@ -228,22 +230,24 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
                   />
                 )}
               </Grid>
-              <Availabilities
-                serviceDetails={appointmentDetails?.customer?.serviceDetail}
-                availabilities={availabilities}
-                appointmentDate={appointmentDate}
-                appointmentSlot={appointmentSlot}
-                selectedTimeSlot={selectedTimeSlot}
-                setSelectedTimeSlot={setSelectedTimeSlot}
-                selectedPractitioner={selectedPractitioner}
-              />
+              {(selectedPractitioner || unSelectedPractitioners?.length > 0) && (
+                <Availabilities
+                  serviceDetails={appointmentDetails?.customer?.serviceDetail}
+                  availabilities={availabilities}
+                  appointmentDate={appointmentDate}
+                  appointmentSlot={appointmentSlot}
+                  selectedTimeSlot={selectedTimeSlot}
+                  setSelectedTimeSlot={setSelectedTimeSlot}
+                  selectedPractitioner={selectedPractitioner}
+                />
+              )}
             </>
 
             <Grid item md={12} sx={{ paddingTop: "20px" }}>
               <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>
             <Box mt={3} sx={RescheduleStyles().btnWrapper}>
-              {selectedPractitioner && selectedTimeSlot && appointmentDate && (
+              {(selectedPractitioner || unSelectedPractitioners?.length > 0) && selectedTimeSlot && appointmentDate && (
                 <Button sx={RescheduleStyles().proceedButtons} type="submit">
                   {locales[language].RESCHEDULE}
                 </Button>

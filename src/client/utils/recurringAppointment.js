@@ -195,13 +195,16 @@ export const getRecurringTypeData = (recurringData) => {
   } else if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
     recurrenceType.type = RECURRING_TYPES_V2.WEEKLY;
     recurrenceType.values = getAppointmentRecurrenceValue(recurringTypeSelections.week);
-  } else if (recurringTypeSelections?.day_of_month) {
-    recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
-    recurrenceType.values = getAppointmentRecurrenceValue[recurringTypeSelections?.date_of_month?.day];
-    recurrenceType.weekIndex = [recurringTypeSelections?.date_of_month?.week];
-  } else if (recurringTypeSelections?.date_of_month) {
-    recurrenceType.type = RECURRING_TYPES_V2.DATE_OF_MONTH;
-    recurrenceType.values = [recurringTypeSelections?.date_of_month];
+  } else {
+    const monthData = recurringTypeSelections?.month;
+    if (monthData?.day_of_month) {
+      recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
+      recurrenceType.values = getAppointmentRecurrenceValue[monthData?.day_of_month?.day];
+      recurrenceType.weekIndex = [monthData?.day_of_month?.week];
+    } else if (monthData?.date_of_month) {
+      recurrenceType.type = RECURRING_TYPES_V2.DATE_OF_MONTH;
+      recurrenceType.values = [monthData?.date_of_month];
+    }
   }
   return recurrenceType;
 };
