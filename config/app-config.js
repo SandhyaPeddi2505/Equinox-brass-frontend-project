@@ -518,7 +518,7 @@ module.exports = {
   },
   OTHER_MEETINGS: [
     { id: 1, name: "Meal Break" },
-    { id: 2, name: "Team Meetings" },
+    { id: 2, name: "Team Meeting" },
     { id: 3, name: "Personal Engagements" }
   ],
   GRATUITY_PERCENTAGES: [15, 18, 20],
