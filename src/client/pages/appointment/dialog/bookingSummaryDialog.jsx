@@ -136,7 +136,6 @@ const BookingSummaryDialog = ({
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
   };
-  console.log(services);
   let successDataServices = [];
   const appointmentPayloadV2 = {
     validationOnly: false,
