@@ -133,11 +133,7 @@ const CalenderView = ({
       isSkip.current = false;
       return;
     }
-    // const element = document.querySelector(".rbc-time-content");
-    // if (element) {
-    //   console.log(element.scrollWidth, "fdkjs")
-    //   setScrollWidth(element.scrollWidth);
-    // }
+
     if (defaultDate || isReschuduled) {
       fetchEventsList();
     }
@@ -670,9 +666,6 @@ const CalenderView = ({
             <img src={leftScroll} />
           </Button>
         )}
-        {scrollWidth}
-        <div></div>
-        {scrollToLeft}
         {Math.ceil(scrollToLeft) < scrollWidth && (
           <Button onClick={handleScrollRight} disableRipple disableElevation sx={CalendarStyles().rightScrollButton}>
             <img src={rightScroll} />

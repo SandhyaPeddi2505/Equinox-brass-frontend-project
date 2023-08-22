@@ -83,7 +83,8 @@ const CalenderView = ({
 
   const [calendarView, setView] = useState("day");
   const [scrollToLeft, setScrollToLeft] = useState(0);
-  const [scrollToRight, setScrollToRight] = useState(true);
+  const [scrollWidth, setScrollWidth] = useState();
+
 
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
