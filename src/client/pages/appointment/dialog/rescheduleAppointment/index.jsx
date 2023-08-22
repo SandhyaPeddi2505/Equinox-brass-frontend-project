@@ -17,20 +17,10 @@ import { locales } from "@translations";
 import Backdrop from "@components/loader";
 import { showSnackBar } from "@redux/slices/global";
 import SelectDateTime from "./dateTime";
+import ReccuringComponent from "./recurring";
 
 const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppointmentSuccess, setSuccessData }) => {
-  const {
-    register,
-    handleSubmit,
-    control,
-    reset,
-    formState: { errors },
-    getValues,
-    setValue,
-    watch,
-    trigger,
-    clearErrors
-  } = useForm({
+  const { handleSubmit, control, getValues, setValue, watch } = useForm({
     defaultValues: {
       appointmentDate: "",
       appointmentSlot: "",
@@ -55,8 +45,8 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
   const [availabilities, setAvailabilities] = useState([]);
   const [notes, setNotes] = useState("");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
-  const [time, setTime] = useState("");
   const [practitionerData, setPractitionerData] = useState([]);
+  const [reccuringData, setReccuringData] = useState(null);
 
   useEffect(() => {
     watch("appointmentDate");
@@ -76,6 +66,13 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
       setValue("initialPractitioner", practitionerDetails);
       setValue("appointmentDate", new Date(getYearMonthDateFormat(_first(practitionerDetails?.timeSlots)?.start)));
       setSelectedPractitioner(practitionerDetails?.id);
+      if (appointmentDetails.recurringType) {
+        setReccuringData({
+          recurringType: appointmentDetails.recurringType,
+          recurringFrequency: appointmentDetails.recurringFrequency,
+          recurringValues: appointmentDetails.recurringValue
+        });
+      }
     }
   }, [setValue, appointmentDetails]);
 
@@ -99,7 +96,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
           setIsLoading(false);
           setAvailabilities(resp);
         })
-        .catch((err) => {
+        .catch(() => {
           setIsLoading(false);
           setAvailabilities([]);
         });
@@ -180,7 +177,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         </Box>
         <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
           <Grid container sx={RescheduleStyles().containerBox}>
-            <SelectDateTime control={control} appointmentDate={appointmentDate} setTime={setTime} />
+            <SelectDateTime control={control} appointmentDate={appointmentDate} />
             <Grid item md={12}>
               <Typography mt={4} sx={RescheduleStyles().mainHeading}>
                 {locales[language].SELECT_PRACTITIONER}
@@ -211,6 +208,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
               )}
             </Grid>
             {isLoading && <Backdrop open={isLoading} />}
+            {reccuringData && <ReccuringComponent reccuringData={reccuringData} />}{" "}
             <>
               <Grid item md={12}>
                 {isEditPractitioner && (
@@ -238,7 +236,6 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
                 selectedPractitioner={selectedPractitioner}
               />
             </>
-
             <Grid item md={12} sx={{ paddingTop: "20px" }}>
               <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>

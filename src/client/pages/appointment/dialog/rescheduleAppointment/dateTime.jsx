@@ -11,7 +11,7 @@ import { errorMessage } from "@config/app-config";
 import { timeSlots } from "@utils/countDownTimer";
 import { getYearMonthDateFormat } from "@utils/date";
 
-const SelectDateTime = ({ control, appointmentDate, setTime }) => {
+const SelectDateTime = ({ control, appointmentDate }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -49,7 +49,6 @@ const SelectDateTime = ({ control, appointmentDate, setTime }) => {
               options={timeSlots}
               onChange={(event, values) => {
                 onChange(values);
-                values ? setTime(values) : setTime("");
               }}
               value={value}
               renderInput={(params) => (

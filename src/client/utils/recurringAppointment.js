@@ -175,12 +175,16 @@ export const getNumberOfAppointments = (recurringData) => {
 
   return totalAppointments;
 };
-const getAppointmentRecurrenceValue = (values) => {
+export const getAppointmentRecurrenceValue = (values, isActualValues) => {
   // recurrence week values
   // actual consideration in entire app : appointment payload consideration
   //monday as 1 : //sunday as 1
   const reccurenceValues = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 1 };
-  return values.map((item) => reccurenceValues[item]);
+  //monday as 1 : //sunday as 1
+  const actualValuesInEntireApp = { 1: 7, 2: 3, 3: 2, 4: 3, 5: 6, 6: 5, 7: 1 };
+  return isActualValues
+    ? values.map((item) => actualValuesInEntireApp[item])
+    : values.map((item) => reccurenceValues[item]);
 };
 export const getRecurringTypeData = (recurringData) => {
   let recurrenceType = {
