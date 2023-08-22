@@ -546,7 +546,7 @@ const CalenderView = ({
   const fetchFilteredEvents = (request) => {
     // utc
     const reqParam = {
-      customerId: request?.customerId?.clientId,
+      customerId: request?.customerId?.externalId,
       date: convertDateToUTC(request.date),
       gender: request.gender,
       locationId: request.locationId,
