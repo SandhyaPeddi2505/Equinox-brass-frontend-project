@@ -21,7 +21,8 @@ const Practitioner = ({
   setIsAny,
   practitionerData,
   setPractitionerData,
-  setUnSelectedPractitioners
+  setUnSelectedPractitioners,
+  initialPractitioner
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -165,7 +166,6 @@ const Practitioner = ({
       ""
     );
   };
-
   return (
     <>
       {isLoading ? (
@@ -195,11 +195,14 @@ const Practitioner = ({
           )}
 
           <Box sx={{ display: "flex" }}>
-            {Object.values(practitionerValues).length &&
+            {(initialPractitioner?.trainerPref === "male" || initialPractitioner?.trainerPref === "Request") &&
+              Object.values(practitionerValues).length &&
               getRadioOptions(practitionerValues.male, PRACTITIONER_TYPES.MALE_LABEL)}
-            {Object.values(practitionerValues).length &&
+            {(initialPractitioner?.trainerPref === "female" || initialPractitioner?.trainerPref === "Request") &&
+              Object.values(practitionerValues).length &&
               getRadioOptions(practitionerValues.female, PRACTITIONER_TYPES.FEMALE_LABEL)}
-            {Object.values(practitionerValues).length &&
+            {(initialPractitioner?.trainerPref === "na" || initialPractitioner?.trainerPref === "Request") &&
+              Object.values(practitionerValues).length &&
               getRadioOptions(practitionerValues.nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL)}
           </Box>
         </React.Fragment>

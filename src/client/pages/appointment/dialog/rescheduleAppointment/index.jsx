@@ -251,6 +251,7 @@ const RescheduleAppointment = ({
                     setUnSelectedPractitioners={setUnSelectedPractitioners}
                     setPractitionerData={setPractitionerData}
                     practitionerData={practitionerData}
+                    initialPractitioner={initialPractitioner}
                   />
                 )}
               </Grid>
