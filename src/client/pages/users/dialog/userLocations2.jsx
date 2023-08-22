@@ -107,7 +107,7 @@ const userLocations2 = (props) => {
   const [locationWithoutAlloc, setLocationWithoutAlloc] = useState([]);
   const newLocation = {
     label: "AllLocations",
-    id: 1
+    id: -99
   };
   console.log('locations',locations);
   useEffect(() => {
@@ -142,7 +142,7 @@ console.log('currentLocation',currentLocation);
       const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
       return upperCaseValue === "SPAMANAGER" || upperCaseValue === "ADMIN";
     });
-    if(newlySelctedLocation?.id===1){
+    if(newlySelctedLocation?.id===-99){
       setAllRoles(filteredManagerAdminData);
     }else{
       setAllRoles(allExistingRolls);
