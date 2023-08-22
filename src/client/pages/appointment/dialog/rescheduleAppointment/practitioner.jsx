@@ -106,7 +106,8 @@ const Practitioner = ({
     setSelectedPractitioner(pId);
     setUnSelectedPractitioners([]);
     if (pId < 0 && !isAny) {
-      const allGendersPractioners = getSpecificPractioners(practitionerData, [{ id: pId }]).filter((e) => e.gender);
+      const allPractitioners = getSpecificPractioners(practitionerData, [{ id: pId }]);
+      const allGendersPractioners = allPractitioners?.length ? allPractitioners.filter((e) => e.gender) : [];
       setUnSelectedPractitioners(allGendersPractioners?.map((e) => e.id));
     }
   };
@@ -182,7 +183,7 @@ const Practitioner = ({
                   setIsAny(e.target.checked);
                   if (e.target.checked) {
                     setUnSelectedPractitioners(
-                      practitionerData?.length ? practitionerData?.filter((e) => e.gender).map((e) => e.id) : []
+                      practitionerData?.length ? practitionerData?.filter((e) => e.gender)?.map((e) => e.id) : []
                     );
                   } else {
                     setUnSelectedPractitioners([]);

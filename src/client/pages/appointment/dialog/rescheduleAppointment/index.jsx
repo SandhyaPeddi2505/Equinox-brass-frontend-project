@@ -246,7 +246,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
               <Notes onChange={(e) => setNotes(e.target.value)} />
             </Grid>
             <Box mt={3} sx={RescheduleStyles().btnWrapper}>
-              {(selectedPractitioner || unSelectedPractitioners?.length) && selectedTimeSlot && appointmentDate && (
+              {(selectedPractitioner || unSelectedPractitioners?.length > 0) && selectedTimeSlot && appointmentDate && (
                 <Button sx={RescheduleStyles().proceedButtons} type="submit">
                   {locales[language].RESCHEDULE}
                 </Button>
