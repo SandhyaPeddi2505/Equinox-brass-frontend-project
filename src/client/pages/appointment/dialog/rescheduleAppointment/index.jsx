@@ -106,7 +106,6 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         });
     }
   }, [appointmentDate, locationId, isAny, appointmentSlot, unSelectedPractitioners, selectedPractitioner]);
-
   const onSubmit = (data) => {
     const reschedulePayload = {
       appointmentId: appointmentDetails?.appointmentId,
@@ -118,10 +117,11 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
         event: {
           startDate: convertDateToUTC(data.appointmentDate),
           startTime: convertTimeToUTC(selectedTimeSlot?.startTime),
-          employees: [selectedPractitioner]
+          employees: [selectedTimeSlot.employeeId]
         }
       }
     };
+
     setIsLoading(true);
     dispatch(updateAppointment(reschedulePayload))
       .unwrap()
@@ -141,8 +141,7 @@ const RescheduleAppointment = ({ appointmentDetails, isOpen, onClose, handleAppo
                 startTime: selectedTimeSlot?.startTime,
                 endTime: selectedTimeSlot?.endTime,
                 addOns: [],
-                practitionerName:
-                  practitionerData.find((e) => e.id === selectedPractitioner)?.firstName || initialPractitioner?.name
+                practitionerName: practitionerData.find((e) => e.id === selectedTimeSlot.employeeId)?.firstName
               }
             ]
           });
