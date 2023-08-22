@@ -89,7 +89,7 @@ const CustomerTab = (props) => {
                 id="disabled-options-demo"
                 loading={loading}
                 onChange={(event, value) => {
-                  if (event.target.value) {
+                  if (event.target) {
                     setSelectedCustomer(value);
                     setCustomerId(value);
                   }

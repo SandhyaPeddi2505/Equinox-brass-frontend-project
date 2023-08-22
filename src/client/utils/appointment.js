@@ -1,6 +1,6 @@
 import Icons from "@assets/images/icons";
 import { find as _find } from "lodash";
-import { ANY_PRACTITIONER_IDS } from "../../../config/app-config";
+import { ANY_PRACTITIONER_IDS, OTHER_MEETINGS } from "../../../config/app-config";
 
 export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
@@ -101,14 +101,9 @@ export const getName = (userInfo) => {
 export function getUniqueObjects(arr, propertiesToCheck = []) {
   return arr.filter((obj, index, self) => {
     // Find the index of the first occurrence of the object
-    const firstIndex = self.findIndex(
-      (item) =>
-        propertiesToCheck?.length &&
-        item[propertiesToCheck[0]] === obj[propertiesToCheck[0]] &&
-        item[propertiesToCheck[1]] === obj[propertiesToCheck[1]] &&
-        item[propertiesToCheck[2]] === obj[propertiesToCheck[2]]
+    const firstIndex = self.findIndex((item) =>
+      propertiesToCheck.every((property) => item[property] === obj[property])
     );
-
     // Return true if the current index is the same as the first index
     return index === firstIndex;
   });
@@ -422,4 +417,14 @@ export const getFullServiceName = (service, separator) => {
       ? service?.parentServiceName + (separator || " ") + service?.name
       : "" + service?.name || "")
   );
+};
+
+export const getOtherAppointment = (id) => {
+  let name = null;
+  OTHER_MEETINGS.find((m) => {
+    if (m.id === id) {
+      name = m.name;
+    }
+  });
+  return name;
 };
