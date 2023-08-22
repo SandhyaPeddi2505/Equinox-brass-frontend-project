@@ -39,7 +39,10 @@ export const appointmentSlice = createSlice({
       }
     },
     resetMultiRecurringPayload: (state) => {
-      state.multiRecurringPayload = { state: "", data: [] };
+      return {
+        ...state,
+        multiRecurringPayload: { state: "", data: [] },
+      };
     },
     popMultiRecurringPayload: (state, action) => {
       const serviceIdToRemove = action.payload;
