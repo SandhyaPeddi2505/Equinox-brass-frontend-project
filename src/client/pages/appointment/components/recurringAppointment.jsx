@@ -665,7 +665,6 @@ const RecurringAppointment = ({
     setStartDate(date);
     setEndDate(handelNextDate);
   };
-  console.log(nextDate, "nextDate");
   return (
     <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px", marginTop: "6px" }}>
       <Typography sx={AppointmentStyles().repeatTypography}>{locales[language].REPEAT}</Typography>
