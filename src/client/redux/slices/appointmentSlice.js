@@ -156,7 +156,11 @@ export const updateAppointment = createAsyncThunk("updateAppointment", (data) =>
   );
 });
 export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (data) => {
-  return apiCall({ url: APPOINTMENTS.fetchAddonsByServices(data), method: "POST", data }).then((response) => response);
+  return apiCall({
+    url: APPOINTMENTS.fetchAddonsByServices(data.locationId),
+    method: "POST",
+    data: data.serviceIdsList
+  }).then((response) => response);
 });
 export const fetcCheckAvailiblityServices = createAsyncThunk("fetcCheckAvailiblityServices", (data) => {
   return apiCall({ url: APPOINTMENTS.fetchCheckAvailiblityServices(data), method: "POST", data }).then(

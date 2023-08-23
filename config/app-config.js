@@ -547,5 +547,9 @@ module.exports = {
     { id: "LMT", name: "LMT" },
     { id: "D", name: "D" },
     { id: "WS", name: "WS" }
-  ]
+  ],
+  //sunday as 1
+  RECURRENT_WEEK_VALUES: { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 1 },
+  //monday as 1
+  ACTUAL_WEEK_VALUES: { 1: 7, 2: 3, 3: 2, 4: 3, 5: 6, 6: 5, 7: 1 }
 };
