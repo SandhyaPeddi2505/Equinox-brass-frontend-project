@@ -333,6 +333,7 @@ const NewAppointmentDialog = ({
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
           serviceSelection={serviceSelection}
+          locationId={selectedStates?.location?.id}
         />
       )
     },

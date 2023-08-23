@@ -26,7 +26,8 @@ function SelectAddons({
   isFormEditMode,
   handleClose,
   isDisableFormValues,
-  serviceSelection
+  serviceSelection,
+  locationId
 }) {
   const [searchParam, setSearchParam] = useState("");
   const [addonsByServices, setAddonsByServices] = useState([]);
@@ -43,8 +44,12 @@ function SelectAddons({
     }
     const serviceIdsList = selectedServicesList?.length ? selectedServicesList.map((item) => item.id) : [];
     if (serviceIdsList?.length) {
+      const payload = {
+        serviceIdsList,
+        locationId
+      };
       setIsLoading(true);
-      dispatch(fetchAddonsByServices(serviceIdsList))
+      dispatch(fetchAddonsByServices(payload))
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
