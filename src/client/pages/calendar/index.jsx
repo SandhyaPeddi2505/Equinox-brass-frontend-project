@@ -83,7 +83,7 @@ const CalenderView = ({
   const fetchEventsList = (date) => {
     setIsLoading(true);
     const tempEvents = [];
-    const dates = date ? date : defaultDate;
+    const dates = date || defaultDate;
     const params = {
       date: convertDateToUTC(dates),
       locationId: selectedSPALocation?.locationId
