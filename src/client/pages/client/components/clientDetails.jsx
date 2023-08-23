@@ -51,8 +51,11 @@ const Client = (props) => {
   const hasViewSOAPnotes = selectedSpaLocation?.roles.some((role) =>
     role.accessDetails?.some((access) => access.accessName === Permission?.ViewSOAPnotes)
   );
+  const hasViewnotes = selectedSpaLocation?.roles.some((role) =>
+    role.accessDetails?.some((access) => access.accessName === Permission?.ViewNotes)
+  );
   let notesListData = notesList?.filter((note) => note.type === 2);
-  if (hasManageSOAPNotes || hasViewSOAPnotes) {
+  if (hasViewnotes && (hasManageSOAPNotes || hasViewSOAPnotes)) {
     notesListData = notesList;
   }
 
@@ -99,8 +102,8 @@ const Client = (props) => {
         clientId={clientId}
         sharingOptions={sharingOptions}
         noteTypes={noteTypes}
-        notesList={notesListData}
-        hidefilter={hasManageSOAPNotes || hasViewSOAPnotes}
+        notesList={hasViewnotes && notesListData}
+        hidefilter={hasViewnotes && (hasManageSOAPNotes || hasViewSOAPnotes)}
         viewOnlyGeneralNotes={!(hasManageSOAPNotes || hasViewSOAPnotes)}
         manageSoapNotes={hasManageSOAPNotes}
         viewSoapNotes={hasViewSOAPnotes}
