@@ -665,6 +665,7 @@ const RecurringAppointment = ({
     setStartDate(date);
     setEndDate(handelNextDate);
   };
+
   return (
     <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px", marginTop: "6px" }}>
       <Typography sx={AppointmentStyles().repeatTypography}>{locales[language].REPEAT}</Typography>
@@ -681,7 +682,7 @@ const RecurringAppointment = ({
                 onChange={handleStartDateChange}
                 renderInput={(params) => <TextField {...params} />}
                 minDate={new Date(selectedDate)}
-                maxDate={sixMonthsDates(new Date(selectedDate))}
+                maxDate={sixMonthsDates(new Date())}
                 error={datePickerError}
               />
             </LocalizationProvider>
@@ -751,8 +752,8 @@ const RecurringAppointment = ({
                   value={endDate}
                   onChange={handleEndDateChange}
                   renderInput={(params) => <TextField {...params} />}
-                  minDate={nextDate}
-                  maxDate={sixMonthsDates(new Date(nextDate))}
+                  minDate={new Date(selectedDate)}
+                  maxDate={sixMonthsDates(new Date())}
                   error={endDateError}
                 />
               </LocalizationProvider>
