@@ -58,7 +58,6 @@ const RecurringAppointment = ({
   const [startDate, setStartDate] = useState(new Date(selectedDate));
   const nextDate = new Date(startDate);
   nextDate?.setDate(startDate?.getDate() + 1);
-  console.log(nextDate, "nextDate");
   const [endDate, setEndDate] = useState(new Date(nextDate));
   const [radioValue, setRadioValue] = useState(constants.ONDAY);
   const recurringTypeSelections = _get(_first(filteredMultiRecurringPayload), "recurring.recurring_type_selections");
