@@ -216,6 +216,23 @@ export function getWeekdayOrderInMonth(inputDate) {
   }
   return occurrence;
 }
+export function getweekDayOrderFromDate(date) {
+  const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+  const daysToAdd = date.getDate() - firstDayOfMonth.getDate();
+
+  // Calculate the Monday order based on the days
+  const weekDayOrder = Math.floor(daysToAdd / 7) + 1;
+
+  return weekDayOrder;
+}
+export function getKeyByValue(object, value) {
+  for (const key in object) {
+    if (object.hasOwnProperty(key) && object[key] === value) {
+      return key;
+    }
+  }
+  return null;
+}
 export function getDateFromWeekOrderAndWeekday(inputDate, weekOrder, weekday) {
   const date = new Date(inputDate);
   const [year, month] = [date.getFullYear(), date.getMonth()];
@@ -272,14 +289,13 @@ export const getRecurringTypeData = (recurringData) => {
     if (monthData?.day_of_month) {
       recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
       recurrenceType.values = getAppointmentRecurrenceValue([monthData?.day_of_month?.day]);
-      recurrenceType.weekIndex = [monthData?.day_of_month?.week];
-
       //for getting startDate
       startDate = getDateFromWeekOrderAndWeekday(
         startDate,
         monthData?.day_of_month?.week,
         monthData?.day_of_month?.day - 1
       );
+      recurrenceType.weekIndex = [getweekDayOrderFromDate(startDate)];
     } else if (monthData?.date_of_month) {
       recurrenceType.type = RECURRING_TYPES_V2.DATE_OF_MONTH;
       recurrenceType.values = [monthData?.date_of_month];

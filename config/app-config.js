@@ -246,7 +246,8 @@ module.exports = {
   },
   Permission: {
     ViewSOAPnotes: "ViewSOAPNotes",
-    ManageSOAPnotes: "ManageSOAPNotes"
+    ManageSOAPnotes: "ManageSOAPNotes",
+    ViewNotes: "ViewNotes",
   },
   bookingReportConstants: {
     all: "All",

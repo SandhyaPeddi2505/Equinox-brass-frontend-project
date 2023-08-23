@@ -84,7 +84,7 @@ const RescheduleAppointment = ({
           recurringType: appointmentDetails.recurringType,
           recurringFrequency: appointmentDetails.recurringFrequency,
           recurringValues: appointmentDetails.recurringValue,
-          recurringDates: appointmentDetails.recurringDates,
+          recurringDates: appointmentDetails.appointmentrecurringDates,
           weekIndex: appointmentDetails.weekIndex
         });
       }
