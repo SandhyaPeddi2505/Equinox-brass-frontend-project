@@ -74,18 +74,16 @@ const CalenderView = ({
   const [isPopOver, setIsPopOver] = useState(null);
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
+  const staffCalenderState = location?.state?.showMyCalendar;
   const [defaultDate, setDefaultDate] = useState(selectedDate ? new Date(selectedDate) : new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [showMyCalendar, setShowMyCalendar] = useState(true);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
-
   const [calendarView, setView] = useState("day");
   const [scrollToLeft, setScrollToLeft] = useState(0);
   const [scrollWidth, setScrollWidth] = useState();
-
-
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
@@ -94,7 +92,11 @@ const CalenderView = ({
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
-
+  useEffect(() => {
+    if (staffCalenderState !== undefined) {
+      setShowMyCalendar(staffCalenderState);
+    }
+  }, [staffCalenderState]);
   useEffect(() => {
     fetchDayEvents();
   }, []);
@@ -529,7 +531,7 @@ const CalenderView = ({
     if (element) {
       element.scrollLeft += 200;
       setScrollToLeft(element.scrollLeft);
-      setScrollWidth(element.scrollWidth - element.clientWidth)
+      setScrollWidth(element.scrollWidth - element.clientWidth);
     }
   };
 
@@ -705,7 +707,7 @@ const CalenderView = ({
                 ? CommonStyleConstants().onlyMyCalendarButton
                 : CalendarStyles().onlyMyCalendarButtonUnselected
             }
-            onClick={showOnlyMyCalendar}
+            onClick={() => showOnlyMyCalendar()}
           >
             {locales[language].ONLY_MY_CALENDAR} <img src={calendarIconBlue} style={CalendarStyles().tuneIcon} />
           </Button>
@@ -925,6 +927,7 @@ const CalenderView = ({
             isAppointmentCheckedIn={isAppointmentCheckedIn}
             fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
             currentUserId={currentUserId}
+            showMyCalendar={showMyCalendar}
           />
         </Popover>
         <Popover

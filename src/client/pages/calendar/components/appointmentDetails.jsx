@@ -42,6 +42,7 @@ const AppointmentDetails = () => {
   const [customerData, setCusomerData] = useState({});
   const location = useLocation();
   const selectedEvent = location?.state?.selectedEvent;
+  const showMyCalendar = location?.state?.showMyCalendar;
   const [isLoading, setLoading] = useState(false);
   const [isCheckIn, setIsCheckIn] = useState(false);
   const [appointmentCancel, setAppointmentCancel] = useState(false);
@@ -55,7 +56,6 @@ const AppointmentDetails = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
   const navigate = useNavigate();
-
   const open = Boolean(anchorEl);
 
   const handleClick = (event) => {
@@ -171,7 +171,7 @@ const AppointmentDetails = () => {
   };
   const handleBackButton = () => {
     const selectedDate = getYearMonthDateFormat(selectedEvent?.date);
-    navigate(APPOINTMENT_PATH, { state: { selectedDate } });
+    navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar } });
   };
 
   // RESETTING UP HEADER BUTTON
