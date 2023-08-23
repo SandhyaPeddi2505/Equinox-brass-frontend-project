@@ -144,10 +144,12 @@ const RecurringAppointment = ({
 
   const serviceSelectedData = () => {
     const recurringData = _first(filteredMultiRecurringPayload)?.recurring;
+    const momentStart = moment(recurringData?.start).format(`${DATE_CONFIG.DATE_FORMAT} `)
+    const momentEnd = moment(recurringData?.end).format(`${DATE_CONFIG.DATE_FORMAT} `)
     const recurringSelections = _first(filteredMultiRecurringPayload)?.recurring?.recurring_type_selections;
     setRepeatInterval(recurringData?.recurring_type.length ? recurringData?.recurring_type : constants.WEEK);
-    setStartDate(new Date(recurringData?.start));
-    setEndDate(new Date(recurringData?.end));
+    setStartDate(new Date(momentStart));
+    setEndDate(new Date(momentEnd));
     setCustomInterval(recurringData?.recurring_frequency?.length ? recurringData?.recurring_frequency : 1);
     setRadioValue(recurringSelections?.month?.day_of_month ? constants.ONTHE : constants.ONDAY);
     setDisableOnThe(!recurringSelections?.month?.day_of_month);
