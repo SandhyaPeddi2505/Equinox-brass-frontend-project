@@ -13,6 +13,7 @@ import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { SERVICE_TYPES } from "@config/app-config";
 import { experimentalStyled as styled } from "@mui/material/styles";
+import { getCurrencyByLocationId } from "@utils/common.js";
 
 const ServiceProfile = ({
   Profile,
@@ -48,6 +49,7 @@ const ServiceProfile = ({
   const [selectedPricingByLoc, setSelectedPricingByLoc] = useState();
   const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
+  const selectedLocationId = localStorage.getItem("selectedSpaLocation");
   useEffect(() => {
     if (selectedGroupId) {
       setGroupId(selectedGroupId);
@@ -427,7 +429,9 @@ const ServiceProfile = ({
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].BASE_PRICE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
-                    {Profile?.basePrice ? "$".concat(Profile?.basePrice) : "NA"}
+                    {Profile?.basePrice
+                      ? `${getCurrencyByLocationId(selectedLocationId)}`.concat(Profile?.basePrice)
+                      : "NA"}
                   </Typography>
                 </Item>
               </Grid>

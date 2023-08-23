@@ -534,7 +534,8 @@ module.exports = {
   COUNTRY_CODES: {
     UK: "GBP",
     IN: "INR",
-    US: "USD"
+    US: "USD",
+    CA: "CAD"
   },
   RECURRING_TYPES_V2: {
     DAILY: "DAILY",
