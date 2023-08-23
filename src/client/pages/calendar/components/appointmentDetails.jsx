@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { PERMISSIONS } from "@config/app-config";
-import { Box, Button, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Button, Grid, Paper, Tab, Tabs, Typography, Menu, MenuItem } from "@mui/material";
 import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
 import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
 import Backdrop from "@components/loader";
@@ -22,7 +22,7 @@ import { getCapitalizedText, getFullServiceName } from "@utils/appointment";
 import { getEventDetails, updateCheckIn, getCancelReasons } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
+import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { emitter } from "@utils/emitter";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
@@ -50,10 +50,20 @@ const AppointmentDetails = () => {
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
-  const [updateAppointmentData, setUpdateAppointmentData] = useState(null);
   const [isPaid, setIsPaid] = useState(false);
   const [cancellationReasons, setCancellationReasons] = useState([]);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
   const navigate = useNavigate();
+
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
   let userLocations = [];
 
@@ -62,7 +72,12 @@ const AppointmentDetails = () => {
   }
 
   // Get Cancellation Reasons
+  const isSkipCancelFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipCancelFirstRun.current) {
+      isSkipCancelFirstRun.current = false;
+      return;
+    }
     dispatch(getCancelReasons())
       .unwrap()
       .then((res) => {
@@ -80,7 +95,7 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
-          setUpdateAppointmentData(resp);
+          setAppointmentDetails(resp);
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
@@ -164,8 +179,9 @@ const AppointmentDetails = () => {
     emitter.setHeaderButtonAttr({});
   }, []);
 
-  const handleParentClose = () => {
-    setAppointmentDetails(null);
+  const handleRescheduling = (value) => {
+    setIsOpenAppointmentDialog(true);
+    setIsRecurringReschedule(value);
   };
   return !isLoading ? (
     <>
@@ -178,16 +194,13 @@ const AppointmentDetails = () => {
         />
       )}
       {isOpenAppointmentDialog && (
-        <UpdateAppointmentDialog
+        <RescheduleAppointment
           appointmentDetails={appointmentDetails}
           isOpen={isOpenAppointmentDialog}
           onClose={() => setIsOpenAppointmentDialog(false)}
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={(data) => setSuccessData(data)}
-          isOpenSuccessPopup={isOpenSuccessPopup}
-          setIsOpenSuccessPopup={setIsOpenSuccessPopup}
-          successData={successData}
-          handleParentClose={handleParentClose}
+          isRecurringReschedule={isRecurringReschedule}
         />
       )}
       <Box sx={CalendarStyles().backButtonContainer}>
@@ -198,13 +211,15 @@ const AppointmentDetails = () => {
       </Box>
       <br />
       <br />
-      <AppointmentCancelDialog
-        open={appointmentCancel}
-        onClose={() => setAppointmentCancel(false)}
-        setAppointmentSuccess={setAppointmentSuccess}
-        customerData={selectedEvent}
-        cancellationReasons={cancellationReasons}
-      />
+      {appointmentCancel && (
+        <AppointmentCancelDialog
+          open={appointmentCancel}
+          onClose={() => setAppointmentCancel(false)}
+          setAppointmentSuccess={setAppointmentSuccess}
+          customerData={selectedEvent}
+          cancellationReasons={cancellationReasons}
+        />
+      )}
       <AppointmentSuccessDialog
         open={appointmentSuccess}
         appointmentDate={selectedEvent?.date}
@@ -256,7 +271,7 @@ const AppointmentDetails = () => {
                 <TabPanel value="1">
                   <Typography sx={CalendarStyles().notesListTitle}>
                     {getFullServiceName({
-                      parentServiceName: updateAppointmentData?.parentServiceName,
+                      parentServiceName: appointmentDetails?.parentServiceName,
                       name: customerData?.serviceDetail?.name
                     })}
                   </Typography>
@@ -303,15 +318,66 @@ const AppointmentDetails = () => {
               </Button>
             )}
             {hasAccess(PERMISSIONS.RescheduleBooking, userLocations) && (
-              <Button
-                onClick={() => {
-                  setIsOpenAppointmentDialog(true);
-                  setAppointmentDetails(updateAppointmentData);
-                }}
-                sx={DialogStyles().proceedButtons}
-              >
-                {locales[language].RESCHEDULE}
-              </Button>
+              <>
+                {!appointmentDetails?.recurringType ? (
+                  <Button
+                    onClick={() => {
+                      handleRescheduling(false);
+                    }}
+                    sx={DialogStyles().proceedButtons}
+                  >
+                    {locales[language].RESCHEDULE}
+                  </Button>
+                ) : (
+                  <>
+                    <Button
+                      id="basic-button"
+                      aria-controls={open ? "basic-menu" : undefined}
+                      aria-haspopup="true"
+                      aria-expanded={open ? "true" : undefined}
+                      sx={DialogStyles().proceedButtons}
+                      onClick={handleClick}
+                    >
+                      {locales[language].RESCHEDULE}
+                    </Button>
+                    <Menu
+                      id="basic-menu"
+                      anchorEl={anchorEl}
+                      open={open}
+                      onClose={handleClose}
+                      MenuListProps={{
+                        "aria-labelledby": "basic-button"
+                      }}
+                      anchorOrigin={{
+                        vertical: "top",
+                        horizontal: "center"
+                      }}
+                      transformOrigin={{
+                        vertical: "bottom",
+                        horizontal: "center"
+                      }}
+                    >
+                      <MenuItem
+                        onClick={() => {
+                          handleRescheduling(false);
+
+                          handleClose();
+                        }}
+                      >
+                        {locales[language].THIS_SESSION}
+                      </MenuItem>
+                      <MenuItem
+                        onClick={() => {
+                          handleRescheduling(true);
+                          handleClose();
+                        }}
+                      >
+                        {locales[language].FUTURE_SESSION}
+                      </MenuItem>
+                    </Menu>
+                  </>
+                )}
+              </>
             )}
           </>
         ) : (

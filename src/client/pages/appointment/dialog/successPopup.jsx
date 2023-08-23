@@ -21,7 +21,7 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
   const handleClose = () => {
     onClose();
     if (isRescheduling && !isEmpty(successData)) {
-      const selectedDate = getYearMonthDateFormat(_first(successData)?.startTime);
+      const selectedDate = getYearMonthDateFormat(_first(successData.services)?.appointmentDate);
       if (selectedDate) {
         navigate(APPOINTMENT_PATH, { state: { selectedDate } });
       }

@@ -87,7 +87,8 @@ export const styleData = {
     marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "400",
-    color: (theme) => theme.palette.dark.main
+    color: (theme) => theme.palette.dark.main,
+    overflowWrap: "break-word"
   },
   checkBoxLabel: {
     fontWeight: "400",

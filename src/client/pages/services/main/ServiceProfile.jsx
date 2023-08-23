@@ -11,6 +11,7 @@ import { getCachedUser } from "@config/msal-auth.js";
 import { locales } from "@translations";
 import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
+import { SERVICE_TYPES } from "@config/app-config";
 import { experimentalStyled as styled } from "@mui/material/styles";
 
 const ServiceProfile = ({
@@ -122,7 +123,8 @@ const ServiceProfile = ({
     obj.parentServiceId = Profile?.parentServiceId || 0;
     obj.displayName = obj.name;
     const duration = parseInt(obj.duration);
-    if (!serviceGrpCheck && duration < 15) {
+    /* commenting as per Brass-1049
+    if (!serviceGrpCheck && duration < 15 && eventServiceType === SERVICE_TYPES.REGULAR) {
       dispatch(
         showSnackBar({
           open: true,
@@ -131,7 +133,7 @@ const ServiceProfile = ({
         })
       );
       return;
-    }
+    } */
     // WHEN SERVICE TYPE CHANGED, ALL PREVIOUS LINKED ADDON & COMPL SERVICES SHOULD BE UNLINKED
     if (ServiceType !== obj.eventServiceType) {
       obj.addOnEventTypeIds = [];

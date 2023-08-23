@@ -14,7 +14,7 @@ import {
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
-import { getDayNameFromDate, isDateInRange, getYearMonthDateFormat } from "@utils/date";
+import { getDayNameFromDate, isDateInRange, getYearMonthDateFormat, convertTimeToUTC } from "@utils/date";
 import moment from "moment";
 import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -27,7 +27,6 @@ import {
   sortTimeSlots
 } from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
-import { convertTimeToUTC } from "@utils/date";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -60,7 +59,6 @@ function AvailabilityTimeSlots({
 
   const handleCheckboxChange = (event) => {
     setIsRecurring(event.target.checked);
-    dispatch(setEventRecurringState({ state: true, data: event.target.checked }));
     if (!event.target.checked) {
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
     }

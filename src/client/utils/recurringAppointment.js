@@ -9,10 +9,19 @@ import miconselected from "@assets/images/svg/miconselected.svg";
 import wiconselected from "@assets/images/svg/wiconselected.svg";
 import ticonselected from "@assets/images/svg/ticonselected.svg";
 import ficonselected from "@assets/images/svg/ficonselected.svg";
-import { dayOfWeek, constants, week, RECURRING_TYPES, RECURRING_TYPES_V2 } from "@config/app-config";
+import {
+  ACTUAL_WEEK_VALUES,
+  RECURRENT_WEEK_VALUES,
+  dayOfWeek,
+  constants,
+  week,
+  RECURRING_TYPES,
+  RECURRING_TYPES_V2
+} from "@config/app-config";
 import { locales } from "@translations";
-import { convertDateToUTC, getDayNameFromDate } from "./date";
+import { convertDateToUTC, getDayNameFromDate, getYearMonthDateFormat } from "./date";
 import { first as _first } from "lodash";
+import moment from "moment";
 
 export const daysCheckBoxes = [
   {
@@ -175,38 +184,15 @@ export const getNumberOfAppointments = (recurringData) => {
 
   return totalAppointments;
 };
-const getAppointmentRecurrenceValue = (values) => {
+export const getAppointmentRecurrenceValue = (values, isActualValues) => {
   // recurrence week values
   // actual consideration in entire app : appointment payload consideration
-  //monday as 1 : //sunday as 1
-  const reccurenceValues = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 1 };
-  return values.map((item) => reccurenceValues[item]);
-};
-export const getRecurringTypeData = (recurringData) => {
-  let recurrenceType = {
-    instances: 0,
-    interval: recurringData.recurring_frequency,
-    endsOnDate: convertDateToUTC(recurringData.end, true),
-    values: []
-  };
-  const recurringTypeSelections = recurringData?.recurring_type_selections;
-  if (recurringData.recurring_type === RECURRING_TYPES.DAY) {
-    recurrenceType.type = RECURRING_TYPES_V2.DAILY;
-  } else if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
-    recurrenceType.type = RECURRING_TYPES_V2.WEEKLY;
-    recurrenceType.values = getAppointmentRecurrenceValue(recurringTypeSelections.week);
-  } else if (recurringTypeSelections?.day_of_month) {
-    recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
-    recurrenceType.values = getAppointmentRecurrenceValue[recurringTypeSelections?.date_of_month?.day];
-    recurrenceType.weekIndex = [recurringTypeSelections?.date_of_month?.week];
-  } else if (recurringTypeSelections?.date_of_month) {
-    recurrenceType.type = RECURRING_TYPES_V2.DATE_OF_MONTH;
-    recurrenceType.values = [recurringTypeSelections?.date_of_month];
-  }
-  return recurrenceType;
+  return isActualValues
+    ? values.map((item) => ACTUAL_WEEK_VALUES[item])
+    : values.map((item) => RECURRENT_WEEK_VALUES[item]);
 };
 
-function formDateWithSameMonthAndYear(givenDateValue, date) {
+export function formDateWithSameMonthAndYear(givenDateValue, date) {
   const currentDate = new Date(date);
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
@@ -230,7 +216,7 @@ export function getWeekdayOrderInMonth(inputDate) {
   }
   return occurrence;
 }
-function getDateFromWeekOrderAndWeekday(inputDate, weekOrder, weekday) {
+export function getDateFromWeekOrderAndWeekday(inputDate, weekOrder, weekday) {
   const date = new Date(inputDate);
   const [year, month] = [date.getFullYear(), date.getMonth()];
   const firstDayOfMonth = new Date(year, month, 1);
@@ -245,38 +231,74 @@ function getDateFromWeekOrderAndWeekday(inputDate, weekOrder, weekday) {
 
   return targetDate;
 }
-export const getRecurringStartDate = (recurringData) => {
-  let startDate = recurringData.start;
-  const recurringTypeSelections = recurringData?.recurring_type_selections;
+export const getStartDateBasedOnWeekDays = (weekData, inputDate) => {
+  let startDate = inputDate;
+  weekData.sort((a, b) => a - b);
 
-  if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
-    const weekData = [...recurringTypeSelections.week];
-    weekData.sort((a, b) => a - b);
-
-    const selectedDay = getDayNameFromDate(startDate);
-    let selectedDayId = daysCheckBoxes.find((e) => e.name.toLowerCase() === selectedDay.toLowerCase())?.id;
-    while (selectedDayId !== _first(weekData) && !weekData.includes(selectedDayId)) {
-      const currentDate = new Date(startDate);
-      const nextDay = new Date(startDate);
-      nextDay.setDate(currentDate.getDate() + 1);
-      startDate = nextDay;
-      if (selectedDayId >= 7) {
-        selectedDayId = 1;
-      } else {
-        selectedDayId++;
-      }
+  const selectedDay = getDayNameFromDate(startDate);
+  let selectedDayId = daysCheckBoxes.find((e) => e.name.toLowerCase() === selectedDay.toLowerCase())?.id;
+  while (selectedDayId !== _first(weekData) && !weekData.includes(selectedDayId)) {
+    const currentDate = new Date(startDate);
+    const nextDay = new Date(startDate);
+    nextDay.setDate(currentDate.getDate() + 1);
+    startDate = nextDay;
+    if (selectedDayId >= 7) {
+      selectedDayId = 1;
+    } else {
+      selectedDayId++;
     }
-  } else if (recurringData.recurring_type === RECURRING_TYPES.MONTH) {
+  }
+  return startDate;
+};
+export const getRecurringTypeData = (recurringData) => {
+  let startDate = recurringData.start;
+  let recurrenceType = {
+    instances: 0,
+    interval: recurringData.recurring_frequency,
+    endsOnDate: convertDateToUTC(recurringData.end, true),
+    values: []
+  };
+  const recurringTypeSelections = recurringData?.recurring_type_selections;
+  if (recurringData.recurring_type === RECURRING_TYPES.DAY) {
+    recurrenceType.type = RECURRING_TYPES_V2.DAILY;
+  } else if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
+    recurrenceType.type = RECURRING_TYPES_V2.WEEKLY;
+    recurrenceType.values = getAppointmentRecurrenceValue(recurringTypeSelections.week);
+    //for getting startDate
+    const weekData = [...recurringTypeSelections.week];
+    startDate = getStartDateBasedOnWeekDays(weekData, startDate);
+  } else {
     const monthData = recurringTypeSelections?.month;
-    if (monthData?.date_of_month) {
-      startDate = formDateWithSameMonthAndYear(monthData.date_of_month, recurringData.start);
-    } else if (monthData?.day_of_month) {
+    if (monthData?.day_of_month) {
+      recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
+      recurrenceType.values = getAppointmentRecurrenceValue([monthData?.day_of_month?.day]);
+      recurrenceType.weekIndex = [monthData?.day_of_month?.week];
+
+      //for getting startDate
       startDate = getDateFromWeekOrderAndWeekday(
         startDate,
         monthData?.day_of_month?.week,
         monthData?.day_of_month?.day - 1
       );
+    } else if (monthData?.date_of_month) {
+      recurrenceType.type = RECURRING_TYPES_V2.DATE_OF_MONTH;
+      recurrenceType.values = [monthData?.date_of_month];
+      //for getting startDate
+      startDate = formDateWithSameMonthAndYear(monthData.date_of_month, recurringData.start);
     }
   }
-  return startDate;
+  return { recurrenceType, startDate };
+};
+
+export const getAppointmentsRemainingCount = (recurringDates, appointmentDate) => {
+  const formattedAppointmentDate = moment(getYearMonthDateFormat(appointmentDate));
+  let count = 0;
+  if (recurringDates?.length && appointmentDate) {
+    recurringDates.forEach((eachDate) => {
+      if (moment(eachDate).isSameOrAfter(formattedAppointmentDate)) {
+        count++;
+      }
+    });
+  }
+  return count;
 };

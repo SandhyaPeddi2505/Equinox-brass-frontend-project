@@ -32,7 +32,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
             <Avatar />
             <Box sx={{ marginLeft: "12px" }}>
               <Typography sx={AppointmentStyles().profileName}>
-                {customerDetails?.lastName} {customerDetails?.firstName}
+                {customerDetails?.firstName} {customerDetails?.lastName}
               </Typography>
               <Typography sx={AppointmentStyles().summarySubTitle}>
                 {" "}

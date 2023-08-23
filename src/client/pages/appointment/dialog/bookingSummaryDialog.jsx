@@ -1,4 +1,4 @@
-import { Box, Button, Dialog, DialogContent, Grid, Paper, TextareaAutosize, Typography } from "@mui/material";
+import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
 import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { convertDateToUTC } from "@utils/date";
@@ -9,13 +9,13 @@ import Backdrop from "@components/loader";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
-import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import PaymentDetails from "./paymentDetails";
-import { createAppointment, updateAppointment } from "@redux/slices/appointmentSlice";
-import { getNumberOfAppointments, getRecurringTypeData, getRecurringStartDate } from "@utils/recurringAppointment";
+import { createAppointment, updateAppointment, resetMultiRecurringPayload } from "@redux/slices/appointmentSlice";
+import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { encryptData } from "@utils/common";
+import Notes from "../components/notes";
 
 const BookingSummaryDialog = ({
   open,
@@ -86,6 +86,10 @@ const BookingSummaryDialog = ({
     }
   }, [servicesWithRecurring]);
 
+  const handleCloseDialogHere = () => {
+    dispatch(resetMultiRecurringPayload());
+    handleCloseDialog();
+  };
   //calculating services subtotal and tax based on recurring data
   useEffect(() => {
     let totalServicesAmount = 0;
@@ -150,7 +154,7 @@ const BookingSummaryDialog = ({
           const recurringData = serviceRecurring?.recurring;
           const addons = service.addOns?.length ? service.addOns.map((eachItem) => eachItem.id) : [];
           const startDate = recurringData
-            ? convertDateToUTC(getRecurringStartDate(recurringData), true)
+            ? convertDateToUTC(getRecurringTypeData(recurringData)?.startDate, true)
             : convertDateToUTC(appointmentDate, true);
           const eventDetails = {
             eventTypeId: serviceId,
@@ -176,10 +180,11 @@ const BookingSummaryDialog = ({
             ]
           };
           if (recurringData) {
-            eventDetails.recurrenceType = recurringData ? getRecurringTypeData(recurringData) : null;
+            eventDetails.recurrenceType = recurringData ? getRecurringTypeData(recurringData)?.recurrenceType : null;
           }
           successDataServices.push({
             name: service.name,
+            parentServiceName: service.parentServiceName,
             appointmentDate: startDate,
             isReccuring: Boolean(recurringData),
             startTime: service.timeSlots?.start,
@@ -271,6 +276,7 @@ const BookingSummaryDialog = ({
   // };
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {
+      dispatch(resetMultiRecurringPayload());
       const updatedResponse = { customerDetails, services: successDataServices };
       setSuccessData(updatedResponse);
       handleAppointmentSuccess(true);
@@ -351,7 +357,7 @@ const BookingSummaryDialog = ({
                 <Typography sx={AppointmentStyles().bookingSummaryTitle}>
                   {locales[language].BOOKING_SUMMARY}
                 </Typography>
-                <Button onClick={() => handleCloseDialog()} sx={AppointmentStyles().summaryClose}>
+                <Button onClick={handleCloseDialogHere} sx={AppointmentStyles().summaryClose}>
                   <Close />
                 </Button>
               </Box>
@@ -392,21 +398,7 @@ const BookingSummaryDialog = ({
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>
-                  <Paper elevation={0} sx={AppointmentStyles().notesSummaryPaper}>
-                    <Box sx={{ margin: "24px" }}>
-                      <Box sx={{ display: "flex", marginBottom: "24px", gap: 1 }}>
-                        <img src={NotesIcon} />
-                        <Typography sx={AppointmentStyles().notesTitle}>{locales[language].NOTES}</Typography>
-                      </Box>
-                      <TextareaAutosize
-                        fullWidth
-                        minRows={3}
-                        placeholder={locales[language].NOTES_ENTER}
-                        style={AppointmentStyles().notesDescription}
-                        onChange={(e) => setNotes(e.target.value)}
-                      />
-                    </Box>
-                  </Paper>
+                  <Notes onChange={(e) => setNotes(e.target.value)} />
                 </Grid>
               </Grid>
               <Box sx={{ textAlign: "end", marginTop: "12px" }}>

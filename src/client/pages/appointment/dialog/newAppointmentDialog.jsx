@@ -300,7 +300,7 @@ const NewAppointmentDialog = ({
           locationId={selectedStates?.location?.id}
           handleClose={handleCloseDialog}
           defaultServiceGroup={defaultServiceGroup}
-          clientId={customerId}
+          clientId={externalId}
           selectUserApproach={selectUserApproach}
           selectedGroupId={selectedGroupId}
           setSelectedGroupId={setSelectedGroupId}
@@ -333,6 +333,7 @@ const NewAppointmentDialog = ({
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
           serviceSelection={serviceSelection}
+          locationId={selectedStates?.location?.id}
         />
       )
     },

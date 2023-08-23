@@ -39,7 +39,10 @@ export const appointmentSlice = createSlice({
       }
     },
     resetMultiRecurringPayload: (state) => {
-      state.multiRecurringPayload = { state: "", data: [] };
+      return {
+        ...state,
+        multiRecurringPayload: { state: "", data: [] },
+      };
     },
     popMultiRecurringPayload: (state, action) => {
       const serviceIdToRemove = action.payload;
@@ -147,13 +150,17 @@ export const getPractitionersAvailabilities = createAsyncThunk("practitionerTime
 export const createAppointment = createAsyncThunk("createAppointment", (data) => {
   return apiCall({ url: APPOINTMENTS.createAppointment(), method: "POST", data }).then((response) => response);
 });
-export const updateAppointment = createAsyncThunk("updateAppointment", (data, appointmentId) => {
-  return apiCall({ url: APPOINTMENTS.updateAppointment(appointmentId), method: "PUT", data }).then(
+export const updateAppointment = createAsyncThunk("updateAppointment", (data) => {
+  return apiCall({ url: APPOINTMENTS.updateAppointment(data.appointmentId), method: "POST", data: data.payload }).then(
     (response) => response
   );
 });
 export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (data) => {
-  return apiCall({ url: APPOINTMENTS.fetchAddonsByServices(data), method: "POST", data }).then((response) => response);
+  return apiCall({
+    url: APPOINTMENTS.fetchAddonsByServices(data.locationId),
+    method: "POST",
+    data: data.serviceIdsList
+  }).then((response) => response);
 });
 export const fetcCheckAvailiblityServices = createAsyncThunk("fetcCheckAvailiblityServices", (data) => {
   return apiCall({ url: APPOINTMENTS.fetchCheckAvailiblityServices(data), method: "POST", data }).then(
