@@ -75,9 +75,9 @@ export default function AddOtherDialog(props) {
     else {
       setIsLoading(true);
       const payload = {
-        date: convertDateToUTC(startTime),
-        startTime: convertTimeToUTC(startTime),
-        endTime: convertTimeToUTC(endTime),
+        date: moment(startTime).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+        startTime: moment(startTime).format(DATE_CONFIG.TIME_24_HRS),
+        endTime: moment(endTime).format(DATE_CONFIG.TIME_24_HRS),
         trainerId: event?.resourceId || props?.trainerId,
         otherAppointentType: selectedMeetingType,
         otherAppointmentId: appointmentId,

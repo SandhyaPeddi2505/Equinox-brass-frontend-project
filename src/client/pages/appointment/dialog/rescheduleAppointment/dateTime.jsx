@@ -8,10 +8,10 @@ import { Grid, TextField, Autocomplete } from "@mui/material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { errorMessage } from "@config/app-config";
-import { timeSlots } from "@utils/countDownTimer";
+import { rescheduleTimeSlots } from "@utils/countDownTimer";
 import { getYearMonthDateFormat } from "@utils/date";
 
-const SelectDateTime = ({ control, appointmentDate, setTime }) => {
+const SelectDateTime = ({ control, appointmentDate }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -46,10 +46,9 @@ const SelectDateTime = ({ control, appointmentDate, setTime }) => {
             <Autocomplete
               freeSolo
               sx={{ paddingLeft: "10px" }}
-              options={timeSlots}
+              options={rescheduleTimeSlots}
               onChange={(event, values) => {
                 onChange(values);
-                values ? setTime(values) : setTime("");
               }}
               value={value}
               renderInput={(params) => (
