@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import {
-  ACTUAL_WEEK_VALUES,
   RECURRENT_WEEK_VALUES,
   constants as CONSTANTS,
   days as DAYS,
@@ -13,7 +12,8 @@ import {
   getAppointmentsRemainingCount,
   getStartDateBasedOnWeekDays,
   formDateWithSameMonthAndYear,
-  getDateFromWeekOrderAndWeekday
+  getDateFromWeekOrderAndWeekday,
+  getKeyByValue
 } from "@utils/recurringAppointment";
 import { Box, Checkbox, FormControl, Input, MenuItem, Select, Typography } from "@mui/material";
 import AppointmentStyles from "../../AppointmentStyleConstants";
@@ -29,7 +29,6 @@ function ReccuringComponent({ appointmentDate, reccuringData, setSelectedReccuri
   const [weekOrder, setWeekOrder] = useState("");
   const [weekDay, setWeekDay] = useState("");
   const [dateOfMonth, setDateOfMonth] = useState("");
-
   //storing selected recurring values to submit in api call
   useEffect(() => {
     let values, weekIndex, startDate;
@@ -49,7 +48,7 @@ function ReccuringComponent({ appointmentDate, reccuringData, setSelectedReccuri
         values = [RECURRENT_WEEK_VALUES[weekDay]];
         weekIndex = [weekOrder];
         //for getting startDate
-        startDate = getDateFromWeekOrderAndWeekday(appointmentDate, weekOrder, weekDay);
+        startDate = getDateFromWeekOrderAndWeekday(appointmentDate, weekOrder, weekDay - 1);
       }
     }
     if (startDate || values || weekIndex) {
@@ -80,7 +79,7 @@ function ReccuringComponent({ appointmentDate, reccuringData, setSelectedReccuri
         setDateOfMonth(Number(_first(values)));
       } else if (reccuringData.recurringType === RECURRING_TYPES_V2.DAY_OF_MONTH) {
         const value = Number(_first(values));
-        setWeekDay(ACTUAL_WEEK_VALUES[value]);
+        setWeekDay(getKeyByValue(RECURRENT_WEEK_VALUES, value));
         setWeekOrder(Number(_first(reccuringData.weekIndex)));
       }
     }
