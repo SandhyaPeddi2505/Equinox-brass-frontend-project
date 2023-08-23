@@ -58,6 +58,7 @@ const RecurringAppointment = ({
   const [startDate, setStartDate] = useState(new Date(selectedDate));
   const nextDate = new Date(startDate);
   nextDate?.setDate(startDate?.getDate() + 1);
+  console.log(nextDate, "nextDate");
   const [endDate, setEndDate] = useState(new Date(nextDate));
   const [radioValue, setRadioValue] = useState(constants.ONDAY);
   const recurringTypeSelections = _get(_first(filteredMultiRecurringPayload), "recurring.recurring_type_selections");
@@ -665,6 +666,7 @@ const RecurringAppointment = ({
     setStartDate(date);
     setEndDate(handelNextDate);
   };
+
   return (
     <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px", marginTop: "6px" }}>
       <Typography sx={AppointmentStyles().repeatTypography}>{locales[language].REPEAT}</Typography>
@@ -681,7 +683,7 @@ const RecurringAppointment = ({
                 onChange={handleStartDateChange}
                 renderInput={(params) => <TextField {...params} />}
                 minDate={new Date(selectedDate)}
-                maxDate={sixMonthsDates(new Date(selectedDate))}
+                maxDate={sixMonthsDates(new Date())}
                 error={datePickerError}
               />
             </LocalizationProvider>
@@ -751,8 +753,8 @@ const RecurringAppointment = ({
                   value={endDate}
                   onChange={handleEndDateChange}
                   renderInput={(params) => <TextField {...params} />}
-                  minDate={nextDate}
-                  maxDate={sixMonthsDates(new Date(nextDate))}
+                  minDate={new Date(selectedDate)}
+                  maxDate={sixMonthsDates(new Date())}
                   error={endDateError}
                 />
               </LocalizationProvider>

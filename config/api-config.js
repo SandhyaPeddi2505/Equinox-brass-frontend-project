@@ -472,8 +472,8 @@ export const APPOINTMENTS = {
   // createAppointment: () => {
   //   return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
   // },
-  fetchAddonsByServices: () => {
-    return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`;
+  fetchAddonsByServices: (locationId) => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/Add-on?locationId=${locationId}`;
   },
   fetchCheckAvailiblityServices: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/checkAvailability`;
