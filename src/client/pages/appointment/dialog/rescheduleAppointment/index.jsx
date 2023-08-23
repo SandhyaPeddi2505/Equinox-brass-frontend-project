@@ -9,7 +9,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import Notes from "@pages/appointment/components/notes";
 import RescheduleStyles from "./RescheduleStyles";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
-import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
+import { convertDateToUTC, getYearMonthDateFormat } from "@utils/date";
 import { encryptData } from "@utils/common";
 import { isEmpty, first as _first } from "lodash";
 import Availabilities from "./availabilities";
@@ -18,6 +18,8 @@ import Backdrop from "@components/loader";
 import { showSnackBar } from "@redux/slices/global";
 import SelectDateTime from "./dateTime";
 import ReccuringComponent from "./recurring";
+import { findClosestTimeSlot } from "@utils/countDownTimer";
+import { RECURRING_TYPES_V2 } from "../../../../../../config/app-config";
 
 const RescheduleAppointment = ({
   appointmentDetails,
@@ -54,7 +56,7 @@ const RescheduleAppointment = ({
   const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
   const [practitionerData, setPractitionerData] = useState([]);
   const [reccuringData, setReccuringData] = useState(null);
-  const [reccuringValues, setReccuringValues] = useState(null);
+  const [selectedReccuringValues, setSelectedReccuringValues] = useState(null);
 
   useEffect(() => {
     watch("appointmentDate");
@@ -66,6 +68,9 @@ const RescheduleAppointment = ({
   }, []);
 
   useEffect(() => {
+    setValue("appointmentSlot", findClosestTimeSlot());
+  }, []);
+  useEffect(() => {
     if (!isEmpty(appointmentDetails)) {
       const customerDetails = appointmentDetails?.customer;
       const practitionerDetails = customerDetails?.serviceDetail?.practitioner;
@@ -76,9 +81,12 @@ const RescheduleAppointment = ({
       setSelectedPractitioner(practitionerDetails?.id);
       if (appointmentDetails.recurringType && isRecurringReschedule) {
         setReccuringData({
-          recurringType: appointmentDetails.recurringType,
+          recurringType:
+            appointmentDetails.recurringType === RECURRING_TYPES_V2.DAILY ? "" : appointmentDetails.recurringType,
           recurringFrequency: appointmentDetails.recurringFrequency,
-          recurringValues: appointmentDetails.recurringValue
+          recurringValues: appointmentDetails.recurringValue,
+          recurringDates: appointmentDetails.recurringDates,
+          weekIndex: appointmentDetails.weekIndex
         });
       }
     }
@@ -128,57 +136,62 @@ const RescheduleAppointment = ({
     };
     if (reccuringData) {
       const recurrenceType = {
-        type: reccuringData.recurringType,
-        values: reccuringValues.values
+        type: appointmentDetails.recurringType,
+        values: selectedReccuringValues.values || []
       };
-      if (reccuringValues.weekIndex) {
-        recurrenceType.weekIndex = reccuringValues.weekIndex;
+      if (selectedReccuringValues.weekIndex) {
+        recurrenceType.weekIndex = selectedReccuringValues.weekIndex;
+      }
+      if (selectedReccuringValues.startDate) {
+        reschedulePayload.payload.event.startDate = convertDateToUTC(selectedReccuringValues.startDate, true);
       }
       reschedulePayload.payload.event.recurrenceType = recurrenceType;
     }
     console.log(reschedulePayload);
-    // setIsLoading(true);
-    // dispatch(updateAppointment(reschedulePayload))
-    //   .unwrap()
-    //   .then((resp) => {
-    //     setIsLoading(false);
-    //     if (resp) {
-    //       const customerDetails = appointmentDetails?.customer;
-    //       const serviceDetails = appointmentDetails?.customer?.serviceDetail;
+    setIsLoading(true);
+    dispatch(updateAppointment(reschedulePayload))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        if (resp) {
+          const customerDetails = appointmentDetails?.customer;
+          const serviceDetails = appointmentDetails?.customer?.serviceDetail;
 
-    //       setSuccessData({
-    //         customerDetails: { firstName: customerDetails?.firstname, lastName: customerDetails?.lastname },
-    //         services: [
-    //           {
-    //             appointmentDate,
-    //             name: serviceDetails.name,
-    //             parentServiceName: appointmentDetails?.parentServiceName,
-    //             isReccuring: false,
-    //             startTime: selectedTimeSlot?.startTime,
-    //             endTime: selectedTimeSlot?.endTime,
-    //             addOns: [],
-    //             practitionerName: selectedTimeSlot?.employeeName
-    //           }
-    //         ]
-    //       });
-    //       handleAppointmentSuccess();
-    //     }
-    //   })
-    //   .catch((err) => {
-    //     setIsLoading(false);
-    //     dispatch(
-    //       showSnackBar({
-    //         open: true,
-    //         message: err?.message,
-    //         type: "error"
-    //       })
-    //     );
-    //   });
+          setSuccessData({
+            customerDetails: { firstName: customerDetails?.firstname, lastName: customerDetails?.lastname },
+            services: [
+              {
+                appointmentDate: reschedulePayload.payload.event.startDate,
+                name: serviceDetails.name,
+                parentServiceName: appointmentDetails?.parentServiceName,
+                isReccuring: false,
+                startTime: selectedTimeSlot?.startTime,
+                endTime: selectedTimeSlot?.endTime,
+                addOns: [],
+                practitionerName: selectedTimeSlot?.employeeName
+              }
+            ]
+          });
+          handleAppointmentSuccess();
+        }
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
   };
   const isShowSubmitButton = () => {
     const isVisible =
       (selectedPractitioner || unSelectedPractitioners?.length > 0) && selectedTimeSlot && appointmentDate;
-    return reccuringData ? isVisible && reccuringValues : isVisible;
+    return reccuringData?.recurringType && reccuringData?.recurringType !== RECURRING_TYPES_V2.DAILY
+      ? isVisible && selectedReccuringValues
+      : isVisible;
   };
   return (
     <>
@@ -234,8 +247,12 @@ const RescheduleAppointment = ({
               )}
             </Grid>
             {isLoading && <Backdrop open={isLoading} />}
-            {reccuringData && (
-              <ReccuringComponent reccuringData={reccuringData} setReccuringValues={setReccuringValues} />
+            {reccuringData && appointmentDate && (
+              <ReccuringComponent
+                reccuringData={reccuringData}
+                appointmentDate={appointmentDate}
+                setSelectedReccuringValues={setSelectedReccuringValues}
+              />
             )}{" "}
             <>
               <Grid item md={12}>

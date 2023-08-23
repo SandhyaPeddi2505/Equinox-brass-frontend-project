@@ -44,7 +44,19 @@ const Practitioner = ({
           setIsLoading(false);
           if (resp) {
             const data = _first(resp.data)?.practitioners;
-            setPractitionerData(data);
+            const preferences = [PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.REQUEST];
+
+            const filteredData = data?.filter(
+              (e) =>
+                (initialPractitioner?.trainerPref === PRACTITIONER_TYPES.MALE_LABEL &&
+                  e.gender === PRACTITIONER_TYPES.MALE) ||
+                (initialPractitioner?.trainerPref === PRACTITIONER_TYPES.FEMALE_LABEL &&
+                  e.gender === PRACTITIONER_TYPES.FEMALE) ||
+                (initialPractitioner?.trainerPref === PRACTITIONER_TYPES.NON_BINARY_LABEL &&
+                  e.gender === PRACTITIONER_TYPES.NA) ||
+                (preferences.includes(initialPractitioner?.trainerPref) && e.gender)
+            );
+            setPractitionerData(filteredData);
           }
         })
         .catch((err) => {
@@ -108,8 +120,7 @@ const Practitioner = ({
     setUnSelectedPractitioners([]);
     if (pId < 0 && !isAny) {
       const allPractitioners = getSpecificPractioners(practitionerData, [{ id: pId }]);
-      const allGendersPractioners = allPractitioners?.length ? allPractitioners.filter((e) => e.gender) : [];
-      setUnSelectedPractitioners(allGendersPractioners?.map((e) => e.id));
+      setUnSelectedPractitioners(allPractitioners?.map((e) => e.id));
     }
   };
 
@@ -182,9 +193,7 @@ const Practitioner = ({
                 onChange={(e) => {
                   setIsAny(e.target.checked);
                   if (e.target.checked) {
-                    setUnSelectedPractitioners(
-                      practitionerData?.length ? practitionerData?.filter((e) => e.gender)?.map((e) => e.id) : []
-                    );
+                    setUnSelectedPractitioners(practitionerData?.length ? practitionerData.map((e) => e.id) : []);
                   } else {
                     setUnSelectedPractitioners([]);
                   }
@@ -195,14 +204,11 @@ const Practitioner = ({
           )}
 
           <Box sx={{ display: "flex" }}>
-            {(initialPractitioner?.trainerPref === "male" || initialPractitioner?.trainerPref === "Request") &&
-              Object.values(practitionerValues).length &&
+            {Object.values(practitionerValues).length &&
               getRadioOptions(practitionerValues.male, PRACTITIONER_TYPES.MALE_LABEL)}
-            {(initialPractitioner?.trainerPref === "female" || initialPractitioner?.trainerPref === "Request") &&
-              Object.values(practitionerValues).length &&
+            {Object.values(practitionerValues).length &&
               getRadioOptions(practitionerValues.female, PRACTITIONER_TYPES.FEMALE_LABEL)}
-            {(initialPractitioner?.trainerPref === "na" || initialPractitioner?.trainerPref === "Request") &&
-              Object.values(practitionerValues).length &&
+            {Object.values(practitionerValues).length &&
               getRadioOptions(practitionerValues.nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL)}
           </Box>
         </React.Fragment>
