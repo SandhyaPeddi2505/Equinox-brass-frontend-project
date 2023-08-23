@@ -81,8 +81,7 @@ const RescheduleAppointment = ({
       setSelectedPractitioner(practitionerDetails?.id);
       if (appointmentDetails.recurringType && isRecurringReschedule) {
         setReccuringData({
-          recurringType:
-            appointmentDetails.recurringType === RECURRING_TYPES_V2.DAILY ? "" : appointmentDetails.recurringType,
+          recurringType: appointmentDetails.recurringType,
           recurringFrequency: appointmentDetails.recurringFrequency,
           recurringValues: appointmentDetails.recurringValue,
           recurringDates: appointmentDetails.recurringDates,
@@ -136,18 +135,17 @@ const RescheduleAppointment = ({
     };
     if (reccuringData) {
       const recurrenceType = {
-        type: appointmentDetails.recurringType,
-        values: selectedReccuringValues.values || []
+        type: reccuringData.recurringType,
+        values: selectedReccuringValues?.values || []
       };
-      if (selectedReccuringValues.weekIndex) {
+      if (selectedReccuringValues?.weekIndex) {
         recurrenceType.weekIndex = selectedReccuringValues.weekIndex;
       }
-      if (selectedReccuringValues.startDate) {
+      if (selectedReccuringValues?.startDate) {
         reschedulePayload.payload.event.startDate = convertDateToUTC(selectedReccuringValues.startDate, true);
       }
       reschedulePayload.payload.event.recurrenceType = recurrenceType;
     }
-    console.log(reschedulePayload);
     setIsLoading(true);
     dispatch(updateAppointment(reschedulePayload))
       .unwrap()

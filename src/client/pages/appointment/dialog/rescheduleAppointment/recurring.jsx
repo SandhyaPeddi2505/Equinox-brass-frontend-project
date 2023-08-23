@@ -33,7 +33,7 @@ function ReccuringComponent({ appointmentDate, reccuringData, setSelectedReccuri
   //storing selected recurring values to submit in api call
   useEffect(() => {
     let values, weekIndex, startDate;
-    if (appointmentDate) {
+    if (reccuringData.recurringType !== RECURRING_TYPES_V2.DAILY && appointmentDate) {
       const filteredDays = weekDaysOptions.filter((item) => item.isChecked);
       if (reccuringData.recurringType === RECURRING_TYPES_V2.WEEKLY && filteredDays?.length) {
         const selectedValues = filteredDays.map((item) => item.id);
@@ -61,7 +61,7 @@ function ReccuringComponent({ appointmentDate, reccuringData, setSelectedReccuri
 
   //to prefill recurrence values
   useEffect(() => {
-    if (reccuringData.recurringType && reccuringData?.recurringValues) {
+    if (reccuringData.recurringType !== RECURRING_TYPES_V2.DAILY && reccuringData?.recurringValues) {
       const values = JSON.parse(reccuringData.recurringValues);
       if (reccuringData.recurringType === RECURRING_TYPES_V2.WEEKLY) {
         const newValues = getAppointmentRecurrenceValue(values, true);
@@ -102,7 +102,13 @@ function ReccuringComponent({ appointmentDate, reccuringData, setSelectedReccuri
 
   //to render recurring inputs based on recurringType
   const renderRecurringCriteria = () => {
-    if (reccuringData.recurringType === RECURRING_TYPES_V2.WEEKLY) {
+    if (reccuringData.recurringType === RECURRING_TYPES_V2.DAILY) {
+      return (
+        <Typography sx={RescheduleStyles().captionSpan}>
+          {locales[language].REPEAT_EVERY} {locales[language].DAY}{" "}
+        </Typography>
+      );
+    } else if (reccuringData.recurringType === RECURRING_TYPES_V2.WEEKLY) {
       return (
         <>
           <Typography sx={RescheduleStyles().captionSpan}>
