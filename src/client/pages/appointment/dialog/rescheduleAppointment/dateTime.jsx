@@ -5,6 +5,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import RescheduleStyles from "./RescheduleStyles";
 import { Grid, TextField, Autocomplete } from "@mui/material";
+import moment from "moment";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { errorMessage } from "@config/app-config";
@@ -14,6 +15,7 @@ import { getYearMonthDateFormat } from "@utils/date";
 const SelectDateTime = ({ control, appointmentDate }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const sixMonthsDates = (date) => moment(date).add(6, "months").toDate();
   return (
     <>
       <Grid item md={6}>
@@ -32,6 +34,8 @@ const SelectDateTime = ({ control, appointmentDate }) => {
                 onChange={(event) => {
                   onChange(event);
                 }}
+                minDate={new Date()}
+                maxDate={sixMonthsDates(new Date())}
                 renderInput={(params) => <TextField {...params} />}
               />
             </LocalizationProvider>
