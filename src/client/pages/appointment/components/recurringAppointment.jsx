@@ -92,10 +92,7 @@ const RecurringAppointment = ({
   const dispatch = useDispatch();
   const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheked);
   const sixMonthsDates = (date) => moment(date).add(6, "months").toDate();
-  console.log("allTabsPayload",_first(allTabsPayload));
-  console.log("selecteSerId",selecteSerId);
   const selectedServices = _first(_first(allTabsPayload).services.filter(service => service.id === selecteSerId));
-  console.log("selectedServices",selectedServices);
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
   const checkFieldsEmpty = () => {
@@ -306,62 +303,53 @@ const RecurringAppointment = ({
     setEndDate(date);
   };
   const checkAvailabilityCall = (payload) => {
-console.log("payload",payload);
 let newValue=[]
 if(payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.WEEKLY){
-   newValue = payload?.recurring?.recurring_type_selections.week;
+   newValue = payload?.recurring?.recurring_type_selections?.week;
 }
 if(payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.DATE_OF_MONTH){
-   newValue = [payload?.recurring?.recurring_type_selections.month.date_of_month];
+   newValue = [payload?.recurring?.recurring_type_selections?.month?.date_of_month];
 }
 if(payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.DAY_OF_MONTH){
-   newValue = [payload?.recurring?.recurring_type_selections.month.day_of_month.day+1];
+   newValue = [payload?.recurring?.recurring_type_selections?.month?.day_of_month.day+1];
 }
 const newSubmitPayload={
-  "validationOnly": true,
-  "locationId": payload?.locationId,
-  "appointmentNotes": "",
+  validationOnly: true,
+  locationId: payload?.locationId,
+  appointmentNotes: "",
   createdBy,
-  "events": [
+  events: [
      {
-        "eventTypeId": selecteSerId,//current service ID
-        "serviceProviderPref": "any", //trainerPref
-        "addons": selectedServices.addOns?.length ? selectedServices.addOns.map((eachItem) => eachItem.id) : [],
-        "startDate": payload.recurring.start,
-        "startTime":payload.timeSlot.start,
-        "employees": [
-          selectedServices.selectedPractitioner.id
+        eventTypeId: selecteSerId,
+        serviceProviderPref: selectedServices?.trainerPref,
+        addons: selectedServices.addOns?.length ? selectedServices.addOns.map((eachItem) => eachItem.id) : [],
+        startDate: payload?.recurring?.start,
+        startTime:payload?.timeSlot?.start,
+        employees: [
+          selectedServices?.selectedPractitioner?.id
         ],
-        "clients": [
+        clients: [
            {
-              "clientId": payload?.employeeId,
-              "notes": "",
-              "payment": {
-                 "gratuity": {
-                    "type": "percent",
-                    "value": "20"
-                 }
-              }
+              clientId: payload?.employeeId,
            }
         ],
-        "recurrenceType": {
-           "instances": 0,//always zero 
-           "interval": payload?.recurring?.recurring_frequency,
-           "endsOnDate": payload.recurring.end,
-           "values": newValue,//unkonwn
-           "type": payload?.recurring?.recurring_type_name
+        recurrenceType: {
+           instances: 0,
+           interval: payload?.recurring?.recurring_frequency,
+           endsOnDate: payload?.recurring.end,
+           values: newValue,
+           type: payload?.recurring?.recurring_type_name
         }
      }
   ]
 }
-if( payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.DAY_OF_MONTH){
-  newSubmitPayload.recurrenceType.weekIndex= [payload?.recurring?.recurring_type_selections.month.day_of_month.week]
+if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH) {
+  newSubmitPayload.events[0].recurrenceType.weekIndex = [payload?.recurring?.recurring_type_selections?.month?.day_of_month?.week];
 }
-console.log('newSubmitPayload',newSubmitPayload);
 
     setIsLoading(true);
     setDaysCheckBoxesData([...daysCheckBoxesData]);
-    dispatch(fetcCheckAvailiblityServices(payload))
+    dispatch(fetcCheckAvailiblityServices(newSubmitPayload))
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
@@ -388,7 +376,7 @@ console.log('newSubmitPayload',newSubmitPayload);
       })
       .catch((err) => {
         setIsLoading(false);
-        dispatch(setEventRecurringState({ state: true, data: true }));
+        dispatch(setEventRecurringState({ state: true, data: false }));
         setErrorString(err?.message);
         setDaysCheckBoxesData([...daysCheckBoxesData]);
       });
