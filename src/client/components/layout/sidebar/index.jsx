@@ -186,7 +186,6 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
               fontWeight: "500",
               fontSize: "15px",
               padding: "0 16px"
-              // fontFamily: (theme) => theme.typography.fontFamilyInter
             }}
           >
             MENU
