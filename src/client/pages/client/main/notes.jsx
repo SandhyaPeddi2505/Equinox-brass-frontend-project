@@ -484,7 +484,7 @@ const Notes = (props) => {
               </>
             )}
 
-            <Button
+       {notesList && <Button
               id="add-notes-button"
               autoFocus
               aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
@@ -494,7 +494,7 @@ const Notes = (props) => {
               onClick={(e) => handleDialogOpen(e)}
             >
               + {locales[language].ADDNOTES}
-            </Button>
+            </Button>}
             <Menu
               id="add-notes-menu"
               anchorEl={newAnchor}

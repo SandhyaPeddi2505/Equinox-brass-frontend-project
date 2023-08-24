@@ -33,7 +33,7 @@ import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import moment from "moment";
 import CalendarStyles from "../calendarStyleConstants";
-import { getAvailableSlots, updateCheckIn, updateEvent } from "@redux/slices/universalCalendar.slice";
+import { getAvailableSlots, updateCheckIn, updateEvent, cancelEvent } from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { getCachedUser } from "@config/msal-auth";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
@@ -41,14 +41,15 @@ import { first as _first } from "lodash";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
 import { decryptData } from "@utils/common";
-import { cancelEvent } from "@redux/slices/universalCalendar.slice";
+
 export default function AppointmentPopover({
   selectedEvent,
   onClose,
   isAppointmentUpdated,
   isAppointmentCheckedIn,
   fetchEvents,
-  currentUserId
+  currentUserId,
+  showMyCalendar
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
@@ -176,7 +177,7 @@ export default function AppointmentPopover({
       setOpenWarningDialog(true);
     } else {
       onClose();
-      navigate("/appointment-details", { state: { selectedEvent } });
+      navigate("/appointment-details", { state: { selectedEvent, showMyCalendar } });
     }
   };
 
@@ -203,7 +204,7 @@ export default function AppointmentPopover({
   };
 
   const handleYesButton = () => {
-    navigate("/appointment-details", { state: { selectedEvent } });
+    navigate("/appointment-details", { state: { selectedEvent, showMyCalendar } });
   };
 
   const cancelOtherEvent = () => {
