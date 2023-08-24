@@ -144,10 +144,12 @@ const RecurringAppointment = ({
 
   const serviceSelectedData = () => {
     const recurringData = _first(filteredMultiRecurringPayload)?.recurring;
+    const momentStart = moment(recurringData?.start).format(`${DATE_CONFIG.DATE_FORMAT} `)
+    const momentEnd = moment(recurringData?.end).format(`${DATE_CONFIG.DATE_FORMAT} `)
     const recurringSelections = _first(filteredMultiRecurringPayload)?.recurring?.recurring_type_selections;
     setRepeatInterval(recurringData?.recurring_type.length ? recurringData?.recurring_type : constants.WEEK);
-    setStartDate(new Date(recurringData?.start));
-    setEndDate(new Date(recurringData?.end));
+    setStartDate(new Date(momentStart));
+    setEndDate(new Date(momentEnd));
     setCustomInterval(recurringData?.recurring_frequency?.length ? recurringData?.recurring_frequency : 1);
     setRadioValue(recurringSelections?.month?.day_of_month ? constants.ONTHE : constants.ONDAY);
     setDisableOnThe(!recurringSelections?.month?.day_of_month);
@@ -665,6 +667,7 @@ const RecurringAppointment = ({
     setStartDate(date);
     setEndDate(handelNextDate);
   };
+
   return (
     <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px", marginTop: "6px" }}>
       <Typography sx={AppointmentStyles().repeatTypography}>{locales[language].REPEAT}</Typography>
@@ -681,7 +684,7 @@ const RecurringAppointment = ({
                 onChange={handleStartDateChange}
                 renderInput={(params) => <TextField {...params} />}
                 minDate={new Date(selectedDate)}
-                maxDate={sixMonthsDates(new Date(selectedDate))}
+                maxDate={sixMonthsDates(new Date())}
                 error={datePickerError}
               />
             </LocalizationProvider>
@@ -751,8 +754,8 @@ const RecurringAppointment = ({
                   value={endDate}
                   onChange={handleEndDateChange}
                   renderInput={(params) => <TextField {...params} />}
-                  minDate={nextDate}
-                  maxDate={sixMonthsDates(new Date(nextDate))}
+                  minDate={new Date(selectedDate)}
+                  maxDate={sixMonthsDates(new Date())}
                   error={endDateError}
                 />
               </LocalizationProvider>
