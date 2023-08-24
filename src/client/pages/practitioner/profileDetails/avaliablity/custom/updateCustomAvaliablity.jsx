@@ -19,8 +19,7 @@ import {
   formatDateDDMMMYYYY,
   getDateTime,
   getDurationBetweenTime,
-  convertDateToUTC,
-  convertTimeToUTC
+  convertDateToUTC
 } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -114,8 +113,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           effectiveStartDate: convertDateToUTC(data.fromDate, timezone),
           effectiveEndDate: convertDateToUTC(data.toDate, timezone),
           isDayOff: data.isDayOff,
-          startTime: timeSlots.start ? convertTimeToUTC(timeSlots.start, timezone) : "",
-          endTime: timeSlots.end ? convertTimeToUTC(timeSlots.end, timezone) : "",
+          startTime: timeSlots.start ? timeSlots.start : "",
+          endTime: timeSlots.end ? timeSlots.end : "",
           note: data.note
         }
       ]
