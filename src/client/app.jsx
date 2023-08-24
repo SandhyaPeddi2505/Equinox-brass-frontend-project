@@ -5,7 +5,8 @@ import { CssBaseline, responsiveFontSizes, useMediaQuery, ThemeProvider, createT
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterMoment } from "@mui/x-date-pickers/AdapterMoment";
 import * as locales from "@mui/material/locale";
-
+// import css
+import "@assets/scss/index.scss";
 // import MUI theme config
 import theme from "./theme";
 

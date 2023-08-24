@@ -16,7 +16,7 @@ import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDown
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { useDispatch, useSelector } from "react-redux";
-
+import "@assets/scss/index.scss";
 import { getAllServiceGroups } from "@redux/slices/serviceGroup";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { locales } from "@translations";

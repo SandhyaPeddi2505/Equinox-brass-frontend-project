@@ -1,4 +1,4 @@
-import "./index.scss"
+import "./index.scss";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -13,14 +13,14 @@ const JEditor = ({ value, onChange }) => {
   const editorRef = useRef(value);
   const config = {
     cleanHTML: {
-      fillEmptyParagraph: true,
+      fillEmptyParagraph: true
     },
     readonly: false, // all options from https://xdsoft.net/jodit/doc/,
     placeholder: locales[language].NOTES_ENTER,
     enter: "DIV",
     cleanHTML: {
-      fillEmptyParagraph: false,
-    },
+      fillEmptyParagraph: false
+    }
   };
 
   const changeHandler = (newContent) => {
@@ -32,10 +32,10 @@ const JEditor = ({ value, onChange }) => {
   };
 
   useEffect(() => {
-    if(value) {
+    if (value) {
       editorRef.current.value = value;
     }
-  }, [])
+  }, []);
 
   return useMemo(
     () => (
