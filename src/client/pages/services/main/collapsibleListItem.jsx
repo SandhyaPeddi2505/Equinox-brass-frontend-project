@@ -46,7 +46,7 @@ export const GetChildren = (props) => {
               onClick={() => setSelectedService(ss)}
               sx={ServiceStyles().listItemButtonChildrenCollapse}
             >
-              {ss.serviceName}
+              {ss.displayName}
             </ListItemButton>
           ))}
         </List>
@@ -102,7 +102,7 @@ const collapsibleListItem = (props) => {
                   }}
                   sx={ServiceStyles().listItemButtonCollapseSub}
                 >
-                  {ss.serviceName}
+                  {ss.displayName}
                 </ListItemButton>
               )}
               {ss.services.length > 0 && (
