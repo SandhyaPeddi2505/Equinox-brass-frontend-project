@@ -754,7 +754,7 @@ const RecurringAppointment = ({
                   value={endDate}
                   onChange={handleEndDateChange}
                   renderInput={(params) => <TextField {...params} />}
-                  minDate={new Date(endDate)}
+                  minDate={startDate}
                   maxDate={sixMonthsDates(new Date())}
                   error={endDateError}
                 />
