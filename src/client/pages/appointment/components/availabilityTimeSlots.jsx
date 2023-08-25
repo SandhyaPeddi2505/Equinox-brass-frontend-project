@@ -14,7 +14,7 @@ import {
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
-import { getDayNameFromDate, isDateInRange, getYearMonthDateFormat, convertTimeToUTC } from "@utils/date";
+import { getDayNameFromDate, isDateInRange, getYearMonthDateFormat } from "@utils/date";
 import moment from "moment";
 import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -71,9 +71,9 @@ function AvailabilityTimeSlots({
   const matchSlot = () => {
     if (get(filteredMultiRecurringPayload[0], "employeeId", null) === selectedSlotEmpID) {
       if (
-        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start) ===
+        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start ===
           get(filteredMultiRecurringPayload[0].timeSlot, "start", null) &&
-        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end) ===
+        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end ===
           get(filteredMultiRecurringPayload[0].timeSlot, "end", null)
       ) {
         setIsRecurring(true);
