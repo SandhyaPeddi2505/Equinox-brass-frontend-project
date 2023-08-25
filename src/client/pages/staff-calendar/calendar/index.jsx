@@ -101,7 +101,7 @@ const CalenderView = ({
   useEffect(() => {
     fetchDayEvents();
   }, []);
-
+  const iPrac = 111111;
   const fetchDayEvents = (date) => {
     setIsLoading(true);
     const tempEvents = [];
@@ -247,6 +247,7 @@ const CalenderView = ({
   );
 
   const resourceTitleAccessor = (resource) => {
+    console.log(resource);
     // Return a JSX element with the custom resource title component
     return (
       <Box sx={CalendarStyles().resourceHeader}>
@@ -568,7 +569,7 @@ const CalenderView = ({
       .then((resp) => {
         setFilteredResources(resp);
         if (resp?.length) {
-          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+          resp?.forEach((resource) => tempEvents.push(resource));
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.practitionerId;
