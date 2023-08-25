@@ -101,7 +101,7 @@ const CalenderView = ({
   useEffect(() => {
     fetchDayEvents();
   }, []);
-  const iPrac = 111111;
+
   const fetchDayEvents = (date) => {
     setIsLoading(true);
     const tempEvents = [];
