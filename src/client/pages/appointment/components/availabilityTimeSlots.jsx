@@ -49,7 +49,6 @@ function AvailabilityTimeSlots({
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const dataDisplay = selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId;
   const selectedSlotEmpID = selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId;
-
   const handleCheckboxChange = (event) => {
     setIsRecurring(event.target.checked);
     if (!event.target.checked) {
@@ -139,6 +138,7 @@ function AvailabilityTimeSlots({
             selectedSlots={selectedSlots}
             selectedSlotEmpID={selectedSlotEmpID}
             timeZone={timeZone}
+            allTabsPayload={allTabsPayload}
           />
         ) : (
           isRecurring &&
@@ -153,6 +153,7 @@ function AvailabilityTimeSlots({
               selectedSlots={selectedSlots}
               selectedSlotEmpID={selectedSlotEmpID}
               timeZone={timeZone}
+              allTabsPayload={allTabsPayload}
             />
           )
         )}

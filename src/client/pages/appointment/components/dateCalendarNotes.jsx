@@ -82,7 +82,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
       isSkipFirstRun.current = false;
       return;
     }
-    if (employeeId && appointmentDate) {
+    if (employeeId > 0 && appointmentDate) {
       dispatch(
         calanderNotesList({
           locationId,
@@ -113,15 +113,17 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
     setNote("");
     setAvailableTimeSlot([]);
     const month = getMonthFromDate(date.$d);
-    dispatch(calanderNotesList({ locationId, employeeId, month, year: getYearFromDate(new Date(date)) }))
-      .unwrap()
-      .then((response) => {
-        if (!isEmpty(response)) {
-          setCalenderDates(response);
-        } else {
-          setHighlightedDays([]);
-        }
-      });
+    if (employeeId > 0) {
+      dispatch(calanderNotesList({ locationId, employeeId, month, year: getYearFromDate(new Date(date)) }))
+        .unwrap()
+        .then((response) => {
+          if (!isEmpty(response)) {
+            setCalenderDates(response);
+          } else {
+            setHighlightedDays([]);
+          }
+        });
+    }
   };
   useEffect(() => {
     const noteRecord =

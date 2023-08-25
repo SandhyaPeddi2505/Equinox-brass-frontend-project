@@ -24,6 +24,19 @@ export function getApiBaseEndPoint() {
   return process.env.API_BASE_ENDPOINT;
 }
 
+export function getEquinoxEndPoint() {
+  // #TODO: Handle ENV switching (QA, STAG, PROD)
+  // if (isQA) {
+  //   return process.env.API_BASE_ENDPOINT;
+  // } else if (isStag) {
+  //   return process.env.API_STAG_BASE_ENDPOINT;
+  // } else if (isProd) {
+  //   return process.env.API_PROD_BASE_ENDPOINT;
+  // } else {
+  //   return process.env.API_BASE_ENDPOINT;
+  // }
+  return process.env.EQUINOX_APP;
+}
 export function getServiceLocalTestPath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT_LOCAL_TEST;
@@ -54,6 +67,7 @@ const LOCATION_TAX_URI = `${getLocationTax()}`;
 const LOCATION_DETAILS_URI = `${getLocationDetails()}`;
 const BASE_URL_LOCATION = `${getLocationEndPoint()}`;
 const API_BASE_ENDPOINT = `${getApiBaseEndPoint()}`;
+const EQUINOX_APP_ENDPOINT = `${getEquinoxEndPoint()}`
 
 // FOR GETITNG THE LOGGED IN USER PERMISSIONS
 export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
@@ -471,6 +485,12 @@ export const APPOINTMENTS = {
   createAppointment: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events`;
   },
+  zeroDollarTransaction: () => {
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/zero-dollar-transaction`;
+  },
+  getAddCardToken: () => {
+    return `${EQUINOX_APP_ENDPOINT}/v6/acq/payment/token`;
+  },
   // createAppointment: () => {
   //   return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
   // },
@@ -478,7 +498,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-service/event-type/Add-on?locationId=${locationId}`;
   },
   fetchCheckAvailiblityServices: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/checkAvailability`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events`;
   },
   fetchServicesByLocation: (locationId) => {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;
