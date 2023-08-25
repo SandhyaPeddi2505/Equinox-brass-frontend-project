@@ -221,6 +221,15 @@ function BookingSummaryRightPanel({
                     <>
                       <Box sx={{ marginTop: "20px" }}>
                         <Typography sx={AppointmentStyles().summarySubTitle}>{getFullServiceName(service)}</Typography>
+                        {service?.addOns?.length
+                          ? service?.addOns?.map((item) => {
+                              return (
+                                <Typography key={item.id} sx={AppointmentStyles().addonTitle}>
+                                  {item.name}
+                                </Typography>
+                              );
+                            })
+                          : ""}
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
                             {locales[language].DURATION}
@@ -258,9 +267,12 @@ function BookingSummaryRightPanel({
                             {locales[language].TOTAL}
                           </Typography>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
+                            $
                             {servicesWithRecurring?.length
                               ? getPriceFormat(
-                                  servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges
+                                  servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges +
+                                    servicesWithRecurring.find((e) => e.serviceId === item.serviceId)
+                                      ?.addOnRecurringTotalAmount
                                 )
                               : 0}
                           </Typography>

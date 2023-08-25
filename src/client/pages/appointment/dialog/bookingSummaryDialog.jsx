@@ -162,7 +162,7 @@ const BookingSummaryDialog = ({
           addOns.forEach((eachAddon) => {
             addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * totalAppointmentsForEachService;
             addOnRecurringTotalTax +=
-              ((Number(eachAddon.rate || 0) * Number(eachAddon.tax || 0)) / 100) * totalAppointmentsForEachService;
+              ((Number(eachAddon.rate || 0) * Number(eachAddon.tax?.tax || 0)) / 100) * totalAppointmentsForEachService;
           });
           serviceAppointments.push({
             serviceId: item.serviceId,
@@ -175,7 +175,7 @@ const BookingSummaryDialog = ({
             recurringTax: service?.basePrice
               ? ((Number(service?.basePrice) * Number(service?.taxdetails?.tax || 0)) / 100) *
                   totalAppointmentsForEachService +
-                Number(addOnRecurringTotalTax)
+                Number(addOnRecurringTotalTax || 0)
               : 0
           });
         }
@@ -277,8 +277,8 @@ const BookingSummaryDialog = ({
   //               trainerPref: service.trainerPref,
   //               timeSlots: [
   //                 {
-  //                   start: convertTimeToUTC(service.timeSlots?.start),
-  //                   end: convertTimeToUTC(calculateServiceDuration(service)),
+  //                   start: service.timeSlots?.start,
+  //                   end: calculateServiceDuration(service),
   //                   isRecurring: Boolean(serviceRecurring),
   //                   recurring: recurringData
   //                     ? {

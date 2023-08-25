@@ -7,7 +7,7 @@ import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAvailability } from "@redux/slices/standardAvailability.slice.js";
-import { getDurationBetweenTime, convertTimeToUTC } from "@utils/date";
+import { getDurationBetweenTime } from "@utils/date";
 import moment from "moment";
 
 // Import components
@@ -76,12 +76,12 @@ const UpdateAvailabilityDialog = ({
             {
               dayOfWeek: moment(slotDate).format(DATE_CONFIG.DATE_DAY_FORMAT),
               currentSlot: {
-                startTime: convertTimeToUTC(slotStartTime, timezone),
-                endTime: convertTimeToUTC(slotEndTime, timezone)
+                startTime: slotStartTime,
+                endTime: slotEndTime
               },
               updatedSlot: {
-                startTime: convertTimeToUTC(startTime, timezone),
-                endTime: convertTimeToUTC(endTime, timezone)
+                startTime,
+                endTime
               }
             }
           ]

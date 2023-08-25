@@ -308,7 +308,6 @@ const ServiceMeta = ({
                             ".MuiFormControlLabel-label": {
                               color: "#2C2E48",
                               fontSize: 12,
-                              fontFamily: "Poppins",
                               fontWeight: "400"
                             }
                           }}

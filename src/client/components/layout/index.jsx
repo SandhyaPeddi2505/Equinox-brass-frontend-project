@@ -8,6 +8,7 @@ import { useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { InteractionStatus } from "@azure/msal-browser";
 import { getCachedUser } from "@config/msal-auth";
 import { useLocation } from "react-router-dom";
+import "@assets/scss/index.scss";
 
 // import route paths
 
