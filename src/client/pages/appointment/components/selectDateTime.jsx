@@ -11,7 +11,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { DATE_CONFIG } from "@config/app-config";
 import DateCalendarNotes from "./dateCalendarNotes";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import { getPractitionersAvailabilities,resetMultiRecurringPayload } from "@redux/slices/appointmentSlice";
+import { getPractitionersAvailabilities, resetMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { convertDateToUTC } from "@utils/date";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
@@ -85,28 +85,20 @@ const SelectDateTime = ({
   useEffect(() => {
     if (locationId && !isEmpty(selectedCriteria)) {
       const apiPayload = {
-        selectedIds: [],
-        unselectedIds: null,
-        any: false
+        locationId: locationId, // not null
+        addons: [
+          //nullable
+        ]
       };
+
       servicesWithPractitioners.forEach((serviceGrp) => {
         if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
             if (service?.id === selectedCriteria.serviceId) {
-              if (service.practitioner?.id > 0) {
-                apiPayload.selectedIds.push(service.practitioner.id);
-              } else if (service.selectedAnyIds?.length) {
-                apiPayload.anyGenderSpecific = service.practitioner.trainerPref;
-                service.selectedAnyIds.forEach((item) => {
-                  apiPayload.selectedIds.push(item.id);
-                });
-              } else {
-                apiPayload.any = true;
-              }
-              apiPayload.unselectedIds = service.unSelectedIds?.length
-                ? service.unSelectedIds.map((item) => item.id)
-                : [];
-              apiPayload.locationId = locationId;
+              apiPayload.eventTypeId = selectedCriteria.serviceId;
+              apiPayload.preference = service.preference;
+              apiPayload.addons = service.addOns.map((e) => e.id);
+
               setAvailabilitiesPayload(apiPayload);
             }
           });
@@ -114,11 +106,10 @@ const SelectDateTime = ({
       });
     }
   }, [locationId, selectedCriteria]);
-  const handleCloseDialogHere=()=>{
+  const handleCloseDialogHere = () => {
     dispatch(resetMultiRecurringPayload());
     handleClose();
-  }
-
+  };
   const fetchAvailabilities = (payload) => {
     const apiPayload = JSON.parse(JSON.stringify(payload));
     setIsLoading(true);
@@ -139,7 +130,7 @@ const SelectDateTime = ({
 
   useEffect(() => {
     if (!isEmpty(availabilitiesPayload)) {
-      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: convertDateToUTC(selectedDate, timeZone) });
+      fetchAvailabilities({ ...availabilitiesPayload, date: convertDateToUTC(selectedDate, true) });
     }
   }, [availabilitiesPayload, selectedDate]);
 

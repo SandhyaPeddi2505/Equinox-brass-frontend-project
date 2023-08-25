@@ -16,7 +16,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { getGroupIconURL, getSpecificPractioners, getFullServiceName } from "@utils/appointment";
 import { Controller } from "react-hook-form";
-import { PRACTITIONER_TYPES, ANY_PRACTITIONER_IDS } from "@config/app-config";
+import { PRACTITIONER_TYPES, PREFERENCES } from "@config/app-config";
 import { first as _first, isEmpty } from "lodash";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import Backdrop from "@components/loader";
@@ -69,6 +69,12 @@ function PractitionerGroupTabs({
           if (service.id === serviceId) {
             const practitioner =
               defaultData || (practitionerData && findPractitionerById(practitionerData, parseInt(pId)));
+            let preference = null;
+            if (pId !== "" && pId > 0 && practitioner) {
+              preference = { type: PREFERENCES.PRACTITIONER, value: practitioner?.id };
+            } else if (pId < 0 && !any) {
+              preference = { type: PREFERENCES.GENDER, value: PREFERENCES[practitioner?.trainerPref] };
+            }
             return {
               ...service,
               any,
@@ -79,7 +85,8 @@ function PractitionerGroupTabs({
                 (pId < 0 && []) ||
                 practitionerData.filter((e) => {
                   return pId != e.id;
-                })
+                }),
+              preference
             };
           }
           return service;

@@ -120,7 +120,8 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
+      payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -454,7 +455,7 @@ export const NOTES = {
 export const NAVIGATIONS = {
   getNavigations: (id) => {
     const baseUrl = `${API_BASE_ENDPOINT}user-access-service/v1/users-navigation/${id?.mail}`;
-    const locationQuery = id?.selectedSpaLocation ? `?locationId=${id.selectedSpaLocation}` : '';
+    const locationQuery = id?.selectedSpaLocation ? `?locationId=${id.selectedSpaLocation}` : "";
     return `${baseUrl}${locationQuery}`;
   },
   getUserDetails: () => {
@@ -464,7 +465,8 @@ export const NAVIGATIONS = {
 
 export const APPOINTMENTS = {
   getPractitionerTImeslots: () => {
-    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/practitioner/timeslotdetails`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/practitioner/timeslots`;
+    // return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/practitioner/timeslotdetails`;
   },
   createAppointment: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events`;
