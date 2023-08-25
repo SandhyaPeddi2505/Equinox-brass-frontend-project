@@ -15,7 +15,7 @@ import {
   setMultiRecurringPayload,
   popMultiRecurringPayload
 } from "@redux/slices/appointmentSlice";
-import { convertTimeToUTC, convertDateToUTC, getDayNameFromDate } from "@utils/date";
+import { convertDateToUTC, getDayNameFromDate } from "@utils/date";
 import {
   Box,
   Checkbox,
@@ -393,7 +393,7 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       locationId: selectedStates.location.id,
       timeSlot: {
         start: timesSlot?.length ? timesSlot?.startTime : _first(dataDisplay)?.timeData.start,
-        end: timesSlot?.length ? timesSlot?.endTime : _first(dataDisplay)?.timeData.end,
+        end: timesSlot?.length ? timesSlot?.endTime : _first(dataDisplay)?.timeData.end
       },
       recurring: {
         start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
@@ -804,7 +804,7 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
                   value={endDate}
                   onChange={handleEndDateChange}
                   renderInput={(params) => <TextField {...params} />}
-                  minDate={new Date(endDate)}
+                  minDate={startDate}
                   maxDate={sixMonthsDates(new Date())}
                   error={endDateError}
                 />
