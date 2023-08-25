@@ -136,7 +136,7 @@ export const getWeekdayOccurrences = (startDate, endDate, selectedWeekdays) => {
 };
 
 // Helper function to get the week number of the month for a given date
-const getWeekNumber = (date) => {
+export const getWeekNumber = (date) => {
   const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
   const dayOfWeek = firstDayOfMonth.getDay();
   const adjustedDate = date.getDate() + dayOfWeek - 1;
@@ -160,18 +160,23 @@ export const getNumberOfAppointments = (recurringData) => {
       startDate = new Date(startDate.setDate(startDate.getDate() + daysInterval));
     }
   } else if (recurringData.recurring_type === RECURRING_TYPES.MONTH) {
-    if (recurringData?.recurring_type_selections?.date_of_month) {
+    const monthData = recurringData?.recurring_type_selections?.month;
+    if (monthData?.date_of_month) {
+      const dateOfMonth = Number(monthData?.date_of_month);
       while (startDate <= endDate) {
-        if (startDate.getDate() === dayOfMonth) {
+        if (Number(startDate.getDate()) === dateOfMonth) {
           totalAppointments++;
         }
         startDate = new Date(startDate.setMonth(startDate.getMonth() + 1));
       }
-    } else {
-      const dayOfWeek = recurringData?.recurring_type_selections?.day_of_month?.day;
-      const weekNumber = recurringData?.recurring_type_selections?.day_of_month?.week;
+    } else if (monthData?.day_of_month) {
+      const dayOfWeek = monthData?.day_of_month?.day;
+      const weekNumber = monthData?.day_of_month?.week;
       while (startDate <= endDate) {
-        if (startDate.getDay() === dayOfWeek && getWeekNumber(startDate) === weekNumber) {
+        if (
+          Number(startDate.getDay()) === Number(dayOfWeek) &&
+          getweekDayOrderFromDate(startDate) === Number(weekNumber)
+        ) {
           totalAppointments++;
         }
         startDate = new Date(startDate.setMonth(startDate.getMonth() + 1));
