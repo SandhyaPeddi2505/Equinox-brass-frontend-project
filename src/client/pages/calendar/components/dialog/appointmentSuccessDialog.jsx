@@ -9,7 +9,7 @@ import successDialogIcon from "@assets/images/svg/success-tick-icon.svg";
 import { getYearMonthDateFormat } from "@utils/date";
 import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
 
-const AppointmentSuccessDialog = ({ open, onClose, appointmentDate }) => {
+const AppointmentSuccessDialog = ({ open, onClose, appointmentDate, showMyCalendar }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigate = useNavigate();
@@ -46,7 +46,7 @@ const AppointmentSuccessDialog = ({ open, onClose, appointmentDate }) => {
                 onClick={() => {
                   onClose();
                   const selectedDate = getYearMonthDateFormat(appointmentDate);
-                  navigate(APPOINTMENT_PATH, { state: { selectedDate } });
+                  navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar } });
                 }}
               >
                 {locales[language].OKAY}
