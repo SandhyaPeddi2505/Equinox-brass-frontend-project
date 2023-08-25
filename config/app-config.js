@@ -247,7 +247,7 @@ module.exports = {
   Permission: {
     ViewSOAPnotes: "ViewSOAPNotes",
     ManageSOAPnotes: "ManageSOAPNotes",
-    ViewNotes: "ViewNotes",
+    ViewNotes: "ViewNotes"
   },
   bookingReportConstants: {
     all: "All",
@@ -530,8 +530,10 @@ module.exports = {
     SEC: "sec"
   },
   CALCULATION_UNITS: {
-    PERCENT: "%"
+    PERCENT: "%",
+    DOLLER: "$"
   },
+
   COUNTRY_CODES: {
     UK: "GBP",
     IN: "INR",
