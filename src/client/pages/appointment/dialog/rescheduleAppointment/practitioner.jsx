@@ -9,7 +9,7 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
 import { showSnackBar } from "@redux/slices/global";
 import Backdrop from "@components/loader";
-import { getSpecificPractioners } from "@utils/appointment";
+import { getAnyGenderPractitioners } from "@utils/appointment";
 
 const Practitioner = ({
   control,
@@ -21,7 +21,6 @@ const Practitioner = ({
   setIsAny,
   practitionerData,
   setPractitionerData,
-  setUnSelectedPractitioners,
   initialPractitioner
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -94,34 +93,10 @@ const Practitioner = ({
       });
     }
   }, [practitionerData]);
-
-  const anyFemalePractitioner = {
-    firstName: locales[language].ANY,
-    gender: "Female",
-    id: -1,
-    lastName: ""
-  };
-  const anyMalePractitioner = {
-    firstName: locales[language].ANY,
-    gender: "Male",
-    id: -2,
-    lastName: ""
-  };
-
-  const anyNonBinaryPractitioner = {
-    firstName: locales[language].ANY,
-    gender: "NA",
-    id: -3,
-    lastName: ""
-  };
+  const { anyFemalePractitioner, anyMalePractitioner, anyNonBinaryPractitioner } = getAnyGenderPractitioners(language);
 
   const handleRadioChange = (pId) => {
     setSelectedPractitioner(pId);
-    setUnSelectedPractitioners([]);
-    if (pId < 0 && !isAny) {
-      const allPractitioners = getSpecificPractioners(practitionerData, [{ id: pId }]);
-      setUnSelectedPractitioners(allPractitioners?.map((e) => e.id));
-    }
   };
 
   const getRadioOptions = (data, label) => {
@@ -192,11 +167,6 @@ const Practitioner = ({
                 label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
                 onChange={(e) => {
                   setIsAny(e.target.checked);
-                  if (e.target.checked) {
-                    setUnSelectedPractitioners(practitionerData?.length ? practitionerData.map((e) => e.id) : []);
-                  } else {
-                    setUnSelectedPractitioners([]);
-                  }
                   setSelectedPractitioner("");
                 }}
               />
