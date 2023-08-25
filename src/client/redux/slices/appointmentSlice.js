@@ -140,7 +140,51 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(zeroDollarTransaction.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(zeroDollarTransaction.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(zeroDollarTransaction.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
+    builder.addCase(getAddCardToken.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(getAddCardToken.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getAddCardToken.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
   }
+});
+
+export const zeroDollarTransaction = createAsyncThunk("zeroDollarTransaction", (data) => {
+  return apiCall({ url: APPOINTMENTS.zeroDollarTransaction(), method: "POST", data }).then((response) => response);
+});
+
+export const getAddCardToken = createAsyncThunk("getAddCardToken", (data) => {
+  return apiCall({ url: APPOINTMENTS.getAddCardToken(), method: "POST", data }).then((response) => response);
 });
 
 export const getPractitionersAvailabilities = createAsyncThunk("practitionerTimeslotDetails", (data) => {
@@ -177,6 +221,7 @@ export const fetchServicesByLocationIdAndTrainer = createAsyncThunk("fetchAddons
     method: "GET"
   }).then((response) => response);
 });
+
 
 export const {
   setEventRecurringState,

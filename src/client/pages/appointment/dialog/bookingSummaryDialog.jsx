@@ -10,12 +10,18 @@ import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
 import PaymentDetails from "./paymentDetails";
-import { createAppointment, updateAppointment, resetMultiRecurringPayload } from "@redux/slices/appointmentSlice";
+import {
+  createAppointment,
+  updateAppointment,
+  resetMultiRecurringPayload,
+  zeroDollarTransaction
+} from "@redux/slices/appointmentSlice";
 import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { encryptData } from "@utils/common";
 import Notes from "../components/notes";
+import { first as _first } from "lodash";
 
 const BookingSummaryDialog = ({
   open,
@@ -53,8 +59,49 @@ const BookingSummaryDialog = ({
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const [cardSelected, setCardSelected] = useState(null);
   const handleCardChange = (event) => {
-    if (event?.target?.value) setCardSelected(event.target.value);
-    else setCardSelected(null);
+    if (event?.target?.value) {
+      setCardSelected(event.target.value);
+      getAuthZeroTransaction(event.target.value);
+    } else setCardSelected(null);
+  };
+
+  const getAuthZeroTransaction = (selectedCardNumber) => {
+    const payload = {
+      facilityId: location?.id, // -- -> Location Id
+      memberId: customerDetails?.externalId, // ---> Member Id / external Id
+      paySourceId: _first(clientCardsList?.filter((x) => x.cardNumber === selectedCardNumber))?.paySourceId
+    };
+    dispatch(zeroDollarTransaction(payload))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false)
+        if (resp?.data?.transactionDetails?.processorMessage?.toLowerCase() === "approved") {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: resp?.data?.transactionDetails?.processorMessage,
+              type: "success"
+            })
+          );
+        } else {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: resp?.data?.transactionDetails?.processorMessage,
+              type: "error"
+            })
+          );
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
   };
 
   const recurringDetails = multiRecurringPayload?.data;
