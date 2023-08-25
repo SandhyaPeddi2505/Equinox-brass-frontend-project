@@ -1,0 +1,428 @@
+{
+    "messages": null,
+    "totalCount": 9,
+    "currentOffset": 0,
+    "nextOffset": null,
+    "count": 9,
+    "result": [
+        {
+            "eventInstanceId": 1317,
+            "eventInstanceStatus": null,
+            "availableSlot": 0,
+            "eventTypeId": 0,
+            "eventTypeName": null,
+            "eventDescription": null,
+            "startTime": "2023-08-21 15:30:00.0",
+            "endTime": "2023-08-21 16:50:00.0",
+            "locationId": 3339,
+            "locationName": "Equinox High Line",
+            "timeZone": "America/New_York",
+            "employee": {
+                "employeeId": 111503,
+                "firstName": "Avinash",
+                "lastName": "D",
+                "resourceSkill": [
+                    "test"
+                ],
+                "gender": "Male",
+                "message": null
+            },
+            "clients": [
+                {
+                    "eventInstanceId": 1317,
+                    "eventInstanceClientId": 1290,
+                    "clientId": 170,
+                    "firstName": "maxwell",
+                    "lastName": "sturman",
+                    "cancellationReason": null,
+                    "eventClientStatus": null,
+                    "trainerPref": "Male",
+                    "clientType": "NON MEMBER",
+                    "clientNotes": [
+                        {
+                            "clientId": 170,
+                            "date": "2023-08-20T08:36:43.342+00:00",
+                            "notes": "rrr"
+                        }
+                    ],
+                    "appointmentNotes": {
+                        "date": "2023-08-24 01:15:00.0",
+                        "notes": null
+                    },
+                    "otherAppointmentTypeId": 0,
+                    "otherAppointmentName": null,
+                    "locationName": "Equinox High Line",
+                    "parentServiceId": 284,
+                    "parentServiceName": "Membership Bodywork", 
+                    "externalId": "1005085962",
+                    "isPaid": null,
+                    "isFirstAppointment": true,
+                    "date": "2023-08-24 01:15:00.0",
+                    "timeSlot": {
+                        "startTime": "2023-08-24 01:15:00",
+                        "endTime": "2023-08-24 02:50:00"
+                    },
+                    "services": [
+                        {
+                            "eventInstanceId": null,
+                            "name": "80 Min",
+                            "rate": 20.9,
+                            "cleanupTime": 0,
+                            "addOn": [
+                                {
+                                    "name": "Compression therapy (ADD ON)",
+                                    "rate": 67.93,
+                                    "duration": 15,
+                                    "cleanupTime": 0,
+                                    "taxGroupId": "Service Tax",
+                                    "taxPercentage": 4.51,
+                                    "taxAmount": 3.0636430000000003
+                                }
+                            ],
+                            "totalDuration": null,
+                            "dateAndTime": null
+                        },
+                        {
+                            "eventInstanceId": null,
+                            "name": "80 Min",
+                            "rate": 20.9,
+                            "cleanupTime": 0,
+                            "addOn": [
+                                {
+                                    "name": "Compression therapy (ADD ON)",
+                                    "rate": 67.93,
+                                    "duration": 15,
+                                    "cleanupTime": 0,
+                                    "taxGroupId": "Service Tax",
+                                    "taxPercentage": 4.51,
+                                    "taxAmount": 3.0636430000000003
+                                }
+                            ],
+                            "totalDuration": null,
+                            "dateAndTime": null
+                        }
+                    ],
+                    "timezone": null,
+                    "type": null,
+                    "cancelled": false,
+                    "isCheckedIn": false,
+
+
+                    "employeeId": 111503,
+                    "isRecurring": null
+                }
+            ]
+        },
+        {
+            "eventInstanceId": 1313,
+            "eventInstanceStatus": null,
+            "availableSlot": 0,
+            "eventTypeId": 0,
+            "eventTypeName": null,
+            "eventDescription": null,
+            "startTime": "2023-08-21 15:30:00.0",
+            "endTime": "2023-08-21 16:50:00.0",
+            "locationId": 3339,
+            "locationName": "Equinox High Line",
+            "timeZone": "America/New_York",
+            "employee": {
+                "employeeId": 111504,
+                "firstName": "Soham",
+                "lastName": "m",
+                "resourceSkill": [
+                    "test"
+                ],
+                "gender": "Male",
+                "message": null
+            },
+            "clients": [
+                {
+                    "eventInstanceId": 1313,
+                    "eventInstanceClientId": 1291,
+                    "clientId": 170,
+                    "firstName": "maxwell",
+                    "lastName": "sturman",
+                    "cancellationReason": null,
+                    "eventClientStatus": null,
+                    "trainerPref": "request",
+                    "clientType": "NON MEMBER",
+                    "clientNotes": [
+                        {
+                            "clientId": 171,
+                            "date": "2023-08-20T08:36:43.342+00:00",
+                            "notes": "rrr"
+                        }
+                    ],
+                    "appointmentNotes": {
+                        "date": "2023-08-24 01:15:00.0",
+                        "notes": null
+                    },
+                    "otherAppointmentTypeId": 0,
+                    "otherAppointmentName": null,
+                    "locationName": "Equinox High Line",
+                    "parentServiceId": 284,
+                    "parentServiceName": "Membership Bodywork", 
+                    "externalId": "1005085962",
+                    "isPaid": null,
+                    "isFirstAppointment": true,
+                    "date": "2023-08-24 01:15:00.0",
+                    "timeSlot": {
+                        "startTime": "2023-08-24 03:15:00",
+                        "endTime": "2023-08-24 04:50:00"
+                    },
+                    "services": [
+                        {
+                            "eventInstanceId": null,
+                            "name": "80 Min",
+                            "rate": 20.9,
+                            "cleanupTime": 0,
+                            "addOn": [],
+                            "totalDuration": null,
+                            "dateAndTime": null
+                        },
+                        {
+                            "eventInstanceId": null,
+                            "name": "80 Min",
+                            "rate": 20.9,
+                            "cleanupTime": 0,
+                            "addOn": [],
+                            "totalDuration": null,
+                            "dateAndTime": null
+                        }
+                    ],
+                    "timezone": null,
+                    "type": null,
+                    "cancelled": false,
+                    "isCheckedIn": false,
+
+                    
+                    "employeeId": 111504,
+                    "isRecurring": null
+                }
+            ]
+        },
+        {
+            "eventInstanceId": 1316,
+            "eventInstanceStatus": null,
+            "availableSlot": 0,
+            "eventTypeId": 0,
+            "eventTypeName": null,
+            "eventDescription": null,
+            "startTime": "2023-08-21 15:30:00.0",
+            "endTime": "2023-08-21 16:50:00.0",
+            "locationId": 3339,
+            "locationName": "Equinox High Line",
+            "timeZone": "America/New_York",
+            "employee": {
+                "employeeId": 111501,
+                "firstName": "Rahul",
+                "lastName": "Arbat",
+                "resourceSkill": [
+                    "test"
+                ],
+                "gender": "Male",
+                "message": null
+            },
+            "clients": [
+                {
+                    "eventInstanceId": 1318,
+                    "eventInstanceClientId": 1298,
+                    "clientId": 179,
+                    "firstName": "maxwell",
+                    "lastName": "sturman",
+                    "cancellationReason": null,
+                    "eventClientStatus": null,
+                    "trainerPref": "request",
+                    "clientType": "NON MEMBER",
+                    "clientNotes": [
+                        {
+                            "clientId": 171,
+                            "date": "2023-08-20T08:36:43.342+00:00",
+                            "notes": "rrr"
+                        }
+                    ],
+                    "appointmentNotes": {
+                        "date": "2023-08-24 01:15:00.0",
+                        "notes": null
+                    },
+                    "otherAppointmentTypeId": 0,
+                    "otherAppointmentName": null,
+                    "locationName": "Equinox High Line",
+                    "parentServiceId": 284,
+                    "parentServiceName": "Membership Bodywork", 
+                    "externalId": "1005085962",
+                    "isPaid": null,
+                    "isFirstAppointment": true,
+                    "date": "2023-08-24 01:15:00.0",
+                    "timeSlot": {
+                        "startTime": "2023-08-24 02:15:00",
+                        "endTime": "2023-08-24 04:50:00"
+                    },
+                    "services": [
+                        {
+                            "eventInstanceId": null,
+                            "name": "80 Min",
+                            "rate": 20.9,
+                            "cleanupTime": 0,
+                            "addOn": [],
+                            "totalDuration": null,
+                            "dateAndTime": null
+                        },
+                        {
+                            "eventInstanceId": null,
+                            "name": "80 Min",
+                            "rate": 20.9,
+                            "cleanupTime": 0,
+                            "addOn": [],
+                            "totalDuration": null,
+                            "dateAndTime": null
+                        }
+                    ],
+                    "timezone": null,
+                    "type": null,
+                    "cancelled": false,
+                    "isCheckedIn": false,
+
+                    
+                    "employeeId": 111501,
+                    "isRecurring": null
+                }
+            ]
+        },
+        {
+            "eventInstanceId": 1310,
+            "eventInstanceStatus": null,
+            "availableSlot": 0,
+            "eventTypeId": 0,
+            "eventTypeName": null,
+            "eventDescription": null,
+            "startTime": "2023-08-21 15:30:00.0",
+            "endTime": "2023-08-21 16:50:00.0",
+            "locationId": 3339,
+            "locationName": "Equinox High Line",
+            "timeZone": "America/New_York",
+            "employee": {
+                "employeeId": 111522,
+                "firstName": "Venkatesh",
+                "lastName": "voona",
+                "resourceSkill": [
+                    "test"
+                ],
+                "gender": "Male",
+                "message": null
+            },
+            "clients": [
+                {
+                    "eventInstanceId": 1318,
+                    "eventInstanceClientId": 1222,
+                    "clientId": 120,
+                    "firstName": "maxwell",
+                    "lastName": "sturman",
+                    "cancellationReason": null,
+                    "eventClientStatus": null,
+                    "trainerPref": "request",
+                    "clientType": "NON MEMBER",
+                    "clientNotes": [
+                        {
+                            "clientId": 122,
+                            "date": "2023-08-20T08:36:43.342+00:00",
+                            "notes": "rrr"
+                        }
+                    ],
+                    "appointmentNotes": {
+                        "date": "2023-08-24 01:15:00.0",
+                        "notes": null
+                    },
+                    "otherAppointmentTypeId": 0,
+                    "otherAppointmentName": null,
+                    "locationName": "Equinox High Line",
+                    "parentServiceId": 284,
+                    "parentServiceName": "Membership Bodywork", 
+                    "externalId": "1005085962",
+                    "isPaid": null,
+                    "isFirstAppointment": true,
+                    "date": "2023-08-24 01:15:00.0",
+                    "timeSlot": {
+                        "startTime": "2023-08-24 04:15:00",
+                        "endTime": "2023-08-24 05:50:00"
+                    },
+                    "services": [
+                        {
+                            "eventInstanceId": null,
+                            "name": "80 Min",
+                            "rate": 20.9,
+                            "cleanupTime": 0,
+                            "addOn": [],
+                            "totalDuration": null,
+                            "dateAndTime": null
+                        }
+                    ],
+                    "timezone": null,
+                    "type": null,
+                    "cancelled": false,
+                    "isCheckedIn": false,
+
+                    
+                    "employeeId": 111522,
+                    "isRecurring": null
+                },
+                {
+                    "eventInstanceId": 1323,
+                    "eventInstanceClientId": 1296,
+                    "clientId": 120,
+                    "firstName": "maxwell",
+                    "lastName": "sturman",
+                    "cancellationReason": null,
+                    "eventClientStatus": null,
+                    "trainerPref": "request",
+                    "clientType": "NON MEMBER",
+                    "clientNotes": [
+                        {
+                            "clientId": 122,
+                            "date": "2023-08-20T08:36:43.342+00:00",
+                            "notes": "rrr"
+                        }
+                    ],
+                    "appointmentNotes": {
+                        "date": "2023-08-24 01:15:00.0",
+                        "notes": null
+                    },
+                    "otherAppointmentTypeId": 0,
+                    "otherAppointmentName": null,
+                    "locationName": "Equinox High Line",
+                    "parentServiceId": 284,
+                    "parentServiceName": "Membership Bodywork", 
+                    "externalId": "1005085962",
+                    "isPaid": null,
+                    "isFirstAppointment": true,
+                    "date": "2023-08-24 01:15:00.0",
+                    "timeSlot": {
+                        "startTime": "2023-08-24 06:15:00",
+                        "endTime": "2023-08-24 07:50:00"
+                    },
+                    "services": [
+                        {
+                            "eventInstanceId": null,
+                            "name": "80 Min",
+                            "rate": 20.9,
+                            "cleanupTime": 0,
+                            "addOn": [],
+                            "totalDuration": null,
+                            "dateAndTime": null
+                        }
+                    ],
+                    "timezone": null,
+                    "type": null,
+                    "cancelled": false,
+                    "isCheckedIn": false,
+
+                    
+                    "employeeId": 111522,
+                    "isRecurring": true
+                }
+            ]
+        }
+        
+    ],
+    "lastPage": true
+}

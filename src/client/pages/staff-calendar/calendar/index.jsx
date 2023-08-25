@@ -9,7 +9,12 @@ import CustomPickersDay, {
 } from "./components/customPickersDay";
 import { PickersDay } from "@mui/x-date-pickers/PickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
-import { calendarFilter, getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
+import {
+  calendarFilter,
+  getResourcesList,
+  getWeeklyEventsList,
+  getResourcesListV2
+} from "@redux/slices/universalCalendar.slice";
 import { convertDateToUTC, getTimeZoneAbbreviation } from "@utils/date";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 import {
@@ -110,22 +115,34 @@ const CalenderView = ({
       employeeId: currentUserId,
       locationId: selectedLocation?.locationId
     };
-    dispatch(getResourcesList(params))
+    dispatch(getResourcesListV2())
       .unwrap()
       .then((resp) => {
-        if (resp?.length) {
-          setScrollWidth(resp?.length > 5 ? 1 : 0);
-          setResourceMap(resp);
-          resp?.forEach((resource) => tempEvents?.push(resource?.appointments));
-          tempEvents?.flat().forEach((event) => {
-            event.resourceId = event?.practitionerId;
-            delete event?.practitionerId;
-            event.start = new Date(event?.timeSlot?.startTime);
-            event.end = new Date(event?.timeSlot?.endTime);
+        if (resp?.result?.length) {
+          setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
+          const reso = [];
+          resp?.result?.forEach((resource) => {
+            reso.push({
+              ...resource.employee,
+              count: resource?.clients?.length,
+              fName: resource?.employee?.firstName.toLowerCase(),
+              lName: resource?.employee?.lastName.toLowerCase()
+            });
+            tempEvents.push(resource?.clients);
           });
+          if (tempEvents?.length > 0) {
+            tempEvents?.flat().forEach((event) => {
+              event.resourceId = event?.employeeId;
+              delete event?.employeeId;
+              event.start = new Date(event?.timeSlot?.startTime);
+              event.end = new Date(event?.timeSlot?.endTime);
+            });
+          }
+          setResourceMap(reso);
           setMyEvents(flatten(tempEvents));
           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
-            if (eve.resourceId === Number(currentUserId)) return eve;
+            console.log(eve, "^^^^^^^^^^^^^^^^^^^^^^^^");
+            if (eve.resourceId === Number(111522)) return eve;
           });
           setOnlyMyAppointments(onlyMyAppointments);
         }
@@ -154,14 +171,15 @@ const CalenderView = ({
     data.employeeId = currentUserId;
     data.locationId = selectedLocation?.locationId;
     const tempEvents = [];
-    dispatch(getWeeklyEventsList(data))
+    // dispatch(getWeeklyEventsList(data))
+    dispatch(getResourcesListV2())
       .then((resp) => {
-        if (resp?.payload?.length) {
-          setScrollWidth(resp?.payload?.length > 5 ? 1 : 0);
-          resp?.payload?.forEach((resource) => tempEvents?.push(resource?.appointments));
+        if (resp?.result?.length) {
+          setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
+          resp?.result?.forEach((resource) => tempEvents?.push(resource?.clients));
           tempEvents?.flat().forEach((event) => {
-            event.resourceId = event?.practitionerId;
-            delete event?.practitionerId;
+            event.resourceId = event?.employeeId;
+            delete event?.employeeId;
             event.start = new Date(event?.timeSlot?.startTime);
             event.end = new Date(event?.timeSlot?.endTime);
           });
@@ -245,11 +263,12 @@ const CalenderView = ({
   );
 
   const resourceTitleAccessor = (resource) => {
+    console.log(resource, "9999999999999999999999");
     // Return a JSX element with the custom resource title component
     return (
       <Box sx={CalendarStyles().resourceHeader}>
         <Badge
-          badgeContent={resource?.appointments?.length}
+          badgeContent={resource?.count}
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
@@ -270,13 +289,13 @@ const CalenderView = ({
               border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
             }}
           >
-            {getInitials(`${resource?.trainerFirstName} ${resource?.trainerLastName}`)}
+            {getInitials(`${resource?.firstName} ${resource?.lastName}`)}
           </Box>
         </Badge>
 
         <Box sx={{ marginLeft: "14px" }}>
           <Typography component="div" sx={CalendarStyles().resourceTitle}>
-            {resource?.trainerFirstName}
+            {resource?.firstName}
           </Typography>
           <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
         </Box>
@@ -327,7 +346,7 @@ const CalenderView = ({
                 }}
               >
                 {!event?.otherAppointmentTypeId
-                  ? getFullName(event?.clientFirstName, event?.clientLastName)
+                  ? getFullName(event?.firstName, event?.lastName)
                   : getOtherAppointmentName(
                       event.otherAppointmentTypeId,
                       getOtherAppointment(event.otherAppointmentTypeId)
@@ -840,7 +859,7 @@ const CalenderView = ({
               views={views}
               events={filterApplied ? filteredData : myEvents}
               localizer={localizer}
-              resourceIdAccessor={"practitionerId"}
+              resourceIdAccessor={"employeeId"}
               resources={filterApplied ? filteredResources : resourceMap}
               resourceTitleAccessor={resourceTitleAccessor}
               startAccessor="start"

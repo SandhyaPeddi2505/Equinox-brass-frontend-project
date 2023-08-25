@@ -21,7 +21,7 @@ import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
-import { getResourcesList, calendarFilter } from "@redux/slices/universalCalendar.slice";
+import { getResourcesList, calendarFilter, getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
 import { isEmpty, orderBy } from "lodash";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
@@ -88,26 +88,28 @@ const CalenderView = ({
       date: convertDateToUTC(dates),
       locationId: selectedSPALocation?.locationId
     };
-    dispatch(getResourcesList(params))
+    dispatch(getResourcesListV2())
       .unwrap()
       .then((resp) => {
-        if (resp?.length) {
-          setScrollWidth(resp?.length > 5 ? 1 : 0);
+        if (resp?.result?.length) {
+          setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           const reso = [];
-          resp.forEach((resource) => {
+          resp?.result?.forEach((resource) => {
             reso.push({
-              ...resource,
-              count: resource?.appointments?.length,
-              fName: resource?.trainerFirstName?.toLowerCase(),
-              lName: resource?.trainerLastName?.toLowerCase()
+              ...resource.employee,
+              count: resource?.clients?.length,
+              fName: resource?.employee?.firstName.toLowerCase(),
+              lName: resource?.employee?.lastName.toLowerCase()
             });
-            tempEvents.push(resource?.appointments);
+            tempEvents.push(resource?.clients);
           });
           setResourceMap(reso);
           if (tempEvents?.length > 0) {
+            // console.log(tempEvents, "tempEvents");
             tempEvents?.flat().forEach((event) => {
-              event.resourceId = event?.practitionerId;
-              delete event?.practitionerId;
+              // console.log(event, "events +++++++++++++++");
+              event.resourceId = event?.employeeId;
+              delete event?.employeeId;
               event.start = new Date(event?.timeSlot?.startTime);
               event.end = new Date(event?.timeSlot?.endTime);
             });
@@ -248,12 +250,13 @@ const CalenderView = ({
   };
 
   const resourceTitleAccessor = (resource) => {
+    // console.log(resource, "++++++++++++++++++")
     // Return a JSX element with the custom resource title component
     return (
       <>
         <Box sx={CalendarStyles().resourceHeader}>
           <Badge
-            badgeContent={resource?.appointments?.length}
+            badgeContent={resource?.count}
             sx={{
               "& .MuiBadge-badge": {
                 color: "#fff",
@@ -274,13 +277,13 @@ const CalenderView = ({
                 border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
               }}
             >
-              {getInitials(`${resource?.trainerFirstName} ${resource?.trainerLastName}`)}
+              {getInitials(`${resource?.firstName} ${resource?.labelastName}`)}
             </Box>
           </Badge>
 
           <Box sx={{ marginLeft: "14px" }}>
             <Typography component="div" sx={CalendarStyles().resourceTitle}>
-              {resource?.trainerFirstName}
+              {resource?.firstName}
             </Typography>
             <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
           </Box>
@@ -332,7 +335,7 @@ const CalenderView = ({
                 }}
               >
                 {!event?.otherAppointmentTypeId
-                  ? getFullName(event?.clientFirstName, event?.clientLastName)
+                  ? getFullName(event?.firstName, event?.lastName)
                   : getOtherAppointmentName(
                       event.otherAppointmentTypeId,
                       getOtherAppointment(event.otherAppointmentTypeId)
@@ -680,7 +683,7 @@ const CalenderView = ({
             views={views}
             events={filterApplied ? filteredData : pactitionerEvents}
             localizer={localizer}
-            resourceIdAccessor={"practitionerId"}
+            resourceIdAccessor={"employeeId"}
             resources={getSortedData()}
             resourceTitleAccessor={resourceTitleAccessor}
             startAccessor="start"

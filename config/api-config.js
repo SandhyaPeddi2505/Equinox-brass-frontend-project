@@ -208,6 +208,9 @@ export const UNIVERSAL_CALENDAR = {
   getResourcesList: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`;
   },
+  getResourcesListV2: () => {
+    return `http://localhost:3000/eventDetailsV2`;
+  },
   getAvailableSlots: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/timeslotdetails/${data}`;
   },

@@ -208,6 +208,7 @@ export default function AppointmentPopover({
   };
 
   const cancelOtherEvent = () => {
+    console.log(currentUserId, "currentUserId");
     setIsLoading(true);
     const newReqPayload = {
       cancellationReasonId: 11,
@@ -219,30 +220,30 @@ export default function AppointmentPopover({
       newReqPayload,
       eventInstanceId
     };
-    dispatch(cancelEvent(payload))
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: locales[language].CANCELLATION_SUCCESSFUL,
-            type: "success"
-          })
-        );
-        onClose();
-        fetchEvents();
-      })
-      .catch((err) => {
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-      });
+    // dispatch(cancelEvent(payload))
+    //   .unwrap()
+    //   .then((resp) => {
+    //     setIsLoading(false);
+    //     dispatch(
+    //       showSnackBar({
+    //         open: true,
+    //         message: locales[language].CANCELLATION_SUCCESSFUL,
+    //         type: "success"
+    //       })
+    //     );
+    //     onClose();
+    //     fetchEvents();
+    //   })
+    //   .catch((err) => {
+    //     setIsLoading(false);
+    //     dispatch(
+    //       showSnackBar({
+    //         open: true,
+    //         message: err?.message,
+    //         type: "error"
+    //       })
+    //     );
+    //   });
   };
   return (
     <>
@@ -268,13 +269,13 @@ export default function AppointmentPopover({
         <Box sx={CalendarStyles().popOverContent}>
           <Box sx={CalendarStyles().popOverHeader}>
             <Box sx={CalendarStyles().popOverInitials}>
-              {getInitials(`${selectedEvent?.clientFirstName} ${selectedEvent?.clientLastName}`)}
+              {getInitials(`${selectedEvent?.firstName} ${selectedEvent?.lastName}`)}
             </Box>
             <Box>
               <Typography component="div" sx={CalendarStyles().popOverHeaderText}>
                 {selectedEvent.otherAppointmentTypeId !== 0
                   ? getOtherAppointment(selectedEvent.otherAppointmentTypeId)
-                  : getFullName(selectedEvent?.clientFirstName, selectedEvent?.clientLastName)}{" "}
+                  : getFullName(selectedEvent?.firstName, selectedEvent?.lastName)}{" "}
                 {selectedEvent.otherAppointmentTypeId === 0 && (
                   <span style={CalendarStyles().popOverMemberText}>({selectedEvent?.clientType})</span>
                 )}
@@ -282,7 +283,7 @@ export default function AppointmentPopover({
               {selectedEvent.otherAppointmentTypeId === 0 && (
                 <Typography component="div" sx={CalendarStyles().popOverCustomerIdText}>
                   <span style={CalendarStyles().popOverCustomerIdSpan}>
-                    {locales[language].CUSTOMER_ID} {selectedEvent?.customerId}
+                    {locales[language].CUSTOMER_ID} {selectedEvent?.externalId}
                   </span>
                 </Typography>
               )}
