@@ -271,8 +271,8 @@ export const getResourcesList = createAsyncThunk("getResourcesList", (payload) =
   );
 });
 
-export const getResourcesListV2 = createAsyncThunk("getResourcesListV2", () => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesListV2(), method: "GET" }).then((response) => response);
+export const getResourcesListV2 = createAsyncThunk("getResourcesListV2", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesListV2(data), method: "GET" }).then((response) => response);
 });
 
 export const getAvailableSlots = createAsyncThunk("getAvailableSlots", (data) => {

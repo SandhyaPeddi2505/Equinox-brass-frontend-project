@@ -113,10 +113,10 @@ const CalenderView = ({
     const dates = date || defaultDate;
     const params = {
       date: convertDateToUTC(dates),
-      employeeId: currentUserId,
+      // employeeId: currentUserId,
       locationId: selectedLocation?.locationId
     };
-    dispatch(getResourcesListV2())
+    dispatch(getResourcesListV2(params))
       .unwrap()
       .then((resp) => {
         if (resp?.result?.length) {
@@ -144,7 +144,8 @@ const CalenderView = ({
           setMyEvents(flatten(tempEvents));
           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
             console.log(eve, "^^^^^^^^^^^^^^^^^^^^^^^^");
-            if (eve.resourceId === Number(111522)) return eve;
+            if (eve.resourceId === Number(currentUserId)) return eve;
+            // if (eve.resourceId === Number(111522)) return eve;
           });
           setOnlyMyAppointments(onlyMyAppointments);
         }
@@ -585,9 +586,17 @@ const CalenderView = ({
     dispatch(calendarFilter(reqParam))
       .unwrap()
       .then((resp) => {
-        setFilteredResources(resp);
-        if (resp?.length) {
-          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+        if (resp?.result?.length) {
+          const reso = [];
+          resp?.result?.forEach((resource) => {
+            reso.push({
+              ...resource.employee,
+              count: resource?.clients?.length,
+              fName: resource?.employee?.firstName.toLowerCase(),
+              lName: resource?.employee?.lastName.toLowerCase()
+            });
+            tempEvents.push(resource?.clients);
+          });
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.practitionerId;
@@ -596,8 +605,10 @@ const CalenderView = ({
               event.end = new Date(event?.timeSlot?.endTime);
             });
           }
+          setFilteredResources(reso);
           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
             if (eve.resourceId === Number(currentUserId)) return eve;
+            // if (eve.resourceId === Number(111522)) return eve;
           });
           setOnlyMyFilteredEvents(onlyMyAppointments);
         }

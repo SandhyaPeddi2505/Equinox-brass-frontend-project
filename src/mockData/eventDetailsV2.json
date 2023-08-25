@@ -46,7 +46,7 @@
                         }
                     ],
                     "appointmentNotes": {
-                        "date": "2023-08-24 01:15:00.0",
+                        "date": "2023-08-25 01:15:00.0",
                         "notes": null
                     },
                     "otherAppointmentTypeId": 0,
@@ -57,10 +57,10 @@
                     "externalId": "1005085962",
                     "isPaid": null,
                     "isFirstAppointment": true,
-                    "date": "2023-08-24 01:15:00.0",
+                    "date": "2023-08-25 01:15:00.0",
                     "timeSlot": {
-                        "startTime": "2023-08-24 01:15:00",
-                        "endTime": "2023-08-24 02:50:00"
+                        "startTime": "2023-08-25 01:15:00",
+                        "endTime": "2023-08-25 02:50:00"
                     },
                     "services": [
                         {
@@ -81,7 +81,53 @@
                             ],
                             "totalDuration": null,
                             "dateAndTime": null
-                        },
+                        }
+
+                    ],
+                    "timezone": null,
+                    "type": null,
+                    "cancelled": false,
+                    "isCheckedIn": false,
+
+
+                    "employeeId": 111503,
+                    "isRecurring": null
+                },
+                {
+                    "eventInstanceId": 1317,
+                    "eventInstanceClientId": 1290,
+                    "clientId": 170,
+                    "firstName": "maxwell",
+                    "lastName": "sturman",
+                    "cancellationReason": null,
+                    "eventClientStatus": null,
+                    "trainerPref": "Male",
+                    "clientType": "NON MEMBER",
+                    "clientNotes": [
+                        {
+                            "clientId": 170,
+                            "date": "2023-08-20T08:36:43.342+00:00",
+                            "notes": "rrr"
+                        }
+                    ],
+                    "appointmentNotes": {
+                        "date": "2023-08-25 01:15:00.0",
+                        "notes": null
+                    },
+                    "otherAppointmentTypeId": 0,
+                    "otherAppointmentName": null,
+                    "locationName": "Equinox High Line",
+                    "parentServiceId": 284,
+                    "parentServiceName": "Membership Bodywork", 
+                    "externalId": "1005085962",
+                    "isPaid": null,
+                    "isFirstAppointment": true,
+                    "date": "2023-08-25 01:15:00.0",
+                    "timeSlot": {
+                        "startTime": "2023-08-25 04:15:00",
+                        "endTime": "2023-08-25 05:50:00"
+                    },
+                    "services": [
                         {
                             "eventInstanceId": null,
                             "name": "80 Min",
@@ -101,6 +147,7 @@
                             "totalDuration": null,
                             "dateAndTime": null
                         }
+
                     ],
                     "timezone": null,
                     "type": null,
@@ -154,7 +201,7 @@
                         }
                     ],
                     "appointmentNotes": {
-                        "date": "2023-08-24 01:15:00.0",
+                        "date": "2023-08-25 01:15:00.0",
                         "notes": null
                     },
                     "otherAppointmentTypeId": 0,
@@ -165,10 +212,10 @@
                     "externalId": "1005085962",
                     "isPaid": null,
                     "isFirstAppointment": true,
-                    "date": "2023-08-24 01:15:00.0",
+                    "date": "2023-08-25 01:15:00.0",
                     "timeSlot": {
-                        "startTime": "2023-08-24 03:15:00",
-                        "endTime": "2023-08-24 04:50:00"
+                        "startTime": "2023-08-25 03:15:00",
+                        "endTime": "2023-08-25 04:50:00"
                     },
                     "services": [
                         {
@@ -242,7 +289,7 @@
                         }
                     ],
                     "appointmentNotes": {
-                        "date": "2023-08-24 01:15:00.0",
+                        "date": "2023-08-25 01:15:00.0",
                         "notes": null
                     },
                     "otherAppointmentTypeId": 0,
@@ -253,10 +300,10 @@
                     "externalId": "1005085962",
                     "isPaid": null,
                     "isFirstAppointment": true,
-                    "date": "2023-08-24 01:15:00.0",
+                    "date": "2023-08-25 01:15:00.0",
                     "timeSlot": {
-                        "startTime": "2023-08-24 02:15:00",
-                        "endTime": "2023-08-24 04:50:00"
+                        "startTime": "2023-08-25 02:15:00",
+                        "endTime": "2023-08-25 04:50:00"
                     },
                     "services": [
                         {
@@ -330,7 +377,7 @@
                         }
                     ],
                     "appointmentNotes": {
-                        "date": "2023-08-24 01:15:00.0",
+                        "date": "2023-08-25 01:15:00.0",
                         "notes": null
                     },
                     "otherAppointmentTypeId": 0,
@@ -341,10 +388,10 @@
                     "externalId": "1005085962",
                     "isPaid": null,
                     "isFirstAppointment": true,
-                    "date": "2023-08-24 01:15:00.0",
+                    "date": "2023-08-25 01:15:00.0",
                     "timeSlot": {
-                        "startTime": "2023-08-24 04:15:00",
-                        "endTime": "2023-08-24 05:50:00"
+                        "startTime": "2023-08-25 04:15:00",
+                        "endTime": "2023-08-25 05:50:00"
                     },
                     "services": [
                         {
@@ -384,7 +431,7 @@
                         }
                     ],
                     "appointmentNotes": {
-                        "date": "2023-08-24 01:15:00.0",
+                        "date": "2023-08-25 01:15:00.0",
                         "notes": null
                     },
                     "otherAppointmentTypeId": 0,
@@ -395,10 +442,10 @@
                     "externalId": "1005085962",
                     "isPaid": null,
                     "isFirstAppointment": true,
-                    "date": "2023-08-24 01:15:00.0",
+                    "date": "2023-08-25 01:15:00.0",
                     "timeSlot": {
-                        "startTime": "2023-08-24 06:15:00",
-                        "endTime": "2023-08-24 07:50:00"
+                        "startTime": "2023-08-25 06:15:00",
+                        "endTime": "2023-08-25 07:50:00"
                     },
                     "services": [
                         {

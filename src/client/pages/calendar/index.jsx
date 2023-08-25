@@ -89,7 +89,7 @@ const CalenderView = ({
       date: convertDateToUTC(dates),
       locationId: selectedSPALocation?.locationId
     };
-    dispatch(getResourcesListV2())
+    dispatch(getResourcesListV2(params))
       .unwrap()
       .then((resp) => {
         if (resp?.result?.length) {
@@ -465,23 +465,23 @@ const CalenderView = ({
     dispatch(calendarFilter(reqParam))
       .unwrap()
       .then((resp) => {
-        if (resp?.length) {
-          setScrollWidth(resp?.length > 5 ? 1 : 0);
+        if (resp?.result?.length) {
+          setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           const reso = [];
-          resp.forEach((resource) => {
+          resp?.result?.forEach((resource) => {
             reso.push({
-              ...resource,
-              count: resource?.appointments?.length,
-              fName: resource?.trainerFirstName?.toLowerCase(),
-              lName: resource?.trainerLastName?.toLowerCase()
+              ...resource.employee,
+              count: resource?.clients?.length,
+              fName: resource?.employee?.firstName.toLowerCase(),
+              lName: resource?.employee?.lastName.toLowerCase()
             });
-            tempEvents.push(resource?.appointments);
+            tempEvents.push(resource?.clients);
           });
           setFilteredResources(reso);
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
-              event.resourceId = event?.practitionerId;
-              delete event?.practitionerId;
+              event.resourceId = event?.employeeId;
+              delete event?.employeeId;
               event.start = new Date(event?.timeSlot?.startTime);
               event.end = new Date(event?.timeSlot?.endTime);
             });
