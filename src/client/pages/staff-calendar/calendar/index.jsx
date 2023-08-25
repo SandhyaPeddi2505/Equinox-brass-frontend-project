@@ -115,6 +115,7 @@ const CalenderView = ({
       .then((resp) => {
         if (resp?.length) {
           setScrollWidth(resp?.length > 5 ? 1 : 0);
+          setScrollToLeft(0);
           setResourceMap(resp);
           resp?.forEach((resource) => tempEvents?.push(resource?.appointments));
           tempEvents?.flat().forEach((event) => {
@@ -288,7 +289,7 @@ const CalenderView = ({
     return (
       <>
         <Box
-        /* For Hover Effect 
+        /* For Hover Effect
             // component="div"
             // onMouseOver={(e) => {
             //   setSelectedEvent(event);
