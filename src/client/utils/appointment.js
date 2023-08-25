@@ -211,7 +211,7 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
           // All addons tax
           if (addons?.length) {
             totalTax += addons.reduce((acc, eachAddon) => {
-              return acc + (Number(eachAddon.tax || 0) * Number(eachAddon.rate || 0)) / 100;
+              return acc + (Number(eachAddon.tax?.tax || 0) * Number(eachAddon.rate || 0)) / 100;
             }, 0);
           }
           // Service tax

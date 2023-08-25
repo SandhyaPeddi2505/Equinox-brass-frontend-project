@@ -73,6 +73,7 @@ const CalenderView = ({
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.practitionerId;
+  const loggedinUserId = navigations?.data?.userId;
   const [myEvents, setMyEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
@@ -120,6 +121,7 @@ const CalenderView = ({
       .then((resp) => {
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
+          setScrollToLeft(0);
           const reso = [];
           resp?.result?.forEach((resource) => {
             reso.push({
@@ -307,7 +309,7 @@ const CalenderView = ({
     return (
       <>
         <Box
-        /* For Hover Effect 
+        /* For Hover Effect
             // component="div"
             // onMouseOver={(e) => {
             //   setSelectedEvent(event);
@@ -945,7 +947,7 @@ const CalenderView = ({
             onClose={handleClose}
             isAppointmentCheckedIn={isAppointmentCheckedIn}
             fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
-            currentUserId={currentUserId}
+            currentUserId={loggedinUserId}
             showMyCalendar={showMyCalendar}
           />
         </Popover>

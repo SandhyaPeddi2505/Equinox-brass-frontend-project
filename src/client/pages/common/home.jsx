@@ -26,7 +26,7 @@ import { getCachedUser } from "@config/msal-auth";
 import { encryptJSONArrayToBase64 } from "@utils/common.js";
 import NewAppointmentButton from "./newAppointmentButton";
 const NewAppointmentDialog = lazy(() => import("../appointment/dialog/newAppointmentDialog"));
-
+import "@assets/scss/index.scss";
 const BorderLinearProgressGreen = styled(LinearProgress)(({ theme }) => ({
   height: 5,
   borderRadius: 5,

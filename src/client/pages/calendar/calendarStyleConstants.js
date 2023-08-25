@@ -1158,13 +1158,11 @@ const CalendarStyles = () => {
   const changeTrainerCalendarViewText = {
     color: "#84858F",
     fontSize: "15px",
-    fontFamily: "Poppins",
     fontWeight: "400"
   };
   const changeTrainerCalendarViewSubText = {
     color: "#232429",
     fontSize: "12px",
-    fontFamily: "Poppins",
     fontWeight: "400"
   };
   const boxContentStyle = { width: "100%", height: "inherit", typography: "body1" };
