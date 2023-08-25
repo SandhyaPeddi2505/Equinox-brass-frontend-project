@@ -18,8 +18,7 @@ import {
   convertTime,
   formatDateDDMMMYYYY,
   getDurationBetweenTime,
-  convertDateToUTC,
-  convertTimeToUTC
+  convertDateToUTC
 } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment";
@@ -100,8 +99,8 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
           ...(isDayOff
             ? {}
             : {
-                startTime: convertTimeToUTC(data.startTime, timezone),
-                endTime: convertTimeToUTC(data.endTime, timezone)
+                startTime: data.startTime,
+                endTime: data.endTime
               }),
           note: data.note
         }
