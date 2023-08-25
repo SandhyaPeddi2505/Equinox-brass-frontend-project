@@ -61,6 +61,7 @@ const CalenderView = ({
   const selectedDate = location?.state?.selectedDate;
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.practitionerId;
+  const loggedinUserId = navigations?.data?.userId;
   const [pactitionerEvents, setPractitionerEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
@@ -727,7 +728,7 @@ const CalenderView = ({
             onClose={handleClose}
             isAppointmentUpdated={isAppointmentUpdated}
             isAppointmentCheckedIn={isAppointmentCheckedIn}
-            currentUserId={currentUserId}
+            currentUserId={loggedinUserId}
             fetchEvents={fetchEventsList}
           />
         </Popover>
