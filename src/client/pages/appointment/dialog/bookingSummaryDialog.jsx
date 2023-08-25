@@ -230,8 +230,8 @@ const BookingSummaryDialog = ({
   //               trainerPref: service.trainerPref,
   //               timeSlots: [
   //                 {
-  //                   start: convertTimeToUTC(service.timeSlots?.start),
-  //                   end: convertTimeToUTC(calculateServiceDuration(service)),
+  //                   start: service.timeSlots?.start,
+  //                   end: calculateServiceDuration(service),
   //                   isRecurring: Boolean(serviceRecurring),
   //                   recurring: recurringData
   //                     ? {
