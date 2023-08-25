@@ -16,7 +16,7 @@ import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDown
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { useDispatch, useSelector } from "react-redux";
-import "@assets/scss/index.scss";
+
 import { getAllServiceGroups } from "@redux/slices/serviceGroup";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { locales } from "@translations";
@@ -26,7 +26,7 @@ import { getCachedUser } from "@config/msal-auth";
 import { encryptJSONArrayToBase64 } from "@utils/common.js";
 import NewAppointmentButton from "./newAppointmentButton";
 const NewAppointmentDialog = lazy(() => import("../appointment/dialog/newAppointmentDialog"));
-
+import "@assets/scss/index.scss";
 const BorderLinearProgressGreen = styled(LinearProgress)(({ theme }) => ({
   height: 5,
   borderRadius: 5,
