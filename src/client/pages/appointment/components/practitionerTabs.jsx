@@ -14,7 +14,7 @@ import {
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { getGroupIconURL, getSpecificPractioners, getFullServiceName } from "@utils/appointment";
+import { getGroupIconURL, getFullServiceName } from "@utils/appointment";
 import { Controller } from "react-hook-form";
 import { PRACTITIONER_TYPES, PREFERENCES } from "@config/app-config";
 import { first as _first, isEmpty } from "lodash";
@@ -80,12 +80,6 @@ function PractitionerGroupTabs({
               any,
               trainerPref: (pId || any) && practitioner?.trainerPref,
               practitioner: pId !== "" && practitioner,
-              selectedAnyIds: pId < 0 && !any && getSpecificPractioners(practitionerData, [{ id: pId }]),
-              unSelectedIds:
-                (pId < 0 && []) ||
-                practitionerData.filter((e) => {
-                  return pId != e.id;
-                }),
               preference
             };
           }

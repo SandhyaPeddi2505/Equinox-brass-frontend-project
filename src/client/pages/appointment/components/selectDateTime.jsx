@@ -1,5 +1,5 @@
 import { Box, Chip, Divider, Grid, IconButton, Paper, Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { find as _find, first as _first, isEmpty } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -17,6 +17,7 @@ import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
 import moment from "moment";
 import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
+import { showSnackBar } from "@redux/slices/global";
 
 const SelectDateTime = ({
   selectedStates,
@@ -66,7 +67,12 @@ const SelectDateTime = ({
   }, [serviceSelectionGrouped]);
 
   // for default selection of tabs while naviagting
+  const isSkipRun = useRef(true);
   useEffect(() => {
+    if (isSkipRun.current) {
+      isSkipRun.current = false;
+      return;
+    }
     if (servicesWithPractitioners?.length) {
       const serviceGrp = _first(servicesWithPractitioners);
       if (serviceGrp.serviceGroupId) {
@@ -82,30 +88,35 @@ const SelectDateTime = ({
     }
   }, [servicesWithPractitioners]);
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (locationId && !isEmpty(selectedCriteria)) {
-      const apiPayload = {
-        locationId: locationId, // not null
-        addons: [
-          //nullable
-        ]
-      };
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
+    if (locationId && !isEmpty(selectedCriteria) && servicesWithPractitioners?.length) {
+      let apiPayload;
 
       servicesWithPractitioners.forEach((serviceGrp) => {
         if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
             if (service?.id === selectedCriteria.serviceId) {
-              apiPayload.eventTypeId = selectedCriteria.serviceId;
-              apiPayload.preference = service.preference;
-              apiPayload.addons = service.addOns.map((e) => e.id);
-
-              setAvailabilitiesPayload(apiPayload);
+              apiPayload = {
+                locationId: locationId,
+                eventTypeId: selectedCriteria.serviceId,
+                preference: service.preference,
+                addons: serviceAddOns ? serviceAddOns.filter((e) => e.serviceId === service?.id)?.map((e) => e.id) : []
+              };
             }
           });
         }
       });
+      if (apiPayload) {
+        setAvailabilitiesPayload(apiPayload);
+      }
     }
-  }, [locationId, selectedCriteria]);
+  }, [locationId, selectedCriteria, serviceAddOns, servicesWithPractitioners]);
+
   const handleCloseDialogHere = () => {
     dispatch(resetMultiRecurringPayload());
     handleClose();
@@ -120,16 +131,41 @@ const SelectDateTime = ({
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
-        setAvailabilities({ ...resp, anyGenderSpecific: payload.anyGenderSpecific });
+        const preferenceValue = apiPayload?.preference?.value;
+
+        const modifiedResponse = {
+          any: Boolean(!preferenceValue),
+          selectedIdTimeSlots: resp?.result?.filter((e) => [Number(e.employeeId), e.gender].includes(preferenceValue)),
+          unSelectedIdTimeSlots: resp?.result?.filter(
+            (e) => ![Number(e.employeeId), e.gender].includes(preferenceValue)
+          )
+        };
+        setAvailabilities({
+          ...modifiedResponse,
+          serviceId: apiPayload.eventTypeId,
+          anyGenderSpecific: payload.anyGenderSpecific
+        });
       })
       .catch((err) => {
         setIsLoading(false);
         setAvailabilities([]);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
       });
   };
 
+  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (!isEmpty(availabilitiesPayload)) {
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
+    if (!isEmpty(availabilitiesPayload) && selectedDate) {
       fetchAvailabilities({ ...availabilitiesPayload, date: convertDateToUTC(selectedDate, true) });
     }
   }, [availabilitiesPayload, selectedDate]);
@@ -207,7 +243,6 @@ const SelectDateTime = ({
                 serviceSelectionGroupedList={servicesWithPractitioners}
                 selectedCriteria={selectedCriteria}
                 getGroupData={getGroupData}
-                isLoading={isLoading}
               />
 
               <AvailabilityTimeSlots
@@ -219,7 +254,6 @@ const SelectDateTime = ({
                 setSelectedSlots={setSelectedSlots}
                 setAllTabsPayload={setAllTabsPayload}
                 allTabsPayload={allTabsPayload}
-                serviceAddOns={serviceAddOns}
                 timeZone={timeZone}
               />
             </div>
