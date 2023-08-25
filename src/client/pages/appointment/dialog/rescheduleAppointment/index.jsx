@@ -19,7 +19,7 @@ import { showSnackBar } from "@redux/slices/global";
 import SelectDateTime from "./dateTime";
 import ReccuringComponent from "./recurring";
 import { findClosestTimeSlot } from "@utils/countDownTimer";
-import { PREFERENCES, RECURRING_TYPES_V2, ANY_PRACTITIONER_IDS } from "@config/app-config";
+import { PREFERENCES, RECURRING_TYPES_V2, ANY_PRACTITIONER_IDS, PRACTITIONER_TYPES } from "@config/app-config";
 
 const RescheduleAppointment = ({
   appointmentDetails,
@@ -94,7 +94,12 @@ const RescheduleAppointment = ({
   }, [setValue, appointmentDetails, isRecurringReschedule]);
 
   useEffect(() => {
-    if ((selectedPractitioner || isAny) && locationId && appointmentDate && appointmentSlot) {
+    if (
+      (selectedPractitioner || (isAny && initialPractitioner?.trainerPref)) &&
+      locationId &&
+      appointmentDate &&
+      appointmentSlot
+    ) {
       setAvailabilities({});
       setSelectedTimeSlot(null);
       const modifiedString = ANY_PRACTITIONER_IDS.find(
@@ -116,23 +121,33 @@ const RescheduleAppointment = ({
         .unwrap()
         .then((resp) => {
           const preferenceValue = apiPayload?.preference?.value;
-
+          const trainerPref = initialPractitioner?.trainerPref;
           const modifiedResponse = {
             any: Boolean(!preferenceValue),
             selectedIdTimeSlots: !preferenceValue
-              ? resp?.result
+              ? (trainerPref === PRACTITIONER_TYPES.ANY && resp?.result) ||
+                resp?.result?.filter((e) => [e.gender].includes(PREFERENCES[trainerPref]))
               : resp?.result?.filter((e) => [Number(e.employeeId), e.gender].includes(preferenceValue)),
             serviceId: apiPayload.eventTypeId
           };
           setIsLoading(false);
           setAvailabilities(modifiedResponse);
         })
-        .catch(() => {
+        .catch((err) => {
           setIsLoading(false);
           setAvailabilities([]);
         });
     }
-  }, [appointmentDate, serviceId, locationId, isAny, appointmentSlot, selectedPractitioner, addons]);
+  }, [
+    appointmentDate,
+    serviceId,
+    locationId,
+    initialPractitioner,
+    isAny,
+    appointmentSlot,
+    selectedPractitioner,
+    addons
+  ]);
 
   const onSubmit = (data) => {
     const reschedulePayload = {
