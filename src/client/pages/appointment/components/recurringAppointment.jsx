@@ -392,15 +392,12 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
       locationId: selectedStates.location.id,
       timeSlot: {
-        start: convertTimeToUTC(
-          timesSlot?.length ? timesSlot?.startTime : _first(dataDisplay)?.timeData.start,
-          timeZone
-        ),
-        end: convertTimeToUTC(timesSlot?.length ? timesSlot?.endTime : _first(dataDisplay)?.timeData.end, timeZone)
+        start: timesSlot?.length ? timesSlot?.startTime : _first(dataDisplay)?.timeData.start,
+        end: timesSlot?.length ? timesSlot?.endTime : _first(dataDisplay)?.timeData.end,
       },
       recurring: {
-        start: convertDateToUTC(startDate, timeZone),
-        end: convertDateToUTC(endDate, timeZone),
+        start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
+        end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
         recurring_frequency: customInterval,
         recurring_type: repeatInterval,
         recurring_type_selections: {},

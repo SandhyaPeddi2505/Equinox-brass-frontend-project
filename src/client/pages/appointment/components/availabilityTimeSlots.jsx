@@ -69,10 +69,9 @@ function AvailabilityTimeSlots({
 
   const matchSlot = () => {
     if (get(filteredMultiRecurringPayload[0], "employeeId", null) === selectedSlotEmpID) {
-      if (
-        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start) ===
+      if (selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start ===
           get(filteredMultiRecurringPayload[0].timeSlot, "start", null) &&
-        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end) ===
+        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end ===
           get(filteredMultiRecurringPayload[0].timeSlot, "end", null)
       ) {
         setIsRecurring(true);
