@@ -247,7 +247,6 @@ const CalenderView = ({
   );
 
   const resourceTitleAccessor = (resource) => {
-    console.log(resource);
     // Return a JSX element with the custom resource title component
     return (
       <Box sx={CalendarStyles().resourceHeader}>
@@ -569,7 +568,7 @@ const CalenderView = ({
       .then((resp) => {
         setFilteredResources(resp);
         if (resp?.length) {
-          resp?.forEach((resource) => tempEvents.push(resource));
+          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.practitionerId;
