@@ -353,7 +353,7 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
-        if (resp?.availability) {
+        if (resp) {
           setIsLoading(false);
           dispatch(settRecurringPayload({ state: "Success", data: payload }));
           dispatch(setMultiRecurringPayload({ state: "Success", data: payload }));
