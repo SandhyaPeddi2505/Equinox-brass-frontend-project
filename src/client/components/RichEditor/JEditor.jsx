@@ -12,9 +12,6 @@ const JEditor = ({ value, onChange }) => {
 
   const editorRef = useRef(value);
   const config = {
-    cleanHTML: {
-      fillEmptyParagraph: true
-    },
     readonly: false, // all options from https://xdsoft.net/jodit/doc/,
     placeholder: locales[language].NOTES_ENTER,
     enter: "DIV",
