@@ -68,6 +68,7 @@ const CalenderView = ({
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.practitionerId;
+  const loggedinUserId = navigations?.data?.userId;
   const [myEvents, setMyEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
@@ -926,7 +927,7 @@ const CalenderView = ({
             onClose={handleClose}
             isAppointmentCheckedIn={isAppointmentCheckedIn}
             fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
-            currentUserId={currentUserId}
+            currentUserId={loggedinUserId}
             showMyCalendar={showMyCalendar}
           />
         </Popover>
