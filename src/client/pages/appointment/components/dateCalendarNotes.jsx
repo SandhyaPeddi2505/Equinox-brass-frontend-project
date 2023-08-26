@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Badge from "@mui/material/Badge";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -67,7 +67,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
       setInitialValue(dayjs(appointmentDate));
       setNotesRecord([]);
     }
-    setShowCalender(true)
+    setShowCalender(true);
   }, [appointmentDate]);
 
   useEffect(() => {
@@ -76,7 +76,12 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
     }
   }, [employeeId]);
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     if (employeeId > 0 && appointmentDate) {
       dispatch(
         calanderNotesList({
@@ -163,46 +168,48 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
   }
   return (
     <>
-     {showCalender && <LocalizationProvider dateAdapter={AdapterDayjs}>
-        <DateCalendar
-          defaultValue={initialValue}
-          value={initialValue}
-          onMonthChange={handleMonthChange}
-          renderLoading={() => <DayCalendarSkeleton />}
-          sx={{
-            width: "276px",
-            maxHeight: "322px",
+      {showCalender && (
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+          <DateCalendar
+            defaultValue={initialValue}
+            value={initialValue}
+            onMonthChange={handleMonthChange}
+            renderLoading={() => <DayCalendarSkeleton />}
+            sx={{
+              width: "276px",
+              maxHeight: "322px",
 
-            ".MuiPickersDay-root": {
-              "&.Mui-selected": {
-                border: "1px solid #737485",
-                backgroundColor: "transparent",
-                color: "rgba(0, 0, 0, 0.87)"
-              },
-              "&:not(.Mui-selected)": {
-                borderColor: "#737485"
-              },
-              "&:focus.Mui-selected": {
-                backgroundColor: "transparent"
-              },
-              "&:hover": {
-                border: "1px solid #737485"
+              ".MuiPickersDay-root": {
+                "&.Mui-selected": {
+                  border: "1px solid #737485",
+                  backgroundColor: "transparent",
+                  color: "rgba(0, 0, 0, 0.87)"
+                },
+                "&:not(.Mui-selected)": {
+                  borderColor: "#737485"
+                },
+                "&:focus.Mui-selected": {
+                  backgroundColor: "transparent"
+                },
+                "&:hover": {
+                  border: "1px solid #737485"
+                }
               }
-            }
-          }}
-          slots={{
-            day: ServerDay
-          }}
-          slotProps={{
-            day: {
-              highlightedDays
-            }
-          }}
-          onChange={(newValue) => handleDateClick(newValue)}
-          disablePast={true}
-          shouldDisableDate={shouldDisableDate}
-        />
-      </LocalizationProvider>}
+            }}
+            slots={{
+              day: ServerDay
+            }}
+            slotProps={{
+              day: {
+                highlightedDays
+              }
+            }}
+            onChange={(newValue) => handleDateClick(newValue)}
+            disablePast={true}
+            shouldDisableDate={shouldDisableDate}
+          />
+        </LocalizationProvider>
+      )}
       {(availableTimeSlot?.length || note) && (
         <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
           <Box sx={{ display: "flex" }}>

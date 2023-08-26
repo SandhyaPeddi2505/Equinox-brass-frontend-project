@@ -224,6 +224,7 @@ const AppointmentDetails = () => {
         open={appointmentSuccess}
         appointmentDate={selectedEvent?.date}
         onClose={() => setAppointmentSuccess(false)}
+        showMyCalendar={showMyCalendar}
       />
       <Grid container spacing={4}>
         <Grid item lg={8} md={8}>

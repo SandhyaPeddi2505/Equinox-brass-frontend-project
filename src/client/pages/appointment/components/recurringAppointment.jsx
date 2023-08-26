@@ -369,14 +369,14 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
         } else {
           dispatch(setEventRecurringState({ state: true, data: false }));
           if (!isEmpty(resp?.messages)) {
-            setErrorString(_get(_first(resp?.messages), "errorMessage", null));
+            setErrorString(_get(_first(resp?.messages), "friendlyMessage", null));
           }
           setIsLoading(false);
         }
       })
       .catch((err) => {
         setIsLoading(false);
-        dispatch(setEventRecurringState({ state: true, data: false }));
+        dispatch(setEventRecurringState({ state: true, data: true }));
         setErrorString(err?.message);
         setDaysCheckBoxesData([...daysCheckBoxesData]);
       });
