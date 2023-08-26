@@ -14,9 +14,9 @@ import {
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { getGroupIconURL, getSpecificPractioners, getFullServiceName } from "@utils/appointment";
+import { getGroupIconURL, getFullServiceName } from "@utils/appointment";
 import { Controller } from "react-hook-form";
-import { PRACTITIONER_TYPES, ANY_PRACTITIONER_IDS } from "@config/app-config";
+import { PRACTITIONER_TYPES, PREFERENCES } from "@config/app-config";
 import { first as _first, isEmpty } from "lodash";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import Backdrop from "@components/loader";
@@ -69,17 +69,18 @@ function PractitionerGroupTabs({
           if (service.id === serviceId) {
             const practitioner =
               defaultData || (practitionerData && findPractitionerById(practitionerData, parseInt(pId)));
+            let preference = null;
+            if (pId !== "" && pId > 0 && practitioner) {
+              preference = { type: PREFERENCES.PRACTITIONER, value: practitioner?.id };
+            } else if (pId < 0 && !any) {
+              preference = { type: PREFERENCES.GENDER, value: PREFERENCES[practitioner?.trainerPref] };
+            }
             return {
               ...service,
               any,
               trainerPref: (pId || any) && practitioner?.trainerPref,
               practitioner: pId !== "" && practitioner,
-              selectedAnyIds: pId < 0 && !any && getSpecificPractioners(practitionerData, [{ id: pId }]),
-              unSelectedIds:
-                (pId < 0 && []) ||
-                practitionerData.filter((e) => {
-                  return pId != e.id;
-                })
+              preference
             };
           }
           return service;
@@ -94,7 +95,7 @@ function PractitionerGroupTabs({
     setPractitionerDetails(updatedServiceSelectionGrouped);
   };
 
-  //to preselect practitioner for appointment from calender
+  // to preselect practitioner for appointment from calender
   const isFirstRun = useRef(true);
   useEffect(() => {
     if (isFirstRun.current) {
@@ -204,9 +205,7 @@ function PractitionerGroupTabs({
       ""
     );
   };
-  return isLoading ? (
-    <Backdrop open={isLoading} />
-  ) : (
+  return (
     <>
       <Box sx={AppointmentStyles().practitionerTabsBox}>
         <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>
@@ -275,79 +274,84 @@ function PractitionerGroupTabs({
           </Tabs>
         </Box>
       </Box>
-
-      <>
-        {isEmpty(practitionerValues.male) &&
-        isEmpty(practitionerValues.female) &&
-        isEmpty(practitionerValues.nonBinary) ? (
-          locales[language].NO_PRACTITIONER
-        ) : (
-          <>
-            {serviceSelectionGrouped.map((group) => {
-              if (group.services) {
-                return group.services.map((service) => {
-                  if (service.id === serviceId) {
-                    return (
-                      <React.Fragment key={service.id}>
-                        <FormGroup sx={AppointmentStyles().radioGroups}>
-                          <FormControlLabel
-                            sx={AppointmentStyles().anyPractitioner}
-                            control={<Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
-                            value=""
-                            label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
-                            checked={anyPractitioner.includes(serviceId)}
-                            onChange={(e) => {
-                              if (e.target.checked) {
-                                setAnyPractitioner((prev) => [...prev, service.id]);
-                                updatePractitionerId(serviceId, true, e.target.value);
-                              } else {
-                                const updateArr = anyPractitioner.filter((item) => item !== serviceId);
-                                setSelectedSlots((prev) =>
-                                  prev?.length ? prev.filter((e) => e.serviceId !== serviceId) : []
-                                );
-                                setAnyPractitioner(updateArr);
-                                updatePractitionerId(serviceId, false, e.target.value);
+      {isLoading ? (
+        <Backdrop open={isLoading} />
+      ) : (
+        <>
+          {isEmpty(practitionerValues.male) &&
+          isEmpty(practitionerValues.female) &&
+          isEmpty(practitionerValues.nonBinary) ? (
+            locales[language].NO_PRACTITIONER
+          ) : (
+            <>
+              {serviceSelectionGrouped.map((group) => {
+                if (group.services) {
+                  return group.services.map((service) => {
+                    if (service.id === serviceId) {
+                      return (
+                        <React.Fragment key={service.id}>
+                          <FormGroup sx={AppointmentStyles().radioGroups}>
+                            <FormControlLabel
+                              sx={AppointmentStyles().anyPractitioner}
+                              control={
+                                <Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />
                               }
+                              value=""
+                              label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
+                              checked={anyPractitioner.includes(serviceId)}
+                              onChange={(e) => {
+                                if (e.target.checked) {
+                                  setAnyPractitioner((prev) => [...prev, service.id]);
+                                  updatePractitionerId(serviceId, true, e.target.value);
+                                } else {
+                                  const updateArr = anyPractitioner.filter((item) => item !== serviceId);
+                                  setSelectedSlots((prev) =>
+                                    prev?.length ? prev.filter((e) => e.serviceId !== serviceId) : []
+                                  );
+                                  setAnyPractitioner(updateArr);
+                                  updatePractitionerId(serviceId, false, e.target.value);
+                                }
 
-                              setSelectedGender("");
-                            }}
-                          />
-                        </FormGroup>
-                      </React.Fragment>
+                                setSelectedGender("");
+                              }}
+                            />
+                          </FormGroup>
+                        </React.Fragment>
+                      );
+                    }
+                    return null;
+                  });
+                }
+                return null;
+              })}
+
+              <>
+                {serviceSelectionGrouped?.map((item) => {
+                  if (item.serviceGroupId === selectedGroupId) {
+                    return (
+                      <Controller
+                        key={item.serviceGroupId}
+                        control={control}
+                        name={item.serviceGroupName}
+                        render={({ field }) => (
+                          <Box sx={{ display: "flex" }}>
+                            {Object.values(practitionerValues).length &&
+                              getRadioOptions(practitionerValues.male, PRACTITIONER_TYPES.MALE_LABEL, field)}
+                            {Object.values(practitionerValues).length &&
+                              getRadioOptions(practitionerValues.female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
+                            {Object.values(practitionerValues).length &&
+                              getRadioOptions(practitionerValues.nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
+                          </Box>
+                        )}
+                      />
                     );
                   }
-                  return null;
-                });
-              }
-              return null;
-            })}
-
-            <>
-              {serviceSelectionGrouped?.map((item) => {
-                if (item.serviceGroupId === selectedGroupId) {
-                  return (
-                    <Controller
-                      key={item.serviceGroupId}
-                      control={control}
-                      name={item.serviceGroupName}
-                      render={({ field }) => (
-                        <Box sx={{ display: "flex" }}>
-                          {Object.values(practitionerValues).length &&
-                            getRadioOptions(practitionerValues.male, PRACTITIONER_TYPES.MALE_LABEL, field)}
-                          {Object.values(practitionerValues).length &&
-                            getRadioOptions(practitionerValues.female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
-                          {Object.values(practitionerValues).length &&
-                            getRadioOptions(practitionerValues.nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
-                        </Box>
-                      )}
-                    />
-                  );
-                }
-              })}
+                })}
+              </>
             </>
-          </>
-        )}
-      </>
+          )}
+        </>
+      )}
     </>
   );
 }
