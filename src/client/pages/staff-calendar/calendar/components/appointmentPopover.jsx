@@ -153,13 +153,6 @@ export default function AppointmentPopover({
           })
         );
       });
-
-    for (const timeSlotsData of timeRange) {
-      if (timeSlotsData.title === timeSlot) {
-        // matchedTimeSlot = timeSlotsData;
-        break;
-      }
-    }
   }, []);
 
   const handleCheckIn = () => {
