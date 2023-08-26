@@ -1,46 +1,46 @@
-import React, { useState, useEffect, useRef } from "react";
-
 import {
-  Box,
-  Grid,
-  Typography,
-  Button,
-  IconButton,
-  Divider,
-  TextField,
   Autocomplete,
-  InputAdornment,
+  Box,
+  Button,
+  CircularProgress,
   Dialog,
-  CircularProgress
+  Divider,
+  Grid,
+  IconButton,
+  InputAdornment,
+  TextField,
+  Typography
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
-import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
-import popoverBgImage from "@assets/images/appointment-details-popup.png";
-import { locales } from "@translations";
-import { DATE_CONFIG } from "@config/app-config";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import {
-  getTimeSlots,
-  getInitials,
-  getFullName,
-  convertTime12to24,
-  getFullServiceName,
-  getOtherAppointment
-} from "@utils/appointment";
-import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
-import moment from "moment";
-import CalendarStyles from "../calendarStyleConstants";
-import { getAvailableSlots, updateCheckIn, updateEvent, cancelEvent } from "@redux/slices/universalCalendar.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { getCachedUser } from "@config/msal-auth";
-import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
-import { first as _first } from "lodash";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import React, { useEffect, useRef, useState } from "react";
+import { cancelEvent, getAvailableSlots, updateCheckIn, updateEvent } from "@redux/slices/universalCalendar.slice";
+import {
+  convertTime12to24,
+  getFullName,
+  getFullServiceName,
+  getInitials,
+  getOtherAppointment,
+  getTimeSlots
+} from "@utils/appointment";
+import { useDispatch, useSelector } from "react-redux";
+
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
+import CalendarStyles from "../calendarStyleConstants";
+import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
+import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
+import CloseIcon from "@mui/icons-material/Close";
+import { DATE_CONFIG } from "@config/app-config";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { first as _first } from "lodash";
 import { decryptData } from "@utils/common";
+import { getCachedUser } from "@config/msal-auth";
+import { locales } from "@translations";
+import moment from "moment";
+import popoverBgImage from "@assets/images/appointment-details-popup.png";
+import { showSnackBar } from "@redux/slices/global";
+import { useNavigate } from "react-router-dom";
+import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 
 export default function AppointmentPopover({
   selectedEvent,
@@ -61,11 +61,76 @@ export default function AppointmentPopover({
   const [isDateChanged, setIsDateChanged] = useState(false);
   const [openWarningDialog, setOpenWarningDialog] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [timeSlot, setTimeSlot] = useState(
-    `${moment(new Date(selectedEvent?.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
-      new Date(selectedEvent?.end)
-    ).format(DATE_CONFIG.TIME_FORMAT)}`
-  );
+  const timeRange = [
+    { title: "9:00 AM" },
+    { title: "9:15 AM" },
+    { title: "9:30 AM" },
+    { title: "9:45 AM" },
+    { title: "10:00 AM" },
+    { title: "10:15 AM" },
+    { title: "10:30 AM" },
+    { title: "10:45 AM" },
+    { title: "11:00 AM" },
+    { title: "11:15 AM" },
+    { title: "11:30 AM" },
+    { title: "11:45 AM" },
+    { title: "12:00 PM" },
+    { title: "12:15 PM" },
+    { title: "12:30 PM" },
+    { title: "12:45 PM" },
+    { title: "01:00 PM" },
+    { title: "01:15 PM" },
+    { title: "01:30 PM" },
+    { title: "01:45 PM" },
+    { title: "02:00 PM" },
+    { title: "02:15 PM" },
+    { title: "02:30 PM" },
+    { title: "02:45 PM" },
+    { title: "03:00 PM" },
+    { title: "03:15 PM" },
+    { title: "03:30 PM" },
+    { title: "03:45 PM" },
+    { title: "04:00 PM" },
+    { title: "04:15 PM" },
+    { title: "04:30 PM" },
+    { title: "04:45 PM" },
+    { title: "05:00 PM" },
+    { title: "05:15 PM" },
+    { title: "05:30 PM" },
+    { title: "05:45 PM" },
+    { title: "06:00 PM" },
+    { title: "06:15 PM" },
+    { title: "06:30 PM" },
+    { title: "06:45 PM" },
+    { title: "07:00 PM" },
+    { title: "07:15 PM" },
+    { title: "07:30 PM" },
+    { title: "07:45 PM" },
+    { title: "08:00 PM" },
+    { title: "08:15 PM" },
+    { title: "08:30 PM" },
+    { title: "08:45 PM" },
+    { title: "09:00 PM" }
+  ];
+  const formatDate = (date) => {
+    const options = { month: "2-digit", day: "2-digit", year: "numeric" };
+    return date.toLocaleDateString(undefined, options);
+  };
+  const getAvailableDateSlotsData = (startDate) => {
+    const options = [];
+    const numberOfDays = 15;
+    const currentDate = new Date(startDate);
+
+    for (let i = 0; i < numberOfDays; i++) {
+      const nextDate = new Date(currentDate);
+      nextDate.setDate(currentDate.getDate() + i);
+      options.push(formatDate(nextDate)); // Format the date as a string
+    }
+
+    return options;
+  };
+
+  const [timeSlot, setTimeSlot] = useState(`${moment(new Date(selectedEvent?.start)).format("hh:mm A")}`);
   const isSkip = useRef(true);
   useEffect(() => {
     if (isSkip.current) {
@@ -191,6 +256,7 @@ export default function AppointmentPopover({
     });
     return [...new Set(dateSlots)];
   };
+  const dateOptions = getAvailableDateSlotsData(selectedDate);
 
   const getTimeSlotsByDate = (date) => {
     const timeSlots = availableSlots?.find((x) => {
@@ -325,7 +391,7 @@ export default function AppointmentPopover({
                   <Autocomplete
                     freeSolo
                     disabled={selectedEvent.otherAppointmentTypeId !== 0}
-                    options={getAvailableDateSlots(availableSlots)}
+                    options={dateOptions}
                     sx={{}}
                     value={selectedDate}
                     onChange={(event, value) => {
@@ -367,13 +433,13 @@ export default function AppointmentPopover({
                   <Autocomplete
                     freeSolo
                     disabled={selectedEvent.otherAppointmentTypeId !== 0}
-                    options={getTimeSlotsByDate(selectedDate)}
+                    options={timeRange.map((option) => option.title)}
                     sx={CalendarStyles().autoCompleteTextFeild}
                     value={timeSlot}
                     renderInput={(params) => (
                       <TextField
                         {...params}
-                        label={locales[language].TIME_SLOTS}
+                        label={locales[language].START_TIME}
                         variant="outlined"
                         disabled={selectedEvent.otherAppointmentTypeId !== 0}
                         sx={CalendarStyles().autoCompleteText}
