@@ -1,46 +1,46 @@
-import React, { useState, useEffect, useRef } from "react";
-
 import {
-  Box,
-  Grid,
-  Typography,
-  Button,
-  IconButton,
-  Divider,
-  TextField,
   Autocomplete,
-  InputAdornment,
+  Box,
+  Button,
+  CircularProgress,
   Dialog,
-  CircularProgress
+  Divider,
+  Grid,
+  IconButton,
+  InputAdornment,
+  TextField,
+  Typography
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
-import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
-import popoverBgImage from "@assets/images/appointment-details-popup.png";
-import { locales } from "@translations";
-import { DATE_CONFIG } from "@config/app-config";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import {
-  getTimeSlots,
-  getInitials,
-  getFullName,
-  convertTime12to24,
-  getFullServiceName,
-  getOtherAppointment
-} from "@utils/appointment";
-import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
-import moment from "moment";
-import CalendarStyles from "../calendarStyleConstants";
-import { getAvailableSlots, updateCheckIn, updateEvent, cancelEvent } from "@redux/slices/universalCalendar.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { getCachedUser } from "@config/msal-auth";
-import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
-import { first as _first } from "lodash";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import React, { useEffect, useRef, useState } from "react";
+import { cancelEvent, getAvailableSlots, updateCheckIn, updateEvent } from "@redux/slices/universalCalendar.slice";
+import {
+  convertTime12to24,
+  getFullName,
+  getFullServiceName,
+  getInitials,
+  getOtherAppointment,
+  getTimeSlots
+} from "@utils/appointment";
+import { useDispatch, useSelector } from "react-redux";
+
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
+import CalendarStyles from "../calendarStyleConstants";
+import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
+import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
+import CloseIcon from "@mui/icons-material/Close";
+import { DATE_CONFIG } from "@config/app-config";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { first as _first } from "lodash";
 import { decryptData } from "@utils/common";
+import { getCachedUser } from "@config/msal-auth";
+import { locales } from "@translations";
+import moment from "moment";
+import popoverBgImage from "@assets/images/appointment-details-popup.png";
+import { showSnackBar } from "@redux/slices/global";
+import { useNavigate } from "react-router-dom";
+import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 
 export default function AppointmentPopover({
   selectedEvent,
@@ -156,7 +156,7 @@ export default function AppointmentPopover({
 
     for (const timeSlotsData of timeRange) {
       if (timeSlotsData.title === timeSlot) {
-        matchedTimeSlot = timeSlotsData;
+        // matchedTimeSlot = timeSlotsData;
         break;
       }
     }
