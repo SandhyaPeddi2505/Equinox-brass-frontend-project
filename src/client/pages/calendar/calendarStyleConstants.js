@@ -599,7 +599,7 @@ const CalendarStyles = () => {
   const rightScrollButton = {
     "&:hover": { backgroundColor: "transparent" },
     position: "absolute",
-    right: "0px",
+    right: "-12px",
     top: "14px",
     minWidth: "12px",
     paddingLeft: "0",
