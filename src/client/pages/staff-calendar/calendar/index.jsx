@@ -930,6 +930,7 @@ const CalenderView = ({
             fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
             currentUserId={loggedinUserId}
             showMyCalendar={showMyCalendar}
+            locationId={selectedLocation?.locationId}
           />
         </Popover>
         <Popover
