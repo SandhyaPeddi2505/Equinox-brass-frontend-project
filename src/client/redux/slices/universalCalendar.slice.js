@@ -311,7 +311,7 @@ export const updateMarkAsPaid = createAsyncThunk("updateMarkAsPaid", (data) => {
   });
 });
 export const updateEvent = createAsyncThunk("updateEvent", (data) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.updateEvent(), method: "PUT", data }).then((response) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.updateEvent(data.appointmentId), method: "PUT", data }).then((response) => {
     return response;
   });
 });

@@ -191,7 +191,7 @@ export default function profile() {
           <Divider></Divider>
           <EngagementInfo engagementData={engagementData} />
           <Divider></Divider>
-          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} detailsData={detailsData} />
         </>
       ) : (
         <form onSubmit={handleSubmit(onSubmit, onError)}>
@@ -470,7 +470,7 @@ export default function profile() {
           <Divider></Divider>
           <EngagementInfo engagementData={engagementData} />
           <Divider></Divider>
-          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} detailsData={detailsData}/>
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
               disabled={isLoading}

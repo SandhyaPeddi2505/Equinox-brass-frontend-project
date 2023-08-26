@@ -559,6 +559,24 @@ module.exports = {
         KEY: "referrer",
         VALUE: "/appointment"
       }
+    },
+    CLIENT_ADD_CARD: {
+      CONFIRM_MSG: {
+        KEY: "AddCardConfirmMessage",
+        VALUE: ""
+      },
+      SOURCE: {
+        KEY: "source",
+        VALUE: "spaApp"
+      },
+      PRODUCT_TOKEN: {
+        KEY: "productToken",
+        VALUE: ""
+      },
+      REFERRER: {
+        KEY: "referrer",
+        VALUE: "/client/details/"
+      }
     }
   },
   STATUS_CHECKS: {
