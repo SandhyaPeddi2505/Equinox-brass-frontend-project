@@ -1,27 +1,28 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
 import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import { convertDateToUTC } from "@utils/date";
+import {
+  createAppointment,
+  resetMultiRecurringPayload,
+  updateAppointment,
+  zeroDollarTransaction
+} from "@redux/slices/appointmentSlice";
+import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
+
 import AppointmentStyles from "../AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
+import Notes from "../components/notes";
 import PaymentDetails from "./paymentDetails";
-import {
-  createAppointment,
-  updateAppointment,
-  resetMultiRecurringPayload,
-  zeroDollarTransaction
-} from "@redux/slices/appointmentSlice";
-import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
+import { first as _first } from "lodash";
+import { convertDateToUTC } from "@utils/date";
+import { encryptData } from "@utils/common";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { encryptData } from "@utils/common";
-import Notes from "../components/notes";
-import { first as _first } from "lodash";
 
 const BookingSummaryDialog = ({
   open,
@@ -473,7 +474,11 @@ const BookingSummaryDialog = ({
                   {locales[language].BACK}
                 </Button>
                 {serviceSelection?.length > 0 && (
-                  <Button disabled={!isCardAdded} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
+                  <Button 
+                    // disabled={!isCardAdded} 
+                    sx={AppointmentStyles().summarySelectButton} 
+                    onClick={handleSubmit}
+                  >
                     {" "}
                     {isUpdateAppointment ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                   </Button>
