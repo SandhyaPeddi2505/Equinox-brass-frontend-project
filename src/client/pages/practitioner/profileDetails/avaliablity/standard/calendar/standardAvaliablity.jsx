@@ -195,7 +195,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
     setEndTime(getMilitaryTime(end));
     setSlotDate(getDateTime(start, false));
     setLocationName(title);
-    setIsPopOver(e.target);
+    if (selectedLocationId === event.locationId) setIsPopOver(e.target);
   };
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
