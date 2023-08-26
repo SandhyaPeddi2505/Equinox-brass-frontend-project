@@ -487,5 +487,6 @@
   "WEEK": "Semaine",
   "FUTURE_SESSION": "Toutes les sessions futures",
   "THIS_SESSION": "Cette session",
-  "CANCELLATION_SUCCESSFUL": "Rendez-vous annulé avec succès"
+  "CANCELLATION_SUCCESSFUL": "Rendez-vous annulé avec succès",
+  "APPROVED": "Approuvée"
 }

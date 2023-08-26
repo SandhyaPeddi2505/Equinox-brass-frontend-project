@@ -423,6 +423,7 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     textAlign: "center",
+    cursor: "pointer",
     color: (theme) => theme.palette.secondary.grey
   };
   const notesSummaryPaper = {
