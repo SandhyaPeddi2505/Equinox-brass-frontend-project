@@ -14,12 +14,12 @@ import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
 import moment from "moment";
-import { popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 import { get, isEmpty } from "lodash";
 import { isTimeGreaterThanOrEqual, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
+import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -76,7 +76,8 @@ function AvailabilityTimeSlots({
         dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
       }
     } else {
-      setIsRecurring(true);
+      setIsRecurring(false);
+      dispatch(setEventRecurringState({ state: true, data: false }));
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
     }
   };
@@ -238,6 +239,7 @@ function AvailabilityTimeSlots({
 
   function handleSlotSelection(timeSlot, clickValue) {
     setTimeslotClicked(!clickValue);
+    dispatch(setEventRecurringState({ state: true, data: false }));
     setIsRecurring(false);
     let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
     if (!isSlotSelected(timeSlot, modifiedSlots)) {
