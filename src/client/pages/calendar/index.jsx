@@ -89,8 +89,8 @@ const CalenderView = ({
       date: moment(dates).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       locationId: selectedSPALocation?.locationId
     };
+    console.log("main calendar")
     dispatch(getResourcesListV2(params))
-      console.log("main calendar")
       .unwrap()
       .then((resp) => {
         if (resp?.result?.length) {
@@ -110,7 +110,8 @@ const CalenderView = ({
                 startTime: resource.startTime,
                 endTime: resource.endTime,
                 eventInstanceId: resource.eventInstanceId,
-                isRecurring: resource.isRecurring
+                isRecurring: resource.isRecurring,
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
               };
               tempEvents.push(client);
             });
@@ -354,8 +355,7 @@ const CalenderView = ({
                       getOtherAppointment(event.otherAppointmentTypeId)
                     )}
               </Typography>
-              {/* {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? ( */}
-              {event?.trainerPref || event?.otherAppointmentTypeId === 0 ? (
+              {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
                   {event?.trainerPref}
                 </Typography>
@@ -364,17 +364,16 @@ const CalenderView = ({
               )}
             </Box>
 
-            {/* {event?.otherAppointmentTypeId === 0 && ( */}
-            {event?.otherAppointmentTypeId === null && (
-              <>
-                <Typography component="span" sx={CalendarStyles().clientTypeText}>
-                  {event?.clientType}
-                </Typography>
-                <Typography sx={CalendarStyles().eventServiceText}>
-                  {getEventServicesFormatted(event?.services, language, event?.services[0]?.parentServiceName)} {/* */}
-                </Typography>
-                <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
-              </>
+            {event?.otherAppointmentTypeId === 0 && (
+               <>
+               <Typography component="span" sx={CalendarStyles().clientTypeText}>
+                 {event?.clientType}
+               </Typography>
+               <Typography sx={CalendarStyles().eventServiceText}>
+                 {getEventServicesFormatted(event?.services, language, event?.services[0]?.parentServiceName)}
+               </Typography>
+               <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
+             </>
             )}
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
