@@ -49,7 +49,6 @@ const GroupwiseCheckbox = ({
       ...group,
       services: group.services.filter((service) => !alterSelectedTabIds.includes(service.serviceId))
     }));
-    console.log("🖖 ~ file: groupwiseCheckbox.jsx:53 ~ filterServices ~ filteredServices:", filteredServices);
     return filteredServices;
   };
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(filterServices());
@@ -218,7 +217,6 @@ const GroupwiseCheckbox = ({
   }, []);
 
   useEffect(() => {
-    console.log("🖖 ~ file: groupwiseCheckbox.jsx:73 ~ setCheckBoxDataList:", showGroupServices, checkBoxDataList);
   }, [checkBoxDataList, showGroupServices]);
 
   const renderGroupwisecheckbox = () => {
@@ -271,7 +269,7 @@ const GroupwiseCheckbox = ({
             masterServicesName
           }) => {
             if (showGroupServices.includes(`S${serviceId}`)) {
-              const addOnsSubGrpServs = services?.length && _filter(services, { eventServiceType: "ADDON" });
+              const addOnsSubGrpServs = services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
               const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
 
               if (isServiceGroup && !masterServicesName) {
@@ -280,7 +278,6 @@ const GroupwiseCheckbox = ({
 
                   return (
                     <TreeItem
-                      pak="group main"
                       className="treeGroup"
                       key={serviceId}
                       nodeId={serviceId}
@@ -291,7 +288,6 @@ const GroupwiseCheckbox = ({
                         <TreeItem
                           key={serviceId}
                           nodeId={serviceId}
-                          pak="group single"
                           label={
                             <FormControlLabel
                               sx={{ checkBoxLabel }}
@@ -313,7 +309,6 @@ const GroupwiseCheckbox = ({
                         className="treeSubGroup"
                           key={serviceId}
                           nodeId={serviceId}
-                          pak="group single"
                           label={displayName}
                           sx={{ "&.treeSubGroup > .MuiTreeItem-content": { padding: "10px 8px" } }}
                         >
@@ -321,7 +316,6 @@ const GroupwiseCheckbox = ({
                             <TreeItem
                               key={serviceId}
                               nodeId={serviceId}
-                              pak="group single"
                               label={
                                 <FormControlLabel
                                   sx={{ checkBoxLabel }}
@@ -342,12 +336,11 @@ const GroupwiseCheckbox = ({
                     </TreeItem>
                   );
                 }
-              } else if (!masterServicesName && eventServiceType === "ADDON") {
+              } else if (!masterServicesName && eventServiceType === SERVICE_TYPES.ADDONS) {
                 return (
                   <TreeItem
                     key={serviceId}
                     nodeId={serviceId}
-                    pak="single"
                     sx={{ "& .MuiTreeItem-iconContainer": { display: "none !important" } }}
                     label={
                       <FormControlLabel
@@ -377,7 +370,7 @@ const GroupwiseCheckbox = ({
     showServiceGroup.current = false;
     services?.map(({ serviceId, isServiceGroup, services, masterServicesName }) => {
       if (showGroupServices.includes(`S${serviceId}`)) {
-        const addOnsSubGrpServs = services?.length && _filter(services, { eventServiceType: "ADDON" });
+        const addOnsSubGrpServs = services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
         const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
 
         if (isServiceGroup && !masterServicesName) {
