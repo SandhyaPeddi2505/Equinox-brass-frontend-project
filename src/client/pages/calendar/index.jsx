@@ -86,36 +86,46 @@ const CalenderView = ({
     const tempEvents = [];
     const dates = date || defaultDate;
     const params = {
-      date: convertDateToUTC(dates),
+      date: moment(dates).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       locationId: selectedSPALocation?.locationId
     };
-    console.log("main calendar")
     dispatch(getResourcesListV2(params))
+      console.log("main calendar")
       .unwrap()
       .then((resp) => {
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           setScrollToLeft(0);
           const reso = [];
+          const instAndClientIdMapping = {};
           resp?.result?.forEach((resource) => {
             reso.push({
-              ...resource.employees,
+              ...resource.employees[0],
               count: resource?.clients?.length,
-              fName: resource?.employees?.firstName.toLowerCase(),
-              lName: resource?.employees?.lastName.toLowerCase()
+              fName: resource?.employees[0]?.firstName.toLowerCase(),
+              lName: resource?.employees[0]?.lastName.toLowerCase()
             });
-            tempEvents.push(resource?.clients);
+            resource?.clients?.map((client) => {
+              instAndClientIdMapping[client.eventInstanceClientId] = {
+                startTime: resource.startTime,
+                endTime: resource.endTime,
+                eventInstanceId: resource.eventInstanceId,
+                isRecurring: resource.isRecurring
+              };
+              tempEvents.push(client);
+            });
           });
-          setResourceMap(reso);
           if (tempEvents?.length > 0) {
             // console.log(tempEvents, "tempEvents");
             tempEvents?.flat().forEach((event) => {
               // console.log(event, "events +++++++++++++++");
               event.resourceId = event?.employeeId;
               delete event?.employeeId;
-              event.start = new Date(event?.timeSlot?.startTime);
-              event.end = new Date(event?.timeSlot?.endTime);
+              event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
+              event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
+              event.isRecurring = instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
             });
+            setResourceMap(reso);
             setPractitionerEvents(flatten(tempEvents));
           }
         }
@@ -344,7 +354,8 @@ const CalenderView = ({
                       getOtherAppointment(event.otherAppointmentTypeId)
                     )}
               </Typography>
-              {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
+              {/* {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? ( */}
+              {event?.trainerPref || event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
                   {event?.trainerPref}
                 </Typography>
@@ -353,13 +364,14 @@ const CalenderView = ({
               )}
             </Box>
 
-            {event?.otherAppointmentTypeId === 0 && (
+            {/* {event?.otherAppointmentTypeId === 0 && ( */}
+            {event?.otherAppointmentTypeId === null && (
               <>
                 <Typography component="span" sx={CalendarStyles().clientTypeText}>
                   {event?.clientType}
                 </Typography>
                 <Typography sx={CalendarStyles().eventServiceText}>
-                  {getEventServicesFormatted(event?.services, language, event?.parentServiceName)}
+                  {getEventServicesFormatted(event?.services, language, event?.services[0]?.parentServiceName)} {/* */}
                 </Typography>
                 <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
               </>
@@ -469,22 +481,32 @@ const CalenderView = ({
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           const reso = [];
+          const instAndClientIdMapping = {};
           resp?.result?.forEach((resource) => {
             reso.push({
               ...resource.employees,
               count: resource?.clients?.length,
-              fName: resource?.employees?.firstName.toLowerCase(),
-              lName: resource?.employees?.lastName.toLowerCase()
+              fName: resource?.employees[0]?.firstName.toLowerCase(),
+              lName: resource?.employees[0]?.lastName.toLowerCase()
             });
-            tempEvents.push(resource?.clients);
+            resource?.clients?.map((client) => {
+              instAndClientIdMapping[client.eventInstanceClientId] = {
+                startTime: resource.startTime,
+                endTime: resource.endTime,
+                eventInstanceId: resource.eventInstanceId,
+                isRecurring: resource.isRecurring
+              };
+              tempEvents.push(client);
+            });
           });
           setFilteredResources(reso);
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.employeeId;
               delete event?.employeeId;
-              event.start = new Date(event?.timeSlot?.startTime);
-              event.end = new Date(event?.timeSlot?.endTime);
+              event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
+              event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
+              event.isRecurring = instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
             });
           }
         } else {

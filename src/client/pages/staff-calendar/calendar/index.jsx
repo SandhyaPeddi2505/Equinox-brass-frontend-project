@@ -113,10 +113,11 @@ const CalenderView = ({
     const tempEvents = [];
     const dates = date || defaultDate;
     const params = {
-      date: convertDateToUTC(dates),
-      // employeeId: currentUserId,
+      date: moment(dates).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      employeeId: currentUserId,
       locationId: selectedLocation?.locationId
     };
+    console.log("staff calendar")
     dispatch(getResourcesListV2(params))
       .unwrap()
       .then((resp) => {
@@ -126,31 +127,32 @@ const CalenderView = ({
           const reso = [];
           const instAndClientIdMapping = {};
           resp?.result?.forEach((resource) => {
-            console.log(resource, "api data staff");
+            // console.log(resource, "api data staff");
             reso.push({
               ...resource.employees[0],
               count: resource?.clients?.length,
               fName: resource?.employees[0]?.firstName.toLowerCase(),
-              lName: resource?.employees[0]?.lastName.toLowerCase(),
+              lName: resource?.employees[0]?.lastName.toLowerCase()
             });
             resource?.clients?.map((client) => {
               instAndClientIdMapping[client.eventInstanceClientId] = {
-                "startTime": resource.startTime,
-                "endTime": resource.endTime,
-                "eventInstanceId": resource.eventInstanceId,
-                "isRecurring": resource.isRecurring
-              }
-            })
-            
-            tempEvents.push(resource?.clients);
+                startTime: resource.startTime,
+                endTime: resource.endTime,
+                eventInstanceId: resource.eventInstanceId,
+                isRecurring: resource.isRecurring
+              };
+              tempEvents.push(client);
+            });
+
           });
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
+              // console.log(event, "event staff");
               event.resourceId = event?.employeeId;
               delete event?.employeeId;
               event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
               event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
-              event.isRecurring = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring);
+              event.isRecurring =instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
             });
           }
           setResourceMap(reso);
@@ -189,7 +191,8 @@ const CalenderView = ({
     const tempEvents = [];
     // dispatch(getWeeklyEventsList(data))
     console.log("staff calendar");
-    dispatch(getResourcesListV2())
+  
+    dispatch(getResourcesListV2(data))
       .then((resp) => {
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
@@ -335,15 +338,18 @@ const CalenderView = ({
           <Box
             component="div"
             sx={
-              event?.isPaid && event?.otherAppointmentTypeId === 0
+              // event?.isPaid && event?.otherAppointmentTypeId === 0
+              event?.isPaid || event?.otherAppointmentTypeId === 0
                 ? CalendarStyles().paidClientDetailsBox
                 : CalendarStyles().clientDetailsBox
             }
           >
-            {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
+            {/* {event?.isPaid && event?.otherAppointmentTypeId === 0 && ( */}
+            {event?.isPaid || event?.otherAppointmentTypeId === 0 && (
               <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
             )}
-            {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
+            {/* {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? ( */}
+            {event?.isFirstAppointment || event?.otherAppointmentTypeId === 0 ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
               </Box>
@@ -369,7 +375,8 @@ const CalenderView = ({
                       getOtherAppointment(event.otherAppointmentTypeId)
                     )}
               </Typography>
-              {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
+              {/* {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? ( */}
+              {event?.trainerPref || event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
                   {event?.trainerPref}
                 </Typography>
@@ -378,13 +385,14 @@ const CalenderView = ({
               )}
             </Box>
 
-            {event?.otherAppointmentTypeId === 0 && (
+            {/* {event?.otherAppointmentTypeId === 0 && ( */}
+            {event?.otherAppointmentTypeId === null && (
               <>
                 <Typography component="span" sx={CalendarStyles().clientTypeText}>
                   {event?.clientType}
                 </Typography>
                 <Typography sx={CalendarStyles().eventServiceText}>
-                  {getEventServicesFormatted(event?.services, language, event?.parentServiceName)}
+                  {getEventServicesFormatted(event?.services, language, event?.services[0]?.parentServiceName)}
                 </Typography>
                 <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
               </>
@@ -396,7 +404,9 @@ const CalenderView = ({
               {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
             </Typography>
           </Box>
-          {event?.isRecurring && event?.otherAppointmentTypeId === 0 && (
+          {console.log(event.isRecurring, "**************")}
+          {/* {event?.isRecurring && event?.otherAppointmentTypeId === 0 && ( */}
+          {event?.isRecurring || event?.otherAppointmentTypeId === 0 && (
             <Box sx={CalendarStyles().shuffelIcon}>
               <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
@@ -602,6 +612,7 @@ const CalenderView = ({
       .then((resp) => {
         if (resp?.result?.length) {
           const reso = [];
+          const instAndClientIdMapping = {};
           resp?.result?.forEach((resource) => {
             reso.push({
               ...resource.employees[0],
@@ -609,14 +620,23 @@ const CalenderView = ({
               fName: resource?.employees[0]?.firstName.toLowerCase(),
               lName: resource?.employees[0]?.lastName.toLowerCase()
             });
-            tempEvents.push(resource?.clients);
+            resource?.clients?.map((client) => {
+              instAndClientIdMapping[client.eventInstanceClientId] = {
+                startTime: resource.startTime,
+                endTime: resource.endTime,
+                eventInstanceId: resource.eventInstanceId,
+                isRecurring: resource.isRecurring
+              };
+              tempEvents.push(client);
+            });
           });
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
-              event.resourceId = event?.practitionerId;
-              delete event?.practitionerId;
-              event.start = new Date(event?.timeSlot?.startTime);
-              event.end = new Date(event?.timeSlot?.endTime);
+              event.resourceId = event?.employeeId;
+              delete event?.employeeId;
+              event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
+              event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
+              event.isRecurring = instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
             });
           }
           setFilteredResources(reso);
