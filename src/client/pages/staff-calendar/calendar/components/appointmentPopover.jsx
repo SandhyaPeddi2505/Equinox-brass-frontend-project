@@ -86,10 +86,6 @@ export default function AppointmentPopover({
   };
 
   const dateOptions = getAvailableDateSlotsData(_selectedDate);
-  /*const timeRange = [
-    { title: "9:15 AM" }
-  ];*/
-
   const fetchTimeSlots = (selectedDate) => {
     //Fetching Time Slot Start
     const selectedService = selectedEvent?.services ?? [];
