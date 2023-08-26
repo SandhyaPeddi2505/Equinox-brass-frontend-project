@@ -22,7 +22,6 @@ import {
   resetMultiRecurringstatusPayload,
   zeroDollarTransaction
 } from "@redux/slices/appointmentSlice";
-import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
