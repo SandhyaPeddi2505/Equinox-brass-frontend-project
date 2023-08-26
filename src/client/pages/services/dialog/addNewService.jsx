@@ -6,7 +6,7 @@ import AddNewServiceForm from "@pages/services/main/AddNewServiceForm";
 import AddNewServiceSummary from "@pages/services/main/AddNewServiceSummary";
 import GroupwiseCheckbox from "./serviceListCheckBox/groupwiseCheckbox";
 import CloseIcon from "@mui/icons-material/Close";
-import { SERVICE_TYPES } from "@config/app-config";
+import { SERVICE_TYPES, serviceConstant } from "@config/app-config";
 import ServiceStyles from "../ServicesStyleConstants";
 import Stepper from "@components/stepper";
 import { find as _find } from "lodash";
@@ -118,21 +118,38 @@ const AddNewServiceDialog = ({
     clearErrors
   } = useForm({
     defaultValues: {
-      name: "",
+      // name: "",
+      // serviceGroupId: groupId,
+      // description: "",
+      // serviceType: false,
+      // basePrice: null,
+      // serviceCode: "",
+      // isPricingByLocation: null,
+      // duration: null,
+      // preparationTime: null,
+      // cleanUpTime: null,
+      // instructions: "",
+      // locationDefault: null,
+      // addOns: null,
+      // complementaryServices: null,
+      // eventCode: null
+
+      // AK55
+      name: "Service Ak",
       serviceGroupId: groupId,
-      description: "",
+      description: "zService Desc",
       serviceType: false,
-      basePrice: null,
-      serviceCode: "",
+      basePrice: 10,
+      serviceCode: "AK55",
       isPricingByLocation: null,
-      duration: null,
-      preparationTime: null,
-      cleanUpTime: null,
-      instructions: "",
+      duration: 20,
+      preparationTime: 20,
+      cleanUpTime: 10,
+      instructions: "Some",
       locationDefault: null,
       addOns: null,
       complementaryServices: null,
-      eventCode: null
+      eventCode: "Ak55"
     }
   });
 
