@@ -1,12 +1,6 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
 import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import {
-  createAppointment,
-  resetMultiRecurringPayload,
-  updateAppointment,
-  zeroDollarTransaction
-} from "@redux/slices/appointmentSlice";
 import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
