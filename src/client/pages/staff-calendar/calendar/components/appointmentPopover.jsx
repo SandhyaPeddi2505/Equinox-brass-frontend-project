@@ -131,7 +131,6 @@ export default function AppointmentPopover({
   };
 
   const [timeSlot, setTimeSlot] = useState(`${moment(new Date(selectedEvent?.start)).format("hh:mm A")}`);
-  console.log("selectedEvent", selectedEvent);
   const isSkip = useRef(true);
   useEffect(() => {
     if (isSkip.current) {
