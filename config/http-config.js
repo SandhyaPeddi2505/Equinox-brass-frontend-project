@@ -40,6 +40,9 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
         }
         return Promise.reject(error?.response);
       } else if (error && error?.response && error?.response?.status === ERROR_STATUS_CODE.CODE_400) {
+        if (get(error?.response?.data?.data?.messages[0], "friendlyMessage", false)) {
+          return Promise.reject(get(error?.response?.data?.data?.messages[0], "friendlyMessage", false));
+        }
         return Promise.reject({
           message: error?.response?.data?.detail
             ? error?.response?.data?.detail

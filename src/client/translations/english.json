@@ -515,5 +515,6 @@
   "THIS_SESSION": "This Session",
   "THIS_IS_RECURRING_EVENT": "This is recurring event",
   "APPOINTMENTS_REMAINING": "Appointments remaining",
-  "CANCELLATION_SUCCESSFUL": "Appointment Canceled Successfully"
+  "CANCELLATION_SUCCESSFUL": "Appointment Canceled Successfully",
+  "APPROVED": "Approved"
 }

@@ -4,16 +4,16 @@ import { locales } from "@translations";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { useSelector, useDispatch } from "react-redux";
 import CardFile from "@pages/client/components/profileComponent/cardFile";
-import { useNavigate } from "react-router-dom";
-import { getAddCardToken } from "@redux/slices/appointmentSlice";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { getCountryStateNameByIds, postAxiosCall } from "@utils/common";
 import cookies from "browser-cookies";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import Backdrop from "@components/loader";
+import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS } from "@config/app-config";
 
-function PaymentDetails({ clientCardsList, grandTotal, handleCardChange }) {
+
+function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleIsCardAdded, cardSelected }) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
@@ -25,31 +25,38 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange }) {
 
   const handleAddCard = async () => {
     const productToken = await getAddCardTokenDetails();
-    const redirectURL = process.env.PAYMENT_APP;
+    const redirectURL = process.env.PAYMENT_APP_HOST;
     const cookieOptions = {
       expires: new Date(Date.now() + 20 * 60 * 1000),
       domain: ".equinox.com",
       secure: true
     };
 
-    cookies.set("source", "spaApp", cookieOptions);
-    cookies.set("productToken", productToken.data.result, cookieOptions);
-    cookies.set("referrer", "/appointment", cookieOptions);
+    cookies.set(COOKIE.PAYMENT_ADD_CARD.SOURCE.KEY, COOKIE.PAYMENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
+    cookies.set(COOKIE.PAYMENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
+    cookies.set(COOKIE.PAYMENT_ADD_CARD.REFERRER.KEY, COOKIE.PAYMENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
 
     window.open(redirectURL);
     handleReferesh();
   };
 
   const checkAddCardConfirmCookie = (intervalId) => {
-    if (cookies.get("AddCardConfirmMessage")) {
-      if (cookies.get("AddCardConfirmMessage") === "success") {
+    if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY)) {
+      if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY) === STATUS_CHECKS.SUCCESS) {
         setIsLoading(false);
-        cookies.erase("AddCardConfirmMessage");
+        cookies.erase(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY);
         stopInterval(intervalId);
         updateClientCardsList();
       } else {
         setIsLoading(false);
-        cookies.erase("AddCardConfirmMessage");
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY),
+            type: STATUS_CHECKS.ERROR
+          })
+        );
+        cookies.erase(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY);
         stopInterval(intervalId);
       }
     }
@@ -76,7 +83,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange }) {
     const payload = {
       memberId: customerDetails?.externalId,
       name: customerDetails?.name,
-      country,
+      country: country || COUNTRY_NAMES.US,
       city: customerDetails?.city,
       state,
       postalCode: "",
@@ -98,11 +105,12 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange }) {
           showSnackBar({
             open: true,
             message: err?.message,
-            type: "error"
+            type: STATUS_CHECKS.ERROR
           })
         );
       });
   };
+
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
@@ -115,7 +123,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange }) {
         <RadioGroup
           onChange={handleCardChange}
           aria-labelledby="demo-radio-buttons-group-label"
-          defaultValue="female"
+          defaultValue={cardSelected}
           name="radio-buttons-group"
           sx={{ display: "flex" }}
         >

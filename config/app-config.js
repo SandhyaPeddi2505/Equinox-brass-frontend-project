@@ -538,6 +538,35 @@ module.exports = {
     US: "USD",
     CA: "CAD"
   },
+  COUNTRY_NAMES: {
+    US: "US"
+  },
+  COOKIE: {
+    PAYMENT_ADD_CARD: {
+      CONFIRM_MSG: {
+        KEY: "AddCardConfirmMessage",
+        VALUE: ""
+      },
+      SOURCE: {
+        KEY: "source",
+        VALUE: "spaApp"
+      },
+      PRODUCT_TOKEN: {
+        KEY: "productToken",
+        VALUE: ""
+      },
+      REFERRER: {
+        KEY: "referrer",
+        VALUE: "/appointment"
+      }
+    }
+  },
+  STATUS_CHECKS: {
+    SUCCESS: "success",
+    FAILED: "failed",
+    FAIL: "fail",
+    ERROR: "error"
+  },
   RECURRING_TYPES_V2: {
     DAILY: "DAILY",
     WEEKLY: "WEEKLY",
