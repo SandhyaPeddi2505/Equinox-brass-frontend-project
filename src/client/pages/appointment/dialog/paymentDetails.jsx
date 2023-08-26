@@ -42,7 +42,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
 
   const checkAddCardConfirmCookie = (intervalId) => {
     if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY)) {
-      if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY) === STATUS_CHECKS.SUCCESS) {
+      if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY).toLocaleLowerCase() === STATUS_CHECKS.SUCCESS) {
         setIsLoading(false);
         cookies.erase(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY);
         stopInterval(intervalId);
