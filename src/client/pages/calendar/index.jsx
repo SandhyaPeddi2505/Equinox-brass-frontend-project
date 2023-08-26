@@ -89,6 +89,7 @@ const CalenderView = ({
       date: convertDateToUTC(dates),
       locationId: selectedSPALocation?.locationId
     };
+    console.log("main calendar")
     dispatch(getResourcesListV2(params))
       .unwrap()
       .then((resp) => {
@@ -98,10 +99,10 @@ const CalenderView = ({
           const reso = [];
           resp?.result?.forEach((resource) => {
             reso.push({
-              ...resource.employee,
+              ...resource.employees,
               count: resource?.clients?.length,
-              fName: resource?.employee?.firstName.toLowerCase(),
-              lName: resource?.employee?.lastName.toLowerCase()
+              fName: resource?.employees?.firstName.toLowerCase(),
+              lName: resource?.employees?.lastName.toLowerCase()
             });
             tempEvents.push(resource?.clients);
           });
@@ -470,10 +471,10 @@ const CalenderView = ({
           const reso = [];
           resp?.result?.forEach((resource) => {
             reso.push({
-              ...resource.employee,
+              ...resource.employees,
               count: resource?.clients?.length,
-              fName: resource?.employee?.firstName.toLowerCase(),
-              lName: resource?.employee?.lastName.toLowerCase()
+              fName: resource?.employees?.firstName.toLowerCase(),
+              lName: resource?.employees?.lastName.toLowerCase()
             });
             tempEvents.push(resource?.clients);
           });

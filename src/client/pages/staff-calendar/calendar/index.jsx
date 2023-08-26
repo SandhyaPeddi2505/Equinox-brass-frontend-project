@@ -124,11 +124,12 @@ const CalenderView = ({
           setScrollToLeft(0);
           const reso = [];
           resp?.result?.forEach((resource) => {
+            console.log(resource, "api data staff");
             reso.push({
-              ...resource.employee,
+              ...resource.employees[0],
               count: resource?.clients?.length,
-              fName: resource?.employee?.firstName.toLowerCase(),
-              lName: resource?.employee?.lastName.toLowerCase()
+              fName: resource?.employees[0]?.firstName.toLowerCase(),
+              lName: resource?.employees[0]?.lastName.toLowerCase()
             });
             tempEvents.push(resource?.clients);
           });
@@ -143,7 +144,7 @@ const CalenderView = ({
           setResourceMap(reso);
           setMyEvents(flatten(tempEvents));
           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
-            console.log(eve, "^^^^^^^^^^^^^^^^^^^^^^^^");
+            // console.log(eve, "^^^^^^^^^^^^^^^^^^^^^^^^");
             if (eve.resourceId === Number(currentUserId)) return eve;
             // if (eve.resourceId === Number(111522)) return eve;
           });
@@ -175,6 +176,7 @@ const CalenderView = ({
     data.locationId = selectedLocation?.locationId;
     const tempEvents = [];
     // dispatch(getWeeklyEventsList(data))
+    console.log("staff calendar");
     dispatch(getResourcesListV2())
       .then((resp) => {
         if (resp?.result?.length) {
@@ -266,7 +268,7 @@ const CalenderView = ({
   );
 
   const resourceTitleAccessor = (resource) => {
-    console.log(resource, "9999999999999999999999");
+    // console.log(resource, "9999999999999999999999");
     // Return a JSX element with the custom resource title component
     return (
       <Box sx={CalendarStyles().resourceHeader}>
@@ -590,10 +592,10 @@ const CalenderView = ({
           const reso = [];
           resp?.result?.forEach((resource) => {
             reso.push({
-              ...resource.employee,
+              ...resource.employees[0],
               count: resource?.clients?.length,
-              fName: resource?.employee?.firstName.toLowerCase(),
-              lName: resource?.employee?.lastName.toLowerCase()
+              fName: resource?.employees[0]?.firstName.toLowerCase(),
+              lName: resource?.employees[0]?.lastName.toLowerCase()
             });
             tempEvents.push(resource?.clients);
           });
