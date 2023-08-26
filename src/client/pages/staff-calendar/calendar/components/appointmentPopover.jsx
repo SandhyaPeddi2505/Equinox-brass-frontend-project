@@ -13,9 +13,7 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useRef, useState } from "react";
-import { getAvailableSlots, updateCheckIn, cancelEvent } from "@redux/slices/universalCalendar.slice";
-import { updateAppointment, getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
-
+import { cancelEvent, getAvailableSlots, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import {
   convertTime12to24,
   getFullName,
@@ -24,6 +22,7 @@ import {
   getOtherAppointment,
   getTimeSlots
 } from "@utils/appointment";
+import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
@@ -34,6 +33,7 @@ import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import { DATE_CONFIG } from "@config/app-config";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { REDUX_KEYS } from "@config/app-config";
 import { first as _first } from "lodash";
 import { decryptData } from "@utils/common";
 import { getCachedUser } from "@config/msal-auth";
@@ -41,7 +41,6 @@ import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { useNavigate } from "react-router-dom";
-import { REDUX_KEYS } from "@config/app-config";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 
 export default function AppointmentPopover({
@@ -61,7 +60,7 @@ export default function AppointmentPopover({
   const { language } = globalReducer;
   const dispatch = useDispatch();
   
-  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.date).format(DATE_CONFIG.DATE_FORMAT));
+  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.start).format(DATE_CONFIG.DATE_FORMAT));
   const [availableSlots, setAvailableSlots] = useState([]);
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
@@ -70,7 +69,7 @@ export default function AppointmentPopover({
   const [isSaveDisabled, setIsSaveDisabled] = useState(true);
   const [timeRange, setTimeRange] = useState([]);
 
-  const _selectedDate = selectedEvent?.date ?? undefined;
+  const _selectedDate = selectedEvent?.start ?? undefined;
 
   const getAvailableDateSlotsData = (startDate) => {
     const options = [];
@@ -187,7 +186,7 @@ export default function AppointmentPopover({
   };
   const formValues = {
     date: new Date(selectedEvent?.start),
-    timeSlot: selectedEvent?.start + selectedEvent?.end
+    timeSlot: selectedEvent?.start + "-" + selectedEvent?.end
   };
   const {
     handleSubmit,
@@ -201,7 +200,7 @@ export default function AppointmentPopover({
 
   const onSubmit = (data) => {
     const reschedulePayload = {
-      appointmentId: selectedEvent?.id,
+      appointmentId: selectedEvent?.eventInstanceId,
       payload: {
         applyToSeries: false,
         validationOnly: false,

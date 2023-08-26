@@ -84,6 +84,7 @@ const CalenderView = ({
   const staffCalenderState = location?.state?.showMyCalendar;
   const [defaultDate, setDefaultDate] = useState(selectedDate ? new Date(selectedDate) : new Date());
   const dispatch = useDispatch();
+  const [isReschuduled, setIsReschuduled] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showMyCalendar, setShowMyCalendar] = useState(true);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
@@ -105,8 +106,19 @@ const CalenderView = ({
     }
   }, [staffCalenderState]);
   useEffect(() => {
+    if (isReschuduled) {
+      fetchDayEvents();
+      setIsReschuduled(false);
+    }
+  }, [isReschuduled]);
+  useEffect(() => {
     fetchDayEvents();
   }, []);
+
+  const isAppointmentUpdated = () => {
+    setIsReschuduled(true);
+    handleClose();
+  };
 
   const fetchDayEvents = (date) => {
     setIsLoading(true);
@@ -117,7 +129,6 @@ const CalenderView = ({
       employeeId: currentUserId,
       locationId: selectedLocation?.locationId
     };
-    console.log("staff calendar")
     dispatch(getResourcesListV2(params))
       .unwrap()
       .then((resp) => {
@@ -127,7 +138,6 @@ const CalenderView = ({
           const reso = [];
           const instAndClientIdMapping = {};
           resp?.result?.forEach((resource) => {
-            // console.log(resource, "api data staff");
             reso.push({
               ...resource.employees[0],
               count: resource?.clients?.length,
@@ -147,20 +157,19 @@ const CalenderView = ({
           });
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
-              // console.log(event, "event staff");
               event.resourceId = event?.employeeId;
               delete event?.employeeId;
               event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
               event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
               event.isRecurring =instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
+              event.eventInstanceId = instAndClientIdMapping[event.eventInstanceClientId]?.eventInstanceId;
+              event.otherAppointmentTypeId = event.otherAppointmentTypeId || 0;
             });
           }
           setResourceMap(reso);
           setMyEvents(flatten(tempEvents));
           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
-            // console.log(eve, "^^^^^^^^^^^^^^^^^^^^^^^^");
-            if (eve.resourceId === Number(currentUserId)) return eve;
-            // if (eve.resourceId === Number(111522)) return eve;
+            if (eve.resourceId === currentUserId) return eve;
           });
           setOnlyMyAppointments(onlyMyAppointments);
         }
@@ -189,8 +198,6 @@ const CalenderView = ({
     data.employeeId = currentUserId;
     data.locationId = selectedLocation?.locationId;
     const tempEvents = [];
-    // dispatch(getWeeklyEventsList(data))
-    console.log("staff calendar");
   
     dispatch(getResourcesListV2(data))
       .then((resp) => {
@@ -283,8 +290,6 @@ const CalenderView = ({
   );
 
   const resourceTitleAccessor = (resource) => {
-    // console.log(resource, "9999999999999999999999");
-    // Return a JSX element with the custom resource title component
     return (
       <Box sx={CalendarStyles().resourceHeader}>
         <Badge
@@ -637,6 +642,8 @@ const CalenderView = ({
               event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
               event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
               event.isRecurring = instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
+              event.otherAppointmentTypeId = event.otherAppointmentTypeId || 0;
+              event.eventInstanceId = instAndClientIdMapping[event.eventInstanceClientId]?.eventInstanceId;
             });
           }
           setFilteredResources(reso);
@@ -995,6 +1002,7 @@ const CalenderView = ({
             currentUserId={loggedinUserId}
             showMyCalendar={showMyCalendar}
             locationId={selectedLocation?.locationId}
+            isAppointmentUpdated={isAppointmentUpdated}
           />
         </Popover>
         <Popover
