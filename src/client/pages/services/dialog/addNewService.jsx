@@ -118,38 +118,21 @@ const AddNewServiceDialog = ({
     clearErrors
   } = useForm({
     defaultValues: {
-      // name: "",
-      // serviceGroupId: groupId,
-      // description: "",
-      // serviceType: false,
-      // basePrice: null,
-      // serviceCode: "",
-      // isPricingByLocation: null,
-      // duration: null,
-      // preparationTime: null,
-      // cleanUpTime: null,
-      // instructions: "",
-      // locationDefault: null,
-      // addOns: null,
-      // complementaryServices: null,
-      // eventCode: null
-
-      // AK55
-      name: "Service Ak",
+      name: "",
       serviceGroupId: groupId,
-      description: "zService Desc",
+      description: "",
       serviceType: false,
-      basePrice: 10,
-      serviceCode: "AK55",
+      basePrice: null,
+      serviceCode: "",
       isPricingByLocation: null,
-      duration: 20,
-      preparationTime: 20,
-      cleanUpTime: 10,
-      instructions: "Some",
+      duration: null,
+      preparationTime: null,
+      cleanUpTime: null,
+      instructions: "",
       locationDefault: null,
       addOns: null,
       complementaryServices: null,
-      eventCode: "Ak55"
+      eventCode: null
     }
   });
 
