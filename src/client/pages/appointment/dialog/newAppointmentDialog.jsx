@@ -91,6 +91,8 @@ const NewAppointmentDialog = ({
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
+  const multiRecurringWithStatusPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload)?.data;
+  const hasError = multiRecurringWithStatusPayload.some(item => item.recurring.type === "Error");
 
   const {
     register,
@@ -470,7 +472,7 @@ const NewAppointmentDialog = ({
         );
       case 5:
         return (
-          !recurringCheckState?.data &&
+          !hasError && 
           selectedSlots?.length > 0 &&
           selectedSlots.length === getAllValidServices(allTabsPayload, serviceAddOns)?.length
         );
