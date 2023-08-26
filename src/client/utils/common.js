@@ -74,6 +74,5 @@ export const decryptData = (data) => {
 };
 
 export const postAxiosCall = (data) => {
-  console.log(`${APPOINTMENTS.getAddCardToken()}`);
   return axios.post(`${APPOINTMENTS.getAddCardToken()}`, data);
 };
