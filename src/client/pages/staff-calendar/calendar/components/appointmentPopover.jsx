@@ -473,9 +473,11 @@ export default function AppointmentPopover({
 
                     <Typography component="div" sx={CalendarStyles().serviceText}>
                       {selectedEvent?.services
-                        ? selectedEvent?.services?.map((x) =>
-                            getFullServiceName({ parentServiceName: selectedEvent?.parentServiceName, name: x?.name })
-                          )
+                        ? selectedEvent?.services?.map((x) => {
+                          if(x.eventInstanceId === selectedEvent.eventInstanceId) {
+                            return getFullServiceName({ parentServiceName: x?.parentServiceName, name: x?.name })
+                          }
+                        })
                         : ""}
                     </Typography>
                   </>

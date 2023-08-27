@@ -385,7 +385,7 @@ const CalenderView = ({
                  {event?.clientType}
                </Typography>
                <Typography sx={CalendarStyles().eventServiceText}>
-                 {getEventServicesFormatted(event?.services, language, event?.services[0]?.parentServiceName)}
+                 {getEventServicesFormatted(event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId), language, event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId)[0]?.parentServiceName)}
                </Typography>
                <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
              </>
