@@ -344,17 +344,17 @@ const CalenderView = ({
             component="div"
             sx={
               // event?.isPaid && event?.otherAppointmentTypeId === 0
-              event?.isPaid || event?.otherAppointmentTypeId === 0
+              event?.isPaid && event?.otherAppointmentTypeId === 0
                 ? CalendarStyles().paidClientDetailsBox
                 : CalendarStyles().clientDetailsBox
             }
           >
             {/* {event?.isPaid && event?.otherAppointmentTypeId === 0 && ( */}
-            {event?.isPaid || event?.otherAppointmentTypeId === 0 && (
+            {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
               <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
             )}
             {/* {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? ( */}
-            {event?.isFirstAppointment || event?.otherAppointmentTypeId === 0 ? (
+            {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
               </Box>
@@ -381,7 +381,7 @@ const CalenderView = ({
                     )}
               </Typography>
               {/* {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? ( */}
-              {event?.trainerPref || event?.otherAppointmentTypeId === 0 ? (
+              {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
                   {event?.trainerPref}
                 </Typography>
@@ -409,9 +409,7 @@ const CalenderView = ({
               {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
             </Typography>
           </Box>
-          {console.log(event.isRecurring, "**************")}
-          {/* {event?.isRecurring && event?.otherAppointmentTypeId === 0 && ( */}
-          {event?.isRecurring || event?.otherAppointmentTypeId === 0 && (
+          {event?.isRecurring && event?.otherAppointmentTypeId === 0 && (
             <Box sx={CalendarStyles().shuffelIcon}>
               <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
