@@ -184,7 +184,7 @@ export default function AppointmentPopover({
   };
   const formValues = {
     date: new Date(selectedEvent?.start),
-    timeSlot: selectedEvent?.start + selectedEvent?.end
+    timeSlot: selectedEvent?.start + "-" + selectedEvent?.end
   };
   const {
     handleSubmit,

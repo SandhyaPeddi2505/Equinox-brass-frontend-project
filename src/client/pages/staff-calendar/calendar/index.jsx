@@ -23,6 +23,7 @@ import {
   getOtherAppointmentName,
   getTrainerPrefColors
 } from "@utils/appointment";
+import { isEmpty, isEqual, some } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -42,7 +43,6 @@ import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
 import { getCachedUser } from "@config/msal-auth";
-import { isEmpty } from "lodash";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import { locales } from "@translations";
@@ -136,25 +136,36 @@ const CalenderView = ({
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           setScrollToLeft(0);
           const reso = [];
+          const resoIds = [];
           const instAndClientIdMapping = {};
           resp?.result?.forEach((resource) => {
-            reso.push({
-              ...resource.employees[0],
-              count: resource?.clients?.length,
-              fName: resource?.employees[0]?.firstName.toLowerCase(),
-              lName: resource?.employees[0]?.lastName.toLowerCase()
-            });
+            resource.employees.forEach((employee) => {
+              if(!resoIds.includes(employee?.employeeId)) {
+                reso.push({
+                  ...employee,
+                  count: resource?.clients?.length,
+                  fName: employee?.firstName.toLowerCase(),
+                  lName: employee?.lastName.toLowerCase()
+                });
+                resoIds.push(employee?.employeeId)
+              }
+            })
             resource?.clients?.map((client) => {
               instAndClientIdMapping[client.eventInstanceClientId] = {
                 startTime: resource.startTime,
                 endTime: resource.endTime,
                 eventInstanceId: resource.eventInstanceId,
-                isRecurring: resource.isRecurring
+                locationId: resource.locationId,
+                locationName: resource.locationName,
+                isRecurring: resource.isRecurring,
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
               };
-              tempEvents.push(client);
+              if(resource?.eventInstanceStatus !== "Cancelled") {
+                tempEvents.push(client);
+              }
             });
-
           });
+          reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.employeeId;
@@ -163,6 +174,8 @@ const CalenderView = ({
               event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
               event.isRecurring =instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
               event.eventInstanceId = instAndClientIdMapping[event.eventInstanceClientId]?.eventInstanceId;
+              event.locationId = instAndClientIdMapping[event.eventInstanceClientId]?.locationId;
+              event.locationName = instAndClientIdMapping[event.eventInstanceClientId]?.locationName;
               event.otherAppointmentTypeId = event.otherAppointmentTypeId || 0;
             });
           }
@@ -343,17 +356,14 @@ const CalenderView = ({
           <Box
             component="div"
             sx={
-              // event?.isPaid && event?.otherAppointmentTypeId === 0
               event?.isPaid && event?.otherAppointmentTypeId === 0
                 ? CalendarStyles().paidClientDetailsBox
                 : CalendarStyles().clientDetailsBox
             }
           >
-            {/* {event?.isPaid && event?.otherAppointmentTypeId === 0 && ( */}
             {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
               <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
             )}
-            {/* {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? ( */}
             {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
@@ -380,18 +390,15 @@ const CalenderView = ({
                       getOtherAppointment(event.otherAppointmentTypeId)
                     )}
               </Typography>
-              {/* {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? ( */}
               {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                  {event?.trainerPref}
+                  {event?.trainerPref.replace(/_/g, ' ')}
                 </Typography>
               ) : (
                 ""
               )}
             </Box>
-
-            {/* {event?.otherAppointmentTypeId === 0 && ( */}
-            {event?.otherAppointmentTypeId === null && (
+            {event?.otherAppointmentTypeId === 0 && (
               <>
                 <Typography component="span" sx={CalendarStyles().clientTypeText}>
                   {event?.clientType}
@@ -615,33 +622,47 @@ const CalenderView = ({
       .then((resp) => {
         if (resp?.result?.length) {
           const reso = [];
+          const resoIds = [];
           const instAndClientIdMapping = {};
           resp?.result?.forEach((resource) => {
-            reso.push({
-              ...resource.employees[0],
-              count: resource?.clients?.length,
-              fName: resource?.employees[0]?.firstName.toLowerCase(),
-              lName: resource?.employees[0]?.lastName.toLowerCase()
-            });
+            resource.employees.forEach((employee) => {
+              if(!resoIds.includes(employee?.employeeId)) {
+                reso.push({
+                  ...employee,
+                  count: resource?.clients?.length,
+                  fName: employee?.firstName.toLowerCase(),
+                  lName: employee?.lastName.toLowerCase()
+                });
+                resoIds.push(employee?.employeeId)
+              }
+            })
             resource?.clients?.map((client) => {
               instAndClientIdMapping[client.eventInstanceClientId] = {
                 startTime: resource.startTime,
                 endTime: resource.endTime,
                 eventInstanceId: resource.eventInstanceId,
-                isRecurring: resource.isRecurring
+                locationId: resource.locationId,
+                locationName: resource.locationName,
+                isRecurring: resource.isRecurring,
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
               };
-              tempEvents.push(client);
+              if(resource?.eventInstanceStatus !== "Cancelled") {
+                tempEvents.push(client);
+              }
             });
           });
+          reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.employeeId;
               delete event?.employeeId;
               event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
               event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
-              event.isRecurring = instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
-              event.otherAppointmentTypeId = event.otherAppointmentTypeId || 0;
+              event.isRecurring =instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
               event.eventInstanceId = instAndClientIdMapping[event.eventInstanceClientId]?.eventInstanceId;
+              event.locationId = instAndClientIdMapping[event.eventInstanceClientId]?.locationId;
+              event.locationName = instAndClientIdMapping[event.eventInstanceClientId]?.locationName;
+              event.otherAppointmentTypeId = event.otherAppointmentTypeId || 0;
             });
           }
           setFilteredResources(reso);
