@@ -41,6 +41,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { daysCheckBoxes, getWeekdayOrderInMonth } from "@utils/recurringAppointment";
 import { get as _get, isEmpty, first as _first } from "lodash";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
+import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 
 const RecurringAppointment = ({
   selectedSlots,
@@ -365,7 +366,7 @@ const newSubmitPayload={
         eventTypeId: selecteSerId,
         serviceProviderPref: selectedServices?.trainerPref,
         addons: selectedServices?.addOns?.length ? selectedServices?.addOns.map((eachItem) => eachItem.id) : [],
-        startDate: payload?.recurring?.start,
+        startDate: convertDateToUTC(getRecurringTypeData(payload?.recurring)?.startDate, true),
         startTime:payload?.timeSlot?.start,
         employees: [
           selectedServices?.selectedPractitioner?.id
@@ -375,13 +376,7 @@ const newSubmitPayload={
               clientId: payload?.employeeId,
            }
         ],
-        recurrenceType: {
-           instances: 0,
-           interval: payload?.recurring?.recurring_frequency,
-           endsOnDate: payload?.recurring.end,
-           values: newValue,
-           type: payload?.recurring?.recurring_type_name
-        }
+        recurrenceType: getRecurringTypeData(payload?.recurring)?.recurrenceType
      }
   ]
 }
