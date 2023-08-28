@@ -302,7 +302,7 @@ export const getRecurringTypeData = (recurringData) => {
         monthData?.day_of_month?.week,
         monthData?.day_of_month?.day - 1
       );
-      recurrenceType.weekIndex = [getweekDayOrderFromDate(startDate)];
+      recurrenceType.weekIndex = [monthData?.day_of_month?.week];
     } else if (monthData?.date_of_month) {
       recurrenceType.type = RECURRING_TYPES_V2.DATE_OF_MONTH;
       recurrenceType.values = [monthData?.date_of_month];

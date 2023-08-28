@@ -19,7 +19,7 @@ import { showSnackBar } from "@redux/slices/global";
 import SelectDateTime from "./dateTime";
 import ReccuringComponent from "./recurring";
 import { findClosestTimeSlot } from "@utils/countDownTimer";
-import { RECURRING_TYPES_V2 } from "../../../../../../config/app-config";
+import { PREFERENCES, RECURRING_TYPES_V2, ANY_PRACTITIONER_IDS, PRACTITIONER_TYPES } from "@config/app-config";
 
 const RescheduleAppointment = ({
   appointmentDetails,
@@ -31,6 +31,7 @@ const RescheduleAppointment = ({
 }) => {
   const { handleSubmit, control, getValues, setValue, watch } = useForm({
     defaultValues: {
+      addons: [],
       appointmentDate: "",
       appointmentSlot: "",
       serviceId: "",
@@ -39,7 +40,7 @@ const RescheduleAppointment = ({
     }
   });
 
-  const { appointmentDate, appointmentSlot, serviceId, locationId, initialPractitioner } = getValues();
+  const { appointmentDate, appointmentSlot, serviceId, locationId, initialPractitioner, addons } = getValues();
   const formRef = useRef();
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -49,7 +50,6 @@ const RescheduleAppointment = ({
   const [isLoading, setIsLoading] = useState(false);
   const [isAny, setIsAny] = useState(false);
   const [selectedPractitioner, setSelectedPractitioner] = useState(null);
-  const [unSelectedPractitioners, setUnSelectedPractitioners] = useState([]);
   const [isEditPractitioner, setIsEditPractitioner] = useState(false);
   const [availabilities, setAvailabilities] = useState([]);
   const [notes, setNotes] = useState("");
@@ -64,6 +64,7 @@ const RescheduleAppointment = ({
     watch("selectedTime");
     watch("serviceId");
     watch("locationId");
+    watch("addons");
     watch("initialPractitioner");
   }, []);
 
@@ -75,6 +76,7 @@ const RescheduleAppointment = ({
       const customerDetails = appointmentDetails?.customer;
       const practitionerDetails = customerDetails?.serviceDetail?.practitioner;
       setValue("serviceId", customerDetails?.serviceDetail?.id);
+      setValue("addons", customerDetails?.serviceDetail?.addons);
       setValue("locationId", appointmentDetails?.locationId);
       setValue("initialPractitioner", practitionerDetails);
       setValue("appointmentDate", new Date(getYearMonthDateFormat(_first(practitionerDetails?.timeSlots)?.start)));
@@ -92,31 +94,61 @@ const RescheduleAppointment = ({
   }, [setValue, appointmentDetails, isRecurringReschedule]);
 
   useEffect(() => {
-    if ((selectedPractitioner || unSelectedPractitioners?.length) && locationId && appointmentDate && appointmentSlot) {
+    if (
+      (selectedPractitioner || (isAny && initialPractitioner?.trainerPref)) &&
+      locationId &&
+      appointmentDate &&
+      appointmentSlot
+    ) {
       setAvailabilities({});
       setSelectedTimeSlot(null);
+      const modifiedString = ANY_PRACTITIONER_IDS.find(
+        (e) => Number(e.id) === Number(selectedPractitioner)
+      )?.name?.replace("-", " ");
       const apiPayload = {
-        selectedIds: unSelectedPractitioners?.length
-          ? unSelectedPractitioners
-          : (Number(selectedPractitioner) > 0 && [Number(selectedPractitioner)]) || [],
-        unselectedIds: [],
-        any: isAny,
+        eventTypeId: serviceId,
+        addons: addons?.length ? addons.map((item) => item.id) : [],
+        preference:
+          (!isAny &&
+            (Number(selectedPractitioner) > 0
+              ? { type: PREFERENCES.PRACTITIONER, value: Number(selectedPractitioner) }
+              : { type: PREFERENCES.GENDER, value: modifiedString })) ||
+          null,
         locationId,
-        selectedDate: convertDateToUTC(appointmentDate)
+        date: convertDateToUTC(appointmentDate, true)
       };
       setIsLoading(true);
       dispatch(getPractitionersAvailabilities(apiPayload))
         .unwrap()
         .then((resp) => {
+          const preferenceValue = apiPayload?.preference?.value;
+          const trainerPref = initialPractitioner?.trainerPref;
+          const modifiedResponse = {
+            any: Boolean(!preferenceValue),
+            selectedIdTimeSlots: preferenceValue
+              ? resp?.result?.filter((e) => [Number(e.employeeId), e.gender].includes(preferenceValue))
+              : ([PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.REQUEST].includes(trainerPref) && resp?.result) ||
+                resp?.result?.filter((e) => [e.gender].includes(PREFERENCES[trainerPref])),
+            serviceId: apiPayload.eventTypeId
+          };
           setIsLoading(false);
-          setAvailabilities(resp);
+          setAvailabilities(modifiedResponse);
         })
-        .catch(() => {
+        .catch((err) => {
           setIsLoading(false);
           setAvailabilities([]);
         });
     }
-  }, [appointmentDate, locationId, isAny, appointmentSlot, unSelectedPractitioners, selectedPractitioner]);
+  }, [
+    appointmentDate,
+    serviceId,
+    locationId,
+    initialPractitioner,
+    isAny,
+    appointmentSlot,
+    selectedPractitioner,
+    addons
+  ]);
 
   const onSubmit = (data) => {
     const reschedulePayload = {
@@ -185,8 +217,7 @@ const RescheduleAppointment = ({
       });
   };
   const isShowSubmitButton = () => {
-    const isVisible =
-      (selectedPractitioner || unSelectedPractitioners?.length > 0) && selectedTimeSlot && appointmentDate;
+    const isVisible = (selectedPractitioner || isAny) && selectedTimeSlot && appointmentDate;
     return reccuringData?.recurringType && reccuringData?.recurringType !== RECURRING_TYPES_V2.DAILY
       ? isVisible && selectedReccuringValues
       : isVisible;
@@ -263,14 +294,13 @@ const RescheduleAppointment = ({
                     serviceId={serviceId}
                     isAny={isAny}
                     setIsAny={setIsAny}
-                    setUnSelectedPractitioners={setUnSelectedPractitioners}
                     setPractitionerData={setPractitionerData}
                     practitionerData={practitionerData}
                     initialPractitioner={initialPractitioner}
                   />
                 )}
               </Grid>
-              {(selectedPractitioner || unSelectedPractitioners?.length > 0) && (
+              {(selectedPractitioner || isAny) && (
                 <Availabilities
                   serviceDetails={appointmentDetails?.customer?.serviceDetail}
                   availabilities={availabilities}

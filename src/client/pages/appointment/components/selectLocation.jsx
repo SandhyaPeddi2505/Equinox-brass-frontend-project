@@ -23,6 +23,7 @@ import { locales } from "@translations";
 import { Controller } from "react-hook-form";
 import Backdrop from "@components/loader";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { isOptionEqualToValue } from "@utils/appointmentTabs";
 
 const SelectLocation = ({
   selectedCustomer,
@@ -150,6 +151,7 @@ const SelectLocation = ({
               noOptionsText={locales[language].NO_LOCATION}
               disabled={isDisableFormValues || isLoading}
               options={allMasterLocations || []}
+              isOptionEqualToValue={isOptionEqualToValue}
               getOptionLabel={(option) => option?.name}
               ListboxProps={AppointmentStyles().dropdownItem}
               sx={{ width: 540, marginRight: "12px" }}
