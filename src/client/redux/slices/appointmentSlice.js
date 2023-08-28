@@ -12,7 +12,8 @@ const initialState = {
   recurringError: {},
   recurringCheckState: { state: "", data: false },
   recurringPayloadCheck: { state: "", data: {} },
-  multiRecurringPayload: { state: "", data: [] }
+  multiRecurringPayload: { state: "", data: [] },
+  multiRecurringWithStatusPayload: { state: "", data: [] }
 };
 
 export const appointmentSlice = createSlice({
@@ -49,7 +50,32 @@ export const appointmentSlice = createSlice({
       state.multiRecurringPayload.data = state.multiRecurringPayload.data.filter(
         (item) => item.serviceId !== serviceIdToRemove
       );
-    }
+    },
+    setMultiRecurringStatusPayload: (state, action) => {
+      const payload = action?.payload;
+      const existingDataIndex = state.multiRecurringWithStatusPayload.data.findIndex(
+        (item) => item.serviceId === payload?.data.serviceId
+      );
+      state.multiRecurringWithStatusPayload.state = payload?.state;
+
+      if (existingDataIndex !== -1) {
+        state.multiRecurringWithStatusPayload.data[existingDataIndex] = payload?.data;
+      } else {
+        state.multiRecurringWithStatusPayload.data.push(payload?.data);
+      }
+    },
+    popMultiRecurringStatusPayload: (state, action) => {
+      const serviceIdToRemove = action.payload;
+      state.multiRecurringWithStatusPayload.data = state.multiRecurringWithStatusPayload.data.filter(
+        (item) => item.serviceId !== serviceIdToRemove
+      );
+    },
+    resetMultiRecurringstatusPayload: (state) => {
+      return {
+        ...state,
+        multiRecurringWithStatusPayload: { state: "", data: [] },
+      };
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(getPractitionersAvailabilities.pending, (state) => {
@@ -228,6 +254,9 @@ export const {
   settRecurringPayload,
   setMultiRecurringPayload,
   resetMultiRecurringPayload,
-  popMultiRecurringPayload
+  popMultiRecurringPayload,
+  popMultiRecurringStatusPayload,
+  setMultiRecurringStatusPayload,
+  resetMultiRecurringstatusPayload
 } = appointmentSlice.actions;
 export default appointmentSlice.reducer;

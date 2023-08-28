@@ -1,12 +1,6 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
 import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import {
-  createAppointment,
-  resetMultiRecurringPayload,
-  updateAppointment,
-  zeroDollarTransaction
-} from "@redux/slices/appointmentSlice";
 import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
@@ -21,6 +15,13 @@ import PaymentDetails from "./paymentDetails";
 import { first as _first } from "lodash";
 import { convertDateToUTC } from "@utils/date";
 import { encryptData } from "@utils/common";
+import {
+  createAppointment,
+  updateAppointment,
+  resetMultiRecurringPayload,
+  resetMultiRecurringstatusPayload,
+  zeroDollarTransaction
+} from "@redux/slices/appointmentSlice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
@@ -148,6 +149,7 @@ const BookingSummaryDialog = ({
 
   const handleCloseDialogHere = () => {
     dispatch(resetMultiRecurringPayload());
+    dispatch(resetMultiRecurringstatusPayload());
     handleCloseDialog();
   };
   //calculating services subtotal and tax based on recurring data
@@ -337,6 +339,7 @@ const BookingSummaryDialog = ({
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {
       dispatch(resetMultiRecurringPayload());
+      dispatch(resetMultiRecurringstatusPayload());
       const updatedResponse = { customerDetails, services: successDataServices };
       setSuccessData(updatedResponse);
       handleAppointmentSuccess(true);
