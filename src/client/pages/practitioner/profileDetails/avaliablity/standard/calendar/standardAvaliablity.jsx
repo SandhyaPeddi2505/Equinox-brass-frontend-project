@@ -228,16 +228,19 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
     };
     dispatch(deleteAvailability(data))
       .then((resp) => {
+        const errMsg = resp?.error?.message;
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].AVAILABILITY.concat(
-              " ",
-              locales[language].DELETED,
-              " ",
-              locales[language].SUCCESSFULLY
-            ),
-            type: "success"
+            message:
+              errMsg ||
+              locales[language].AVAILABILITY.concat(
+                " ",
+                locales[language].DELETED,
+                " ",
+                locales[language].SUCCESSFULLY
+              ),
+            type: errMsg ? "error" : "success"
           })
         );
         handleDialogDeleteOpen(false);
