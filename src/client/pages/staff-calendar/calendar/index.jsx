@@ -201,17 +201,21 @@ const CalenderView = ({
   };
 
   const fetchWeekEvents = (weekStart) => {
+    const data = {};
     const date = weekStart
       ? moment(weekStart).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT)
       : moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
     setIsLoading(true);
-    const data = {};
-    data.endDate = convertDateToUTC(date);
-    data.startDate = weekStart ? convertDateToUTC(weekStart) : convertDateToUTC(weekStartDate);
+    data.endDate = date;
+    data.startDate = weekStart
+      ? moment(weekStart).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+      : moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     data.employeeId = currentUserId;
     data.locationId = selectedLocation?.locationId;
+    data.date = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const tempEvents = [];
-  
+
+    console.log(data, "trst");
     dispatch(getResourcesListV2(data))
       .then((resp) => {
         if (resp?.result?.length) {
@@ -609,7 +613,7 @@ const CalenderView = ({
     // utc
     const reqParam = {
       customerId: request?.customerId?.externalId,
-      date: convertDateToUTC(request.date),
+      date: moment(request.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       gender: request.gender,
       locationId: request.locationId,
       practitionerIds: request.practitionerIds,
@@ -617,7 +621,7 @@ const CalenderView = ({
     };
     setIsLoading(true);
     const tempEvents = [];
-    dispatch(calendarFilter(reqParam))
+    dispatch(getResourcesListV2(reqParam))
       .unwrap()
       .then((resp) => {
         if (resp?.result?.length) {

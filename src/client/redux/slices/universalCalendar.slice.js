@@ -272,7 +272,7 @@ export const getResourcesList = createAsyncThunk("getResourcesList", (payload) =
 });
 
 export const getResourcesListV2 = createAsyncThunk("getResourcesListV2", (data) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesListV2(data), method: "PUT", data: undefined }).then(
+  return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesListV2(data), method: "PUT", data }).then(
     (response) => response
   );
 });

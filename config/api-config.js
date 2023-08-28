@@ -224,7 +224,6 @@ export const UNIVERSAL_CALENDAR = {
     return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`;
   },
   getResourcesListV2: (data) => {
-    console.log(data, "******");
     // return `http://localhost:3000/eventDetailsV2`;
     return `${API_BASE_ENDPOINT}event-manager-service/events/event/employee/${data.date}/${data.locationId}`;
   },

@@ -372,7 +372,7 @@ const CalenderView = ({
               </Typography>
               {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                  {event?.trainerPref.replace(/_/g, ' ')}
+                  {event?.trainerPref.replace(/_/g, " ")}
                 </Typography>
               ) : (
                 ""
@@ -380,15 +380,19 @@ const CalenderView = ({
             </Box>
 
             {event?.otherAppointmentTypeId === 0 && (
-               <>
-               <Typography component="span" sx={CalendarStyles().clientTypeText}>
-                 {event?.clientType}
-               </Typography>
-               <Typography sx={CalendarStyles().eventServiceText}>
-                 {getEventServicesFormatted(event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId), language, event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId)[0]?.parentServiceName)}
-               </Typography>
-               <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
-             </>
+              <>
+                <Typography component="span" sx={CalendarStyles().clientTypeText}>
+                  {event?.clientType}
+                </Typography>
+                <Typography sx={CalendarStyles().eventServiceText}>
+                  {getEventServicesFormatted(
+                    event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId),
+                    language,
+                    event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId)[0]?.parentServiceName
+                  )}
+                </Typography>
+                <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
+              </>
             )}
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
@@ -481,7 +485,7 @@ const CalenderView = ({
   const fetchFilteredEvents = (request) => {
     const reqParam = {
       customerId: request?.customerId?.externalId,
-      date: convertDateToUTC(request.date),
+      date: moment(request.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       gender: request.gender,
       locationId: request.locationId,
       practitionerIds: request.practitionerIds,
@@ -489,7 +493,7 @@ const CalenderView = ({
     };
     setIsLoading(true);
     const tempEvents = [];
-    dispatch(calendarFilter(reqParam))
+    dispatch(getResourcesListV2(reqParam))
       .unwrap()
       .then((resp) => {
         if (resp?.result?.length) {
