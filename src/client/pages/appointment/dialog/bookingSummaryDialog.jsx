@@ -1,21 +1,28 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
-import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import { convertDateToUTC } from "@utils/date";
+import {
+  createAppointment,
+  resetMultiRecurringPayload,
+  updateAppointment,
+  zeroDollarTransaction
+} from "@redux/slices/appointmentSlice";
+import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
+
 import AppointmentStyles from "../AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
+import Notes from "../components/notes";
 import PaymentDetails from "./paymentDetails";
-import { createAppointment, updateAppointment, resetMultiRecurringPayload } from "@redux/slices/appointmentSlice";
-import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
+import { first as _first } from "lodash";
+import { convertDateToUTC } from "@utils/date";
+import { encryptData } from "@utils/common";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { encryptData } from "@utils/common";
-import Notes from "../components/notes";
 
 const BookingSummaryDialog = ({
   open,
@@ -52,9 +59,62 @@ const BookingSummaryDialog = ({
   const [servicesWithRecurring, setServicesWithRecurring] = useState([]);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const [cardSelected, setCardSelected] = useState(null);
+  const [isCardAdded, setIsCardAdded] = useState(false);
   const handleCardChange = (event) => {
-    if (event?.target?.value) setCardSelected(event.target.value);
-    else setCardSelected(null);
+    if (event?.target?.value) {
+      setCardSelected(event.target.value);
+      getAuthZeroTransaction(event.target.value);
+    } else setCardSelected(null);
+  };
+
+  const handleIsCardAdded = (status) => {
+    setIsCardAdded(status);
+  };
+
+  const getAuthZeroTransaction = (selectedCardNumber) => {
+    const payload = {
+      facilityId: location?.id, // -- -> Location Id
+      memberId: customerDetails?.externalId, // ---> Member Id / external Id
+      paySourceId: _first(clientCardsList?.filter((x) => x.cardNumber === selectedCardNumber))?.paySourceId
+    };
+    dispatch(zeroDollarTransaction(payload))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false)
+        if (
+          resp?.data?.transactionDetails?.processorMessage?.toLowerCase() === locales[language].APPROVED.toLowerCase()
+        ) {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: resp?.data?.transactionDetails?.processorMessage,
+              type: STATUS_CHECKS.SUCCESS
+            })
+          );
+          handleIsCardAdded(true);
+        } else {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: resp?.data?.transactionDetails?.processorMessage,
+              type: STATUS_CHECKS.ERROR
+            })
+          );
+          handleIsCardAdded(false);
+          setCardSelected(null);
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+        handleIsCardAdded(false);
+        setCardSelected(null);
+      });
   };
 
   const recurringDetails = multiRecurringPayload?.data;
@@ -395,6 +455,7 @@ const BookingSummaryDialog = ({
                     clientCardsList={clientCardsList}
                     handleCardChange={handleCardChange}
                     cardSelected={cardSelected}
+                    handleIsCardAdded={handleIsCardAdded}
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>
@@ -413,7 +474,11 @@ const BookingSummaryDialog = ({
                   {locales[language].BACK}
                 </Button>
                 {serviceSelection?.length > 0 && (
-                  <Button disabled={isLoading} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
+                  <Button 
+                    // disabled={!isCardAdded} 
+                    sx={AppointmentStyles().summarySelectButton} 
+                    onClick={handleSubmit}
+                  >
                     {" "}
                     {isUpdateAppointment ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                   </Button>

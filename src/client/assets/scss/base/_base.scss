@@ -1,3 +1,57 @@
+@font-face {
+    font-family: 'Equinox Sans Semi';
+    src: url('../../assets/fonts/Equinox-Sans-Semi-Bold.eot');
+    src: url('../../assets/fonts/Equinox-Sans-Semi-Bold.eot?#iefix') format('embedded-opentype'),
+        url('../../assets/fonts/Equinox-Sans-Semi-Bold.woff2') format('woff2'),
+        url('../../assets/fonts/Equinox-Sans-Semi-Bold.woff') format('woff'),
+        url('../../assets/fonts/Equinox-Sans-Semi-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Equinox Sans';
+    src: url('../../assets/fonts/Equinox-Sans-Bold.eot');
+    src: url('../../assets/fonts/Equinox-Sans-Bold.eot?#iefix') format('embedded-opentype'),
+        url('../../assets/fonts/Equinox-Sans-Bold.woff2') format('woff2'),
+        url('../../assets/fonts/Equinox-Sans-Bold.woff') format('woff'),
+        url('../../assets/fonts/Equinox-Sans-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Equinox Sans';
+    src: url('../../assets/fonts/Equinox-Sans-Regular.eot');
+    src: url('../../assets/fonts/Equinox-Sans-Regular.eot?#iefix') format('embedded-opentype'),
+        url('../../assets/fonts/Equinox-Sans-Regular.woff2') format('woff2'),
+        url('../../assets/fonts/Equinox-Sans-Regular.woff') format('woff'),
+        url('../../assets/fonts/Equinox-Sans-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+@mixin equinox-sans-medium {
+  font-family: "Equinox Sans Semi", sans-serif;
+  font-weight: 500;
+}
+
+@mixin equinox-sans-regular {
+  font-family: "Equinox Sans", sans-serif;
+  font-weight: normal;
+}
+@mixin equinox-sans {
+  font-family: "Equinox Sans", sans-serif;
+  font-weight: auto;
+}
+@mixin equinox-sans-bold {
+  font-family: "Equinox Sans", sans-serif;
+  font-weight: bold;
+}
 * {
   outline: 0;
   margin: 0;
@@ -44,6 +98,49 @@ html {
 body {
   height: 100vh;
   overflow: hidden;
+  @include equinox-sans;
+}
+
+// Equinox fonts
+#app-root, .MuiDialog-root, .MuiPopover-root, .MuiDrawer-root   {
+  @include equinox-sans;
+  .MuiTypography-root  {
+		@include equinox-sans;
+	}
+  .MuiBox-root {
+		@include equinox-sans;
+  }
+  .MuiButton-root {
+		@include equinox-sans;
+  }
+  .MuiChip-root {
+		@include equinox-sans;
+  }
+  .MuiTab-root {
+		@include equinox-sans;
+  }
+  .MuiDataGrid-root {
+		@include equinox-sans;
+  }
+  .MuiTreeItem-root, .MuiTreeItem-label {
+    @include equinox-sans;
+  }
+  .MuiFormControl-root {
+    @include equinox-sans;
+  }
+  .MuiInputLabel-root {
+    @include equinox-sans;
+  }
+  .MuiDateCalendar-root, .MuiPickersCalendarHeader-labelContainer, .MuiPickersYear-yearButton, .MuiPickersDay-root {
+    @include equinox-sans;
+  }
+  .MuiPaper-root {
+    @include equinox-sans;
+  }
+  .MuiGrid-root {
+    @include equinox-sans;
+  }
+
 }
 
 .logo {

@@ -1,6 +1,8 @@
 import { COUNTRY_CODES } from "@config/app-config";
 import CryptoJS from "crypto-js";
 import { first as _first } from "lodash";
+import axios from "axios";
+import { APPOINTMENTS } from "@config/api-config";
 
 export const decryptBase64ToJSONArray = (base64EncodedString) => {
   // Decode the base64 encoded string.
@@ -40,6 +42,21 @@ export const getCurrencyByLocationId = (locationId) => {
   const countryId = _first(locations?.filter((location) => location.id === locID.locationId))?.countryId;
   return getCurrencyByCountryCode(countries[countryId]?.code);
 };
+
+export const getCountryNameByCountryId = (countryId) => {
+  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
+  if (countries) return countries[countryId].name;
+};
+
+export const getCountryStateNameByIds = (countryId, stateId) => {
+  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
+  if (countries)
+    return {
+      country: countries[countryId]?.name,
+      state: countries[countryId]?.states[stateId]?.name
+    };
+};
+
 export const encryptData = (data) => {
   if (data) {
     const randomPassphrase = process.env.CRYPTO_SECRET_KEY;
@@ -50,8 +67,12 @@ export const encryptData = (data) => {
 export const decryptData = (data) => {
   if (data) {
     const randomPassphrase = process.env.CRYPTO_SECRET_KEY;
-    var bytes = CryptoJS.AES.decrypt(data, randomPassphrase);
+    const bytes = CryptoJS.AES.decrypt(data, randomPassphrase);
     return bytes.toString(CryptoJS.enc.Utf8);
   }
   return "";
+};
+
+export const postAxiosCall = (data) => {
+  return axios.post(`${APPOINTMENTS.getAddCardToken()}`, data);
 };

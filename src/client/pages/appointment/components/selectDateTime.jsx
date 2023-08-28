@@ -102,7 +102,7 @@ const SelectDateTime = ({
           serviceGrp.services.forEach((service) => {
             if (service?.id === selectedCriteria.serviceId) {
               apiPayload = {
-                locationId: locationId,
+                locationId,
                 eventTypeId: selectedCriteria.serviceId,
                 preference: service.preference,
                 addons: serviceAddOns ? serviceAddOns.filter((e) => e.serviceId === service?.id)?.map((e) => e.id) : []
@@ -184,9 +184,7 @@ const SelectDateTime = ({
     setSelectedSlots([]);
   };
 
-  return isLoading ? (
-    <Backdrop open={isLoading} />
-  ) : (
+  return (
     <>
       <Box sx={AppointmentStyles().newAppointmentBox}>
         <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
@@ -244,32 +242,35 @@ const SelectDateTime = ({
                 selectedCriteria={selectedCriteria}
                 getGroupData={getGroupData}
               />
-
-              <AvailabilityTimeSlots
-                availabilities={availabilities}
-                selectedStates={selectedStates}
-                selectedDate={selectedDate}
-                selectedSlots={selectedSlots}
-                selectedCriteria={selectedCriteria}
-                setSelectedSlots={setSelectedSlots}
-                setAllTabsPayload={setAllTabsPayload}
-                allTabsPayload={allTabsPayload}
-                timeZone={timeZone}
-              />
+              {isLoading ? (
+                <Backdrop open={isLoading} />
+              ) : (
+                <AvailabilityTimeSlots
+                  availabilities={availabilities}
+                  selectedStates={selectedStates}
+                  selectedDate={selectedDate}
+                  selectedSlots={selectedSlots}
+                  selectedCriteria={selectedCriteria}
+                  setSelectedSlots={setSelectedSlots}
+                  setAllTabsPayload={setAllTabsPayload}
+                  allTabsPayload={allTabsPayload}
+                  timeZone={timeZone}
+                />
+              )}
             </div>
           </Grid>
           <Grid item lg={4} sx={{ marginTop: "20px" }}>
-            <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
-              <DateCalendarNotes
-                locationId={locationId}
-                employeeId={
-                  selectedSlots?.length &&
-                  selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId
-                }
-                appointmentDate={selectedDate}
-                handleAppointmentDate={handleAppointmentDate}
-              />
-            </Paper>
+              <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
+                <DateCalendarNotes
+                  locationId={locationId}
+                  employeeId={
+                    selectedSlots?.length &&
+                    selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId
+                  }
+                  appointmentDate={selectedDate}
+                  handleAppointmentDate={handleAppointmentDate}
+                />
+              </Paper>
           </Grid>
         </Grid>
       </Box>

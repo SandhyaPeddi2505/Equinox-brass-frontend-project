@@ -1,46 +1,48 @@
-import React, { useState, useEffect, useRef } from "react";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  CircularProgress,
+  Dialog,
+  Divider,
+  Grid,
+  IconButton,
+  InputAdornment,
+  TextField,
+  Typography
+} from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import React, { useEffect, useRef, useState } from "react";
+import { getAvailableSlots, updateCheckIn, cancelEvent } from "@redux/slices/universalCalendar.slice";
+import { updateAppointment, getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
 
 import {
-  Box,
-  Grid,
-  Typography,
-  Button,
-  IconButton,
-  Divider,
-  TextField,
-  Autocomplete,
-  InputAdornment,
-  Dialog,
-  CircularProgress
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
-import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
-import popoverBgImage from "@assets/images/appointment-details-popup.png";
-import { locales } from "@translations";
-import { DATE_CONFIG } from "@config/app-config";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import {
-  getTimeSlots,
-  getInitials,
-  getFullName,
   convertTime12to24,
+  getFullName,
   getFullServiceName,
-  getOtherAppointment
+  getInitials,
+  getOtherAppointment,
+  getTimeSlots
 } from "@utils/appointment";
-import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { Controller, useForm } from "react-hook-form";
-import moment from "moment";
-import CalendarStyles from "../calendarStyleConstants";
-import { getAvailableSlots, updateCheckIn, updateEvent, cancelEvent } from "@redux/slices/universalCalendar.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { getCachedUser } from "@config/msal-auth";
-import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
-import { first as _first } from "lodash";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { useDispatch, useSelector } from "react-redux";
+
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
+import CalendarStyles from "../calendarStyleConstants";
+import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
+import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
+import CloseIcon from "@mui/icons-material/Close";
+import { DATE_CONFIG } from "@config/app-config";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { first as _first } from "lodash";
 import { decryptData } from "@utils/common";
+import { getCachedUser } from "@config/msal-auth";
+import { locales } from "@translations";
+import moment from "moment";
+import { showSnackBar } from "@redux/slices/global";
+import { useNavigate } from "react-router-dom";
+import { REDUX_KEYS } from "@config/app-config";
+import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 
 export default function AppointmentPopover({
   selectedEvent,
@@ -49,24 +51,81 @@ export default function AppointmentPopover({
   isAppointmentCheckedIn,
   fetchEvents,
   currentUserId,
-  showMyCalendar
+  showMyCalendar,
+  locationId,
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const test = useSelector((state) => state[REDUX_KEYS.APPOINTMENT])
+  const [timeSlot, setTimeSlot] = useState(`${moment(new Date(selectedEvent?.start)).format("hh:mm A")} - ${moment(new Date(selectedEvent?.end)).format("hh:mm A")}`);
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
   const dispatch = useDispatch();
+  
   const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.date).format(DATE_CONFIG.DATE_FORMAT));
   const [availableSlots, setAvailableSlots] = useState([]);
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
   const [openWarningDialog, setOpenWarningDialog] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [timeSlot, setTimeSlot] = useState(
-    `${moment(new Date(selectedEvent?.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
-      new Date(selectedEvent?.end)
-    ).format(DATE_CONFIG.TIME_FORMAT)}`
-  );
+  const [isSaveDisabled, setIsSaveDisabled] = useState(true);
+  const [timeRange, setTimeRange] = useState([]);
+
+  const _selectedDate = selectedEvent?.date ?? undefined;
+
+  const getAvailableDateSlotsData = (startDate) => {
+    const options = [];
+    const numberOfDays = 15;
+    const currentDate = new Date(startDate);
+
+    for (let i = 0; i < numberOfDays; i++) {
+      const nextDate = new Date(currentDate);
+      nextDate.setDate(currentDate.getDate() + i);
+      options.push(moment(nextDate).format(DATE_CONFIG.DATE_FORMAT)); // Format the date as a string
+    }
+    return options;
+  };
+
+  const dateOptions = getAvailableDateSlotsData(_selectedDate);
+  const fetchTimeSlots = (selectedDate) => {
+    //Fetching Time Slot Start
+    const selectedService = selectedEvent?.services ?? [];
+    if(selectedService.length) {
+      const eventTypeId = selectedService[0]?.id;
+      const addons = selectedService[0]?.addons;
+      const resourceId = selectedEvent?.resourceId;
+      const apiPayload = {
+        locationId,
+        eventTypeId,
+        preference: {
+          type: "PRACTITIONER",
+          value: resourceId
+        },
+        addons,
+        date: moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+      };
+      const timeSlotsData = dispatch(getPractitionersAvailabilities(apiPayload))
+      timeSlotsData.then((res) => {
+        const practTimeSlots = res?.payload?.result?.filter((practitioner) => {
+          return parseInt(practitioner?.employeeId) === parseInt(resourceId)
+        })
+        const arrPractTimeSlots  = practTimeSlots ?? []
+        const timeSlotPrepData = arrPractTimeSlots[0]?.timeSlots?.map((timeSlotObj) => {
+          const st = moment(timeSlotObj?.startTime, ["HH:mm"]).format("h:mm A");
+          const et = moment(timeSlotObj?.endTime, ["HH:mm"]).format("h:mm A");
+          return { "title": st + " - " + et }
+        })
+        setTimeRange(timeSlotPrepData ?? [])
+      })
+    }
+    //Fetching Time Slot End    
+  }
+
   const isSkip = useRef(true);
+
+  useEffect(() => {
+    fetchTimeSlots(selectedDate)
+  }, [selectedDate])
+
   useEffect(() => {
     if (isSkip.current) {
       isSkip.current = false;
@@ -89,6 +148,16 @@ export default function AppointmentPopover({
         );
       });
   }, []);
+
+  useEffect(() => {
+    if(timeRange?.length === 0)
+      setIsSaveDisabled(true)
+    else {
+      (isDateChanged || isTimeSlotChanged) && setIsSaveDisabled(false)
+    }
+    setTimeSlot(timeRange[0]?.title ?? "NA")
+  }, [isDateChanged, isTimeSlotChanged, timeRange])
+  
 
   const handleCheckIn = () => {
     const body = {
@@ -131,21 +200,25 @@ export default function AppointmentPopover({
   });
 
   const onSubmit = (data) => {
-    const payload = {
+    const reschedulePayload = {
       appointmentId: selectedEvent?.id,
-      clientId: selectedEvent?.customerId,
-      appointmentDate: moment(data?.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      rescheduledBy: getCachedUser()?.username?.toLowerCase(),
-      timeSlot: {
-        start: data?.timeSlot ? convertTime12to24(data?.timeSlot?.split("-")[0]?.trim()) : "",
-        end: data?.timeSlot ? convertTime12to24(data?.timeSlot?.split("-")[1]?.trim()) : ""
+      payload: {
+        applyToSeries: false,
+        validationOnly: false,
+        rescheduledBy: currentUserId,
+        appointmentNotes: "Rescheduled",
+        event: {
+          startDate: moment(data?.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+          startTime: data?.timeSlot ? convertTime12to24(data?.timeSlot?.split("-")[0]?.trim()) : "",
+        }
       }
     };
-    rescheduleEvent(payload);
+    
+    rescheduleEvent(reschedulePayload);
   };
 
   const rescheduleEvent = (payload) => {
-    dispatch(updateEvent(payload))
+    dispatch(updateAppointment(payload))
       .unwrap()
       .then((resp) => {
         dispatch(
@@ -179,17 +252,6 @@ export default function AppointmentPopover({
       onClose();
       navigate("/appointment-details", { state: { selectedEvent, showMyCalendar } });
     }
-  };
-
-  const getAvailableDateSlots = (slots) => {
-    const maxDate = moment(new Date()).add("2", "weeks").format(DATE_CONFIG.DATE_FORMAT);
-
-    const dateSlots = slots?.map((x) => {
-      if (moment(x?.date).format(DATE_CONFIG.DATE_FORMAT) < maxDate) {
-        return moment(x.date).format(DATE_CONFIG.DATE_FORMAT);
-      }
-    });
-    return [...new Set(dateSlots)];
   };
 
   const getTimeSlotsByDate = (date) => {
@@ -324,7 +386,7 @@ export default function AppointmentPopover({
                   <Autocomplete
                     freeSolo
                     disabled={selectedEvent.otherAppointmentTypeId !== 0}
-                    options={getAvailableDateSlots(availableSlots)}
+                    options={dateOptions}
                     sx={{}}
                     value={selectedDate}
                     onChange={(event, value) => {
@@ -366,7 +428,7 @@ export default function AppointmentPopover({
                   <Autocomplete
                     freeSolo
                     disabled={selectedEvent.otherAppointmentTypeId !== 0}
-                    options={getTimeSlotsByDate(selectedDate)}
+                    options={timeRange?.map((option) => option.title) ?? []}
                     sx={CalendarStyles().autoCompleteTextFeild}
                     value={timeSlot}
                     renderInput={(params) => (
@@ -464,11 +526,11 @@ export default function AppointmentPopover({
                   {locales[language].VIEW_DETAILS}
                 </Button>
                 <Button
-                  disabled={!(isDateChanged && isTimeSlotChanged)}
+                  disabled={isSaveDisabled}
                   autoFocus
                   onClick={handleSubmit(onSubmit)}
                   sx={
-                    !(isDateChanged && isTimeSlotChanged)
+                    isSaveDisabled
                       ? CalendarStyles().disabledButton
                       : CalendarStyles().saveButton
                   }
