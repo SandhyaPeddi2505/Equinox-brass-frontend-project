@@ -1,6 +1,6 @@
 import "../index.scss";
 
-import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH } from "@config/app-config";
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH,STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
 import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
@@ -91,6 +91,8 @@ const NewAppointmentDialog = ({
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
+  const multiRecurringWithStatusPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload)?.data;
+  const hasError = multiRecurringWithStatusPayload.some(item => item.recurring.type === STATUS_CHECKS.ERROR);
 
   const {
     register,
@@ -470,7 +472,7 @@ const NewAppointmentDialog = ({
         );
       case 5:
         return (
-          !recurringCheckState?.data &&
+          !hasError && 
           selectedSlots?.length > 0 &&
           selectedSlots.length === getAllValidServices(allTabsPayload, serviceAddOns)?.length
         );

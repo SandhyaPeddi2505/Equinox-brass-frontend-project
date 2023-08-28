@@ -6,14 +6,16 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
-import { REGEX, constants, DATE_CONFIG, days, week, months, calenderInverval,RECURRING_TYPES_V2 } from "@config/app-config";
+import { REGEX, constants, DATE_CONFIG, days, week, months, calenderInverval,RECURRING_TYPES_V2,STATUS_CHECKS } from "@config/app-config";
 import Caution from "@assets/images/svg/caution.svg";
 import {
   fetcCheckAvailiblityServices,
   setEventRecurringState,
   settRecurringPayload,
   setMultiRecurringPayload,
-  popMultiRecurringPayload
+  popMultiRecurringPayload,
+  setMultiRecurringStatusPayload,
+  popMultiRecurringStatusPayload
 } from "@redux/slices/appointmentSlice";
 import { convertDateToUTC, getDayNameFromDate } from "@utils/date";
 import {
@@ -37,6 +39,7 @@ import {
 import { showSnackBar } from "@redux/slices/global";
 import { daysCheckBoxes, getWeekdayOrderInMonth } from "@utils/recurringAppointment";
 import { get as _get, isEmpty, first as _first } from "lodash";
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 
 const RecurringAppointment = ({
   selectedSlots,
@@ -95,6 +98,7 @@ const RecurringAppointment = ({
   const selectedServices = _first(_first(allTabsPayload).services.filter(service => service.id === selecteSerId));
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
+  const multiRecurringWithStatusPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload);
   const checkFieldsEmpty = () => {
     if (
       !startDate ||
@@ -144,9 +148,11 @@ const RecurringAppointment = ({
       setDaysCheckBoxesData([...daysCheckBoxesData]);
     }
   }, [filteredMultiRecurringPayload]);
-
   const serviceSelectedData = () => {
     const recurringData = _first(filteredMultiRecurringPayload)?.recurring;
+    if(recurringData.type===STATUS_CHECKS.ERROR){
+      setErrorString(recurringData?.recurring_err_message);
+    }
     const momentStart = moment(recurringData?.start).format(`${DATE_CONFIG.DATE_FORMAT} `)
     const momentEnd = moment(recurringData?.end).format(`${DATE_CONFIG.DATE_FORMAT} `)
     const recurringSelections = _first(filteredMultiRecurringPayload)?.recurring?.recurring_type_selections;
@@ -322,7 +328,7 @@ const newSubmitPayload={
      {
         eventTypeId: selecteSerId,
         serviceProviderPref: selectedServices?.trainerPref,
-        addons: selectedServices.addOns?.length ? selectedServices.addOns.map((eachItem) => eachItem.id) : [],
+        addons: selectedServices?.addOns?.length ? selectedServices?.addOns.map((eachItem) => eachItem.id) : [],
         startDate: payload?.recurring?.start,
         startTime:payload?.timeSlot?.start,
         employees: [
@@ -355,8 +361,10 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
         setIsLoading(false);
         if (resp) {
           setIsLoading(false);
-          dispatch(settRecurringPayload({ state: "Success", data: payload }));
-          dispatch(setMultiRecurringPayload({ state: "Success", data: payload }));
+          payload.recurring.type = STATUS_CHECKS.SUCCESS;
+          dispatch(settRecurringPayload({ state: STATUS_CHECKS.SUCCESS, data: payload }));
+          dispatch(setMultiRecurringStatusPayload({ state: STATUS_CHECKS.SUCCESS, data: payload }));
+          dispatch(setMultiRecurringPayload({ state: STATUS_CHECKS.SUCCESS, data: payload }));
           dispatch(setEventRecurringState({ state: true, data: false }));
           dispatch(
             showSnackBar({
@@ -367,7 +375,6 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
           );
           setErrorString(null);
         } else {
-          dispatch(setEventRecurringState({ state: true, data: false }));
           if (!isEmpty(resp?.messages)) {
             setErrorString(_get(_first(resp?.messages), "friendlyMessage", null));
           }
@@ -376,7 +383,9 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       })
       .catch((err) => {
         setIsLoading(false);
-        dispatch(setEventRecurringState({ state: true, data: true }));
+        payload.recurring.recurring_err_message = err?.message;
+        payload.recurring.type = STATUS_CHECKS.ERROR
+        dispatch(setMultiRecurringStatusPayload({ state: STATUS_CHECKS.ERROR, data: payload }));
         setErrorString(err?.message);
         setDaysCheckBoxesData([...daysCheckBoxesData]);
       });
@@ -384,8 +393,8 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
 
   const handleCheckAvailability = () => {
     setDaysCheckBoxesData([...daysCheckBoxesData]);
-    dispatch(setEventRecurringState({ state: true, data: true }));
     dispatch(popMultiRecurringPayload(selecteSerId));
+    dispatch(popMultiRecurringStatusPayload(selecteSerId));
     const checkedDays = daysCheckBoxesData.filter((checkbox) => checkbox.isChecked).map((checkbox) => checkbox.id);
     const payload = {
       serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selecteSerId,

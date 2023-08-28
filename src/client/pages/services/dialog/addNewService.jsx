@@ -6,7 +6,7 @@ import AddNewServiceForm from "@pages/services/main/AddNewServiceForm";
 import AddNewServiceSummary from "@pages/services/main/AddNewServiceSummary";
 import GroupwiseCheckbox from "./serviceListCheckBox/groupwiseCheckbox";
 import CloseIcon from "@mui/icons-material/Close";
-import { SERVICE_TYPES } from "@config/app-config";
+import { SERVICE_TYPES, serviceConstant } from "@config/app-config";
 import ServiceStyles from "../ServicesStyleConstants";
 import Stepper from "@components/stepper";
 import { find as _find } from "lodash";

@@ -16,9 +16,7 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
   const selectedServiceGroup =
     serviceSelectionGroupedList?.length &&
     serviceSelectionGroupedList.find((e) => e.serviceGroupId === selectedCriteria.groupId);
-  useEffect(()=>{
-    dispatch(setEventRecurringState({ state: true, data: false }));
-  },[])
+
   return (
     <Box sx={AppointmentStyles().practitionerTabsBox}>
       <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>
