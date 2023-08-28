@@ -14,16 +14,9 @@ import noIcon from "@assets/images/svg/no-icon.svg";
 import LinearProgress, { linearProgressClasses } from "@mui/material/LinearProgress";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
-import { closeSnackBar, showSnackBar } from "@redux/slices/global";
-import { useDispatch, useSelector } from "react-redux";
+import { closeSnackBar } from "@redux/slices/global";
+import { useDispatch } from "react-redux";
 
-import { getAllServiceGroups } from "@redux/slices/serviceGroup";
-import SuccessPopUp from "@pages/appointment/dialog/successPopup";
-import { locales } from "@translations";
-import { emitter } from "@utils/emitter";
-import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
-import { getCachedUser } from "@config/msal-auth";
-import { encryptJSONArrayToBase64 } from "@utils/common.js";
 import NewAppointmentButton from "./newAppointmentButton";
 const NewAppointmentDialog = lazy(() => import("../appointment/dialog/newAppointmentDialog"));
 import "@assets/scss/index.scss";

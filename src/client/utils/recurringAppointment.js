@@ -147,6 +147,8 @@ export const getWeekNumber = (date) => {
 export const getNumberOfAppointments = (recurringData) => {
   let startDate = new Date(recurringData.start);
   let endDate = new Date(recurringData.end);
+  let momentStartDate = moment(recurringData.start);
+  let momentEndDate = moment(recurringData.end);
   let totalAppointments = 0;
   const frequency = recurringData.recurring_frequency;
   if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
@@ -155,9 +157,9 @@ export const getNumberOfAppointments = (recurringData) => {
     totalAppointments = occurrences.reduce((acc, count) => acc + count, 0);
   } else if (recurringData.recurring_type === RECURRING_TYPES.DAY) {
     const daysInterval = Number(recurringData?.recurring_type_selections?.day);
-    while (startDate <= endDate) {
+    while (momentStartDate.isSameOrBefore(momentEndDate)) {
       totalAppointments++;
-      startDate = new Date(startDate.setDate(startDate.getDate() + daysInterval));
+      momentStartDate = momentStartDate.add(daysInterval, "days");
     }
   } else if (recurringData.recurring_type === RECURRING_TYPES.MONTH) {
     const monthData = recurringData?.recurring_type_selections?.month;
@@ -183,8 +185,8 @@ export const getNumberOfAppointments = (recurringData) => {
       }
     }
   }
-  if (frequency && totalAppointments > 1) {
-    totalAppointments = Math.floor(totalAppointments / frequency);
+  if (recurringData.recurring_type !== RECURRING_TYPES.DAY && frequency && totalAppointments > 1) {
+    totalAppointments = Math.floor(totalAppointments / Number(frequency));
   }
 
   return totalAppointments;
