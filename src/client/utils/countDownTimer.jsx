@@ -33,9 +33,12 @@ export const CountdownTimer = ({ targetDate }) => {
   return <span>{formatTime(hours) + "h:" + formatTime(minutes) + "m:" + formatTime(seconds) + "s"}</span>;
 };
 
-export const timeSlots = Array.from(new Array(24 * 2)).map(
-  (_, index) => `${index < 20 ? "0" : ""}${Math.floor(index / 2)}:${index % 2 === 0 ? "00" : "30"}`
-);
+export const timeSlots = Array.from({ length: (22 - 7) * 2 + 1 }, (_, index) => {
+  const totalMinutes = index * 30;
+  const hours = Math.floor(totalMinutes / 60) + 7;
+  const minutes = totalMinutes % 60;
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+});
 export const rescheduleTimeSlots = Array.from(new Array(31)).map((_, index) => {
   const hour = Math.floor(index / 2) + 7;
   const minute = index % 2 === 0 ? "00" : "30";
