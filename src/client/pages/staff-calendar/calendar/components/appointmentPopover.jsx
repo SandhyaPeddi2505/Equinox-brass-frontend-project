@@ -107,11 +107,17 @@ export default function AppointmentPopover({
           return parseInt(practitioner?.employeeId) === parseInt(resourceId)
         })
         const arrPractTimeSlots  = practTimeSlots ?? []
-        const timeSlotPrepData = arrPractTimeSlots[0]?.timeSlots?.map((timeSlotObj) => {
+        const timeSlotPrepData = []
+        if(selectedEvent && !isDateChanged) {
+          timeSlotPrepData.push({ 
+            "title": moment(selectedEvent?.start, ["HH:mm"]).format("h:mm A") + " - " + moment(selectedEvent?.end, ["HH:mm"]).format("h:mm A")
+          })
+        }
+        arrPractTimeSlots[0]?.timeSlots?.map((timeSlotObj) => {
           const st = moment(timeSlotObj?.startTime, ["HH:mm"]).format("h:mm A");
           const et = moment(timeSlotObj?.endTime, ["HH:mm"]).format("h:mm A");
-          return { "title": st + " - " + et }
-        })
+          timeSlotPrepData.push({ "title": st + " - " + et });
+        });
         setTimeRange(timeSlotPrepData ?? [])
       })
     }
@@ -148,12 +154,14 @@ export default function AppointmentPopover({
   }, []);
 
   useEffect(() => {
-    if(timeRange?.length === 0)
+    if(timeRange?.length === 0) {
       setIsSaveDisabled(true)
-    else {
+    } else {
       (isDateChanged || isTimeSlotChanged) && setIsSaveDisabled(false)
     }
-    setTimeSlot(timeRange[0]?.title ?? "NA")
+    if(isDateChanged) {
+      setTimeSlot(timeRange[0]?.title ?? "NA")
+    }
   }, [isDateChanged, isTimeSlotChanged, timeRange])
   
 
@@ -430,6 +438,11 @@ export default function AppointmentPopover({
                     options={timeRange?.map((option) => option.title) ?? []}
                     sx={CalendarStyles().autoCompleteTextFeild}
                     value={timeSlot}
+                    onChange={(event, value) => {
+                      onChange(value);
+                      setIsTimeSlotChanged(true);
+                      value ? setTimeSlot(value) : setTimeSlot("");
+                    }}
                     renderInput={(params) => (
                       <TextField
                         {...params}
@@ -452,11 +465,6 @@ export default function AppointmentPopover({
                         }}
                       />
                     )}
-                    onChange={(event, value) => {
-                      onChange(value);
-                      setIsTimeSlotChanged(true);
-                      value ? setTimeSlot(value) : setTimeSlot("");
-                    }}
                   />
                 )}
               />
