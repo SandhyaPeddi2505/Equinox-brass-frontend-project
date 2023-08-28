@@ -108,11 +108,12 @@ const RescheduleAppointment = ({
       const apiPayload = {
         eventTypeId: serviceId,
         addons: addons?.length ? addons.map((item) => item.id) : [],
-        preference: isAny
-          ? null
-          : Number(selectedPractitioner) > 0
-          ? { type: PREFERENCES.PRACTITIONER, value: Number(selectedPractitioner) }
-          : { type: PREFERENCES.GENDER, value: modifiedString },
+        preference:
+          (!isAny &&
+            (Number(selectedPractitioner) > 0
+              ? { type: PREFERENCES.PRACTITIONER, value: Number(selectedPractitioner) }
+              : { type: PREFERENCES.GENDER, value: modifiedString })) ||
+          null,
         locationId,
         date: convertDateToUTC(appointmentDate, true)
       };
@@ -124,10 +125,10 @@ const RescheduleAppointment = ({
           const trainerPref = initialPractitioner?.trainerPref;
           const modifiedResponse = {
             any: Boolean(!preferenceValue),
-            selectedIdTimeSlots: !preferenceValue
-              ? (trainerPref === PRACTITIONER_TYPES.ANY && resp?.result) ||
-                resp?.result?.filter((e) => [e.gender].includes(PREFERENCES[trainerPref]))
-              : resp?.result?.filter((e) => [Number(e.employeeId), e.gender].includes(preferenceValue)),
+            selectedIdTimeSlots: preferenceValue
+              ? resp?.result?.filter((e) => [Number(e.employeeId), e.gender].includes(preferenceValue))
+              : ([PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.REQUEST].includes(trainerPref) && resp?.result) ||
+                resp?.result?.filter((e) => [e.gender].includes(PREFERENCES[trainerPref])),
             serviceId: apiPayload.eventTypeId
           };
           setIsLoading(false);
