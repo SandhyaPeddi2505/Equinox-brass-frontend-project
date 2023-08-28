@@ -279,30 +279,30 @@ export default function AppointmentPopover({
       newReqPayload,
       eventInstanceId
     };
-    // dispatch(cancelEvent(payload))
-    //   .unwrap()
-    //   .then((resp) => {
-    //     setIsLoading(false);
-    //     dispatch(
-    //       showSnackBar({
-    //         open: true,
-    //         message: locales[language].CANCELLATION_SUCCESSFUL,
-    //         type: "success"
-    //       })
-    //     );
-    //     onClose();
-    //     fetchEvents();
-    //   })
-    //   .catch((err) => {
-    //     setIsLoading(false);
-    //     dispatch(
-    //       showSnackBar({
-    //         open: true,
-    //         message: err?.message,
-    //         type: "error"
-    //       })
-    //     );
-    //   });
+    dispatch(cancelEvent(payload))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].CANCELLATION_SUCCESSFUL,
+            type: "success"
+          })
+        );
+        onClose();
+        fetchEvents();
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
   };
   return (
     <>
@@ -501,7 +501,7 @@ export default function AppointmentPopover({
                 </Typography>
                 <Typography component="div" sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}>
                   {selectedEvent?.services &&
-                    _first(selectedEvent?.services)
+                    selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId)[0]
                       ?.addOn?.map((x) => x.name)
                       .join(", ")}
                 </Typography>
