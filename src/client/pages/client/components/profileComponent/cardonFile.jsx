@@ -77,11 +77,13 @@ function CardonFile(props) {
   const checkAddCardConfirmCookie = (intervalId) => {
     if (cookies.get(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
       if (cookies.get(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY).toLocaleLowerCase() === STATUS_CHECKS.SUCCESS) {
-        setIsLoading(false);
         cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
         stopInterval(intervalId);
         isAddCardUpdated.current = false;
-        updateClientCardsList();
+        setTimeout(() => {
+          updateClientCardsList();
+          setIsLoading(false);
+        }, 5000);
       } else {
         setIsLoading(false);
         dispatch(
