@@ -19,7 +19,7 @@ import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 import { get, isEmpty } from "lodash";
 import { isTimeGreaterThanOrEqual, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
-import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
+import { setEventRecurringState, popMultiRecurringPayload,popMultiRecurringStatusPayload } from "@redux/slices/appointmentSlice";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -46,7 +46,7 @@ function AvailabilityTimeSlots({
   const [selectedSlotDate, setSelectedSlotDate] = useState();
   const [timesSlot, setTimeSlot] = useState();
   const [timeslotClicked, setTimeslotClicked] = useState(false);
-  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
+  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload);
   const dataDisplay = selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId;
   const selectedSlotEmpID = selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId;
   const handleCheckboxChange = (event) => {
@@ -54,10 +54,10 @@ function AvailabilityTimeSlots({
     dispatch(setEventRecurringState({ state: true, data: event.target.checked }));
     if (!event.target.checked) {
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+      dispatch(popMultiRecurringStatusPayload(selectedCriteria?.serviceId));
     }
   };
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-
   const filteredMultiRecurringPayload = multiRecurringPayload?.data?.filter(
     (item) => item.serviceId === selectedCriteria.serviceId
   );
@@ -74,11 +74,12 @@ function AvailabilityTimeSlots({
       } else {
         setIsRecurring(false);
         dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+        dispatch(popMultiRecurringStatusPayload(selectedCriteria?.serviceId));
       }
     } else {
       setIsRecurring(false);
-      dispatch(setEventRecurringState({ state: true, data: false }));
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+      dispatch(popMultiRecurringStatusPayload(selectedCriteria?.serviceId));
     }
   };
 
@@ -239,7 +240,6 @@ function AvailabilityTimeSlots({
 
   function handleSlotSelection(timeSlot, clickValue) {
     setTimeslotClicked(!clickValue);
-    dispatch(setEventRecurringState({ state: true, data: false }));
     setIsRecurring(false);
     let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
     if (!isSlotSelected(timeSlot, modifiedSlots)) {

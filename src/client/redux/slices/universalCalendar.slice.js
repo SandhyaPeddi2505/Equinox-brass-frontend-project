@@ -244,11 +244,35 @@ export const universalCalendarSlice = createSlice({
       state.updateEvent.success = "";
       state.updateEvent.data = [];
     });
+    builder.addCase(getResourcesListV2.fulfilled, (state, action) => {
+      state.getResourcesListV2.loading = false;
+      state.getResourcesListV2.success = "success";
+      state.getResourcesListV2.data = [action.payload];
+      state.getResourcesListV2.error = "";
+    });
+    builder.addCase(getResourcesListV2.rejected, (state, action) => {
+      state.getResourcesListV2.loading = false;
+      state.getResourcesListV2.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.getResourcesListV2.error = ""; // action.error.message;
+      state.getResourcesListV2.data = [];
+    });
+    builder.addCase(getResourcesListV2.pending, (state) => {
+      state.getResourcesListV2.loading = true;
+      state.getResourcesListV2.error = "";
+      state.getResourcesListV2.success = "";
+      state.getResourcesListV2.data = [];
+    });
   }
 });
 
 export const getResourcesList = createAsyncThunk("getResourcesList", (payload) => {
   return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesList(), method: "PUT", data: payload }).then(
+    (response) => response
+  );
+});
+
+export const getResourcesListV2 = createAsyncThunk("getResourcesListV2", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesListV2(data), method: "PUT", data }).then(
     (response) => response
   );
 });

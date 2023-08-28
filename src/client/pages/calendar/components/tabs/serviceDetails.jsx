@@ -1,11 +1,12 @@
-import React from "react";
-import CalendarStyles from "../../calendarStyleConstants";
-import { Box, Typography, Grid, Divider } from "@mui/material";
-import { locales } from "@translations";
-import { useSelector } from "react-redux";
-import { getSumOfDuration } from "@utils/appointment";
-import moment from "moment";
+import { Box, Divider, Grid, Typography } from "@mui/material";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+
+import CalendarStyles from "../../calendarStyleConstants";
+import React from "react";
+import { getSumOfDuration } from "@utils/appointment";
+import { locales } from "@translations";
+import moment from "moment";
+import { useSelector } from "react-redux";
 
 export default function ServiceDetails({ service, selectedEvent }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -73,14 +74,14 @@ export default function ServiceDetails({ service, selectedEvent }) {
             </Box>
 
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {selectedEvent?.date &&
-                moment(selectedEvent?.date).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT}`)}
+              {selectedEvent?.start &&
+                moment(selectedEvent?.start).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT}`)}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {selectedEvent?.timeSlot?.startTime &&
-                moment(selectedEvent?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}
+              {selectedEvent?.start &&
+                moment(selectedEvent?.start).format(TIME_FORMAT.TIME)}
               {"-"}
-              {selectedEvent?.timeSlot?.endTime && moment(selectedEvent?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
+              {selectedEvent?.end && moment(selectedEvent?.end).format(TIME_FORMAT.TIME)}
             </Typography>
           </Box>
         </Grid>

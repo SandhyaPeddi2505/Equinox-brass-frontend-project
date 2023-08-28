@@ -46,8 +46,8 @@ const PractitionerTab = (props) => {
           {data.map((item, key) => {
             if (
               searchParam
-                ? item.trainerFirstName.toLowerCase().includes(searchParam.toLowerCase()) ||
-                  item.trainerLastName.toLowerCase().includes(searchParam.toLowerCase())
+                ? item.firstName.toLowerCase().includes(searchParam.toLowerCase()) ||
+                  item.lastName.toLowerCase().includes(searchParam.toLowerCase())
                 : true
             ) {
               return (
@@ -59,11 +59,11 @@ const PractitionerTab = (props) => {
                       disableRipple
                       disableElevation
                       sx={FilterStyles().checkBoxStyle}
-                      checked={practitionerId.includes(item.practitionerId)}
-                      onChange={(event) => handleCheckboxChange(event, item.practitionerId)}
+                      checked={practitionerId.includes(item.employeeId)}
+                      onChange={(event) => handleCheckboxChange(event, item.employeeId)}
                     />
                   }
-                  label={item.trainerFirstName + " " + item.trainerLastName}
+                  label={item.firstName + " " + item.lastName}
                 />
               );
             }

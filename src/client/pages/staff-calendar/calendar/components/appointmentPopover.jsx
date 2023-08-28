@@ -13,9 +13,7 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useRef, useState } from "react";
-import { getAvailableSlots, updateCheckIn, cancelEvent } from "@redux/slices/universalCalendar.slice";
-import { updateAppointment, getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
-
+import { cancelEvent, getAvailableSlots, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import {
   convertTime12to24,
   getFullName,
@@ -24,6 +22,7 @@ import {
   getOtherAppointment,
   getTimeSlots
 } from "@utils/appointment";
+import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
@@ -34,6 +33,7 @@ import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import { DATE_CONFIG } from "@config/app-config";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { REDUX_KEYS } from "@config/app-config";
 import { first as _first } from "lodash";
 import { decryptData } from "@utils/common";
 import { getCachedUser } from "@config/msal-auth";
@@ -41,7 +41,6 @@ import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { useNavigate } from "react-router-dom";
-import { REDUX_KEYS } from "@config/app-config";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 
 export default function AppointmentPopover({
@@ -61,7 +60,7 @@ export default function AppointmentPopover({
   const { language } = globalReducer;
   const dispatch = useDispatch();
   
-  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.date).format(DATE_CONFIG.DATE_FORMAT));
+  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.start).format(DATE_CONFIG.DATE_FORMAT));
   const [availableSlots, setAvailableSlots] = useState([]);
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
@@ -70,7 +69,7 @@ export default function AppointmentPopover({
   const [isSaveDisabled, setIsSaveDisabled] = useState(true);
   const [timeRange, setTimeRange] = useState([]);
 
-  const _selectedDate = selectedEvent?.date ?? undefined;
+  const _selectedDate = selectedEvent?.start ?? undefined;
 
   const getAvailableDateSlotsData = (startDate) => {
     const options = [];
@@ -84,7 +83,6 @@ export default function AppointmentPopover({
     }
     return options;
   };
-
   const dateOptions = getAvailableDateSlotsData(_selectedDate);
   const fetchTimeSlots = (selectedDate) => {
     //Fetching Time Slot Start
@@ -187,7 +185,7 @@ export default function AppointmentPopover({
   };
   const formValues = {
     date: new Date(selectedEvent?.start),
-    timeSlot: selectedEvent?.start + selectedEvent?.end
+    timeSlot: selectedEvent?.start + "-" + selectedEvent?.end
   };
   const {
     handleSubmit,
@@ -201,7 +199,7 @@ export default function AppointmentPopover({
 
   const onSubmit = (data) => {
     const reschedulePayload = {
-      appointmentId: selectedEvent?.id,
+      appointmentId: selectedEvent?.eventInstanceId,
       payload: {
         applyToSeries: false,
         validationOnly: false,
@@ -314,6 +312,7 @@ export default function AppointmentPopover({
           boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
           borderRadius: "10px",
           padding: "9px 15px 15px 27px",
+          backgroundColor: "white",
           "&::before": {
             backgroundColor: "white",
             content: '""',
@@ -330,21 +329,21 @@ export default function AppointmentPopover({
         <Box sx={CalendarStyles().popOverContent}>
           <Box sx={CalendarStyles().popOverHeader}>
             <Box sx={CalendarStyles().popOverInitials}>
-              {getInitials(`${selectedEvent?.clientFirstName} ${selectedEvent?.clientLastName}`)}
+              {getInitials(`${selectedEvent?.firstName} ${selectedEvent?.lastName}`)}
             </Box>
             <Box>
               <Typography component="div" sx={CalendarStyles().popOverHeaderText}>
-                {selectedEvent.otherAppointmentTypeId !== 0
-                  ? getOtherAppointment(selectedEvent.otherAppointmentTypeId)
-                  : getFullName(selectedEvent?.clientFirstName, selectedEvent?.clientLastName)}{" "}
-                {selectedEvent.otherAppointmentTypeId === 0 && (
+                {selectedEvent?.otherAppointmentTypeId !== 0
+                  ? getOtherAppointment(selectedEvent?.otherAppointmentTypeId)
+                  : getFullName(selectedEvent?.firstName, selectedEvent?.lastName)}{" "}
+                {selectedEvent?.otherAppointmentTypeId === 0 && (
                   <span style={CalendarStyles().popOverMemberText}>({selectedEvent?.clientType})</span>
                 )}
               </Typography>
-              {selectedEvent.otherAppointmentTypeId === 0 && (
+              {selectedEvent?.otherAppointmentTypeId === 0 && (
                 <Typography component="div" sx={CalendarStyles().popOverCustomerIdText}>
                   <span style={CalendarStyles().popOverCustomerIdSpan}>
-                    {locales[language].CUSTOMER_ID} {selectedEvent?.customerId}
+                    {locales[language].CUSTOMER_ID} {selectedEvent?.externalId}
                   </span>
                 </Typography>
               )}
@@ -359,7 +358,7 @@ export default function AppointmentPopover({
                 }}
               />
             </IconButton>
-            {selectedEvent.otherAppointmentTypeId === 0 &&
+            {selectedEvent?.otherAppointmentTypeId === 0 &&
               (!isCheckIn ? (
                 <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
                   <img src={CheckInIcon} style={CalendarStyles().loginIcon} />
@@ -385,7 +384,7 @@ export default function AppointmentPopover({
                 render={({ field: { onChange, value } }) => (
                   <Autocomplete
                     freeSolo
-                    disabled={selectedEvent.otherAppointmentTypeId !== 0}
+                    disabled={selectedEvent?.otherAppointmentTypeId !== 0}
                     options={dateOptions}
                     sx={{}}
                     value={selectedDate}
@@ -399,7 +398,7 @@ export default function AppointmentPopover({
                         {...params}
                         label={locales[language].DATE}
                         variant="outlined"
-                        disabled={selectedEvent.otherAppointmentTypeId !== 0}
+                        disabled={selectedEvent?.otherAppointmentTypeId !== 0}
                         sx={CalendarStyles().autoCompleteText}
                         InputProps={{
                           ...params.InputProps,
@@ -427,7 +426,7 @@ export default function AppointmentPopover({
                 render={({ field: { onChange, value } }) => (
                   <Autocomplete
                     freeSolo
-                    disabled={selectedEvent.otherAppointmentTypeId !== 0}
+                    disabled={selectedEvent?.otherAppointmentTypeId !== 0}
                     options={timeRange?.map((option) => option.title) ?? []}
                     sx={CalendarStyles().autoCompleteTextFeild}
                     value={timeSlot}
@@ -436,7 +435,7 @@ export default function AppointmentPopover({
                         {...params}
                         label={locales[language].TIME_SLOTS}
                         variant="outlined"
-                        disabled={selectedEvent.otherAppointmentTypeId !== 0}
+                        disabled={selectedEvent?.otherAppointmentTypeId !== 0}
                         sx={CalendarStyles().autoCompleteText}
                         InputProps={{
                           ...params.InputProps,
@@ -466,7 +465,7 @@ export default function AppointmentPopover({
           <Box sx={CalendarStyles().serviceContainer}>
             <Grid container>
               <Grid item lg={6}>
-                {selectedEvent.otherAppointmentTypeId === 0 && (
+                {selectedEvent?.otherAppointmentTypeId === 0 && (
                   <>
                     <Typography component="div" sx={CalendarStyles().serviceTitles}>
                       {locales[language].SERVICES}
@@ -474,9 +473,11 @@ export default function AppointmentPopover({
 
                     <Typography component="div" sx={CalendarStyles().serviceText}>
                       {selectedEvent?.services
-                        ? selectedEvent?.services?.map((x) =>
-                            getFullServiceName({ parentServiceName: selectedEvent?.parentServiceName, name: x?.name })
-                          )
+                        ? selectedEvent?.services?.map((x) => {
+                          if(x.eventInstanceId === selectedEvent.eventInstanceId) {
+                            return getFullServiceName({ parentServiceName: x?.parentServiceName, name: x?.name })
+                          }
+                        })
                         : ""}
                     </Typography>
                   </>
@@ -493,14 +494,14 @@ export default function AppointmentPopover({
             </Grid>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
-            {selectedEvent.otherAppointmentTypeId === 0 && (
+            {selectedEvent?.otherAppointmentTypeId === 0 && (
               <>
                 <Typography component="div" sx={CalendarStyles().serviceTitles}>
                   {locales[language].ADD_ONS}
                 </Typography>
                 <Typography component="div" sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}>
                   {selectedEvent?.services &&
-                    _first(selectedEvent?.services)
+                    selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId)[0]
                       ?.addOn?.map((x) => x.name)
                       .join(", ")}
                 </Typography>
@@ -508,7 +509,7 @@ export default function AppointmentPopover({
             )}
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
-            {selectedEvent.otherAppointmentTypeId === 0 && (
+            {selectedEvent?.otherAppointmentTypeId === 0 && (
               <>
                 <Typography component="div" sx={CalendarStyles().serviceTitles}>
                   {locales[language].NOTES}
@@ -520,7 +521,7 @@ export default function AppointmentPopover({
             )}
           </Box>
           <Box sx={CalendarStyles().footerButtons}>
-            {selectedEvent.otherAppointmentTypeId === 0 ? (
+            {selectedEvent?.otherAppointmentTypeId === 0 ? (
               <>
                 <Button onClick={handleNavigateViewDetails} sx={CalendarStyles().viewDetails}>
                   {locales[language].VIEW_DETAILS}

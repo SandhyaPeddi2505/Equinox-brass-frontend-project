@@ -184,7 +184,7 @@ export default function AppointmentPopover({
   };
   const formValues = {
     date: new Date(selectedEvent?.start),
-    timeSlot: selectedEvent?.start + selectedEvent?.end
+    timeSlot: selectedEvent?.start + "-" + selectedEvent?.end
   };
   const {
     handleSubmit,
@@ -246,7 +246,6 @@ export default function AppointmentPopover({
       navigate("/appointment-details", { state: { selectedEvent } });
     }
   };
-
   const getAvailableDateSlots = (slots) => {
     const maxDate = moment(new Date()).add("2", "weeks").format(DATE_CONFIG.DATE_FORMAT);
 
@@ -339,13 +338,13 @@ export default function AppointmentPopover({
           <Box sx={CalendarStyles().popOverContent}>
             <Box sx={CalendarStyles().popOverHeader}>
               <Box sx={CalendarStyles().popOverInitials}>
-                {getInitials(`${selectedEvent?.clientFirstName} ${selectedEvent?.clientLastName}`)}
+                {getInitials(`${selectedEvent?.firstName} ${selectedEvent?.lastName}`)}
               </Box>
               <Box>
                 <Typography component="div" sx={CalendarStyles().popOverHeaderText}>
                   {selectedEvent?.otherAppointmentTypeId !== 0
                     ? getOtherAppointment(selectedEvent?.otherAppointmentTypeId)
-                    : getFullName(selectedEvent?.clientFirstName, selectedEvent?.clientLastName)}{" "}
+                    : getFullName(selectedEvent?.firstName, selectedEvent?.lastName)}{" "}
                   {selectedEvent?.otherAppointmentTypeId === 0 && (
                     <span style={CalendarStyles().popOverMemberText}>({selectedEvent?.clientType})</span>
                   )}
@@ -353,7 +352,7 @@ export default function AppointmentPopover({
                 {selectedEvent?.otherAppointmentTypeId === 0 && (
                   <Typography component="div" sx={CalendarStyles().popOverCustomerIdText}>
                     <span style={CalendarStyles().popOverCustomerIdSpan}>
-                      {locales[language].CUSTOMER_ID} {selectedEvent?.customerId}
+                      {locales[language].CUSTOMER_ID} {selectedEvent?.externalId}
                     </span>
                   </Typography>
                 )}
