@@ -51,7 +51,7 @@ const DataDetailsComponent = (props) => {
                           {locales[language].ADD_ON_DURATION}
                         </Typography>
                         <Typography sx={ClientStyles().collapseTableBodyData}>
-                          {data?.duration} {TIME_UNITS.M}
+                          {data?.duration === null ? 0 : data?.duration} {TIME_UNITS.M}
                         </Typography>
                       </Grid>
                       <Grid item lg={4} md={4}>
@@ -59,7 +59,7 @@ const DataDetailsComponent = (props) => {
                           {locales[language].TOTAL_DURATION}
                         </Typography>
                         <Typography sx={ClientStyles().collapseTableBodyData}>
-                          {data?.totalDuration} {TIME_UNITS.M}
+                          {data?.totalDuration === null ? 0 : data?.totalDuration} {TIME_UNITS.M}
                         </Typography>
                       </Grid>
                     </Grid>
