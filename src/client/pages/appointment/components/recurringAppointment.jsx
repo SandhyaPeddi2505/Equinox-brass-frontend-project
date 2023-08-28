@@ -6,7 +6,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
-import { REGEX, constants, DATE_CONFIG, days, week, months, calenderInverval,RECURRING_TYPES_V2 } from "@config/app-config";
+import { REGEX, constants, DATE_CONFIG, days, week, months, calenderInverval,RECURRING_TYPES_V2,STATUS_CHECKS } from "@config/app-config";
 import Caution from "@assets/images/svg/caution.svg";
 import {
   fetcCheckAvailiblityServices,
@@ -150,7 +150,7 @@ const RecurringAppointment = ({
   }, [filteredMultiRecurringPayload]);
   const serviceSelectedData = () => {
     const recurringData = _first(filteredMultiRecurringPayload)?.recurring;
-    if(recurringData.type==="Error"){
+    if(recurringData.type===STATUS_CHECKS.ERROR){
       setErrorString(recurringData?.recurring_err_message);
     }
     const momentStart = moment(recurringData?.start).format(`${DATE_CONFIG.DATE_FORMAT} `)
@@ -361,10 +361,10 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
         setIsLoading(false);
         if (resp) {
           setIsLoading(false);
-          payload.recurring.type = "Success";
-          dispatch(settRecurringPayload({ state: "Success", data: payload }));
-          dispatch(setMultiRecurringStatusPayload({ state: "success", data: payload }));
-          dispatch(setMultiRecurringPayload({ state: "Success", data: payload }));
+          payload.recurring.type = STATUS_CHECKS.SUCCESS;
+          dispatch(settRecurringPayload({ state: STATUS_CHECKS.SUCCESS, data: payload }));
+          dispatch(setMultiRecurringStatusPayload({ state: STATUS_CHECKS.SUCCESS, data: payload }));
+          dispatch(setMultiRecurringPayload({ state: STATUS_CHECKS.SUCCESS, data: payload }));
           dispatch(setEventRecurringState({ state: true, data: false }));
           dispatch(
             showSnackBar({
@@ -384,8 +384,8 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       .catch((err) => {
         setIsLoading(false);
         payload.recurring.recurring_err_message = err?.message;
-        payload.recurring.type = "Error"
-        dispatch(setMultiRecurringStatusPayload({ state: "error", data: payload }));
+        payload.recurring.type = STATUS_CHECKS.ERROR
+        dispatch(setMultiRecurringStatusPayload({ state: STATUS_CHECKS.ERROR, data: payload }));
         setErrorString(err?.message);
         setDaysCheckBoxesData([...daysCheckBoxesData]);
       });
