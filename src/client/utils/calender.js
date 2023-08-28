@@ -47,14 +47,16 @@ export const getTimeDurationFormatted = (startDate, endDate) => {
   // Construct the final output string
   return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
 };
-
+export function removeSpecialCharacters(str) {
+  return str.replace(/[^a-zA-Z0-9]/g, "");
+}
 export const renderMemberStatus = (status) => {
   const lowerCaseText = (string) => {
-    return _toLower(_trim(string));
+    return removeSpecialCharacters(_toLower(_trim(string)));
   };
   if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.member))
-    return <Chip label={_toUpper(status)} sx={AppointmentStyles().memberChip}></Chip>;
+    return <Chip label={_toUpper(MEMBERSHIP_TYPE.member)} sx={AppointmentStyles().memberChip}></Chip>;
   if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.nonMember))
-    return <Chip label={_toUpper(status)} sx={AppointmentStyles().nonMemberChip}></Chip>;
+    return <Chip label={_toUpper(MEMBERSHIP_TYPE.nonMember)} sx={AppointmentStyles().nonMemberChip}></Chip>;
   else return <Chip label={_toUpper(MEMBERSHIP_TYPE.expired)} sx={AppointmentStyles().expiredChip}></Chip>;
 };
