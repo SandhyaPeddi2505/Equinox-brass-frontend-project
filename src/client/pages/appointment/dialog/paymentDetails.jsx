@@ -42,7 +42,6 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   const checkAddCardConfirmCookie = (intervalId) => {
     if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY)) {
       if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY).toLocaleLowerCase() === STATUS_CHECKS.SUCCESS) {
-        setIsLoading(false);
         setShowRefreshIcon(false);
         cookies.erase(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY);
         isAddCardUpdated.current = false;
@@ -50,7 +49,8 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
 
         setTimeout(() => {
           updateClientCardsList();
-        }, 3000);
+          setIsLoading(false);
+        }, 5000);
       } else {
         setShowRefreshIcon(false);
         setIsLoading(false);
