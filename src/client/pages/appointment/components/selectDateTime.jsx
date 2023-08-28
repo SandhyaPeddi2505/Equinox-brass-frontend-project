@@ -11,7 +11,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { DATE_CONFIG } from "@config/app-config";
 import DateCalendarNotes from "./dateCalendarNotes";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import { getPractitionersAvailabilities, resetMultiRecurringPayload } from "@redux/slices/appointmentSlice";
+import { getPractitionersAvailabilities, resetMultiRecurringPayload,resetMultiRecurringstatusPayload } from "@redux/slices/appointmentSlice";
 import { convertDateToUTC } from "@utils/date";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
@@ -119,6 +119,7 @@ const SelectDateTime = ({
 
   const handleCloseDialogHere = () => {
     dispatch(resetMultiRecurringPayload());
+    dispatch(resetMultiRecurringstatusPayload());
     handleClose();
   };
   const fetchAvailabilities = (payload) => {

@@ -14,12 +14,12 @@ import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
 import moment from "moment";
-import { popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 import { get, isEmpty } from "lodash";
 import { isTimeGreaterThanOrEqual, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
+import { setEventRecurringState, popMultiRecurringPayload,popMultiRecurringStatusPayload } from "@redux/slices/appointmentSlice";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -46,7 +46,7 @@ function AvailabilityTimeSlots({
   const [selectedSlotDate, setSelectedSlotDate] = useState();
   const [timesSlot, setTimeSlot] = useState();
   const [timeslotClicked, setTimeslotClicked] = useState(false);
-  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
+  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload);
   const dataDisplay = selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId;
   const selectedSlotEmpID = selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId;
   const handleCheckboxChange = (event) => {
@@ -54,10 +54,10 @@ function AvailabilityTimeSlots({
     dispatch(setEventRecurringState({ state: true, data: event.target.checked }));
     if (!event.target.checked) {
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+      dispatch(popMultiRecurringStatusPayload(selectedCriteria?.serviceId));
     }
   };
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-
   const filteredMultiRecurringPayload = multiRecurringPayload?.data?.filter(
     (item) => item.serviceId === selectedCriteria.serviceId
   );
@@ -74,10 +74,12 @@ function AvailabilityTimeSlots({
       } else {
         setIsRecurring(false);
         dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+        dispatch(popMultiRecurringStatusPayload(selectedCriteria?.serviceId));
       }
     } else {
-      setIsRecurring(true);
+      setIsRecurring(false);
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+      dispatch(popMultiRecurringStatusPayload(selectedCriteria?.serviceId));
     }
   };
 

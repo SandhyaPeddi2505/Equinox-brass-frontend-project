@@ -1,27 +1,29 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
 import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import { convertDateToUTC } from "@utils/date";
+import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
+
 import AppointmentStyles from "../AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
+import Notes from "../components/notes";
 import PaymentDetails from "./paymentDetails";
+import { first as _first } from "lodash";
+import { convertDateToUTC } from "@utils/date";
+import { encryptData } from "@utils/common";
 import {
   createAppointment,
   updateAppointment,
   resetMultiRecurringPayload,
+  resetMultiRecurringstatusPayload,
   zeroDollarTransaction
 } from "@redux/slices/appointmentSlice";
-import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { encryptData } from "@utils/common";
-import Notes from "../components/notes";
-import { first as _first } from "lodash";
 
 const BookingSummaryDialog = ({
   open,
@@ -147,6 +149,7 @@ const BookingSummaryDialog = ({
 
   const handleCloseDialogHere = () => {
     dispatch(resetMultiRecurringPayload());
+    dispatch(resetMultiRecurringstatusPayload());
     handleCloseDialog();
   };
   //calculating services subtotal and tax based on recurring data
@@ -336,6 +339,7 @@ const BookingSummaryDialog = ({
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {
       dispatch(resetMultiRecurringPayload());
+      dispatch(resetMultiRecurringstatusPayload());
       const updatedResponse = { customerDetails, services: successDataServices };
       setSuccessData(updatedResponse);
       handleAppointmentSuccess(true);
@@ -473,7 +477,11 @@ const BookingSummaryDialog = ({
                   {locales[language].BACK}
                 </Button>
                 {serviceSelection?.length > 0 && (
-                  <Button disabled={!isCardAdded} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
+                  <Button 
+                    // disabled={!isCardAdded} 
+                    sx={AppointmentStyles().summarySelectButton} 
+                    onClick={handleSubmit}
+                  >
                     {" "}
                     {isUpdateAppointment ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                   </Button>
