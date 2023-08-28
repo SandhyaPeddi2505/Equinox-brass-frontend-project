@@ -354,7 +354,7 @@ if(payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.DATE_OF_MONTH){
    newValue = [payload?.recurring?.recurring_type_selections?.month?.date_of_month];
 }
 if(payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.DAY_OF_MONTH){
-   newValue = [payload?.recurring?.recurring_type_selections?.month?.day_of_month.day+1];
+   newValue = [payload?.recurring?.recurring_type_selections?.month?.day_of_month.day];
 }
 const newSubmitPayload={
   validationOnly: true,
