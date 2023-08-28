@@ -1,6 +1,7 @@
 import Icons from "@assets/images/icons";
 import { find as _find } from "lodash";
 import { ANY_PRACTITIONER_IDS, OTHER_MEETINGS } from "../../../config/app-config";
+import { locales } from "@translations";
 
 export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
@@ -427,4 +428,30 @@ export const getOtherAppointment = (id) => {
     }
   });
   return name;
+};
+export const getAnyGenderPractitioners = (language) => {
+  const anyFemalePractitioner = {
+    firstName: locales[language].ANY,
+    gender: "Female",
+    id: -1,
+    lastName: ""
+  };
+  const anyMalePractitioner = {
+    firstName: locales[language].ANY,
+    gender: "Male",
+    id: -2,
+    lastName: ""
+  };
+
+  const anyNonBinaryPractitioner = {
+    firstName: locales[language].ANY,
+    gender: "NA",
+    id: -3,
+    lastName: ""
+  };
+  return {
+    anyFemalePractitioner,
+    anyMalePractitioner,
+    anyNonBinaryPractitioner
+  };
 };

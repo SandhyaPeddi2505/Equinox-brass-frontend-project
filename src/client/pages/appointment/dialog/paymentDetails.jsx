@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Box, Paper, RadioGroup, Typography } from "@mui/material";
 import { locales } from "@translations";
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -12,7 +12,6 @@ import RefreshIcon from "@mui/icons-material/Refresh";
 import Backdrop from "@components/loader";
 import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS } from "@config/app-config";
 
-
 function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleIsCardAdded, cardSelected }) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -21,8 +20,8 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   const [showRefreshIcon, setShowRefreshIcon] = useState(false);
   const [clientCardsListData, setClientCardsListData] = useState(clientCardsList);
   const [isLoading, setIsLoading] = useState(false);
-  const delayTime = 3 * 60 * 10000;
-
+  const delayTime = 3 * 60 * 1000;
+  const isAddCardUpdated = useRef(false);
   const handleAddCard = async () => {
     const productToken = await getAddCardTokenDetails();
     const redirectURL = process.env.PAYMENT_APP_HOST;
@@ -43,11 +42,17 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   const checkAddCardConfirmCookie = (intervalId) => {
     if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY)) {
       if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY).toLocaleLowerCase() === STATUS_CHECKS.SUCCESS) {
-        setIsLoading(false);
+        setShowRefreshIcon(false);
         cookies.erase(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY);
+        isAddCardUpdated.current = false;
         stopInterval(intervalId);
-        updateClientCardsList();
+
+        setTimeout(() => {
+          updateClientCardsList();
+          setIsLoading(false);
+        }, 5000);
       } else {
+        setShowRefreshIcon(false);
         setIsLoading(false);
         dispatch(
           showSnackBar({
@@ -56,9 +61,12 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
             type: STATUS_CHECKS.ERROR
           })
         );
+        isAddCardUpdated.current = false;
         cookies.erase(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY);
         stopInterval(intervalId);
       }
+    } else {
+      isAddCardUpdated.current = true;
     }
   };
 
@@ -70,7 +78,11 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
 
     setTimeout(() => {
       stopInterval(intervalId);
-      setShowRefreshIcon(true);
+      if (isAddCardUpdated.current) {
+        setShowRefreshIcon(true);
+      } else {
+        setShowRefreshIcon(false);
+      }
       setIsLoading(false);
     }, delayTime);
   };
@@ -143,6 +155,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
           </Box>
         )}
         <Box
+          disabled={!showRefreshIcon}
           onClick={() => {
             handleAddCard();
           }}

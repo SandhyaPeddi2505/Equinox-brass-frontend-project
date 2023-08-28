@@ -1,5 +1,5 @@
 import { Box, Button, Grid, Typography } from "@mui/material";
-import React, { useState, useEffect } from "react";
+import React, { useState, useRef } from "react";
 
 import CardFile from "./cardFile";
 import ClientStyles from "../../ClientStyleConstants";
@@ -20,8 +20,8 @@ function CardonFile(props) {
   const [isLoading, setIsLoading] = useState(false);
   const [clientCardsListData, setClientCardsListData] = useState(cardOnFileData);
   const [showRefreshIcon, setShowRefreshIcon] = useState(false);
-
-  const delayTime = 3 * 60 * 10000;
+  const delayTime = 3 * 60 * 1000;
+  const isAddCardUpdated = useRef(false);
 
   const dispatch = useDispatch();
   const cookieOptions = {
@@ -29,9 +29,6 @@ function CardonFile(props) {
     domain: ".equinox.com",
     secure: true
   };
-  useEffect(() => {
-    cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
-  },[])
 
   const handleAddCard = async () => {
     cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
@@ -66,7 +63,12 @@ function CardonFile(props) {
 
     setTimeout(() => {
       stopInterval(intervalId);
-      setShowRefreshIcon(true);
+      // setShowRefreshIcon(true);
+      if (isAddCardUpdated.current) {
+        setShowRefreshIcon(true);
+      } else {
+        setShowRefreshIcon(false);
+      }
       setIsLoading(false);
     }, delayTime);
   };
@@ -75,10 +77,13 @@ function CardonFile(props) {
   const checkAddCardConfirmCookie = (intervalId) => {
     if (cookies.get(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
       if (cookies.get(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY).toLocaleLowerCase() === STATUS_CHECKS.SUCCESS) {
-        setIsLoading(false);
         cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
         stopInterval(intervalId);
-        updateClientCardsList();
+        isAddCardUpdated.current = false;
+        setTimeout(() => {
+          updateClientCardsList();
+          setIsLoading(false);
+        }, 5000);
       } else {
         setIsLoading(false);
         dispatch(
@@ -88,9 +93,12 @@ function CardonFile(props) {
             type: STATUS_CHECKS.ERROR
           })
         );
+        isAddCardUpdated.current = false;
         cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
         stopInterval(intervalId);
       }
+    } else {
+      isAddCardUpdated.current = true;
     }
   };
 
@@ -136,7 +144,7 @@ function CardonFile(props) {
             clientCardsListData.map((card, index) => (
               <Grid item lg={4} md={4} key={card.cardType}>
                 <Box sx={ClientStyles().paymentCardBox}>
-                  <CardFile card={card} />
+                  <CardFile card={card} isEdit={false} />
                 </Box>
               </Grid>
             ))}
@@ -161,7 +169,7 @@ function CardonFile(props) {
                   minWidth: "300px"
                 }}
               >
-                <CardFile card={card} isEdit={enableEdit} />
+                <CardFile card={card} isEdit={false} />
               </Box>
             ))}
 

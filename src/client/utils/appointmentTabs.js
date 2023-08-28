@@ -45,3 +45,6 @@ export const hasPractitionerData = (serviceSelectionGrouped) => {
     });
   return practitioners;
 };
+export const isOptionEqualToValue = (option, value) => {
+  return option.id === value.id;
+};
