@@ -47,7 +47,10 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
         cookies.erase(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY);
         isAddCardUpdated.current = false;
         stopInterval(intervalId);
-        updateClientCardsList();
+
+        setTimeout(() => {
+          updateClientCardsList();
+        }, 3000);
       } else {
         setShowRefreshIcon(false);
         setIsLoading(false);
@@ -152,6 +155,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
           </Box>
         )}
         <Box
+          disabled={!showRefreshIcon}
           onClick={() => {
             handleAddCard();
           }}
