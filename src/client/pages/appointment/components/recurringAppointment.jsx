@@ -8,6 +8,7 @@ import { locales } from "@translations";
 import moment from "moment";
 import { REGEX, constants, DATE_CONFIG, days, week, months, calenderInverval,RECURRING_TYPES_V2,STATUS_CHECKS } from "@config/app-config";
 import Caution from "@assets/images/svg/caution.svg";
+import CheckIN from "@assets/images/svg/checked-in-icon.svg";
 import {
   fetcCheckAvailiblityServices,
   setEventRecurringState,
@@ -40,6 +41,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { daysCheckBoxes, getWeekdayOrderInMonth } from "@utils/recurringAppointment";
 import { get as _get, isEmpty, first as _first } from "lodash";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
+import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 
 const RecurringAppointment = ({
   selectedSlots,
@@ -90,6 +92,7 @@ const RecurringAppointment = ({
   const [isAvailablity, setIsAvailablity] = useState(true);
   const [selectedWeekDays, setSelectedWeekDays] = useState();
   const [errorString, setErrorString] = useState();
+  const [CheckString, setCheckString] = useState();
   const [loading, setIsLoading] = useState(false);
   const daysCheked = daysCheckBoxes;
   const dispatch = useDispatch();
@@ -138,6 +141,35 @@ const RecurringAppointment = ({
     endDateError,
     checkboxError
   ]);
+  const onLoadRecurringState=()=>{
+    const onLoadState = {
+      serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selecteSerId,
+      employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
+      locationId: selectedStates.location.id,
+      timeSlot: {
+        start: timesSlot?.length ? timesSlot?.startTime : _first(dataDisplay)?.timeData.start,
+        end: timesSlot?.length ? timesSlot?.endTime : _first(dataDisplay)?.timeData.end
+      },
+      recurring: {
+        start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
+        end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
+        recurring_frequency: customInterval,
+        recurring_type: repeatInterval,
+        recurring_type_selections: {},
+        recurring_type_name: {},
+      }
+    };
+    onLoadState.recurring.recurring_type_selections.day = customInterval;
+    onLoadState.recurring.recurring_type_name = RECURRING_TYPES_V2.DAILY;
+    onLoadState.recurring.type = STATUS_CHECKS.ERROR ;
+    dispatch(setMultiRecurringStatusPayload({ state: "success", data: onLoadState }));
+  }
+  useEffect(() => {
+  const filterServiceId= _first(filteredMultiRecurringPayload)?.serviceId;
+  if((filterServiceId!=selecteSerId)){
+    onLoadRecurringState()
+  }
+  }, []);
   useEffect(() => {
     if (filteredMultiRecurringPayload?.length) {
       const dateOnDayInput =
@@ -152,6 +184,11 @@ const RecurringAppointment = ({
     const recurringData = _first(filteredMultiRecurringPayload)?.recurring;
     if(recurringData.type===STATUS_CHECKS.ERROR){
       setErrorString(recurringData?.recurring_err_message);
+      setCheckString(null)
+    }
+    if(recurringData.type===STATUS_CHECKS.SUCCESS){
+      setCheckString(locales[language].SLOTS);
+      setErrorString(null)
     }
     const momentStart = moment(recurringData?.start).format(`${DATE_CONFIG.DATE_FORMAT} `)
     const momentEnd = moment(recurringData?.end).format(`${DATE_CONFIG.DATE_FORMAT} `)
@@ -317,7 +354,7 @@ if(payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.DATE_OF_MONTH){
    newValue = [payload?.recurring?.recurring_type_selections?.month?.date_of_month];
 }
 if(payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.DAY_OF_MONTH){
-   newValue = [payload?.recurring?.recurring_type_selections?.month?.day_of_month.day+1];
+   newValue = [payload?.recurring?.recurring_type_selections?.month?.day_of_month.day];
 }
 const newSubmitPayload={
   validationOnly: true,
@@ -329,7 +366,7 @@ const newSubmitPayload={
         eventTypeId: selecteSerId,
         serviceProviderPref: selectedServices?.trainerPref,
         addons: selectedServices?.addOns?.length ? selectedServices?.addOns.map((eachItem) => eachItem.id) : [],
-        startDate: payload?.recurring?.start,
+        startDate: convertDateToUTC(getRecurringTypeData(payload?.recurring)?.startDate, true),
         startTime:payload?.timeSlot?.start,
         employees: [
           selectedServices?.selectedPractitioner?.id
@@ -339,13 +376,7 @@ const newSubmitPayload={
               clientId: payload?.employeeId,
            }
         ],
-        recurrenceType: {
-           instances: 0,
-           interval: payload?.recurring?.recurring_frequency,
-           endsOnDate: payload?.recurring.end,
-           values: newValue,
-           type: payload?.recurring?.recurring_type_name
-        }
+        recurrenceType: getRecurringTypeData(payload?.recurring)?.recurrenceType
      }
   ]
 }
@@ -360,6 +391,7 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       .then((resp) => {
         setIsLoading(false);
         if (resp) {
+          setCheckString(locales[language].SLOTS)
           setIsLoading(false);
           payload.recurring.type = STATUS_CHECKS.SUCCESS;
           dispatch(settRecurringPayload({ state: STATUS_CHECKS.SUCCESS, data: payload }));
@@ -387,6 +419,7 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
         payload.recurring.type = STATUS_CHECKS.ERROR
         dispatch(setMultiRecurringStatusPayload({ state: STATUS_CHECKS.ERROR, data: payload }));
         setErrorString(err?.message);
+        setCheckString(null)
         setDaysCheckBoxesData([...daysCheckBoxesData]);
       });
   };
@@ -835,6 +868,14 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
             <Box sx={{ display: "flex", justifyContent: "start" }}>
               <img style={{ marginRight: "8px", textAlign: "center", paddingTop: "12px" }} src={Caution} />
               <Box sx={AppointmentStyles().recurringSelectLine}>{errorString}</Box>
+            </Box>
+          </Grid>
+        )}
+        {CheckString && (
+          <Grid item lg={12} md={12}>
+            <Box sx={{ display: "flex", justifyContent: "start" }}>
+              <img style={{ marginLeft: "8px", textAlign: "center", paddingTop: "12px" }} src={CheckIN} />
+              <Box sx={AppointmentStyles().recurringSelectLine}>{CheckString}</Box>
             </Box>
           </Grid>
         )}
