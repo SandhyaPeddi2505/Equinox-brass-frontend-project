@@ -14,12 +14,7 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import {
-  convertTime,
-  formatDateDDMMMYYYY,
-  getDurationBetweenTime,
-  convertDateToUTC
-} from "@utils/date";
+import { convertTime, formatDateDDMMMYYYY, getDurationBetweenTime, convertDateToUTC } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -310,7 +305,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                       padding: "8px 28px",
                       borderColor: (theme) => theme.palette.button.main,
                       textTransform: "capitalize",
-                      mr: 1
+                      mr: 2
                     }}
                     onClick={() => setCustomCreateView(false)}
                   >
