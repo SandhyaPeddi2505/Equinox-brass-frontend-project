@@ -13,7 +13,7 @@ import CustomerTab from "./tabs/customerTab";
 import PractitionerTab from "./tabs/practitionerTab";
 import ServicesTab from "./tabs/servicesTabs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { isEmpty } from "lodash";
+import { isEmpty, first as _first } from "lodash";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import SuspenseLoader from "@components/loaders/SuspenseLoader";
 
@@ -72,7 +72,7 @@ const FilterDialogTabs = ({
     dispatch(getServiceGroups()).then((resp) => {
       if (resp?.payload?.data?.length) {
         setServiceGroups(resp?.payload?.data);
-        setSelectedGroupId(resp?.payload?.data[0]?.serviceGroupId);
+        setSelectedGroupId(_first(resp?.payload?.data)?.serviceGroupId);
       }
     });
   }, []);
