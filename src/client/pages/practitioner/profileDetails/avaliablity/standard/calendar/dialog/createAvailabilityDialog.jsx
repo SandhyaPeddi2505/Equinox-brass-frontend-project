@@ -27,6 +27,9 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
+  const modifiedBy = navigations?.data?.userId;
   const [isLoading, setLoading] = useState(false);
   const [inputList, setInputList] = useState([{ startTime: "", endTime: "", endTimeGreater: false, helperText: "" }]);
   const daysCheckBoxes = [
@@ -165,7 +168,9 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
           locationId,
           avalabilities
         }
-      ]
+      ],
+      createdBy,
+      modifiedBy
     };
 
     dispatch(createAvailability(payload))

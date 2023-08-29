@@ -29,6 +29,9 @@ const UpdateAvailabilityDialog = ({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
+  const modifiedBy = navigations?.data?.userId;
   const [isLoading, setLoading] = useState(false);
   const [startTime, setStartTime] = useState(slotStartTime);
   const [endTime, setEndTime] = useState(slotEndTime);
@@ -86,7 +89,9 @@ const UpdateAvailabilityDialog = ({
             }
           ]
         }
-      ]
+      ],
+      createdBy,
+      modifiedBy
     };
     dispatch(updateAvailability(payload))
       .unwrap()

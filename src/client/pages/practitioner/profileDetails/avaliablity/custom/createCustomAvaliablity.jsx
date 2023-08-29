@@ -40,6 +40,9 @@ require("moment-timezone");
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, timezone }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
+  const modifiedBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [isStartTimeSet, setStartTime] = useState("");
@@ -86,9 +89,12 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
       }
     }
   };
+  console.log(getCachedUser());
   const onSubmit = (data) => {
     setLoading(true);
     const payload = {
+      createdBy,
+      modifiedBy,
       customWorkingHours: [
         {
           workinghoursId: 0,
@@ -106,8 +112,6 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
           note: data.note
         }
       ]
-      // createdBy: getCachedUser().userId,
-      // modifiedBy: getCachedUser().userId
     };
 
     dispatch(createAvaiablity(payload))
