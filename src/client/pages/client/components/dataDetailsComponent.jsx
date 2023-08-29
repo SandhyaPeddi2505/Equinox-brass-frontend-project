@@ -110,7 +110,7 @@ const DataDetailsComponent = (props) => {
                           </Grid>
                           <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                             <Typography sx={ClientStyles().tableBody}>
-                              {CALCULATION_UNITS.DOLLER}
+                              {CALCULATION_UNITS.DOLLAR}
                               {servicepackage?.paymentDetails?.discount === null
                                 ? 0
                                 : servicepackage?.paymentDetails?.discount}
@@ -123,7 +123,7 @@ const DataDetailsComponent = (props) => {
                           </Grid>
                           <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                             <Typography sx={ClientStyles().tableBody}>
-                              {CALCULATION_UNITS.DOLLER}
+                              {CALCULATION_UNITS.DOLLAR}
                               {servicepackage?.paymentDetails?.gratuity === null
                                 ? 0
                                 : servicepackage?.paymentDetails?.gratuity}
@@ -136,7 +136,7 @@ const DataDetailsComponent = (props) => {
                           </Grid>
                           <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                             <Typography sx={ClientStyles().tableBody}>
-                              {CALCULATION_UNITS.DOLLER}
+                              {CALCULATION_UNITS.DOLLAR}
                               {servicepackage?.paymentDetails?.tax === null ? 0 : servicepackage?.paymentDetails?.tax}
                             </Typography>
                           </Grid>
