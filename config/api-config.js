@@ -425,7 +425,7 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_history/${data.clientId}?isAppointment=${data.flag}`;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_history/${data.clientId}?isFromAppointmentLine=${data.flag}`;
   },
   purchaseHistoryList: (data) => {
     return `${API_BASE_ENDPOINT}client-manager-service/client-service/purchase_history/${data}`;
