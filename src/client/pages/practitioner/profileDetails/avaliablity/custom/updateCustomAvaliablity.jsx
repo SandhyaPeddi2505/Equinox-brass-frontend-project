@@ -43,6 +43,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   const { data } = customUpdateView;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const modifiedBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [isStartTimeSet, setStartTime] = useState("");
@@ -53,6 +55,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   const [isDayOff, setDayOff] = useState(false);
   const [calculatedHours, setCalculatedHours] = useState("");
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
+  const [fromDate, setFromDate] = useState("");
   const {
     handleSubmit,
     control,
@@ -115,7 +118,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           isDayOff: data.isDayOff,
           startTime: timeSlots.start ? timeSlots.start : "",
           endTime: timeSlots.end ? timeSlots.end : "",
-          note: data.note
+          note: data.note,
+          modifiedBy
         }
       ]
     };
@@ -161,6 +165,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
+                        setFromDate(new Date(event));
                       }}
                       disablePast={true}
                       value={new Date(getDateTime(value || data?.fromDate))}
@@ -181,6 +186,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       onChange={(event) => {
                         onChange(event);
                       }}
+                      minDate={fromDate}
                       disablePast={true}
                       value={new Date(getDateTime(value || data?.toDate))}
                       renderInput={(params) => <TextField {...params} />}
