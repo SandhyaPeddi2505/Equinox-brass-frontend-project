@@ -346,7 +346,7 @@ const RecurringAppointment = ({
       setEndDateError(true);
       setIsAvailablity(true);
     } else {
-      if (date >= nextDate) {
+      if (date >= new Date(moment(startDate).add(1, "days").format(`${DATE_CONFIG.YEAR_FORMAT} `))) {
         setEndDateError(false);
         setIsAvailablity(false);
       } else {
