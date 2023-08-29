@@ -531,7 +531,7 @@ module.exports = {
   },
   CALCULATION_UNITS: {
     PERCENT: "%",
-    DOLLER: "$"
+    DOLLAR: "$"
   },
 
   COUNTRY_CODES: {
