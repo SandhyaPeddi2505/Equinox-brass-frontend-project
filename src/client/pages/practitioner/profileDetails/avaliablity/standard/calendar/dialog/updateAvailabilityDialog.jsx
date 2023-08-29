@@ -160,6 +160,11 @@ const UpdateAvailabilityDialog = ({
                     label={locales[language].START_TIME}
                     variant="outlined"
                     sx={{ width: 180, marginRight: "12px" }}
+                    inputProps={{
+                      ...params.inputProps,
+                      readOnly: true,
+                      tabIndex: -1
+                    }}
                   />
                 )}
               />
@@ -179,6 +184,11 @@ const UpdateAvailabilityDialog = ({
                     label={locales[language].END_TIME}
                     variant="outlined"
                     sx={{ width: 180, marginRight: "12px" }}
+                    inputProps={{
+                      ...params.inputProps,
+                      readOnly: true,
+                      tabIndex: -1
+                    }}
                   />
                 )}
               />

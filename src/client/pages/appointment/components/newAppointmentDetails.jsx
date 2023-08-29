@@ -37,6 +37,7 @@ const NewAppointmentDetails = ({ externalId }) => {
     locales[language].TOTAL_AMOUNT,
     locales[language].STATUS
   ];
+
   const isFirstRun = useRef(true);
   useEffect(() => {
     if (isFirstRun.current) {
@@ -45,7 +46,7 @@ const NewAppointmentDetails = ({ externalId }) => {
     }
     if (externalId) {
       dispatch(getClientDetails(externalId));
-      dispatch(appointmentHistoryList(externalId));
+      dispatch(appointmentHistoryList({ clientId: externalId, flag: true }));
       dispatch(getServicePackageGroups(externalId));
     }
   }, [externalId]);

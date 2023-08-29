@@ -35,6 +35,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../../../practitionerStyles";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { timeSlots } from "@utils/countDownTimer";
+import { getCachedUser } from "@config/msal-auth";
 require("moment-timezone");
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, timezone }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -105,6 +106,8 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
           note: data.note
         }
       ]
+      // createdBy: getCachedUser().userId,
+      // modifiedBy: getCachedUser().userId
     };
 
     dispatch(createAvaiablity(payload))
@@ -149,6 +152,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                       onChange={(event) => {
                         onChange(event);
                       }}
+                      disablePast={true}
                       renderInput={(params) => <TextField {...params} />}
                     />
                   </LocalizationProvider>
@@ -166,6 +170,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                       onChange={(event) => {
                         onChange(event);
                       }}
+                      disablePast={true}
                       renderInput={(params) => <TextField {...params} />}
                     />
                   </LocalizationProvider>
@@ -223,6 +228,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                             sx={styleData.startTime}
                             error={!!errors.startTime}
                             helperText={errors.startTime ? errors.startTime.message : null}
+                            inputProps={{
+                              ...params.inputProps,
+                              readOnly: true,
+                              tabIndex: -1
+                            }}
                           />
                         )}
                       />
@@ -261,6 +271,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                                 : calculatedHours
                             }
                             sx={styleData.endTime}
+                            inputProps={{
+                              ...params.inputProps,
+                              readOnly: true,
+                              tabIndex: -1
+                            }}
                           />
                         )}
                       />
