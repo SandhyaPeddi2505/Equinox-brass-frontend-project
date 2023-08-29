@@ -223,6 +223,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                             sx={styleData.startTime}
                             error={!!errors.startTime}
                             helperText={errors.startTime ? errors.startTime.message : null}
+                            inputProps={{
+                              ...params.inputProps,
+                              readOnly: true,
+                              tabIndex: -1
+                            }}
                           />
                         )}
                       />
@@ -261,6 +266,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                                 : calculatedHours
                             }
                             sx={styleData.endTime}
+                            inputProps={{
+                              ...params.inputProps,
+                              readOnly: true,
+                              tabIndex: -1
+                            }}
                           />
                         )}
                       />
