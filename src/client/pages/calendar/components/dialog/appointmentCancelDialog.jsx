@@ -1,36 +1,37 @@
-import React, { useEffect, useState } from "react";
 import {
   Box,
   Button,
   Dialog,
   DialogContent,
   DialogTitle,
-  Typography,
   Divider,
-  TextField,
-  Select,
   InputLabel,
-  MenuItem
+  MenuItem,
+  Select,
+  TextField,
+  Typography
 } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import { DATE_CONFIG, TIME_FORMAT, errorMessage } from "@config/app-config";
+import React, { useEffect, useState } from "react";
+import _, { first as _first } from "lodash";
+import { useDispatch, useSelector } from "react-redux";
+
+import Alert from "@mui/material/Alert";
+import Backdrop from "@components/loader";
 import { Close } from "@mui/icons-material";
-import { locales } from "@translations";
-import { useSelector, useDispatch } from "react-redux";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
-import cancelAppointmentIcon from "@assets/images/svg/exclaimation-icon.svg";
-import { useForm, Controller } from "react-hook-form";
+import FormControl from "@mui/material/FormControl";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import FormControl from "@mui/material/FormControl";
-import Alert from "@mui/material/Alert";
-import moment from "moment";
-import { DATE_CONFIG, TIME_FORMAT, errorMessage } from "@config/app-config";
-import _, { first as _first } from "lodash";
-import { getCachedUser } from "@config/msal-auth";
-import { convertDateToUTC } from "@utils/date";
+import cancelAppointmentIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { cancelEvent } from "@redux/slices/universalCalendar.slice";
+import { convertDateToUTC } from "@utils/date";
+import { getCachedUser } from "@config/msal-auth";
+import { locales } from "@translations";
+import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
-import Backdrop from "@components/loader";
 
 const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess, cancellationReasons }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -69,11 +70,11 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
       applyToSeries: isRecurring,
       cancellationReasonId: data?.cancelReason?.id,
       notes: data?.notes,
-      clientIds: [customerData?.customerId],
+      clientIds: [customerData?.clientId],
       cancelledBy: currentUserId,
       eligibleForPenalty: isLessThan24
     };
-    const eventInstanceId = customerData?.id;
+    const eventInstanceId = customerData?.eventInstanceId;
     const payload = {
       newReqPayload,
       eventInstanceId
