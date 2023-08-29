@@ -538,6 +538,10 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       const isAtLeastOneChecked = updatedData.some((checkboxData) => checkboxData.isChecked);
       const filtereId = updatedData.filter((item) => item.isChecked === true)?.map((item) => item.id);
       setSelectedWeekDays(filtereId);
+      const typeSelection =  {week :filtereId}
+      if(filtereId&&isAtLeastOneChecked){
+        handel_Rcurring_type_selections(typeSelection)
+      }
       if (isAtLeastOneChecked) {
         setIsAvailablity(false);
       } else {
@@ -547,8 +551,7 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
 
       return updatedData;
     });
-    const typeSelection =  {week :filtereId}
-    handel_Rcurring_type_selections(typeSelection)
+   
   };
 
   const handleRadioChange = (event) => {
