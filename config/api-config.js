@@ -67,7 +67,7 @@ const LOCATION_TAX_URI = `${getLocationTax()}`;
 const LOCATION_DETAILS_URI = `${getLocationDetails()}`;
 const BASE_URL_LOCATION = `${getLocationEndPoint()}`;
 const API_BASE_ENDPOINT = `${getApiBaseEndPoint()}`;
-const EQUINOX_API_HOST_ENDPOINT = `${getEquinoxEndPoint()}`
+const EQUINOX_API_HOST_ENDPOINT = `${getEquinoxEndPoint()}`;
 
 // FOR GETITNG THE LOGGED IN USER PERMISSIONS
 export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
@@ -425,7 +425,7 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_history/${data}`;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_history/${data.clientId}?isAppointment=${data.flag}`;
   },
   purchaseHistoryList: (data) => {
     return `${API_BASE_ENDPOINT}client-manager-service/client-service/purchase_history/${data}`;

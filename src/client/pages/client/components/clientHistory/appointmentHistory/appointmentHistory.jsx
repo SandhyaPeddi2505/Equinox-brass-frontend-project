@@ -23,7 +23,7 @@ export default function AppointmentHistory(props) {
     locales[language].TOTAL_AMOUNT,
     locales[language].STATUS
   ];
-
+ const flag = false;
   const dispatch = useDispatch();
   const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data;
 
@@ -31,7 +31,7 @@ export default function AppointmentHistory(props) {
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    dispatch(appointmentHistoryList(clientId));
+    dispatch(appointmentHistoryList({clientId:clientId,flag:flag}));
   }, []);
 
   const appointmentHistorySearch = (event) => {
