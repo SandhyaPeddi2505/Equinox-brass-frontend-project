@@ -55,6 +55,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   const [isDayOff, setDayOff] = useState(false);
   const [calculatedHours, setCalculatedHours] = useState("");
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
+  const [fromDate, setFromDate] = useState("");
   const {
     handleSubmit,
     control,
@@ -164,6 +165,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
+                        setFromDate(new Date(event));
                       }}
                       disablePast={true}
                       value={new Date(getDateTime(value || data?.fromDate))}
@@ -184,6 +186,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       onChange={(event) => {
                         onChange(event);
                       }}
+                      minDate={fromDate}
                       disablePast={true}
                       value={new Date(getDateTime(value || data?.toDate))}
                       renderInput={(params) => <TextField {...params} />}

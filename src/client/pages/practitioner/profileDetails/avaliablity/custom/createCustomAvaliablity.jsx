@@ -53,6 +53,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
   const [selectedStartDate, setStartDate] = useState("");
   const [selectedEndDate, setEndDate] = useState("");
   const [timeLimitError, setTimeLimitError] = useState(false);
+  const [fromDate, setFromDate] = useState("");
   const {
     handleSubmit,
     control,
@@ -136,6 +137,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
     setOpenSuccessDialog(false);
     setCustomCreateView(false);
   };
+  console.log(fromDate, "toDate");
   return (
     <>
       <Grid container spacing={2}>
@@ -153,6 +155,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                       sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
+                        setFromDate(new Date(event));
                       }}
                       disablePast={true}
                       renderInput={(params) => <TextField {...params} />}
@@ -173,6 +176,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                         onChange(event);
                       }}
                       disablePast={true}
+                      minDate={fromDate}
                       renderInput={(params) => <TextField {...params} />}
                     />
                   </LocalizationProvider>
