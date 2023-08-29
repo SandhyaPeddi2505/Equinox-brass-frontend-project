@@ -151,6 +151,7 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
           defaultValue={initialValue}
           onMonthChange={handleMonthChange}
           renderLoading={() => <DayCalendarSkeleton />}
+          disablePast={true}
           sx={{
             width: "290px",
             maxHeight: "290px",

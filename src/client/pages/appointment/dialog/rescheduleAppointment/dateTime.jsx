@@ -62,6 +62,11 @@ const SelectDateTime = ({ control, appointmentDate }) => {
                   variant="outlined"
                   onChange={onChange}
                   sx={RescheduleStyles.startTime}
+                  inputProps={{
+                    ...params.inputProps,
+                    readOnly: true,
+                    tabIndex: -1
+                  }}
                 />
               )}
             />
