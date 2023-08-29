@@ -40,7 +40,9 @@ const DataDetailsComponent = (props) => {
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].ADD_ONS}</Typography>
                         {data?.addOns?.map((data) => {
                           return (
-                            <Typography sx={ClientStyles().collapseTableBodyData}>{data?.addOnEventTypeName}</Typography>
+                            <Typography sx={ClientStyles().collapseTableBodyData}>
+                              {data?.addOnEventTypeName}
+                            </Typography>
                           );
                         })}
                       </Grid>
@@ -49,7 +51,7 @@ const DataDetailsComponent = (props) => {
                           {locales[language].ADD_ON_DURATION}
                         </Typography>
                         <Typography sx={ClientStyles().collapseTableBodyData}>
-                          {data?.duration} {TIME_UNITS.M}
+                          {data?.duration === null ? 0 : data?.duration} {TIME_UNITS.M}
                         </Typography>
                       </Grid>
                       <Grid item lg={4} md={4}>
@@ -57,7 +59,7 @@ const DataDetailsComponent = (props) => {
                           {locales[language].TOTAL_DURATION}
                         </Typography>
                         <Typography sx={ClientStyles().collapseTableBodyData}>
-                          {data?.totalDuration} {TIME_UNITS.M}
+                          {data?.totalDuration === null ? 0 : data?.totalDuration} {TIME_UNITS.M}
                         </Typography>
                       </Grid>
                     </Grid>
@@ -108,8 +110,10 @@ const DataDetailsComponent = (props) => {
                           </Grid>
                           <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                             <Typography sx={ClientStyles().tableBody}>
-                              {servicepackage?.paymentDetails?.discount}
-                              {CALCULATION_UNITS.PERCENT}
+                              {CALCULATION_UNITS.DOLLAR}
+                              {servicepackage?.paymentDetails?.discount === null
+                                ? 0
+                                : servicepackage?.paymentDetails?.discount}
                             </Typography>
                           </Grid>
                           <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
@@ -119,7 +123,10 @@ const DataDetailsComponent = (props) => {
                           </Grid>
                           <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                             <Typography sx={ClientStyles().tableBody}>
-                              {servicepackage?.paymentDetails?.gratuity}{CALCULATION_UNITS.PERCENT}
+                              {CALCULATION_UNITS.DOLLAR}
+                              {servicepackage?.paymentDetails?.gratuity === null
+                                ? 0
+                                : servicepackage?.paymentDetails?.gratuity}
                             </Typography>
                           </Grid>
                           <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
@@ -129,8 +136,8 @@ const DataDetailsComponent = (props) => {
                           </Grid>
                           <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                             <Typography sx={ClientStyles().tableBody}>
-                              {servicepackage?.paymentDetails?.tax}
-                              {CALCULATION_UNITS.PERCENT}
+                              {CALCULATION_UNITS.DOLLAR}
+                              {servicepackage?.paymentDetails?.tax === null ? 0 : servicepackage?.paymentDetails?.tax}
                             </Typography>
                           </Grid>
                         </Grid>

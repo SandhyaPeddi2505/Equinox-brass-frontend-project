@@ -31,7 +31,7 @@ export default function AppointmentHistory(props) {
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    dispatch(appointmentHistoryList(clientId));
+    dispatch(appointmentHistoryList({ clientId, flag: false }));
   }, []);
 
   const appointmentHistorySearch = (event) => {
