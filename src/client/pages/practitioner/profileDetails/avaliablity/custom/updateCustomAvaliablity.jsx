@@ -162,6 +162,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       onChange={(event) => {
                         onChange(event);
                       }}
+                      disablePast={true}
                       value={new Date(getDateTime(value || data?.fromDate))}
                       renderInput={(params) => <TextField {...params} />}
                     />
@@ -180,6 +181,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       onChange={(event) => {
                         onChange(event);
                       }}
+                      disablePast={true}
                       value={new Date(getDateTime(value || data?.toDate))}
                       renderInput={(params) => <TextField {...params} />}
                     />
