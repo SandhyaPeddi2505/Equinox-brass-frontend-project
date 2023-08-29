@@ -44,7 +44,6 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
-  const createdBy = navigations?.data?.userId;
   const modifiedBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
@@ -108,8 +107,6 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           end: data.endTime
         };
     const payload = {
-      createdBy,
-      modifiedBy,
       customWorkingHours: [
         {
           workinghoursId: customUpdateView.data.id,
@@ -120,7 +117,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           isDayOff: data.isDayOff,
           startTime: timeSlots.start ? timeSlots.start : "",
           endTime: timeSlots.end ? timeSlots.end : "",
-          note: data.note
+          note: data.note,
+          modifiedBy
         }
       ]
     };
