@@ -17,9 +17,17 @@ import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 import { get, isEmpty } from "lodash";
-import { isTimeGreaterThanOrEqual, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
+import {
+  isTimeGreaterThanOrEqual,
+  sortTimeSlots,
+  getUniqueSlotsWithOutOverlapping
+} from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
-import { setEventRecurringState, popMultiRecurringPayload,popMultiRecurringStatusPayload } from "@redux/slices/appointmentSlice";
+import {
+  setEventRecurringState,
+  popMultiRecurringPayload,
+  popMultiRecurringStatusPayload
+} from "@redux/slices/appointmentSlice";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -195,7 +203,15 @@ function AvailabilityTimeSlots({
       if (element?.values?.length) {
         element.values.forEach((availabilityData) => {
           if (availabilityData.timeSlots?.length) {
-            sortTimeSlots(availabilityData.timeSlots).forEach((eachSlot) => {
+            const employeeSlots = selectedSlots?.length
+              ? selectedSlots.filter((e) => e.serviceId !== selectedCriteria.serviceId)
+              : [];
+            const uniqueSlotsData = getUniqueSlotsWithOutOverlapping(
+              sortTimeSlots(availabilityData.timeSlots),
+              employeeSlots,
+              availabilityData.employeeId
+            );
+            uniqueSlotsData.forEach((eachSlot) => {
               if (eachSlot?.startTime && eachSlot?.endTime) {
                 const slot = {
                   ...eachSlot,
