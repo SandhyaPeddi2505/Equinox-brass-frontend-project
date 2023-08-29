@@ -14,13 +14,7 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import {
-  convertTime,
-  formatDateDDMMMYYYY,
-  getDateTime,
-  getDurationBetweenTime,
-  convertDateToUTC
-} from "@utils/date";
+import { convertTime, formatDateDDMMMYYYY, getDateTime, getDurationBetweenTime, convertDateToUTC } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -43,6 +37,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   const { data } = customUpdateView;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const modifiedBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [isStartTimeSet, setStartTime] = useState("");
@@ -53,6 +49,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   const [isDayOff, setDayOff] = useState(false);
   const [calculatedHours, setCalculatedHours] = useState("");
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
+  const [fromDate, setFromDate] = useState("");
   const {
     handleSubmit,
     control,
@@ -115,7 +112,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           isDayOff: data.isDayOff,
           startTime: timeSlots.start ? timeSlots.start : "",
           endTime: timeSlots.end ? timeSlots.end : "",
-          note: data.note
+          note: data.note,
+          modifiedBy
         }
       ]
     };
@@ -161,6 +159,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
+                        setFromDate(new Date(event));
                       }}
                       disablePast={true}
                       value={new Date(getDateTime(value || data?.fromDate))}
@@ -181,6 +180,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       onChange={(event) => {
                         onChange(event);
                       }}
+                      minDate={fromDate}
                       disablePast={true}
                       value={new Date(getDateTime(value || data?.toDate))}
                       renderInput={(params) => <TextField {...params} />}
@@ -315,7 +315,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       padding: "8px 28px",
                       borderColor: (theme) => theme.palette.button.main,
                       textTransform: "capitalize",
-                      mr: 1
+                      mr: 2
                     }}
                     onClick={() => setCustomUpdateView({ viewState: false })}
                   >

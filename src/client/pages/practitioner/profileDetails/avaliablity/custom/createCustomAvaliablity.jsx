@@ -14,12 +14,7 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import {
-  convertTime,
-  formatDateDDMMMYYYY,
-  getDurationBetweenTime,
-  convertDateToUTC
-} from "@utils/date";
+import { convertTime, formatDateDDMMMYYYY, getDurationBetweenTime, convertDateToUTC } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -40,6 +35,8 @@ require("moment-timezone");
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, timezone }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [isStartTimeSet, setStartTime] = useState("");
@@ -51,6 +48,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
   const [selectedStartDate, setStartDate] = useState("");
   const [selectedEndDate, setEndDate] = useState("");
   const [timeLimitError, setTimeLimitError] = useState(false);
+  const [fromDate, setFromDate] = useState("");
   const {
     handleSubmit,
     control,
@@ -86,6 +84,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
       }
     }
   };
+
   const onSubmit = (data) => {
     setLoading(true);
     const payload = {
@@ -103,11 +102,10 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                 startTime: data.startTime,
                 endTime: data.endTime
               }),
-          note: data.note
+          note: data.note,
+          createdBy
         }
       ]
-      // createdBy: getCachedUser().userId,
-      // modifiedBy: getCachedUser().userId
     };
 
     dispatch(createAvaiablity(payload))
@@ -134,6 +132,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
     setOpenSuccessDialog(false);
     setCustomCreateView(false);
   };
+  console.log(fromDate, "toDate");
   return (
     <>
       <Grid container spacing={2}>
@@ -151,6 +150,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                       sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
+                        setFromDate(new Date(event));
                       }}
                       disablePast={true}
                       renderInput={(params) => <TextField {...params} />}
@@ -171,6 +171,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                         onChange(event);
                       }}
                       disablePast={true}
+                      minDate={fromDate}
                       renderInput={(params) => <TextField {...params} />}
                     />
                   </LocalizationProvider>
@@ -310,7 +311,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                       padding: "8px 28px",
                       borderColor: (theme) => theme.palette.button.main,
                       textTransform: "capitalize",
-                      mr: 1
+                      mr: 2
                     }}
                     onClick={() => setCustomCreateView(false)}
                   >
