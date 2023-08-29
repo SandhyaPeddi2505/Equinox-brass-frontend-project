@@ -62,9 +62,9 @@ const RecurringAppointment = ({
   const [customInterval, setCustomInterval] = useState(1);
   const [onDayInput, setOnDayInput] = useState(selectedSlotDate?.date);
   const [startDate, setStartDate] = useState(new Date(selectedDate));
-  const nextDate = new Date(startDate);
-  nextDate?.setDate(startDate?.getDate() + 1);
-  const [endDate, setEndDate] = useState(new Date(nextDate));
+    // const nextDate = new Date(startDate);
+  // nextDate?.setDate(startDate?.getDate() + 1);
+  const [endDate, setEndDate] = useState(new Date(moment(startDate).add(1, 'days').format(`${DATE_CONFIG.YEAR_FORMAT} `)));
   const [radioValue, setRadioValue] = useState(constants.ONDAY);
   const recurringTypeSelections = _get(_first(filteredMultiRecurringPayload), "recurring.recurring_type_selections");
   const [dayChange, SetDayChange] = useState(
@@ -241,6 +241,21 @@ const RecurringAppointment = ({
       setDaysCheckBoxesData([...daysCheckBoxesData]);
     }
   };
+  const handel_Rcurring_type_selections=(typeSelection)=>{
+    let newStartDate = {
+      start:  moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
+      end:  moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
+      recurring_frequency: customInterval,
+      recurring_type: repeatInterval,
+      recurring_type_name:RECURRING_TYPES_V2.DATE_OF_MONTH,
+      recurring_type_selections:typeSelection
+    }
+   console.log('newStartDate',newStartDate);
+    const newDStart=convertDateToUTC(getRecurringTypeData(newStartDate).startDate,true);
+    setStartDate(new Date(newDStart));
+    handleStartDateChange(new Date (newDStart))
+    console.log('newDStart',newDStart);
+  }
 
   const handleRepeatIntervalChange = (event) => {
     const newDaysCheckBoxes = daysCheckBoxes.map((item) => {
@@ -297,6 +312,10 @@ const RecurringAppointment = ({
       setIsAvailablity(false);
       setOntheDisabled(false);
     }
+    const typeSelection =  { month:{
+      date_of_month: value
+    }}
+    handel_Rcurring_type_selections(typeSelection)
   };
   const handleCustomIntervalChange = (event) => {
     const value = event.target.value;
@@ -480,6 +499,15 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       ?.map((item) => item.label)
       .join(", ");
     SetselectedDayChange(filteredday);
+    const typeSelection =  {
+      month :{
+        day_of_month: {
+          week: weekChange,
+          day: event.target.value
+        }
+      }
+    }
+    handel_Rcurring_type_selections(typeSelection)
   };
   const handelWeekChange = (event) => {
     SetWeekChange(event.target.value);
@@ -488,6 +516,15 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       ?.map((item) => item.label)
       .join(", ");
     SetselectedWeekChange(filteredWeek);
+    const typeSelection =  {
+      month :{
+        day_of_month: {
+          week: event.target.value,
+          day: dayChange
+        }
+      }
+    }
+    handel_Rcurring_type_selections(typeSelection)
   };
 
   const handleDayCheck = (checkboxName) => {
@@ -510,6 +547,8 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
 
       return updatedData;
     });
+    const typeSelection =  {week :filtereId}
+    handel_Rcurring_type_selections(typeSelection)
   };
 
   const handleRadioChange = (event) => {
