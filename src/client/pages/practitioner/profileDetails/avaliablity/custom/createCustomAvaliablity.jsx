@@ -35,10 +35,13 @@ import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../../../practitionerStyles";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { timeSlots } from "@utils/countDownTimer";
+import { getCachedUser } from "@config/msal-auth";
 require("moment-timezone");
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, timezone }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [isStartTimeSet, setStartTime] = useState("");
@@ -50,6 +53,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
   const [selectedStartDate, setStartDate] = useState("");
   const [selectedEndDate, setEndDate] = useState("");
   const [timeLimitError, setTimeLimitError] = useState(false);
+  const [fromDate, setFromDate] = useState("");
   const {
     handleSubmit,
     control,
@@ -85,6 +89,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
       }
     }
   };
+
   const onSubmit = (data) => {
     setLoading(true);
     const payload = {
@@ -102,7 +107,8 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                 startTime: data.startTime,
                 endTime: data.endTime
               }),
-          note: data.note
+          note: data.note,
+          createdBy
         }
       ]
     };
@@ -131,6 +137,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
     setOpenSuccessDialog(false);
     setCustomCreateView(false);
   };
+  console.log(fromDate, "toDate");
   return (
     <>
       <Grid container spacing={2}>
@@ -148,7 +155,9 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                       sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
+                        setFromDate(new Date(event));
                       }}
+                      disablePast={true}
                       renderInput={(params) => <TextField {...params} />}
                     />
                   </LocalizationProvider>
@@ -166,6 +175,8 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                       onChange={(event) => {
                         onChange(event);
                       }}
+                      disablePast={true}
+                      minDate={fromDate}
                       renderInput={(params) => <TextField {...params} />}
                     />
                   </LocalizationProvider>
@@ -223,6 +234,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                             sx={styleData.startTime}
                             error={!!errors.startTime}
                             helperText={errors.startTime ? errors.startTime.message : null}
+                            inputProps={{
+                              ...params.inputProps,
+                              readOnly: true,
+                              tabIndex: -1
+                            }}
                           />
                         )}
                       />
@@ -261,6 +277,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                                 : calculatedHours
                             }
                             sx={styleData.endTime}
+                            inputProps={{
+                              ...params.inputProps,
+                              readOnly: true,
+                              tabIndex: -1
+                            }}
                           />
                         )}
                       />

@@ -247,7 +247,14 @@ const RescheduleAppointment = ({
           <Grid container sx={RescheduleStyles().containerBox}>
             <SelectDateTime control={control} appointmentDate={appointmentDate} />
             <Grid item md={12}>
-              <Typography mt={4} sx={RescheduleStyles().mainHeading}>
+              {reccuringData && appointmentDate && (
+                <ReccuringComponent
+                  reccuringData={reccuringData}
+                  appointmentDate={appointmentDate}
+                  setSelectedReccuringValues={setSelectedReccuringValues}
+                />
+              )}{" "}
+              <Typography mt={2} sx={RescheduleStyles().mainHeading}>
                 {locales[language].SELECT_PRACTITIONER}
               </Typography>
               <Typography mt={2} sx={RescheduleStyles().captionSpan}>
@@ -276,13 +283,6 @@ const RescheduleAppointment = ({
               )}
             </Grid>
             {isLoading && <Backdrop open={isLoading} />}
-            {reccuringData && appointmentDate && (
-              <ReccuringComponent
-                reccuringData={reccuringData}
-                appointmentDate={appointmentDate}
-                setSelectedReccuringValues={setSelectedReccuringValues}
-              />
-            )}{" "}
             <>
               <Grid item md={12}>
                 {isEditPractitioner && (

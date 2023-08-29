@@ -530,8 +530,10 @@ module.exports = {
     SEC: "sec"
   },
   CALCULATION_UNITS: {
-    PERCENT: "%"
+    PERCENT: "%",
+    DOLLAR: "$"
   },
+
   COUNTRY_CODES: {
     UK: "GBP",
     IN: "INR",

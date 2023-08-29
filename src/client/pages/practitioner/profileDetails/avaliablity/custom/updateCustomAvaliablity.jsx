@@ -43,6 +43,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   const { data } = customUpdateView;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const modifiedBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [isStartTimeSet, setStartTime] = useState("");
@@ -53,6 +55,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   const [isDayOff, setDayOff] = useState(false);
   const [calculatedHours, setCalculatedHours] = useState("");
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
+  const [fromDate, setFromDate] = useState("");
   const {
     handleSubmit,
     control,
@@ -115,7 +118,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           isDayOff: data.isDayOff,
           startTime: timeSlots.start ? timeSlots.start : "",
           endTime: timeSlots.end ? timeSlots.end : "",
-          note: data.note
+          note: data.note,
+          modifiedBy
         }
       ]
     };
@@ -161,7 +165,9 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
+                        setFromDate(new Date(event));
                       }}
+                      disablePast={true}
                       value={new Date(getDateTime(value || data?.fromDate))}
                       renderInput={(params) => <TextField {...params} />}
                     />
@@ -180,6 +186,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       onChange={(event) => {
                         onChange(event);
                       }}
+                      minDate={fromDate}
+                      disablePast={true}
                       value={new Date(getDateTime(value || data?.toDate))}
                       renderInput={(params) => <TextField {...params} />}
                     />
@@ -239,6 +247,11 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                             sx={styleData.startTime}
                             error={!!errors.startTime}
                             helperText={errors.startTime ? errors.startTime.message : null}
+                            inputProps={{
+                              ...params.inputProps,
+                              readOnly: true,
+                              tabIndex: -1
+                            }}
                           />
                         )}
                       />
@@ -269,6 +282,11 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                             error={isEndLower}
                             helperText={isEndLower ? locales[language].END_TIME_GREATER_START_TIME : calculatedHours}
                             sx={styleData.endTime}
+                            inputProps={{
+                              ...params.inputProps,
+                              readOnly: true,
+                              tabIndex: -1
+                            }}
                           />
                         )}
                       />

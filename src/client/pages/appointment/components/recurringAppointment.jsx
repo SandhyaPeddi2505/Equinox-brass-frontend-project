@@ -6,7 +6,17 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
-import { REGEX, constants, DATE_CONFIG, days, week, months, calenderInverval,RECURRING_TYPES_V2,STATUS_CHECKS } from "@config/app-config";
+import {
+  REGEX,
+  constants,
+  DATE_CONFIG,
+  days,
+  week,
+  months,
+  calenderInverval,
+  RECURRING_TYPES_V2,
+  STATUS_CHECKS
+} from "@config/app-config";
 import Caution from "@assets/images/svg/caution.svg";
 import CheckIN from "@assets/images/svg/checked-in-icon.svg";
 import {
@@ -40,8 +50,8 @@ import {
 import { showSnackBar } from "@redux/slices/global";
 import { daysCheckBoxes, getWeekdayOrderInMonth } from "@utils/recurringAppointment";
 import { get as _get, isEmpty, first as _first } from "lodash";
-import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
-import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
+import { REDUX_KEYS } from "@config/app-config";
+import { getRecurringTypeData } from "@utils/recurringAppointment";
 
 const RecurringAppointment = ({
   selectedSlots,
@@ -98,10 +108,12 @@ const RecurringAppointment = ({
   const dispatch = useDispatch();
   const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheked);
   const sixMonthsDates = (date) => moment(date).add(6, "months").toDate();
-  const selectedServices = _first(_first(allTabsPayload).services.filter(service => service.id === selecteSerId));
+  const selectedServices = _first(_first(allTabsPayload).services.filter((service) => service.id === selecteSerId));
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
-  const multiRecurringWithStatusPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload);
+  const multiRecurringWithStatusPayload = useSelector(
+    (state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload
+  );
   const checkFieldsEmpty = () => {
     if (
       !startDate ||
@@ -141,7 +153,7 @@ const RecurringAppointment = ({
     endDateError,
     checkboxError
   ]);
-  const onLoadRecurringState=()=>{
+  const onLoadRecurringState = () => {
     const onLoadState = {
       serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selecteSerId,
       employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
@@ -156,19 +168,19 @@ const RecurringAppointment = ({
         recurring_frequency: customInterval,
         recurring_type: repeatInterval,
         recurring_type_selections: {},
-        recurring_type_name: {},
+        recurring_type_name: {}
       }
     };
     onLoadState.recurring.recurring_type_selections.day = customInterval;
     onLoadState.recurring.recurring_type_name = RECURRING_TYPES_V2.DAILY;
-    onLoadState.recurring.type = STATUS_CHECKS.ERROR ;
+    onLoadState.recurring.type = STATUS_CHECKS.ERROR;
     dispatch(setMultiRecurringStatusPayload({ state: "success", data: onLoadState }));
-  }
+  };
   useEffect(() => {
-  const filterServiceId= _first(filteredMultiRecurringPayload)?.serviceId;
-  if((filterServiceId!=selecteSerId)){
-    onLoadRecurringState()
-  }
+    const filterServiceId = _first(filteredMultiRecurringPayload)?.serviceId;
+    if (filterServiceId != selecteSerId) {
+      onLoadRecurringState();
+    }
   }, []);
   useEffect(() => {
     if (filteredMultiRecurringPayload?.length) {
@@ -182,16 +194,16 @@ const RecurringAppointment = ({
   }, [filteredMultiRecurringPayload]);
   const serviceSelectedData = () => {
     const recurringData = _first(filteredMultiRecurringPayload)?.recurring;
-    if(recurringData.type===STATUS_CHECKS.ERROR){
+    if (recurringData.type === STATUS_CHECKS.ERROR) {
       setErrorString(recurringData?.recurring_err_message);
-      setCheckString(null)
+      setCheckString(null);
     }
-    if(recurringData.type===STATUS_CHECKS.SUCCESS){
+    if (recurringData.type === STATUS_CHECKS.SUCCESS) {
       setCheckString(locales[language].SLOTS);
-      setErrorString(null)
+      setErrorString(null);
     }
-    const momentStart = moment(recurringData?.start).format(`${DATE_CONFIG.DATE_FORMAT} `)
-    const momentEnd = moment(recurringData?.end).format(`${DATE_CONFIG.DATE_FORMAT} `)
+    const momentStart = moment(recurringData?.start).format(`${DATE_CONFIG.DATE_FORMAT} `);
+    const momentEnd = moment(recurringData?.end).format(`${DATE_CONFIG.DATE_FORMAT} `);
     const recurringSelections = _first(filteredMultiRecurringPayload)?.recurring?.recurring_type_selections;
     setRepeatInterval(recurringData?.recurring_type.length ? recurringData?.recurring_type : constants.WEEK);
     setStartDate(new Date(momentStart));
@@ -258,35 +270,20 @@ const RecurringAppointment = ({
   }
 
   const handleRepeatIntervalChange = (event) => {
-    const newDaysCheckBoxes = daysCheckBoxes.map((item) => {
-      return {
-        ...item,
-        isChecked: false
-      };
-    });
     if (event.target.value === constants.MONTH) {
       setCustomInterval(1);
 
+      selectRecurringCriteriaByStartDate(startDate, radioValue);
       if (radioValue === constants.ONDAY) {
-        const date = new Date(startDate);
-        const day = date.getDate();
-        setOnDayInput(day);
         setDisableOnDay(false);
         setDisableOnThe(true);
       } else if (radioValue === constants.ONTHE) {
-        const dateName = getDayNameFromDate(startDate);
-        const index = newDaysCheckBoxes.findIndex((e) => e.name.toLowerCase() === dateName.toLowerCase());
-        SetDayChange(newDaysCheckBoxes[index]?.id);
-        SetWeekChange(getWeekdayOrderInMonth(startDate, index));
         setDisableOnThe(false);
         setDisableOnDay(true);
       }
     } else {
       if (event.target.value === constants.WEEK) {
-        const selectedDay = getDayNameFromDate(startDate);
-        const selectedDayIndex = newDaysCheckBoxes.findIndex((e) => e.name.toLowerCase() === selectedDay.toLowerCase());
-        newDaysCheckBoxes[selectedDayIndex]["isChecked"] = true;
-        setDaysCheckBoxesData([...newDaysCheckBoxes]);
+        selectRecurringCriteriaByStartDate(startDate, constants.WEEK);
       } else {
         setDaysCheckBoxesData([...daysCheked]);
       }
@@ -365,43 +362,43 @@ const RecurringAppointment = ({
     setEndDate(date);
   };
   const checkAvailabilityCall = (payload) => {
-let newValue=[]
-if(payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.WEEKLY){
-   newValue = payload?.recurring?.recurring_type_selections?.week;
-}
-if(payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.DATE_OF_MONTH){
-   newValue = [payload?.recurring?.recurring_type_selections?.month?.date_of_month];
-}
-if(payload?.recurring?.recurring_type_name===RECURRING_TYPES_V2.DAY_OF_MONTH){
-   newValue = [payload?.recurring?.recurring_type_selections?.month?.day_of_month.day];
-}
-const newSubmitPayload={
-  validationOnly: true,
-  locationId: payload?.locationId,
-  appointmentNotes: "",
-  createdBy,
-  events: [
-     {
-        eventTypeId: selecteSerId,
-        serviceProviderPref: selectedServices?.trainerPref,
-        addons: selectedServices?.addOns?.length ? selectedServices?.addOns.map((eachItem) => eachItem.id) : [],
-        startDate: convertDateToUTC(getRecurringTypeData(payload?.recurring)?.startDate, true),
-        startTime:payload?.timeSlot?.start,
-        employees: [
-          selectedServices?.selectedPractitioner?.id
-        ],
-        clients: [
-           {
-              clientId: payload?.employeeId,
-           }
-        ],
-        recurrenceType: getRecurringTypeData(payload?.recurring)?.recurrenceType
-     }
-  ]
-}
-if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH) {
-  newSubmitPayload.events[0].recurrenceType.weekIndex = [payload?.recurring?.recurring_type_selections?.month?.day_of_month?.week];
-}
+    let newValue = [];
+    if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.WEEKLY) {
+      newValue = payload?.recurring?.recurring_type_selections?.week;
+    }
+    if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DATE_OF_MONTH) {
+      newValue = [payload?.recurring?.recurring_type_selections?.month?.date_of_month];
+    }
+    if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH) {
+      newValue = [payload?.recurring?.recurring_type_selections?.month?.day_of_month.day];
+    }
+    const newSubmitPayload = {
+      validationOnly: true,
+      locationId: payload?.locationId,
+      appointmentNotes: "",
+      createdBy,
+      events: [
+        {
+          eventTypeId: selecteSerId,
+          serviceProviderPref: selectedServices?.trainerPref,
+          addons: selectedServices?.addOns?.length ? selectedServices?.addOns.map((eachItem) => eachItem.id) : [],
+          startDate: convertDateToUTC(getRecurringTypeData(payload?.recurring)?.startDate, true),
+          startTime: payload?.timeSlot?.start,
+          employees: [selectedServices?.selectedPractitioner?.id],
+          clients: [
+            {
+              clientId: payload?.employeeId
+            }
+          ],
+          recurrenceType: getRecurringTypeData(payload?.recurring)?.recurrenceType
+        }
+      ]
+    };
+    if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH) {
+      newSubmitPayload.events[0].recurrenceType.weekIndex = [
+        payload?.recurring?.recurring_type_selections?.month?.day_of_month?.week
+      ];
+    }
 
     setIsLoading(true);
     setDaysCheckBoxesData([...daysCheckBoxesData]);
@@ -410,7 +407,7 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       .then((resp) => {
         setIsLoading(false);
         if (resp) {
-          setCheckString(locales[language].SLOTS)
+          setCheckString(locales[language].SLOTS);
           setIsLoading(false);
           payload.recurring.type = STATUS_CHECKS.SUCCESS;
           dispatch(settRecurringPayload({ state: STATUS_CHECKS.SUCCESS, data: payload }));
@@ -435,10 +432,10 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       .catch((err) => {
         setIsLoading(false);
         payload.recurring.recurring_err_message = err?.message;
-        payload.recurring.type = STATUS_CHECKS.ERROR
+        payload.recurring.type = STATUS_CHECKS.ERROR;
         dispatch(setMultiRecurringStatusPayload({ state: STATUS_CHECKS.ERROR, data: payload }));
         setErrorString(err?.message);
-        setCheckString(null)
+        setCheckString(null);
         setDaysCheckBoxesData([...daysCheckBoxesData]);
       });
   };
@@ -462,7 +459,7 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
         recurring_frequency: customInterval,
         recurring_type: repeatInterval,
         recurring_type_selections: {},
-        recurring_type_name: {},
+        recurring_type_name: {}
       }
     };
 
@@ -554,24 +551,41 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
    
   };
 
-  const handleRadioChange = (event) => {
-    const selectedValue = event.target.value;
-    if (selectedValue === constants.ONDAY) {
+  const selectRecurringCriteriaByStartDate = (startDate, recurringType) => {
+    const newDaysCheckBoxes = daysCheckBoxes.map((item) => {
+      return {
+        ...item,
+        isChecked: false
+      };
+    });
+    if (recurringType === constants.WEEK) {
+      const selectedDay = getDayNameFromDate(startDate);
+      const selectedDayIndex = newDaysCheckBoxes.findIndex((e) => e.name.toLowerCase() === selectedDay.toLowerCase());
+      newDaysCheckBoxes[selectedDayIndex]["isChecked"] = true;
+      setDaysCheckBoxesData([...newDaysCheckBoxes]);
+    } else if (recurringType === constants.ONDAY) {
       const date = new Date(startDate);
       const day = date.getDate();
       setOnDayInput(day);
+    } else if (recurringType === constants.ONTHE) {
+      const dateName = getDayNameFromDate(startDate);
+      const index = daysCheckBoxes.findIndex((e) => e.name.toLowerCase() === dateName.toLowerCase());
+      SetDayChange(daysCheckBoxes[index]?.id);
+
+      SetWeekChange(getWeekdayOrderInMonth(startDate, index));
+    }
+  };
+  const handleRadioChange = (event) => {
+    const selectedValue = event.target.value;
+    selectRecurringCriteriaByStartDate(startDate, selectedValue);
+    if (selectedValue === constants.ONDAY) {
       setRadioValue(selectedValue);
       setDisableOnThe(true);
       setDisableOnDay(false);
     } else if (selectedValue === constants.ONTHE) {
-      const dateName = getDayNameFromDate(startDate);
-      const index = daysCheckBoxes.findIndex((e) => e.name.toLowerCase() === dateName.toLowerCase());
       setRadioValue(selectedValue);
       setDisableOnDay(true);
       setDisableOnThe(false);
-      SetDayChange(daysCheckBoxes[index]?.id);
-
-      SetWeekChange(getWeekdayOrderInMonth(startDate, index));
     }
   };
 
@@ -799,6 +813,11 @@ if (payload?.recurring?.recurring_type_name === RECURRING_TYPES_V2.DAY_OF_MONTH)
       }
     }
     setStartDate(date);
+    if (repeatInterval === constants.MONTH) {
+      selectRecurringCriteriaByStartDate(date, radioValue);
+    } else {
+      selectRecurringCriteriaByStartDate(date, repeatInterval);
+    }
     setEndDate(handelNextDate);
   };
 
