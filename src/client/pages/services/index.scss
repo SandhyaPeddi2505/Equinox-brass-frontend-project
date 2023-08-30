@@ -80,6 +80,7 @@
 .cancelIcon {
   color: #dc4c74;
 }
+
 .MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root {
   min-width: auto;
   margin-right: 42px;
@@ -108,4 +109,12 @@
 font-size: 13px;
 font-style: normal;
 font-weight: 500;
+}
+.MuiDataGrid-cell {
+  color:#41444A;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  cursor: pointer;
 }

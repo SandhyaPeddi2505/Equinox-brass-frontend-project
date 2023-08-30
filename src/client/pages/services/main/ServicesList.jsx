@@ -93,7 +93,7 @@ function ServicesList({
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
-                      <Search />
+                      <Search sx={{ fontSize: "18px" }} />
                     </InputAdornment>
                   )
                 }}
