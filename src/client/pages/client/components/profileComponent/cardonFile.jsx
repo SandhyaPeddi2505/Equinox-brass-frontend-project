@@ -19,10 +19,11 @@ function CardonFile(props) {
   const [isLoading, setIsLoading] = useState(false);
   const [clientCardsListData, setClientCardsListData] = useState(cardOnFileData);
   const [showRefreshIcon, setShowRefreshIcon] = useState(false);
+  const [timeLapsCount, setTimeLapsCount] = useState(0);
   const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
   const cardsCount = clientCardsListData?.length;
-  let timeLapsCount = 0;
+  // const timeLapsCount = useRef(0);
   const dispatch = useDispatch();
   const cookieOptions = {
     expires: new Date(Date.now() + 20 * 60 * 1000),
@@ -56,7 +57,7 @@ function CardonFile(props) {
   };
 
   const handleReferesh = () => {
-    timeLapsCount = 0;
+    setTimeLapsCount(0);
     setIsLoading(true);
     const intervalId = setInterval(() => {
       checkAddCardConfirmCookie(intervalId);
@@ -70,6 +71,7 @@ function CardonFile(props) {
         setShowRefreshIcon(false);
       }
       if (!getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
+        console.log("When there is no cookie after timeOut");
         setIsLoading(false);
       }
     }, delayTime);
@@ -78,6 +80,7 @@ function CardonFile(props) {
     const clientUpdateInterval = setInterval(() => {
       updateClientCardsList(clientUpdateInterval);
       if (timeLapsCount === 2) {
+        console.log("After 6 sec ");
         stopInterval(clientUpdateInterval);
         showRetryMessage();
       }
@@ -86,6 +89,7 @@ function CardonFile(props) {
 
   const showRetryMessage = () => {
     clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    console.log("At Refresh");
     setIsLoading(false);
     dispatch(
       showSnackBar({
@@ -106,6 +110,7 @@ function CardonFile(props) {
         checkIsClientUpdated();
       } else {
         setShowRefreshIcon(false);
+        console.log("At Failure Case");
         setIsLoading(false);
         dispatch(
           showSnackBar({
@@ -129,7 +134,7 @@ function CardonFile(props) {
       .then((resp) => {
         setShowRefreshIcon(false);
         if (resp?.data?.cardOnFile?.length <= cardsCount) {
-          timeLapsCount++;
+          setTimeLapsCount(timeLapsCount + 1);
         }
         setClientCardsListData(resp?.data?.cardOnFile);
       })

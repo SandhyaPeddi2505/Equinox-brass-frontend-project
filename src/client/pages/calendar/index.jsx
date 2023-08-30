@@ -69,7 +69,7 @@ const CalenderView = ({
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
-  const [defaultDate, setDefaultDate] = useState(selectedDate ? new Date(selectedDate) : new Date());
+  const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [showAddEvent, setShowAddEvent] = useState(false);
@@ -103,16 +103,16 @@ const CalenderView = ({
           const instAndClientIdMapping = {};
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
-              if(!resoIds.includes(employee?.employeeId)) {
+              if (!resoIds.includes(employee?.employeeId)) {
                 reso.push({
                   ...employee,
                   count: resource?.clients?.length,
                   fName: employee?.firstName.toLowerCase(),
                   lName: employee?.lastName.toLowerCase()
                 });
-                resoIds.push(employee?.employeeId)
+                resoIds.push(employee?.employeeId);
               }
-            })
+            });
             resource?.clients?.map((client) => {
               instAndClientIdMapping[client.eventInstanceClientId] = {
                 startTime: resource.startTime,
@@ -123,7 +123,7 @@ const CalenderView = ({
                 isRecurring: resource.isRecurring,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
               };
-              if(resource?.eventInstanceStatus !== "Cancelled") {
+              if (resource?.eventInstanceStatus !== "Cancelled") {
                 tempEvents.push(client);
               }
             });
@@ -135,7 +135,7 @@ const CalenderView = ({
               delete event?.employeeId;
               event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
               event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
-              event.isRecurring =instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
+              event.isRecurring = instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
               event.eventInstanceId = instAndClientIdMapping[event.eventInstanceClientId]?.eventInstanceId;
               event.locationName = instAndClientIdMapping[event.eventInstanceClientId]?.locationName;
               event.locationId = instAndClientIdMapping[event.eventInstanceClientId]?.locationId;
@@ -505,16 +505,16 @@ const CalenderView = ({
           const instAndClientIdMapping = {};
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
-              if(!resoIds.includes(employee?.employeeId)) {
+              if (!resoIds.includes(employee?.employeeId)) {
                 reso.push({
                   ...employee,
                   count: resource?.clients?.length,
                   fName: employee?.firstName.toLowerCase(),
                   lName: employee?.lastName.toLowerCase()
                 });
-                resoIds.push(employee?.employeeId)
+                resoIds.push(employee?.employeeId);
               }
-            })
+            });
             resource?.clients?.map((client) => {
               instAndClientIdMapping[client.eventInstanceClientId] = {
                 startTime: resource.startTime,
@@ -525,7 +525,7 @@ const CalenderView = ({
                 locationName: resource.locationName,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
               };
-              if(resource?.eventInstanceStatus !== "Cancelled") {
+              if (resource?.eventInstanceStatus !== "Cancelled") {
                 tempEvents.push(client);
               }
             });
@@ -538,7 +538,7 @@ const CalenderView = ({
               delete event?.employeeId;
               event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
               event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
-              event.isRecurring =instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
+              event.isRecurring = instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
               event.eventInstanceId = instAndClientIdMapping[event.eventInstanceClientId]?.eventInstanceId;
               event.locationId = instAndClientIdMapping[event.eventInstanceClientId]?.locationId;
               event.locationName = instAndClientIdMapping[event.eventInstanceClientId]?.locationName;
