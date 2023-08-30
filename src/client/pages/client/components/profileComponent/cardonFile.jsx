@@ -19,11 +19,10 @@ function CardonFile(props) {
   const [isLoading, setIsLoading] = useState(false);
   const [clientCardsListData, setClientCardsListData] = useState(cardOnFileData);
   const [showRefreshIcon, setShowRefreshIcon] = useState(false);
-  const [timeLapsCount, setTimeLapsCount] = useState(0);
   const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
   const cardsCount = clientCardsListData?.length;
-  // const timeLapsCount = useRef(0);
+  const timeLapsCount = useRef(0);
   const dispatch = useDispatch();
   const cookieOptions = {
     expires: new Date(Date.now() + 20 * 60 * 1000),
@@ -57,7 +56,8 @@ function CardonFile(props) {
   };
 
   const handleReferesh = () => {
-    setTimeLapsCount(0);
+    console.log("Inside Refresh Method")
+    timeLapsCount.current = 0;
     setIsLoading(true);
     const intervalId = setInterval(() => {
       checkAddCardConfirmCookie(intervalId);
@@ -79,7 +79,8 @@ function CardonFile(props) {
   const checkIsClientUpdated = () => {
     const clientUpdateInterval = setInterval(() => {
       updateClientCardsList(clientUpdateInterval);
-      if (timeLapsCount === 2) {
+      console.log(timeLapsCount.current, "timeLapsCount");
+      if (timeLapsCount.current === 2) {
         console.log("After 6 sec ");
         stopInterval(clientUpdateInterval);
         showRetryMessage();
@@ -108,6 +109,7 @@ function CardonFile(props) {
         isAddCardUpdated.current = false;
         setShowRefreshIcon(false);
         checkIsClientUpdated();
+        console.log("Inside Success")
       } else {
         setShowRefreshIcon(false);
         console.log("At Failure Case");
@@ -134,7 +136,9 @@ function CardonFile(props) {
       .then((resp) => {
         setShowRefreshIcon(false);
         if (resp?.data?.cardOnFile?.length <= cardsCount) {
-          setTimeLapsCount(timeLapsCount + 1);
+          console.log("Inside API call before", timeLapsCount);
+          timeLapsCount.current = timeLapsCount.current + 1;
+          console.log("timeLapsCount after", timeLapsCount);
         }
         setClientCardsListData(resp?.data?.cardOnFile);
       })
