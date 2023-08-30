@@ -22,7 +22,9 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   const [isLoading, setIsLoading] = useState(false);
   const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
-  let timeLapsCount = 0;
+  // let timeLapsCount = 0;
+  const timeLapsCount = useRef(0);
+
   const cardsCount = clientCardsListData?.length;
   const redirectURL = process.env.PAYMENT_APP_HOST;
   const cookieOptions = {
@@ -57,7 +59,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   };
 
   const handleReferesh = () => {
-    timeLapsCount = 0;
+    timeLapsCount.current = 0;
     setIsLoading(true);
     const intervalId = setInterval(() => {
       checkAddCardConfirmCookie(intervalId);
@@ -77,9 +79,13 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   };
 
   const checkIsClientUpdated = () => {
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    console.log("Is Check Updated MEthod Call")
     const clientUpdateInterval = setInterval(() => {
       updateClientCardsList(clientUpdateInterval);
-      if (timeLapsCount === 2) {
+      console.log(timeLapsCount.current, "timeLapsCount");
+      if (timeLapsCount.current === 2) {
+        console.log("After 6 sec ");
         stopInterval(clientUpdateInterval);
         showRetryMessage();
       }
@@ -129,13 +135,18 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
     clearInterval(intervalId);
   };
 
-  const updateClientCardsList = () => {
+  const updateClientCardsList = (clientUpdateInterval) => {
     dispatch(getClientDetails(customerDetails?.externalId))
       .unwrap()
       .then((resp) => {
         setShowRefreshIcon(false);
         if (resp?.data?.cardOnFile?.length <= cardsCount) {
-          timeLapsCount++;
+          console.log("Inside API call before", timeLapsCount);
+          timeLapsCount.current = timeLapsCount.current + 1;
+          console.log("timeLapsCount after", timeLapsCount);
+        } else {
+          console.log("The Cards are added..");
+          stopInterval(clientUpdateInterval);
         }
         setClientCardsListData(resp?.data?.cardOnFile);
       })

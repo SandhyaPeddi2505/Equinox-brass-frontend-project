@@ -77,6 +77,8 @@ function CardonFile(props) {
     }, delayTime);
   };
   const checkIsClientUpdated = () => {
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    console.log("Is Check Updated MEthod Call")
     const clientUpdateInterval = setInterval(() => {
       updateClientCardsList(clientUpdateInterval);
       console.log(timeLapsCount.current, "timeLapsCount");
@@ -130,7 +132,7 @@ function CardonFile(props) {
     }
   };
 
-  const updateClientCardsList = () => {
+  const updateClientCardsList = (clientUpdateInterval) => {
     dispatch(getClientDetails(detailsData?.externalId))
       .unwrap()
       .then((resp) => {
@@ -139,6 +141,9 @@ function CardonFile(props) {
           console.log("Inside API call before", timeLapsCount);
           timeLapsCount.current = timeLapsCount.current + 1;
           console.log("timeLapsCount after", timeLapsCount);
+        } else {
+          console.log("The Cards are added..");
+          stopInterval(clientUpdateInterval);
         }
         setClientCardsListData(resp?.data?.cardOnFile);
       })
