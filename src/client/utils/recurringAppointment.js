@@ -144,8 +144,6 @@ export const getWeekNumber = (date) => {
 
 // Helper function to get  number of appointments for a given date range and recurring data
 export const getNumberOfAppointments = (recurringData) => {
-  let startDate = new Date(recurringData.start);
-  let endDate = new Date(recurringData.end);
   let momentStartDate = moment(recurringData.start);
   let momentEndDate = moment(recurringData.end);
   let totalAppointments = 0;
@@ -184,11 +182,9 @@ export const getNumberOfAppointments = (recurringData) => {
       }
     }
   }
-  console.log({ totalAppointments });
   if (recurringData.recurring_type !== RECURRING_TYPES.DAY && frequency && totalAppointments > 1) {
     totalAppointments = Math.round(totalAppointments / Number(frequency));
   }
-  console.log({ totalAppointments, frequency });
 
   return totalAppointments;
 };
