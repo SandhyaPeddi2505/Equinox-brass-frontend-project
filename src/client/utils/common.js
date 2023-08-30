@@ -3,6 +3,7 @@ import CryptoJS from "crypto-js";
 import { first as _first } from "lodash";
 import axios from "axios";
 import { APPOINTMENTS } from "@config/api-config";
+import cookies from "browser-cookies";
 
 export const decryptBase64ToJSONArray = (base64EncodedString) => {
   // Decode the base64 encoded string.
@@ -75,4 +76,16 @@ export const decryptData = (data) => {
 
 export const postAxiosCall = (data) => {
   return axios.post(`${APPOINTMENTS.getAddCardToken()}`, data);
+};
+
+export const clearCookie = (key) => {
+  cookies.erase(key);
+};
+
+export const setCookie = (key, value, cookieOptions) => {
+  cookies.set(key, value, cookieOptions);
+};
+
+export const getCookie = (key) => {
+  return cookies.get(key);
 };

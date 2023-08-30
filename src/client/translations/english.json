@@ -518,5 +518,6 @@
   "THIS_IS_RECURRING_EVENT": "This is recurring event",
   "APPOINTMENTS_REMAINING": "Appointments remaining",
   "CANCELLATION_SUCCESSFUL": "Appointment Canceled Successfully",
-  "APPROVED": "Approved"
+  "APPROVED": "Approved",
+  "ADD_CARD_FAILED_MSG": "Something went wrong with updating cards list, please try to refresh the page"
 }
