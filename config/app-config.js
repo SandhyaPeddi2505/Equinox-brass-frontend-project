@@ -246,7 +246,8 @@ module.exports = {
   },
   Permission: {
     ViewSOAPnotes: "ViewSOAPNotes",
-    ManageSOAPnotes: "ManageSOAPNotes"
+    ManageSOAPnotes: "ManageSOAPNotes",
+    ViewNotes: "ViewNotes"
   },
   bookingReportConstants: {
     all: "All",
@@ -518,7 +519,7 @@ module.exports = {
   },
   OTHER_MEETINGS: [
     { id: 1, name: "Meal Break" },
-    { id: 2, name: "Team Meetings" },
+    { id: 2, name: "Team Meeting" },
     { id: 3, name: "Personal Engagements" }
   ],
   GRATUITY_PERCENTAGES: [15, 18, 20],
@@ -529,17 +530,84 @@ module.exports = {
     SEC: "sec"
   },
   CALCULATION_UNITS: {
-    PERCENT: "%"
+    PERCENT: "%",
+    DOLLAR: "$"
   },
+
   COUNTRY_CODES: {
     UK: "GBP",
     IN: "INR",
-    US: "USD"
+    US: "USD",
+    CA: "CAD"
+  },
+  COUNTRY_NAMES: {
+    US: "US"
+  },
+  COOKIE: {
+    PAYMENT_ADD_CARD: {
+      CONFIRM_MSG: {
+        KEY: "AddCardConfirmMessage",
+        VALUE: ""
+      },
+      SOURCE: {
+        KEY: "source",
+        VALUE: "spaApp"
+      },
+      PRODUCT_TOKEN: {
+        KEY: "productToken",
+        VALUE: ""
+      },
+      REFERRER: {
+        KEY: "referrer",
+        VALUE: "/appointment"
+      }
+    },
+    CLIENT_ADD_CARD: {
+      CONFIRM_MSG: {
+        KEY: "AddCardConfirmMessage",
+        VALUE: ""
+      },
+      SOURCE: {
+        KEY: "source",
+        VALUE: "spaApp"
+      },
+      PRODUCT_TOKEN: {
+        KEY: "productToken",
+        VALUE: ""
+      },
+      REFERRER: {
+        KEY: "referrer",
+        VALUE: "/client/details/"
+      }
+    }
+  },
+  STATUS_CHECKS: {
+    SUCCESS: "success",
+    FAILED: "failed",
+    FAIL: "fail",
+    ERROR: "error"
   },
   RECURRING_TYPES_V2: {
     DAILY: "DAILY",
     WEEKLY: "WEEKLY",
     DATE_OF_MONTH: "DATE OF MONTH",
     DAY_OF_MONTH: "DAY OF MONTH"
+  },
+  LICENCE: [
+    { id: "LE", name: "LE" },
+    { id: "LMT", name: "LMT" },
+    { id: "D", name: "D" },
+    { id: "WS", name: "WS" }
+  ],
+  //sunday as 1
+  RECURRENT_WEEK_VALUES: { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 1 },
+  //monday as 1
+  ACTUAL_WEEK_VALUES: { 1: 7, 2: 3, 3: 2, 4: 3, 5: 6, 6: 5, 7: 1 },
+  PREFERENCES: {
+    PRACTITIONER: "PRACTITIONER",
+    GENDER: "GENDER",
+    male: "Male",
+    female: "Female",
+    non_binary: "Non Binary"
   }
 };

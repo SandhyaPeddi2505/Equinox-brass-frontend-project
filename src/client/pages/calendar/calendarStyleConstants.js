@@ -599,7 +599,7 @@ const CalendarStyles = () => {
   const rightScrollButton = {
     "&:hover": { backgroundColor: "transparent" },
     position: "absolute",
-    right: "0px",
+    right: "-12px",
     top: "14px",
     minWidth: "12px",
     paddingLeft: "0",
@@ -1158,13 +1158,11 @@ const CalendarStyles = () => {
   const changeTrainerCalendarViewText = {
     color: "#84858F",
     fontSize: "15px",
-    fontFamily: "Poppins",
     fontWeight: "400"
   };
   const changeTrainerCalendarViewSubText = {
     color: "#232429",
     fontSize: "12px",
-    fontFamily: "Poppins",
     fontWeight: "400"
   };
   const boxContentStyle = { width: "100%", height: "inherit", typography: "body1" };

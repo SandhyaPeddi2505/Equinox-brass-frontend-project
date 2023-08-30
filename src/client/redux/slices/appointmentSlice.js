@@ -12,7 +12,8 @@ const initialState = {
   recurringError: {},
   recurringCheckState: { state: "", data: false },
   recurringPayloadCheck: { state: "", data: {} },
-  multiRecurringPayload: { state: "", data: [] }
+  multiRecurringPayload: { state: "", data: [] },
+  multiRecurringWithStatusPayload: { state: "", data: [] }
 };
 
 export const appointmentSlice = createSlice({
@@ -39,14 +40,42 @@ export const appointmentSlice = createSlice({
       }
     },
     resetMultiRecurringPayload: (state) => {
-      state.multiRecurringPayload = { state: "", data: [] };
+      return {
+        ...state,
+        multiRecurringPayload: { state: "", data: [] },
+      };
     },
     popMultiRecurringPayload: (state, action) => {
       const serviceIdToRemove = action.payload;
       state.multiRecurringPayload.data = state.multiRecurringPayload.data.filter(
         (item) => item.serviceId !== serviceIdToRemove
       );
-    }
+    },
+    setMultiRecurringStatusPayload: (state, action) => {
+      const payload = action?.payload;
+      const existingDataIndex = state.multiRecurringWithStatusPayload.data.findIndex(
+        (item) => item.serviceId === payload?.data.serviceId
+      );
+      state.multiRecurringWithStatusPayload.state = payload?.state;
+
+      if (existingDataIndex !== -1) {
+        state.multiRecurringWithStatusPayload.data[existingDataIndex] = payload?.data;
+      } else {
+        state.multiRecurringWithStatusPayload.data.push(payload?.data);
+      }
+    },
+    popMultiRecurringStatusPayload: (state, action) => {
+      const serviceIdToRemove = action.payload;
+      state.multiRecurringWithStatusPayload.data = state.multiRecurringWithStatusPayload.data.filter(
+        (item) => item.serviceId !== serviceIdToRemove
+      );
+    },
+    resetMultiRecurringstatusPayload: (state) => {
+      return {
+        ...state,
+        multiRecurringWithStatusPayload: { state: "", data: [] },
+      };
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(getPractitionersAvailabilities.pending, (state) => {
@@ -137,7 +166,51 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(zeroDollarTransaction.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(zeroDollarTransaction.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(zeroDollarTransaction.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
+    builder.addCase(getAddCardToken.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(getAddCardToken.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getAddCardToken.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
   }
+});
+
+export const zeroDollarTransaction = createAsyncThunk("zeroDollarTransaction", (data) => {
+  return apiCall({ url: APPOINTMENTS.zeroDollarTransaction(), method: "POST", data }).then((response) => response);
+});
+
+export const getAddCardToken = createAsyncThunk("getAddCardToken", (data) => {
+  return apiCall({ url: APPOINTMENTS.getAddCardToken(), method: "POST", data }).then((response) => response);
 });
 
 export const getPractitionersAvailabilities = createAsyncThunk("practitionerTimeslotDetails", (data) => {
@@ -147,13 +220,17 @@ export const getPractitionersAvailabilities = createAsyncThunk("practitionerTime
 export const createAppointment = createAsyncThunk("createAppointment", (data) => {
   return apiCall({ url: APPOINTMENTS.createAppointment(), method: "POST", data }).then((response) => response);
 });
-export const updateAppointment = createAsyncThunk("updateAppointment", (data, appointmentId) => {
-  return apiCall({ url: APPOINTMENTS.updateAppointment(appointmentId), method: "PUT", data }).then(
+export const updateAppointment = createAsyncThunk("updateAppointment", (data) => {
+  return apiCall({ url: APPOINTMENTS.updateAppointment(data.appointmentId), method: "POST", data: data.payload }).then(
     (response) => response
   );
 });
 export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (data) => {
-  return apiCall({ url: APPOINTMENTS.fetchAddonsByServices(data), method: "POST", data }).then((response) => response);
+  return apiCall({
+    url: APPOINTMENTS.fetchAddonsByServices(data.locationId),
+    method: "POST",
+    data: data.serviceIdsList
+  }).then((response) => response);
 });
 export const fetcCheckAvailiblityServices = createAsyncThunk("fetcCheckAvailiblityServices", (data) => {
   return apiCall({ url: APPOINTMENTS.fetchCheckAvailiblityServices(data), method: "POST", data }).then(
@@ -171,11 +248,15 @@ export const fetchServicesByLocationIdAndTrainer = createAsyncThunk("fetchAddons
   }).then((response) => response);
 });
 
+
 export const {
   setEventRecurringState,
   settRecurringPayload,
   setMultiRecurringPayload,
   resetMultiRecurringPayload,
-  popMultiRecurringPayload
+  popMultiRecurringPayload,
+  popMultiRecurringStatusPayload,
+  setMultiRecurringStatusPayload,
+  resetMultiRecurringstatusPayload
 } = appointmentSlice.actions;
 export default appointmentSlice.reducer;

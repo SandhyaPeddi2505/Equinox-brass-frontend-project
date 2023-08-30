@@ -5,6 +5,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import debounce from "lodash.debounce";
 import { locales } from "@translations";
+import { isOptionEqualToValue } from "@utils/appointmentTabs";
 
 function SearchField({
   getSuggestions,
@@ -49,7 +50,7 @@ function SearchField({
       disabled={disabled}
       onInputChange={(e) => {
         if (e?.target?.value) {
-          searchCustomer(e);
+          if (e?.target?.value?.length > 2) searchCustomer(e);
         } else {
           resetField();
         }
@@ -71,6 +72,7 @@ function SearchField({
         marginRight: "12px"
       }}
       getOptionLabel={(option) => option?.[optionLabel]}
+      isOptionEqualToValue={isOptionEqualToValue}
       renderOption={(props, option) => (
         <ListItem
           {...props}

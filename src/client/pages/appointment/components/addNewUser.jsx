@@ -24,9 +24,10 @@ const AddNewUser = ({ control, setIsShowAddAppointmentLine, getValues, watch, se
   }, []);
 
   useEffect(() => {
-    if (!isEmpty(firstName) && !isEmpty(lastName) && !isEmpty(email) && !isEmpty(phone)) {
-      setIsShowAddAppointmentLine(true);
+    if (firstName && lastName) {
       setHookFormName(firstName + " " + lastName);
+    } else if (!isEmpty(firstName) && !isEmpty(lastName) && !isEmpty(email) && !isEmpty(phone)) {
+      setIsShowAddAppointmentLine(true);
     } else {
       setIsShowAddAppointmentLine(false);
       setHookFormName("");

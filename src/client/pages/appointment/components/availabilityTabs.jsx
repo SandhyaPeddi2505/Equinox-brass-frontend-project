@@ -1,18 +1,22 @@
-import React from "react";
+import React,{useEffect} from "react";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Box, Tabs, Tab, Typography } from "@mui/material";
 import { getGroupIconURL, getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import { first as _first } from "lodash";
-
+import {
+  setEventRecurringState,
+} from "@redux/slices/appointmentSlice";
+import { useDispatch, useSelector } from "react-redux";
 function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedCriteria }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dispatch = useDispatch();
   const selectedServiceGroup =
     serviceSelectionGroupedList?.length &&
     serviceSelectionGroupedList.find((e) => e.serviceGroupId === selectedCriteria.groupId);
+
   return (
     <Box sx={AppointmentStyles().practitionerTabsBox}>
       <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>

@@ -8,7 +8,7 @@ import Popover from "@mui/material/Popover";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { standardAvailabilityList } from "@redux/slices/standardAvailability.slice.js";
-import { getDayNameFromDate, getMilitaryTime, getDateTime, convertTimeToUTC } from "@utils/date";
+import { getDayNameFromDate, getMilitaryTime, getDateTime } from "@utils/date";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import map from "lodash.map";
 import flatten from "lodash.flatten";
@@ -195,7 +195,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
     setEndTime(getMilitaryTime(end));
     setSlotDate(getDateTime(start, false));
     setLocationName(title);
-    setIsPopOver(e.target);
+    if (selectedLocationId === event.locationId) setIsPopOver(e.target);
   };
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
@@ -222,22 +222,25 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
         slotDate: moment(slotDate).format(DATE_CONFIG.DATE_DAY_FORMAT)
       },
       body: {
-        startTime: convertTimeToUTC(startTime, timezone),
-        endTime: convertTimeToUTC(endTime, timezone)
+        startTime,
+        endTime
       }
     };
     dispatch(deleteAvailability(data))
       .then((resp) => {
+        const errMsg = resp?.error?.message;
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].AVAILABILITY.concat(
-              " ",
-              locales[language].DELETED,
-              " ",
-              locales[language].SUCCESSFULLY
-            ),
-            type: "success"
+            message:
+              errMsg ||
+              locales[language].AVAILABILITY.concat(
+                " ",
+                locales[language].DELETED,
+                " ",
+                locales[language].SUCCESSFULLY
+              ),
+            type: errMsg ? "error" : "success"
           })
         );
         handleDialogDeleteOpen(false);
@@ -342,6 +345,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
         selectable
         resizable
         eventPropGetter={eventStyleGetter}
+        min={new Date(0, 0, 0, 7, 0, 0)}
+        max={new Date(0, 0, 0, 22, 0, 0)}
       />
       <Popover
         id={popOverId}

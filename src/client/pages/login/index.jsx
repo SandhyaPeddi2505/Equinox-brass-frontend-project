@@ -1,18 +1,18 @@
-// import packages
-import React from "react";
+import { Box, Button, Grid, Typography, styled } from "@mui/material";
 import { Navigate, useLocation } from "react-router-dom";
-import { triggerLogin } from "@config/msal-auth";
-import { useMsal } from "@azure/msal-react";
-import { Grid, Button, Typography, Box, styled } from "@mui/material";
+// import packages
+import React, { useState } from "react";
 
-// import route paths
-import { homePath } from "@routes/routePaths";
-
-// import images
-import dtLogo from "@assets/images/DT-Logo.png";
-import outlookSiginIcon from "@assets/images/svg/outlook-signin-img.svg";
 import BGIMG from "@assets/images/login-background.jpg";
 import BGIMG2 from "@assets/images/login-overlay.png";
+import Backdrop from "@components/loader";
+// import images
+import dtLogo from "@assets/images/DT-Logo.png";
+// import route paths
+import { homePath } from "@routes/routePaths";
+import outlookSiginIcon from "@assets/images/svg/outlook-signin-img.svg";
+import { triggerLogin } from "@config/msal-auth";
+import { useMsal } from "@azure/msal-react";
 
 const StyledButton = styled(Button)(({ theme }) => ({
   color: "#000",
@@ -28,56 +28,61 @@ const StyledButton = styled(Button)(({ theme }) => ({
 const Login = () => {
   const { accounts } = useMsal();
   const location = useLocation();
-
+  const [isLoading, setLoader] = useState(true);
   if (!!accounts.length > 0) {
     return <Navigate to={homePath} state={{ from: location }} replace />;
   }
-
+  setTimeout(() => {
+    setLoader(false);
+  }, 1000);
   return (
-    <Grid container sx={{ height: "100vh", background: "#fff" }}>
-      <Grid
-        item
-        xs={6}
-        justifyContent="center"
-        alignItems="center"
-        sx={{
-          backgroundImage: `url(${BGIMG2})`,
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          height: "inherit"
-        }}
-      >
+    <>
+      <Backdrop sx={{ color:"white" }} open={isLoading} />
+      <Grid container sx={{ height: "100vh", background: "#fff" }}>
         <Grid
-          container
-          sx={{ height: "inherit", width: "50%", margin: "0 auto" }}
-          direction="column"
+          item
+          xs={6}
           justifyContent="center"
+          alignItems="center"
+          sx={{
+            backgroundImage: `url(${BGIMG2})`,
+            backgroundRepeat: "no-repeat",
+            backgroundSize: "cover",
+            height: "inherit"
+          }}
         >
-          <img src={dtLogo} alt="brass-logo" width="265" height="64" />
-          <Typography variant="subtiltle1" mt={3}>
-            Please use your Equinox Outlook
-            <br /> account to sign in.
-          </Typography>
-          <Box mt={6}>
-            <StyledButton
-              variant="outlined"
-              size="large"
-              varient="login"
-              sx={{ p: (theme) => theme.spacing(2, 5) }}
-              startIcon={<img src={outlookSiginIcon} alt="outlook-signi-icon" />}
-              onClick={triggerLogin}
-            >
-              Sign in with Outlook
-            </StyledButton>
-          </Box>
+          <Grid
+            container
+            sx={{ height: "inherit", width: "50%", margin: "0 auto" }}
+            direction="column"
+            justifyContent="center"
+          >
+            <img src={dtLogo} alt="brass-logo" width="265" height="64" />
+            <Typography variant="subtiltle1" mt={3}>
+              Please use your Equinox Outlook
+              <br /> account to sign in.
+            </Typography>
+            <Box mt={6}>
+              <StyledButton
+                variant="outlined"
+                size="large"
+                varient="login"
+                sx={{ p: (theme) => theme.spacing(2, 5) }}
+                startIcon={<img src={outlookSiginIcon} alt="outlook-signi-icon" />}
+                onClick={triggerLogin}
+              >
+                Sign in with Outlook
+              </StyledButton>
+            </Box>
+          </Grid>
         </Grid>
+        <Grid
+          item
+          xs={6}
+          style={{ backgroundImage: `url(${BGIMG})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}
+        />
       </Grid>
-      <Grid
-        item
-        xs={6}
-        style={{ backgroundImage: `url(${BGIMG})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}
-      />
-    </Grid>
+    </>
   );
 };
 

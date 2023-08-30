@@ -27,15 +27,14 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
 
   // Accessing the country name, state name and city name
   useEffect(() => {
-    if (items?.countries?.[desiredCountryId]?.states?.[desiredStateId]?.cities?.[desiredCityId]) {
+    if (items?.countries?.[desiredCountryId]?.states) {
       const country = items.countries[desiredCountryId].name;
       setCountry(country);
 
       const state = items.countries[desiredCountryId].states[desiredStateId].name;
       setState(state);
 
-      const city = items.countries[desiredCountryId].states[desiredStateId].cities[desiredCityId].name;
-      setCity(city);
+      setCity(data?.city);
     }
   }, [desiredCountryId, desiredStateId, desiredCityId]);
 

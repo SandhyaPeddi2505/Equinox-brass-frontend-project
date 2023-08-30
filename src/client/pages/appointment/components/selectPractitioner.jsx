@@ -11,6 +11,7 @@ import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { showSnackBar } from "@redux/slices/global";
 import { first as _first } from "lodash";
+import { getAnyGenderPractitioners } from "@utils/appointment";
 
 const SelectPractitioner = ({
   selectedGroupId,
@@ -144,26 +145,7 @@ const SelectPractitioner = ({
       }
     }
   }, []);
-
-  const anyFemalePractitioner = {
-    firstName: locales[language].ANY,
-    gender: "Female",
-    id: -1,
-    lastName: ""
-  };
-  const anyMalePractitioner = {
-    firstName: locales[language].ANY,
-    gender: "Male",
-    id: -2,
-    lastName: ""
-  };
-
-  const anyNonBinaryPractitioner = {
-    firstName: locales[language].ANY,
-    gender: "NA",
-    id: -3,
-    lastName: ""
-  };
+  const { anyFemalePractitioner, anyMalePractitioner, anyNonBinaryPractitioner } = getAnyGenderPractitioners(language);
 
   return (
     <Box sx={AppointmentStyles().newAppointmentBox}>

@@ -1,5 +1,6 @@
 import {
   Box,
+  Button,
   Collapse,
   FormControl,
   Grid,
@@ -9,21 +10,22 @@ import {
   Paper,
   Select,
   TextField,
-  Typography,
-  Button
+  Typography
 } from "@mui/material";
-import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 import { CUSTOM_GRATUITY, DATE_CONFIG, GRATUITY, GRATUITY_PERCENTAGES, REGEX } from "@config/app-config";
+import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
+import { getFullServiceName, getPriceFormat } from "@utils/appointment";
+import { getNumberOfAppointments, renderRecurringText } from "@utils/recurringAppointment";
+
 import AppointmentStyles from "../AppointmentStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
+import InfoIcon from "@assets/images/svg/info-icon.svg";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import { getPriceFormat, getFullServiceName } from "@utils/appointment";
+import { find as _find } from "lodash";
+import { getDateTime } from "@utils/date";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import CommonStyleConstants from "@components/CommonStyleConstants";
-import { renderRecurringText } from "@utils/recurringAppointment";
-import { getYearMonthDateFormat } from "@utils/date";
-import { find as _find } from "lodash";
 
 function BookingSummaryRightPanel({
   recurringCharges,
@@ -149,7 +151,7 @@ function BookingSummaryRightPanel({
                                       <Typography
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
-                                        {eachAddOn.tax ? `${eachAddOn.tax} %` : "0 %"}
+                                        {eachAddOn?.tax?.tax ? `${eachAddOn?.tax?.tax} %` : "0 %"}
                                       </Typography>
                                     </Grid>
                                     <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
@@ -214,21 +216,29 @@ function BookingSummaryRightPanel({
                 <Typography sx={AppointmentStyles().recurringEventDetails}>
                   {locales[language].RECURRING_EVENT_DETAILS}
                 </Typography>
-                {recurringDetails.map((item) => {
+                {recurringDetails.map((item, index) => {
                   const selections = item?.recurring?.recurring_type_selections;
                   const service = _find(services, (service) => service?.id === item.serviceId);
                   return (
                     <>
                       <Box sx={{ marginTop: "20px" }}>
                         <Typography sx={AppointmentStyles().summarySubTitle}>{getFullServiceName(service)}</Typography>
+                        {service?.addOns?.length
+                          ? service?.addOns?.map((item) => {
+                              return (
+                                <Typography key={item.id} sx={AppointmentStyles().addonTitle}>
+                                  {item.name}
+                                </Typography>
+                              );
+                            })
+                          : ""}
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
                             {locales[language].DURATION}
                           </Typography>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
-                            {locales[language].TO}{" "}
-                            {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                            {getDateTime(item.recurring.start, false)} {locales[language].TO}{" "}
+                            {getDateTime(item.recurring.end, false)}{" "}
                           </Typography>
                         </Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
@@ -255,13 +265,32 @@ function BookingSummaryRightPanel({
                           </Grid>
                         </Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                          <Grid container>
+                            <Grid item lg={4}>
+                              <Typography sx={AppointmentStyles().recurringCollapseText}>
+                                {locales[language].TOTAL_APPOINTMENTS}
+                              </Typography>
+                            </Grid>
+                            <Grid item lg={8}>
+                              <Typography sx={AppointmentStyles().recurringCollapseText}>
+                                <span style={{ display: "flex", textAlign: "right", justifyContent: "flex-end" }}>
+                                  {getNumberOfAppointments(recurringDetails[index]?.recurring)}
+                                </span>
+                              </Typography>
+                            </Grid>
+                          </Grid>
+                        </Box>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
                             {locales[language].TOTAL}
                           </Typography>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
+                            $
                             {servicesWithRecurring?.length
                               ? getPriceFormat(
-                                  servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges
+                                  servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges +
+                                    servicesWithRecurring.find((e) => e.serviceId === item.serviceId)
+                                      ?.addOnRecurringTotalAmount
                                 )
                               : 0}
                           </Typography>
@@ -415,6 +444,14 @@ function BookingSummaryRightPanel({
           <Typography sx={AppointmentStyles().summaryTotal}> {locales[language].GRAND_TOTAL}</Typography>
           <Typography sx={AppointmentStyles().summaryTotal}>${calculateGrandTotal()}</Typography>
         </Box>
+        {recurringDetails?.length ? (
+          <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
+            <img src={InfoIcon} />
+            <Typography>{locales[language].RECURRING_APPOINTMENT_NOTE}</Typography>
+          </Box>
+          ) : (
+            ""
+        )}
       </Box>
     </Paper>
   );

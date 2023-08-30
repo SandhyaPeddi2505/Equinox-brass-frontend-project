@@ -283,6 +283,13 @@ const CommonStyleConstants = () => {
     "&.Mui-checked": { color: "#8C71DF" }
   };
 
+  const groupwiseCheckboxTreeView = {
+    borderRadius: "0px",
+    color: "#E4E4E4",
+    fontSize: "0.95rem",
+    "&.Mui-checked": { color: "#8C71DF" }
+  };
+
   const chipsAddRemoveCircleIcon = {
     "& .MuiChip-deleteIcon": {
       color: "#EFEFEF !important"
@@ -372,6 +379,7 @@ const CommonStyleConstants = () => {
     filterButtonCalendar,
     filterButtonCheckBox,
     groupwiseCheckbox,
+    groupwiseCheckboxTreeView,
     chipsAddRemoveCircleIcon,
     chipAssignButton,
     backButtons,

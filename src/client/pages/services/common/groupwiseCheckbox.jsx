@@ -13,16 +13,19 @@ import {
   Toolbar,
   Typography
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import { TreeView, TreeItem } from "@mui/lab";
+import React, { useEffect, useState, useRef } from "react";
 import { getServicesData, setServicesData } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
 
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { REDUX_KEYS } from "@config/app-config";
+import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import SearchIcon from "@mui/icons-material/Search";
 import TuneIcon from "@mui/icons-material/Tune";
-import { isEmpty } from "lodash";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import { isEmpty, filter as _filter } from "lodash";
 import { locales } from "@translations";
 
 const GroupwiseCheckbox = ({
@@ -87,6 +90,9 @@ const GroupwiseCheckbox = ({
   }, [currentDataID]);
   const [selectedCheckBoxIDs, setSelectedCheckBoxIDs] = useState([]);
   const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const treeViewHasData = useRef(false);
+  const showServiceGroup = useRef(false); // FOR GROUP NAMES IN FILTER
 
   // SEARCH AND FILTER DATA BY GROUP AND SUBGROUP
   const searchValue = (event) => {
@@ -212,7 +218,8 @@ const GroupwiseCheckbox = ({
             complementoryEventTypeIds.includes(currentDataID);
 
           if (
-            type === locales[language].ALL.toUpperCase() ||
+            // type === locales[language].ALL.toUpperCase() ||
+            type === SERVICE_TYPES.ADDONS ||
             (type === eventServiceType && currentDataID !== serviceId && !parentMapped)
           ) {
             if (!groupIDsAry.includes(`G${list.serviceGroupId}`)) serviceIDsAry.push(`G${list.serviceGroupId}`);
@@ -228,41 +235,18 @@ const GroupwiseCheckbox = ({
   const renderGroupwisecheckbox = () => {
     if (!isEmpty(checkBoxDataList)) {
       return checkBoxDataList?.map(({ serviceGroupId, serviceGroupName, services }) => {
+        treeViewHasData.current = false;
+        const treeView = servicesTreeView(services);
+
         return (
           !isEmpty(services) &&
           showGroupServices.includes(`G${serviceGroupId}`) && (
             <Grid item md={6} key={serviceGroupId}>
               <FormGroup>
-                <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
-                {services?.map(
-                  ({
-                    serviceId,
-                    serviceName,
-                    eventServiceType,
-                    addOnEventTypeIds,
-                    complementoryEventTypeIds,
-                    isServiceGroup
-                  }) => {
-                    if (showGroupServices.includes(`S${serviceId}`) && !isServiceGroup) {
-                      return (
-                        <FormControlLabel
-                          key={serviceId}
-                          sx={{ checkBoxLabel }}
-                          control={
-                            <Checkbox
-                              disableRipple
-                              disableElevation
-                              sx={CommonStyleConstants().groupwiseCheckbox}
-                              onChange={() => handleFilterItemChecked(serviceId)}
-                              checked={checkedItems.includes(serviceId)}
-                            />
-                          }
-                          label={serviceName}
-                        />
-                      );
-                    }
-                  }
+                {treeViewHasData.current && (
+                  <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
                 )}
+                {treeView}
               </FormGroup>
             </Grid>
           )
@@ -275,6 +259,142 @@ const GroupwiseCheckbox = ({
         </Grid>
       );
     }
+  };
+
+  const servicesTreeView = (services) => {
+    return (
+      <TreeView
+        aria-label="file system navigator"
+        defaultCollapseIcon={<ExpandMoreIcon />}
+        defaultExpandIcon={<ChevronRightIcon />}
+        sx={{ flexGrow: 1, maxWidth: 400, overflowY: "auto" }}
+      >
+        {services?.map(
+          ({
+            serviceId,
+            serviceName,
+            displayName,
+            eventServiceType,
+            addOnEventTypeIds,
+            complementoryEventTypeIds,
+            isServiceGroup,
+            services,
+            masterServicesName
+          }) => {
+            if (showGroupServices.includes(`S${serviceId}`)) {
+              const addOnsSubGrpServs =
+                services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
+              const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
+
+              if (isServiceGroup && !masterServicesName) {
+                if (addOnsSubGrpServs.length || hasSubSubGrp.length) {
+                  treeViewHasData.current = true;
+
+                  return (
+                    <TreeItem
+                      className="treeGroup"
+                      key={serviceId}
+                      nodeId={serviceId}
+                      label={displayName}
+                      sx={{ "&.treeGroup > .MuiTreeItem-content": { padding: "10px 8px" } }}
+                    >
+                      {addOnsSubGrpServs.map(({ serviceId, serviceName, displayName }) => (
+                        <TreeItem
+                          key={serviceId}
+                          nodeId={serviceId}
+                          label={
+                            <FormControlLabel
+                              sx={{ checkBoxLabel }}
+                              control={
+                                <Checkbox
+                                  sx={CommonStyleConstants().groupwiseCheckboxTreeView}
+                                  onChange={() => handleFilterItemChecked(serviceId)}
+                                  checked={checkedItems.includes(serviceId)}
+                                />
+                              }
+                              label={`${displayName}`}
+                            />
+                          }
+                        />
+                      ))}
+
+                      {hasSubSubGrp.map(({ serviceId, serviceName, displayName, services }) => (
+                        <TreeItem
+                          className="treeSubGroup"
+                          key={serviceId}
+                          nodeId={serviceId}
+                          label={displayName}
+                          sx={{ "&.treeSubGroup > .MuiTreeItem-content": { padding: "10px 8px" } }}
+                        >
+                          {services.map(({ serviceId, serviceName, displayName }) => (
+                            <TreeItem
+                              key={serviceId}
+                              nodeId={serviceId}
+                              label={
+                                <FormControlLabel
+                                  sx={{ checkBoxLabel }}
+                                  control={
+                                    <Checkbox
+                                      sx={CommonStyleConstants().groupwiseCheckboxTreeView}
+                                      onChange={() => handleFilterItemChecked(serviceId)}
+                                      checked={checkedItems.includes(serviceId)}
+                                    />
+                                  }
+                                  label={`${displayName}`}
+                                />
+                              }
+                            />
+                          ))}
+                        </TreeItem>
+                      ))}
+                    </TreeItem>
+                  );
+                }
+              } else if (!masterServicesName && eventServiceType === SERVICE_TYPES.ADDONS) {
+                return (
+                  <TreeItem
+                    key={serviceId}
+                    nodeId={serviceId}
+                    sx={{ "& .MuiTreeItem-iconContainer": { display: "none !important" } }}
+                    label={
+                      <FormControlLabel
+                        sx={{ checkBoxLabel }}
+                        control={
+                          <Checkbox
+                            sx={CommonStyleConstants().groupwiseCheckboxTreeView}
+                            onChange={() => handleFilterItemChecked(serviceId)}
+                            checked={checkedItems.includes(serviceId)}
+                          />
+                        }
+                        label={`${displayName}`}
+                      />
+                    }
+                  />
+                );
+              }
+            }
+          }
+        )}
+      </TreeView>
+    );
+  };
+
+  // *** CHECK IF SERVICE GROUP SHOW IN FILTER
+  const shouldShowServiceGroup = (services) => {
+    showServiceGroup.current = false;
+    services?.map(({ serviceId, isServiceGroup, services, masterServicesName }) => {
+      if (showGroupServices.includes(`S${serviceId}`)) {
+        const addOnsSubGrpServs = services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
+        const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
+
+        if (isServiceGroup && !masterServicesName) {
+          if (addOnsSubGrpServs.length || hasSubSubGrp.length) {
+            showServiceGroup.current = true;
+            return 1;
+          }
+        }
+      }
+    });
   };
 
   return (
@@ -319,8 +439,11 @@ const GroupwiseCheckbox = ({
             }}
           >
             {!isEmpty(checkBoxDataListInit) &&
-              checkBoxDataListInit.map(({ serviceGroupId, serviceGroupName }) => {
+              checkBoxDataListInit.map(({ serviceGroupId, serviceGroupName, services }) => {
+                shouldShowServiceGroup(services);
+
                 return (
+                  showServiceGroup.current &&
                   showGroupServices.includes(`G${serviceGroupId}`) && (
                     <MenuItem
                       sx={{

@@ -277,7 +277,6 @@ const ServiceStyles = () => {
   const createServiceSwitchText = {
     color: "#2C2E48",
     fontSize: "12px",
-    fontFamily: "Poppins",
     fontWeight: "400"
   };
   return {

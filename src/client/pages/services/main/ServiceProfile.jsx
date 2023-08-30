@@ -11,7 +11,9 @@ import { getCachedUser } from "@config/msal-auth.js";
 import { locales } from "@translations";
 import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
+import { SERVICE_TYPES } from "@config/app-config";
 import { experimentalStyled as styled } from "@mui/material/styles";
+import { getCurrencyByLocationId } from "@utils/common.js";
 
 const ServiceProfile = ({
   Profile,
@@ -47,6 +49,7 @@ const ServiceProfile = ({
   const [selectedPricingByLoc, setSelectedPricingByLoc] = useState();
   const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
+  const selectedLocationId = localStorage.getItem("selectedSpaLocation");
   useEffect(() => {
     if (selectedGroupId) {
       setGroupId(selectedGroupId);
@@ -122,7 +125,8 @@ const ServiceProfile = ({
     obj.parentServiceId = Profile?.parentServiceId || 0;
     obj.displayName = obj.name;
     const duration = parseInt(obj.duration);
-    if (!serviceGrpCheck && duration < 15) {
+    /* commenting as per Brass-1049
+    if (!serviceGrpCheck && duration < 15 && eventServiceType === SERVICE_TYPES.REGULAR) {
       dispatch(
         showSnackBar({
           open: true,
@@ -131,7 +135,7 @@ const ServiceProfile = ({
         })
       );
       return;
-    }
+    } */
     // WHEN SERVICE TYPE CHANGED, ALL PREVIOUS LINKED ADDON & COMPL SERVICES SHOULD BE UNLINKED
     if (ServiceType !== obj.eventServiceType) {
       obj.addOnEventTypeIds = [];
@@ -425,7 +429,9 @@ const ServiceProfile = ({
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].BASE_PRICE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
-                    {Profile?.basePrice ? "$".concat(Profile?.basePrice) : "NA"}
+                    {Profile?.basePrice
+                      ? `${getCurrencyByLocationId(selectedLocationId)}`.concat(Profile?.basePrice)
+                      : "NA"}
                   </Typography>
                 </Item>
               </Grid>

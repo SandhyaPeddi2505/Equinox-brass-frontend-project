@@ -1,55 +1,150 @@
-import React, { useState } from "react";
-import { Grid, Box, Button, Typography, RadioGroup } from "@mui/material";
-import ClientStyles from "../../ClientStyleConstants";
-import { instanceOf } from "prop-types";
-import { locales } from "@translations";
-import { useSelector } from "react-redux";
-import { withCookies, Cookies } from "react-cookie";
-import CardFile from "./cardFile";
+import { Box, Button, Grid, Typography } from "@mui/material";
+import React, { useState, useRef } from "react";
 
-function cardonFile(props) {
+import CardFile from "./cardFile";
+import ClientStyles from "../../ClientStyleConstants";
+import { locales } from "@translations";
+import { useSelector, useDispatch } from "react-redux";
+import cookies from "browser-cookies";
+import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS } from "@config/app-config";
+import { getCountryStateNameByIds, postAxiosCall } from "@utils/common";
+import Backdrop from "@components/loader";
+import { showSnackBar } from "@redux/slices/global";
+import { getClientDetails } from "@redux/slices/client/details.slice";
+import RefreshIcon from "@mui/icons-material/Refresh";
+
+function CardonFile(props) {
   const [isCardSelected, setCardSelected] = useState(null);
-  const propTypes = {
-    cookies: instanceOf(Cookies).isRequired
+  const { cardOnFileData, enableEdit, detailsData } = props;
+  const redirectURL = process.env.PAYMENT_APP_HOST;
+  const [isLoading, setIsLoading] = useState(false);
+  const [clientCardsListData, setClientCardsListData] = useState(cardOnFileData);
+  const [showRefreshIcon, setShowRefreshIcon] = useState(false);
+  const delayTime = 3 * 60 * 1000;
+  const isAddCardUpdated = useRef(false);
+
+  const dispatch = useDispatch();
+  const cookieOptions = {
+    expires: new Date(Date.now() + 20 * 60 * 1000),
+    domain: ".equinox.com",
+    secure: true
   };
-  const { cookies, cardOnFileData, enableEdit } = props;
-  const paymentURL = process.env.PAYMENT_APP;
-  const cookieOption = {
-    path: "/",
-    maxAge: 1200,
-    domain: process.env.environment === "localhost" ? "localhost" : ".equinox.com",
-    secure: process.env.environment !== "localhost"
+
+  const handleAddCard = async () => {
+    cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    const productToken = await getAddCardTokenDetails();
+    cookies.set(COOKIE.CLIENT_ADD_CARD.SOURCE.KEY, COOKIE.CLIENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
+    cookies.set(COOKIE.CLIENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
+    cookies.set(COOKIE.CLIENT_ADD_CARD.REFERRER.KEY, COOKIE.CLIENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
+
+    window.open(redirectURL);
+    handleReferesh();
   };
-  const token =
-    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImVnM192QVRONEZ1LUVBbTJQTU9GRiJ9.eyJodHRwczovL2VxdWlub3guY29tL3Byb3BlcnRpZXMiOnsiZW1haWwiOiI1NTUwMjhAZXF1aW5veC5jb20iLCJlcXVpbm94TWVtYmVySWQiOiIxMDAyNDA2OTUxIiwiZXF1aW5veFVzZXJJZCI6NTU1MDI4LCJlcXVpbm94VHJhY2tpbmdJZCI6IjE2MTlDODQ4NjQwOTRGRjk4NUZDMDA1N0QzNDA4MzlCIiwiY2xpZW50SWQiOiJ3ZWJzaXRlIiwiZXF1aW5veFBsdXNJZCI6ImI4NDBkYmNhLWNjZTktNGQ4Ny04OTgzLTdiYWJiMDQ2YzlkYSIsImJyYW5kcyI6eyJlcXVpbm94IjoiMTAwMjQwNjk1MSJ9LCJzdWJzY3JpcHRpb25BY3RpdmUiOnRydWUsInN1YnNjcmlwdGlvblR5cGUiOiJwcmltYXJ5Iiwic3Vic2NyaXB0aW9uU291cmNlIjoic3Vic2NyaXB0aW9uIiwiZXAiOiIyNTAwMSIsImV0IjpudWxsLCJlYSI6dHJ1ZSwiZWMiOiJ1cyJ9LCJpc3MiOiJodHRwczovL2RldmVsb3AubG9naW4uZXF1aW5veHBsdXMuY29tLyIsInN1YiI6ImF1dGgwfDU1NTAyOCIsImF1ZCI6WyJodHRwczovL2FwaS5kZXZlbG9wLmNvcmUuZXF1aW5veHBsdXMuY29tLyIsImh0dHBzOi8vZXF1aW5veHBsdXMtZGV2ZWxvcC51cy5hdXRoMC5jb20vdXNlcmluZm8iXSwiaWF0IjoxNjg0MjIwOTExLCJleHAiOjE2ODQyMjE4MTEsImF6cCI6InA2bXdReEdlY3BtOERtR0dIVXJsd1hnTnY3MjdCVlVuIiwic2NvcGUiOiJvcGVuaWQgcHJvZmlsZSBlbWFpbCBvZmZsaW5lX2FjY2VzcyJ9.bW0qbchJj_CXkZSvcBK_g2RveavpoqMqw7H80qlvxvr7ikHI0fSvKFGGMKxWyUJENmMBVST8Q3GHeVWuWv6Z1pjn3iJB2Fj3AKH_K9JX8bFpVKnT2PPkh6NZCyMbYPVHCZaPyfO_WZEHF7toWquvUsXedy_J6uEvMa5U63YCo-qGgSTVIT4lse3FMzrTl66KpR07uOXt5xdnUZEYcxqX1DcCU8wS1AChH3Cvmv9bHpEshIStYmeMUrr193cyqDnPWJBGpNcFiAudgsRFcUgUfvcD7EeCjg8wzrvBQoaJZrwhEKMk_BnNToZUJgH25JWR71C3O2t4mP6lJEH3aNlThA";
-  const navigateToPaymentApp = () => {
-    const source = isCardSelected ? "updatecard" : "addcard";
-    const url = isCardSelected ? `${paymentURL}/card/edit` : `${paymentURL}/card/new`;
-    cookies.set("EqxWeb.authOToken", token, cookieOption);
-    cookies.set("referrer", JSON.stringify("/client/details/1342"), cookieOption);
-    cookies.set("source", source, cookieOption);
-    if (cookies.get("EqxWeb.authOToken") && cookies.get("referrer") && cookies.get("source"))
-      window.location.href = url;
+
+  const getAddCardTokenDetails = () => {
+    const { country, state } = getCountryStateNameByIds(detailsData?.countryId, detailsData?.stateId);
+    const payload = {
+      memberId: detailsData?.externalId,
+      name: detailsData?.name,
+      country: country || COUNTRY_NAMES.US,
+      city: detailsData?.city,
+      state,
+      postalCode: "",
+      email: detailsData?.email
+    };
+    return postAxiosCall(payload);
   };
+
+  const handleReferesh = () => {
+    setIsLoading(true);
+    const intervalId = setInterval(() => {
+      checkAddCardConfirmCookie(intervalId);
+    }, 2000); // Interval is set to 2000 milliseconds (1 second)
+
+    setTimeout(() => {
+      stopInterval(intervalId);
+      // setShowRefreshIcon(true);
+      if (isAddCardUpdated.current) {
+        setShowRefreshIcon(true);
+      } else {
+        setShowRefreshIcon(false);
+      }
+      setIsLoading(false);
+    }, delayTime);
+  };
+
+
+  const checkAddCardConfirmCookie = (intervalId) => {
+    if (cookies.get(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
+      if (cookies.get(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY).toLocaleLowerCase() === STATUS_CHECKS.SUCCESS) {
+        cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+        stopInterval(intervalId);
+        isAddCardUpdated.current = false;
+        setTimeout(() => {
+          updateClientCardsList();
+          setIsLoading(false);
+        }, 5000);
+      } else {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: cookies.get(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY),
+            type: STATUS_CHECKS.ERROR
+          })
+        );
+        isAddCardUpdated.current = false;
+        cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+        stopInterval(intervalId);
+      }
+    } else {
+      isAddCardUpdated.current = true;
+    }
+  };
+
+  const updateClientCardsList = () => {
+    dispatch(getClientDetails(detailsData?.externalId))
+      .unwrap()
+      .then((resp) => {
+        setShowRefreshIcon(false);
+        setClientCardsListData(resp?.data?.cardOnFile);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: STATUS_CHECKS.ERROR
+          })
+        );
+      });
+  };
+
+  const stopInterval = (intervalId) => {
+    clearInterval(intervalId);
+  };
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const handleChange = (event) => {
     if (event?.target?.value) setCardSelected(event.target.value);
     else setCardSelected(null);
   };
-  return (
+  return isLoading ? (
+    <Backdrop open={isLoading} />
+  ) : (
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "27px", marginBottom: "32px" }}>
         <Typography sx={ClientStyles().profileDataTitle}>{locales[language].CARD_ON_FILE}</Typography>
       </Box>
       {!enableEdit && (
         <Grid container sx={{ marginTop: "32px" }}>
-          {cardOnFileData &&
-            cardOnFileData.length > 0 &&
-            cardOnFileData.map((card, index) => (
+          {clientCardsListData &&
+            clientCardsListData.length > 0 &&
+            clientCardsListData.map((card, index) => (
               <Grid item lg={4} md={4} key={card.cardType}>
                 <Box sx={ClientStyles().paymentCardBox}>
-                  <CardFile card={card} />
+                  <CardFile card={card} isEdit={false} />
                 </Box>
               </Grid>
             ))}
@@ -57,35 +152,27 @@ function cardonFile(props) {
       )}
       {enableEdit && (
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <RadioGroup
-            row
-            onChange={handleChange}
-            aria-labelledby="demo-radio-buttons-group-label"
-            defaultValue="female"
-            name="radio-buttons-group"
-            sx={{ display: "flex" }}
-          >
-            {cardOnFileData &&
-              cardOnFileData.length > 0 &&
-              cardOnFileData.map((card, index) => (
-                <Box
-                  key={card.cardType}
-                  sx={{
-                    display: "flex",
-                    pr: 1,
-                    pl: 1,
-                    justifyContent: "space-between",
-                    border: 1,
-                    borderColor: "#EBEBED",
-                    borderRadius: "4px",
-                    marginRight: "16px",
-                    minWidth: "300px"
-                  }}
-                >
-                  <CardFile card={card} isEdit={enableEdit} />
-                </Box>
-              ))}
-          </RadioGroup>
+          {clientCardsListData &&
+            clientCardsListData.length > 0 &&
+            clientCardsListData.map((card, index) => (
+              <Box
+                key={card.cardType}
+                sx={{
+                  display: "flex",
+                  pr: 1,
+                  pl: 1,
+                  justifyContent: "space-between",
+                  border: 1,
+                  borderColor: "#EBEBED",
+                  borderRadius: "4px",
+                  marginRight: "16px",
+                  minWidth: "300px"
+                }}
+              >
+                <CardFile card={card} isEdit={false} />
+              </Box>
+            ))}
+
           <Button
             sx={{
               padding: "8px 28px",
@@ -94,14 +181,20 @@ function cardonFile(props) {
               border: 1,
               borderColor: "#EBEBED"
             }}
-            onClick={navigateToPaymentApp}
+            onClick={handleAddCard}
           >
             {isCardSelected ? locales[language].UPDATE_CARD : locales[language].ADD_CARD}
           </Button>
+
+          {showRefreshIcon && (
+            <Box>
+              <RefreshIcon onClick={handleReferesh} />
+            </Box>
+          )}
         </Box>
       )}
     </>
   );
 }
 
-export default withCookies(cardonFile);
+export default CardonFile;

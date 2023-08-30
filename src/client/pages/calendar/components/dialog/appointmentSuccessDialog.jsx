@@ -6,8 +6,10 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import successDialogIcon from "@assets/images/svg/success-tick-icon.svg";
+import { getYearMonthDateFormat } from "@utils/date";
+import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
 
-const AppointmentSuccessDialog = ({ open, onClose, data }) => {
+const AppointmentSuccessDialog = ({ open, onClose, appointmentDate, showMyCalendar }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigate = useNavigate();
@@ -35,7 +37,7 @@ const AppointmentSuccessDialog = ({ open, onClose, data }) => {
                 <Typography sx={DialogStyles().appointmentSuccessSubtitle}>
                   {locales[language].CANCELLED_APPOINTMENT}
                 </Typography>
-                <Typography sx={DialogStyles().appointmentSuccessData}>{locales[language].REFUND_TEXT}</Typography>
+                {/* <Typography sx={DialogStyles().appointmentSuccessData}>{locales[language].REFUND_TEXT}</Typography> */}
               </Box>
 
               <Button
@@ -43,7 +45,8 @@ const AppointmentSuccessDialog = ({ open, onClose, data }) => {
                 sx={DialogStyles().appointmentDoneBtn}
                 onClick={() => {
                   onClose();
-                  navigate("/appointment");
+                  const selectedDate = getYearMonthDateFormat(appointmentDate);
+                  navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar } });
                 }}
               >
                 {locales[language].OKAY}

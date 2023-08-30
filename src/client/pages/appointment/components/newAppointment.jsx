@@ -139,6 +139,7 @@ const NewAppointment = ({
                   onClick={() => {
                     setSelectUserApproach(USER_APPROACH.NEW);
                     setIsShowBackButton(true);
+                    setExternalId(null);
                   }}
                 >
                   {locales[language]._ADD_NEW}

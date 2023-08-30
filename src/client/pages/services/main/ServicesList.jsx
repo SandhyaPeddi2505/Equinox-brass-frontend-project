@@ -127,7 +127,7 @@ function ServicesList({
                           )
                     }
                   >
-                    {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
+                    {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.displayName}
                   </ListItemButton>
                 </ListItem>
               ) : (

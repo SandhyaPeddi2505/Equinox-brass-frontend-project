@@ -24,7 +24,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { useTheme } from "@mui/material/styles";
 import { hasAccess } from "@utils/client";
 import { PERMISSIONS } from "@config/app-config";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { decryptBase64ToJSONArray, getCurrencyByCountryCode } from "@utils/common.js";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -387,7 +387,7 @@ const LocationGridTable = (props) => {
                     </Box>
                   ) : (
                     <Typography sx={ServiceStyles().priceStyleTypography}>
-                      <AttachMoneyIcon sx={ServiceStyles().priceStyleTypographyDoller} />
+                      {getCurrencyByCountryCode(params?.row?.countryCode)}
                       {params.row.basePrice}
                     </Typography>
                   )}
@@ -552,7 +552,7 @@ const LocationGridTable = (props) => {
                     </>
                   ) : (
                     <Box>
-                      <AttachMoneyIcon size="inherit" sx={{ fontSize: "inherit" }}></AttachMoneyIcon>
+                      {getCurrencyByCountryCode(params.row.countryCode)}
                       {params.row.basePrice}
                     </Box>
                   )}

@@ -168,6 +168,7 @@ const SelectPractitionerPreference = ({
 
   const getCurrentSelectedPract = () => {
     const dataIndex = _findIndex(selectedPractitioner, { groupID: currentGroupID });
+    const a = dataIndex > -1 ? selectedPractitioner[dataIndex].practitionerID : null;
     return dataIndex > -1 ? selectedPractitioner[dataIndex].practitionerID : null;
   };
 

@@ -1,41 +1,58 @@
-import React, { useState, useEffect, useRef, Suspense } from "react";
 import "../../index.scss";
-import {
-  Box,
-  Grid,
-  Typography,
-  Button,
-  IconButton,
-  Divider,
-  TextField,
-  Autocomplete,
-  InputAdornment,
-  Dialog
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
-import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
-import popoverBgImage from "@assets/images/svg/appointment-details-popup.svg";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { locales } from "@translations";
-import { DATE_CONFIG } from "@config/app-config";
-import { getTimeSlots, getInitials, getFullName, convertTime12to24, getFullServiceName } from "@utils/appointment";
-import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { Controller, useForm } from "react-hook-form";
-import moment from "moment";
-import CalendarStyles from "../../calendarStyleConstants";
-import { getAvailableSlots, updateCheckIn, updateEvent } from "@redux/slices/universalCalendar.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { getCachedUser } from "@config/msal-auth";
-import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
-import { first as _first } from "lodash";
-import SuspenseLoader from "@components/loaders/SuspenseLoader";
-import { decryptData } from "@utils/common";
 
-export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated, isAppointmentCheckedIn }) {
+import {
+  Autocomplete,
+  Box,
+  Button,
+  CircularProgress,
+  Dialog,
+  Divider,
+  Grid,
+  IconButton,
+  InputAdornment,
+  TextField,
+  Typography
+} from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import React, { Suspense, useEffect, useRef, useState } from "react";
+import { cancelEvent, getAvailableSlots, updateCheckIn, updateEvent } from "@redux/slices/universalCalendar.slice";
+import {
+  convertTime12to24,
+  getFullName,
+  getFullServiceName,
+  getInitials,
+  getOtherAppointment,
+  getTimeSlots
+} from "@utils/appointment";
+import { useDispatch, useSelector } from "react-redux";
+
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
+import CalendarStyles from "../../calendarStyleConstants";
+import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
+import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
+import CloseIcon from "@mui/icons-material/Close";
+import { DATE_CONFIG } from "@config/app-config";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import SuspenseLoader from "@components/loaders/SuspenseLoader";
+import { first as _first } from "lodash";
+import { decryptData } from "@utils/common";
+import { getCachedUser } from "@config/msal-auth";
+import { locales } from "@translations";
+import moment from "moment";
+import popoverBgImage from "@assets/images/svg/appointment-details-popup.svg";
+import { showSnackBar } from "@redux/slices/global";
+import { useNavigate } from "react-router-dom";
+import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
+
+export default function AppointmentPopover({
+  selectedEvent,
+  onClose,
+  isAppointmentUpdated,
+  isAppointmentCheckedIn,
+  fetchEvents,
+  currentUserId
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
@@ -45,11 +62,76 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
   const [openWarningDialog, setOpenWarningDialog] = useState(false);
-  const [timeSlot, setTimeSlot] = useState(
-    `${moment(new Date(selectedEvent?.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
-      new Date(selectedEvent?.end)
-    ).format(DATE_CONFIG.TIME_FORMAT)}`
-  );
+  const [isLoading, setIsLoading] = useState(false);
+  const timeRange = [
+    { title: "9:00 AM" },
+    { title: "9:15 AM" },
+    { title: "9:30 AM" },
+    { title: "9:45 AM" },
+    { title: "10:00 AM" },
+    { title: "10:15 AM" },
+    { title: "10:30 AM" },
+    { title: "10:45 AM" },
+    { title: "11:00 AM" },
+    { title: "11:15 AM" },
+    { title: "11:30 AM" },
+    { title: "11:45 AM" },
+    { title: "12:00 PM" },
+    { title: "12:15 PM" },
+    { title: "12:30 PM" },
+    { title: "12:45 PM" },
+    { title: "01:00 PM" },
+    { title: "01:15 PM" },
+    { title: "01:30 PM" },
+    { title: "01:45 PM" },
+    { title: "02:00 PM" },
+    { title: "02:15 PM" },
+    { title: "02:30 PM" },
+    { title: "02:45 PM" },
+    { title: "03:00 PM" },
+    { title: "03:15 PM" },
+    { title: "03:30 PM" },
+    { title: "03:45 PM" },
+    { title: "04:00 PM" },
+    { title: "04:15 PM" },
+    { title: "04:30 PM" },
+    { title: "04:45 PM" },
+    { title: "05:00 PM" },
+    { title: "05:15 PM" },
+    { title: "05:30 PM" },
+    { title: "05:45 PM" },
+    { title: "06:00 PM" },
+    { title: "06:15 PM" },
+    { title: "06:30 PM" },
+    { title: "06:45 PM" },
+    { title: "07:00 PM" },
+    { title: "07:15 PM" },
+    { title: "07:30 PM" },
+    { title: "07:45 PM" },
+    { title: "08:00 PM" },
+    { title: "08:15 PM" },
+    { title: "08:30 PM" },
+    { title: "08:45 PM" },
+    { title: "09:00 PM" }
+  ];
+  const formatDate = (date) => {
+    const options = { month: "2-digit", day: "2-digit", year: "numeric" };
+    return date.toLocaleDateString(undefined, options);
+  };
+  const getAvailableDateSlotsData = (startDate) => {
+    const options = [];
+    const numberOfDays = 15;
+    const currentDate = new Date(startDate);
+
+    for (let i = 0; i < numberOfDays; i++) {
+      const nextDate = new Date(currentDate);
+      nextDate.setDate(currentDate.getDate() + i);
+      options.push(formatDate(nextDate)); // Format the date as a string
+    }
+
+    return options;
+  };
+  const [timeSlot, setTimeSlot] = useState(`${moment(new Date(selectedEvent?.start)).format("hh:mm A")}`);
   const isSkip = useRef(true);
   useEffect(() => {
     if (isSkip.current) {
@@ -102,7 +184,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
   };
   const formValues = {
     date: new Date(selectedEvent?.start),
-    timeSlot: selectedEvent?.start + selectedEvent?.end
+    timeSlot: selectedEvent?.start + "-" + selectedEvent?.end
   };
   const {
     handleSubmit,
@@ -164,7 +246,6 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
       navigate("/appointment-details", { state: { selectedEvent } });
     }
   };
-
   const getAvailableDateSlots = (slots) => {
     const maxDate = moment(new Date()).add("2", "weeks").format(DATE_CONFIG.DATE_FORMAT);
 
@@ -175,7 +256,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
     });
     return [...new Set(dateSlots)];
   };
-
+  const dateOptions = getAvailableDateSlotsData(selectedDate);
   const getTimeSlotsByDate = (date) => {
     const timeSlots = availableSlots?.find((x) => {
       return moment(x?.date).format(DATE_CONFIG.DATE_FORMAT) === moment(date).format(DATE_CONFIG.DATE_FORMAT);
@@ -189,6 +270,44 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
 
   const handleYesButton = () => {
     navigate("/appointment-details", { state: { selectedEvent } });
+  };
+
+  const cancelOtherEvent = () => {
+    setIsLoading(true);
+    const newReqPayload = {
+      cancellationReasonId: 11,
+      notes: "Other Appointment Cancellation",
+      cancelledBy: currentUserId
+    };
+    const eventInstanceId = selectedEvent?.id;
+    const payload = {
+      newReqPayload,
+      eventInstanceId
+    };
+    dispatch(cancelEvent(payload))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].CANCELLATION_SUCCESSFUL,
+            type: "success"
+          })
+        );
+        onClose();
+        fetchEvents();
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
   };
 
   return (
@@ -219,18 +338,24 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
           <Box sx={CalendarStyles().popOverContent}>
             <Box sx={CalendarStyles().popOverHeader}>
               <Box sx={CalendarStyles().popOverInitials}>
-                {getInitials(`${selectedEvent?.clientFirstName} ${selectedEvent?.clientLastName}`)}
+                {getInitials(`${selectedEvent?.firstName} ${selectedEvent?.lastName}`)}
               </Box>
               <Box>
                 <Typography component="div" sx={CalendarStyles().popOverHeaderText}>
-                  {getFullName(selectedEvent?.clientFirstName, selectedEvent?.clientLastName)}{" "}
-                  <span style={CalendarStyles().popOverMemberText}>({selectedEvent?.clientType})</span>
+                  {selectedEvent?.otherAppointmentTypeId !== 0
+                    ? getOtherAppointment(selectedEvent?.otherAppointmentTypeId)
+                    : getFullName(selectedEvent?.firstName, selectedEvent?.lastName)}{" "}
+                  {selectedEvent?.otherAppointmentTypeId === 0 && (
+                    <span style={CalendarStyles().popOverMemberText}>({selectedEvent?.clientType})</span>
+                  )}
                 </Typography>
-                <Typography component="div" sx={CalendarStyles().popOverCustomerIdText}>
-                  <span style={CalendarStyles().popOverCustomerIdSpan}>
-                    {locales[language].CUSTOMER_ID} {selectedEvent?.customerId}
-                  </span>
-                </Typography>
+                {selectedEvent?.otherAppointmentTypeId === 0 && (
+                  <Typography component="div" sx={CalendarStyles().popOverCustomerIdText}>
+                    <span style={CalendarStyles().popOverCustomerIdSpan}>
+                      {locales[language].CUSTOMER_ID} {selectedEvent?.externalId}
+                    </span>
+                  </Typography>
+                )}
               </Box>
             </Box>
             <Box sx={CalendarStyles().textAlignEnd}>
@@ -242,17 +367,18 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
                   }}
                 />
               </IconButton>
-              {!isCheckIn ? (
-                <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
-                  <img src={CheckInIcon} style={CalendarStyles().loginIcon} />
-                  {locales[language].CHECK_IN}
-                </Typography>
-              ) : (
-                <Typography sx={CalendarStyles().popOverCheckInText}>
-                  <img src={CheckedInIcon} />
-                  {locales[language].CHECKED_IN}
-                </Typography>
-              )}
+              {selectedEvent?.otherAppointmentTypeId === 0 &&
+                (!isCheckIn ? (
+                  <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
+                    <img src={CheckInIcon} style={CalendarStyles().loginIcon} />
+                    {locales[language].CHECK_IN}
+                  </Typography>
+                ) : (
+                  <Typography sx={CalendarStyles().popOverCheckInText}>
+                    <img src={CheckedInIcon} />
+                    {locales[language].CHECKED_IN}
+                  </Typography>
+                ))}
             </Box>
           </Box>
 
@@ -267,7 +393,8 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
                   render={({ field: { onChange, value } }) => (
                     <Autocomplete
                       freeSolo
-                      options={getAvailableDateSlots(availableSlots)}
+                      options={dateOptions}
+                      disabled={selectedEvent?.otherAppointmentTypeId !== 0}
                       sx={{}}
                       value={selectedDate}
                       onChange={(event, value) => {
@@ -278,6 +405,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
                       renderInput={(params) => (
                         <TextField
                           {...params}
+                          disabled={selectedEvent?.otherAppointmentTypeId !== 0}
                           label={locales[language].DATE}
                           variant="outlined"
                           sx={CalendarStyles().autoCompleteText}
@@ -307,13 +435,15 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
                   render={({ field: { onChange, value } }) => (
                     <Autocomplete
                       freeSolo
-                      options={getTimeSlotsByDate(selectedDate)}
+                      disabled={selectedEvent?.otherAppointmentTypeId !== 0}
+                      options={timeRange.map((option) => option.title)}
                       sx={CalendarStyles().autoCompleteTextFeild}
                       value={timeSlot}
                       renderInput={(params) => (
                         <TextField
                           {...params}
-                          label={locales[language].TIME_SLOTS}
+                          disabled={selectedEvent?.otherAppointmentTypeId !== 0}
+                          label={locales[language].START_TIME}
                           variant="outlined"
                           sx={CalendarStyles().autoCompleteText}
                           InputProps={{
@@ -344,16 +474,21 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
             <Box sx={CalendarStyles().serviceContainer}>
               <Grid container>
                 <Grid item lg={6}>
-                  <Typography component="div" sx={CalendarStyles().serviceTitles}>
-                    {locales[language].SERVICES}
-                  </Typography>
-                  <Typography component="div" sx={CalendarStyles().serviceText}>
-                    {selectedEvent?.services
-                      ? selectedEvent?.services?.map((x) =>
-                          getFullServiceName({ parentServiceName: selectedEvent?.parentServiceName, name: x?.name })
-                        )
-                      : ""}
-                  </Typography>
+                  {selectedEvent?.otherAppointmentTypeId === 0 && (
+                    <>
+                      <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                        {locales[language].SERVICES}
+                      </Typography>
+
+                      <Typography component="div" sx={CalendarStyles().serviceText}>
+                        {selectedEvent?.services
+                          ? selectedEvent?.services?.map((x) =>
+                              getFullServiceName({ parentServiceName: selectedEvent?.parentServiceName, name: x?.name })
+                            )
+                          : ""}
+                      </Typography>
+                    </>
+                  )}
                 </Grid>
                 <Grid item lg={6}>
                   <Typography component="div" sx={CalendarStyles().serviceTitles}>
@@ -366,38 +501,59 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
               </Grid>
             </Box>
             <Box sx={CalendarStyles().serviceContainer}>
-              <Typography component="div" sx={CalendarStyles().serviceTitles}>
-                {locales[language].ADD_ONS}
-              </Typography>
-              <Typography component="div" sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}>
-                {selectedEvent?.services &&
-                  _first(selectedEvent?.services)
-                    ?.addOn?.map((x) => x?.name)
-                    .join(", ")}
-              </Typography>
+              {selectedEvent?.otherAppointmentTypeId === 0 && (
+                <>
+                  <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                    {locales[language].ADD_ONS}
+                  </Typography>
+                  <Typography
+                    component="div"
+                    sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}
+                  >
+                    {selectedEvent?.services &&
+                      _first(selectedEvent?.services)
+                        ?.addOn?.map((x) => x.name)
+                        .join(", ")}
+                  </Typography>
+                </>
+              )}
             </Box>
             <Box sx={CalendarStyles().serviceContainer}>
-              <Typography component="div" sx={CalendarStyles().serviceTitles}>
-                {locales[language].NOTES}
-              </Typography>
-              <Typography component="div" sx={CalendarStyles().serviceTextNotes}>
-                {selectedEvent?.appointmentNotes?.notes && decryptData(selectedEvent?.appointmentNotes?.notes)}
-              </Typography>
+              {selectedEvent?.otherAppointmentTypeId === 0 && (
+                <>
+                  <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                    {locales[language].NOTES}
+                  </Typography>
+                  <Typography component="div" sx={CalendarStyles().serviceTextNotes}>
+                    {selectedEvent?.appointmentNotes?.notes && decryptData(selectedEvent?.appointmentNotes?.notes)}
+                  </Typography>
+                </>
+              )}
             </Box>
             <Box sx={CalendarStyles().footerButtons}>
-              <Button onClick={handleNavigateViewDetails} sx={CalendarStyles().viewDetails}>
-                {locales[language].VIEW_DETAILS}
-              </Button>
-              <Button
-                disabled={!(isDateChanged && isTimeSlotChanged)}
-                autoFocus
-                onClick={handleSubmit(onSubmit)}
-                sx={
-                  !(isDateChanged && isTimeSlotChanged) ? CalendarStyles().disabledButton : CalendarStyles().saveButton
-                }
-              >
-                {locales[language].SAVE}
-              </Button>
+              {selectedEvent?.otherAppointmentTypeId === 0 ? (
+                <>
+                  <Button onClick={handleNavigateViewDetails} sx={CalendarStyles().viewDetails}>
+                    {locales[language].VIEW_DETAILS}
+                  </Button>
+                  <Button
+                    disabled={!(isDateChanged && isTimeSlotChanged)}
+                    autoFocus
+                    onClick={handleSubmit(onSubmit)}
+                    sx={
+                      !(isDateChanged && isTimeSlotChanged)
+                        ? CalendarStyles().disabledButton
+                        : CalendarStyles().saveButton
+                    }
+                  >
+                    {locales[language].SAVE}
+                  </Button>
+                </>
+              ) : (
+                <Button onClick={cancelOtherEvent} sx={CalendarStyles().viewDetails}>
+                  {isLoading ? <CircularProgress color="inherit" size={16} /> : locales[language].CANCEL_APPOINTMENT}
+                </Button>
+              )}
             </Box>
           </form>
           {/* Confirm Dialog */}

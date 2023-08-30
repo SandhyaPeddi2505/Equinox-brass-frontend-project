@@ -4,7 +4,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import { getGroupIconURL } from "@utils/appointment";
+import { getGroupIconURL, getFullServiceName } from "@utils/appointment";
 import ServicePackageChip from "./servicePackageChip";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import CustomTooltip from "./tootlTip";
@@ -64,7 +64,7 @@ function ServiceSelection({
                       <>
                         <Chip
                           key={service.id}
-                          label={service?.name}
+                          label={getFullServiceName(service)}
                           sx={AppointmentStyles().selectedServiceDesc}
                           onDelete={(event) => handleServiceGroup(event, service)}
                         />{" "}
