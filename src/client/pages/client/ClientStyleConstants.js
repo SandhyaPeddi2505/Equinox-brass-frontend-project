@@ -378,6 +378,12 @@ const ClientStyles = () => {
     fontWeight: "600",
     color: (theme) => theme.palette.header.groupText
   };
+  const cardOnFileText = {
+    fontSize: "14px",
+    fontWeight: "600",
+    alignSelf: "center",
+    color: (theme) => theme.palette.header.groupText
+  };
   const profileDataLabel = {
     color: (theme) => theme.palette.secondary.grey,
     mb: 1,
@@ -797,6 +803,8 @@ const ClientStyles = () => {
     padding: "10px"
   };
 
+  const cardTypeImg = { height: "24px", alignSelf: "center" };
+
   return {
     clientPaper,
     listItemParentBox,
@@ -923,7 +931,9 @@ const ClientStyles = () => {
     cardOnRadio,
     paymentCardBox,
     dottedGreyCircle,
-    noPractitionerText
+    noPractitionerText,
+    cardOnFileText,
+    cardTypeImg
   };
 };
 

@@ -2,7 +2,7 @@ export function getServicePath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT;
 }
-
+import {isEmpty} from "lodash";
 // Client side API switching:
 // const { location: { origin } } = window;
 // export const isLocalhost = origin.indexOf('localhost') > -1;
@@ -224,8 +224,13 @@ export const UNIVERSAL_CALENDAR = {
     return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`;
   },
   getResourcesListV2: (data) => {
-    // return `http://localhost:3000/eventDetailsV2`;
-    return `${API_BASE_ENDPOINT}event-manager-service/events/event/employee/${data.date}/${data.locationId}`;
+    if (!isEmpty(data.endDate)) {
+      return `${API_BASE_ENDPOINT}event-manager-service/events/event/employee/${data.date}/${data.locationId}?employeeId=${data?.employeeId}&endTimeLocal=${data?.endDate}`;
+    } else if (!isEmpty(data?.employeeId)) {
+      return `${API_BASE_ENDPOINT}event-manager-service/events/event/employee/${data.date}/${data.locationId}?employeeId=${data?.employeeId}`;
+    } else {
+      return `${API_BASE_ENDPOINT}event-manager-service/events/event/employee/${data.date}/${data.locationId}`;
+    }
   },
   getAvailableSlots: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/timeslotdetails/${data}`;

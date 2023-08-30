@@ -169,8 +169,8 @@ export default function AppointmentPopover({
     const body = {
       params: {
         isCheckIn: !selectedEvent?.isCheckIn,
-        clientId: selectedEvent?.customerId,
-        appointmentId: selectedEvent?.id,
+        clientId: selectedEvent?.clientId,
+        appointmentId: selectedEvent?.eventInstanceId,
         updatedBy: getCachedUser().username?.toLowerCase()
       },
       body: {}

@@ -33,7 +33,7 @@ function CardFile({ card, isEdit }) {
         </Typography>
       </Box>
       {renderCardIcon(card.cardType) ? (
-        <img src={renderCardIcon(card.cardType)} />
+        <img src={renderCardIcon(card.cardType)} style={ClientStyles().cardTypeImg} />
       ) : (
         <Box sx={{ marginTop: "12px" }}>
           <CreditCardOutlinedIcon />
