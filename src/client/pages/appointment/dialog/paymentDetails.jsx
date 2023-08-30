@@ -147,6 +147,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
         } else {
           console.log("The Cards are added..");
           stopInterval(clientUpdateInterval);
+          setIsLoading(false);
         }
         setClientCardsListData(resp?.data?.cardOnFile);
       })
