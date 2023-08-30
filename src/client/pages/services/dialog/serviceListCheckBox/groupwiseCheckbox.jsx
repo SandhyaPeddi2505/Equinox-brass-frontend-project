@@ -84,7 +84,7 @@ const GroupwiseCheckbox = ({
 
   const [selectedCheckBoxIDs, setSelectedCheckBoxIDs] = useState([]);
   const [anchorEl, setAnchorEl] = React.useState(null);
-  
+
   const treeViewHasData = useRef(false);
   const showServiceGroup = useRef(false); // FOR GROUP NAMES IN FILTER
 
@@ -216,8 +216,7 @@ const GroupwiseCheckbox = ({
     setShowGroupServices([...serviceIDsAry, groupIDsAry]);
   }, []);
 
-  useEffect(() => {
-  }, [checkBoxDataList, showGroupServices]);
+  useEffect(() => {}, [checkBoxDataList, showGroupServices]);
 
   const renderGroupwisecheckbox = () => {
     if (!isEmpty(checkBoxDataList)) {
@@ -269,7 +268,8 @@ const GroupwiseCheckbox = ({
             masterServicesName
           }) => {
             if (showGroupServices.includes(`S${serviceId}`)) {
-              const addOnsSubGrpServs = services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
+              const addOnsSubGrpServs =
+                services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
               const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
 
               if (isServiceGroup && !masterServicesName) {
@@ -306,7 +306,7 @@ const GroupwiseCheckbox = ({
 
                       {hasSubSubGrp.map(({ serviceId, serviceName, displayName, services }) => (
                         <TreeItem
-                        className="treeSubGroup"
+                          className="treeSubGroup"
                           key={serviceId}
                           nodeId={serviceId}
                           label={displayName}
@@ -389,9 +389,9 @@ const GroupwiseCheckbox = ({
         <Grid container direction="row" justifyContent="space-between" alignItems="left">
           <TextField
             size="small"
-            placeholder={locales[language].SEARCH}
+            placeholder={locales[language].SEARCH_ADDONS}
             sx={{ justifyContent: "end", width: "250px" }}
-            label={locales[language].SEARCH}
+            label={locales[language].SEARCH_ADDONS}
             onChange={searchValue}
             InputProps={{
               endAdornment: (
@@ -468,7 +468,7 @@ const GroupwiseCheckbox = ({
                   color: (theme) => theme.palette.button.main,
                   bgackgroundColor: (theme) => theme.palette.button.contrastText,
                   border: 1,
-                  padding: "8px 28px",
+                  padding: "7px 28px",
                   borderColor: (theme) => theme.palette.button.main,
                   textTransform: "capitalize",
                   mr: 1

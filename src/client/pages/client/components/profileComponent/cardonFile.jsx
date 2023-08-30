@@ -26,7 +26,7 @@ function CardonFile(props) {
   const dispatch = useDispatch();
   const cookieOptions = {
     expires: new Date(Date.now() + 20 * 60 * 1000),
-    domain: "localhost",
+    domain: ".equinox.com",
     secure: true
   };
 
