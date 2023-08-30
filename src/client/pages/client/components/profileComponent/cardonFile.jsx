@@ -56,7 +56,7 @@ function CardonFile(props) {
   };
 
   const handleReferesh = () => {
-    console.log("Inside Refresh Method")
+    console.log("Inside Refresh Method");
     timeLapsCount.current = 0;
     setIsLoading(true);
     const intervalId = setInterval(() => {
@@ -144,6 +144,7 @@ function CardonFile(props) {
         } else {
           console.log("The Cards are added..");
           stopInterval(clientUpdateInterval);
+          setIsLoading(false);
         }
         setClientCardsListData(resp?.data?.cardOnFile);
       })
