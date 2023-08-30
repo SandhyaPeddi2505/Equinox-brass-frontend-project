@@ -9,8 +9,8 @@ import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
 import { useParams } from "react-router-dom";
 import Backdrop from "@components/loader";
 
-const cell = ["Service Package Name", "Start Date", "Valid Till", "Location", "Total Amount", "Quantity", ""];
-
+// const cell = ["Service Package Name", "Start Date", "Valid Till", "Location", "Total Amount", "Quantity", ""];
+const cell = ["Service Package Name", "Start Date", "Valid Till", "Location", "Quantity"];
 export default function ServicePackage(props) {
   const dispatch = useDispatch();
   const servicePackage = useSelector((state) => state.servicePackage.data.data);
@@ -49,10 +49,10 @@ export default function ServicePackage(props) {
   return (
     <Box p={0}>
       {!isLoading ? (
-        <ClientDataTable cell={cell} servicepackage={service.length === 0 ? servicePackage : service} />) :
-        (
-          <Backdrop open={isLoading} />
-        )}
+        <ClientDataTable cell={cell} servicepackage={service.length === 0 ? servicePackage : service} />
+      ) : (
+        <Backdrop open={isLoading} />
+      )}
     </Box>
   );
 }
