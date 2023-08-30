@@ -91,6 +91,7 @@ const CalenderView = ({
     const params = {
       date: moment(dates).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       locationId: selectedSPALocation?.locationId
+      // employeeId: currentUserId
     };
     dispatch(getResourcesListV2(params))
       .unwrap()
@@ -484,12 +485,14 @@ const CalenderView = ({
 
   const fetchFilteredEvents = (request) => {
     const reqParam = {
-      customerId: request?.customerId?.externalId,
       date: moment(request.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      gender: request.gender,
       locationId: request.locationId,
-      practitionerIds: request.practitionerIds,
-      service: [...new Set(request.service)]
+      payload: {
+        customerId: request?.customerId?.externalId,
+        gender: request.gender,
+        practitionerIds: request.practitionerIds,
+        service: [...new Set(request.service)]
+      }
     };
     setIsLoading(true);
     const tempEvents = [];
