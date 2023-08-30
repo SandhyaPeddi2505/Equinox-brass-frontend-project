@@ -217,7 +217,6 @@ const CalenderView = ({
     data.payload = {};
     const tempEvents = [];
 
-    console.log(data, "trst");
     dispatch(getResourcesListV2(data))
       .then((resp) => {
         if (resp?.result?.length) {
