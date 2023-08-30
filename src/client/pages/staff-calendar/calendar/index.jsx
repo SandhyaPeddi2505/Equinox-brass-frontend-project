@@ -127,7 +127,8 @@ const CalenderView = ({
     const params = {
       date: moment(dates).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       employeeId: currentUserId,
-      locationId: selectedLocation?.locationId
+      locationId: selectedLocation?.locationId,
+      payload: {}
     };
     dispatch(getResourcesListV2(params))
       .unwrap()
@@ -213,9 +214,9 @@ const CalenderView = ({
     data.employeeId = currentUserId;
     data.locationId = selectedLocation?.locationId;
     data.date = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    data.payload = {};
     const tempEvents = [];
 
-    console.log(data, "trst");
     dispatch(getResourcesListV2(data))
       .then((resp) => {
         if (resp?.result?.length) {
@@ -616,12 +617,15 @@ const CalenderView = ({
   const fetchFilteredEvents = (request) => {
     // utc
     const reqParam = {
-      customerId: request?.customerId?.externalId,
       date: moment(request.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      gender: request.gender,
       locationId: request.locationId,
-      practitionerIds: request.practitionerIds,
-      service: [...new Set(request.service)]
+      employeeId: currentUserId,
+      payload: {
+        customerId: request?.customerId?.externalId,
+        gender: request.gender,
+        practitionerIds: request.practitionerIds,
+        service: [...new Set(request.service)]
+      }
     };
     setIsLoading(true);
     const tempEvents = [];
