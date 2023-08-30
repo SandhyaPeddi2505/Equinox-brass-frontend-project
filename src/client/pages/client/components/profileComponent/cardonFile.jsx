@@ -157,35 +157,33 @@ function CardonFile(props) {
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "27px", marginBottom: "32px" }}>
         <Typography sx={ClientStyles().cardOnFileText}>{locales[language].CARD_ON_FILE}</Typography>
-        {enableEdit && (
-          <Box
+        <Box
+          sx={{
+            float: "right",
+            display: "flex"
+          }}
+        >
+          <span style={{ alignSelf: "center" }}>
+            {showRefreshIcon && (
+              <span>
+                <RefreshIcon onClick={handleReferesh} />
+              </span>
+            )}
+          </span>
+          <Button
             sx={{
+              padding: "8px 28px",
               float: "right",
-              display: "flex"
+              textTransform: "capitalize",
+              color: "#84858F",
+              border: 1,
+              borderColor: "#EBEBED"
             }}
+            onClick={handleAddCard}
           >
-            <span style={{ alignSelf: "center" }}>
-              {showRefreshIcon && (
-                <span>
-                  <RefreshIcon onClick={handleReferesh} />
-                </span>
-              )}
-            </span>
-            <Button
-              sx={{
-                padding: "8px 28px",
-                float: "right",
-                textTransform: "capitalize",
-                color: "#84858F",
-                border: 1,
-                borderColor: "#EBEBED"
-              }}
-              onClick={handleAddCard}
-            >
-              {isCardSelected ? locales[language].UPDATE_CARD : locales[language].ADD_CARD}
-            </Button>
-          </Box>
-        )}
+            {isCardSelected ? locales[language].UPDATE_CARD : locales[language].ADD_CARD}
+          </Button>
+        </Box>
       </Box>
 
       {!enableEdit && (
