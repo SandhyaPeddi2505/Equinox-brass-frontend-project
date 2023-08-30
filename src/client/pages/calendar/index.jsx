@@ -91,7 +91,6 @@ const CalenderView = ({
     const params = {
       date: moment(dates).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       locationId: selectedSPALocation?.locationId
-      // employeeId: currentUserId
     };
     dispatch(getResourcesListV2(params))
       .unwrap()

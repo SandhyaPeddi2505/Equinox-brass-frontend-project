@@ -224,7 +224,6 @@ export const UNIVERSAL_CALENDAR = {
     return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`;
   },
   getResourcesListV2: (data) => {
-    // return `http://localhost:3000/eventDetailsV2`;
     if (!isEmpty(data.endDate)) {
       return `${API_BASE_ENDPOINT}event-manager-service/events/event/employee/${data.date}/${data.locationId}?employeeId=${data?.employeeId}&endTimeLocal=${data?.endDate}`;
     } else if (!isEmpty(data?.employeeId)) {
