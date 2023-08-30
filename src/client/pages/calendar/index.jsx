@@ -98,53 +98,44 @@ const CalenderView = ({
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           setScrollToLeft(0);
-          const reso = [];
-          const resoIds = [];
-          const instAndClientIdMapping = {};
+          let reso = [];
+          const resoMap = {};
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
-              if (!resoIds.includes(employee?.employeeId)) {
-                reso.push({
+              resoMap[employee?.employeeId] = {
                   ...employee,
-                  count: resource?.clients?.length,
+                  count: (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count,
                   fName: employee?.firstName.toLowerCase(),
                   lName: employee?.lastName.toLowerCase()
-                });
-                resoIds.push(employee?.employeeId);
-              }
-            });
-            resource?.clients?.map((client) => {
-              instAndClientIdMapping[client.eventInstanceClientId] = {
+                }
+            })
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+              const tempResourceObj = {
                 startTime: resource.startTime,
+                start: new Date(resource.startTime),
                 endTime: resource.endTime,
+                end: new Date(resource.endTime),
                 eventInstanceId: resource.eventInstanceId,
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
               };
-              if (resource?.eventInstanceStatus !== "Cancelled") {
-                tempEvents.push(client);
+              if(resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj["resourceId"] = client?.employeeId
+                  delete tempResourceObj.employeeId
+                  tempEvents.push(Object.assign(client, tempResourceObj));
+                })
+              } else {
+                tempResourceObj["resourceId"] = resource?.employees[0]?.employeeId
+                delete tempResourceObj.employeeId
+                tempEvents.push(tempResourceObj);
               }
-            });
+            }
           });
+          reso = Object.values(resoMap)
           reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
-          if (tempEvents?.length > 0) {
-            tempEvents?.flat().forEach((event) => {
-              event.resourceId = event?.employeeId;
-              delete event?.employeeId;
-              event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
-              event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
-              event.isRecurring = instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
-              event.eventInstanceId = instAndClientIdMapping[event.eventInstanceClientId]?.eventInstanceId;
-              event.locationName = instAndClientIdMapping[event.eventInstanceClientId]?.locationName;
-              event.locationId = instAndClientIdMapping[event.eventInstanceClientId]?.locationId;
-              event.locationName = instAndClientIdMapping[event.eventInstanceClientId]?.locationName;
-              event.otherAppointmentTypeId = event.otherAppointmentTypeId || 0;
-            });
-            setResourceMap(reso);
-            setPractitionerEvents(flatten(tempEvents));
-          }
         }
         setIsLoading(false);
       })
@@ -500,51 +491,45 @@ const CalenderView = ({
       .then((resp) => {
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
-          const reso = [];
-          const resoIds = [];
-          const instAndClientIdMapping = {};
+          let reso = [];
+          const resoMap = {};
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
-              if (!resoIds.includes(employee?.employeeId)) {
-                reso.push({
+              resoMap[employee?.employeeId] = {
                   ...employee,
-                  count: resource?.clients?.length,
+                  count: (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count,
                   fName: employee?.firstName.toLowerCase(),
                   lName: employee?.lastName.toLowerCase()
-                });
-                resoIds.push(employee?.employeeId);
-              }
-            });
-            resource?.clients?.map((client) => {
-              instAndClientIdMapping[client.eventInstanceClientId] = {
+                }
+            })
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+              const tempResourceObj = {
                 startTime: resource.startTime,
+                start: new Date(resource.startTime),
                 endTime: resource.endTime,
+                end: new Date(resource.endTime),
                 eventInstanceId: resource.eventInstanceId,
-                isRecurring: resource.isRecurring,
                 locationId: resource.locationId,
                 locationName: resource.locationName,
+                isRecurring: resource.isRecurring,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
               };
-              if (resource?.eventInstanceStatus !== "Cancelled") {
-                tempEvents.push(client);
+              if(resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj["resourceId"] = client?.employeeId
+                  delete tempResourceObj.employeeId
+                  tempEvents.push(Object.assign(client, tempResourceObj));
+                })
+              } else {
+                tempResourceObj["resourceId"] = resource?.employees[0]?.employeeId
+                delete tempResourceObj.employeeId
+                tempEvents.push(tempResourceObj);
               }
-            });
+            }
           });
+          reso = Object.values(resoMap)
           reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setFilteredResources(reso);
-          if (tempEvents?.length > 0) {
-            tempEvents?.flat().forEach((event) => {
-              event.resourceId = event?.employeeId;
-              delete event?.employeeId;
-              event.start = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.startTime);
-              event.end = new Date(instAndClientIdMapping[event.eventInstanceClientId]?.endTime);
-              event.isRecurring = instAndClientIdMapping[event.eventInstanceClientId]?.isRecurring;
-              event.eventInstanceId = instAndClientIdMapping[event.eventInstanceClientId]?.eventInstanceId;
-              event.locationId = instAndClientIdMapping[event.eventInstanceClientId]?.locationId;
-              event.locationName = instAndClientIdMapping[event.eventInstanceClientId]?.locationName;
-              event.otherAppointmentTypeId = event.otherAppointmentTypeId || 0;
-            });
-          }
         } else {
           setFilteredResources(resp);
         }
