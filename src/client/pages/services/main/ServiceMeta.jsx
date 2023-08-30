@@ -176,6 +176,7 @@ const ServiceMeta = ({
   };
 
   const isRegular = serviceDetails?.eventServiceType?.toUpperCase() === SERVICE_TYPES.REGULAR;
+  const serviceTypeCase = serviceDetails?.eventServiceType?.toLowerCase();
   const handleDelete = (id) => {
     dispatch(deleteServiceDetails(id))
       .unwrap()
@@ -277,7 +278,7 @@ const ServiceMeta = ({
                   {selectedService?.isServiceGroup ? (
                     " "
                   ) : (
-                    <Chip label={serviceDetails?.eventServiceType} sx={ServiceStyles().groupServiceChip} />
+                    <Chip label={serviceTypeCase} sx={ServiceStyles().groupServiceChip} />
                   )}
                 </Typography>
                 <Box display="flex" justifyContent="flex-end">
@@ -325,6 +326,9 @@ const ServiceMeta = ({
                           onClick={() => formRef.current.requestSubmit()}
                           className="iconButton doneIcon"
                           aria-label="save"
+                          disableRipple
+                          disableElevation
+                          sx={ServiceStyles().transparentHover}
                         >
                           <DoneIcon />
                         </IconButton>
@@ -334,6 +338,9 @@ const ServiceMeta = ({
                           onClick={() => setEditModeOn(false)}
                           className="iconButton cancelIcon"
                           aria-label="cancel"
+                          disableRipple
+                          disableElevation
+                          sx={ServiceStyles().transparentHover}
                         >
                           <CloseIcon />
                         </IconButton>
@@ -345,6 +352,9 @@ const ServiceMeta = ({
                         onClick={() => setEditModeOn(true)}
                         className="iconButton"
                         aria-label="edit"
+                        disableRipple
+                        disableElevation
+                        sx={ServiceStyles().transparentHover}
                       >
                         <img src={EditAction} />
                       </IconButton>
@@ -357,6 +367,9 @@ const ServiceMeta = ({
                       onClick={() => deleteService()}
                       className="iconButton"
                       aria-label="delete"
+                      disableRipple
+                      disableElevation
+                      sx={ServiceStyles().transparentHover}
                     >
                       <img src={DeleteAction} />
                     </IconButton>
@@ -444,7 +457,11 @@ const ServiceMeta = ({
                         selectedDataIDs={
                           updatedAddOnServiceIds?.length ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
                         }
-                        alterSelectedTabIds={updatedComplementryServiceIds?.length? updatedComplementryServiceIds : serviceDetails?.complementoryEventTypeIds}
+                        alterSelectedTabIds={
+                          updatedComplementryServiceIds?.length
+                            ? updatedComplementryServiceIds
+                            : serviceDetails?.complementoryEventTypeIds
+                        }
                         editable={true}
                       />
                     </TabPanel>
@@ -460,7 +477,9 @@ const ServiceMeta = ({
                             ? updatedComplementryServiceIds
                             : serviceDetails?.complementoryEventTypeIds
                         }
-                        alterSelectedTabIds={updatedAddOnServiceIds?.length ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds}
+                        alterSelectedTabIds={
+                          updatedAddOnServiceIds?.length ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
+                        }
                         editable={true}
                       />
                     </TabPanel>

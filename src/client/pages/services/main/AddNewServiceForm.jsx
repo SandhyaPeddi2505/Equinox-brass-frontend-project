@@ -78,6 +78,8 @@ const AddNewServiceForm = ({
                   value={isAddOn}
                   render={({ field: props }) => (
                     <Checkbox
+                      disableRipple
+                      disableElevation
                       {...props}
                       onChange={(e) => {
                         props.onChange(e.target.checked);
@@ -89,11 +91,15 @@ const AddNewServiceForm = ({
                   )}
                 />
               }
-              label={locales[language].ADDONSERVICE}
+              label={
+                <span style={{ fontWeight: "600", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}>
+                  {locales[language].ADDONSERVICE}
+                </span>
+              }
             />
           )}
         </FormGroup>
-        <Grid container spacing={2} sx={{ marginBottom: "20px", marginTop: "8px" }}>
+        <Grid container spacing={2} sx={{ marginBottom: "20px", marginTop: "-2px" }}>
           <Grid item lg={6} md={6} mb={2}>
             <Controller
               name="serviceGroupId"

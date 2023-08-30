@@ -107,9 +107,12 @@ const ServiceStyles = () => {
   const listItemButtonCollapseSub = {
     color: "#737485",
     fontSize: "12",
+    borderBottom: "0.35px solid #D0D1D6",
     fontWeight: "500",
     textTransform: "capitalize",
-    padding: "14px 26px",
+    marginLeft: "23px",
+    marginRight: "22px",
+    padding: "14px 0px",
     "&:hover": {
       cursor: "pointer",
       backgroundColor: "transparent"
@@ -124,7 +127,9 @@ const ServiceStyles = () => {
     fontWeight: "600",
     textTransform: "capitalize",
     justifyContent: "space-between",
-    padding: "14px 26px",
+    padding: "14px 0px",
+    marginLeft: "23px",
+    marginRight: "22px",
     "&:hover": {
       cursor: "pointer",
       backgroundColor: "transparent"
@@ -135,6 +140,7 @@ const ServiceStyles = () => {
   };
   const listItemButtonChildrenCollapse = {
     color: "#44455D",
+
     fontSize: "12",
     fontWeight: "500",
     textTransform: "capitalize",
@@ -180,11 +186,15 @@ const ServiceStyles = () => {
     bgcolor,
     color,
     borderWidth: "1px",
-    marginBottom: "24px",
+    marginBottom: "20px",
+    marginRight: "24px",
     alignSelf: "center",
     padding: "5px 32px",
     marginTop: "100px",
-    textTransform: "capitalize"
+    textTransform: "capitalize",
+    position: "absolute",
+    bottom: "0px",
+    right: "0px"
   };
   const switchStyle = {
     width: 50,

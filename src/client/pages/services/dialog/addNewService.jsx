@@ -259,7 +259,7 @@ const AddNewServiceDialog = ({
 
   const step_1 = {
     stepCount: 1,
-    caption: locales[language].ADD.concat("-", locales[language].ONS),
+    caption: locales[language].ADDONS,
     renderComponent: (
       <>
         <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>

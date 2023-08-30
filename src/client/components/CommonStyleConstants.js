@@ -279,6 +279,7 @@ const CommonStyleConstants = () => {
   const groupwiseCheckbox = {
     borderRadius: "0px",
     color: "#E4E4E4",
+    "&:hover": { backgroundColor: "transparent" },
     "&.Mui-checked": { color: "#8C71DF" }
   };
 

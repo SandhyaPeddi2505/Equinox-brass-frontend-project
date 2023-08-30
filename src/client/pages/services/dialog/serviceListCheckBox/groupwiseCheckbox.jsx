@@ -41,15 +41,13 @@ const GroupwiseCheckbox = ({
   const { language } = globalReducer;
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
-    const filterServices = () => {
-         const filteredServices = servicesData.map((group) => ({
-           ...group,
-           services: group.services.filter(
-             (service) => !alterSelectedTabIds.includes(service.serviceId)
-           ),
-         }));
-         return filteredServices;
-       };
+  const filterServices = () => {
+    const filteredServices = servicesData.map((group) => ({
+      ...group,
+      services: group.services.filter((service) => !alterSelectedTabIds.includes(service.serviceId))
+    }));
+    return filteredServices;
+  };
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(filterServices());
   const [checkBoxDataList, setCheckBoxDataList] = useState(filterServices());
   useEffect(() => {
@@ -236,6 +234,8 @@ const GroupwiseCheckbox = ({
                           sx={{ checkBoxLabel }}
                           control={
                             <Checkbox
+                              disableRipple
+                              disableElevation
                               sx={CommonStyleConstants().groupwiseCheckbox}
                               onChange={() => handleFilterItemChecked(serviceId)}
                               checked={checkedItems.includes(serviceId)}
@@ -267,9 +267,9 @@ const GroupwiseCheckbox = ({
         <Grid container direction="row" justifyContent="space-between" alignItems="left">
           <TextField
             size="small"
-            placeholder={locales[language].SEARCH}
+            placeholder={locales[language].SEARCH_ADDONS}
             sx={{ justifyContent: "end", width: "250px" }}
-            label={locales[language].SEARCH}
+            label={locales[language].SEARCH_ADDONS}
             onChange={searchValue}
             InputProps={{
               endAdornment: (
@@ -343,7 +343,7 @@ const GroupwiseCheckbox = ({
                   color: (theme) => theme.palette.button.main,
                   bgackgroundColor: (theme) => theme.palette.button.contrastText,
                   border: 1,
-                  padding: "8px 28px",
+                  padding: "7px 28px",
                   borderColor: (theme) => theme.palette.button.main,
                   textTransform: "capitalize",
                   mr: 1

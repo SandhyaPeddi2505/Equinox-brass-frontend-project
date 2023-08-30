@@ -1,3 +1,4 @@
+import "../index.scss";
 import { Box, Checkbox, Chip, FilledInput, FormControlLabel, IconButton, TextField, Typography } from "@mui/material";
 import { DATE_CONFIG, REGEX, TaxGroup, locationDefault } from "@config/app-config";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
@@ -423,7 +424,7 @@ const LocationGridTable = (props) => {
       : [
           {
             field: "locationName",
-            headerName: locales[language].LOCATION_DEFAULT,
+            renderHeader: () => <Box sx={ServiceStyles().locationDefaultHeader}>{locales[language].LOCATION}</Box>,
             headerAlign: "left",
             minWidth: 150,
             flex: 1,
@@ -437,7 +438,7 @@ const LocationGridTable = (props) => {
             flex: 1,
             align: "left",
             renderHeader: () => (
-              <Box>
+              <Box sx={ServiceStyles().locationDefaultHeader}>
                 {isDefault ? <Checkbox checked={isChecked} onChange={onSelectAllHandler} /> : ""}
                 {locales[language].AVAILABILITY}
               </Box>
@@ -493,7 +494,8 @@ const LocationGridTable = (props) => {
           },
           {
             field: "taxGroupId",
-            headerName: locales[language].TAX_GROUP,
+            renderHeader: () => <Box sx={ServiceStyles().locationDefaultHeader}>{locales[language].TAX_GROUP}</Box>,
+
             width: 150,
 
             renderCell: (params) => {
@@ -530,7 +532,8 @@ const LocationGridTable = (props) => {
           },
           {
             field: "basePrice",
-            headerName: locales[language].PRICE,
+            renderHeader: () => <Box sx={ServiceStyles().locationDefaultHeader}>{locales[language].PRICE}</Box>,
+
             width: 100,
 
             renderCell: (params) => {

@@ -25,7 +25,14 @@ import TuneIcon from "@mui/icons-material/Tune";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
 
-const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDataID, editable, alterSelectedTabIds }) => {
+const GroupwiseCheckbox = ({
+  selectedDataIDs,
+  saveCheckBoxData,
+  type,
+  currentDataID,
+  editable,
+  alterSelectedTabIds
+}) => {
   const dispatch = useDispatch();
 
   // LOCALIZATION
@@ -38,9 +45,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const filterServices = () => {
     const filteredServices = servicesData.map((group) => ({
       ...group,
-      services: group.services.filter(
-        (service) => !alterSelectedTabIds.includes(service.serviceId)
-      ),
+      services: group.services.filter((service) => !alterSelectedTabIds.includes(service.serviceId))
     }));
     return filteredServices;
   };
@@ -245,6 +250,8 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                           sx={{ checkBoxLabel }}
                           control={
                             <Checkbox
+                              disableRipple
+                              disableElevation
                               sx={CommonStyleConstants().groupwiseCheckbox}
                               onChange={() => handleFilterItemChecked(serviceId)}
                               checked={checkedItems.includes(serviceId)}
@@ -352,7 +359,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                   color: (theme) => theme.palette.button.main,
                   bgackgroundColor: (theme) => theme.palette.button.contrastText,
                   border: 1,
-                  padding: "8px 28px",
+                  padding: "7px 28px",
                   borderColor: (theme) => theme.palette.button.main,
                   textTransform: "capitalize",
                   mr: 1

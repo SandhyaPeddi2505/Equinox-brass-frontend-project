@@ -252,7 +252,7 @@ const ServiceProfile = ({
     });
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
+    <Box sx={{ flexGrow: 1, marginTop: "15px" }}>
       <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
         {EditModeAttr.state ? (
           <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
@@ -261,7 +261,7 @@ const ServiceProfile = ({
                 <TextFieldInput
                   isRequired
                   id="name"
-                  label={locales[language].NAME}
+                  label={locales[language].SERVICE_NAME}
                   variant="outlined"
                   fullWidth
                   sx={{ mb: 2 }}
@@ -381,7 +381,7 @@ const ServiceProfile = ({
                     <TextFieldInput
                       isRequired
                       id="cleanupTime"
-                      label={locales[language].CLEANUP_TIME}
+                      label={locales[language].CLEANUP_TIME_INFO}
                       variant="outlined"
                       fullWidth
                       sx={{ mb: 2 }}
@@ -469,7 +469,7 @@ const ServiceProfile = ({
               </Grid>
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
-                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME}</Typography>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME_INFO}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.cleanupTime || "NA"}</Typography>
                 </Item>
               </Grid>
