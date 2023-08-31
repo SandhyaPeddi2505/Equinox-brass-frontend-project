@@ -160,7 +160,7 @@ const AddNewServiceDialog = ({
       eventCategory: null,
       eventSubCategory: null,
       evetClassification: null,
-      eventCode: data?.eventCode,
+      eventCode: data?.eventCode === null ? 0 : data?.eventCode,
       prepTime: data?.preparationTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
       basePrice: data?.basePrice || 0,

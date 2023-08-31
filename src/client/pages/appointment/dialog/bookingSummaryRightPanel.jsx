@@ -12,10 +12,10 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import { CUSTOM_GRATUITY, DATE_CONFIG, GRATUITY, GRATUITY_PERCENTAGES, REGEX } from "@config/app-config";
+import { CUSTOM_GRATUITY, GRATUITY, GRATUITY_PERCENTAGES, REGEX } from "@config/app-config";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 import { getFullServiceName, getPriceFormat } from "@utils/appointment";
-import { getNumberOfAppointments, renderRecurringText } from "@utils/recurringAppointment";
+import { renderRecurringText } from "@utils/recurringAppointment";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CommonStyleConstants from "@components/CommonStyleConstants";
@@ -219,6 +219,9 @@ function BookingSummaryRightPanel({
                 {recurringDetails.map((item, index) => {
                   const selections = item?.recurring?.recurring_type_selections;
                   const service = _find(services, (service) => service?.id === item.serviceId);
+                  const appointmentsCount =
+                    _find(servicesWithRecurring, (service) => service?.serviceId === item.serviceId)
+                      ?.appointmentCount || 0;
                   return (
                     <>
                       <Box sx={{ marginTop: "20px" }}>
@@ -274,7 +277,7 @@ function BookingSummaryRightPanel({
                             <Grid item lg={8}>
                               <Typography sx={AppointmentStyles().recurringCollapseText}>
                                 <span style={{ display: "flex", textAlign: "right", justifyContent: "flex-end" }}>
-                                  {getNumberOfAppointments(recurringDetails[index]?.recurring)}
+                                  {appointmentsCount}
                                 </span>
                               </Typography>
                             </Grid>
@@ -449,8 +452,8 @@ function BookingSummaryRightPanel({
             <img src={InfoIcon} />
             <Typography>{locales[language].RECURRING_APPOINTMENT_NOTE}</Typography>
           </Box>
-          ) : (
-            ""
+        ) : (
+          ""
         )}
       </Box>
     </Paper>

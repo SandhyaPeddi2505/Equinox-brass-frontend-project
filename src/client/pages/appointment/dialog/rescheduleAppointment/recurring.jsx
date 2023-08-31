@@ -12,7 +12,7 @@ import {
   getAppointmentsRemainingCount,
   getStartDateBasedOnWeekDays,
   formDateWithSameMonthAndYear,
-  getDateFromWeekOrderAndWeekday,
+  getDateForOccurrenceOfDayInMonth,
   getKeyByValue
 } from "@utils/recurringAppointment";
 import { Box, Checkbox, FormControl, Input, MenuItem, Select, Typography } from "@mui/material";
@@ -48,7 +48,7 @@ function ReccuringComponent({ appointmentDate, reccuringData, setSelectedReccuri
         values = [RECURRENT_WEEK_VALUES[weekDay]];
         weekIndex = [weekOrder];
         //for getting startDate
-        startDate = getDateFromWeekOrderAndWeekday(appointmentDate, weekOrder, weekDay - 1);
+        startDate = getDateForOccurrenceOfDayInMonth(weekOrder, weekDay, appointmentDate);
       }
     }
     if (startDate || values || weekIndex) {

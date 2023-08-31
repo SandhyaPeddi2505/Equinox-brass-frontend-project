@@ -373,7 +373,7 @@ export const MASTER = {
 export const CLIENTLISTDETAILS = {
   fetchClientList: (paginationData) => {
     if (paginationData)
-      return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.page}/${paginationData.pageSize}`; // Search
+      return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.page}/${paginationData.pageSize}?isClientSearch=${paginationData.isClientSearch}`; // Search
     else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; // initial loading it call
   },
   fetchPageClientList: (paginationData) => {
