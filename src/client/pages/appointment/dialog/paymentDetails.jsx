@@ -1,30 +1,30 @@
-import React, { useState, useRef } from "react";
 import { Box, Paper, RadioGroup, Typography } from "@mui/material";
-import { locales } from "@translations";
-import AppointmentStyles from "../AppointmentStyleConstants";
-import { useSelector, useDispatch } from "react-redux";
-import CardFile from "@pages/client/components/profileComponent/cardFile";
-import { getClientDetails } from "@redux/slices/client/details.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { getCountryStateNameByIds, postAxiosCall, setCookie, clearCookie, getCookie } from "@utils/common";
-import RefreshIcon from "@mui/icons-material/Refresh";
-import Backdrop from "@components/loader";
-import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS, DELAY } from "@config/app-config";
+import { COOKIE, COUNTRY_NAMES, DELAY, STATUS_CHECKS } from "@config/app-config";
+import React, { useRef, useState } from "react";
+import { clearCookie, getCookie, getCountryStateNameByIds, postAxiosCall, setCookie } from "@utils/common";
+import { useDispatch, useSelector } from "react-redux";
 
-function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleIsCardAdded, cardSelected }) {
+import AppointmentStyles from "../AppointmentStyleConstants";
+import Backdrop from "@components/loader";
+import CardFile from "@pages/client/components/profileComponent/cardFile";
+import RefreshIcon from "@mui/icons-material/Refresh";
+import { getClientDetails } from "@redux/slices/client/details.slice";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+
+function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleIsCardAdded, cardSelected, setClientCardsList }) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const { language } = globalReducer;
   const [showRefreshIcon, setShowRefreshIcon] = useState(false);
-  const [clientCardsListData, setClientCardsListData] = useState(clientCardsList);
   const [isLoading, setIsLoading] = useState(false);
   const [showRefreshButton, setShowRefreshButton] = useState(false);
   const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
   const timeLapsCount = useRef(0);
 
-  const cardsCount = clientCardsListData?.length;
+  const cardsCount = clientCardsList?.length;
   const redirectURL = process.env.PAYMENT_APP_HOST;
   const cookieOptions = {
     expires: new Date(Date.now() + 20 * 60 * 1000),
@@ -149,7 +149,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
             stopInterval(clientUpdateInterval);
             setIsLoading(false);
           }
-          setClientCardsListData(resp?.data?.cardOnFile);
+          setClientCardsList(resp?.data?.cardOnFile);
         } else {
           if (resp?.data?.cardOnFile?.length > cardsCount) {
             setShowRefreshButton(false);
@@ -161,7 +161,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
               })
             );
           }
-          setClientCardsListData(resp?.data?.cardOnFile);
+          setClientCardsList(resp?.data?.cardOnFile);
           setIsLoading(false);
         }
       })
@@ -192,8 +192,8 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
           name="radio-buttons-group"
           sx={{ display: "flex" }}
         >
-          {clientCardsListData?.length
-            ? clientCardsListData.map((item) => {
+          {clientCardsList?.length
+            ? clientCardsList.map((item) => {
                 return (
                   <Box key={item} sx={AppointmentStyles().paymentCardBox}>
                     <CardFile key={item.cardNumber} isEdit={true} card={item} />

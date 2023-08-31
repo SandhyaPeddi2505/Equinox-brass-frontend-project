@@ -1,9 +1,9 @@
-import visaIcon from "@assets/images/svg/visa.svg";
-import amexIcon from "@assets/images/svg/AmericanExpress.svg";
-import masterIcon from "@assets/images/svg/Mastercard.svg";
-import discoverIcon from "@assets/images/svg/Discover.svg";
 import { CARD_TYPES } from "@config/app-config";
+import amexIcon from "@assets/images/svg/AmericanExpress.svg";
 import { decryptData } from "./common";
+import discoverIcon from "@assets/images/svg/Discover.svg";
+import masterIcon from "@assets/images/svg/Mastercard.svg";
+import visaIcon from "@assets/images/svg/visa.svg";
 
 export const renderCardIcon = (type) => {
   const cardType = type?.toUpperCase();
@@ -19,9 +19,12 @@ export const renderCardIcon = (type) => {
       return amexIcon;
   }
 };
-export const hasAccess = (accessId, userLocations) => {
+export const hasAccess = (accessId, userLocations, locationId=null) => {
   if (userLocations.length === 0) {
     return false;
+  }
+  if (locationId) {
+    return userLocations.find(obj => obj.locationId === locationId)?.roles?.some((role) => role.accessDetails?.some((access) => access.accessId === accessId))
   }
   return userLocations.some((item) =>
     item.roles?.some((role) => role.accessDetails?.some((access) => access.accessId === accessId))

@@ -213,7 +213,7 @@ const CalenderView = ({
       : moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     data.employeeId = currentUserId;
     data.locationId = selectedLocation?.locationId;
-    data.date = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    data.date = data.startDate;
     data.payload = {};
     const tempEvents = [];
     dispatch(getResourcesListV2(data))
