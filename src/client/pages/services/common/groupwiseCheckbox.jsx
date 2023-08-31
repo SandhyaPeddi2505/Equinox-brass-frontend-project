@@ -282,7 +282,8 @@ const GroupwiseCheckbox = ({
             masterServicesName
           }) => {
             if (showGroupServices.includes(`S${serviceId}`)) {
-              const addOnsSubGrpServs = services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
+              const addOnsSubGrpServs =
+                services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
               const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
 
               if (isServiceGroup && !masterServicesName) {
@@ -481,7 +482,7 @@ const GroupwiseCheckbox = ({
                   color: (theme) => theme.palette.button.main,
                   bgackgroundColor: (theme) => theme.palette.button.contrastText,
                   border: 1,
-                  padding: "8px 28px",
+                  padding: "7px 28px",
                   borderColor: (theme) => theme.palette.button.main,
                   textTransform: "capitalize",
                   mr: 1

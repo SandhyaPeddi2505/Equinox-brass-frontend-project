@@ -581,11 +581,16 @@ module.exports = {
       }
     }
   },
+  DELAY: {
+    PAYMENT_ADD_CARD: 3 * 60 * 1000,
+    CLIENT_ADD_CARD: 3 * 60 * 1000
+  },
   STATUS_CHECKS: {
     SUCCESS: "success",
     FAILED: "failed",
     FAIL: "fail",
-    ERROR: "error"
+    ERROR: "error",
+    WARNING: "warning"
   },
   RECURRING_TYPES_V2: {
     DAILY: "DAILY",

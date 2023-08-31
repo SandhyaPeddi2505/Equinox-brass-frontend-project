@@ -5,9 +5,8 @@ import CardFile from "./cardFile";
 import ClientStyles from "../../ClientStyleConstants";
 import { locales } from "@translations";
 import { useSelector, useDispatch } from "react-redux";
-import cookies from "browser-cookies";
-import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS } from "@config/app-config";
-import { getCountryStateNameByIds, postAxiosCall } from "@utils/common";
+import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS, DELAY } from "@config/app-config";
+import { getCountryStateNameByIds, postAxiosCall, setCookie, clearCookie, getCookie } from "@utils/common";
 import Backdrop from "@components/loader";
 import { showSnackBar } from "@redux/slices/global";
 import { getClientDetails } from "@redux/slices/client/details.slice";
@@ -20,9 +19,11 @@ function CardonFile(props) {
   const [isLoading, setIsLoading] = useState(false);
   const [clientCardsListData, setClientCardsListData] = useState(cardOnFileData);
   const [showRefreshIcon, setShowRefreshIcon] = useState(false);
-  const delayTime = 3 * 60 * 1000;
+  const [showRefreshButton, setShowRefreshButton] = useState(false);
+  const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
-
+  const cardsCount = clientCardsListData?.length;
+  const timeLapsCount = useRef(0);
   const dispatch = useDispatch();
   const cookieOptions = {
     expires: new Date(Date.now() + 20 * 60 * 1000),
@@ -31,12 +32,11 @@ function CardonFile(props) {
   };
 
   const handleAddCard = async () => {
-    cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
     const productToken = await getAddCardTokenDetails();
-    cookies.set(COOKIE.CLIENT_ADD_CARD.SOURCE.KEY, COOKIE.CLIENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
-    cookies.set(COOKIE.CLIENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
-    cookies.set(COOKIE.CLIENT_ADD_CARD.REFERRER.KEY, COOKIE.CLIENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
-
+    setCookie(COOKIE.CLIENT_ADD_CARD.SOURCE.KEY, COOKIE.CLIENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
+    setCookie(COOKIE.CLIENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
+    setCookie(COOKIE.CLIENT_ADD_CARD.REFERRER.KEY, COOKIE.CLIENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
     window.open(redirectURL);
     handleReferesh();
   };
@@ -56,45 +56,73 @@ function CardonFile(props) {
   };
 
   const handleReferesh = () => {
+    timeLapsCount.current = 0;
     setIsLoading(true);
     const intervalId = setInterval(() => {
       checkAddCardConfirmCookie(intervalId);
-    }, 2000); // Interval is set to 2000 milliseconds (1 second)
+    }, 2000); // Interval is set to 2000 milliseconds (2 second)
 
     setTimeout(() => {
       stopInterval(intervalId);
-      // setShowRefreshIcon(true);
       if (isAddCardUpdated.current) {
         setShowRefreshIcon(true);
       } else {
         setShowRefreshIcon(false);
       }
-      setIsLoading(false);
+      if (!getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
+        setIsLoading(false);
+      }
     }, delayTime);
   };
+  const handleRefereshButton = () => {
+    setIsLoading(true);
+    updateClientCardsList();
+  };
 
+  const checkIsClientUpdated = () => {
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    const clientUpdateInterval = setInterval(() => {
+      updateClientCardsList(clientUpdateInterval);
+      if (timeLapsCount.current === 2) {
+        stopInterval(clientUpdateInterval);
+        showRetryMessage();
+      }
+    }, 4000);
+  };
+
+  const showRetryMessage = () => {
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    setIsLoading(false);
+    setShowRefreshButton(true);
+    dispatch(
+      showSnackBar({
+        open: true,
+        message: locales[language].ADD_CARD_FAILED_MSG,
+        type: STATUS_CHECKS.WARNING
+      })
+    );
+  };
 
   const checkAddCardConfirmCookie = (intervalId) => {
-    if (cookies.get(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
-      if (cookies.get(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY).toLocaleLowerCase() === STATUS_CHECKS.SUCCESS) {
-        cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    if (getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
+      if (getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY).toLowerCase() === STATUS_CHECKS.SUCCESS) {
         stopInterval(intervalId);
+        setIsLoading(true);
         isAddCardUpdated.current = false;
-        setTimeout(() => {
-          updateClientCardsList();
-          setIsLoading(false);
-        }, 5000);
+        setShowRefreshIcon(false);
+        checkIsClientUpdated();
       } else {
+        setShowRefreshIcon(false);
         setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
-            message: cookies.get(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY),
+            message: getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY),
             type: STATUS_CHECKS.ERROR
           })
         );
         isAddCardUpdated.current = false;
-        cookies.erase(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+        clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
         stopInterval(intervalId);
       }
     } else {
@@ -102,12 +130,33 @@ function CardonFile(props) {
     }
   };
 
-  const updateClientCardsList = () => {
+  const updateClientCardsList = (clientUpdateInterval) => {
     dispatch(getClientDetails(detailsData?.externalId))
       .unwrap()
       .then((resp) => {
         setShowRefreshIcon(false);
-        setClientCardsListData(resp?.data?.cardOnFile);
+        if (!showRefreshButton) {
+          if (resp?.data?.cardOnFile?.length <= cardsCount) {
+            timeLapsCount.current = timeLapsCount.current + 1;
+          } else {
+            stopInterval(clientUpdateInterval);
+            setIsLoading(false);
+          }
+          setClientCardsListData(resp?.data?.cardOnFile);
+        } else {
+          if (resp?.data?.cardOnFile?.length > cardsCount) {
+            setShowRefreshButton(false);
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: locales[language].ADD_CARD_SUCCESS_MSG,
+                type: STATUS_CHECKS.SUCCESS
+              })
+            );
+          }
+          setClientCardsListData(resp?.data?.cardOnFile);
+          setIsLoading(false);
+        }
       })
       .catch((err) => {
         dispatch(
@@ -126,17 +175,63 @@ function CardonFile(props) {
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const handleChange = (event) => {
-    if (event?.target?.value) setCardSelected(event.target.value);
-    else setCardSelected(null);
-  };
+
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "27px", marginBottom: "32px" }}>
-        <Typography sx={ClientStyles().profileDataTitle}>{locales[language].CARD_ON_FILE}</Typography>
+        <Typography sx={ClientStyles().cardOnFileText}>{locales[language].CARD_ON_FILE}</Typography>
+        <Box
+          sx={{
+            float: "right",
+            display: "flex"
+          }}
+        >
+          <span style={{ alignSelf: "center" }}>
+            {showRefreshIcon && (
+              <span>
+                <RefreshIcon onClick={handleReferesh} />
+              </span>
+            )}
+          </span>
+          {showRefreshButton && (
+            <Box
+              disabled={!showRefreshIcon}
+              onClick={() => {
+                handleRefereshButton();
+              }}
+              sx={{
+                padding: "8px 28px",
+                float: "right",
+                textTransform: "capitalize",
+                color: "#84858F",
+                border: 1,
+                borderColor: "#EBEBED",
+                display: "flex"
+              }}
+            >
+              <RefreshIcon style={{ alignSelf: "center", fontSize: "20px" }} />
+              {locales[language].REFRESH}{" "}
+            </Box>
+          )}
+
+          <Button
+            sx={{
+              padding: "8px 28px",
+              float: "right",
+              textTransform: "capitalize",
+              color: "#84858F",
+              border: 1,
+              borderColor: "#EBEBED"
+            }}
+            onClick={handleAddCard}
+          >
+            {isCardSelected ? locales[language].UPDATE_CARD : locales[language].ADD_CARD}
+          </Button>
+        </Box>
       </Box>
+
       {!enableEdit && (
         <Grid container sx={{ marginTop: "32px" }}>
           {clientCardsListData &&
@@ -151,47 +246,19 @@ function CardonFile(props) {
         </Grid>
       )}
       {enableEdit && (
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          {clientCardsListData &&
-            clientCardsListData.length > 0 &&
-            clientCardsListData.map((card, index) => (
-              <Box
-                key={card.cardType}
-                sx={{
-                  display: "flex",
-                  pr: 1,
-                  pl: 1,
-                  justifyContent: "space-between",
-                  border: 1,
-                  borderColor: "#EBEBED",
-                  borderRadius: "4px",
-                  marginRight: "16px",
-                  minWidth: "300px"
-                }}
-              >
-                <CardFile card={card} isEdit={false} />
-              </Box>
-            ))}
-
-          <Button
-            sx={{
-              padding: "8px 28px",
-              textTransform: "capitalize",
-              color: "#EBEBED",
-              border: 1,
-              borderColor: "#EBEBED"
-            }}
-            onClick={handleAddCard}
-          >
-            {isCardSelected ? locales[language].UPDATE_CARD : locales[language].ADD_CARD}
-          </Button>
-
-          {showRefreshIcon && (
-            <Box>
-              <RefreshIcon onClick={handleReferesh} />
-            </Box>
-          )}
-        </Box>
+        <>
+          <Grid container sx={{ marginTop: "32px" }}>
+            {clientCardsListData &&
+              clientCardsListData.length > 0 &&
+              clientCardsListData.map((card, index) => (
+                <Grid item lg={4} md={4} mt={2} key={card.cardType}>
+                  <Box sx={ClientStyles().paymentCardBox}>
+                    <CardFile card={card} isEdit={false} />
+                  </Box>
+                </Grid>
+              ))}
+          </Grid>
+        </>
       )}
     </>
   );

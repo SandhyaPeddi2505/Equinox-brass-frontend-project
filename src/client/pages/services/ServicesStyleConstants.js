@@ -17,7 +17,8 @@ const ServiceStyles = () => {
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
-    borderRadius: "8px"
+    borderRadius: "8px",
+    position: "relative"
   };
 
   const parentBoxList = {
@@ -124,19 +125,20 @@ const ServiceStyles = () => {
     minWidth: "40px",
     border: 1,
     borderColor: (theme) => theme.palette.primary.main,
-    borderRadius: "4px",
-    marginRight: "8px",
+    borderRadius: "5px",
+    marginRight: "15px",
     bgcolor: (theme) => theme.palette.button.active
   };
 
   const deactiveServiceGroup = {
     minWidth: "40px",
     border: 1,
-    borderColor: (theme) => theme.palette.button.active,
-    borderRadius: "4px",
-    marginRight: "8px",
+    borderColor: (theme) => theme.palette.secondary.grey,
+    borderRadius: "5px",
+    marginRight: "15px",
     bgcolor: (theme) => theme.palette.button.contrastText
   };
+  const transparentHover = { "&:hover": { backgroundColor: "transparent" } };
   const activeServiceGroupAppointment = {
     minWidth: "40px",
     border: 1,
@@ -200,7 +202,16 @@ const ServiceStyles = () => {
   const priceStyleTypographyDoller = { color: "#737485", height: "15px", paddingLeft: "0" };
   const StyleTypographyDoller = { color: "#737485", height: "15px" };
   const centerAlign = { textAlign: "center" };
-  const tableHead = { fontWeight: "700", fontSize: "14px", color: (theme) => theme.palette.header.titleColor };
+  const tableHead = {
+    fontWeight: "700",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.titleColor
+  };
+  const locationDefaultHeader = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: "#1C1D25"
+  };
   const groupServiceName = {
     fontWeight: "600",
     fontSize: "14px",
@@ -215,7 +226,7 @@ const ServiceStyles = () => {
     color: (theme) => theme.palette.info.greyText,
     opacity: "40"
   };
-  const groupServiceChip = { ml: 1, height: "26px", paddingTop: "2px" };
+  const groupServiceChip = { ml: 1, height: "26px", paddingTop: "2px", textTransform: "capitalize" };
   const createServiceHeaderBox = { display: "flex", justifyContent: "space-between", paddingTop: "10px" };
   const createServiceTitle = {
     fontWeight: "700",
@@ -267,7 +278,12 @@ const ServiceStyles = () => {
     color: (theme) => theme.palette.header.titleColor,
     opacity: "60"
   };
-  const successDialogServices = { maxWidth: "400px", minHeight: "300px", margin: "auto" };
+  const successDialogServices = {
+    maxWidth: "400px",
+    minHeight: "300px",
+    margin: "auto",
+    ".MuiPaper-root": { borderRadius: "10px" }
+  };
   return {
     servicePaper,
     listItemParentBox,
@@ -306,6 +322,7 @@ const ServiceStyles = () => {
     tabStyle,
     centerAlign,
     tableHead,
+    locationDefaultHeader,
     groupServiceName,
     groupServiceDesc,
     groupServiceChip,
@@ -317,6 +334,7 @@ const ServiceStyles = () => {
     selectedGroupText,
     unSelectedGroupText,
     selectedGroupEditIcon,
+    transparentHover,
     awesomeText,
     creationServiceText,
     newRecordSuccess,

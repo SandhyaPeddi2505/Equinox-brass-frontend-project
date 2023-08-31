@@ -6,11 +6,10 @@ import { useSelector, useDispatch } from "react-redux";
 import CardFile from "@pages/client/components/profileComponent/cardFile";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { getCountryStateNameByIds, postAxiosCall } from "@utils/common";
-import cookies from "browser-cookies";
+import { getCountryStateNameByIds, postAxiosCall, setCookie, clearCookie, getCookie } from "@utils/common";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import Backdrop from "@components/loader";
-import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS } from "@config/app-config";
+import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS, DELAY } from "@config/app-config";
 
 function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleIsCardAdded, cardSelected }) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
@@ -20,74 +19,28 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   const [showRefreshIcon, setShowRefreshIcon] = useState(false);
   const [clientCardsListData, setClientCardsListData] = useState(clientCardsList);
   const [isLoading, setIsLoading] = useState(false);
-  const delayTime = 3 * 60 * 1000;
+  const [showRefreshButton, setShowRefreshButton] = useState(false);
+  const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
-  const handleAddCard = async () => {
-    const productToken = await getAddCardTokenDetails();
-    const redirectURL = process.env.PAYMENT_APP_HOST;
-    const cookieOptions = {
-      expires: new Date(Date.now() + 20 * 60 * 1000),
-      domain: ".equinox.com",
-      secure: true
-    };
+  const timeLapsCount = useRef(0);
 
-    cookies.set(COOKIE.PAYMENT_ADD_CARD.SOURCE.KEY, COOKIE.PAYMENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
-    cookies.set(COOKIE.PAYMENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
-    cookies.set(COOKIE.PAYMENT_ADD_CARD.REFERRER.KEY, COOKIE.PAYMENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
+  const cardsCount = clientCardsListData?.length;
+  const redirectURL = process.env.PAYMENT_APP_HOST;
+  const cookieOptions = {
+    expires: new Date(Date.now() + 20 * 60 * 1000),
+    domain: ".equinox.com",
+    secure: true
+  };
+
+  const handleAddCard = async () => {
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    const productToken = await getAddCardTokenDetails();
+    setCookie(COOKIE.PAYMENT_ADD_CARD.SOURCE.KEY, COOKIE.PAYMENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
+    setCookie(COOKIE.PAYMENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
+    setCookie(COOKIE.PAYMENT_ADD_CARD.REFERRER.KEY, COOKIE.PAYMENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
 
     window.open(redirectURL);
     handleReferesh();
-  };
-
-  const checkAddCardConfirmCookie = (intervalId) => {
-    if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY)) {
-      if (cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY).toLocaleLowerCase() === STATUS_CHECKS.SUCCESS) {
-        setShowRefreshIcon(false);
-        cookies.erase(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY);
-        isAddCardUpdated.current = false;
-        stopInterval(intervalId);
-
-        setTimeout(() => {
-          updateClientCardsList();
-          setIsLoading(false);
-        }, 5000);
-      } else {
-        setShowRefreshIcon(false);
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: cookies.get(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY),
-            type: STATUS_CHECKS.ERROR
-          })
-        );
-        isAddCardUpdated.current = false;
-        cookies.erase(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY);
-        stopInterval(intervalId);
-      }
-    } else {
-      isAddCardUpdated.current = true;
-    }
-  };
-
-  const handleReferesh = () => {
-    setIsLoading(true);
-    const intervalId = setInterval(() => {
-      checkAddCardConfirmCookie(intervalId);
-    }, 2000); // Interval is set to 2000 milliseconds (1 second)
-
-    setTimeout(() => {
-      stopInterval(intervalId);
-      if (isAddCardUpdated.current) {
-        setShowRefreshIcon(true);
-      } else {
-        setShowRefreshIcon(false);
-      }
-      setIsLoading(false);
-    }, delayTime);
-  };
-  const stopInterval = (intervalId) => {
-    clearInterval(intervalId);
   };
 
   const getAddCardTokenDetails = () => {
@@ -101,16 +54,116 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
       postalCode: "",
       email: customerDetails?.email
     };
-
     return postAxiosCall(payload);
   };
 
-  const updateClientCardsList = () => {
+  const handleReferesh = () => {
+    timeLapsCount.current = 0;
+    setIsLoading(true);
+    const intervalId = setInterval(() => {
+      checkAddCardConfirmCookie(intervalId);
+    }, 2000); // Interval is set to 2000 milliseconds (1 second)
+
+    setTimeout(() => {
+      stopInterval(intervalId);
+      if (isAddCardUpdated.current) {
+        setShowRefreshIcon(true);
+      } else {
+        setShowRefreshIcon(false);
+      }
+      if (!getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
+        setIsLoading(false);
+      }
+    }, delayTime);
+  };
+
+  const handleRefereshButton = () => {
+    setIsLoading(true);
+    updateClientCardsList();
+  };
+
+  const checkIsClientUpdated = () => {
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    const clientUpdateInterval = setInterval(() => {
+      updateClientCardsList(clientUpdateInterval);
+      if (timeLapsCount.current === 2) {
+        stopInterval(clientUpdateInterval);
+        showRetryMessage();
+      }
+    }, 4000);
+  };
+
+  const showRetryMessage = () => {
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    setIsLoading(false);
+    setShowRefreshButton(true);
+    dispatch(
+      showSnackBar({
+        open: true,
+        message: locales[language].ADD_CARD_FAILED_MSG,
+        type: STATUS_CHECKS.WARNING
+      })
+    );
+  };
+
+  const checkAddCardConfirmCookie = (intervalId) => {
+    if (getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY)) {
+      if (getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY).toLowerCase() === STATUS_CHECKS.SUCCESS) {
+        setIsLoading(true);
+        stopInterval(intervalId);
+        isAddCardUpdated.current = false;
+        setShowRefreshIcon(false);
+        checkIsClientUpdated();
+      } else {
+        setShowRefreshIcon(false);
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY),
+            type: STATUS_CHECKS.ERROR
+          })
+        );
+        isAddCardUpdated.current = false;
+        clearCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY);
+        stopInterval(intervalId);
+      }
+    } else {
+      isAddCardUpdated.current = true;
+    }
+  };
+
+  const stopInterval = (intervalId) => {
+    clearInterval(intervalId);
+  };
+
+  const updateClientCardsList = (clientUpdateInterval) => {
     dispatch(getClientDetails(customerDetails?.externalId))
       .unwrap()
       .then((resp) => {
         setShowRefreshIcon(false);
-        setClientCardsListData(resp?.data?.cardOnFile);
+        if (!showRefreshButton) {
+          if (resp?.data?.cardOnFile?.length <= cardsCount) {
+            timeLapsCount.current = timeLapsCount.current + 1;
+          } else {
+            stopInterval(clientUpdateInterval);
+            setIsLoading(false);
+          }
+          setClientCardsListData(resp?.data?.cardOnFile);
+        } else {
+          if (resp?.data?.cardOnFile?.length > cardsCount) {
+            setShowRefreshButton(false);
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: locales[language].ADD_CARD_SUCCESS_MSG,
+                type: STATUS_CHECKS.SUCCESS
+              })
+            );
+          }
+          setClientCardsListData(resp?.data?.cardOnFile);
+          setIsLoading(false);
+        }
       })
       .catch((err) => {
         dispatch(
@@ -150,8 +203,20 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
             : ""}
         </RadioGroup>
         {showRefreshIcon && (
-          <Box>
+          <Box mt={2}>
             <RefreshIcon onClick={handleReferesh} />
+          </Box>
+        )}
+        {showRefreshButton && (
+          <Box
+            disabled={!showRefreshIcon}
+            onClick={() => {
+              handleRefereshButton();
+            }}
+            sx={AppointmentStyles().addNewGiftCard}
+          >
+            <RefreshIcon style={{ alignSelf: "center", fontSize: "20px" }} />
+            {locales[language].REFRESH}{" "}
           </Box>
         )}
         <Box
