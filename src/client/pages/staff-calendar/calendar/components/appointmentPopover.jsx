@@ -11,6 +11,7 @@ import {
   Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { DATE_CONFIG, PREFERENCES } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { cancelEvent, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import {
@@ -29,17 +30,16 @@ import CalendarStyles from "../calendarStyleConstants";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
-import { DATE_CONFIG, PREFERENCES } from "@config/app-config";
+import ConfirmationDialog from "./confirmationDialog";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { first as _first } from "lodash";
+import { convertDateToAMPM } from "@utils/date";
 import { decryptData } from "@utils/common";
 import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { useNavigate } from "react-router-dom";
-import ConfirmationDialog from "./confirmationDialog";
-import { convertDateToAMPM } from "@utils/date";
 
 export default function AppointmentPopover({
   selectedEvent,
@@ -188,12 +188,11 @@ export default function AppointmentPopover({
         rescheduledBy: currentUserId,
         appointmentNotes: "Rescheduled",
         event: {
-          startDate: moment(data?.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-          startTime: data?.timeSlot ? convertTime12to24(data?.timeSlot?.split("-")[0]?.trim()) : ""
+          startDate: moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+          startTime: timeSlot ? convertTime12to24(timeSlot?.split("-")[0]?.trim()) : ""
         }
       }
     };
-
     rescheduleEvent(reschedulePayload);
   };
 

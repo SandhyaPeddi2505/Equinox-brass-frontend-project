@@ -492,19 +492,20 @@ module.exports = {
     DAY: "Day"
   },
   PERMISSIONS: {
-    ManageSOAPnotes: 7,
-    ManageClient: 8,
-    ManageRolesAndPermissions: 9,
-    CreateNotes: 10,
-    ManagePractitioner: 11,
-    RescheduleBooking: 12,
-    CancelBooking: 13,
-    ManageUsers: 1,
-    ViewNotes: 2,
-    ManageServices: 3,
-    ManageLocations: 6,
-    ManageBookings: 4,
-    ViewSOAPnotes: 5
+    ManageSOAPnotes: 11,
+    ManageClient: 12,
+    ManageRolesandPermissions: 13,
+    CreateNotes: 15,
+    ManagePractitioner: 16,
+    RescheduleBooking: 9,
+    CancelBooking: 9,
+    ManageUsers: 3,
+    ViewNotes: 6,
+    ManageServices: 7,
+    ManageLocations: 8,
+    ManageBookings: 9,
+    ViewSOAPnotes: 10,
+    ManageSKULocations: 17
   },
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
