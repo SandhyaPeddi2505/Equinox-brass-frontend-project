@@ -45,9 +45,9 @@ function Row(props) {
             <TableCell align="left" sx={ServiceStyles().tableBody}>
               {row.location}
             </TableCell>
-            <TableCell align="left" sx={ServiceStyles().tableBody}>
+            {/* <TableCell align="left" sx={ServiceStyles().tableBody}>
               {row.totalAmount}
-            </TableCell>
+            </TableCell> */}
           </>
         )}
         <TableCell align="left" sx={ServiceStyles().tableBody}>
@@ -182,9 +182,9 @@ export default function ServicePackages({
                 <TableCell align="left" sx={ServiceStyles().tableHead}>
                   {locales[language].LOCATION}
                 </TableCell>
-                <TableCell align="left" sx={ServiceStyles().tableHead}>
+                {/* <TableCell align="left" sx={ServiceStyles().tableHead}>
                   {locales[language].TOTAL_AMOUNT}
-                </TableCell>
+                </TableCell> */}
               </>
             )}
             <TableCell align="left" sx={ServiceStyles().tableHead}>
