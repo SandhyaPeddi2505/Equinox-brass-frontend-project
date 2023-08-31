@@ -134,18 +134,8 @@ export const getWeekdayOccurrences = (momentStartDate, momentEndDate, selectedWe
   return weekdaysOccurrences;
 };
 
-// Helper function to get the week number of the month for a given date
-export const getWeekNumber = (date) => {
-  const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
-  const dayOfWeek = firstDayOfMonth.getDay();
-  const adjustedDate = date.getDate() + dayOfWeek - 1;
-  return Math.floor(adjustedDate / 7) + 1;
-};
-
 // Helper function to get  number of appointments for a given date range and recurring data
 export const getNumberOfAppointments = (recurringData) => {
-  let startDate = new Date(recurringData.start);
-  let endDate = new Date(recurringData.end);
   let momentStartDate = moment(recurringData.start);
   let momentEndDate = moment(recurringData.end);
   let totalAppointments = 0;
@@ -168,28 +158,27 @@ export const getNumberOfAppointments = (recurringData) => {
         if (Number(new Date(momentStartDate).getDate()) === dateOfMonth) {
           totalAppointments++;
         }
-        momentStartDate = momentStartDate.add(1, "month");
+        momentStartDate = momentStartDate.add(1, "days");
       }
     } else if (monthData?.day_of_month) {
       const dayOfWeek = monthData?.day_of_month?.day;
       const weekNumber = monthData?.day_of_month?.week;
       while (momentStartDate.isSameOrBefore(momentEndDate)) {
+        const weekOccurrence = getWeekOccurrence(new Date(momentStartDate));
         if (
           Number(new Date(momentStartDate).getDay()) === Number(dayOfWeek) &&
-          getweekDayOrderFromDate(new Date(momentStartDate)) === Number(weekNumber)
+          (weekOccurrence === Number(weekNumber) ||
+            (weekOccurrence === 4 && !isOccurrencePossibleInDate(weekNumber, dayOfWeek, new Date(momentStartDate))))
         ) {
           totalAppointments++;
         }
-        momentStartDate = momentStartDate.add(1, "month");
+        momentStartDate = momentStartDate.add(1, "days");
       }
     }
   }
-  console.log({ totalAppointments });
-  if (recurringData.recurring_type !== RECURRING_TYPES.DAY && frequency && totalAppointments > 1) {
+  if (recurringData.recurring_type !== RECURRING_TYPES.DAY && Number(frequency) > 1 && totalAppointments > 1) {
     totalAppointments = Math.round(totalAppointments / Number(frequency));
   }
-  console.log({ totalAppointments, frequency });
-
   return totalAppointments;
 };
 export const getAppointmentRecurrenceValue = (values, isActualValues) => {
@@ -209,30 +198,7 @@ export function formDateWithSameMonthAndYear(givenDateValue, date) {
 
   return newDate;
 }
-export function getWeekdayOrderInMonth(inputDate) {
-  const date = new Date(inputDate);
-  let occurrence = 0;
-  let firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
-  while (firstDayOfMonth.getDate() !== date.getDate()) {
-    firstDayOfMonth.setDate(firstDayOfMonth.getDate() + 1);
-  }
-  let currentDate = new Date(firstDayOfMonth);
 
-  while (currentDate.getMonth() === date.getMonth()) {
-    occurrence++;
-    currentDate.setDate(currentDate.getDate() - 7);
-  }
-  return occurrence;
-}
-export function getweekDayOrderFromDate(date) {
-  const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
-  const daysToAdd = date.getDate() - firstDayOfMonth.getDate();
-
-  // Calculate the Monday order based on the days
-  const weekDayOrder = Math.floor(daysToAdd / 7) + 1;
-
-  return weekDayOrder;
-}
 export function getKeyByValue(object, value) {
   for (const key in object) {
     if (object.hasOwnProperty(key) && object[key] === value) {
@@ -241,32 +207,15 @@ export function getKeyByValue(object, value) {
   }
   return null;
 }
-export function getDateFromWeekOrderAndWeekday(inputDate, weekOrder, weekday) {
-  const date = new Date(inputDate);
-  const [year, month] = [date.getFullYear(), date.getMonth()];
-  const firstDayOfMonth = new Date(year, month, 1);
-  const dayOfWeek = (firstDayOfMonth.getDay() + 6) % 7;
-  const daysToAdd = weekday - dayOfWeek + (weekOrder - 1) * 7;
-
-  const targetDate = new Date(year, month, 1 + daysToAdd);
-
-  if (targetDate.getMonth() !== month) {
-    targetDate.setDate(targetDate.getDate() - 7);
-  }
-
-  return targetDate;
-}
 export const getStartDateBasedOnWeekDays = (weekData, inputDate) => {
-  let startDate = inputDate;
+  let startDate = moment(inputDate);
   weekData.sort((a, b) => a - b);
 
   const selectedDay = getDayNameFromDate(startDate);
   let selectedDayId = daysCheckBoxes.find((e) => e.name.toLowerCase() === selectedDay.toLowerCase())?.id;
   while (selectedDayId !== _first(weekData) && !weekData.includes(selectedDayId)) {
-    const currentDate = new Date(startDate);
-    const nextDay = new Date(startDate);
-    nextDay.setDate(currentDate.getDate() + 1);
-    startDate = nextDay;
+    startDate = startDate.add(1, "days");
+
     if (selectedDayId >= 7) {
       selectedDayId = 1;
     } else {
@@ -298,10 +247,10 @@ export const getRecurringTypeData = (recurringData) => {
       recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
       recurrenceType.values = getAppointmentRecurrenceValue([monthData?.day_of_month?.day]);
       //for getting startDate
-      startDate = getDateFromWeekOrderAndWeekday(
-        startDate,
+      startDate = getDateForOccurrenceOfDayInMonth(
         monthData?.day_of_month?.week,
-        monthData?.day_of_month?.day - 1
+        monthData?.day_of_month?.day,
+        startDate
       );
       recurrenceType.weekIndex = [monthData?.day_of_month?.week];
     } else if (monthData?.date_of_month) {
@@ -326,3 +275,47 @@ export const getAppointmentsRemainingCount = (recurringDates, appointmentDate) =
   }
   return count;
 };
+//checking whether given week occurence is possible or not in that month/year
+function isOccurrencePossibleInDate(occurrence, dayOfWeek, inputDate) {
+  const [year, month] = [inputDate.getFullYear(), inputDate.getMonth()];
+
+  const firstDayOfMonth = new Date(year, month, 1);
+  const firstDayOfWeek = firstDayOfMonth.getDay();
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  const daysToAdd = ((dayOfWeek + 7 - firstDayOfWeek) % 7) + (occurrence - 1) * 7;
+  const possibleDate = firstDayOfMonth.getDate() + daysToAdd;
+
+  return possibleDate <= daysInMonth;
+}
+//returning  date based on given week index and day index with provided month/year
+export function getDateForOccurrenceOfDayInMonth(occurrence, weekDayNumber, inputDate) {
+  const dayOfWeek = weekDayNumber === 7 ? 0 : weekDayNumber;
+  const date = new Date(inputDate);
+  const [monthIndex, targetYear] = [date.getMonth(), date.getFullYear()];
+
+  if (occurrence === 5 && !isOccurrencePossibleInDate(occurrence, dayOfWeek, date)) {
+    return getDateForOccurrenceOfDayInMonth(occurrence - 1, weekDayNumber, inputDate);
+  }
+  const firstDayOfMonth = new Date(targetYear, monthIndex, 1);
+  const firstDayOfWeek = (dayOfWeek - firstDayOfMonth.getDay() + 7) % 7;
+
+  const daysInMonth = new Date(targetYear, monthIndex + 1, 0).getDate();
+  const targetDate = new Date(targetYear, monthIndex, firstDayOfWeek + (occurrence - 1) * 7 + 1);
+
+  if (targetDate.getDate() > daysInMonth) {
+    return new Date(targetYear, monthIndex, daysInMonth);
+  }
+
+  return targetDate;
+}
+export function getWeekOccurrence(date, weekOrder) {
+  const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+  const daysIntoMonth = Math.floor((date - firstDayOfMonth) / (24 * 60 * 60 * 1000)) + 1;
+  const weekOccurrence = Math.ceil(daysIntoMonth / 7);
+  if (weekOrder === 5 && weekOccurrence === 4) {
+    return weekOrder;
+  }
+  return weekOccurrence;
+}
