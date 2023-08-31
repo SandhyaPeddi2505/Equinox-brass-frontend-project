@@ -142,8 +142,6 @@ const AddNewServiceDialog = ({
 
   const currentFormValues = watch();
   const onSubmit = (data) => {
-    console.log("✅ data?.eventCode    ", data?.eventCode);
-
     const createdBy = getCachedUser().username;
     const payLoad = {
       eventGroupId: data?.serviceGroupId || 0,
