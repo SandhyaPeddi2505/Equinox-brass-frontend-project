@@ -589,7 +589,8 @@ module.exports = {
     SUCCESS: "success",
     FAILED: "failed",
     FAIL: "fail",
-    ERROR: "error"
+    ERROR: "error",
+    WARNING: "warning"
   },
   RECURRING_TYPES_V2: {
     DAILY: "DAILY",
