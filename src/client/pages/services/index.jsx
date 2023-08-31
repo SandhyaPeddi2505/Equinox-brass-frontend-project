@@ -99,7 +99,7 @@ const Services = (props) => {
 
   useEffect(() => {
     if (selectedService && selectedService?.serviceId) {
-      dispatch(fetchLocationDetails(selectedService?.serviceId));
+      // dispatch(fetchLocationDetails(selectedService?.serviceId));
     }
   }, [selectedService]);
 
@@ -135,7 +135,7 @@ const Services = (props) => {
 
   const handleSelectedService = (e) => {
     if (selectedService.serviceId !== e.serviceId) {
-      dispatch(getServiceDetailsById(e?.serviceId));
+      // dispatch(getServiceDetailsById(e?.serviceId));
       setSelectedService(e);
     }
   };
