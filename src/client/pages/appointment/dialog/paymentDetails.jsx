@@ -149,6 +149,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
             stopInterval(clientUpdateInterval);
             setIsLoading(false);
           }
+          setClientCardsListData(resp?.data?.cardOnFile);
         } else {
           if (resp?.data?.cardOnFile?.length > cardsCount) {
             setShowRefreshButton(false);
