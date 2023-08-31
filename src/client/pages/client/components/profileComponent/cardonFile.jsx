@@ -36,7 +36,6 @@ function CardonFile(props) {
     setCookie(COOKIE.CLIENT_ADD_CARD.SOURCE.KEY, COOKIE.CLIENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
     setCookie(COOKIE.CLIENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
     setCookie(COOKIE.CLIENT_ADD_CARD.REFERRER.KEY, COOKIE.CLIENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
-
     window.open(redirectURL);
     handleReferesh();
   };
@@ -56,7 +55,6 @@ function CardonFile(props) {
   };
 
   const handleReferesh = () => {
-    console.log("Inside Refresh Method");
     timeLapsCount.current = 0;
     setIsLoading(true);
     const intervalId = setInterval(() => {
@@ -71,19 +69,15 @@ function CardonFile(props) {
         setShowRefreshIcon(false);
       }
       if (!getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
-        console.log("When there is no cookie after timeOut");
         setIsLoading(false);
       }
     }, delayTime);
   };
   const checkIsClientUpdated = () => {
     clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
-    console.log("Is Check Updated MEthod Call")
     const clientUpdateInterval = setInterval(() => {
       updateClientCardsList(clientUpdateInterval);
-      console.log(timeLapsCount.current, "timeLapsCount");
       if (timeLapsCount.current === 2) {
-        console.log("After 6 sec ");
         stopInterval(clientUpdateInterval);
         showRetryMessage();
       }
@@ -92,7 +86,6 @@ function CardonFile(props) {
 
   const showRetryMessage = () => {
     clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
-    console.log("At Refresh");
     setIsLoading(false);
     dispatch(
       showSnackBar({
@@ -111,10 +104,8 @@ function CardonFile(props) {
         isAddCardUpdated.current = false;
         setShowRefreshIcon(false);
         checkIsClientUpdated();
-        console.log("Inside Success")
       } else {
         setShowRefreshIcon(false);
-        console.log("At Failure Case");
         setIsLoading(false);
         dispatch(
           showSnackBar({
@@ -138,11 +129,8 @@ function CardonFile(props) {
       .then((resp) => {
         setShowRefreshIcon(false);
         if (resp?.data?.cardOnFile?.length <= cardsCount) {
-          console.log("Inside API call before", timeLapsCount);
           timeLapsCount.current = timeLapsCount.current + 1;
-          console.log("timeLapsCount after", timeLapsCount);
         } else {
-          console.log("The Cards are added..");
           stopInterval(clientUpdateInterval);
           setIsLoading(false);
         }
