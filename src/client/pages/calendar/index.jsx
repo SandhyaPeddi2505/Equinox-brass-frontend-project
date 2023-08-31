@@ -134,8 +134,10 @@ const CalenderView = ({
               }
             }
           });
-          reso = Object.values(resoMap)
+          reso = Object.values(resoMap);
           reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+          setResourceMap(reso);
+          setPractitionerEvents(flatten(tempEvents));
         }
         setIsLoading(false);
       })
