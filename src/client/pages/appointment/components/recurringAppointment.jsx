@@ -48,10 +48,13 @@ import {
   CircularProgress
 } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
-import { daysCheckBoxes, getWeekdayOrderInMonth } from "@utils/recurringAppointment";
+import {
+  daysCheckBoxes,
+  getWeekOccurrence,
+  getRecurringTypeData,
+  renderRecurringText
+} from "@utils/recurringAppointment";
 import { get as _get, isEmpty, first as _first } from "lodash";
-import { getRecurringTypeData } from "@utils/recurringAppointment";
-import { renderRecurringText } from "../../../utils/recurringAppointment";
 
 const RecurringAppointment = ({
   selectedSlots,
@@ -260,7 +263,7 @@ const RecurringAppointment = ({
     };
     const modifiedStartDate = convertDateToUTC(getRecurringTypeData(recurringData).startDate, true);
     setStartDate(new Date(modifiedStartDate));
-    handleStartDateChange(new Date(modifiedStartDate));
+    handleStartDateChange(new Date(modifiedStartDate), true);
   };
 
   const handleRepeatIntervalChange = (event) => {
@@ -557,7 +560,7 @@ const RecurringAppointment = ({
       const index = daysCheckBoxes.findIndex((e) => e.name.toLowerCase() === dateName.toLowerCase());
       SetDayChange(daysCheckBoxes[index]?.id);
 
-      SetWeekChange(getWeekdayOrderInMonth(startDate, index));
+      SetWeekChange(getWeekOccurrence(new Date(moment(startDate)), weekChange));
     }
   };
   const handleRadioChange = (event) => {
@@ -636,8 +639,8 @@ const RecurringAppointment = ({
               />
               <FormControl variant="standard">
                 <Select value={weekChange} onChange={handelWeekChange} disabled={disableOnThe}>
-                  {week &&
-                    week?.map((option) => (
+                  {week?.length > 0 &&
+                    week.map((option) => (
                       <MenuItem key={option.label} value={option.value}>
                         {option.label}
                       </MenuItem>
@@ -646,7 +649,7 @@ const RecurringAppointment = ({
               </FormControl>
               <FormControl variant="standard">
                 <Select value={dayChange} onChange={handelDayChange} disabled={disableOnThe}>
-                  {days &&
+                  {days?.length > 0 &&
                     days?.map((option) => (
                       <MenuItem key={option.label} value={option.value}>
                         {option.label}
@@ -667,8 +670,8 @@ const RecurringAppointment = ({
               <FormControlLabel value={constants.ONDAY} control={<Radio />} label={locales[language].ON} />
               <FormControl>
                 <Select value={monthChange} onChange={handelMonthChange} disabled={disableOnDay}>
-                  {months &&
-                    months?.map((option) => (
+                  {months?.length > 0 &&
+                    months.map((option) => (
                       <MenuItem key={option.label} value={option.value}>
                         {option.label}
                       </MenuItem>
@@ -689,8 +692,8 @@ const RecurringAppointment = ({
 
               <FormControl>
                 <Select value={weekChange} onChange={handelWeekChange} disabled={disableOnThe}>
-                  {week &&
-                    week?.map((option) => (
+                  {week?.length > 0 &&
+                    week.map((option) => (
                       <MenuItem key={option.label} value={option.value}>
                         {option.label}
                       </MenuItem>
@@ -699,8 +702,8 @@ const RecurringAppointment = ({
               </FormControl>
               <FormControl>
                 <Select value={dayChange} onChange={handelDayChange} disabled={disableOnThe}>
-                  {days &&
-                    days?.map((option) => (
+                  {days?.length > 0 &&
+                    days.map((option) => (
                       <MenuItem key={option.label} value={option.value}>
                         {option.label}
                       </MenuItem>
@@ -710,8 +713,8 @@ const RecurringAppointment = ({
 
               <FormControl>
                 <Select value={monthChange} onChange={handelMonthChange} disabled={disableOnThe}>
-                  {months &&
-                    months?.map((option) => (
+                  {months?.length > 0 &&
+                    months.map((option) => (
                       <MenuItem key={option.label} value={option.value}>
                         {option.label}
                       </MenuItem>
@@ -745,7 +748,7 @@ const RecurringAppointment = ({
     );
   };
 
-  const handleStartDateChange = (date) => {
+  const handleStartDateChange = (date, isUpdateNotNeeded) => {
     const handelNextDate = new Date(date);
     handelNextDate?.setDate(date?.getDate() + 1);
     if (!date) {
@@ -765,10 +768,12 @@ const RecurringAppointment = ({
       }
     }
     setStartDate(date);
-    if (repeatInterval === constants.MONTH) {
-      selectRecurringCriteriaByStartDate(date, radioValue);
-    } else {
-      selectRecurringCriteriaByStartDate(date, repeatInterval);
+    if (!isUpdateNotNeeded) {
+      if (repeatInterval === constants.MONTH) {
+        selectRecurringCriteriaByStartDate(date, radioValue);
+      } else {
+        selectRecurringCriteriaByStartDate(date, repeatInterval);
+      }
     }
     setEndDate(handelNextDate);
   };
@@ -786,7 +791,7 @@ const RecurringAppointment = ({
               <DatePicker
                 label={locales[language].START_DATE}
                 value={startDate}
-                onChange={handleStartDateChange}
+                onChange={(e) => handleStartDateChange(e, false)}
                 renderInput={(params) => <TextField {...params} />}
                 minDate={new Date()}
                 maxDate={sixMonthsDates(new Date())}
