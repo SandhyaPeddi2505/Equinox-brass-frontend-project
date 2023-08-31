@@ -261,6 +261,42 @@ export const universalCalendarSlice = createSlice({
       state.getResourcesListV2.success = "";
       state.getResourcesListV2.data = [];
     });
+    builder.addCase(getOtherAppointmentOptions.fulfilled, (state, action) => {
+      state.getOtherAppointmentOptions.loading = false;
+      state.getOtherAppointmentOptions.success = "success";
+      state.getOtherAppointmentOptions.data = [action.payload];
+      state.getOtherAppointmentOptions.error = "";
+    });
+    builder.addCase(getOtherAppointmentOptions.rejected, (state, action) => {
+      state.getOtherAppointmentOptions.loading = false;
+      state.getOtherAppointmentOptions.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.getOtherAppointmentOptions.error = ""; // action.error.message;
+      state.getOtherAppointmentOptions.data = [];
+    });
+    builder.addCase(getOtherAppointmentOptions.pending, (state) => {
+      state.getOtherAppointmentOptions.loading = true;
+      state.getOtherAppointmentOptions.error = "";
+      state.getOtherAppointmentOptions.success = "";
+      state.getOtherAppointmentOptions.data = [];
+    });
+    builder.addCase(getOtherAppointmentCreate.fulfilled, (state, action) => {
+      state.getOtherAppointmentCreate.loading = false;
+      state.getOtherAppointmentCreate.success = "success";
+      state.getOtherAppointmentCreate.data = [action.payload];
+      state.getOtherAppointmentCreate.error = "";
+    });
+    builder.addCase(getOtherAppointmentCreate.rejected, (state, action) => {
+      state.getOtherAppointmentCreate.loading = false;
+      state.getOtherAppointmentCreate.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.getOtherAppointmentCreate.error = ""; // action.error.message;
+      state.getOtherAppointmentCreate.data = [];
+    });
+    builder.addCase(getOtherAppointmentCreate.pending, (state) => {
+      state.getOtherAppointmentCreate.loading = true;
+      state.getOtherAppointmentCreate.error = "";
+      state.getOtherAppointmentCreate.success = "";
+      state.getOtherAppointmentCreate.data = [];
+    });
   }
 });
 
@@ -272,6 +308,12 @@ export const getResourcesList = createAsyncThunk("getResourcesList", (payload) =
 
 export const getOtherAppointmentOptions = createAsyncThunk("getOtherAppointmentOptions", () => {
   return apiCall({ url: UNIVERSAL_CALENDAR.getOtherAppointmentOptions(), method: "GET" }).then((response) => response);
+});
+
+export const getOtherAppointmentCreate = createAsyncThunk("getOtherAppointmentCreate", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.getOtherAppointmentOptions(), method: "POST", data }).then(
+    (response) => response
+  );
 });
 
 export const getResourcesListV2 = createAsyncThunk("getResourcesListV2", (data) => {
