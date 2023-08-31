@@ -142,9 +142,11 @@ const AddNewServiceDialog = ({
 
   const currentFormValues = watch();
   const onSubmit = (data) => {
+    console.log("✅ data?.serviceGroupId     ", data?.serviceGroupId);
+
     const createdBy = getCachedUser().username;
     const payLoad = {
-      eventGroupId: data?.serviceGroupId || 0,
+      eventGroupId: data?.serviceGroupId || selectedGroupId,
       parentServiceId: selectedServiceId || 0,
       name: data?.name || "",
       duration: !subServiceGroupCheckbox ? data?.duration : 0,
