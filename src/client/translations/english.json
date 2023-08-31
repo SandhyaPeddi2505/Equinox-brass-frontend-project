@@ -522,5 +522,6 @@
   "CANCELLATION_SUCCESSFUL": "Appointment Canceled Successfully",
   "APPROVED": "Approved",
   "ADD_CARD_FAILED_MSG": "Your card has been added successfully. If it does not appear, please click on the refresh button",
-  "REFRESH": "Refresh"
+  "REFRESH": "Refresh",
+  "ADD_CARD_SUCCESS_MSG": "Your card has been added successfully."
 }

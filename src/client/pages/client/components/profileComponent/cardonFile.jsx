@@ -148,8 +148,8 @@ function CardonFile(props) {
             dispatch(
               showSnackBar({
                 open: true,
-                message: locales[language].ADD_CARD_FAILED_MSG,
-                type: STATUS_CHECKS.WARNING
+                message: locales[language].ADD_CARD_SUCCESS_MSG,
+                type: STATUS_CHECKS.SUCCESS
               })
             );
           }
