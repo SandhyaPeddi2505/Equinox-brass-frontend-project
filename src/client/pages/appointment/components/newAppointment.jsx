@@ -48,7 +48,8 @@ const NewAppointment = ({
     const paginationData = {
       searchData: word || "*",
       page: 0,
-      pageSize: 0
+      pageSize: 0,
+      isClientSearch: false
     };
     if (word && typeof word === "string") {
       setLoading(true);

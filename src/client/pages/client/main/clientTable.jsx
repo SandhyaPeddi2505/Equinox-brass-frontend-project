@@ -122,7 +122,8 @@ const ClientTable = (props) => {
     const paginationModelData = {
       searchData: searchedValue || "*",
       page: controller.page,
-      pageSize: controller.rowsPerPage
+      pageSize: controller.rowsPerPage,
+      isClientSearch: true
     };
     setClientList([]);
     dispatch(fetchSearchClientList(paginationModelData))
