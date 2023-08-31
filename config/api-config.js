@@ -1,8 +1,8 @@
+import { isEmpty } from "lodash";
 export function getServicePath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT;
 }
-import { isEmpty } from "lodash";
 // Client side API switching:
 // const { location: { origin } } = window;
 // export const isLocalhost = origin.indexOf('localhost') > -1;
@@ -222,6 +222,9 @@ export const STANDARDAVAILABILITY = {
 export const UNIVERSAL_CALENDAR = {
   getResourcesList: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`;
+  },
+  getOtherAppointmentOptions: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/others`;
   },
   getResourcesListV2: (data) => {
     if (!isEmpty(data.endDate)) {
