@@ -7,7 +7,7 @@ import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAvailability } from "@redux/slices/standardAvailability.slice.js";
-import { getDurationBetweenTime, convertTimeToUTC } from "@utils/date";
+import { getDurationBetweenTime } from "@utils/date";
 import moment from "moment";
 
 // Import components
@@ -29,6 +29,8 @@ const UpdateAvailabilityDialog = ({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
+  const navigations = useSelector((state) => state.navigationMenus);
+  const modifiedBy = navigations?.data?.userId;
   const [isLoading, setLoading] = useState(false);
   const [startTime, setStartTime] = useState(slotStartTime);
   const [endTime, setEndTime] = useState(slotEndTime);
@@ -76,15 +78,16 @@ const UpdateAvailabilityDialog = ({
             {
               dayOfWeek: moment(slotDate).format(DATE_CONFIG.DATE_DAY_FORMAT),
               currentSlot: {
-                startTime: convertTimeToUTC(slotStartTime, timezone),
-                endTime: convertTimeToUTC(slotEndTime, timezone)
+                startTime: slotStartTime,
+                endTime: slotEndTime
               },
               updatedSlot: {
-                startTime: convertTimeToUTC(startTime, timezone),
-                endTime: convertTimeToUTC(endTime, timezone)
+                startTime,
+                endTime
               }
             }
-          ]
+          ],
+          modifiedBy
         }
       ]
     };
@@ -160,6 +163,11 @@ const UpdateAvailabilityDialog = ({
                     label={locales[language].START_TIME}
                     variant="outlined"
                     sx={{ width: 180, marginRight: "12px" }}
+                    inputProps={{
+                      ...params.inputProps,
+                      readOnly: true,
+                      tabIndex: -1
+                    }}
                   />
                 )}
               />
@@ -179,6 +187,11 @@ const UpdateAvailabilityDialog = ({
                     label={locales[language].END_TIME}
                     variant="outlined"
                     sx={{ width: 180, marginRight: "12px" }}
+                    inputProps={{
+                      ...params.inputProps,
+                      readOnly: true,
+                      tabIndex: -1
+                    }}
                   />
                 )}
               />

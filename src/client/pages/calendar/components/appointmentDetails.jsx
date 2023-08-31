@@ -1,8 +1,11 @@
-import React, { useEffect, useState, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Box, Button, Grid, Menu, MenuItem, Paper, Tab, Tabs, Typography } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
+import { getCancelReasons, getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
+import { getCapitalizedText, getFullServiceName } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import { PERMISSIONS } from "@config/app-config";
-import { Box, Button, Grid, Paper, Tab, Tabs, Typography, Menu, MenuItem } from "@mui/material";
+import { useLocation, useNavigate } from "react-router-dom";
+
+import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
 import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
 import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
 import Backdrop from "@components/loader";
@@ -11,28 +14,26 @@ import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import Notes from "./tabs/notes";
+import { PERMISSIONS } from "@config/app-config";
 import PaymentDetails from "./paymentDetails";
 import ProfileDetails from "./tabs/profileDetails";
+import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
 import ServiceDetails from "../components/tabs/serviceDetails";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel";
-import dialogUserImg from "@assets/images/user-img.png";
-import { getCachedUser } from "@config/msal-auth";
-import { getCapitalizedText, getFullServiceName } from "@utils/appointment";
-import { getEventDetails, updateCheckIn, getCancelReasons } from "@redux/slices/universalCalendar.slice";
-import { locales } from "@translations";
-import { showSnackBar } from "@redux/slices/global";
-import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
-import SuccessPopUp from "@pages/appointment/dialog/successPopup";
-import { emitter } from "@utils/emitter";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { isEmpty } from "lodash";
-import { styleData } from "@pages/practitioner/practitionerStyles";
-import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
-import { renderMemberStatus } from "@utils/calender";
-import { hasAccess } from "@utils/client";
-import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
+import dialogUserImg from "@assets/images/user-img.png";
+import { emitter } from "@utils/emitter";
+import { getCachedUser } from "@config/msal-auth";
 import { getYearMonthDateFormat } from "@utils/date";
+import { hasAccess } from "@utils/client";
+import { isEmpty } from "lodash";
+import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
+import { locales } from "@translations";
+import { renderMemberStatus } from "@utils/calender";
+import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "@pages/practitioner/practitionerStyles";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -42,6 +43,7 @@ const AppointmentDetails = () => {
   const [customerData, setCusomerData] = useState({});
   const location = useLocation();
   const selectedEvent = location?.state?.selectedEvent;
+  const showMyCalendar = location?.state?.showMyCalendar;
   const [isLoading, setLoading] = useState(false);
   const [isCheckIn, setIsCheckIn] = useState(false);
   const [appointmentCancel, setAppointmentCancel] = useState(false);
@@ -55,7 +57,6 @@ const AppointmentDetails = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
   const navigate = useNavigate();
-
   const open = Boolean(anchorEl);
 
   const handleClick = (event) => {
@@ -88,8 +89,8 @@ const AppointmentDetails = () => {
   const fetchEventDetails = () => {
     setLoading(true);
     const params = {
-      appointmentId: selectedEvent?.id,
-      clientId: selectedEvent?.customerId
+      appointmentId: selectedEvent?.eventInstanceId,
+      clientId: selectedEvent?.clientId
     };
     dispatch(getEventDetails(params))
       .unwrap()
@@ -141,9 +142,9 @@ const AppointmentDetails = () => {
   const handleCheckIn = () => {
     const body = {
       params: {
-        isCheckIn: !customerData?.isCheckIn,
-        clientId: selectedEvent?.customerId,
-        appointmentId: selectedEvent?.id,
+        isCheckIn: !customerData?.isCheckedIn,
+        clientId: selectedEvent?.clientId,
+        appointmentId: selectedEvent?.eventInstanceId,
         updatedBy: getCachedUser().username?.toLowerCase()
       },
       body: {}
@@ -170,8 +171,8 @@ const AppointmentDetails = () => {
     setIsOpenAppointmentDialog(false);
   };
   const handleBackButton = () => {
-    const selectedDate = getYearMonthDateFormat(selectedEvent?.date);
-    navigate(APPOINTMENT_PATH, { state: { selectedDate } });
+    const selectedDate = getYearMonthDateFormat(selectedEvent?.start);
+    navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar } });
   };
 
   // RESETTING UP HEADER BUTTON
@@ -222,8 +223,9 @@ const AppointmentDetails = () => {
       )}
       <AppointmentSuccessDialog
         open={appointmentSuccess}
-        appointmentDate={selectedEvent?.date}
+        appointmentDate={selectedEvent?.start}
         onClose={() => setAppointmentSuccess(false)}
+        showMyCalendar={showMyCalendar}
       />
       <Grid container spacing={4}>
         <Grid item lg={8} md={8}>

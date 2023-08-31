@@ -1,28 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { Box, Button, Grid, Typography } from "@mui/material";
-import { breakTimingsIntoSlots, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
-import { getDayNameFromDate, isDateInRange, getYearMonthDateFormat } from "@utils/date";
+import { sortTimeSlots } from "@utils/breakTimingsIntoSlots";
 import { getUniqueObjects, getName, renderSlot } from "@utils/appointment";
 import AppointmentStyles from "../../AppointmentStyleConstants";
-import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
 import { APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import RescheduleStyles from "./RescheduleStyles";
+import { isTimeGreaterThanOrEqual } from "@utils/breakTimingsIntoSlots";
 
-function Availabilities({
-  availabilities,
-  appointmentDate,
-  serviceDetails,
-  appointmentSlot,
-  setSelectedTimeSlot,
-  selectedTimeSlot,
-  selectedPractitioner
-}) {
+function Availabilities({ availabilities, appointmentDate, appointmentSlot, setSelectedTimeSlot, selectedTimeSlot }) {
   const [uniqueTimeSlots, setUniqueTimeSlots] = useState(null);
-  const totalDuration = serviceDetails?.totalDuration;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -44,32 +34,16 @@ function Availabilities({
     ];
     data.forEach((element) => {
       if (element?.values?.length) {
-        element.values.forEach((item) => {
-          item.avalabilities.forEach((availabilityData) => {
-            sortTimeSlots(availabilityData.timeSlots).forEach((eachSlot) => {
-              const selectedDay = getDayNameFromDate(appointmentDate).toUpperCase();
-              const startDate = getYearMonthDateFormat(availabilityData.activeFromDate);
-              const endDate = getYearMonthDateFormat(availabilityData.activeEndDate);
-              const currentDate = getYearMonthDateFormat(appointmentDate);
-              if (
-                eachSlot.startTime &&
-                eachSlot.endTime &&
-                (availabilityData.isCustom
-                  ? isDateInRange(currentDate, startDate, endDate)
-                  : selectedDay === availabilityData?.dayOfWeek)
-              ) {
-                const timeSpans = breakTimingsIntoSlots(eachSlot, totalDuration, [], item.employeeId);
-                if (timeSpans?.length) {
-                  timeSpans.forEach((eachItem) => {
-                    element.newSlotsList.push({
-                      ...eachItem,
-                      employeeName: getName(item),
-                      employeeId: item.employeeId
-                    });
-                  });
-                }
-              }
-            });
+        element.values.forEach((availabilityData) => {
+          sortTimeSlots(availabilityData.timeSlots).forEach((eachSlot) => {
+            if (isTimeGreaterThanOrEqual(appointmentDate, eachSlot?.startTime)) {
+              element.newSlotsList.push({
+                ...eachSlot,
+                serviceId: availabilities.serviceId,
+                employeeName: getName(availabilityData),
+                employeeId: availabilityData.employeeId
+              });
+            }
           });
         });
       }

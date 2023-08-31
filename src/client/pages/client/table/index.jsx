@@ -39,18 +39,18 @@ function Row(props) {
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.location}
         </TableCell>
-        <TableCell align="left" sx={ClientStyles().tableBody}>
+        {/* <TableCell align="left" sx={ClientStyles().tableBody}>
           {getCurrencyByCountryCode(row?.countryCode)}
           {row.totalAmount}
-        </TableCell>
+        </TableCell> */}
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.quantity}
         </TableCell>
-        <TableCell>
+        {/* <TableCell>
           <IconButton aria-label="expand row" size="small" onClick={() => setOpen(!open)}>
             {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
           </IconButton>
-        </TableCell>
+        </TableCell> */}
       </TableRow>
       <TableRow>
         <TableCell style={{ padding: 0 }} colSpan={7}>

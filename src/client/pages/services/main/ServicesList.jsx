@@ -93,7 +93,7 @@ function ServicesList({
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
-                      <Search />
+                      <Search sx={{ fontSize: "18px" }} />
                     </InputAdornment>
                   )
                 }}
@@ -127,7 +127,7 @@ function ServicesList({
                           )
                     }
                   >
-                    {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
+                    {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.displayName}
                   </ListItemButton>
                 </ListItem>
               ) : (

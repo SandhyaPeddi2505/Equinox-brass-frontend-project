@@ -114,29 +114,28 @@ export const renderRecurringText = (selections, recurringType, recurringFrequenc
       }
       return (
         <>
-          {recurringFrequency > 1 ? `${recurringFrequency} ${locales[language].WEEKSON}` : ""}
+          {recurringFrequency > 1 ? `${recurringFrequency} ${locales[language].WEEKSON} ` : ""}
           {dayString}
         </>
       );
   }
 };
-export const getWeekdayOccurrences = (startDate, endDate, selectedWeekdays) => {
+export const getWeekdayOccurrences = (momentStartDate, momentEndDate, selectedWeekdays) => {
   const weekdaysOccurrences = [0, 0, 0, 0, 0, 0, 0];
-  let currentDate = new Date(startDate);
 
-  while (currentDate <= endDate) {
-    const weekday = currentDate.getDay();
+  while (momentStartDate.isSameOrBefore(momentEndDate)) {
+    const weekday = new Date(momentStartDate).getDay();
     if (selectedWeekdays.includes(weekday)) {
       weekdaysOccurrences[weekday]++;
     }
-    currentDate = new Date(currentDate.setDate(currentDate.getDate() + 1));
+    momentStartDate = momentStartDate.add(1, "days");
   }
 
   return weekdaysOccurrences;
 };
 
 // Helper function to get the week number of the month for a given date
-const getWeekNumber = (date) => {
+export const getWeekNumber = (date) => {
   const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
   const dayOfWeek = firstDayOfMonth.getDay();
   const adjustedDate = date.getDate() + dayOfWeek - 1;
@@ -147,40 +146,49 @@ const getWeekNumber = (date) => {
 export const getNumberOfAppointments = (recurringData) => {
   let startDate = new Date(recurringData.start);
   let endDate = new Date(recurringData.end);
+  let momentStartDate = moment(recurringData.start);
+  let momentEndDate = moment(recurringData.end);
   let totalAppointments = 0;
   const frequency = recurringData.recurring_frequency;
   if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
     const selectedWeekdays = recurringData?.recurring_type_selections?.week;
-    const occurrences = getWeekdayOccurrences(startDate, endDate, selectedWeekdays);
+    const occurrences = getWeekdayOccurrences(momentStartDate, momentEndDate, selectedWeekdays);
     totalAppointments = occurrences.reduce((acc, count) => acc + count, 0);
   } else if (recurringData.recurring_type === RECURRING_TYPES.DAY) {
     const daysInterval = Number(recurringData?.recurring_type_selections?.day);
-    while (startDate <= endDate) {
+    while (momentStartDate.isSameOrBefore(momentEndDate)) {
       totalAppointments++;
-      startDate = new Date(startDate.setDate(startDate.getDate() + daysInterval));
+      momentStartDate = momentStartDate.add(daysInterval, "days");
     }
   } else if (recurringData.recurring_type === RECURRING_TYPES.MONTH) {
-    if (recurringData?.recurring_type_selections?.date_of_month) {
-      while (startDate <= endDate) {
-        if (startDate.getDate() === dayOfMonth) {
+    const monthData = recurringData?.recurring_type_selections?.month;
+    if (monthData?.date_of_month) {
+      const dateOfMonth = Number(monthData?.date_of_month);
+      while (momentStartDate.isSameOrBefore(momentEndDate)) {
+        if (Number(new Date(momentStartDate).getDate()) === dateOfMonth) {
           totalAppointments++;
         }
-        startDate = new Date(startDate.setMonth(startDate.getMonth() + 1));
+        momentStartDate = momentStartDate.add(1, "month");
       }
-    } else {
-      const dayOfWeek = recurringData?.recurring_type_selections?.day_of_month?.day;
-      const weekNumber = recurringData?.recurring_type_selections?.day_of_month?.week;
-      while (startDate <= endDate) {
-        if (startDate.getDay() === dayOfWeek && getWeekNumber(startDate) === weekNumber) {
+    } else if (monthData?.day_of_month) {
+      const dayOfWeek = monthData?.day_of_month?.day;
+      const weekNumber = monthData?.day_of_month?.week;
+      while (momentStartDate.isSameOrBefore(momentEndDate)) {
+        if (
+          Number(new Date(momentStartDate).getDay()) === Number(dayOfWeek) &&
+          getweekDayOrderFromDate(new Date(momentStartDate)) === Number(weekNumber)
+        ) {
           totalAppointments++;
         }
-        startDate = new Date(startDate.setMonth(startDate.getMonth() + 1));
+        momentStartDate = momentStartDate.add(1, "month");
       }
     }
   }
-  if (frequency && totalAppointments > 1) {
-    totalAppointments = Math.floor(totalAppointments / frequency);
+  console.log({ totalAppointments });
+  if (recurringData.recurring_type !== RECURRING_TYPES.DAY && frequency && totalAppointments > 1) {
+    totalAppointments = Math.round(totalAppointments / Number(frequency));
   }
+  console.log({ totalAppointments, frequency });
 
   return totalAppointments;
 };
@@ -215,6 +223,23 @@ export function getWeekdayOrderInMonth(inputDate) {
     currentDate.setDate(currentDate.getDate() - 7);
   }
   return occurrence;
+}
+export function getweekDayOrderFromDate(date) {
+  const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+  const daysToAdd = date.getDate() - firstDayOfMonth.getDate();
+
+  // Calculate the Monday order based on the days
+  const weekDayOrder = Math.floor(daysToAdd / 7) + 1;
+
+  return weekDayOrder;
+}
+export function getKeyByValue(object, value) {
+  for (const key in object) {
+    if (object.hasOwnProperty(key) && object[key] === value) {
+      return key;
+    }
+  }
+  return null;
 }
 export function getDateFromWeekOrderAndWeekday(inputDate, weekOrder, weekday) {
   const date = new Date(inputDate);
@@ -272,14 +297,13 @@ export const getRecurringTypeData = (recurringData) => {
     if (monthData?.day_of_month) {
       recurrenceType.type = RECURRING_TYPES_V2.DAY_OF_MONTH;
       recurrenceType.values = getAppointmentRecurrenceValue([monthData?.day_of_month?.day]);
-      recurrenceType.weekIndex = [monthData?.day_of_month?.week];
-
       //for getting startDate
       startDate = getDateFromWeekOrderAndWeekday(
         startDate,
         monthData?.day_of_month?.week,
         monthData?.day_of_month?.day - 1
       );
+      recurrenceType.weekIndex = [monthData?.day_of_month?.week];
     } else if (monthData?.date_of_month) {
       recurrenceType.type = RECURRING_TYPES_V2.DATE_OF_MONTH;
       recurrenceType.values = [monthData?.date_of_month];

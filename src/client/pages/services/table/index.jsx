@@ -1,3 +1,4 @@
+import "../index.scss";
 import { Box, Checkbox, Chip, FilledInput, FormControlLabel, IconButton, TextField, Typography } from "@mui/material";
 import { DATE_CONFIG, REGEX, TaxGroup, locationDefault } from "@config/app-config";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
@@ -23,7 +24,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { useTheme } from "@mui/material/styles";
 import { hasAccess } from "@utils/client";
 import { PERMISSIONS } from "@config/app-config";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { decryptBase64ToJSONArray, getCurrencyByCountryCode } from "@utils/common.js";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -386,7 +387,7 @@ const LocationGridTable = (props) => {
                     </Box>
                   ) : (
                     <Typography sx={ServiceStyles().priceStyleTypography}>
-                      <AttachMoneyIcon sx={ServiceStyles().priceStyleTypographyDoller} />
+                      {getCurrencyByCountryCode(params?.row?.countryCode)}
                       {params.row.basePrice}
                     </Typography>
                   )}
@@ -423,7 +424,7 @@ const LocationGridTable = (props) => {
       : [
           {
             field: "locationName",
-            headerName: locales[language].LOCATION_DEFAULT,
+            renderHeader: () => <Box sx={ServiceStyles().locationDefaultHeader}>{locales[language].LOCATION}</Box>,
             headerAlign: "left",
             minWidth: 150,
             flex: 1,
@@ -437,7 +438,7 @@ const LocationGridTable = (props) => {
             flex: 1,
             align: "left",
             renderHeader: () => (
-              <Box>
+              <Box sx={ServiceStyles().locationDefaultHeader}>
                 {isDefault ? <Checkbox checked={isChecked} onChange={onSelectAllHandler} /> : ""}
                 {locales[language].AVAILABILITY}
               </Box>
@@ -493,7 +494,8 @@ const LocationGridTable = (props) => {
           },
           {
             field: "taxGroupId",
-            headerName: locales[language].TAX_GROUP,
+            renderHeader: () => <Box sx={ServiceStyles().locationDefaultHeader}>{locales[language].TAX_GROUP}</Box>,
+
             width: 150,
 
             renderCell: (params) => {
@@ -530,7 +532,8 @@ const LocationGridTable = (props) => {
           },
           {
             field: "basePrice",
-            headerName: locales[language].PRICE,
+            renderHeader: () => <Box sx={ServiceStyles().locationDefaultHeader}>{locales[language].PRICE}</Box>,
+
             width: 100,
 
             renderCell: (params) => {
@@ -549,7 +552,7 @@ const LocationGridTable = (props) => {
                     </>
                   ) : (
                     <Box>
-                      <AttachMoneyIcon size="inherit" sx={{ fontSize: "inherit" }}></AttachMoneyIcon>
+                      {getCurrencyByCountryCode(params.row.countryCode)}
                       {params.row.basePrice}
                     </Box>
                   )}

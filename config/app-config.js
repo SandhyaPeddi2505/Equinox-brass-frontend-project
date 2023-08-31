@@ -246,7 +246,8 @@ module.exports = {
   },
   Permission: {
     ViewSOAPnotes: "ViewSOAPNotes",
-    ManageSOAPnotes: "ManageSOAPNotes"
+    ManageSOAPnotes: "ManageSOAPNotes",
+    ViewNotes: "ViewNotes"
   },
   bookingReportConstants: {
     all: "All",
@@ -529,12 +530,66 @@ module.exports = {
     SEC: "sec"
   },
   CALCULATION_UNITS: {
-    PERCENT: "%"
+    PERCENT: "%",
+    DOLLAR: "$"
   },
+
   COUNTRY_CODES: {
     UK: "GBP",
     IN: "INR",
-    US: "USD"
+    US: "USD",
+    CA: "CAD"
+  },
+  COUNTRY_NAMES: {
+    US: "US"
+  },
+  COOKIE: {
+    PAYMENT_ADD_CARD: {
+      CONFIRM_MSG: {
+        KEY: "AddCardConfirmMessage",
+        VALUE: ""
+      },
+      SOURCE: {
+        KEY: "source",
+        VALUE: "spaApp"
+      },
+      PRODUCT_TOKEN: {
+        KEY: "productToken",
+        VALUE: ""
+      },
+      REFERRER: {
+        KEY: "referrer",
+        VALUE: "/appointment"
+      }
+    },
+    CLIENT_ADD_CARD: {
+      CONFIRM_MSG: {
+        KEY: "AddCardConfirmMessage",
+        VALUE: ""
+      },
+      SOURCE: {
+        KEY: "source",
+        VALUE: "spaApp"
+      },
+      PRODUCT_TOKEN: {
+        KEY: "productToken",
+        VALUE: ""
+      },
+      REFERRER: {
+        KEY: "referrer",
+        VALUE: "/client/details/"
+      }
+    }
+  },
+  DELAY: {
+    PAYMENT_ADD_CARD: 3 * 60 * 1000,
+    CLIENT_ADD_CARD: 3 * 60 * 1000
+  },
+  STATUS_CHECKS: {
+    SUCCESS: "success",
+    FAILED: "failed",
+    FAIL: "fail",
+    ERROR: "error"
   },
   RECURRING_TYPES_V2: {
     DAILY: "DAILY",
@@ -551,5 +606,12 @@ module.exports = {
   //sunday as 1
   RECURRENT_WEEK_VALUES: { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 1 },
   //monday as 1
-  ACTUAL_WEEK_VALUES: { 1: 7, 2: 3, 3: 2, 4: 3, 5: 6, 6: 5, 7: 1 }
+  ACTUAL_WEEK_VALUES: { 1: 7, 2: 3, 3: 2, 4: 3, 5: 6, 6: 5, 7: 1 },
+  PREFERENCES: {
+    PRACTITIONER: "PRACTITIONER",
+    GENDER: "GENDER",
+    male: "Male",
+    female: "Female",
+    non_binary: "Non Binary"
+  }
 };

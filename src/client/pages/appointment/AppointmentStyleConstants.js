@@ -423,7 +423,8 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     textAlign: "center",
-    color: (theme) => theme.palette.secondary.grey
+    cursor: "pointer",
+    color: "#84858F"
   };
   const notesSummaryPaper = {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
@@ -440,7 +441,6 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.header.groupText
   };
   const notesDescription = {
-    fontFamily: "Poppins",
     color: (theme) => theme.palette.secondary.grey,
     width: "100%",
     border: "none",
@@ -620,7 +620,6 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     fontStyle: "italic",
     color: "#84858F",
-    fontFamily: "Poppins",
     fontWeight: "400",
     marginTop: "28px"
   };

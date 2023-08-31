@@ -149,6 +149,7 @@
   "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé.",
   "STEPPER_SUBMIT_TEXT_USER": "Save Changes",
   "ADDONS": "Ajouts",
+   "CLEANUP_TIME_INFO": "Temps-de nettoyage",
   "ADDONSERVICE": "Ajouter un service",
   "ADD": "Add",
   "ONS": "Ons",
@@ -172,6 +173,7 @@
   "GRATUITY": "Pourboire",
   "TAX": "Impôt",
   "GRAND_TOTAL": "Total",
+  "RECURRING_APPOINTMENT_NOTE": "Payment will be carried out separately for each recurring event by end of the event.",
   "ADD_NEW_ROLE_SUCCESS_MESSAGE": "Rôle enregistré avec succès!",
   "MEMBERSHIP_AGREEMENT": "Accord d'adhésion",
   "CHECKIN": "enregistrement",
@@ -338,7 +340,7 @@
   "AVAILABLE_TIME_SLOTS_FOR": "Plages horaires disponibles pour",
   "YOUR": "votre",
   "SELECTED_PRACTITIONERS": "Praticienne sélectionnée",
-  "NEED_OTHER_PRACTITIONERS": "Besoin d’autres créneaux horaires ? Des pratiquants en jachère sont disponibles!",
+  "NEED_OTHER_PRACTITIONERS": "Besoin d'autres plages horaires ? Les praticiens suivants sont disponibles!",
   "AGE_VALIDATION": "L'âge minimum requis est de 18 ans",
   "ADD_NEW_CUSTOMER": "Ajouter un nouveau client",
   "NO_LOCATION": "Aucun emplacement disponible",
@@ -385,6 +387,7 @@
   "RECURRING_CHARGE": "Frais récurrents",
   "RECURRING_EVENT_DETAILS": "Détails de l'événement récurrent",
   "OCCURS_EVERY": "Se produit tous les",
+  "TOTAL_APPOINTMENTS": "Total number of appointments",
   "MARK_AS_PAID": "Marquer comme payé",
   "ORDER_ID": "numéro de commande",
   "PAID_CONFIRM_TEXT": "La totalité du paiement a été collectée dans MoSo ?",
@@ -487,5 +490,8 @@
   "WEEK": "Semaine",
   "FUTURE_SESSION": "Toutes les sessions futures",
   "THIS_SESSION": "Cette session",
-  "CANCELLATION_SUCCESSFUL": "Rendez-vous annulé avec succès"
+  "CANCELLATION_SUCCESSFUL": "Rendez-vous annulé avec succès",
+  "APPROVED": "Approuvée",
+  "ADD_CARD_FAILED_MSG": "Un problème s'est produit lors de la mise à jour de la liste des cartes. Veuillez essayer d'actualiser la page."
+
 }

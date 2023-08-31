@@ -12,7 +12,8 @@ const initialState = {
   recurringError: {},
   recurringCheckState: { state: "", data: false },
   recurringPayloadCheck: { state: "", data: {} },
-  multiRecurringPayload: { state: "", data: [] }
+  multiRecurringPayload: { state: "", data: [] },
+  multiRecurringWithStatusPayload: { state: "", data: [] }
 };
 
 export const appointmentSlice = createSlice({
@@ -49,7 +50,32 @@ export const appointmentSlice = createSlice({
       state.multiRecurringPayload.data = state.multiRecurringPayload.data.filter(
         (item) => item.serviceId !== serviceIdToRemove
       );
-    }
+    },
+    setMultiRecurringStatusPayload: (state, action) => {
+      const payload = action?.payload;
+      const existingDataIndex = state.multiRecurringWithStatusPayload.data.findIndex(
+        (item) => item.serviceId === payload?.data.serviceId
+      );
+      state.multiRecurringWithStatusPayload.state = payload?.state;
+
+      if (existingDataIndex !== -1) {
+        state.multiRecurringWithStatusPayload.data[existingDataIndex] = payload?.data;
+      } else {
+        state.multiRecurringWithStatusPayload.data.push(payload?.data);
+      }
+    },
+    popMultiRecurringStatusPayload: (state, action) => {
+      const serviceIdToRemove = action.payload;
+      state.multiRecurringWithStatusPayload.data = state.multiRecurringWithStatusPayload.data.filter(
+        (item) => item.serviceId !== serviceIdToRemove
+      );
+    },
+    resetMultiRecurringstatusPayload: (state) => {
+      return {
+        ...state,
+        multiRecurringWithStatusPayload: { state: "", data: [] },
+      };
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(getPractitionersAvailabilities.pending, (state) => {
@@ -140,7 +166,51 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(zeroDollarTransaction.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(zeroDollarTransaction.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(zeroDollarTransaction.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
+    builder.addCase(getAddCardToken.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(getAddCardToken.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getAddCardToken.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
   }
+});
+
+export const zeroDollarTransaction = createAsyncThunk("zeroDollarTransaction", (data) => {
+  return apiCall({ url: APPOINTMENTS.zeroDollarTransaction(), method: "POST", data }).then((response) => response);
+});
+
+export const getAddCardToken = createAsyncThunk("getAddCardToken", (data) => {
+  return apiCall({ url: APPOINTMENTS.getAddCardToken(), method: "POST", data }).then((response) => response);
 });
 
 export const getPractitionersAvailabilities = createAsyncThunk("practitionerTimeslotDetails", (data) => {
@@ -178,11 +248,15 @@ export const fetchServicesByLocationIdAndTrainer = createAsyncThunk("fetchAddons
   }).then((response) => response);
 });
 
+
 export const {
   setEventRecurringState,
   settRecurringPayload,
   setMultiRecurringPayload,
   resetMultiRecurringPayload,
-  popMultiRecurringPayload
+  popMultiRecurringPayload,
+  popMultiRecurringStatusPayload,
+  setMultiRecurringStatusPayload,
+  resetMultiRecurringstatusPayload
 } = appointmentSlice.actions;
 export default appointmentSlice.reducer;

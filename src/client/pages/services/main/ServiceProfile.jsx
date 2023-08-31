@@ -13,6 +13,7 @@ import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { SERVICE_TYPES } from "@config/app-config";
 import { experimentalStyled as styled } from "@mui/material/styles";
+import { getCurrencyByLocationId } from "@utils/common.js";
 
 const ServiceProfile = ({
   Profile,
@@ -48,6 +49,7 @@ const ServiceProfile = ({
   const [selectedPricingByLoc, setSelectedPricingByLoc] = useState();
   const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
+  const selectedLocationId = localStorage.getItem("selectedSpaLocation");
   useEffect(() => {
     if (selectedGroupId) {
       setGroupId(selectedGroupId);
@@ -254,7 +256,7 @@ const ServiceProfile = ({
     });
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
+    <Box sx={{ flexGrow: 1, marginTop: "15px" }}>
       <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
         {EditModeAttr.state ? (
           <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
@@ -263,7 +265,7 @@ const ServiceProfile = ({
                 <TextFieldInput
                   isRequired
                   id="name"
-                  label={locales[language].NAME}
+                  label={locales[language].SERVICE_NAME}
                   variant="outlined"
                   fullWidth
                   sx={{ mb: 2 }}
@@ -383,7 +385,7 @@ const ServiceProfile = ({
                     <TextFieldInput
                       isRequired
                       id="cleanupTime"
-                      label={locales[language].CLEANUP_TIME}
+                      label={locales[language].CLEANUP_TIME_INFO}
                       variant="outlined"
                       fullWidth
                       sx={{ mb: 2 }}
@@ -427,7 +429,9 @@ const ServiceProfile = ({
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].BASE_PRICE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
-                    {Profile?.basePrice ? "$".concat(Profile?.basePrice) : "NA"}
+                    {Profile?.basePrice
+                      ? `${getCurrencyByLocationId(selectedLocationId)}`.concat(Profile?.basePrice)
+                      : "NA"}
                   </Typography>
                 </Item>
               </Grid>
@@ -471,7 +475,7 @@ const ServiceProfile = ({
               </Grid>
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
-                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME}</Typography>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME_INFO}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.cleanupTime || "NA"}</Typography>
                 </Item>
               </Grid>

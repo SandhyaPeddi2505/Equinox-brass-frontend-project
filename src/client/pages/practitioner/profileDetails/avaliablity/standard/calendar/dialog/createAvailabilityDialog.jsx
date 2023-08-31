@@ -20,7 +20,6 @@ import moment from "moment";
 import find from "lodash.find";
 import map from "lodash.map";
 import filter from "lodash.filter";
-import { convertTimeToUTC } from "@utils/date";
 // Import components
 const DialogPopup = lazy(() => import("@components/dialog"));
 
@@ -28,6 +27,8 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const [isLoading, setLoading] = useState(false);
   const [inputList, setInputList] = useState([{ startTime: "", endTime: "", endTimeGreater: false, helperText: "" }]);
   const daysCheckBoxes = [
@@ -142,8 +143,8 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
     }
     const timeSlots = map(inputList, (timeSlot) => {
       return {
-        startTime: convertTimeToUTC(timeSlot.startTime, timezone),
-        endTime: convertTimeToUTC(timeSlot.endTime, timezone)
+        startTime: timeSlot.startTime,
+        endTime: timeSlot.endTime
       };
     });
     let avalabilities = map(daysCheckBoxesData, (daysData) => {
@@ -164,7 +165,8 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
           id: employeeId,
           employeeId,
           locationId,
-          avalabilities
+          avalabilities,
+          createdBy
         }
       ]
     };
@@ -360,6 +362,11 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
                         label={locales[language].START_TIME}
                         variant="outlined"
                         sx={{ width: 180, marginRight: "12px" }}
+                        inputProps={{
+                          ...params.inputProps,
+                          readOnly: true,
+                          tabIndex: -1
+                        }}
                       />
                     )}
                   />
@@ -380,6 +387,11 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
                         label={locales[language].END_TIME}
                         variant="outlined"
                         sx={{ width: 180, marginRight: "12px" }}
+                        inputProps={{
+                          ...params.inputProps,
+                          readOnly: true,
+                          tabIndex: -1
+                        }}
                       />
                     )}
                   />

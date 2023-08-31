@@ -6,7 +6,7 @@ import AddNewServiceForm from "@pages/services/main/AddNewServiceForm";
 import AddNewServiceSummary from "@pages/services/main/AddNewServiceSummary";
 import GroupwiseCheckbox from "./serviceListCheckBox/groupwiseCheckbox";
 import CloseIcon from "@mui/icons-material/Close";
-import { SERVICE_TYPES } from "@config/app-config";
+import { SERVICE_TYPES, serviceConstant } from "@config/app-config";
 import ServiceStyles from "../ServicesStyleConstants";
 import Stepper from "@components/stepper";
 import { find as _find } from "lodash";
@@ -261,7 +261,7 @@ const AddNewServiceDialog = ({
 
   const step_1 = {
     stepCount: 1,
-    caption: locales[language].ADD.concat("-", locales[language].ONS),
+    caption: locales[language].ADDONS,
     renderComponent: (
       <>
         <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>

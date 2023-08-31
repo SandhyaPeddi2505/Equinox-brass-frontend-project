@@ -2,7 +2,7 @@ export function getServicePath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT;
 }
-
+import {isEmpty} from "lodash";
 // Client side API switching:
 // const { location: { origin } } = window;
 // export const isLocalhost = origin.indexOf('localhost') > -1;
@@ -24,6 +24,19 @@ export function getApiBaseEndPoint() {
   return process.env.API_BASE_ENDPOINT;
 }
 
+export function getEquinoxEndPoint() {
+  // #TODO: Handle ENV switching (QA, STAG, PROD)
+  // if (isQA) {
+  //   return process.env.API_BASE_ENDPOINT;
+  // } else if (isStag) {
+  //   return process.env.API_STAG_BASE_ENDPOINT;
+  // } else if (isProd) {
+  //   return process.env.API_PROD_BASE_ENDPOINT;
+  // } else {
+  //   return process.env.API_BASE_ENDPOINT;
+  // }
+  return process.env.EQUINOX_API_HOST;
+}
 export function getServiceLocalTestPath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT_LOCAL_TEST;
@@ -54,6 +67,7 @@ const LOCATION_TAX_URI = `${getLocationTax()}`;
 const LOCATION_DETAILS_URI = `${getLocationDetails()}`;
 const BASE_URL_LOCATION = `${getLocationEndPoint()}`;
 const API_BASE_ENDPOINT = `${getApiBaseEndPoint()}`;
+const EQUINOX_API_HOST_ENDPOINT = `${getEquinoxEndPoint()}`;
 
 // FOR GETITNG THE LOGGED IN USER PERMISSIONS
 export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
@@ -120,7 +134,8 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
+      payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -207,6 +222,15 @@ export const STANDARDAVAILABILITY = {
 export const UNIVERSAL_CALENDAR = {
   getResourcesList: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`;
+  },
+  getResourcesListV2: (data) => {
+    if (!isEmpty(data.endDate)) {
+      return `${API_BASE_ENDPOINT}event-manager-service/events/event/employee/${data.date}/${data.locationId}?employeeId=${data?.employeeId}&endTimeLocal=${data?.endDate}`;
+    } else if (!isEmpty(data?.employeeId)) {
+      return `${API_BASE_ENDPOINT}event-manager-service/events/event/employee/${data.date}/${data.locationId}?employeeId=${data?.employeeId}`;
+    } else {
+      return `${API_BASE_ENDPOINT}event-manager-service/events/event/employee/${data.date}/${data.locationId}`;
+    }
   },
   getAvailableSlots: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/timeslotdetails/${data}`;
@@ -406,7 +430,7 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_history/${data}`;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_history/${data.clientId}?isFromAppointmentLine=${data.flag}`;
   },
   purchaseHistoryList: (data) => {
     return `${API_BASE_ENDPOINT}client-manager-service/client-service/purchase_history/${data}`;
@@ -454,7 +478,7 @@ export const NOTES = {
 export const NAVIGATIONS = {
   getNavigations: (id) => {
     const baseUrl = `${API_BASE_ENDPOINT}user-access-service/v1/users-navigation/${id?.mail}`;
-    const locationQuery = id?.selectedSpaLocation ? `?locationId=${id.selectedSpaLocation}` : '';
+    const locationQuery = id?.selectedSpaLocation ? `?locationId=${id.selectedSpaLocation}` : "";
     return `${baseUrl}${locationQuery}`;
   },
   getUserDetails: () => {
@@ -464,10 +488,17 @@ export const NAVIGATIONS = {
 
 export const APPOINTMENTS = {
   getPractitionerTImeslots: () => {
-    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/practitioner/timeslotdetails`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/practitioner/timeslots`;
+    // return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/practitioner/timeslotdetails`;
   },
   createAppointment: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events`;
+  },
+  zeroDollarTransaction: () => {
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/zero-dollar-transaction`;
+  },
+  getAddCardToken: () => {
+    return `${EQUINOX_API_HOST_ENDPOINT}/v6/acq/payment/token`;
   },
   // createAppointment: () => {
   //   return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
@@ -476,7 +507,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-service/event-type/Add-on?locationId=${locationId}`;
   },
   fetchCheckAvailiblityServices: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/checkAvailability`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events`;
   },
   fetchServicesByLocation: (locationId) => {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;

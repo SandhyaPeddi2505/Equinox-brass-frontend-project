@@ -1,6 +1,6 @@
 import "../index.scss";
 
-import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH } from "@config/app-config";
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH,STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
 import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
@@ -58,6 +58,7 @@ const NewAppointmentDialog = ({
   const [hookFormName, setHookFormName] = useState("");
   const [isClientDetails, setIsClientDetails] = useState(null);
   const [externalId, setExternalId] = useState(null);
+  const [savedClientData, setSavedClientData] = useState(null);
   let defaultLocation = null;
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
@@ -91,13 +92,15 @@ const NewAppointmentDialog = ({
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
+  const multiRecurringWithStatusPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload)?.data;
+  const hasError = multiRecurringWithStatusPayload.some(item => item.recurring.type === STATUS_CHECKS.ERROR);
 
   const {
     register,
     handleSubmit,
     control,
     reset,
-    formState: { errors },
+    formState: { errors, isDirty },
     getValues,
     watch,
     trigger,
@@ -160,6 +163,7 @@ const NewAppointmentDialog = ({
     setSelectUserApproach(false);
     setIsShowBackButton(false);
     handleLocationChange();
+    setSavedClientData(null);
     reset();
   };
   const handleAddOnChange = (addon) => {
@@ -386,41 +390,53 @@ const NewAppointmentDialog = ({
       )
     }
   ];
+
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
   const createNewClient = (payload, proceed) => {
-    dispatch(addNewClient(payload))
-      .unwrap()
-      .then((resp) => {
-        setCustomerId(resp?.data?.clientId);
-        setExternalId(resp?.data?.externalId);
-        typeof proceed === "function" && proceed();
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-      });
+    const apiPayload = JSON.parse(JSON.stringify(payload));
+    const shouldUpdate = !(savedClientData && JSON.stringify(payload) === JSON.stringify(savedClientData));
+    if (shouldUpdate) {
+      if (selectUserApproach === USER_APPROACH.NEW && externalId && savedClientData?.email === payload.email) {
+        apiPayload.externalId = externalId;
+      }
+
+      dispatch(addNewClient(apiPayload))
+        .unwrap()
+        .then((resp) => {
+          setSavedClientData(payload);
+          setCustomerId(resp?.data?.clientId);
+          setExternalId(resp?.data?.externalId);
+          typeof proceed === "function" && proceed();
+        })
+        .catch((err) => {
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err?.message,
+              type: "error"
+            })
+          );
+        });
+    } else {
+      proceed();
+    }
   };
   async function validateFields(proceed) {
     const fieldsToBeValidated = ["firstName", "lastName", "email", "phone"];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
       const { firstName, lastName, email, phone, membershipStatus } = getValues();
-      createNewClient(
-        {
-          firstName,
-          lastName,
-          phoneNo: phone,
-          email,
-          createdBy,
-          defaultLocation: defaultLocation?.locationName
-        },
-        proceed
-      );
+      const payload = {
+        firstName,
+        lastName,
+        phoneNo: phone,
+        email,
+        createdBy,
+        membershipStatus,
+        defaultLocation: defaultLocation?.locationName
+      };
+
+      createNewClient(payload, proceed);
     }
   }
   const onSubmitCallBack = (proceed) => {
@@ -470,7 +486,7 @@ const NewAppointmentDialog = ({
         );
       case 5:
         return (
-          !recurringCheckState?.data &&
+          !hasError && 
           selectedSlots?.length > 0 &&
           selectedSlots.length === getAllValidServices(allTabsPayload, serviceAddOns)?.length
         );

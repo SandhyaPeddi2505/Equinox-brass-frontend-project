@@ -1,7 +1,7 @@
 import { first as _first, get } from "lodash";
 export const getCustomerName = (selectedCustomer) => {
   return get(selectedCustomer, "firstName")
-    ? get(selectedCustomer, "firstName") + " " + get(selectedCustomer, "lastName")
+    ? get(selectedCustomer, "firstName") || "" + " " + get(selectedCustomer, "lastName") || ""
     : "";
 };
 export const getLocationName = (selectedStates) => {
@@ -28,7 +28,7 @@ export const getPractionerNames = (practitionerDetails) => {
     const response = namesArray?.slice(0, 2).join(", ");
     const additionalCount = Math.max(namesArray?.length - 2, 0);
 
-    return additionalCount > 0 ? `${response}, + ${additionalCount}` : response || "";
+    return additionalCount > 0 ? `${response} , + ${additionalCount}` : response || "";
   });
 };
 export const hasPractitionerData = (serviceSelectionGrouped) => {
@@ -44,4 +44,7 @@ export const hasPractitionerData = (serviceSelectionGrouped) => {
       }
     });
   return practitioners;
+};
+export const isOptionEqualToValue = (option, value) => {
+  return option.id === value.id;
 };

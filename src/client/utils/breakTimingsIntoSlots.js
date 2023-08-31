@@ -19,6 +19,69 @@ export function checkOverlap(slotStartTime, slotEndTime, existingStartTime, exis
     (slotStartTime <= existingStartTime && slotEndTime >= existingEndTime)
   );
 }
+
+export const uniqueSlotsWithOutOverlapping = (timeSlots, selectedSlots) => {
+  let uniqueSlots = [];
+  timeSlots.forEach((element) => {
+    const isOverlap = checkOverlap;
+    //filtering selected employee slots to hide overlapped slots with all practitioner
+    if (
+      !isOverlap ||
+      (selectedSlots?.length &&
+        selectedSlots.find(
+          (e) =>
+            e.employeeId === employeeId &&
+            e.timeData.start === slotTimes.startTime &&
+            e.timeData.end === slotTimes.endTime
+        ))
+    ) {
+      uniqueSlots.push(slotTimes);
+    }
+  });
+};
+export function getUniqueSlotsWithOutOverlapping(timeSlots, selectedSlots, employeeId) {
+  const uniqueSlots = [];
+  if (timeSlots?.length) {
+    timeSlots.forEach((eachTimeSlot) => {
+      const { startTime, endTime } = eachTimeSlot;
+      const givenTimeSlots = selectedSlots?.length
+        ? selectedSlots.map((item) => {
+            return `${renderSlot(item.timeData.start)} - ${renderSlot(item.timeData.end)}`;
+          })
+        : [];
+      // Convert start and end time to Date objects
+      const startDate = new Date(`${TIMESLOT_DATE} ${startTime}`);
+      const endDate = new Date(`${TIMESLOT_DATE} ${endTime}`);
+
+      const slotStartTime = new Date(startDate); // Initialize slot start time with the start date
+      const slotEndTime = new Date(endDate);
+
+      const isOverlap =
+        givenTimeSlots?.length &&
+        givenTimeSlots.some((existingSlot) => {
+          const [existingStartTime, existingEndTime] = existingSlot.split(" - ");
+          const existingStartTimeObj = new Date(`${TIMESLOT_DATE} ${existingStartTime}`);
+          const existingEndTimeObj = new Date(`${TIMESLOT_DATE} ${existingEndTime}`);
+          return checkOverlap(slotStartTime, slotEndTime, existingStartTimeObj, existingEndTimeObj);
+        });
+      const slotTimes = { startTime: getMilitaryTime(slotStartTime), endTime: getMilitaryTime(slotEndTime) };
+      //filtering selected employee slots to hide overlapped slots with all practitioner
+      if (
+        !isOverlap ||
+        (selectedSlots?.length &&
+          selectedSlots.find(
+            (e) =>
+              e.employeeId === employeeId &&
+              e.timeData.start === slotTimes.startTime &&
+              e.timeData.end === slotTimes.endTime
+          ))
+      ) {
+        uniqueSlots.push(slotTimes);
+      }
+    });
+  }
+  return uniqueSlots;
+}
 export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employeeId) {
   const { startTime, endTime } = timeSlot;
   const dividedTimeSlots = [];
@@ -65,7 +128,8 @@ export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employe
 }
 export function isTimeGreaterThanOrEqual(dateString, timeString) {
   const currentTime = new Date();
-  const [hours, minutes] = timeString?.split(":").map(Number);
+  const splitString = timeString?.split(":");
+  const [hours, minutes] = splitString?.length ? splitString.map(Number) : [];
 
   const givenTime = new Date(dateString);
   givenTime.setHours(hours);
