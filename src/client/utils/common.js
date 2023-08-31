@@ -79,8 +79,7 @@ export const postAxiosCall = (data) => {
 };
 
 export const clearCookie = (key) => {
-  console.log({ domain: ".equinox.com", expires: new Date(Date().now - 10 * 60 * 1000) }, "Cookie options when delete")
-  cookies.erase(key, { domain: ".equinox.com", expires: new Date(Date().now - 10 * 60 * 1000) });
+  cookies.erase(key, { domain: ".equinox.com" });
 };
 
 export const setCookie = (key, value, cookieOptions) => {

@@ -7,7 +7,6 @@ import CardFile from "@pages/client/components/profileComponent/cardFile";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { getCountryStateNameByIds, postAxiosCall, setCookie, clearCookie, getCookie } from "@utils/common";
-import cookies from "browser-cookies";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import Backdrop from "@components/loader";
 import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS, DELAY } from "@config/app-config";
@@ -22,7 +21,6 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   const [isLoading, setIsLoading] = useState(false);
   const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
-  // let timeLapsCount = 0;
   const timeLapsCount = useRef(0);
 
   const cardsCount = clientCardsListData?.length;
@@ -80,12 +78,9 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
 
   const checkIsClientUpdated = () => {
     clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
-    console.log("Is Check Updated MEthod Call")
     const clientUpdateInterval = setInterval(() => {
       updateClientCardsList(clientUpdateInterval);
-      console.log(timeLapsCount.current, "timeLapsCount");
       if (timeLapsCount.current === 2) {
-        console.log("After 6 sec ");
         stopInterval(clientUpdateInterval);
         showRetryMessage();
       }
@@ -141,11 +136,8 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
       .then((resp) => {
         setShowRefreshIcon(false);
         if (resp?.data?.cardOnFile?.length <= cardsCount) {
-          console.log("Inside API call before", timeLapsCount);
           timeLapsCount.current = timeLapsCount.current + 1;
-          console.log("timeLapsCount after", timeLapsCount);
         } else {
-          console.log("The Cards are added..");
           stopInterval(clientUpdateInterval);
           setIsLoading(false);
         }
