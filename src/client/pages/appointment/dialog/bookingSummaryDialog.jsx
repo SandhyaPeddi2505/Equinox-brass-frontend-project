@@ -1,6 +1,13 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
 import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
+import {
+  createAppointment,
+  resetMultiRecurringPayload,
+  resetMultiRecurringstatusPayload,
+  updateAppointment,
+  zeroDollarTransaction
+} from "@redux/slices/appointmentSlice";
 import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
@@ -15,13 +22,6 @@ import PaymentDetails from "./paymentDetails";
 import { first as _first } from "lodash";
 import { convertDateToUTC } from "@utils/date";
 import { encryptData } from "@utils/common";
-import {
-  createAppointment,
-  updateAppointment,
-  resetMultiRecurringPayload,
-  resetMultiRecurringstatusPayload,
-  zeroDollarTransaction
-} from "@redux/slices/appointmentSlice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
@@ -61,6 +61,7 @@ const BookingSummaryDialog = ({
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const [cardSelected, setCardSelected] = useState(null);
   const [isCardAdded, setIsCardAdded] = useState(false);
+  const [clientCardsListData, setClientCardsList] = useState(clientCardsList);
   const handleCardChange = (event) => {
     if (event?.target?.value) {
       setCardSelected(event.target.value);
@@ -76,7 +77,7 @@ const BookingSummaryDialog = ({
     const payload = {
       facilityId: location?.id, // -- -> Location Id
       memberId: customerDetails?.externalId, // ---> Member Id / external Id
-      paySourceId: _first(clientCardsList?.filter((x) => x.cardNumber === selectedCardNumber))?.paySourceId
+      paySourceId: _first(clientCardsListData?.filter((x) => x.cardNumber === selectedCardNumber))?.paySourceId
     };
     dispatch(zeroDollarTransaction(payload))
       .unwrap()
@@ -455,10 +456,11 @@ const BookingSummaryDialog = ({
                 <Grid item lg={5} md={5}>
                   <PaymentDetails
                     grandTotal={calculateGrandTotal()}
-                    clientCardsList={clientCardsList}
+                    clientCardsList={clientCardsListData}
                     handleCardChange={handleCardChange}
                     cardSelected={cardSelected}
                     handleIsCardAdded={handleIsCardAdded}
+                    setClientCardsList={setClientCardsList}
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>
