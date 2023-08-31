@@ -16,11 +16,16 @@ import {
 } from "@mui/material";
 import React, { useState, useEffect } from "react";
 import AppointmentStyles from "../AppointmentStyleConstants";
+import { getCachedUser } from "@config/msal-auth";
 import CloseIcon from "@mui/icons-material/Close";
 import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
 import ClockIcon from "@assets/images/svg/clock-dark-icon.svg";
 import moment from "moment";
-import { getOtherAppointmentOptions, getOtherAppointmentCreate } from "@redux/slices/universalCalendar.slice";
+import {
+  addOtherAppointment,
+  getOtherAppointmentOptions,
+  getOtherAppointmentCreate
+} from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage } from "@config/app-config";
 import { get, first as _first } from "lodash";
@@ -29,6 +34,7 @@ import { showSnackBar } from "@redux/slices/global";
 export default function AddOtherDialog(props) {
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.userId;
+  const currentEmployeeId = navigations?.data?.employeeId;
   const dispatch = useDispatch();
   const { event } = props;
   const [endTime, setEndTime] = useState(() => {
@@ -102,14 +108,14 @@ export default function AddOtherDialog(props) {
   const submitDetails = () => {
     if (!selectReason) setShowError(true);
     else {
-      setShowError(showError);
-      setIsLoading(false);
+      setShowError(false);
+      setIsLoading(true);
       const payload = {
         date: moment(startTime).format(DATE_CONFIG.YEAR_DATE_FORMAT),
         startTime: moment(startTime).format(DATE_CONFIG.TIME_24_HRS),
         endTime: moment(endTime).format(DATE_CONFIG.TIME_24_HRS),
         locationId: props?.selectedLocation,
-        eventTypeId: selectReason,
+        eventTypeId: selectReason, // event id need to pass
         employeeId: event?.resourceId || props?.trainerId,
         createdBy: currentUserId
       };
@@ -170,18 +176,16 @@ export default function AddOtherDialog(props) {
                 <Box sx={AppointmentStyles().otherAppointmentTabSection}>
                   {Object.values(DURATIONS).map((d, index) => {
                     return (
-                      <>
-                        <Button
-                          sx={
-                            d.id === selectedDurationId
-                              ? AppointmentStyles().otherAppointmentTabButtonActive
-                              : AppointmentStyles().otherAppointmentTabButton
-                          }
-                          onClick={() => setDuration(d.id)}
-                        >
-                          {d.displayText}
-                        </Button>
-                      </>
+                      <Button
+                        sx={
+                          d.id === selectedDurationId
+                            ? AppointmentStyles().otherAppointmentTabButtonActive
+                            : AppointmentStyles().otherAppointmentTabButton
+                        }
+                        onClick={() => setDuration(d.id)}
+                      >
+                        {d.displayText}
+                      </Button>
                     );
                   })}
                 </Box>
@@ -197,11 +201,9 @@ export default function AddOtherDialog(props) {
                       {reasons &&
                         reasons.map((m) => {
                           return (
-                            <>
-                              <MenuItem selected={m.eventId === appointmentId} value={m.eventId}>
-                                {m.name}
-                              </MenuItem>
-                            </>
+                            <MenuItem selected={m.eventId === appointmentId} value={m.eventId}>
+                              {m.name}
+                            </MenuItem>
                           );
                         })}
                     </Select>
