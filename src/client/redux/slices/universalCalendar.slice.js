@@ -15,7 +15,6 @@ const initialState = {
   weeklyEvents: { loading: false, data: [], error: "" },
   updateEvent: { loading: false, data: [], error: "" },
   cancelReasons: { loading: false, data: [], error: "" }
-
 };
 
 export const universalCalendarSlice = createSlice({
@@ -269,6 +268,10 @@ export const getResourcesList = createAsyncThunk("getResourcesList", (payload) =
   return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesList(), method: "PUT", data: payload }).then(
     (response) => response
   );
+});
+
+export const getOtherAppointmentOptions = createAsyncThunk("getOtherAppointmentOptions", () => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.getOtherAppointmentOptions(), method: "GET" }).then((response) => response);
 });
 
 export const getResourcesListV2 = createAsyncThunk("getResourcesListV2", (data) => {

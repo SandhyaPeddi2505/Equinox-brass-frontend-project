@@ -14,18 +14,18 @@ import {
   Select,
   CircularProgress
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { getCachedUser } from "@config/msal-auth";
 import CloseIcon from "@mui/icons-material/Close";
 import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
 import ClockIcon from "@assets/images/svg/clock-dark-icon.svg";
 import moment from "moment";
-import { addOtherAppointment } from "@redux/slices/universalCalendar.slice";
+import { addOtherAppointment, getOtherAppointmentOptions } from "@redux/slices/universalCalendar.slice";
 import { useDispatch } from "react-redux";
 import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage } from "@config/app-config";
 import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
-import { get } from "lodash";
+import { get, first as _first } from "lodash";
 import { showSnackBar } from "@redux/slices/global";
 export default function AddOtherDialog(props) {
   const dispatch = useDispatch();
@@ -42,6 +42,7 @@ export default function AddOtherDialog(props) {
   const [showError, setShowError] = useState(false);
   const [appointmentId, setAppointmentId] = useState();
   const [selectedDurationId, setDurationId] = useState(1);
+  const [reasons, setReasons] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const setDuration = (id) => {
     setDurationId(id);
@@ -57,6 +58,33 @@ export default function AddOtherDialog(props) {
       setStartTime(start);
       setEndTime(end);
     }
+  };
+  useEffect(() => {
+    return () => {
+      getAppointmentOptions();
+    };
+  }, []);
+
+  const getAppointmentOptions = () => {
+    dispatch(getOtherAppointmentOptions())
+      .unwrap()
+      .then((response) => {
+        if (response) {
+          const events = _first(response?.result)?.events;
+          if (events?.length) {
+            setReasons(events);
+          }
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   };
   const handleChangeSelect = (event) => {
     const selected = event.target.value;
@@ -163,13 +191,14 @@ export default function AddOtherDialog(props) {
                       onChange={handleChangeSelect}
                       label="Select Reason"
                     >
-                      {OTHER_MEETINGS.map((m) => {
-                        return (
-                          <MenuItem selected={m.id === appointmentId} value={m.id}>
-                            {m.name}
-                          </MenuItem>
-                        );
-                      })}
+                      {reasons &&
+                        reasons.map((m) => {
+                          return (
+                            <MenuItem selected={m.eventId === appointmentId} value={m.eventId}>
+                              {m.name}
+                            </MenuItem>
+                          );
+                        })}
                     </Select>
                     {showError && (
                       <Typography
