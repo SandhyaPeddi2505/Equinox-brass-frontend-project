@@ -142,6 +142,7 @@ function CardonFile(props) {
             stopInterval(clientUpdateInterval);
             setIsLoading(false);
           }
+          setClientCardsListData(resp?.data?.cardOnFile);
         } else {
           if (resp?.data?.cardOnFile?.length > cardsCount) {
             setShowRefreshButton(false);
