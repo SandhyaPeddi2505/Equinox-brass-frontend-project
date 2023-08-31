@@ -492,6 +492,7 @@
   "THIS_SESSION": "Cette session",
   "CANCELLATION_SUCCESSFUL": "Rendez-vous annulé avec succès",
   "APPROVED": "Approuvée",
-  "ADD_CARD_FAILED_MSG": "Un problème s'est produit lors de la mise à jour de la liste des cartes. Veuillez essayer d'actualiser la page."
+  "ADD_CARD_FAILED_MSG": "Votre carte a été ajoutée avec succès. S'il n'apparaît pas, veuillez cliquer sur le bouton Actualiser",
+  "REFRESH": "Actualiser"
 
 }

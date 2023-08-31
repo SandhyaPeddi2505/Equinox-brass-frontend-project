@@ -19,6 +19,7 @@ function CardonFile(props) {
   const [isLoading, setIsLoading] = useState(false);
   const [clientCardsListData, setClientCardsListData] = useState(cardOnFileData);
   const [showRefreshIcon, setShowRefreshIcon] = useState(false);
+  const [showRefreshButton, setShowRefreshButton] = useState(false);
   const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
   const cardsCount = clientCardsListData?.length;
@@ -73,6 +74,11 @@ function CardonFile(props) {
       }
     }, delayTime);
   };
+  const handleRefereshButton = () => {
+    setIsLoading(true);
+    updateClientCardsList();
+  };
+
   const checkIsClientUpdated = () => {
     clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
     const clientUpdateInterval = setInterval(() => {
@@ -81,17 +87,18 @@ function CardonFile(props) {
         stopInterval(clientUpdateInterval);
         showRetryMessage();
       }
-    }, 2000);
+    }, 4000);
   };
 
   const showRetryMessage = () => {
     clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
     setIsLoading(false);
+    setShowRefreshButton(true);
     dispatch(
       showSnackBar({
         open: true,
         message: locales[language].ADD_CARD_FAILED_MSG,
-        type: STATUS_CHECKS.ERROR
+        type: STATUS_CHECKS.WARNING
       })
     );
   };
@@ -128,13 +135,27 @@ function CardonFile(props) {
       .unwrap()
       .then((resp) => {
         setShowRefreshIcon(false);
-        if (resp?.data?.cardOnFile?.length <= cardsCount) {
-          timeLapsCount.current = timeLapsCount.current + 1;
+        if (!showRefreshButton) {
+          if (resp?.data?.cardOnFile?.length <= cardsCount) {
+            timeLapsCount.current = timeLapsCount.current + 1;
+          } else {
+            stopInterval(clientUpdateInterval);
+            setIsLoading(false);
+          }
         } else {
-          stopInterval(clientUpdateInterval);
+          if (resp?.data?.cardOnFile?.length > cardsCount) {
+            setShowRefreshButton(false);
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: locales[language].ADD_CARD_FAILED_MSG,
+                type: STATUS_CHECKS.WARNING
+              })
+            );
+          }
+          setClientCardsListData(resp?.data?.cardOnFile);
           setIsLoading(false);
         }
-        setClientCardsListData(resp?.data?.cardOnFile);
       })
       .catch((err) => {
         dispatch(
@@ -173,6 +194,27 @@ function CardonFile(props) {
               </span>
             )}
           </span>
+          {showRefreshButton && (
+            <Box
+              disabled={!showRefreshIcon}
+              onClick={() => {
+                handleRefereshButton();
+              }}
+              sx={{
+                padding: "8px 28px",
+                float: "right",
+                textTransform: "capitalize",
+                color: "#84858F",
+                border: 1,
+                borderColor: "#EBEBED",
+                display: "flex"
+              }}
+            >
+              <RefreshIcon style={{ alignSelf: "center", fontSize: "20px" }} />
+              {locales[language].REFRESH}{" "}
+            </Box>
+          )}
+
           <Button
             sx={{
               padding: "8px 28px",
