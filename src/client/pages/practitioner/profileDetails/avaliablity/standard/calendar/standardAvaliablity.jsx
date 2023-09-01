@@ -16,6 +16,9 @@ import "./react-big-calendar-practitioner.scss";
 import { locales } from "@translations";
 import { styleData } from "../../../../practitionerStyles";
 import { deleteAvailability } from "@redux/slices/standardAvailability.slice";
+import purpleBullet from "@assets/images/svg/purple-bullet.svg";
+import greyBullet from "@assets/images/svg/grey-bullet.svg";
+import cancelAppointmentIcon from "@assets/images/svg/exclaimation-icon.svg";
 import DeleteAction from "@assets/images/svg/delete-icon-black.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
 import AllLocationsIcon from "@assets/images/svg/all-locations-pin-icon.svg";
@@ -155,7 +158,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
         // the day header in the 'week' and 'day' (Time Grid) views
         dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
         // the time in the gutter in the Time Grid views
-        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "hh:mm a", culture)
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "h A", culture)
       }
     }),
     []
@@ -299,15 +302,22 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
               fontWeight: "400",
               fontSize: "12px",
               color: (theme) => theme.palette.header.groupText,
-              marginRight: "8px"
+              marginRight: "24px",
+              alignSelf: "center"
             }}
           >
-            <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#BAAAEC" }} />
+            <img src={purpleBullet} style={{ marginRight: "8px", marginBottom: "-3px" }} />
             {locales[language].CURRENT_LOCATION}
           </Typography>
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}>
-            {" "}
-            <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#F0F0F0" }} />
+          <Typography
+            sx={{
+              fontWeight: "400",
+              fontSize: "12px",
+              color: (theme) => theme.palette.header.groupText,
+              alignSelf: "center"
+            }}
+          >
+            <img src={greyBullet} style={{ marginRight: "8px", marginBottom: "-3px" }} />
             {locales[language].DIFFERENT_LOCATION}
           </Typography>
         </Box>
@@ -403,13 +413,20 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={handleDialogDeleteOpen}
-        btnTxt={locales[language].YES}
-        btnCancelTxt={locales[language].NO}
-        showCancel={true}
+        showStandard={true}
         onSave={() => handleDelete()}
       >
-        <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
+        <Box sx={{ textAlign: "center", padding: "32px , 52px", marginTop: "0px" }}>
+          <img src={cancelAppointmentIcon} height="50" />
+          <Typography
+            sx={{ color: "#232429", fontSize: "19px", fontWeight: "600", marginBottom: "18px", marginTop: "26px" }}
+          >
+            {locales[language].ARE_YOU_SURE}
+          </Typography>
+          <Typography sx={{ color: "#232429", fontSize: "14px", fontWeight: "600" }}>
+            {locales[language].DELETE_AVAILABILITY}
+          </Typography>
+          <Typography sx={{ color: "#232429", fontSize: "14px", fontWeight: "600" }}>{locationName}</Typography>
         </Box>
       </ConfirmDialog>
     </div>
