@@ -2,7 +2,7 @@ import React from "react";
 import { Chip } from "@mui/material";
 import { locales } from "@translations";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
-import { toLower as _toLower, trim as _trim, toUpper as _toUpper } from "lodash";
+import { toLower as _toLower, trim as _trim, toUpper as _toUpper, find as _find } from "lodash";
 import { MEMBERSHIP_TYPE, DATE_CONFIG } from "@config/app-config";
 import { getFullServiceName } from "./appointment";
 import moment from "moment";
@@ -26,24 +26,24 @@ export const getEventServicesFormatted = (services, language, parentServiceName)
   }
   return serviceName;
 };
-export const getTimeDurationFormatted = (startDate, endDate) => {
+export const getServiceByEventInstanceId = (services, eventInstanceId) => {
+  return _find(services, (service) => service?.eventInstanceId === eventInstanceId);
+};
+export const getTimeDurationFormatted = (startDate, endDate, cleanup = 0) => {
   // Format start time
   const startTime = startDate.toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
     hour12: true
   });
-
   // Format end time
   const endTime = endDate.toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
     hour12: true
   });
-
   // Calculate duration in minutes
-  const duration = Math.round((endDate - startDate) / 1000 / 60);
-
+  const duration = Math.round((endDate - startDate) / 1000 / 60) + cleanup;
   // Construct the final output string
   return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
 };

@@ -338,6 +338,7 @@ const PractitionerEdit = () => {
                       disableFocusRipple
                       id={loc.id}
                       sx={{
+                        color: "#737485",
                         paddingLeft: "11px",
                         "&:hover": {
                           cursor: "pointer",

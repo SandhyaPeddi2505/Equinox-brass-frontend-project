@@ -64,8 +64,8 @@ export default function PaymentDetails({
   const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
 
   const getAddOnsRate = () => {
-    if (serviceDetails?.addOn) {
-      return serviceDetails?.addOn?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
+    if (serviceDetails?.addons) {
+      return serviceDetails?.addons?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
     } else {
       return 0;
     }
@@ -363,14 +363,18 @@ export default function PaymentDetails({
           <Typography sx={CalendarStyles().collapseTableBody}>
             {locales[language].ORDER_ID} <span>{servicePaymentDetails?.orderId}</span>
           </Typography>
-          {isMarkAsPaid ? (
-            <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().paidButton}>
-              {locales[language].PAID}
-            </Button>
-          ) : (
-            <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
-              {locales[language].MARK_AS_PAID}
-            </Button>
+          {!selectedEvent?.cancelled && (
+            <>
+              {isMarkAsPaid ? (
+                <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().paidButton}>
+                  {locales[language].PAID}
+                </Button>
+              ) : (
+                <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
+                  {locales[language].MARK_AS_PAID}
+                </Button>
+              )}
+            </>
           )}
         </Box>
 
@@ -404,7 +408,7 @@ export default function PaymentDetails({
                 </Grid>
               </>
             )}
-            {serviceDetails?.addOn && (
+            {serviceDetails?.addons && (
               <>
                 <Grid
                   item
@@ -413,15 +417,15 @@ export default function PaymentDetails({
                   sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
                 >
                   <Typography sx={{ ...CalendarStyles().collapseTableBody, ...CalendarStyles().textCaptilize }}>
-                    {serviceDetails?.addOn?.map((addOn, key) => {
-                      return <div key={key}>{addOn?.name}</div>;
+                    {serviceDetails?.addons?.map((item, key) => {
+                      return <div key={key}>{item?.name}</div>;
                     })}
                   </Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
                   <Typography sx={CalendarStyles().collapseTableBody}>
-                    {serviceDetails?.addOn?.map((addOn, key) => {
-                      return <div key={key}>{`${GRATUITY.CUSTOM_DOLLAR}${getPriceFormat(addOn?.rate)}`}</div>;
+                    {serviceDetails?.addons?.map((item, key) => {
+                      return <div key={key}>{`${GRATUITY.CUSTOM_DOLLAR}${getPriceFormat(item?.rate)}`}</div>;
                     })}
                   </Typography>
                 </Grid>
@@ -482,11 +486,15 @@ export default function PaymentDetails({
               sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
             >
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].GRATUITY}</Typography>
-              {!isMarkAsPaid && subTotal > 0 && (
-                <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
-              )}
-              {!isMarkAsPaid && subTotal > 0 && (
-                <img src={DeleteAction} onClick={() => handleGratuityDelete()} style={CalendarStyles().editIcon} />
+              {!selectedEvent?.cancelled && (
+                <>
+                  {!isMarkAsPaid && subTotal > 0 && (
+                    <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
+                  )}
+                  {!isMarkAsPaid && subTotal > 0 && (
+                    <img src={DeleteAction} onClick={() => handleGratuityDelete()} style={CalendarStyles().editIcon} />
+                  )}
+                </>
               )}
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
