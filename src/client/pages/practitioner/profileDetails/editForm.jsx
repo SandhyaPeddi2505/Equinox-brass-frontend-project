@@ -1,6 +1,6 @@
 import { Box, Button, Grid, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, PRACTITIONER_GENDER, successMessage } from "@config/app-config";
+import { REGEX, errorMessage, PRACTITIONER_GENDER, successMessage, LICENCE } from "@config/app-config";
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -13,7 +13,6 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
 import { updateTechnicianDetailsData } from "@redux/slices/technicianSlice";
-import { LICENCE } from "@config/app-config";
 
 const details = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -187,7 +186,7 @@ const details = (props) => {
               render={({ field }) => (
                 <TextField
                   {...field}
-                  label={locales[language].PHONE_NUMBER}
+                  label={locales[language].PHONE}
                   variant="outlined"
                   fullWidth
                   margin="dense"
@@ -212,7 +211,7 @@ const details = (props) => {
               render={({ field }) => (
                 <TextField
                   {...field}
-                  label={locales[language].ALTERNATE_PHONE}
+                  label={locales[language].ALTERNATE_PHONE_NUMBER}
                   variant="outlined"
                   fullWidth
                   margin="dense"

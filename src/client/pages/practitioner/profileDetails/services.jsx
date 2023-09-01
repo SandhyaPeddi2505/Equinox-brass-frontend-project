@@ -301,7 +301,19 @@ const PractitionerServices = (props) => {
         {showSaveButton && (
           <Grid item md={12}>
             <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>
-              <Button sx={CommonStyleConstants().cancelButton} onClick={cancel} color="info" type="button">
+              <Button
+                sx={{
+                  borderColor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.main,
+                  border: 1,
+                  m: 1,
+                  textTransform: "capitalize",
+                  padding: "8px 18px"
+                }}
+                onClick={cancel}
+                color="info"
+                type="button"
+              >
                 {locales[language].CANCEL}
               </Button>
               <Button sx={CommonStyleConstants().saveChangesButton} onClick={saveData}>

@@ -16,6 +16,9 @@ import "./react-big-calendar-practitioner.scss";
 import { locales } from "@translations";
 import { styleData } from "../../../../practitionerStyles";
 import { deleteAvailability } from "@redux/slices/standardAvailability.slice";
+import purpleBullet from "@assets/images/svg/purple-bullet.svg";
+import greyBullet from "@assets/images/svg/grey-bullet.svg";
+import cancelAppointmentIcon from "@assets/images/svg/exclaimation-icon.svg";
 import DeleteAction from "@assets/images/svg/delete-icon-black.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
 import AllLocationsIcon from "@assets/images/svg/all-locations-pin-icon.svg";
@@ -155,7 +158,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
         // the day header in the 'week' and 'day' (Time Grid) views
         dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
         // the time in the gutter in the Time Grid views
-        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "hh:mm a", culture)
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "h A", culture)
       }
     }),
     []
@@ -299,15 +302,22 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
               fontWeight: "400",
               fontSize: "12px",
               color: (theme) => theme.palette.header.groupText,
-              marginRight: "8px"
+              marginRight: "24px",
+              alignSelf: "center"
             }}
           >
-            <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#BAAAEC" }} />
+            <img src={purpleBullet} style={{ marginRight: "8px", marginBottom: "-3px" }} />
             {locales[language].CURRENT_LOCATION}
           </Typography>
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}>
-            {" "}
-            <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#F0F0F0" }} />
+          <Typography
+            sx={{
+              fontWeight: "400",
+              fontSize: "12px",
+              color: (theme) => theme.palette.header.groupText,
+              alignSelf: "center"
+            }}
+          >
+            <img src={greyBullet} style={{ marginRight: "8px", marginBottom: "-3px" }} />
             {locales[language].DIFFERENT_LOCATION}
           </Typography>
         </Box>
@@ -402,14 +412,55 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
       />
       <ConfirmDialog
         open={isDeleteOpen}
-        onClose={handleDialogDeleteOpen}
-        btnTxt={locales[language].YES}
-        btnCancelTxt={locales[language].NO}
+        // onClose={handleDialogDeleteOpen}
+        // btnTxt={locales[language].YES}
+        // btnCancelTxt={locales[language].NO}
         showCancel={true}
-        onSave={() => handleDelete()}
+        // onSave={() => handleDelete()}
       >
-        <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
+        <Box sx={{ textAlign: "center", padding: "32px" }}>
+          <img src={cancelAppointmentIcon} height="50" />
+          <Typography
+            sx={{ color: "#232429", fontSize: "19px", fontWeight: "600", marginBottom: "18px", marginTop: "26px" }}
+          >
+            Are you sure?
+          </Typography>
+          <Typography sx={{ color: "#232429", fontSize: "14px", fontWeight: "600" }}>
+            You want to delete the availability for
+          </Typography>
+          <Box sx={{ textAlign: "center", marginTop: "32px" }}>
+            <Button
+              onClick={handleDialogDeleteOpen}
+              sx={{
+                borderColor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.main,
+                border: 1,
+                bordercolor: (theme) => theme.palette.button.main,
+                padding: "8px 28px",
+                textTransform: "capitalize",
+                mr: 2,
+                width: "136px",
+                "&:hover": { backgroundColor: "transparent" }
+              }}
+            >
+              {locales[language].NO}
+            </Button>
+            <Button
+              onClick={() => handleDelete()}
+              sx={{
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                padding: "8px 28px",
+                textTransform: "capitalize",
+                width: "136px",
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                }
+              }}
+            >
+              {locales[language].YES}
+            </Button>
+          </Box>
         </Box>
       </ConfirmDialog>
     </div>
