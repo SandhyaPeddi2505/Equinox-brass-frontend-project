@@ -144,7 +144,7 @@ const AddNewServiceDialog = ({
   const onSubmit = (data) => {
     const createdBy = getCachedUser().username;
     const payLoad = {
-      eventGroupId: data?.serviceGroupId || 0,
+      eventGroupId: data?.serviceGroupId || selectedGroupId,
       parentServiceId: selectedServiceId || 0,
       name: data?.name || "",
       duration: !subServiceGroupCheckbox ? data?.duration : 0,
@@ -160,7 +160,7 @@ const AddNewServiceDialog = ({
       eventCategory: null,
       eventSubCategory: null,
       evetClassification: null,
-      eventCode: data?.eventCode,
+      eventCode: data?.eventCode === null ? 0 : data?.eventCode,
       prepTime: data?.preparationTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
       basePrice: data?.basePrice || 0,

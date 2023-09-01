@@ -142,25 +142,24 @@ const CalenderView = ({
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           setScrollToLeft(0);
           let reso = [];
+          let resoIds = [];
           const resoMap = {};
           const tempCancelledEvents = [];
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
-              resoMap[employee?.employeeId] = {
-                ...employee,
-                count:
-                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
-                    ? (resoMap[employee?.employeeId]?.count || 0) + 1
-                    : resoMap[employee?.employeeId]?.count,
-                fName: employee?.firstName.toLowerCase(),
-                lName: employee?.lastName.toLowerCase()
-              };
-            });
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.toLowerCase() === "cancelled") {
-              tempCancelledEvents.push(resource.clients);
-            }
-
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+              if(!resoMap[employee?.employeeId]) {
+                resoMap[employee?.employeeId] = {
+                  ...employee,
+                  count: (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count,
+                  fName: employee?.firstName.toLowerCase(),
+                  lName: employee?.lastName.toLowerCase()
+                }
+                resoIds.push(employee?.employeeId);
+              } else {
+                resoMap[employee?.employeeId]["count"] = (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count;
+              }
+            })
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -185,8 +184,8 @@ const CalenderView = ({
               }
             }
           });
-          reso = Object.values(resoMap);
-          reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+          reso = resoIds.map(resoId => resoMap[resoId])
+          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setResourceMap(reso);
           setMyEvents(flatten(tempEvents));
           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
@@ -221,27 +220,39 @@ const CalenderView = ({
       : moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     data.employeeId = currentUserId;
     data.locationId = selectedLocation?.locationId;
-    data.date = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    data.date = data.startDate;
     data.payload = {};
     const tempEvents = [];
     const tempCancelledEvents = [];
     dispatch(getResourcesListV2(data))
       .then((resp) => {
-        if (resp?.result?.length) {
-          setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
-          resp?.result?.forEach((resource) => {
-            tempEvents?.push(resource?.clients);
-
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.toLowerCase() === "cancelled") {
-              tempCancelledEvents.push(resource.clients);
+        if (resp?.payload?.result?.length) {
+          setScrollWidth(resp?.payload?.result?.length > 5 ? 1 : 0);
+          resp?.payload?.result?.forEach((resource) => {
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+            const tempResourceObj = {
+              startTime: resource.startTime,
+              start: new Date(resource.startTime),
+              endTime: resource.endTime,
+              end: new Date(resource.endTime),
+              eventInstanceId: resource.eventInstanceId,
+              locationId: resource.locationId,
+              locationName: resource.locationName,
+              isRecurring: resource.isRecurring,
+              otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+            };
+            if(resource?.clients) {
+              resource?.clients?.map((client) => {
+                tempResourceObj["resourceId"] = client?.employeeId
+                delete tempResourceObj.employeeId
+                tempEvents.push(Object.assign(client, tempResourceObj));
+              })
+            } else {
+              tempResourceObj["resourceId"] = resource?.employees[0]?.employeeId
+              delete tempResourceObj.employeeId
+              tempEvents.push(tempResourceObj);
             }
-          });
-          tempEvents?.flat().forEach((event) => {
-            event.resourceId = event?.employeeId;
-            delete event?.employeeId;
-            event.start = new Date(event?.timeSlot?.startTime);
-            event.end = new Date(event?.timeSlot?.endTime);
-          });
+          }});
           setOnlyMyAppointments(flatten(tempEvents));
           setCancelledEvents(flatten(tempCancelledEvents));
         }
@@ -667,26 +678,24 @@ const CalenderView = ({
       .then((resp) => {
         if (resp?.result?.length) {
           let reso = [];
+          let resoIds = [];
           const resoMap = {};
           const tempCancelledEvents = [];
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
-              resoMap[employee?.employeeId] = {
-                ...employee,
-                count:
-                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
-                    ? (resoMap[employee?.employeeId]?.count || 0) + 1
-                    : resoMap[employee?.employeeId]?.count,
-                fName: employee?.firstName.toLowerCase(),
-                lName: employee?.lastName.toLowerCase()
-              };
-            });
-
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.toLowerCase() === "cancelled") {
-              tempCancelledEvents.push(resource.clients);
-            }
-
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+              if(!resoMap[employee?.employeeId]) {
+                resoMap[employee?.employeeId] = {
+                  ...employee,
+                  count: (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count,
+                  fName: employee?.firstName.toLowerCase(),
+                  lName: employee?.lastName.toLowerCase()
+                }
+                resoIds.push(employee?.employeeId);
+              } else {
+                resoMap[employee?.employeeId]["count"] = (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count;
+              }
+            })
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -711,8 +720,8 @@ const CalenderView = ({
               }
             }
           });
-          reso = Object.values(resoMap);
-          reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+          reso = resoIds.map(resoId => resoMap[resoId])
+          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setFilteredResources(reso);
           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
             if (eve.resourceId === Number(currentUserId)) return eve;

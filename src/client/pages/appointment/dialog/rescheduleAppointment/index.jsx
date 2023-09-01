@@ -20,6 +20,7 @@ import SelectDateTime from "./dateTime";
 import ReccuringComponent from "./recurring";
 import { findClosestTimeSlot } from "@utils/countDownTimer";
 import { PREFERENCES, RECURRING_TYPES_V2, ANY_PRACTITIONER_IDS, PRACTITIONER_TYPES } from "@config/app-config";
+import moment from "moment";
 
 const RescheduleAppointment = ({
   appointmentDetails,
@@ -79,7 +80,7 @@ const RescheduleAppointment = ({
       setValue("addons", customerDetails?.serviceDetail?.addons);
       setValue("locationId", appointmentDetails?.locationId);
       setValue("initialPractitioner", practitionerDetails);
-      setValue("appointmentDate", new Date(getYearMonthDateFormat(_first(practitionerDetails?.timeSlots)?.start)));
+      setValue("appointmentDate", new Date(getYearMonthDateFormat(customerDetails?.appointmentNotes?.date)));
       setSelectedPractitioner(practitionerDetails?.id);
       if (appointmentDetails.recurringType && isRecurringReschedule) {
         setReccuringData({

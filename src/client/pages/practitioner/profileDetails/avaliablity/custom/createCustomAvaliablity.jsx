@@ -14,9 +14,9 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import { convertTime, formatDateDDMMMYYYY, getDurationBetweenTime, convertDateToUTC } from "@utils/date";
+import { convertDateToUTC, convertTime, formatDateDDMMMYYYY, getDurationBetweenTime } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
-import moment from "moment";
+
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import CommonStyleConstants from "../../../../../components/CommonStyleConstants";
 import DateCalendarNotes from "./dateCalendarNotes";
@@ -25,12 +25,13 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import TextFieldInput from "@components/textField";
 import { createAvaiablity } from "@redux/slices/customAvaiablity.slice";
 import { errorMessage } from "@config/app-config";
+import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
+import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../../../practitionerStyles";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { timeSlots } from "@utils/countDownTimer";
-import { getCachedUser } from "@config/msal-auth";
 require("moment-timezone");
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, timezone }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -132,7 +133,6 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
     setOpenSuccessDialog(false);
     setCustomCreateView(false);
   };
-  console.log(fromDate, "toDate");
   return (
     <>
       <Grid container spacing={2}>

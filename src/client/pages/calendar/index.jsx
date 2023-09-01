@@ -105,21 +105,24 @@ const CalenderView = ({
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           setScrollToLeft(0);
           let reso = [];
+          let resoIds = [];
           const resoMap = {};
           const tempCancelledEvents = [];
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
-              resoMap[employee?.employeeId] = {
-                ...employee,
-                count:
-                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
-                    ? (resoMap[employee?.employeeId]?.count || 0) + 1
-                    : resoMap[employee?.employeeId]?.count,
-                fName: employee?.firstName.toLowerCase(),
-                lName: employee?.lastName.toLowerCase()
-              };
-            });
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.toLowerCase() === "cancelled") {
+              if(!resoMap[employee?.employeeId]) {
+                resoMap[employee?.employeeId] = {
+                  ...employee,
+                  count: (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count,
+                  fName: employee?.firstName.toLowerCase(),
+                  lName: employee?.lastName.toLowerCase()
+                }
+                resoIds.push(employee?.employeeId);
+              } else {
+                resoMap[employee?.employeeId]["count"] = (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count;
+              }
+            })
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -171,8 +174,8 @@ const CalenderView = ({
               console.log(tempCancelledEvents, "tempCancelledEvents");
             }
           });
-          reso = Object.values(resoMap);
-          reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+          reso = resoIds.map(resoId => resoMap[resoId])
+          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setResourceMap(reso);
           setPractitionerEvents(flatten(tempEvents));
           setCancelledEvents(flatten(tempCancelledEvents));
@@ -550,25 +553,23 @@ const CalenderView = ({
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           let reso = [];
+          let resoIds = [];
           const resoMap = {};
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
-              resoMap[employee?.employeeId] = {
-                ...employee,
-                count:
-                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
-                    ? (resoMap[employee?.employeeId]?.count || 0) + 1
-                    : resoMap[employee?.employeeId]?.count,
-                fName: employee?.firstName.toLowerCase(),
-                lName: employee?.lastName.toLowerCase()
-              };
-            });
-
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.toLowerCase() === "cancelled") {
-              tempCancelledEvents.push(resource.clients);
-            }
-
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+              if(!resoMap[employee?.employeeId]) {
+                resoMap[employee?.employeeId] = {
+                  ...employee,
+                  count: (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count,
+                  fName: employee?.firstName.toLowerCase(),
+                  lName: employee?.lastName.toLowerCase()
+                }
+                resoIds.push(employee?.employeeId);
+              } else {
+                resoMap[employee?.employeeId]["count"] = (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count;
+              }
+            })
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -593,8 +594,8 @@ const CalenderView = ({
               }
             }
           });
-          reso = Object.values(resoMap);
-          reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+          reso = resoIds.map(resoId => resoMap[resoId])
+          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setFilteredResources(reso);
         } else {
           setFilteredResources(resp);
