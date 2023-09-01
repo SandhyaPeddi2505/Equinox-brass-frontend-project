@@ -310,7 +310,7 @@ const AppointmentDetails = () => {
         {!isEmpty(customerData) && !isPaid ? (
           <>
             {" "}
-            {hasAccess(PERMISSIONS.CancelBooking, userLocations) && (
+            {hasAccess(PERMISSIONS.CancelBooking, userLocations, selectedEvent?.locationId) && (
               <Button
                 type="submit"
                 onClick={() => setAppointmentCancel(true)}
@@ -319,7 +319,7 @@ const AppointmentDetails = () => {
                 {locales[language].CANCEL_APPOINTMENT}
               </Button>
             )}
-            {hasAccess(PERMISSIONS.RescheduleBooking, userLocations) && (
+            {hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
               <>
                 {!appointmentDetails?.recurringType ? (
                   <Button

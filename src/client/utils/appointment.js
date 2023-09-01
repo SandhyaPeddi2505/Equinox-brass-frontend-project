@@ -1,7 +1,10 @@
+import { ANY_PRACTITIONER_IDS, OTHER_MEETINGS } from "../../../config/app-config";
+
+import { DATE_CONFIG } from "@config/app-config";
 import Icons from "@assets/images/icons";
 import { find as _find } from "lodash";
-import { ANY_PRACTITIONER_IDS, OTHER_MEETINGS } from "../../../config/app-config";
 import { locales } from "@translations";
+import moment from "moment";
 
 export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
@@ -82,8 +85,16 @@ export const renderSlot = (slot) => {
     }
   }
 };
+
 export const convertTime12to24 = (time12h) => {
-  const [time, modifier] = time12h.split(" ");
+  const dateTimeRegex = /^\w+\s\w+\s\d{2}\s\d{4}\s\d{2}:\d{2}:\d{2}\s\w+\+\d{4}\s\(.+\)$/; // Full Date Time format
+  const timeRegex = /^(0?[1-9]|1[0-2]):[0-5][0-9]\s[APap][Mm]$/; // Time format
+  let tempTime = time12h;
+  if (!timeRegex.test(time12h)) {
+    tempTime = moment(time12h).format(DATE_CONFIG.TIME_FORMAT_AM_PM);
+  } 
+
+  const [time, modifier] = tempTime.split(" ");
   let [hours, minutes] = time.split(":");
   if (hours === "12") {
     hours = "00";
@@ -93,6 +104,7 @@ export const convertTime12to24 = (time12h) => {
   }
   return `${hours}:${minutes}`;
 };
+
 export const getName = (userInfo) => {
   if (userInfo) {
     return `${userInfo.firstName} ${userInfo.lastName}`;

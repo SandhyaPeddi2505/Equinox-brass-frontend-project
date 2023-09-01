@@ -3,7 +3,6 @@ import {
   Box,
   Button,
   CircularProgress,
-  Dialog,
   Divider,
   Grid,
   IconButton,
@@ -12,15 +11,15 @@ import {
   Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { DATE_CONFIG, PREFERENCES } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
-import { cancelEvent, getAvailableSlots, updateCheckIn } from "@redux/slices/universalCalendar.slice";
+import { cancelEvent, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import {
   convertTime12to24,
   getFullName,
   getFullServiceName,
   getInitials,
-  getOtherAppointment,
-  getTimeSlots
+  getOtherAppointment
 } from "@utils/appointment";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -31,17 +30,16 @@ import CalendarStyles from "../calendarStyleConstants";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
-import { DATE_CONFIG } from "@config/app-config";
+import ConfirmationDialog from "./confirmationDialog";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { REDUX_KEYS } from "@config/app-config";
 import { first as _first } from "lodash";
+import { convertDateToAMPM } from "@utils/date";
 import { decryptData } from "@utils/common";
 import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { useNavigate } from "react-router-dom";
-import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 
 export default function AppointmentPopover({
   selectedEvent,
@@ -51,17 +49,17 @@ export default function AppointmentPopover({
   fetchEvents,
   currentUserId,
   showMyCalendar,
-  locationId,
+  locationId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
-  const test = useSelector((state) => state[REDUX_KEYS.APPOINTMENT])
-  const [timeSlot, setTimeSlot] = useState(`${moment(new Date(selectedEvent?.start)).format("hh:mm A")} - ${moment(new Date(selectedEvent?.end)).format("hh:mm A")}`);
+  const [timeSlot, setTimeSlot] = useState(
+    `${convertDateToAMPM(new Date(selectedEvent?.start))} - ${convertDateToAMPM(new Date(selectedEvent?.end))}`
+  );
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-  
+
   const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.start).format(DATE_CONFIG.DATE_FORMAT));
-  const [availableSlots, setAvailableSlots] = useState([]);
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
   const [openWarningDialog, setOpenWarningDialog] = useState(false);
@@ -87,83 +85,62 @@ export default function AppointmentPopover({
   const fetchTimeSlots = (selectedDate) => {
     //Fetching Time Slot Start
     const selectedService = selectedEvent?.services ?? [];
-    if(selectedService.length) {
-      const eventTypeId = selectedService[0]?.id;
-      const addons = selectedService[0]?.addons;
+    if (selectedService.length) {
+      const eventTypeId = _first(selectedService)?.id;
+      const addons = _first(selectedService)?.addons;
       const resourceId = selectedEvent?.resourceId;
       const apiPayload = {
         locationId,
         eventTypeId,
         preference: {
-          type: "PRACTITIONER",
+          type: PREFERENCES.PRACTITIONER,
           value: resourceId
         },
         addons,
         date: moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)
       };
-      const timeSlotsData = dispatch(getPractitionersAvailabilities(apiPayload))
+      const timeSlotsData = dispatch(getPractitionersAvailabilities(apiPayload));
       timeSlotsData.then((res) => {
         const practTimeSlots = res?.payload?.result?.filter((practitioner) => {
-          return parseInt(practitioner?.employeeId) === parseInt(resourceId)
-        })
-        const arrPractTimeSlots  = practTimeSlots ?? []
-        const timeSlotPrepData = []
-        if(selectedEvent && !isDateChanged) {
-          timeSlotPrepData.push({ 
-            "title": moment(selectedEvent?.start, ["HH:mm"]).format("h:mm A") + " - " + moment(selectedEvent?.end, ["HH:mm"]).format("h:mm A")
-          })
-        }
-        arrPractTimeSlots[0]?.timeSlots?.map((timeSlotObj) => {
-          const st = moment(timeSlotObj?.startTime, ["HH:mm"]).format("h:mm A");
-          const et = moment(timeSlotObj?.endTime, ["HH:mm"]).format("h:mm A");
-          timeSlotPrepData.push({ "title": st + " - " + et });
+          return parseInt(practitioner?.employeeId) === parseInt(resourceId);
         });
-        setTimeRange(timeSlotPrepData ?? [])
-      })
+        const arrPractTimeSlots = practTimeSlots ?? [];
+        const timeSlotPrepData = [];
+        if (selectedEvent && !isDateChanged) {
+          timeSlotPrepData.push({
+            title: convertDateToAMPM(selectedEvent?.start) + " - " + convertDateToAMPM(selectedEvent?.end)
+          });
+        }
+        _first(arrPractTimeSlots)?.timeSlots?.map((timeSlotObj) => {
+          const st = convertDateToAMPM(timeSlotObj?.startTime);
+          const et = convertDateToAMPM(timeSlotObj?.endTime);
+          timeSlotPrepData.push({ title: st + " - " + et });
+        });
+        setTimeRange(timeSlotPrepData ?? []);
+      });
     }
-    //Fetching Time Slot End    
-  }
+    //Fetching Time Slot End
+  };
 
   const isSkip = useRef(true);
-
-  useEffect(() => {
-    fetchTimeSlots(selectedDate)
-  }, [selectedDate])
-
   useEffect(() => {
     if (isSkip.current) {
       isSkip.current = false;
       return;
     }
-    dispatch(getAvailableSlots(selectedEvent?.resourceId))
-      .unwrap()
-      .then((resp) => {
-        if (resp[0]) {
-          setAvailableSlots(resp[0].availableSlots);
-        }
-      })
-      .catch((err) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
-  }, []);
+    fetchTimeSlots(selectedDate);
+  }, [selectedDate]);
 
   useEffect(() => {
-    if(timeRange?.length === 0) {
-      setIsSaveDisabled(true)
+    if (timeRange?.length === 0) {
+      setIsSaveDisabled(true);
     } else {
-      (isDateChanged || isTimeSlotChanged) && setIsSaveDisabled(false)
+      (isDateChanged || isTimeSlotChanged) && setIsSaveDisabled(false);
     }
-    if(isDateChanged) {
-      setTimeSlot(timeRange[0]?.title ?? "NA")
+    if (isDateChanged && timeRange?.length) {
+      setTimeSlot(_first(timeRange)?.title ?? "NA");
     }
-  }, [isDateChanged, isTimeSlotChanged, timeRange])
-  
+  }, [isDateChanged, isTimeSlotChanged, timeRange]);
 
   const handleCheckIn = () => {
     const body = {
@@ -178,8 +155,10 @@ export default function AppointmentPopover({
     dispatch(updateCheckIn(body))
       .unwrap()
       .then((resp) => {
-        setIsCheckIn(true);
-        isAppointmentCheckedIn();
+        if (resp) {
+          setIsCheckIn(true);
+          isAppointmentCheckedIn();
+        }
       })
       .catch((err) => {
         dispatch(
@@ -195,12 +174,7 @@ export default function AppointmentPopover({
     date: new Date(selectedEvent?.start),
     timeSlot: selectedEvent?.start + "-" + selectedEvent?.end
   };
-  const {
-    handleSubmit,
-    control,
-    reset,
-    formState: { errors }
-  } = useForm({
+  const { handleSubmit, control } = useForm({
     defaultValues: formValues,
     values: formValues
   });
@@ -214,19 +188,18 @@ export default function AppointmentPopover({
         rescheduledBy: currentUserId,
         appointmentNotes: "Rescheduled",
         event: {
-          startDate: moment(data?.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-          startTime: data?.timeSlot ? convertTime12to24(data?.timeSlot?.split("-")[0]?.trim()) : "",
+          startDate: moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+          startTime: timeSlot ? convertTime12to24(timeSlot?.split("-")[0]?.trim()) : ""
         }
       }
     };
-    
     rescheduleEvent(reschedulePayload);
   };
 
   const rescheduleEvent = (payload) => {
     dispatch(updateAppointment(payload))
       .unwrap()
-      .then((resp) => {
+      .then(() => {
         dispatch(
           showSnackBar({
             open: true,
@@ -248,7 +221,6 @@ export default function AppointmentPopover({
       });
   };
 
-  const onError = (data) => {};
   const navigate = useNavigate();
 
   const handleNavigateViewDetails = () => {
@@ -258,13 +230,6 @@ export default function AppointmentPopover({
       onClose();
       navigate("/appointment-details", { state: { selectedEvent, showMyCalendar } });
     }
-  };
-
-  const getTimeSlotsByDate = (date) => {
-    const timeSlots = availableSlots?.find((x) => {
-      return moment(x?.date).format(DATE_CONFIG.DATE_FORMAT) === moment(date).format(DATE_CONFIG.DATE_FORMAT);
-    });
-    return getTimeSlots(timeSlots?.timeSlots);
   };
 
   const handleClose = () => {
@@ -289,7 +254,7 @@ export default function AppointmentPopover({
     };
     dispatch(cancelEvent(payload))
       .unwrap()
-      .then((resp) => {
+      .then(() => {
         setIsLoading(false);
         dispatch(
           showSnackBar({
@@ -383,13 +348,13 @@ export default function AppointmentPopover({
 
         <Divider sx={CalendarStyles().divider}></Divider>
 
-        <form onSubmit={handleSubmit(onSubmit, onError)}>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <Grid container spacing={2}>
             <Grid item lg={6}>
               <Controller
                 control={control}
                 name={"date"}
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { onChange } }) => (
                   <Autocomplete
                     freeSolo
                     disabled={selectedEvent?.otherAppointmentTypeId !== 0}
@@ -431,7 +396,7 @@ export default function AppointmentPopover({
               <Controller
                 control={control}
                 name={"timeSlot"}
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { onChange } }) => (
                   <Autocomplete
                     freeSolo
                     disabled={selectedEvent?.otherAppointmentTypeId !== 0}
@@ -482,10 +447,10 @@ export default function AppointmentPopover({
                     <Typography component="div" sx={CalendarStyles().serviceText}>
                       {selectedEvent?.services
                         ? selectedEvent?.services?.map((x) => {
-                          if(x.eventInstanceId === selectedEvent.eventInstanceId) {
-                            return getFullServiceName({ parentServiceName: x?.parentServiceName, name: x?.name })
-                          }
-                        })
+                            if (x.eventInstanceId === selectedEvent.eventInstanceId) {
+                              return getFullServiceName({ parentServiceName: x?.parentServiceName, name: x?.name });
+                            }
+                          })
                         : ""}
                     </Typography>
                   </>
@@ -508,8 +473,8 @@ export default function AppointmentPopover({
                   {locales[language].ADD_ONS}
                 </Typography>
                 <Typography component="div" sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}>
-                  {selectedEvent?.services &&
-                    selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId)[0]
+                  {selectedEvent?.services?.length &&
+                    _first(selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId))
                       ?.addOn?.map((x) => x.name)
                       .join(", ")}
                 </Typography>
@@ -538,11 +503,7 @@ export default function AppointmentPopover({
                   disabled={isSaveDisabled}
                   autoFocus
                   onClick={handleSubmit(onSubmit)}
-                  sx={
-                    isSaveDisabled
-                      ? CalendarStyles().disabledButton
-                      : CalendarStyles().saveButton
-                  }
+                  sx={isSaveDisabled ? CalendarStyles().disabledButton : CalendarStyles().saveButton}
                 >
                   {locales[language].SAVE}
                 </Button>
@@ -555,29 +516,12 @@ export default function AppointmentPopover({
           </Box>
         </form>
         {/* Confirm Dialog */}
-        <Dialog open={openWarningDialog} onClose={handleClose} sx={CalendarStyles().warningConfirmContainer}>
-          <Box sx={CalendarStyles().textAlignEnd}>
-            <CloseIcon onClick={handleClose} sx={CalendarStyles().closeIcon}></CloseIcon>
-          </Box>
-          <Box component="div" sx={CalendarStyles().confirmDialog}>
-            <img src={warningIcon} />
-            <Box component="div" sx={CalendarStyles().warningTitle}>
-              {locales[language].ARE_YOU_SURE}
-            </Box>
-
-            <Box component="div" sx={CalendarStyles().warningTextViewDetails}>
-              {locales[language].VIEWDETAILS_WARNING}
-            </Box>
-          </Box>
-          <Box sx={{ textAlign: "center", marginTop: "32px" }}>
-            <Button onClick={handleClose} sx={CalendarStyles().noButton}>
-              {locales[language].NO}
-            </Button>
-            <Button onClick={() => handleYesButton()} sx={CalendarStyles().yesButton}>
-              {locales[language].YES}
-            </Button>
-          </Box>
-        </Dialog>
+        <ConfirmationDialog
+          handleClose={handleClose}
+          handleYesButton={handleYesButton}
+          openWarningDialog={openWarningDialog}
+          language={language}
+        />
       </Box>
     </>
   );

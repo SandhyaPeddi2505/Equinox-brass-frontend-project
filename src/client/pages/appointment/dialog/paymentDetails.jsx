@@ -1,29 +1,30 @@
-import React, { useState, useRef } from "react";
 import { Box, Paper, RadioGroup, Typography } from "@mui/material";
-import { locales } from "@translations";
-import AppointmentStyles from "../AppointmentStyleConstants";
-import { useSelector, useDispatch } from "react-redux";
-import CardFile from "@pages/client/components/profileComponent/cardFile";
-import { getClientDetails } from "@redux/slices/client/details.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { getCountryStateNameByIds, postAxiosCall, setCookie, clearCookie, getCookie } from "@utils/common";
-import RefreshIcon from "@mui/icons-material/Refresh";
-import Backdrop from "@components/loader";
-import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS, DELAY } from "@config/app-config";
+import { COOKIE, COUNTRY_NAMES, DELAY, STATUS_CHECKS } from "@config/app-config";
+import React, { useRef, useState } from "react";
+import { clearCookie, getCookie, getCountryStateNameByIds, postAxiosCall, setCookie } from "@utils/common";
+import { useDispatch, useSelector } from "react-redux";
 
-function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleIsCardAdded, cardSelected }) {
+import AppointmentStyles from "../AppointmentStyleConstants";
+import Backdrop from "@components/loader";
+import CardFile from "@pages/client/components/profileComponent/cardFile";
+import RefreshIcon from "@mui/icons-material/Refresh";
+import { getClientDetails } from "@redux/slices/client/details.slice";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+
+function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleIsCardAdded, cardSelected, setClientCardsList }) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const { language } = globalReducer;
   const [showRefreshIcon, setShowRefreshIcon] = useState(false);
-  const [clientCardsListData, setClientCardsListData] = useState(clientCardsList);
   const [isLoading, setIsLoading] = useState(false);
+  const [showRefreshButton, setShowRefreshButton] = useState(false);
   const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
   const timeLapsCount = useRef(0);
 
-  const cardsCount = clientCardsListData?.length;
+  const cardsCount = clientCardsList?.length;
   const redirectURL = process.env.PAYMENT_APP_HOST;
   const cookieOptions = {
     expires: new Date(Date.now() + 20 * 60 * 1000),
@@ -76,6 +77,11 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
     }, delayTime);
   };
 
+  const handleRefereshButton = () => {
+    setIsLoading(true);
+    updateClientCardsList();
+  };
+
   const checkIsClientUpdated = () => {
     clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
     const clientUpdateInterval = setInterval(() => {
@@ -84,17 +90,18 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
         stopInterval(clientUpdateInterval);
         showRetryMessage();
       }
-    }, 2000);
+    }, 4000);
   };
 
   const showRetryMessage = () => {
     clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
     setIsLoading(false);
+    setShowRefreshButton(true);
     dispatch(
       showSnackBar({
         open: true,
         message: locales[language].ADD_CARD_FAILED_MSG,
-        type: STATUS_CHECKS.ERROR
+        type: STATUS_CHECKS.WARNING
       })
     );
   };
@@ -135,13 +142,28 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
       .unwrap()
       .then((resp) => {
         setShowRefreshIcon(false);
-        if (resp?.data?.cardOnFile?.length <= cardsCount) {
-          timeLapsCount.current = timeLapsCount.current + 1;
+        if (!showRefreshButton) {
+          if (resp?.data?.cardOnFile?.length <= cardsCount) {
+            timeLapsCount.current = timeLapsCount.current + 1;
+          } else {
+            stopInterval(clientUpdateInterval);
+            setIsLoading(false);
+          }
+          setClientCardsList(resp?.data?.cardOnFile);
         } else {
-          stopInterval(clientUpdateInterval);
+          if (resp?.data?.cardOnFile?.length > cardsCount) {
+            setShowRefreshButton(false);
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: locales[language].ADD_CARD_SUCCESS_MSG,
+                type: STATUS_CHECKS.SUCCESS
+              })
+            );
+          }
+          setClientCardsList(resp?.data?.cardOnFile);
           setIsLoading(false);
         }
-        setClientCardsListData(resp?.data?.cardOnFile);
       })
       .catch((err) => {
         dispatch(
@@ -170,8 +192,8 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
           name="radio-buttons-group"
           sx={{ display: "flex" }}
         >
-          {clientCardsListData?.length
-            ? clientCardsListData.map((item) => {
+          {clientCardsList?.length
+            ? clientCardsList.map((item) => {
                 return (
                   <Box key={item} sx={AppointmentStyles().paymentCardBox}>
                     <CardFile key={item.cardNumber} isEdit={true} card={item} />
@@ -183,6 +205,18 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
         {showRefreshIcon && (
           <Box mt={2}>
             <RefreshIcon onClick={handleReferesh} />
+          </Box>
+        )}
+        {showRefreshButton && (
+          <Box
+            disabled={!showRefreshIcon}
+            onClick={() => {
+              handleRefereshButton();
+            }}
+            sx={AppointmentStyles().addNewGiftCard}
+          >
+            <RefreshIcon style={{ alignSelf: "center", fontSize: "20px" }} />
+            {locales[language].REFRESH}{" "}
           </Box>
         )}
         <Box

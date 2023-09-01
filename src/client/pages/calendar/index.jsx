@@ -99,15 +99,21 @@ const CalenderView = ({
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           setScrollToLeft(0);
           let reso = [];
+          let resoIds = [];
           const resoMap = {};
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
-              resoMap[employee?.employeeId] = {
+              if(!resoMap[employee?.employeeId]) {
+                resoMap[employee?.employeeId] = {
                   ...employee,
                   count: (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count,
                   fName: employee?.firstName.toLowerCase(),
                   lName: employee?.lastName.toLowerCase()
                 }
+                resoIds.push(employee?.employeeId);
+              } else {
+                resoMap[employee?.employeeId]["count"] = (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count;
+              }
             })
             if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
               const tempResourceObj = {
@@ -134,8 +140,8 @@ const CalenderView = ({
               }
             }
           });
-          reso = Object.values(resoMap);
-          reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+          reso = resoIds.map(resoId => resoMap[resoId])
+          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setResourceMap(reso);
           setPractitionerEvents(flatten(tempEvents));
         }
@@ -494,15 +500,21 @@ const CalenderView = ({
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           let reso = [];
+          let resoIds = [];
           const resoMap = {};
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
-              resoMap[employee?.employeeId] = {
+              if(!resoMap[employee?.employeeId]) {
+                resoMap[employee?.employeeId] = {
                   ...employee,
                   count: (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count,
                   fName: employee?.firstName.toLowerCase(),
                   lName: employee?.lastName.toLowerCase()
                 }
+                resoIds.push(employee?.employeeId);
+              } else {
+                resoMap[employee?.employeeId]["count"] = (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count;
+              }
             })
             if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
               const tempResourceObj = {
@@ -529,8 +541,8 @@ const CalenderView = ({
               }
             }
           });
-          reso = Object.values(resoMap)
-          reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+          reso = resoIds.map(resoId => resoMap[resoId])
+          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setFilteredResources(reso);
         } else {
           setFilteredResources(resp);

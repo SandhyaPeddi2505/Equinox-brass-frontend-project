@@ -14,20 +14,27 @@ import {
   Select,
   CircularProgress
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { getCachedUser } from "@config/msal-auth";
 import CloseIcon from "@mui/icons-material/Close";
 import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
 import ClockIcon from "@assets/images/svg/clock-dark-icon.svg";
 import moment from "moment";
-import { addOtherAppointment } from "@redux/slices/universalCalendar.slice";
-import { useDispatch } from "react-redux";
+import {
+  addOtherAppointment,
+  getOtherAppointmentOptions,
+  getOtherAppointmentCreate
+} from "@redux/slices/universalCalendar.slice";
+import { useDispatch, useSelector } from "react-redux";
 import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage } from "@config/app-config";
-import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
-import { get } from "lodash";
+import { get, first as _first } from "lodash";
 import { showSnackBar } from "@redux/slices/global";
+
 export default function AddOtherDialog(props) {
+  const navigations = useSelector((state) => state.navigationMenus);
+  const currentUserId = navigations?.data?.userId;
+  const currentEmployeeId = navigations?.data?.employeeId;
   const dispatch = useDispatch();
   const { event } = props;
   const [endTime, setEndTime] = useState(() => {
@@ -42,7 +49,9 @@ export default function AddOtherDialog(props) {
   const [showError, setShowError] = useState(false);
   const [appointmentId, setAppointmentId] = useState();
   const [selectedDurationId, setDurationId] = useState(1);
+  const [reasons, setReasons] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [selectReason, setSelectReason] = useState("");
   const setDuration = (id) => {
     setDurationId(id);
     if (id === 1 || id === 2) {
@@ -58,8 +67,34 @@ export default function AddOtherDialog(props) {
       setEndTime(end);
     }
   };
+  useEffect(() => {
+    getAppointmentOptions();
+  }, []);
+
+  const getAppointmentOptions = () => {
+    dispatch(getOtherAppointmentOptions())
+      .unwrap()
+      .then((response) => {
+        if (response) {
+          const events = _first(response?.result)?.events;
+          if (events?.length) {
+            setReasons(events);
+          }
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
   const handleChangeSelect = (event) => {
     const selected = event.target.value;
+    setSelectReason(selected);
     setShowError(false);
     const selectedMeeting = OTHER_MEETINGS.find((m) => {
       if (m.id === selected) {
@@ -71,20 +106,20 @@ export default function AddOtherDialog(props) {
   };
 
   const submitDetails = () => {
-    if (!selectedMeetingType) setShowError(!showError);
+    if (!selectReason) setShowError(true);
     else {
+      setShowError(false);
       setIsLoading(true);
       const payload = {
         date: moment(startTime).format(DATE_CONFIG.YEAR_DATE_FORMAT),
         startTime: moment(startTime).format(DATE_CONFIG.TIME_24_HRS),
         endTime: moment(endTime).format(DATE_CONFIG.TIME_24_HRS),
-        trainerId: event?.resourceId || props?.trainerId,
-        otherAppointentType: selectedMeetingType,
-        otherAppointmentId: appointmentId,
         locationId: props?.selectedLocation,
-        createdBy: getCachedUser().username
+        eventTypeId: selectReason, // event id need to pass
+        employeeId: event?.resourceId || props?.trainerId,
+        createdBy: currentUserId
       };
-      dispatch(addOtherAppointment(payload))
+      dispatch(getOtherAppointmentCreate(payload))
         .then(() => {
           props.handleOtherClose();
           setIsLoading(false);
@@ -163,13 +198,14 @@ export default function AddOtherDialog(props) {
                       onChange={handleChangeSelect}
                       label="Select Reason"
                     >
-                      {OTHER_MEETINGS.map((m) => {
-                        return (
-                          <MenuItem selected={m.id === appointmentId} value={m.id}>
-                            {m.name}
-                          </MenuItem>
-                        );
-                      })}
+                      {reasons &&
+                        reasons.map((m) => {
+                          return (
+                            <MenuItem selected={m.eventId === appointmentId} value={m.eventId}>
+                              {m.name}
+                            </MenuItem>
+                          );
+                        })}
                     </Select>
                     {showError && (
                       <Typography
