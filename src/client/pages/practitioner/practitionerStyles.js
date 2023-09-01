@@ -107,7 +107,7 @@ export const styleData = {
   avatarStyle: {
     width: "55px",
     height: "55px",
-    marginRight: { lg: "10px", md: "0" }
+    marginRight: { lg: "13px", md: "0" }
   },
   listStyle: {
     bgcolor: (theme) => theme.palette.background.default,
@@ -141,11 +141,29 @@ export const styleData = {
     cursor: "pointer"
   },
   startTime: {
-    width: "144px",
+    width: {
+      xxxl: "284px",
+      xxl: "196px",
+      xl: "",
+      tripplelg: "166px",
+      doublelg: "150px",
+      lg: "144px",
+      md: "130px",
+      sm: "120px"
+    },
     marginRight: "8px"
   },
   endTime: {
-    width: "144px",
+    width: {
+      xxxl: "284px",
+      xxl: "196px",
+      xl: "",
+      tripplelg: "166px",
+      doublelg: "150px",
+      lg: "144px",
+      md: "130px",
+      sm: "120px"
+    },
     "& .MuiFormHelperText-root": {
       textAlign: "right",
       fontWeight: "400",
@@ -172,12 +190,12 @@ export const styleData = {
     width: "100%"
   },
   datepickerStyle: {
-    width: "189px",
+    width: { xxxl: "284px", xxl: "196px", xl: "", lg: "189px", md: "144px", sm: "130px" },
     marginRight: "10px",
     svg: { color: "#8C71DF" }
   },
   datepickerStyle2: {
-    width: "189px",
+    width: { xxxl: "284px", xxl: "196px", xl: "", lg: "189px", md: "144px", sm: "130px" },
     svg: { color: "#8C71DF" }
   },
   switchStyle: {
