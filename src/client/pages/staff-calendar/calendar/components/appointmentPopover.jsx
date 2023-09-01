@@ -91,9 +91,6 @@ export default function AppointmentPopover({
     const xDate = moment(startDate);
     const sevenDaysBeforeX = xDate.clone().subtract(totalDateCount/2, 'days');
     const sevenDaysAfterX = xDate.clone().add(totalDateCount/2, 'days');
-    console.log(sevenDaysBeforeX);
-    console.log(sevenDaysAfterX);
-
     return getDatesRange(sevenDaysBeforeX, sevenDaysAfterX);
   };
   const dateOptions = getAvailableDateSlotsData(_selectedDate);
