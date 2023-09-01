@@ -921,6 +921,14 @@ const CalendarStyles = () => {
     marginTop: "24px",
     color: (theme) => theme.palette.success.accentGreen
   };
+  const cancelledApptText = {
+    display: "flex",
+    gap: "8px",
+    fontWeight: "500",
+    fontSize: "14px",
+    marginTop: "24px",
+    color: "#E56D8D"
+  };
   const checkInIcon = {
     marginRight: "4px"
   };
@@ -1407,7 +1415,8 @@ const CalendarStyles = () => {
     validationText,
     clientDetailsBox,
     paidClientDetailsBox,
-    recurringIcon
+    recurringIcon,
+    cancelledApptText
   };
 };
 

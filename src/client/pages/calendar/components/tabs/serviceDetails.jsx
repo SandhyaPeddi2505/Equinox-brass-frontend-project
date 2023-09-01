@@ -11,7 +11,6 @@ import { useSelector } from "react-redux";
 export default function ServiceDetails({ service, selectedEvent }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  console.log(selectedEvent, "selectedEvent");
   return (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
@@ -51,7 +50,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].PRACTITIONER}
             </Typography>
             <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
-              {selectedEvent ? selectedEvent?.practitionerDetails?.firstName : service?.practitioner?.name}
+              {service?.practitioner?.name}
             </Typography>
           </Box>
         </Grid>
@@ -61,7 +60,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].SERVICE_LOCATION}
             </Typography>
             <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
-              {selectedEvent ? selectedEvent?.locationName : service?.serviceLocation}
+              {service?.serviceLocation}
             </Typography>
           </Box>
         </Grid>

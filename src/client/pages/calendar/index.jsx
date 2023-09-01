@@ -63,7 +63,6 @@ const CalenderView = ({
 
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
-  console.log(selectedDate);
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.practitionerId;
   const loggedinUserId = navigations?.data?.userId;
@@ -122,7 +121,7 @@ const CalenderView = ({
                 resoMap[employee?.employeeId]["count"] = (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count;
               }
             })
-            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -132,10 +131,9 @@ const CalenderView = ({
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
-                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                eventInstanceStatus: resource.eventInstanceStatus
               };
-
-              // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
                   tempResourceObj.resourceId = client?.employeeId;
@@ -171,7 +169,6 @@ const CalenderView = ({
                 delete tempResourceObj.employeeId;
                 tempEvents.push(tempResourceObj);
               }
-              console.log(tempCancelledEvents, "tempCancelledEvents");
             }
           });
           reso = resoIds.map(resoId => resoMap[resoId])
@@ -321,7 +318,6 @@ const CalenderView = ({
   };
 
   const resourceTitleAccessor = (resource) => {
-    console.log(resource, "resourceTitleAccessor");
     // Return a JSX element with the custom resource title component
     return (
       <>
@@ -569,6 +565,31 @@ const CalenderView = ({
                 resoMap[employee?.employeeId]["count"] = (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count;
               }
             })
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
+              const tempResourceObj = {
+                startTime: resource.startTime,
+                start: new Date(resource.startTime),
+                endTime: resource.endTime,
+                end: new Date(resource.endTime),
+                eventInstanceId: resource.eventInstanceId,
+                locationId: resource.locationId,
+                locationName: resource.locationName,
+                isRecurring: resource.isRecurring,
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                eventInstanceStatus: resource.eventInstanceStatus
+              };
+              if (resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+                });
+              } else {
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
+                tempCancelledEvents.push(tempResourceObj);
+              }
+            }
             if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
               const tempResourceObj = {
                 startTime: resource.startTime,

@@ -24,7 +24,6 @@ export default function ClientCancelAppointment(props) {
   const { language } = globalReducer;
   const navigate = useNavigate();
   const { open, closeDialog, cancelEventDialogData, selectedDate, practitionerDetails } = props;
-  // console.log(practitionerDetails, "practitionerDetails");
 
   const handleClose = () => {
     closeDialog();
@@ -36,7 +35,7 @@ export default function ClientCancelAppointment(props) {
     navigate("/appointment-details", { state: { selectedEvent: item } });
   };
   useEffect(() => {
-    window.scroll(0, 0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   return (
@@ -91,7 +90,7 @@ export default function ClientCancelAppointment(props) {
             })}
 
           <DialogActions sx={DialogStyles().cancelActionBtn}>
-            <Button type="submit" autoFocus sx={DialogStyles().cancelOkBtn}>
+            <Button onClick={handleClose} type="submit" autoFocus sx={DialogStyles().cancelOkBtn}>
               Okay
             </Button>
           </DialogActions>
