@@ -73,7 +73,7 @@ const NewAppointmentDialog = ({
   const [serviceSelection, setServiceSelection] = useState([]);
   const [servicePackageSelection, setServicePackageSelection] = useState([]);
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
-  /* -----Select date and time tab utils----- */
+  /* -----Select addons tab utils----- */
   const [serviceAddOns, setServiceAddOns] = useState([]);
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
@@ -91,7 +91,6 @@ const NewAppointmentDialog = ({
   const [allTabsPayload, setAllTabsPayload] = useState({});
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
-  const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
   const multiRecurringWithStatusPayload = useSelector(
     (state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload
   )?.data;
@@ -102,7 +101,7 @@ const NewAppointmentDialog = ({
     handleSubmit,
     control,
     reset,
-    formState: { errors, isDirty },
+    formState: { errors },
     getValues,
     watch,
     trigger,

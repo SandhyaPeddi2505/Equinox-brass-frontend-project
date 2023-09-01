@@ -38,7 +38,6 @@ function AvailabilityTimeSlots({
   selectedCriteria,
   setSelectedSlots,
   selectedStates,
-  serviceAddOns,
   timeZone
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -65,7 +64,6 @@ function AvailabilityTimeSlots({
       dispatch(popMultiRecurringStatusPayload(selectedCriteria?.serviceId));
     }
   };
-  const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
   const filteredMultiRecurringPayload = multiRecurringPayload?.data?.filter(
     (item) => item.serviceId === selectedCriteria.serviceId
   );
