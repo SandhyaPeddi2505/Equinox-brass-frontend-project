@@ -343,10 +343,32 @@ const CommonStyleConstants = () => {
       }
     }
   };
+  const standardNoButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1,
+    bordercolor: (theme) => theme.palette.button.main,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    mr: 2,
+    width: "136px",
+    "&:hover": { backgroundColor: "transparent" }
+  };
+  const standardYesButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    width: "136px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
+  const confirmDialogRadius = { ".MuiPaper-root": { borderRadius: "10px" } };
+  const showStandardButtonBox = { textAlign: "center", marginBottom: "2px", marginTop: "-13px !important" };
   const getButtonStyles = (buttonAlign) => {
     const justifyContent = buttonAlign === "center" ? "center" : "flex-end";
     const marginTop = 4;
-
     return {
       display: "flex",
       justifyContent,
@@ -362,10 +384,14 @@ const CommonStyleConstants = () => {
     stepperBox,
     selectListItemAppointment,
     selectListItem,
+    standardYesButton,
+    confirmDialogRadius,
     selectDropDownBG,
     stepperBoxAppointment,
     newAppoinmentStepperbg,
     stepperGridBorderRight,
+    showStandardButtonBox,
+    standardNoButton,
     stepperStepsColumn,
     stepperButtonsRight,
     headerMenuItem,

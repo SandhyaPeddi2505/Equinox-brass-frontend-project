@@ -412,55 +412,21 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
       />
       <ConfirmDialog
         open={isDeleteOpen}
-        // onClose={handleDialogDeleteOpen}
-        // btnTxt={locales[language].YES}
-        // btnCancelTxt={locales[language].NO}
-        showCancel={true}
-        // onSave={() => handleDelete()}
+        onClose={handleDialogDeleteOpen}
+        showStandard={true}
+        onSave={() => handleDelete()}
       >
-        <Box sx={{ textAlign: "center", padding: "32px" }}>
+        <Box sx={{ textAlign: "center", padding: "32px , 52px", marginTop: "0px" }}>
           <img src={cancelAppointmentIcon} height="50" />
           <Typography
             sx={{ color: "#232429", fontSize: "19px", fontWeight: "600", marginBottom: "18px", marginTop: "26px" }}
           >
-            Are you sure?
+            {locales[language].ARE_YOU_SURE}
           </Typography>
           <Typography sx={{ color: "#232429", fontSize: "14px", fontWeight: "600" }}>
-            You want to delete the availability for
+            {locales[language].DELETE_AVAILABILITY}
           </Typography>
-          <Box sx={{ textAlign: "center", marginTop: "32px" }}>
-            <Button
-              onClick={handleDialogDeleteOpen}
-              sx={{
-                borderColor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.main,
-                border: 1,
-                bordercolor: (theme) => theme.palette.button.main,
-                padding: "8px 28px",
-                textTransform: "capitalize",
-                mr: 2,
-                width: "136px",
-                "&:hover": { backgroundColor: "transparent" }
-              }}
-            >
-              {locales[language].NO}
-            </Button>
-            <Button
-              onClick={() => handleDelete()}
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                padding: "8px 28px",
-                textTransform: "capitalize",
-                width: "136px",
-                "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
-              }}
-            >
-              {locales[language].YES}
-            </Button>
-          </Box>
+          <Typography sx={{ color: "#232429", fontSize: "14px", fontWeight: "600" }}>{locationName}</Typography>
         </Box>
       </ConfirmDialog>
     </div>
