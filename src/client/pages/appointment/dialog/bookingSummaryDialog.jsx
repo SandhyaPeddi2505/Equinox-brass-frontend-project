@@ -74,6 +74,8 @@ const BookingSummaryDialog = ({
   };
 
   const getAuthZeroTransaction = (selectedCardNumber) => {
+    console.log("clientCardsList", clientCardsList);
+    console.log("selectedCardNumber", selectedCardNumber);
     const payload = {
       facilityId: location?.id, // -- -> Location Id
       memberId: customerDetails?.externalId, // ---> Member Id / external Id
@@ -82,7 +84,7 @@ const BookingSummaryDialog = ({
     dispatch(zeroDollarTransaction(payload))
       .unwrap()
       .then((resp) => {
-        setIsLoading(false)
+        setIsLoading(false);
         if (
           resp?.data?.transactionDetails?.processorMessage?.toLowerCase() === locales[language].APPROVED.toLowerCase()
         ) {
@@ -120,7 +122,7 @@ const BookingSummaryDialog = ({
   };
 
   const recurringDetails = multiRecurringPayload?.data;
-  //calculating gratuity
+  // calculating gratuity
   useEffect(() => {
     if (servicesTotalAmount > 0) {
       if (gratuityType === GRATUITY.CASH) {
@@ -137,7 +139,7 @@ const BookingSummaryDialog = ({
     }
   }, [gratuityPercent, gratuityType, customGratuityValue, servicesTotalAmount]);
 
-  //calculating total recurring charges for services
+  // calculating total recurring charges for services
   useEffect(() => {
     if (servicesWithRecurring?.length) {
       let allRecurringCharges = servicesWithRecurring.reduce((acc, curr) => acc + curr.recurringCharges, 0);
@@ -153,7 +155,7 @@ const BookingSummaryDialog = ({
     dispatch(resetMultiRecurringstatusPayload());
     handleCloseDialog();
   };
-  //calculating services subtotal and tax based on recurring data
+  // calculating services subtotal and tax based on recurring data
   useEffect(() => {
     let totalServicesAmount = 0;
     let taxByAllServices = 0;
@@ -167,7 +169,7 @@ const BookingSummaryDialog = ({
 
   useEffect(() => {
     if (recurringDetails?.length && serviceSelection?.length && services.length) {
-      let serviceAppointments = [];
+      const serviceAppointments = [];
       recurringDetails.forEach((item) => {
         const service = serviceSelection.find((e) => e.id === item.serviceId);
         if (service) {
@@ -203,7 +205,7 @@ const BookingSummaryDialog = ({
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
   };
-  let successDataServices = [];
+  const successDataServices = [];
   const appointmentPayloadV2 = {
     validationOnly: false,
     locationId: location?.id,
@@ -479,9 +481,9 @@ const BookingSummaryDialog = ({
                   {locales[language].BACK}
                 </Button>
                 {serviceSelection?.length > 0 && (
-                  <Button 
-                    // disabled={!isCardAdded} 
-                    sx={AppointmentStyles().summarySelectButton} 
+                  <Button
+                    // disabled={!isCardAdded}
+                    sx={AppointmentStyles().summarySelectButton}
                     onClick={handleSubmit}
                   >
                     {" "}

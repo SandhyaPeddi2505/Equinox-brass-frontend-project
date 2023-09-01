@@ -42,7 +42,8 @@ export default function PaymentDetails({
   serviceDetails,
   customerDetails,
   selectedEvent,
-  setIsPaid
+  setIsPaid,
+  serviceName
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -64,8 +65,8 @@ export default function PaymentDetails({
   const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
 
   const getAddOnsRate = () => {
-    if (serviceDetails?.addOn) {
-      return serviceDetails?.addOn?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
+    if (serviceDetails?.addons) {
+      return serviceDetails?.addons?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
     } else {
       return 0;
     }
@@ -377,7 +378,7 @@ export default function PaymentDetails({
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
           <Divider sx={CalendarStyles().divider}></Divider>
           <Grid container spacing={2}>
-            {serviceDetails?.name && (
+            {serviceName && (
               <>
                 <Grid
                   item
@@ -388,9 +389,7 @@ export default function PaymentDetails({
                   <Typography>{locales[language].SERVICE?.toUpperCase()}</Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().paymentGridPadding}>
-                  <Typography sx={CalendarStyles().collapseTablePurchaseBold}>
-                    {serviceDetails?.name?.toUpperCase()}
-                  </Typography>
+                  <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceName.toUpperCase()}</Typography>
                 </Grid>
                 <Grid
                   item
@@ -404,7 +403,7 @@ export default function PaymentDetails({
                 </Grid>
               </>
             )}
-            {serviceDetails?.addOn && (
+            {serviceDetails?.addons && (
               <>
                 <Grid
                   item
@@ -413,14 +412,14 @@ export default function PaymentDetails({
                   sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
                 >
                   <Typography sx={{ ...CalendarStyles().collapseTableBody, ...CalendarStyles().textCaptilize }}>
-                    {serviceDetails?.addOn?.map((addOn, key) => {
+                    {serviceDetails?.addons?.map((addOn, key) => {
                       return <div key={key}>{addOn?.name}</div>;
                     })}
                   </Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
                   <Typography sx={CalendarStyles().collapseTableBody}>
-                    {serviceDetails?.addOn?.map((addOn, key) => {
+                    {serviceDetails?.addons?.map((addOn, key) => {
                       return <div key={key}>{`${GRATUITY.CUSTOM_DOLLAR}${getPriceFormat(addOn?.rate)}`}</div>;
                     })}
                   </Typography>

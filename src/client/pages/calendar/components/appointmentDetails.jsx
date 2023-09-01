@@ -291,6 +291,7 @@ const AppointmentDetails = () => {
           </Paper>
         </Grid>
         <Grid item lg={4} md={4}>
+          {console.log("customerData ", customerData)}
           <PaymentDetails
             customerDetails={customerData}
             serviceDetails={customerData?.serviceDetail}
@@ -298,6 +299,10 @@ const AppointmentDetails = () => {
             productPaymentDetails={customerData?.productPaymentDetails}
             selectedEvent={selectedEvent}
             setIsPaid={setIsPaid}
+            serviceName={getFullServiceName({
+              parentServiceName: appointmentDetails?.parentServiceName,
+              name: customerData?.serviceDetail?.name
+            })}
           />
         </Grid>
       </Grid>
