@@ -429,7 +429,7 @@ const CalenderView = ({
           </Box>
         </Box>
         {cancelledEvents?.filter((item) => item.employeeId === resource.employeeId)?.length > 0 && (
-          <Box sx={CalendarStyles().cancelBarBox, { paddingTop: "4px!important" }} onClick={() => handleCancelAppointment(resource.employeeId)}>
+          <Box sx={CalendarStyles().cancelBarBox} onClick={() => handleCancelAppointment(resource.employeeId)}>
             <Typography
               component="div"
               sx={(CalendarStyles().resourceTitle, CalendarStyles().cancelCountText)}
