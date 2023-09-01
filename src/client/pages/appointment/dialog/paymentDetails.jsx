@@ -14,6 +14,7 @@ import { showSnackBar } from "@redux/slices/global";
 
 function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleIsCardAdded, cardSelected, setClientCardsList }) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
+  const customerListData = useSelector((state) => state.addNewClientReducer?.addClientListing?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const { language } = globalReducer;
@@ -44,15 +45,16 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   };
 
   const getAddCardTokenDetails = () => {
-    const { country, state } = getCountryStateNameByIds(customerDetails?.countryId, customerDetails?.stateId);
+    const custData = customerDetails || customerListData;
+    const { country, state } = getCountryStateNameByIds(custData?.countryId, custData?.stateId);
     const payload = {
-      memberId: customerDetails?.externalId,
-      name: customerDetails?.name,
-      country: country || COUNTRY_NAMES.US,
-      city: customerDetails?.city,
+      memberId: custData?.externalId,
+      name: custData?.name,
+      country: custData?.countryCode || COUNTRY_NAMES.US,
+      city: custData?.city,
       state,
-      postalCode: "",
-      email: customerDetails?.email
+      postalCode: custData?.zip || "",
+      email: custData?.email
     };
     return postAxiosCall(payload);
   };
