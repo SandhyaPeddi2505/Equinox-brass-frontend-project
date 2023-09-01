@@ -58,7 +58,8 @@ const AppointmentDetails = () => {
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
-
+  // console.log(customerData);
+  console.log(selectedEvent, "selectedEvent");
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -235,17 +236,24 @@ const AppointmentDetails = () => {
                 <Box sx={CalendarStyles().userHeaderBoxContent}>
                   <img src={dialogUserImg} alt="logo-icon" style={CalendarStyles().profileImageStyle} />
                   <Typography sx={CalendarStyles().profileTypography}>
-                    {`${getCapitalizedText(customerData?.firstname)}
-                     ${getCapitalizedText(customerData?.lastname)}`}
+                    {selectedEvent
+                      ? selectedEvent?.firstName + " " + selectedEvent?.lastName
+                      : `${getCapitalizedText(customerData?.firstname)}
+                      ${getCapitalizedText(customerData?.lastname)}`}
                     <br />
                     <Box sx={CalendarStyles().customerIdContainer}>
                       <Typography sx={CalendarStyles().userHeaderContent}>
                         {locales[language].CLIENT_ID}
-                        <span style={CalendarStyles().customerIdText}> - {customerData?.externalId}</span>
+                        <span style={CalendarStyles().customerIdText}>
+                          {" "}
+                          - {selectedEvent ? selectedEvent?.externalId : customerData?.externalId}
+                        </span>
                       </Typography>
 
                       <Typography sx={CalendarStyles().userHeaderContent}>
-                        {!isEmpty(customerData) && renderMemberStatus(customerData?.clientType)}
+                        {selectedEvent
+                          ? renderMemberStatus(selectedEvent.clientType)
+                          : !isEmpty(customerData) && renderMemberStatus(customerData?.clientType)}
                       </Typography>
                     </Box>
                   </Typography>
