@@ -1,6 +1,6 @@
 import "../index.scss";
 
-import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH,STATUS_CHECKS } from "@config/app-config";
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH, STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
 import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
@@ -92,8 +92,10 @@ const NewAppointmentDialog = ({
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-  const multiRecurringWithStatusPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload)?.data;
-  const hasError = multiRecurringWithStatusPayload.some(item => item.recurring.type === STATUS_CHECKS.ERROR);
+  const multiRecurringWithStatusPayload = useSelector(
+    (state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload
+  )?.data;
+  const hasError = multiRecurringWithStatusPayload.some((item) => item.recurring.type === STATUS_CHECKS.ERROR);
 
   const {
     register,
@@ -444,17 +446,10 @@ const NewAppointmentDialog = ({
       if (selectUserApproach === USER_APPROACH.NEW) {
         validateFields(proceed);
       } else {
-        const { firstName, lastName, email, phoneNo, externalId, membershipStatus } = detailsData;
         createNewClient(
           {
-            firstName,
-            lastName,
-            email,
-            phoneNo,
-            createdBy,
-            membershipStatus,
-            defaultLocation: defaultLocation?.locationName,
-            externalId
+            ...detailsData,
+            createdBy
           },
           proceed
         );
@@ -486,7 +481,7 @@ const NewAppointmentDialog = ({
         );
       case 5:
         return (
-          !hasError && 
+          !hasError &&
           selectedSlots?.length > 0 &&
           selectedSlots.length === getAllValidServices(allTabsPayload, serviceAddOns)?.length
         );
