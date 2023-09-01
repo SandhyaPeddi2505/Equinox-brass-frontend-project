@@ -381,17 +381,10 @@ const QuickBookAppointment = ({
   };
   const onSubmitCallBack = (proceed) => {
     if (currentStep === 0) {
-      const { firstName, lastName, email, phoneNo, externalId, membershipStatus } = detailsData;
       createNewClient(
         {
-          firstName,
-          lastName,
-          email,
-          phoneNo,
-          createdBy,
-          membershipStatus,
-          defaultLocation: defaultLocation?.locationName,
-          externalId
+          ...detailsData,
+          createdBy
         },
         proceed
       );
