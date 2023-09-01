@@ -13,7 +13,7 @@ import {
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import { useSelector } from "react-redux";
 import rightArrowBlue from "@assets/images/svg/right-arrow-blue.svg";
 import CloseIcon from "@mui/icons-material/Close";
@@ -24,7 +24,7 @@ export default function ClientCancelAppointment(props) {
   const { language } = globalReducer;
   const navigate = useNavigate();
   const { open, closeDialog, cancelEventDialogData, selectedDate, practitionerDetails } = props;
-
+  console.log(cancelEventDialogData, "cancelEventDialogData");
   const handleClose = () => {
     closeDialog();
   };
@@ -73,8 +73,10 @@ export default function ClientCancelAppointment(props) {
                     </Typography>
                     <Box sx={DialogStyles().cancelTime}>
                       <Typography sx={DialogStyles().cancelTimeContent}>
-                        {/* 8:00 AM - 9:30 AM | 90 min. */}
-                        {item && item.services[0]?.name}
+
+                        {item?.start && moment(item?.start).format(TIME_FORMAT.TIME)}
+                        {"-"}
+                        {item?.end && moment(item?.end).format(TIME_FORMAT.TIME)} {"|"} {item && item?.services[0]?.name}
                       </Typography>
                       <Button sx={DialogStyles().cancelSubmitBtn} onClick={() => navigateToViewDetails(item, key)}>
                         View Details
