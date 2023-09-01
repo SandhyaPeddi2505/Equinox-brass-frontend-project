@@ -1,16 +1,16 @@
 import { Box, Button, Grid, Typography } from "@mui/material";
-import React, { useState, useRef } from "react";
+import { COOKIE, COUNTRY_NAMES, DELAY, STATUS_CHECKS } from "@config/app-config";
+import React, { useRef, useState } from "react";
+import { clearCookie, getCookie, getCountryStateNameByIds, postAxiosCall, setCookie } from "@utils/common";
+import { useDispatch, useSelector } from "react-redux";
 
+import Backdrop from "@components/loader";
 import CardFile from "./cardFile";
 import ClientStyles from "../../ClientStyleConstants";
-import { locales } from "@translations";
-import { useSelector, useDispatch } from "react-redux";
-import { COUNTRY_NAMES, COOKIE, STATUS_CHECKS, DELAY } from "@config/app-config";
-import { getCountryStateNameByIds, postAxiosCall, setCookie, clearCookie, getCookie } from "@utils/common";
-import Backdrop from "@components/loader";
-import { showSnackBar } from "@redux/slices/global";
-import { getClientDetails } from "@redux/slices/client/details.slice";
 import RefreshIcon from "@mui/icons-material/Refresh";
+import { getClientDetails } from "@redux/slices/client/details.slice";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
 
 function CardonFile(props) {
   const [isCardSelected, setCardSelected] = useState(null);
@@ -42,14 +42,12 @@ function CardonFile(props) {
   };
 
   const getAddCardTokenDetails = () => {
-    const { country, state } = getCountryStateNameByIds(detailsData?.countryId, detailsData?.stateId);
     const payload = {
       memberId: detailsData?.externalId,
       name: detailsData?.name,
-      country: country || COUNTRY_NAMES.US,
+      country: detailsData?.countryCode || COUNTRY_NAMES.US,
       city: detailsData?.city,
-      state,
-      postalCode: "",
+      postalCode: detailsData?.zip || "",
       email: detailsData?.email
     };
     return postAxiosCall(payload);
