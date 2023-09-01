@@ -66,20 +66,35 @@ export default function AppointmentPopover({
   const [isLoading, setIsLoading] = useState(false);
   const [isSaveDisabled, setIsSaveDisabled] = useState(true);
   const [timeRange, setTimeRange] = useState([]);
+  const totalDateCount = 14;
 
   const _selectedDate = selectedEvent?.start ?? undefined;
 
-  const getAvailableDateSlotsData = (startDate) => {
-    const options = [];
-    const numberOfDays = 15;
-    const currentDate = new Date(startDate);
+  const getDatesRange = (startDate, endDate) => {
+    const dates = [];
+    const currentDate = moment();
 
-    for (let i = 0; i < numberOfDays; i++) {
-      const nextDate = new Date(currentDate);
-      nextDate.setDate(currentDate.getDate() + i);
-      options.push(moment(nextDate).format(DATE_CONFIG.DATE_FORMAT)); // Format the date as a string
+    // Check if today is within 7 days before the start date
+    if (startDate.isBefore(currentDate) || startDate.isSame(currentDate)) {
+      startDate = currentDate; // Start from today
     }
-    return options;
+
+    for (let i = 0; i <= totalDateCount; i++) {
+      const date = startDate.clone().add(i, 'days');
+      
+      dates.push(date.format(DATE_CONFIG.DATE_FORMAT));
+    }
+
+    return dates;
+  }
+  const getAvailableDateSlotsData = (startDate) => {
+    const xDate = moment(startDate);
+    const sevenDaysBeforeX = xDate.clone().subtract(totalDateCount/2, 'days');
+    const sevenDaysAfterX = xDate.clone().add(totalDateCount/2, 'days');
+    console.log(sevenDaysBeforeX);
+    console.log(sevenDaysAfterX);
+
+    return getDatesRange(sevenDaysBeforeX, sevenDaysAfterX);
   };
   const dateOptions = getAvailableDateSlotsData(_selectedDate);
   const fetchTimeSlots = (selectedDate) => {
@@ -137,7 +152,7 @@ export default function AppointmentPopover({
     } else {
       (isDateChanged || isTimeSlotChanged) && setIsSaveDisabled(false);
     }
-    if (isDateChanged && timeRange?.length) {
+    if (isDateChanged && !isTimeSlotChanged && timeRange?.length) {
       setTimeSlot(_first(timeRange)?.title ?? "NA");
     }
   }, [isDateChanged, isTimeSlotChanged, timeRange]);
@@ -179,7 +194,7 @@ export default function AppointmentPopover({
     values: formValues
   });
 
-  const onSubmit = (data) => {
+  const onSubmit = (data) => {  
     const reschedulePayload = {
       appointmentId: selectedEvent?.eventInstanceId,
       payload: {
