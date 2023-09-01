@@ -497,5 +497,6 @@
   "END": "Fin",
   "ADD_CARD_FAILED_MSG": "Votre carte a été ajoutée avec succès. S'il n'apparaît pas, veuillez cliquer sur le bouton Actualiser",
   "REFRESH": "Actualiser",
-  "ADD_CARD_SUCCESS_MSG": "Votre carte a été ajoutée avec succès."
+  "ADD_CARD_SUCCESS_MSG": "Votre carte a été ajoutée avec succès.",
+  "CANCELLED": "Annulé"
 }

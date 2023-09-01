@@ -59,6 +59,7 @@ const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirs
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
 const FilterDialogTabs = lazy(() => import("@pages/calendar/components/filter/filterDialog"));
+const ClientCancelAppointment = lazy(() => import("@pages/calendar/components/dialog/clientCancelAppointment"));
 const CalenderView = ({
   isAppointmentOpen,
   setAppointmentOpen,
@@ -92,6 +93,10 @@ const CalenderView = ({
   const [calendarView, setView] = useState("day");
   const [scrollToLeft, setScrollToLeft] = useState(0);
   const [scrollWidth, setScrollWidth] = useState();
+  const [cancelledEvents, setCancelledEvents] = useState([]);
+  const [showCancelEventPopup, setShowCancelEventPopup] = useState(false);
+  const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
+  const [practitionerSelected, setPractitionerSelected] = useState("");
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
@@ -139,6 +144,7 @@ const CalenderView = ({
           let reso = [];
           let resoIds = [];
           const resoMap = {};
+          const tempCancelledEvents = [];
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
               if(!resoMap[employee?.employeeId]) {
@@ -153,6 +159,32 @@ const CalenderView = ({
                 resoMap[employee?.employeeId]["count"] = (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count;
               }
             })
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
+              const tempResourceObj = {
+                startTime: resource.startTime,
+                start: new Date(resource.startTime),
+                endTime: resource.endTime,
+                end: new Date(resource.endTime),
+                eventInstanceId: resource.eventInstanceId,
+                locationId: resource.locationId,
+                locationName: resource.locationName,
+                isRecurring: resource.isRecurring,
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+              };
+
+              // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
+              if (resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+                });
+              } else {
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
+                tempCancelledEvents.push(tempResourceObj);
+              }
+            }
             if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
               const tempResourceObj = {
                 startTime: resource.startTime,
@@ -165,15 +197,15 @@ const CalenderView = ({
                 isRecurring: resource.isRecurring,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
               };
-              if(resource?.clients) {
+              if (resource?.clients) {
                 resource?.clients?.map((client) => {
-                  tempResourceObj["resourceId"] = client?.employeeId
-                  delete tempResourceObj.employeeId
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
                   tempEvents.push(Object.assign(client, tempResourceObj));
-                })
+                });
               } else {
-                tempResourceObj["resourceId"] = resource?.employees[0]?.employeeId
-                delete tempResourceObj.employeeId
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
                 tempEvents.push(tempResourceObj);
               }
             }
@@ -185,6 +217,7 @@ const CalenderView = ({
           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
             if (eve.resourceId === currentUserId) return eve;
           });
+          setCancelledEvents(flatten(tempCancelledEvents));
           setOnlyMyAppointments(onlyMyAppointments);
         }
         setIsLoading(false);
@@ -216,6 +249,7 @@ const CalenderView = ({
     data.date = data.startDate;
     data.payload = {};
     const tempEvents = [];
+    const tempCancelledEvents = [];
     dispatch(getResourcesListV2(data))
       .then((resp) => {
         if (resp?.payload?.result?.length) {
@@ -244,8 +278,35 @@ const CalenderView = ({
               delete tempResourceObj.employeeId
               tempEvents.push(tempResourceObj);
             }
-          }});
+          }
+          if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
+            const tempResourceObj = {
+              startTime: resource.startTime,
+              start: new Date(resource.startTime),
+              endTime: resource.endTime,
+              end: new Date(resource.endTime),
+              eventInstanceId: resource.eventInstanceId,
+              locationId: resource.locationId,
+              locationName: resource.locationName,
+              isRecurring: resource.isRecurring,
+              otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+              eventInstanceStatus: resource.eventInstanceStatus
+            };
+            if (resource?.clients) {
+              resource?.clients?.map((client) => {
+                tempResourceObj.resourceId = client?.employeeId;
+                delete tempResourceObj.employeeId;
+                tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+              });
+            } else {
+              tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+              delete tempResourceObj.employeeId;
+              tempCancelledEvents.push(tempResourceObj);
+            }
+          }
+        });
           setOnlyMyAppointments(flatten(tempEvents));
+          setCancelledEvents(flatten(tempCancelledEvents));
         }
         setIsLoading(false);
       })
@@ -324,42 +385,61 @@ const CalenderView = ({
     []
   );
 
+  const handleCancelAppointment = (employeeId) => {
+    const filteredCancelEvent = cancelledEvents?.filter((item) => item.employeeId === employeeId);
+    setCancelEventDialogData(filteredCancelEvent);
+    setShowCancelEventPopup(true);
+  };
+
   const resourceTitleAccessor = (resource) => {
     return (
-      <Box sx={CalendarStyles().resourceHeader}>
-        <Badge
-          badgeContent={resource?.count}
-          sx={{
-            "& .MuiBadge-badge": {
-              color: "#fff",
-              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
-              lineHeight: 0
-            }
-          }}
-        >
-          <Box
+      <>
+        <Box sx={CalendarStyles().resourceHeader}>
+          <Badge
+            badgeContent={resource?.count}
             sx={{
-              width: "35px",
-              height: "35px",
-              background: "#fff",
-              color: getTrainerPrefColors(resource?.gender).secondaryColor,
-              borderRadius: "18px",
-              lineHeight: "34px",
-              marginLeft: "14px",
-              border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
+              "& .MuiBadge-badge": {
+                color: "#fff",
+                backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
+                lineHeight: 0
+              }
             }}
           >
-            {getInitials(`${resource?.firstName} ${resource?.lastName}`)}
-          </Box>
-        </Badge>
+            <Box
+              sx={{
+                width: "35px",
+                height: "35px",
+                background: "#fff",
+                color: getTrainerPrefColors(resource?.gender).secondaryColor,
+                borderRadius: "18px",
+                lineHeight: "34px",
+                marginLeft: "14px",
+                border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
+              }}
+            >
+              {getInitials(`${resource?.firstName} ${resource?.lastName}`)}
+            </Box>
+          </Badge>
 
-        <Box sx={{ marginLeft: "14px" }}>
-          <Typography component="div" sx={CalendarStyles().resourceTitle}>
-            {resource?.firstName}
-          </Typography>
-          <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
+          <Box sx={{ marginLeft: "14px" }}>
+            <Typography component="div" sx={CalendarStyles().resourceTitle}>
+              {resource?.firstName}
+            </Typography>
+            <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
+          </Box>
         </Box>
-      </Box>
+        {cancelledEvents?.filter((item) => item.employeeId === resource.employeeId)?.length > 0 && (
+          <Box sx={CalendarStyles().cancelBarBox} onClick={() => handleCancelAppointment(resource.employeeId)}>
+            <Typography
+              component="div"
+              sx={(CalendarStyles().resourceTitle, CalendarStyles().cancelCountText)}
+            >
+              {cancelledEvents?.filter((item) => item.employeeId === resource.employeeId)?.length}{" "}
+              {locales[language].CANCELLED}
+            </Typography>
+          </Box>
+        )}
+      </>
     );
   };
 
@@ -653,6 +733,7 @@ const CalenderView = ({
           let reso = [];
           let resoIds = [];
           const resoMap = {};
+          const tempCancelledEvents = [];
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
               if(!resoMap[employee?.employeeId]) {
@@ -667,6 +748,31 @@ const CalenderView = ({
                 resoMap[employee?.employeeId]["count"] = (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") ? ((resoMap[employee?.employeeId]?.count || 0) + 1) : resoMap[employee?.employeeId]?.count;
               }
             })
+            if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
+              const tempResourceObj = {
+                startTime: resource.startTime,
+                start: new Date(resource.startTime),
+                endTime: resource.endTime,
+                end: new Date(resource.endTime),
+                eventInstanceId: resource.eventInstanceId,
+                locationId: resource.locationId,
+                locationName: resource.locationName,
+                isRecurring: resource.isRecurring,
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                eventInstanceStatus: resource.eventInstanceStatus
+              };
+              if (resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+                });
+              } else {
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
+                tempCancelledEvents.push(tempResourceObj);
+              }
+            }
             if(resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
               const tempResourceObj = {
                 startTime: resource.startTime,
@@ -679,15 +785,15 @@ const CalenderView = ({
                 isRecurring: resource.isRecurring,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
               };
-              if(resource?.clients) {
+              if (resource?.clients) {
                 resource?.clients?.map((client) => {
-                  tempResourceObj["resourceId"] = client?.employeeId
-                  delete tempResourceObj.employeeId
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
                   tempEvents.push(Object.assign(client, tempResourceObj));
-                })
+                });
               } else {
-                tempResourceObj["resourceId"] = resource?.employees[0]?.employeeId
-                delete tempResourceObj.employeeId
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
                 tempEvents.push(tempResourceObj);
               }
             }
@@ -699,6 +805,7 @@ const CalenderView = ({
             if (eve.resourceId === Number(currentUserId)) return eve;
             // if (eve.resourceId === Number(111522)) return eve;
           });
+          setCancelledEvents(flatten(tempCancelledEvents));
           setOnlyMyFilteredEvents(onlyMyAppointments);
         }
         setOpenFilter(false);
@@ -725,6 +832,13 @@ const CalenderView = ({
         filters={filters}
         fetchEventsList={fetchDayEvents}
         setFilters={setFilters}
+      />
+      <ClientCancelAppointment
+        open={showCancelEventPopup}
+        closeDialog={() => setShowCancelEventPopup(false)}
+        cancelEventDialogData={cancelEventDialogData}
+        selectedDate={defaultDate}
+        practitionerDetails={practitionerSelected}
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
@@ -926,6 +1040,21 @@ const CalenderView = ({
           </Select>
         </Box>
       </Box>
+
+      {showMyCalendar && (
+        <>
+          {cancelledEvents?.filter((item) => item.employeeId === currentUserId)?.length > 0 && (
+            <Box
+              sx={CalendarStyles().cancelBarBox}
+              onClick={() => handleCancelAppointment(currentUserId, cancelledEvents)}
+            >
+              <Typography component="div" sx={(CalendarStyles().resourceTitle, CalendarStyles().cancelCount)}>
+                {cancelledEvents?.filter((item) => item.employeeId === currentUserId)?.length + " Cancelled "}
+              </Typography>
+            </Box>
+          )}
+        </>
+      )}
 
       <Box sx={CalendarStyles().calendarContainer}>
         {!showMyCalendar && (
