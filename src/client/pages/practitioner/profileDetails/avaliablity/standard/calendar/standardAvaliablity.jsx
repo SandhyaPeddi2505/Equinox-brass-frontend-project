@@ -356,7 +356,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
         resizable
         eventPropGetter={eventStyleGetter}
         min={new Date(0, 0, 0, 7, 0, 0)}
-        max={new Date(0, 0, 0, 22, 0, 0)}
+        max={new Date(0, 0, 0, 22, 0, 0).setMinutes(5)}
       />
       <Popover
         id={popOverId}
