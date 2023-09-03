@@ -292,6 +292,7 @@ export default function AppointmentPopover({
   const serviceWithAddOns = _first(
     selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId)
   )?.addOn;
+
   return (
     <>
       <Box

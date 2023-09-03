@@ -162,7 +162,8 @@ const CalenderView = ({
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
-                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                otherAppointmentName: resource.otherAppointmentName
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -376,6 +377,7 @@ const CalenderView = ({
 
   const CustomEvent = ({ event }) => {
     const service = getServiceByEventInstanceId(event.services, event.eventInstanceId);
+    const otherServiceName = !isEmpty(event?.otherAppointmentName) ? event?.otherAppointmentName : "-";
     return (
       <>
         <Box
@@ -417,12 +419,14 @@ const CalenderView = ({
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >
-                {!event?.otherAppointmentTypeId
-                  ? getFullName(event?.firstName, event?.lastName)
-                  : getOtherAppointmentName(
-                      event.otherAppointmentTypeId,
-                      getOtherAppointment(event.otherAppointmentTypeId)
-                    )}
+                {
+                  !event?.otherAppointmentTypeId
+                    ? getFullName(event?.firstName, event?.lastName)
+                    : otherServiceName
+                  // getOtherAppointmentName(
+                  //     event.otherAppointmentTypeId,
+                  //     getOtherAppointment(event.otherAppointmentTypeId))
+                }
               </Typography>
               {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
@@ -613,7 +617,8 @@ const CalenderView = ({
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
-                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                otherAppointmentName: resource.otherAppointmentName
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
