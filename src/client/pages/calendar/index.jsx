@@ -419,14 +419,7 @@ const CalenderView = ({
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >
-                {
-                  !event?.otherAppointmentTypeId
-                    ? getFullName(event?.firstName, event?.lastName)
-                    : otherServiceName
-                  // getOtherAppointmentName(
-                  //     event.otherAppointmentTypeId,
-                  //     getOtherAppointment(event.otherAppointmentTypeId))
-                }
+                {!event?.otherAppointmentTypeId ? getFullName(event?.firstName, event?.lastName) : otherServiceName}
               </Typography>
               {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
