@@ -251,7 +251,7 @@ export default function AppointmentPopover({
   const handleYesButton = () => {
     navigate("/appointment-details", { state: { selectedEvent, showMyCalendar } });
   };
-  console.log(selectedEvent, "selectedEvent");
+
   const cancelOtherEvent = () => {
     setIsLoading(true);
     const newReqPayload = {

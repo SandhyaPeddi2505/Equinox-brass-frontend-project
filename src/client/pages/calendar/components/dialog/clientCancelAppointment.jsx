@@ -24,7 +24,7 @@ export default function ClientCancelAppointment(props) {
   const { language } = globalReducer;
   const navigate = useNavigate();
   const { open, closeDialog, cancelEventDialogData, selectedDate, practitionerDetails } = props;
-  console.log(cancelEventDialogData, "cancelEventDialogData");
+
   const handleClose = () => {
     closeDialog();
   };
