@@ -23,7 +23,6 @@ import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import stepperStyle from "../../../components/CommonStyleConstants";
 
 const ServiceMeta = ({
   selectedService,
@@ -65,8 +64,13 @@ const ServiceMeta = ({
   const serviceDetails = serviceDetailsData.data;
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
+  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (selectedService && selectedService?.serviceId) {
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
+    if (selectedService?.serviceId) {
       dispatch(fetchLocationDetails(selectedService?.serviceId));
       dispatch(getServiceDetailsById(selectedService?.serviceId)).then((resp) => {
         if (!resp.payload) setHasServicesData(false);
