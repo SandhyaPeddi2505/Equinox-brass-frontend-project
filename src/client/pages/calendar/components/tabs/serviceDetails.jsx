@@ -7,8 +7,9 @@ import { getSumOfDuration } from "@utils/appointment";
 import { locales } from "@translations";
 import moment from "moment";
 import { useSelector } from "react-redux";
+import _, { first as _first } from "lodash";
 
-export default function ServiceDetails({ service, selectedEvent }) {
+export default function ServiceDetails({ service }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -73,14 +74,14 @@ export default function ServiceDetails({ service, selectedEvent }) {
             </Box>
 
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {selectedEvent?.start &&
-                moment(selectedEvent?.start).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT}`)}
+              {_first(service?.practitioner?.timeSlots)?.start &&
+                moment(_first(service?.practitioner?.timeSlots)?.start).format(
+                  `${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT}`
+                )}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {selectedEvent?.start &&
-                moment(selectedEvent?.start).format(TIME_FORMAT.TIME)}
-              {"-"}
-              {selectedEvent?.end && moment(selectedEvent?.end).format(TIME_FORMAT.TIME)}
+              {moment(_first(service?.practitioner?.timeSlots)?.start).format(TIME_FORMAT.TIME) + " - "}
+              {moment(_first(service?.practitioner?.timeSlots)?.end).format(TIME_FORMAT.TIME)}
             </Typography>
           </Box>
         </Grid>

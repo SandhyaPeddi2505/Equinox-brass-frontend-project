@@ -33,19 +33,17 @@ import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 
-const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess, cancellationReasons }) => {
+const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancellationReasons, appointmentDetails }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.userId;
-  const [staffName, setStaffName] = useState("");
   const [cancelReason, setCancelReason] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  // handling penalty
-  const targetDate = customerData?.start; // date props
   const { language } = globalReducer;
   const { control, handleSubmit } = useForm();
-
+  const customerData = appointmentDetails?.customer;
+  const targetDate = _first(customerData?.serviceDetail?.practitioner?.timeSlots)?.start; // date props
   const lessThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "< 24");
   const greaterThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "> 24");
   const isLessThan24Hours = (dateString) => {
@@ -59,9 +57,6 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
     }
   };
   const isLessThan24 = isLessThan24Hours(targetDate);
-  const getUserName = () => {
-    return getCachedUser().username;
-  };
 
   const onSubmit = (data) => {
     const isRecurring = data.appointment === "recurring";
@@ -70,11 +65,11 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
       applyToSeries: isRecurring,
       cancellationReasonId: data?.cancelReason?.id,
       notes: data?.notes,
-      clientIds: [customerData?.clientId],
+      clientIds: [customerData?.customerId],
       cancelledBy: currentUserId,
       eligibleForPenalty: isLessThan24
     };
-    const eventInstanceId = customerData?.eventInstanceId;
+    const eventInstanceId = appointmentDetails?.appointmentId; // appointmentID
     const payload = {
       newReqPayload,
       eventInstanceId
@@ -125,17 +120,23 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                     {locales[language].CANCEL_APPOINTMENT}
                   </Typography>
                   <Typography sx={DialogStyles().appointmentnameTypography}>
-                    {customerData?.clientFirstName} {customerData?.clientLastName}
+                    {customerData?.firstname} {customerData?.lastname}
                   </Typography>
                   {/* Need to check it after appointments are available */}
                   <Typography sx={DialogStyles().appointmentClientName}>
-                    {moment(customerData?.date).format(`${DATE_CONFIG.DATE_FORMAT} `)} |{" "}
-                    {moment(customerData?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}-
-                    {moment(customerData?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
+                    {moment(appointmentDetails?.appointmentDate).format(`${DATE_CONFIG.DATE_FORMAT} `)} |{" "}
+                    {moment(_first(customerData?.serviceDetail?.practitioner?.timeSlots)?.start).format(
+                      TIME_FORMAT.TIME
+                    ) + " - "}
+                    {moment(_first(customerData?.serviceDetail?.practitioner?.timeSlots)?.end).format(TIME_FORMAT.TIME)}
                   </Typography>
                   <Typography sx={DialogStyles().appointmentDataboxTypography}>
-                    {_.get(customerData, "services[0].name")} {_.get(customerData, "services[0].serviceType")}{" "}
-                    {_.get(customerData, "services[0].addOn[0].name")}
+                    {customerData?.serviceDetail?.name && customerData?.serviceDetail?.name + "+"}
+                    {customerData?.serviceDetail?.serviceType && customerData?.serviceDetail?.serviceType + "+"}
+                    {locales[language].ADDONS.toUpperCase() + " "}
+                    {customerData?.serviceDetail?.addons &&
+                      customerData?.serviceDetail?.addons?.length &&
+                      customerData?.serviceDetail?.addons?.map((item) => item.name)}
                   </Typography>
                 </Box>
                 <Divider></Divider>
@@ -144,7 +145,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                 </Box>
                 <form onSubmit={handleSubmit(onSubmit)}>
                   {/* Check for whether an appointment is recurred or not */}
-                  {customerData?.isRecurring ? (
+                  {_first(customerData?.serviceDetail?.practitioner?.timeSlots)?.isRecurring ? (
                     <FormControl fullWidth>
                       <Controller
                         name="appointment"

@@ -201,7 +201,7 @@ const AppointmentDetails = () => {
           isOpen={isOpenAppointmentDialog}
           onClose={() => setIsOpenAppointmentDialog(false)}
           handleAppointmentSuccess={handleAppointmentSuccess}
-          setSuccessData={(data) => setSuccessData(data)}
+          setSuccessData  ={(data) => setSuccessData(data)}
           isRecurringReschedule={isRecurringReschedule}
         />
       )}
@@ -218,7 +218,7 @@ const AppointmentDetails = () => {
           open={appointmentCancel}
           onClose={() => setAppointmentCancel(false)}
           setAppointmentSuccess={setAppointmentSuccess}
-          customerData={selectedEvent}
+          appointmentDetails={appointmentDetails}
           cancellationReasons={cancellationReasons}
         />
       )}
@@ -287,7 +287,7 @@ const AppointmentDetails = () => {
                       name: customerData?.serviceDetail?.name
                     })}
                   </Typography>
-                  <ServiceDetails service={customerData?.serviceDetail} selectedEvent={selectedEvent} />
+                  <ServiceDetails service={customerData?.serviceDetail} />
                 </TabPanel>
                 <TabPanel value="2">
                   <Typography sx={CalendarStyles().notesListTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
