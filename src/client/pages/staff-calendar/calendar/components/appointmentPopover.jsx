@@ -133,7 +133,6 @@ export default function AppointmentPopover({
     }
     //Fetching Time Slot End
   };
-  console.log(selectedEvent, "selectedEvent")
   const isSkip = useRef(true);
   useEffect(() => {
     if (isSkip.current) {
