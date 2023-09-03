@@ -100,7 +100,7 @@ export default function AppointmentPopover({
     const selectedService = selectedEvent?.services ?? [];
     if (selectedService.length) {
       const eventTypeId = _first(selectedService)?.id;
-      const addons = _first(selectedService)?.addOn?.map(addon => addon.id);
+      const addons = _first(selectedService)?.addOn?.map((addon) => addon.id);
       const resourceId = selectedEvent?.resourceId;
       const apiPayload = {
         locationId,
@@ -289,6 +289,9 @@ export default function AppointmentPopover({
         );
       });
   };
+  const serviceWithAddOns = _first(
+    selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId)
+  )?.addOn;
   return (
     <>
       <Box
@@ -535,12 +538,9 @@ export default function AppointmentPopover({
                   {locales[language].ADD_ON_DURATIONS}
                 </Typography>
                 <Typography component="div" sx={CalendarStyles().serviceText}>
-                  {selectedEvent?.services?.length &&
-                    getSumOfDuration(
-                      _first(
-                        selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId)
-                      )?.addOn
-                    )}{" "}
+                  {selectedEvent?.services?.length && serviceWithAddOns?.length > 0
+                    ? getSumOfDuration(serviceWithAddOns)
+                    : 0}{" "}
                   {TIME_UNITS.MIN}
                 </Typography>
               </Grid>
