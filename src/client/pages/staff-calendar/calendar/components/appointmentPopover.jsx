@@ -512,7 +512,7 @@ export default function AppointmentPopover({
                               return x?.totalDuration - x?.cleanupTime || 0;
                             }
                           })
-                        : ""}{" "}
+                        : "0"}{" "}
                       {TIME_UNITS.MIN}
                     </Typography>
                   </>
@@ -526,10 +526,10 @@ export default function AppointmentPopover({
                   {selectedEvent?.services
                     ? selectedEvent?.services?.map((x) => {
                         if (x.eventInstanceId === selectedEvent.eventInstanceId) {
-                          return x?.cleanupTime || 0;
+                          return x?.cleanupTime;
                         }
                       })
-                    : ""}{" "}
+                    : "0"}{" "}
                   {TIME_UNITS.MIN}
                 </Typography>
               </Grid>
