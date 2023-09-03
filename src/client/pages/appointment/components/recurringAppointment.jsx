@@ -194,18 +194,30 @@ const RecurringAppointment = ({
       setDaysCheckBoxesData([...daysCheckBoxesData]);
     }
   }, [filteredMultiRecurringPayload]);
-  console.log({ valueChanged }, endDate);
+
   const checkPayloadVaried = (keyValuePair) => {
     if (!isEmpty(savedPayload)) {
       const data = {
         ...savedPayload,
         ...keyValuePair
       };
-      console.log({ data, savedPayload });
+      const payload = {
+        serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selectedServiceId,
+        employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
+        locationId: selectedStates.location.id,
+        timeSlot: {
+          start: timesSlot?.length ? timesSlot?.startTime : _first(dataDisplay)?.timeData.start,
+          end: timesSlot?.length ? timesSlot?.endTime : _first(dataDisplay)?.timeData.end
+        },
+        recurring: { ...data, type: STATUS_CHECKS.ERROR }
+      };
+      console.log({ payload });
       if (JSON.stringify(savedPayload) !== JSON.stringify(data)) {
-        setValueChanged(true);
+        dispatch(setMultiRecurringStatusPayload({ state: STATUS_CHECKS.ERROR, data: payload }));
+        console.log("changed");
       } else {
-        setValueChanged(false);
+        dispatch(setMultiRecurringStatusPayload({ state: "success", data: payload }));
+        console.log("not changed");
       }
     }
   };
@@ -269,7 +281,7 @@ const RecurringAppointment = ({
       recurring_type_name: RECURRING_TYPES_V2.DATE_OF_MONTH,
       recurring_type_selections: typeSelection
     };
-    checkPayloadVaried(recurringData);
+    // checkPayloadVaried(recurringData);
     const modifiedStartDate = convertDateToUTC(getRecurringTypeData(recurringData).startDate, true);
     setStartDate(new Date(modifiedStartDate));
     handleStartDateChange(new Date(modifiedStartDate), true);
@@ -324,6 +336,7 @@ const RecurringAppointment = ({
   };
   const handleCustomIntervalChange = (event) => {
     const value = event.target.value;
+    // checkPayloadVaried({ recurring_type: repeatInterval });
     if (repeatInterval === constants.MONTH) {
       const regex = REGEX.ONETOSIX;
       if (value === "" || value === null) {
@@ -553,20 +566,36 @@ const RecurringAppointment = ({
       const selectedDayIndex = newDaysCheckBoxes.findIndex((e) => e.name.toLowerCase() === selectedDay.toLowerCase());
       newDaysCheckBoxes[selectedDayIndex]["isChecked"] = true;
       setDaysCheckBoxesData([...newDaysCheckBoxes]);
+      // checkPayloadVaried({
+      //   recurring_type_selections: {
+      //     week: newDaysCheckBoxes.filter((e) => e.isChecked)
+      //   }
+      // });
     } else if (recurringType === constants.ONDAY) {
       const date = new Date(startDate);
       const day = date.getDate();
       setOnDayInput(day);
+      // checkPayloadVaried({
+      //   recurring_type_selections: {
+      //     month: { date_of_month: day }
+      //   }
+      // });
     } else if (recurringType === constants.ONTHE) {
       const dateName = getDayNameFromDate(startDate);
       const index = daysCheckBoxes.findIndex((e) => e.name.toLowerCase() === dateName.toLowerCase());
       SetDayChange(daysCheckBoxes[index]?.id);
       SetWeekChange(getWeekOccurrence(new Date(moment(startDate)), weekChange));
+      // checkPayloadVaried({
+      //   recurring_type_selections: {
+      //     month: { day_of_month: { day: daysCheckBoxes[index]?.id, week: weekChange } }
+      //   }
+      // });
     }
   };
   const handleRadioChange = (event) => {
     const selectedValue = event.target.value;
     selectRecurringCriteriaByStartDate(startDate, selectedValue);
+
     if (selectedValue === constants.ONDAY) {
       setRadioValue(selectedValue);
       setDisableOnThe(true);
@@ -770,6 +799,10 @@ const RecurringAppointment = ({
     }
     setStartDate(date);
     if (!isUpdateNotNeeded) {
+      checkPayloadVaried({
+        start: moment(date).format(`${DATE_CONFIG.YEAR_FORMAT}`),
+        end: moment(handelNextDate).format(`${DATE_CONFIG.YEAR_FORMAT}`)
+      });
       if (repeatInterval === constants.MONTH) {
         selectRecurringCriteriaByStartDate(date, radioValue);
       } else {
