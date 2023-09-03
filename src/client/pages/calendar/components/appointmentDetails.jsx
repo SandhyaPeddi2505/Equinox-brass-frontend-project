@@ -320,15 +320,16 @@ const AppointmentDetails = () => {
         {!isEmpty(customerData) && !isPaid ? (
           <>
             {" "}
-            {hasAccess(PERMISSIONS.CancelBooking, userLocations, selectedEvent?.locationId) && (
-              <Button
-                type="submit"
-                onClick={() => setAppointmentCancel(true)}
-                sx={DialogStyles().appointmentCancelBtnBorder}
-              >
-                {locales[language].CANCEL_APPOINTMENT}
-              </Button>
-            )}
+            {!selectedEvent?.cancelled &&
+              hasAccess(PERMISSIONS.CancelBooking, userLocations, selectedEvent?.locationId) && (
+                <Button
+                  type="submit"
+                  onClick={() => setAppointmentCancel(true)}
+                  sx={DialogStyles().appointmentCancelBtnBorder}
+                >
+                  {locales[language].CANCEL_APPOINTMENT}
+                </Button>
+              )}
             {!selectedEvent?.cancelled &&
               hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
                 <>

@@ -133,7 +133,6 @@ export default function AppointmentPopover({
     }
     //Fetching Time Slot End
   };
-
   const isSkip = useRef(true);
   useEffect(() => {
     if (isSkip.current) {
@@ -259,7 +258,7 @@ export default function AppointmentPopover({
       notes: "Other Appointment Cancellation",
       cancelledBy: currentUserId
     };
-    const eventInstanceId = selectedEvent?.id;
+    const eventInstanceId = selectedEvent?.eventInstanceId;
     const payload = {
       newReqPayload,
       eventInstanceId
@@ -492,6 +491,45 @@ export default function AppointmentPopover({
                 </Typography>
               </>
             )}
+          </Box>
+          <Box sx={CalendarStyles().serviceContainer}>
+            <Grid container>
+              <Grid item lg={6}>
+                {selectedEvent?.otherAppointmentTypeId === 0 && (
+                  <>
+                    <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                      {locales[language].DURATION}
+                    </Typography>
+
+                    <Typography component="div" sx={CalendarStyles().serviceText}>
+                      {selectedEvent?.services
+                        ? selectedEvent?.services?.map((x) => {
+                            if (x.eventInstanceId === selectedEvent.eventInstanceId) {
+                              return x?.totalDuration - x?.cleanupTime || 0;
+                            }
+                          })
+                        : ""}{" "}
+                      {" Min "}
+                    </Typography>
+                  </>
+                )}
+              </Grid>
+              <Grid item lg={6}>
+                <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                  {locales[language].CLEANUP_TIME}
+                </Typography>
+                <Typography component="div" sx={CalendarStyles().serviceText}>
+                  {selectedEvent?.services
+                    ? selectedEvent?.services?.map((x) => {
+                        if (x.eventInstanceId === selectedEvent.eventInstanceId) {
+                          return x?.cleanupTime || 0;
+                        }
+                      })
+                    : ""}{" "}
+                  {" Min "}
+                </Typography>
+              </Grid>
+            </Grid>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
             {selectedEvent?.otherAppointmentTypeId === 0 && (
