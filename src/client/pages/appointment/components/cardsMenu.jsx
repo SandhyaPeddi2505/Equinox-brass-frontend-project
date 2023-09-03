@@ -13,7 +13,6 @@ const HoverMenu = (props) => {
   };
   const handleMenuItem = (option) => {
     setAnchorId(null);
-    // handleAction(option);
   };
 
   const handleClose = () => {
