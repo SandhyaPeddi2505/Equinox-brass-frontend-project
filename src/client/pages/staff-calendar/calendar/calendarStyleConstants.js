@@ -1007,7 +1007,7 @@ const CalendarStyles = () => {
     paddingLeft: "15px"
   };
   const recurringIcon = { paddingRight: "3px", paddingBottom: "5px" };
-  const cancelBarBox = { backgroundColor: "#ffdae1", color: "#fc7693" };
+  const cancelBarBox = { backgroundColor: "#ffdae1", color: "#fc7693", marginTop:"10px", marginBottom:"-10px"  };
   const cancelCount = { width: "100%", backgroundColor: "#ffdae1", marginBottom: "10px", fontWeight: "bold", cursor: "pointer", textAlign: "center", color: "#fc7693" };
   const cancelCountText = { width: "100%", color: "#fc7693", fontWeight: "bold", cursor: "pointer"};
   return {

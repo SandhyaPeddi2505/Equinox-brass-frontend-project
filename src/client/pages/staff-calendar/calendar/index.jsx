@@ -160,7 +160,7 @@ const CalenderView = ({
                     : resoMap[employee?.employeeId]?.count;
               }
             });
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
+            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -280,7 +280,7 @@ const CalenderView = ({
                 tempEvents.push(tempResourceObj);
               }
             }
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
+            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -753,7 +753,7 @@ const CalenderView = ({
                     : resoMap[employee?.employeeId]?.count;
               }
             });
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
+            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
