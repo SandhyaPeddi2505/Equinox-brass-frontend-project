@@ -501,11 +501,11 @@ export default function PaymentDetails({
               {gratuity && (
                 <Typography sx={CalendarStyles().paymentValue}>
                   {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
-                    ? customGratuityType === currencyCode
-                      ? " "
-                      : `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
+                    ? (customGratuityType === currencyCode && " ") ||
+                      `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
                     : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
-                  ${getPriceFormat(gratuityAmount)}
+                  {currencyCode}
+                  {getPriceFormat(gratuityAmount)}
                 </Typography>
               )}
             </Grid>
