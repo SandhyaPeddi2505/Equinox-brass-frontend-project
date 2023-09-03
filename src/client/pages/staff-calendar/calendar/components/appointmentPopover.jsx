@@ -100,7 +100,7 @@ export default function AppointmentPopover({
     const selectedService = selectedEvent?.services ?? [];
     if (selectedService.length) {
       const eventTypeId = _first(selectedService)?.id;
-      const addons = _first(selectedService)?.addOn?.map(addon => addon.id);
+      const addons = _first(selectedService)?.addOn?.map((addon) => addon.id);
       const resourceId = selectedEvent?.resourceId;
       const apiPayload = {
         locationId,
@@ -289,6 +289,10 @@ export default function AppointmentPopover({
         );
       });
   };
+  const serviceWithAddOns = _first(
+    selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId)
+  )?.addOn;
+
   return (
     <>
       <Box
@@ -449,8 +453,8 @@ export default function AppointmentPopover({
           </Grid>
           <Box sx={CalendarStyles().serviceContainer}>
             <Grid container>
-              <Grid item lg={6}>
-                {selectedEvent?.otherAppointmentTypeId === 0 && (
+              {selectedEvent?.otherAppointmentTypeId === 0 && (
+                <Grid item lg={6}>
                   <>
                     <Typography component="div" sx={CalendarStyles().serviceTitles}>
                       {locales[language].SERVICES}
@@ -466,8 +470,8 @@ export default function AppointmentPopover({
                         : ""}
                     </Typography>
                   </>
-                )}
-              </Grid>
+                </Grid>
+              )}
               <Grid item lg={6}>
                 <Typography component="div" sx={CalendarStyles().serviceTitles}>
                   {locales[language].LOCATION}
@@ -495,9 +499,9 @@ export default function AppointmentPopover({
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
             <Grid container>
-              <Grid item lg={4}>
-                {selectedEvent?.otherAppointmentTypeId === 0 && (
-                  <>
+              {selectedEvent?.otherAppointmentTypeId === 0 && (
+                <>
+                  <Grid item lg={4}>
                     <Typography component="div" sx={CalendarStyles().serviceTitles}>
                       {locales[language].DURATION}
                     </Typography>
@@ -509,41 +513,39 @@ export default function AppointmentPopover({
                               return x?.totalDuration - x?.cleanupTime || 0;
                             }
                           })
-                        : ""}{" "}
+                        : "0"}{" "}
                       {TIME_UNITS.MIN}
                     </Typography>
-                  </>
-                )}
-              </Grid>
-              <Grid item lg={4}>
-                <Typography component="div" sx={CalendarStyles().serviceTitles}>
-                  {locales[language].CLEANUP_TIME}
-                </Typography>
-                <Typography component="div" sx={CalendarStyles().serviceText}>
-                  {selectedEvent?.services
-                    ? selectedEvent?.services?.map((x) => {
-                        if (x.eventInstanceId === selectedEvent.eventInstanceId) {
-                          return x?.cleanupTime || 0;
-                        }
-                      })
-                    : ""}{" "}
-                  {TIME_UNITS.MIN}
-                </Typography>
-              </Grid>
-              <Grid item lg={4}>
-                <Typography component="div" sx={CalendarStyles().serviceTitles}>
-                  {locales[language].ADD_ON_DURATIONS}
-                </Typography>
-                <Typography component="div" sx={CalendarStyles().serviceText}>
-                  {selectedEvent?.services?.length &&
-                    getSumOfDuration(
-                      _first(
-                        selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId)
-                      )?.addOn
-                    )}{" "}
-                  {TIME_UNITS.MIN}
-                </Typography>
-              </Grid>
+                  </Grid>
+
+                  <Grid item lg={4}>
+                    <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                      {locales[language].CLEANUP_TIME}
+                    </Typography>
+                    <Typography component="div" sx={CalendarStyles().serviceText}>
+                      {selectedEvent?.services
+                        ? selectedEvent?.services?.map((x) => {
+                            if (x.eventInstanceId === selectedEvent.eventInstanceId) {
+                              return x?.cleanupTime;
+                            }
+                          })
+                        : "0"}{" "}
+                      {TIME_UNITS.MIN}
+                    </Typography>
+                  </Grid>
+                  <Grid item lg={4}>
+                    <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                      {locales[language].ADD_ON_DURATIONS}
+                    </Typography>
+                    <Typography component="div" sx={CalendarStyles().serviceText}>
+                      {selectedEvent?.services?.length && serviceWithAddOns?.length > 0
+                        ? getSumOfDuration(serviceWithAddOns)
+                        : 0}{" "}
+                      {TIME_UNITS.MIN}
+                    </Typography>
+                  </Grid>
+                </>
+              )}
             </Grid>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
