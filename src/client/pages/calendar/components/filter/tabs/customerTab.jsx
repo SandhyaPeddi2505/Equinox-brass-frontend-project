@@ -11,7 +11,6 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 
 const CustomerTab = (props) => {
   const { setCustomerId, selectedCustomer, setSelectedCustomer, clearCustomer, customerId, handleClose } = props;
-  console.log(customerId);
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;

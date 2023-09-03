@@ -11,7 +11,7 @@ import {
   Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { DATE_CONFIG, PREFERENCES } from "@config/app-config";
+import { DATE_CONFIG, PREFERENCES, TIME_UNITS } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { cancelEvent, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import {
@@ -19,7 +19,8 @@ import {
   getFullName,
   getFullServiceName,
   getInitials,
-  getOtherAppointment
+  getOtherAppointment,
+  getSumOfDuration
 } from "@utils/appointment";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -80,26 +81,26 @@ export default function AppointmentPopover({
     }
 
     for (let i = 0; i <= totalDateCount; i++) {
-      const date = startDate.clone().add(i, 'days');
-      
+      const date = startDate.clone().add(i, "days");
+
       dates.push(date.format(DATE_CONFIG.DATE_FORMAT));
     }
 
     return dates;
-  }
+  };
   const getAvailableDateSlotsData = (startDate) => {
     const xDate = moment(startDate);
-    const sevenDaysBeforeX = xDate.clone().subtract(totalDateCount/2, 'days');
-    const sevenDaysAfterX = xDate.clone().add(totalDateCount/2, 'days');
+    const sevenDaysBeforeX = xDate.clone().subtract(totalDateCount / 2, "days");
+    const sevenDaysAfterX = xDate.clone().add(totalDateCount / 2, "days");
     return getDatesRange(sevenDaysBeforeX, sevenDaysAfterX);
   };
   const dateOptions = getAvailableDateSlotsData(_selectedDate);
   const fetchTimeSlots = (selectedDate) => {
-    //Fetching Time Slot Start
+    // Fetching Time Slot Start
     const selectedService = selectedEvent?.services ?? [];
     if (selectedService.length) {
       const eventTypeId = _first(selectedService)?.id;
-      const addons = _first(selectedService)?.addons;
+      const addons = _first(selectedService)?.addOn?.map(addon => addon.id);
       const resourceId = selectedEvent?.resourceId;
       const apiPayload = {
         locationId,
@@ -131,7 +132,7 @@ export default function AppointmentPopover({
         setTimeRange(timeSlotPrepData ?? []);
       });
     }
-    //Fetching Time Slot End
+    // Fetching Time Slot End
   };
   const isSkip = useRef(true);
   useEffect(() => {
@@ -190,7 +191,7 @@ export default function AppointmentPopover({
     values: formValues
   });
 
-  const onSubmit = (data) => {  
+  const onSubmit = (data) => {
     const reschedulePayload = {
       appointmentId: selectedEvent?.eventInstanceId,
       payload: {
@@ -455,7 +456,7 @@ export default function AppointmentPopover({
                       {locales[language].SERVICES}
                     </Typography>
 
-                    <Typography component="div" sx={CalendarStyles().serviceText}>
+                    <Typography component="div" sx={CalendarStyles().serviceTextWithWidth}>
                       {selectedEvent?.services
                         ? selectedEvent?.services?.map((x) => {
                             if (x.eventInstanceId === selectedEvent.eventInstanceId) {
@@ -494,7 +495,7 @@ export default function AppointmentPopover({
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
             <Grid container>
-              <Grid item lg={6}>
+              <Grid item lg={4}>
                 {selectedEvent?.otherAppointmentTypeId === 0 && (
                   <>
                     <Typography component="div" sx={CalendarStyles().serviceTitles}>
@@ -509,12 +510,12 @@ export default function AppointmentPopover({
                             }
                           })
                         : ""}{" "}
-                      {" Min "}
+                      {TIME_UNITS.MIN}
                     </Typography>
                   </>
                 )}
               </Grid>
-              <Grid item lg={6}>
+              <Grid item lg={4}>
                 <Typography component="div" sx={CalendarStyles().serviceTitles}>
                   {locales[language].CLEANUP_TIME}
                 </Typography>
@@ -526,7 +527,21 @@ export default function AppointmentPopover({
                         }
                       })
                     : ""}{" "}
-                  {" Min "}
+                  {TIME_UNITS.MIN}
+                </Typography>
+              </Grid>
+              <Grid item lg={4}>
+                <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                  {locales[language].ADD_ON_DURATIONS}
+                </Typography>
+                <Typography component="div" sx={CalendarStyles().serviceText}>
+                  {selectedEvent?.services?.length &&
+                    getSumOfDuration(
+                      _first(
+                        selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId)
+                      )?.addOn
+                    )}{" "}
+                  {TIME_UNITS.MIN}
                 </Typography>
               </Grid>
             </Grid>
