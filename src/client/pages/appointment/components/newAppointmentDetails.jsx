@@ -13,6 +13,7 @@ import ServicePackagesTable from "../table/servicePackages";
 import { REDUX_KEYS } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import Backdrop from "@components/loader";
+import { first as _first } from "lodash";
 
 const NewAppointmentDetails = ({ externalId }) => {
   const dispatch = useDispatch();
@@ -51,6 +52,16 @@ const NewAppointmentDetails = ({ externalId }) => {
     }
   }, [externalId]);
 
+  const getLastPractitioners = (appointmentHistoryData) => {
+    const practitionerName = appointmentHistoryData?.length
+      ? appointmentHistoryData.map((item) => {
+          if (item.serviceDetails?.length) {
+            return _first(item.serviceDetails)?.firstName;
+          }
+        })
+      : "";
+    return practitionerName && _first(practitionerName).toString();
+  };
   return (
     <>
       <>
@@ -60,7 +71,9 @@ const NewAppointmentDetails = ({ externalId }) => {
           />
         ) : (
           <Box sx={AppointmentStyles().newAppointmentDetailsWrapper}>
-            <ClientDetails detailsData={detailsData} />
+            <ClientDetails
+              detailsData={{ ...detailsData, lastPractitioner: getLastPractitioners(appointmentHistoryData) }}
+            />
             <TabContext value={activeTab}>
               <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                 <Tabs value={activeTab} onChange={handleChange}>

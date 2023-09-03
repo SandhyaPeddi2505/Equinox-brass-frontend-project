@@ -363,18 +363,14 @@ export default function PaymentDetails({
           <Typography sx={CalendarStyles().collapseTableBody}>
             {locales[language].ORDER_ID} <span>{servicePaymentDetails?.orderId}</span>
           </Typography>
-          {!selectedEvent?.cancelled && (
-            <>
-              {isMarkAsPaid ? (
-                <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().paidButton}>
-                  {locales[language].PAID}
-                </Button>
-              ) : (
-                <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
-                  {locales[language].MARK_AS_PAID}
-                </Button>
-              )}
-            </>
+          {isMarkAsPaid ? (
+            <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().paidButton}>
+              {locales[language].PAID}
+            </Button>
+          ) : (
+            <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
+              {locales[language].MARK_AS_PAID}
+            </Button>
           )}
         </Box>
 

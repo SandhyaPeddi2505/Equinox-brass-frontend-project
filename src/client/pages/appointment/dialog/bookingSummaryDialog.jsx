@@ -21,7 +21,7 @@ import Notes from "../components/notes";
 import PaymentDetails from "./paymentDetails";
 import { first as _first } from "lodash";
 import { convertDateToUTC } from "@utils/date";
-import { encryptData } from "@utils/common";
+import { encryptData, getCurrencyByLocationId } from "@utils/common";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
@@ -62,6 +62,7 @@ const BookingSummaryDialog = ({
   const [cardSelected, setCardSelected] = useState(null);
   const [isCardAdded, setIsCardAdded] = useState(false);
   const [clientCardsListData, setClientCardsList] = useState(clientCardsList);
+  const currencyCode = getCurrencyByLocationId(location?.id, true);
   const handleCardChange = (event) => {
     if (event?.target?.value) {
       setCardSelected(event.target.value);
@@ -82,7 +83,7 @@ const BookingSummaryDialog = ({
     dispatch(zeroDollarTransaction(payload))
       .unwrap()
       .then((resp) => {
-        setIsLoading(false)
+        setIsLoading(false);
         if (
           resp?.data?.transactionDetails?.processorMessage?.toLowerCase() === locales[language].APPROVED.toLowerCase()
         ) {
@@ -451,6 +452,7 @@ const BookingSummaryDialog = ({
                     setGratuityPercent={setGratuityPercent}
                     servicesWithRecurring={servicesWithRecurring}
                     isUpdateAppointment={isUpdateAppointment}
+                    currencyCode={currencyCode}
                   />
                 </Grid>
                 <Grid item lg={5} md={5}>
@@ -479,11 +481,7 @@ const BookingSummaryDialog = ({
                   {locales[language].BACK}
                 </Button>
                 {serviceSelection?.length > 0 && (
-                  <Button 
-                    // disabled={!isCardAdded} 
-                    sx={AppointmentStyles().summarySelectButton} 
-                    onClick={handleSubmit}
-                  >
+                  <Button sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                     {" "}
                     {isUpdateAppointment ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                   </Button>

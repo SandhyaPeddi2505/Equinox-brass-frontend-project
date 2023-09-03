@@ -28,7 +28,7 @@ function Stepper({
   currentStepInParent
 }) {
   const [completedStep, setCompletedStep] = useState(0);
-  const [currentStep, setCurrentStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState(currentStepInParent ? currentStepInParent : 0);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [hideBackButton, setHideBackButton] = useState(true);
