@@ -144,7 +144,7 @@ function AvailabilityTimeSlots({
             timesSlot={timesSlot}
             selectedDate={selectedDate}
             selectedStates={selectedStates}
-            selecteSerId={selectedCriteria?.serviceId}
+            selectedSerId={selectedCriteria?.serviceId}
             selectedSlots={selectedSlots}
             selectedSlotEmpID={selectedSlotEmpID}
             timeZone={timeZone}

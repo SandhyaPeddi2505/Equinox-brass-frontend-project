@@ -58,7 +58,7 @@ import { get as _get, isEmpty, first as _first } from "lodash";
 
 const RecurringAppointment = ({
   selectedSlots,
-  selecteSerId,
+  selectedSerId,
   filteredMultiRecurringPayload,
   selectedSlotDate,
   timesSlot,
@@ -67,7 +67,7 @@ const RecurringAppointment = ({
   selectedSlotEmpID,
   allTabsPayload
 }) => {
-  const dataDisplay = selectedSlots.filter((e) => e.serviceId === selecteSerId);
+  const dataDisplay = selectedSlots.filter((e) => e.serviceId === selectedSerId);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [repeatInterval, setRepeatInterval] = useState(constants.DAY);
@@ -85,8 +85,6 @@ const RecurringAppointment = ({
   const [weekChange, SetWeekChange] = useState(
     recurringTypeSelections?.month?.day_of_month?.week ? recurringTypeSelections?.month?.day_of_month?.week : 1
   );
-  const [selectedWeekChange, SetselectedWeekChange] = useState("First");
-  const [selectedDayChange, SetselectedDayChange] = useState("Monday");
   const [disableOnDay, setDisableOnDay] = useState(false);
   const [disableOnThe, setDisableOnThe] = useState(true);
   const [monthChange, SetMonthChange] = useState(selectedSlotDate?.month);
@@ -110,7 +108,7 @@ const RecurringAppointment = ({
   const dispatch = useDispatch();
   const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheked);
   const sixMonthsDates = (date) => moment(date).add(6, "months").toDate();
-  const selectedServices = _first(_first(allTabsPayload).services.filter((service) => service.id === selecteSerId));
+  const selectedServices = _first(_first(allTabsPayload).services.filter((service) => service.id === selectedSerId));
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
   const checkFieldsEmpty = () => {
@@ -133,6 +131,9 @@ const RecurringAppointment = ({
       setIsAvailablity(false);
     }
   };
+  const [savedPayload, setSavedPayload] = useState(null);
+  const [valueChanged, setValueChanged] = useState(false);
+
   useEffect(() => {
     checkFieldsEmpty();
   }, [
@@ -154,7 +155,7 @@ const RecurringAppointment = ({
   ]);
   const onLoadRecurringState = () => {
     const onLoadState = {
-      serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selecteSerId,
+      serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selectedSerId,
       employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
       locationId: selectedStates.location.id,
       timeSlot: {
@@ -177,7 +178,7 @@ const RecurringAppointment = ({
   };
   useEffect(() => {
     const filterServiceId = _first(filteredMultiRecurringPayload)?.serviceId;
-    if (filterServiceId != selecteSerId) {
+    if (filterServiceId != selectedSerId) {
       onLoadRecurringState();
     }
   }, []);
@@ -191,6 +192,20 @@ const RecurringAppointment = ({
       setDaysCheckBoxesData([...daysCheckBoxesData]);
     }
   }, [filteredMultiRecurringPayload]);
+  console.log({ valueChanged }, savedPayload, endDate);
+  const checkPayloadVaried = (keyValuePair) => {
+    if (!isEmpty(savedPayload)) {
+      const data = {
+        ...savedPayload,
+        ...keyValuePair
+      };
+      if (JSON.stringify(savedPayload) !== JSON.stringify(data)) {
+        setValueChanged(true);
+      } else {
+        setValueChanged(false);
+      }
+    }
+  };
   const serviceSelectedData = () => {
     const recurringData = _first(filteredMultiRecurringPayload)?.recurring;
     if (recurringData.type === STATUS_CHECKS.ERROR) {
@@ -216,19 +231,9 @@ const RecurringAppointment = ({
         ? recurringSelections?.month?.day_of_month?.week
         : weekChange
     );
-    const filteredWeek = week
-      .filter((item) => item.value === recurringSelections?.month?.day_of_month?.week)
-      ?.map((item) => item.label)
-      .join(", ");
-    SetselectedWeekChange(!filteredWeek ? "First" : filteredWeek);
     SetDayChange(
       recurringSelections?.month?.day_of_month?.day.length ? recurringSelections?.month?.day_of_month?.day : dayChange
     );
-    const filteredday = days
-      ?.filter((item) => item.value === recurringSelections?.month?.day_of_month?.day)
-      ?.map((item) => item.label)
-      .join(", ");
-    SetselectedDayChange(!filteredday ? "Monday" : filteredday);
     setOnDayInput(
       recurringSelections?.month?.date_of_month?.length
         ? recurringSelections?.month?.date_of_month
@@ -261,6 +266,7 @@ const RecurringAppointment = ({
       recurring_type_name: RECURRING_TYPES_V2.DATE_OF_MONTH,
       recurring_type_selections: typeSelection
     };
+    checkPayloadVaried(recurringData, false);
     const modifiedStartDate = convertDateToUTC(getRecurringTypeData(recurringData).startDate, true);
     setStartDate(new Date(modifiedStartDate));
     handleStartDateChange(new Date(modifiedStartDate), true);
@@ -359,6 +365,7 @@ const RecurringAppointment = ({
       }
     }
     setEndDate(date);
+    checkPayloadVaried({ end: date });
   };
   const checkAvailabilityCall = (payload) => {
     const checkAvailabilityPayload = {
@@ -368,7 +375,7 @@ const RecurringAppointment = ({
       createdBy,
       events: [
         {
-          eventTypeId: selecteSerId,
+          eventTypeId: selectedSerId,
           serviceProviderPref: selectedServices?.trainerPref,
           addons: selectedServices?.addOns?.length ? selectedServices?.addOns.map((eachItem) => eachItem.id) : [],
           startDate: convertDateToUTC(getRecurringTypeData(payload?.recurring)?.startDate, true),
@@ -391,6 +398,7 @@ const RecurringAppointment = ({
 
     setIsLoading(true);
     setDaysCheckBoxesData([...daysCheckBoxesData]);
+    setSavedPayload(payload?.recurring);
     dispatch(fetcCheckAvailiblityServices(checkAvailabilityPayload))
       .unwrap()
       .then((resp) => {
@@ -431,11 +439,11 @@ const RecurringAppointment = ({
 
   const handleCheckAvailability = () => {
     setDaysCheckBoxesData([...daysCheckBoxesData]);
-    dispatch(popMultiRecurringPayload(selecteSerId));
-    dispatch(popMultiRecurringStatusPayload(selecteSerId));
+    dispatch(popMultiRecurringPayload(selectedSerId));
+    dispatch(popMultiRecurringStatusPayload(selectedSerId));
     const checkedDays = daysCheckBoxesData.filter((checkbox) => checkbox.isChecked).map((checkbox) => checkbox.id);
     const payload = {
-      serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selecteSerId,
+      serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selectedSerId,
       employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
       locationId: selectedStates.location.id,
       timeSlot: {
@@ -480,11 +488,6 @@ const RecurringAppointment = ({
   };
   const handelDayChange = (event) => {
     SetDayChange(event.target.value);
-    const filteredday = days
-      .filter((item) => item.value === event.target.value)
-      ?.map((item) => item.label)
-      .join(", ");
-    SetselectedDayChange(filteredday);
     const typeSelection = {
       month: {
         day_of_month: {
@@ -497,11 +500,7 @@ const RecurringAppointment = ({
   };
   const handelWeekChange = (event) => {
     SetWeekChange(event.target.value);
-    const filteredWeek = week
-      .filter((item) => item.value === event.target.value)
-      ?.map((item) => item.label)
-      .join(", ");
-    SetselectedWeekChange(filteredWeek);
+
     const typeSelection = {
       month: {
         day_of_month: {
@@ -559,7 +558,6 @@ const RecurringAppointment = ({
       const dateName = getDayNameFromDate(startDate);
       const index = daysCheckBoxes.findIndex((e) => e.name.toLowerCase() === dateName.toLowerCase());
       SetDayChange(daysCheckBoxes[index]?.id);
-
       SetWeekChange(getWeekOccurrence(new Date(moment(startDate)), weekChange));
     }
   };
