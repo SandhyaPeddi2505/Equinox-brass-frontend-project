@@ -118,7 +118,8 @@ const ServiceProfile = ({
     obj.createdBy = getCachedUser().username;
     obj.basePrice = parseInt(obj.basePrice);
     obj.prepTime = parseInt(obj.prepTime);
-    obj.isPricingByLocation = selectedPricingByLoc;
+    // obj.isPricingByLocation = selectedPricingByLoc;
+    obj.isPricingByLocation = null;
     obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
     obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
     obj.eventServiceType = eventServiceType;
@@ -324,7 +325,8 @@ const ServiceProfile = ({
                 <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>{serviceDropdown()}</Item>
                 </Grid>
-                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                {/* for the future scope we will kept this code commented */}
+                {/* <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}> 
                   <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
@@ -337,7 +339,7 @@ const ServiceProfile = ({
                       control={control}
                     />
                   </Item>
-                </Grid>
+                </Grid> */}
                 <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
@@ -351,9 +353,10 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid>
-                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                {/* for the future scope we will kept this code commented */}
+                {/* <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>   
                   <Item sx={{ padding: "16px" }}>{priceByLocDropdown()}</Item>
-                </Grid>
+                </Grid> */}
                 <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
@@ -393,7 +396,6 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid>
-
                 <Grid xs={12} sm={12} md={12} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextField
@@ -425,7 +427,8 @@ const ServiceProfile = ({
                   </Typography>
                 </Item>
               </Grid>
-              <Grid xs={2} sm={4} md={4} p={0}>
+              {/* for the future scope we will kept this code commented */}
+              {/* <Grid xs={2} sm={4} md={4} p={0}>   
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].BASE_PRICE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
@@ -434,7 +437,7 @@ const ServiceProfile = ({
                       : "NA"}
                   </Typography>
                 </Item>
-              </Grid>
+              </Grid> */}
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>
@@ -443,14 +446,15 @@ const ServiceProfile = ({
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.eventCode || "NA"}</Typography>
                 </Item>
               </Grid>
-              <Grid xs={2} sm={4} md={4} p={0}>
+              {/* for the future scope we will kept this code commented */}
+              {/* <Grid xs={2} sm={4} md={4} p={0}>           
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].PRICING_BY_LOCATION}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
                     {selectedServiceData?.isServiceGroup ? "NA" : Profile?.isPricingByLocation ? "Yes" : "No"}
                   </Typography>
                 </Item>
-              </Grid>
+              </Grid> */}
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].DURATION}</Typography>
