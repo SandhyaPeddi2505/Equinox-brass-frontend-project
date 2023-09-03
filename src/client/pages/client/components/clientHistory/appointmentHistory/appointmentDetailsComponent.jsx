@@ -37,7 +37,7 @@ const AppointmentDetailsComponent = (props) => {
                       </Grid>
                       <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].DURATION}</Typography>
-                        <Typography sx={ClientStyles().collapseTableBodyData}>{data?.duration}</Typography>
+                        <Typography sx={ClientStyles().collapseTableBodyData}>{data?.duration} m</Typography>
                       </Grid>
                       <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PRACTITIONER}</Typography>
@@ -81,19 +81,25 @@ const AppointmentDetailsComponent = (props) => {
                   </Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                  <Typography sx={ClientStyles().tableBody}>${mainData?.paymentDetails?.extraDiscount}</Typography>
+                  <Typography sx={ClientStyles().tableBody}>
+                    ${mainData?.paymentDetails?.extraDiscount === null ? 0 : mainData?.paymentDetails?.extraDiscount}
+                  </Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                   <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].GRATUITY}</Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                  <Typography sx={ClientStyles().tableBody}>{mainData?.paymentDetails?.gratuity}%</Typography>
+                  <Typography sx={ClientStyles().tableBody}>
+                    {mainData?.paymentDetails?.gratuity === null ? 0 : mainData?.paymentDetails?.gratuity}%
+                  </Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                   <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                  <Typography sx={ClientStyles().tableBody}>${mainData?.paymentDetails?.tax}</Typography>
+                  <Typography sx={ClientStyles().tableBody}>
+                    ${mainData?.paymentDetails?.tax === null ? 0 : mainData?.paymentDetails?.tax}
+                  </Typography>
                 </Grid>
                 <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
                   <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}></Divider>
