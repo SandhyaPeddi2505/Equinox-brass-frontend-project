@@ -847,7 +847,7 @@ const CalenderView = ({
             formats={formats}
             scrollToTime={new Date()}
             min={new Date(0, 0, 0, 7, 0, 0)}
-            max={new Date(0, 0, 0, 22, 0, 0)}
+            max={new Date(0, 0, 0, 22, 5, 0)}
             selectable
             resizable
             onSelectSlot={(event, e) => handleSelectSlot(event, e)}
