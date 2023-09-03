@@ -11,7 +11,6 @@ import { useSelector } from "react-redux";
 export default function ServiceDetails({ service, selectedEvent }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
   return (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>

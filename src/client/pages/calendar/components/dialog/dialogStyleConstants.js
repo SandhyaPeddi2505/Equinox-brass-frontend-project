@@ -134,7 +134,59 @@ const DialogStyles = () => {
     color: "red",
     fontSize: "12px"
   };
+  const cancelDialog = { width: "660px", margin: "auto" };
+  const cancelDialogPaper = { backgroundColor: (theme) => theme.palette.primary.contrastText };
+  const cancelDialogBox = { display: "flex", justifyContent: "center", marginLeft: "4px", marginRight: "1px" };
+  const cancelTypography = { color: "#232429", fontSize: "18px", fontWeight: "600" };
+  const cancelCloseIcon = { color: (theme) => theme.palette.secondary.main, right: "22px", position: "absolute" };
+  const textAlignCenter = { textAlign: "center" };
+  const cancelBoxTypography = { color: "#84858F", fontSize: "14px", fontWeight: "400" };
+  const cancelSubmitBtn = {
+    textTransform: "Capitalize",
+    padding: "0",
+    lineHeight: "0",
+    color: "#8C71DF",
+    fontSize: "12px",
+    fontWeight: "400"
+  };
+  const cancelDialogContent = { backgroundColor: (theme) => theme.palette.primary.contrastText };
+  const cancelDialogContentBox = { color: "#232429", fontSize: "12px", fontWeight: "600" };
+  const cancelClientType = { color: "#737485", fontSize: "10px", fontWeight: "400", marginBottom: "14px" };
+  const cancelServiceName = { color: "#44455D", fontSize: "12px", fontWeight: "400" };
+  const cancelTime = { display: "flex", justifyContent: "space-between" };
+  const cancelTimeContent = { color: "#44455D", fontSize: "12px", fontWeight: "400" };
+  const cancelOkBtn = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    mt: 4,
+    mb: 3,
+    pl: 3,
+    pr: 3,
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    textTransform: "capitalize"
+  };
+  const cancelActionBtn = { display: "flex", justifyContent: "center" };
+  const cancelImgDir = { marginLeft: "8px" };
   return {
+    cancelDialog,
+    cancelDialogPaper,
+    cancelDialogBox,
+    cancelCloseIcon,
+    cancelTypography,
+    cancelBoxTypography,
+    cancelTime,
+    cancelImgDir,
+    cancelActionBtn,
+    cancelTimeContent,
+    cancelOkBtn,
+    cancelServiceName,
+    cancelDialogContent,
+    cancelClientType,
+    cancelDialogContentBox,
+    cancelSubmitBtn,
+    textAlignCenter,
     appointmentDivider,
     dialogSuccessBoxPaperProps,
     dialogBoxPaperProps,

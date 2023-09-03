@@ -19,6 +19,7 @@ const ConfirmDialog = ({
   customFooter,
   showCancel,
   buttonAlign,
+  showStandard,
   isLoading,
   ...rest
 }) => {
@@ -58,7 +59,14 @@ const ConfirmDialog = ({
   };
 
   return (
-    <Dialog open={open} title={title} titleAlign={titleAlign} onClose={onClose} {...rest}>
+    <Dialog
+      open={open}
+      title={title}
+      titleAlign={titleAlign}
+      onClose={onClose}
+      {...rest}
+      sx={CommonStyleConstants().confirmDialogRadius}
+    >
       {children}
       <Box sx={buttonStyles}>
         {customFooter ? (
@@ -66,12 +74,24 @@ const ConfirmDialog = ({
         ) : (
           <>
             {showCancel && (
-              <Button autoFocus onClick={onClose} sx={CommonStyleConstants().confirmNoButton}>
-                {" "}
-                {btnCancelTxt || "Cancel"}{" "}
-              </Button>
+              <>
+                <Button autoFocus onClick={onClose} sx={CommonStyleConstants().confirmNoButton}>
+                  {btnCancelTxt || "Cancel"}
+                </Button>
+                {renderSaveButton()}
+              </>
             )}
-            {renderSaveButton()}
+
+            {showStandard && (
+              <Box sx={CommonStyleConstants().showStandardButtonBox}>
+                <Button autoFocus onClick={onClose} sx={CommonStyleConstants().standardNoButton}>
+                  {btnCancelTxt || "No"}
+                </Button>
+                <Button autoFocus onClick={onSave} sx={CommonStyleConstants().standardYesButton}>
+                  {btnTxt || "Yes"}{" "}
+                </Button>
+              </Box>
+            )}
           </>
         )}
       </Box>
