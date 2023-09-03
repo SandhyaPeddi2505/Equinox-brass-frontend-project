@@ -22,7 +22,7 @@ import CommonStyleConstants from "@components/CommonStyleConstants";
 import InfoIcon from "@assets/images/svg/info-icon.svg";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import { find as _find } from "lodash";
+import { find as _find, first as _first, get as _get } from "lodash";
 import { getDateTime } from "@utils/date";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
@@ -56,7 +56,10 @@ function BookingSummaryRightPanel({
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const CUSTOM_GRATUITY_OPTIONS = [
+    { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
+    _get(CUSTOM_GRATUITY, `[1]`)
+  ];
   const handleCustomGratuityChange = (event) => {
     const inputValue = event.target.value;
     // Validate the input using a regular expression
@@ -202,7 +205,10 @@ function BookingSummaryRightPanel({
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
               <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].RECURRING_CHARGE}</Typography>
               <Box sx={{ display: "flex", gap: "12px" }}>
-                <Typography sx={AppointmentStyles().recurringEventDetails}>${recurringCharges}</Typography>
+                <Typography sx={AppointmentStyles().recurringEventDetails}>
+                  {currencyCode}
+                  {recurringCharges}
+                </Typography>
                 <IconButton
                   sx={{ paddingTop: "0" }}
                   aria-label="expand row"
@@ -413,7 +419,7 @@ function BookingSummaryRightPanel({
                             sx={AppointmentStyles().customGratuityDropdown}
                             MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
-                            {CUSTOM_GRATUITY.map((item) => {
+                            {CUSTOM_GRATUITY_OPTIONS.map((item) => {
                               return (
                                 <MenuItem key={item.value} value={item.key}>
                                   {item.key}

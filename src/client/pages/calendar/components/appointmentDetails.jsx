@@ -23,7 +23,7 @@ import ServiceDetails from "../components/tabs/serviceDetails";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { decryptBase64ToJSONArray, getCurrencyByLocationId } from "@utils/common.js";
 import dialogUserImg from "@assets/images/user-img.png";
 import { emitter } from "@utils/emitter";
 import { getCachedUser } from "@config/msal-auth";
@@ -59,6 +59,7 @@ const AppointmentDetails = () => {
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
+  const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -308,6 +309,7 @@ const AppointmentDetails = () => {
             productPaymentDetails={customerData?.productPaymentDetails}
             selectedEvent={selectedEvent}
             setIsPaid={setIsPaid}
+            currencyCode={currencyCode}
           />
         </Grid>
       </Grid>
