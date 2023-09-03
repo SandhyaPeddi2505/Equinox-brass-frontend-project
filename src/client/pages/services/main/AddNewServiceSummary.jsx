@@ -76,14 +76,14 @@ const AddNewServiceSummary = ({
           <Divider sx={ServiceStyles().createServiceDivider}></Divider>
         </Grid>
         <Grid item xs={12} container spacing={2}>
-          <Item>
+          {/* <Item>
             <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].BASE_PRICE}
             </FormLabel>
             <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
               $ {summary?.basePrice}
             </Typography>
-          </Item>
+          </Item> */}
           <Item>
             <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].SERVICE_GROUP}
