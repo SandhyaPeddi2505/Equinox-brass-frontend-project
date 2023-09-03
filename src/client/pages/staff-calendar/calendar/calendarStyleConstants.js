@@ -371,6 +371,16 @@ const CalendarStyles = () => {
   };
   const serviceText = {
     fontWeight: "400",
+    textTransform: "capitalize",
+    fontSize: "12px",
+    lineHeight: "16px",
+    textIndent: 0, // Adjust this value based on the desired leading
+    color: (theme) => theme.palette.header.titleColor,
+    opacity: "80",
+    marginTop: "2px"
+  };
+  const serviceTextWithWidth = {
+    fontWeight: "400",
     fontSize: "12px",
     lineHeight: "16px",
     textIndent: 0, // Adjust this value based on the desired leading
@@ -1184,7 +1194,8 @@ const CalendarStyles = () => {
     paidClientDetailsBox,
     recurringIcon,
     leftScrollButton,
-    rightScrollButton
+    rightScrollButton,
+    serviceTextWithWidth
   };
 };
 
