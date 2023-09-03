@@ -100,7 +100,7 @@ export default function AppointmentPopover({
     const selectedService = selectedEvent?.services ?? [];
     if (selectedService.length) {
       const eventTypeId = _first(selectedService)?.id;
-      const addons = _first(selectedService)?.addons;
+      const addons = _first(selectedService)?.addOn?.map(addon => addon.id);
       const resourceId = selectedEvent?.resourceId;
       const apiPayload = {
         locationId,
