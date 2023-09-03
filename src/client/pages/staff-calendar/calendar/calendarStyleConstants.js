@@ -376,7 +376,8 @@ const CalendarStyles = () => {
     textIndent: 0, // Adjust this value based on the desired leading
     color: (theme) => theme.palette.header.titleColor,
     opacity: "80",
-    marginTop: "2px"
+    marginTop: "2px",
+    maxWidth: "155px"
   };
 
   const clientPaper = {
