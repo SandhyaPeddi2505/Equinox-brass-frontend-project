@@ -429,6 +429,7 @@ const ServiceProfile = ({
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].BASE_PRICE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
+                    {console.log(getCurrencyByLocationId(selectedLocationId), selectedLocationId)}
                     {Profile?.basePrice
                       ? `${getCurrencyByLocationId(selectedLocationId)}`.concat(Profile?.basePrice)
                       : "NA"}

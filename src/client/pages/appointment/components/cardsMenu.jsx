@@ -5,7 +5,7 @@ import { takeRight as _takeRight } from "lodash";
 import { renderCardIcon } from "@utils/client";
 
 const HoverMenu = (props) => {
-  const { anchor, buttonLabel, cardImages, handleAction, options } = props;
+  const { anchor, buttonLabel, options } = props;
   const [anchorId, setAnchorId] = useState(anchor);
   const open = Boolean(anchorId);
   const handleClick = (event) => {
@@ -13,7 +13,7 @@ const HoverMenu = (props) => {
   };
   const handleMenuItem = (option) => {
     setAnchorId(null);
-    handleAction(option);
+    // handleAction(option);
   };
 
   const handleClose = () => {

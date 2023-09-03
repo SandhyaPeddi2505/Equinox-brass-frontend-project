@@ -36,8 +36,8 @@ export const getCurrencyByCountryCode = (countryCode) => {
   }
 };
 
-export const getCurrencyByLocationId = (locationId) => {
-  const locID = decryptBase64ToJSONArray(locationId);
+export const getCurrencyByLocationId = (locationId, isDecryptedId) => {
+  const locID = isDecryptedId ? { locationId } : decryptBase64ToJSONArray(locationId);
   const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const countryId = _first(locations?.filter((location) => location.id === locID.locationId))?.countryId;

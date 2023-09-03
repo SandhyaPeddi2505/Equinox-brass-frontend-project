@@ -51,7 +51,8 @@ function BookingSummaryRightPanel({
   recurringDetails,
   servicesWithRecurring,
   isDisableFormValues,
-  isUpdateAppointment
+  isUpdateAppointment,
+  currencyCode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -121,7 +122,8 @@ function BookingSummaryRightPanel({
                             </Grid>
                             <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                ${getPriceFormat(item.basePrice)}
+                                {currencyCode}
+                                {getPriceFormat(item.basePrice)}
                               </Typography>
                             </Grid>
                           </Grid>
@@ -158,7 +160,8 @@ function BookingSummaryRightPanel({
                                       <Typography
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
-                                        ${getPriceFormat(eachAddOn.rate)}
+                                        {currencyCode}
+                                        {getPriceFormat(eachAddOn.rate)}
                                       </Typography>
                                     </Grid>
                                   </Grid>
@@ -288,7 +291,7 @@ function BookingSummaryRightPanel({
                             {locales[language].TOTAL}
                           </Typography>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            $
+                            {currencyCode}
                             {servicesWithRecurring?.length
                               ? getPriceFormat(
                                   servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges +
@@ -318,12 +321,16 @@ function BookingSummaryRightPanel({
             <Typography sx={AppointmentStyles().subTotalTaxText}>{locales[language].SUB_TOTAL}</Typography>
 
             <Typography sx={AppointmentStyles().subTotalTaxText}>
-              ${getPriceFormat(servicesTotalAmount) || 0}
+              {currencyCode}
+              {getPriceFormat(servicesTotalAmount) || 0}
             </Typography>
           </Box>
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
             <Typography sx={AppointmentStyles().subTotalTaxText}> {locales[language].TAX}</Typography>
-            <Typography sx={AppointmentStyles().subTotalTaxText}>${tax}</Typography>
+            <Typography sx={AppointmentStyles().subTotalTaxText}>
+              {currencyCode}
+              {tax}
+            </Typography>
           </Box>
           <Box
             sx={{
@@ -343,7 +350,8 @@ function BookingSummaryRightPanel({
                   {gratuityAmount && GRATUITY_PERCENTAGES.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
                     ? `(${gratuityPercent}%)`
                     : ""}{" "}
-                  ${gratuityAmount}
+                  {currencyCode}
+                  {gratuityAmount}
                 </Typography>
 
                 <IconButton
@@ -445,7 +453,10 @@ function BookingSummaryRightPanel({
           }}
         >
           <Typography sx={AppointmentStyles().summaryTotal}> {locales[language].GRAND_TOTAL}</Typography>
-          <Typography sx={AppointmentStyles().summaryTotal}>${calculateGrandTotal()}</Typography>
+          <Typography sx={AppointmentStyles().summaryTotal}>
+            {currencyCode}
+            {calculateGrandTotal()}
+          </Typography>
         </Box>
         {recurringDetails?.length ? (
           <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
