@@ -1,41 +1,41 @@
-import React, { useState, useEffect } from "react";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import CalendarStyles from "../calendarStyleConstants";
-
 import {
   Box,
-  Dialog,
-  Paper,
-  Typography,
-  MenuItem,
-  Grid,
-  Divider,
   Button,
-  TextField,
   Collapse,
-  Select,
-  InputLabel,
+  Dialog,
+  Divider,
   FormControl,
-  InputAdornment
+  Grid,
+  InputAdornment,
+  InputLabel,
+  MenuItem,
+  Paper,
+  Select,
+  TextField,
+  Typography
 } from "@mui/material";
-import { successMessage, GRATUITY_PERCENTAGES, REGEX, GRATUITY } from "@config/app-config";
-import { useForm } from "react-hook-form";
-import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
-import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
-import { locales } from "@translations";
+import { GRATUITY, GRATUITY_PERCENTAGES, REGEX, successMessage } from "@config/app-config";
+import React, { useEffect, useState } from "react";
+import { getPercentage, getPriceFormat } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
-import DeleteAction from "@assets/images/svg/deleteAction.svg";
-import { updateMarkAsPaid } from "../../../redux/slices/universalCalendar.slice";
-import { showSnackBar } from "@redux/slices/global";
-import CloseIcon from "@mui/icons-material/Close";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { getDateTime } from "@utils/date.js";
-import { getCachedUser } from "@config/msal-auth";
-import { getFullName } from "@utils/appointment.js";
+
 import Backdrop from "@components/loader";
-import { getPriceFormat, getPercentage } from "@utils/appointment";
+import CalendarStyles from "../calendarStyleConstants";
+import CloseIcon from "@mui/icons-material/Close";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
+import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { getCachedUser } from "@config/msal-auth";
+import { getDateTime } from "@utils/date.js";
+import { getFullName } from "@utils/appointment.js";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { updateMarkAsPaid } from "../../../redux/slices/universalCalendar.slice";
+import { useForm } from "react-hook-form";
+import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
+import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 
 export default function PaymentDetails({
   servicePaymentDetails,
@@ -132,12 +132,12 @@ export default function PaymentDetails({
     if (isMarkAsPaid) {
       const payload = {
         updatedBy: getCachedUser().username?.toLowerCase(),
-        clientId: selectedEvent?.customerId,
-        appointmentId: selectedEvent?.id,
+        clientId: selectedEvent?.clientId,
+        appointmentId: selectedEvent?.eventInstanceId,
         isMarkAsPaid: !isMarkAsPaid
       };
 
-      updateMarkAsPaid1(payload);
+      markAsPaid(payload);
     } else {
       setIsUpdateForm(true);
     }
@@ -164,7 +164,7 @@ export default function PaymentDetails({
     setIsServicePaymentExpanded(!isServicePaymentExpanded);
   };
 
-  const updateMarkAsPaid1 = (payload) => {
+  const markAsPaid = (payload) => {
     setLoading(true);
     dispatch(updateMarkAsPaid(payload))
       .unwrap()
@@ -203,11 +203,11 @@ export default function PaymentDetails({
       const payload = {
         updatedBy,
         invoiceId,
-        clientId: selectedEvent?.customerId,
-        appointmentId: selectedEvent?.id,
+        clientId: selectedEvent?.clientId,
+        appointmentId: selectedEvent?.eventInstanceId,
         isMarkAsPaid: !isMarkAsPaid
       };
-      updateMarkAsPaid1(payload);
+      markAsPaid(payload);
     } else {
       setIsValidForm(false);
     }

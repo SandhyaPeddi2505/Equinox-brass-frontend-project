@@ -259,7 +259,7 @@ export default function AppointmentPopover({
       notes: "Other Appointment Cancellation",
       cancelledBy: currentUserId
     };
-    const eventInstanceId = selectedEvent?.id;
+    const eventInstanceId = selectedEvent?.eventInstanceId;
     const payload = {
       newReqPayload,
       eventInstanceId
