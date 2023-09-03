@@ -12,7 +12,7 @@ import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import { useForm } from "react-hook-form";
 import { locales } from "@translations";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
-import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
+import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS, STATUS_CHECKS } from "@config/app-config";
 import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 import { first as _first, get, isEmpty } from "lodash";
@@ -55,10 +55,6 @@ const QuickBookAppointment = ({
   const [externalId, setExternalId] = useState(null);
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
-  let defaultLocation = null;
-  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
-    defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
-  }
   /* -----location tab utils----- */
   const [preferredLocationName, setPreferredLocationName] = useState(null);
 
@@ -83,8 +79,10 @@ const QuickBookAppointment = ({
   const [allTabsPayload, setAllTabsPayload] = useState({});
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
-  const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-
+  const multiRecurringWithStatusPayload = useSelector(
+    (state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload
+  )?.data;
+  const hasError = multiRecurringWithStatusPayload.some((item) => item.recurring.type === STATUS_CHECKS.ERROR);
   const {
     register,
     handleSubmit,
@@ -411,7 +409,7 @@ const QuickBookAppointment = ({
         );
       case 5:
         return (
-          !recurringCheckState?.data &&
+          !hasError &&
           selectedSlots?.length > 0 &&
           selectedSlots.length === getAllValidServices(allTabsPayload, serviceAddOns)?.length
         );
