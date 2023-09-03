@@ -1,8 +1,6 @@
 import { first as _first, get } from "lodash";
 export const getCustomerName = (selectedCustomer) => {
-  return get(selectedCustomer, "firstName")
-    ? get(selectedCustomer, "firstName") || "" + " " + get(selectedCustomer, "lastName") || ""
-    : "";
+  return get(selectedCustomer, "firstName") + " " + get(selectedCustomer, "lastName");
 };
 export const getLocationName = (selectedStates) => {
   return get(selectedStates, "location")
