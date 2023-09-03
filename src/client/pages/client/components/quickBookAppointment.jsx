@@ -111,8 +111,8 @@ const QuickBookAppointment = ({
   }, [currentStep]);
 
   useEffect(() => {
-    setIsShowAddAppointmentLine(Boolean(customerId));
-  }, [customerId]);
+    setIsShowAddAppointmentLine(Boolean(externalId));
+  }, [externalId]);
 
   const onSubmit = (data) => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
@@ -198,7 +198,6 @@ const QuickBookAppointment = ({
       const updatedValues = serviceSelectionGrouped.map((group) => {
         return {
           ...group,
-
           services: group.services.map((service) => {
             return checkPractitionerData(practitionerDetails, service.id)
               ? checkPractitionerData(practitionerDetails, service.id)
@@ -398,7 +397,6 @@ const QuickBookAppointment = ({
     setCurrentStep(2);
     setIsShowBookingSummary(false);
   };
-
   const isShowNextButton = (step) => {
     switch (step) {
       case 0:
