@@ -208,7 +208,7 @@ export function getKeyByValue(object, value) {
   return null;
 }
 export const getStartDateBasedOnWeekDays = (weekData, inputDate) => {
-  let startDate = moment(inputDate);
+  let startDate = moment(new Date());
   weekData.sort((a, b) => a - b);
 
   const selectedDay = getDayNameFromDate(startDate);
