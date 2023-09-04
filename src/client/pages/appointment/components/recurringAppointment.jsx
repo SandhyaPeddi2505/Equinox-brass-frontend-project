@@ -52,10 +52,10 @@ import {
   daysCheckBoxes,
   getWeekOccurrence,
   getRecurringTypeData,
-  renderRecurringText
+  renderRecurringText,
+  isValuePossible
 } from "@utils/recurringAppointment";
 import { get as _get, isEmpty, first as _first } from "lodash";
-import { getYearMonthDateFormat } from "../../../utils/date";
 
 const RecurringAppointment = ({
   selectedSlots,
@@ -350,7 +350,7 @@ const RecurringAppointment = ({
       setIsAvailablity(true);
       setOnDayInput(value);
       setOntheDisabled(true);
-    } else if (regex.test(value)) {
+    } else if (regex.test(value) && isValuePossible(value, formattedStartDate)) {
       setOnDayInput(value);
       setDayInputError(false);
       setIsAvailablity(false);
@@ -721,7 +721,7 @@ const RecurringAppointment = ({
                 value={onDayInput}
                 onChange={handleOnDayInputChange}
                 placeholder={constants.DAY}
-                disabled={disableOnDay || startValidError}
+                disabled={disableOnDay}
                 sx={{ marginRight: "8px", width: "30px", paddingLeft: "10px" }}
               />
             </Box>
@@ -730,7 +730,7 @@ const RecurringAppointment = ({
             </Box>
             <Box sx={{ display: "flex", gap: "30px" }}>
               <FormControlLabel
-                disabled={ontheDisabled || startValidError}
+                disabled={ontheDisabled}
                 value={constants.ONTHE}
                 control={<Radio disableRipple disableElevation />}
                 label={locales[language].ONTHE}
