@@ -6,7 +6,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { showSnackBar } from "@redux/slices/global";
 import { successMessage } from "@config/app-config";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import TuneIcon from "@mui/icons-material/Tune";
+import filterIcon from "@assets/images/svg/filter-icon.svg";
 import { updateServices } from "@redux/slices/technicianSlice";
 import ServicesTreeView from "@pages/practitioner/common/servicesTreeView";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
@@ -216,7 +216,7 @@ const PractitionerServices = (props) => {
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <SearchIcon />
+                <SearchIcon sx={{ fontSize: "16px" }} />
               </InputAdornment>
             )
           }}
@@ -230,7 +230,7 @@ const PractitionerServices = (props) => {
           sx={CommonStyleConstants().filterButton}
           onClick={showHideFilter}
         >
-          <TuneIcon sx={{ color: (theme) => theme.palette.button.main }} /> {locales[language].FILTER}
+          <img src={filterIcon} style={{ marginLeft: "4px" }} /> {locales[language].FILTER}
           <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
         </Button>
         <Menu
@@ -240,6 +240,11 @@ const PractitionerServices = (props) => {
           onClose={handleClose}
           MenuListProps={{
             "aria-labelledby": "basic-button"
+          }}
+          sx={{
+            ".MuiMenu-paper": {
+              backgroundColor: "#fff"
+            }
           }}
         >
           {!isEmpty(data?.data) &&
