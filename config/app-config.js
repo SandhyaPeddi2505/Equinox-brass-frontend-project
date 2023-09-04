@@ -76,7 +76,8 @@ module.exports = {
     notAvailable: "not available",
     emailExist: "Entered email is already exist.",
     selectReason: "Please Select the reason.",
-    phoneNumberLength: "Phone number should have exactly 10 digits"
+    phoneNumberLength: "Phone number should have exactly 10 digits",
+    maxLength: "Max length is 500 characters"
   },
   successMessage: {
     userCreated: "User Created Successfully!",
