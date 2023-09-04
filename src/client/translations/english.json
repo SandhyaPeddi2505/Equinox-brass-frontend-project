@@ -338,7 +338,7 @@
   "COMPLETED": "COMPLETED",
   "NO_SHOW": "NO SHOW",
   "CANECLED": "CANCELED",
-  "SCHEDULED": "Scheduled",
+  "SCHEDULED": "SCHEDULED",
   "MODIFIED_DATE": "Modified Date",
   "CREATED_DATE": "Created Date",
   "MODIFIED_BY": "modified By",
@@ -528,5 +528,6 @@
   "ADD_CARD_FAILED_MSG": "Your card has been added successfully. If it does not appear, please click on the refresh button",
   "REFRESH": "Refresh",
   "ADD_CARD_SUCCESS_MSG": "Your card has been added successfully.",
-  "CANCELLED": "Cancelled"
+  "CANCELLED": "Cancelled",
+  "ADD_ON_DURATIONS":"Add on duration"
 }

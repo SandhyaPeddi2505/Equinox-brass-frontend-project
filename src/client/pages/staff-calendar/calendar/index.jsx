@@ -160,7 +160,7 @@ const CalenderView = ({
                     : resoMap[employee?.employeeId]?.count;
               }
             });
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
+            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -196,7 +196,8 @@ const CalenderView = ({
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
-                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                otherAppointmentName: resource.otherAppointmentName
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -266,7 +267,8 @@ const CalenderView = ({
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
-                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                otherAppointmentName: resource.otherAppointmentName
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -280,7 +282,7 @@ const CalenderView = ({
                 tempEvents.push(tempResourceObj);
               }
             }
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
+            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -443,6 +445,7 @@ const CalenderView = ({
 
   const CustomEvent = ({ event }) => {
     const service = getServiceByEventInstanceId(event.services, event.eventInstanceId);
+    const otherServiceName = !isEmpty(event?.otherAppointmentName) ? event?.otherAppointmentName : "-";
     return (
       <>
         <Box
@@ -484,12 +487,7 @@ const CalenderView = ({
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >
-                {!event?.otherAppointmentTypeId
-                  ? getFullName(event?.firstName, event?.lastName)
-                  : getOtherAppointmentName(
-                      event.otherAppointmentTypeId,
-                      getOtherAppointment(event.otherAppointmentTypeId)
-                    )}
+                {!event?.otherAppointmentTypeId ? getFullName(event?.firstName, event?.lastName) : otherServiceName}
               </Typography>
               {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
@@ -753,7 +751,7 @@ const CalenderView = ({
                     : resoMap[employee?.employeeId]?.count;
               }
             });
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Cancelled") {
+            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -788,7 +786,8 @@ const CalenderView = ({
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
-                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                otherAppointmentName: resource.otherAppointmentName
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -1113,7 +1112,7 @@ const CalenderView = ({
               step={30}
               eventPropGetter={eventStyleGetter}
               min={new Date(0, 0, 0, 7, 0, 0)}
-              max={new Date(0, 0, 0, 22, 0, 0)}
+              max={new Date(0, 0, 0, 22, 5, 0)}
             />
           </div>
         )}
@@ -1148,7 +1147,7 @@ const CalenderView = ({
               step={30}
               eventPropGetter={eventStyleGetter}
               min={new Date(0, 0, 0, 7, 0, 0)}
-              max={new Date(0, 0, 0, 22, 0, 0)}
+              max={new Date(0, 0, 0, 22, 5, 0)}
             />
           </div>
         )}

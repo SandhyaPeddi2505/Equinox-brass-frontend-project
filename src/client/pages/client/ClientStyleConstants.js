@@ -207,7 +207,7 @@ const ClientStyles = () => {
     color: (theme) => theme.palette.success.vividCyan,
     border: 1,
     borderColor: (theme) => theme.palette.success.vividCyan,
-    width: "100px",
+    width: "110px",
     height: "100%",
     p: 0.3,
     fontWeight: "500",
