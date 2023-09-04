@@ -197,7 +197,7 @@ const RescheduleAppointment = ({
                 isReccuring: false,
                 startTime: selectedTimeSlot?.startTime,
                 endTime: selectedTimeSlot?.endTime,
-                addOns: [],
+                addOns: addons || [],
                 practitionerName: selectedTimeSlot?.employeeName
               }
             ]
