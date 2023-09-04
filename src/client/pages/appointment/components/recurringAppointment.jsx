@@ -201,7 +201,6 @@ const RecurringAppointment = ({
     }
     return newValues;
   };
-  console.log({ savedPayload });
   const checkPayloadVaried = (keyValuePair, isEndDateNotNeeded) => {
     if (!isEmpty(savedPayload)) {
       const data = {
@@ -228,7 +227,6 @@ const RecurringAppointment = ({
         },
         recurring: { ...newRecurringData, type: STATUS_CHECKS.ERROR }
       };
-      console.log(savedPayload, payload.recurring);
       if (
         JSON.stringify(dataWithoutType(savedPayload, "type")) !==
         JSON.stringify(dataWithoutType(payload.recurring, "type"))
@@ -239,23 +237,13 @@ const RecurringAppointment = ({
             data: payload
           })
         );
-        console.log("payload changed");
         setErrorString(null);
         setCheckString(null);
-      } else {
-        if (payload?.recurring?.recurring_err_message) {
-          setErrorString(payload?.recurring?.recurring_err_message);
-        } else {
-          setCheckString(locales[language].SLOTS);
-        }
-        dispatch(setMultiRecurringStatusPayload({ state: "success", data: payload }));
-        console.log("not changed");
       }
     }
   };
   const serviceSelectedData = () => {
     const firstRecurringData = _first(filteredMultiRecurringPayload)?.recurring;
-    console.log({ firstRecurringData });
     if (firstRecurringData) {
       setSavedPayload(firstRecurringData);
       const recurringData = firstRecurringData;
@@ -272,7 +260,6 @@ const RecurringAppointment = ({
       const recurringSelections = _first(filteredMultiRecurringPayload)?.recurring?.recurring_type_selections;
       const recurrenceType = recurringData?.recurring_type.length ? recurringData?.recurring_type : constants.WEEK;
       setRepeatInterval(recurrenceType);
-      // console.log(moment(recurringData.start).isValid(), momentStart, recurringData);
       setStartDate(new Date(momentStart));
       setEndDate(new Date(momentEnd));
       if (recurringData?.recurring_frequency) {
@@ -284,17 +271,17 @@ const RecurringAppointment = ({
           const monthType = monthData?.day_of_month ? constants.ONTHE : constants.ONDAY;
           setRadioValue(monthType);
           if (monthType === constants.ONTHE) {
-            setDisableOnThe(false)
+            setDisableOnThe(false);
             setDisableOnDay(true);
-            if(monthData?.day_of_month?.week){
+            if (monthData?.day_of_month?.week) {
               SetWeekChange(monthData?.day_of_month?.week);
             }
-            if(monthData?.day_of_month?.day){
+            if (monthData?.day_of_month?.day) {
               SetDayChange(monthData?.day_of_month?.day);
             }
           }
           if (monthType === constants.ONDAY && monthData?.date_of_month) {
-            setDisableOnThe(true)
+            setDisableOnThe(true);
             setDisableOnDay(false);
             setOnDayInput(monthData?.date_of_month);
           }
@@ -326,7 +313,6 @@ const RecurringAppointment = ({
     };
     const modifiedStartDate = convertDateToUTC(getRecurringTypeData(recurringData).startDate, true);
     checkPayloadVaried(recurringData);
-    console.log(modifiedStartDate, "modifiedStartDate");
     setStartDate(new Date(modifiedStartDate));
     handleStartDateChange(new Date(modifiedStartDate), true);
   };
