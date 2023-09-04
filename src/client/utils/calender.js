@@ -44,8 +44,13 @@ export const getTimeDurationFormatted = (startDate, endDate, cleanup = 0) => {
   });
   // Calculate duration in minutes
   const duration = Math.round((endDate - startDate) / 1000 / 60) + cleanup;
-  // Construct the final output string
-  return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
+
+  if (duration > 1000) {
+    return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | All Day`;
+  } else {
+    // Construct the final output string
+    return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
+  }
 };
 export function removeSpecialCharacters(str) {
   return str.replace(/[^a-zA-Z0-9]/g, "");

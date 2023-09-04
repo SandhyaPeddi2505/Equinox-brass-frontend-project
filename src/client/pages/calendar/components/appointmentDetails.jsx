@@ -352,69 +352,73 @@ const AppointmentDetails = () => {
                 )}
               </>
             )}
+           {!isCheckIn && 
+            <>
             {!selectedEvent?.cancelled &&
-              hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
-                <>
-                  {!appointmentDetails?.recurringType ? (
-                    <Button
-                      onClick={() => {
-                        handleRescheduling(false);
-                      }}
-                      sx={DialogStyles().proceedButtons}
-                    >
-                      {locales[language].RESCHEDULE}
-                    </Button>
-                  ) : (
-                    <>
-                      <Button
-                        id="basic-button"
-                        aria-controls={open ? "basic-menu" : undefined}
-                        aria-haspopup="true"
-                        aria-expanded={open ? "true" : undefined}
-                        sx={DialogStyles().proceedButtons}
-                        onClick={handleClick}
-                      >
-                        {locales[language].RESCHEDULE}
-                      </Button>
-                      <Menu
-                        id="basic-menu"
-                        anchorEl={anchorEl}
-                        open={open}
-                        onClose={handleClose}
-                        MenuListProps={{
-                          "aria-labelledby": "basic-button"
-                        }}
-                        anchorOrigin={{
-                          vertical: "top",
-                          horizontal: "center"
-                        }}
-                        transformOrigin={{
-                          vertical: "bottom",
-                          horizontal: "center"
-                        }}
-                      >
-                        <MenuItem
-                          onClick={() => {
-                            handleRescheduling(false);
-
-                            handleClose();
-                          }}
-                        >
-                          {locales[language].THIS_SESSION}
-                        </MenuItem>
-                        <MenuItem
-                          onClick={() => {
-                            handleRescheduling(true);
-                            handleClose();
-                          }}
-                        >
-                          {locales[language].FUTURE_SESSION}
-                        </MenuItem>
-                      </Menu>
-                    </>
-                  )}
-                </>
-              )}
+               hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
+                 <>
+                   {!appointmentDetails?.recurringType ? (
+                     <Button
+                       onClick={() => {
+                         handleRescheduling(false);
+                       }}
+                       sx={DialogStyles().proceedButtons}
+                     >
+                       {locales[language].RESCHEDULE}
+                     </Button>
+                   ) : (
+                     <>
+                       <Button
+                         id="basic-button"
+                         aria-controls={open ? "basic-menu" : undefined}
+                         aria-haspopup="true"
+                         aria-expanded={open ? "true" : undefined}
+                         sx={DialogStyles().proceedButtons}
+                         onClick={handleClick}
+                       >
+                         {locales[language].RESCHEDULE}
+                       </Button>
+                       <Menu
+                         id="basic-menu"
+                         anchorEl={anchorEl}
+                         open={open}
+                         onClose={handleClose}
+                         MenuListProps={{
+                           "aria-labelledby": "basic-button"
+                         }}
+                         anchorOrigin={{
+                           vertical: "top",
+                           horizontal: "center"
+                         }}
+                         transformOrigin={{
+                           vertical: "bottom",
+                           horizontal: "center"
+                         }}
+                       >
+                         <MenuItem
+                           onClick={() => {
+                             handleRescheduling(false);
+ 
+                             handleClose();
+                           }}
+                         >
+                           {locales[language].THIS_SESSION}
+                         </MenuItem>
+                         <MenuItem
+                           onClick={() => {
+                             handleRescheduling(true);
+                             handleClose();
+                           }}
+                         >
+                           {locales[language].FUTURE_SESSION}
+                         </MenuItem>
+                       </Menu>
+                     </>
+                   )}
+                 </>
+               )}
+            </>
+           }
           </>
         ) : (
           ""

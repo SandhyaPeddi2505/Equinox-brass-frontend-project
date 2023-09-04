@@ -18,7 +18,6 @@ function CardonFile(props) {
   const redirectURL = process.env.PAYMENT_APP_HOST;
   const [isLoading, setIsLoading] = useState(false);
   const [clientCardsListData, setClientCardsListData] = useState(cardOnFileData);
-  const [showRefreshIcon, setShowRefreshIcon] = useState(false);
   const [showRefreshButton, setShowRefreshButton] = useState(false);
   const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
@@ -45,7 +44,7 @@ function CardonFile(props) {
     const payload = {
       memberId: detailsData?.externalId,
       name: detailsData?.name,
-      country: detailsData?.countryCode || COUNTRY_NAMES.US,
+      country: detailsData?.countryCode?.toUpperCase() || COUNTRY_NAMES.US,
       city: detailsData?.city,
       postalCode: detailsData?.zip || "",
       email: detailsData?.email
@@ -63,9 +62,9 @@ function CardonFile(props) {
     setTimeout(() => {
       stopInterval(intervalId);
       if (isAddCardUpdated.current) {
-        setShowRefreshIcon(true);
+        setShowRefreshButton(true);
       } else {
-        setShowRefreshIcon(false);
+        setShowRefreshButton(false);
       }
       if (!getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
         setIsLoading(false);
@@ -74,6 +73,18 @@ function CardonFile(props) {
   };
   const handleRefereshButton = () => {
     setIsLoading(true);
+    if (
+      getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY) &&
+      getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY).toLowerCase() !== STATUS_CHECKS.SUCCESS
+    ) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY),
+          type: STATUS_CHECKS.ERROR
+        })
+      );
+    }
     updateClientCardsList();
   };
 
@@ -107,10 +118,8 @@ function CardonFile(props) {
         stopInterval(intervalId);
         setIsLoading(true);
         isAddCardUpdated.current = false;
-        setShowRefreshIcon(false);
         checkIsClientUpdated();
       } else {
-        setShowRefreshIcon(false);
         setIsLoading(false);
         dispatch(
           showSnackBar({
@@ -132,7 +141,6 @@ function CardonFile(props) {
     dispatch(getClientDetails(detailsData?.externalId))
       .unwrap()
       .then((resp) => {
-        setShowRefreshIcon(false);
         if (!showRefreshButton) {
           if (resp?.data?.cardOnFile?.length <= cardsCount) {
             timeLapsCount.current = timeLapsCount.current + 1;
@@ -186,16 +194,9 @@ function CardonFile(props) {
             display: "flex"
           }}
         >
-          <span style={{ alignSelf: "center" }}>
-            {showRefreshIcon && (
-              <span>
-                <RefreshIcon onClick={handleReferesh} />
-              </span>
-            )}
-          </span>
           {showRefreshButton && (
             <Box
-              disabled={!showRefreshIcon}
+              disabled={!showRefreshButton}
               onClick={() => {
                 handleRefereshButton();
               }}
