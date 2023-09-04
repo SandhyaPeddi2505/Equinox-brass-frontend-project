@@ -261,31 +261,21 @@ const RecurringAppointment = ({
     setRepeatInterval(recurrenceType);
     setStartDate(new Date(momentStart));
     setEndDate(new Date(momentEnd));
-    setCustomInterval(recurringData?.recurring_frequency?.length ? recurringData?.recurring_frequency : 1);
+    if (recurringData?.recurring_frequency) {
+      setCustomInterval(recurringData?.recurring_frequency);
+    }
     if (filteredMultiRecurringPayload?.length) {
-      if (recurringSelections?.month && recurrenceType === constants.MONTH) {
-        const monthType = recurringSelections?.month?.day_of_month ? constants.ONTHE : constants.ONDAY;
+      const monthData = recurringSelections?.month;
+      if (monthData && recurrenceType === constants.MONTH) {
+        const monthType = monthData?.day_of_month ? constants.ONTHE : constants.ONDAY;
         setRadioValue(monthType);
-        setDisableOnThe(!recurringSelections?.month?.day_of_month);
-        setDisableOnDay(!recurringSelections?.month?.date_of_month);
         if (monthType === constants.ONTHE) {
-          SetWeekChange(
-            recurringSelections?.month?.day_of_month?.week.length
-              ? recurringSelections?.month?.day_of_month?.week
-              : weekChange
-          );
-          SetDayChange(
-            recurringSelections?.month?.day_of_month?.day.length
-              ? recurringSelections?.month?.day_of_month?.day
-              : dayChange
-          );
+          SetWeekChange(monthData?.day_of_month?.week.length ? monthData?.day_of_month?.week : weekChange);
+          SetDayChange(monthData?.day_of_month?.day.length ? monthData?.day_of_month?.day : dayChange);
         }
-        if (monthType === constants.ONDAY) {
-          setOnDayInput(
-            recurringSelections?.month?.date_of_month
-              ? recurringSelections?.month?.date_of_month
-              : selectedSlotDate?.date
-          );
+        if (monthType === constants.ONDAY && monthData?.date_of_month) {
+          console.log();
+          setOnDayInput(monthData?.date_of_month);
         }
       }
 
