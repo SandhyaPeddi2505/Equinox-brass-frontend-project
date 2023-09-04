@@ -78,6 +78,7 @@ const CalenderView = ({
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
   const staffCalenderState = location?.state?.showMyCalendar;
+  const staffCalendarView = location?.state?.calendarView;
   const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
   const dispatch = useDispatch();
   const [isReschuduled, setIsReschuduled] = useState(false);
@@ -85,7 +86,7 @@ const CalenderView = ({
   const [showMyCalendar, setShowMyCalendar] = useState(true);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
-  const [calendarView, setView] = useState("day");
+  const [calendarView, setView] = useState(staffCalendarView || "day");
   const [scrollToLeft, setScrollToLeft] = useState(0);
   const [scrollWidth, setScrollWidth] = useState();
   const [cancelledEvents, setCancelledEvents] = useState([]);
@@ -93,7 +94,7 @@ const CalenderView = ({
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
   const [weekStartDate, setWeekStart] = useState(() => {
-    const initialState = new Date();
+    const initialState = selectedDate || new Date();
     return moment(initialState).startOf("week").format();
   });
   let selectedLocation = {};
@@ -112,7 +113,11 @@ const CalenderView = ({
     }
   }, [isReschuduled]);
   useEffect(() => {
-    fetchDayEvents();
+    if (staffCalendarView === "week") {
+      fetchWeekEvents();
+    } else {
+      fetchDayEvents();
+    }
   }, []);
 
   const isAppointmentUpdated = () => {
@@ -834,7 +839,7 @@ const CalenderView = ({
         setOpenFilter={setOpenFilter}
         setFilterApplied={setFilterApplied}
         filters={filters}
-        fetchEventsList={fetchDayEvents}
+        fetchEventsList={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
         setFilters={setFilters}
       />
       <ClientCancelAppointment
@@ -1191,6 +1196,7 @@ const CalenderView = ({
             fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
             currentUserId={loggedinUserId}
             showMyCalendar={showMyCalendar}
+            calendarView={calendarView}
             locationId={selectedLocation?.locationId}
             isAppointmentUpdated={isAppointmentUpdated}
           />
