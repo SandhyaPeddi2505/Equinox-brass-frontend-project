@@ -18,9 +18,9 @@ import { useDispatch, useSelector } from "react-redux";
 
 import CommonStyleConstants from "../CommonStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import filterIcon from "@assets/images/svg/filter-icon.svg";
 import { REDUX_KEYS } from "@config/app-config";
 import SearchIcon from "@mui/icons-material/Search";
-import TuneIcon from "@mui/icons-material/Tune";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
 
@@ -189,7 +189,8 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
             sx={CommonStyleConstants().filterButton}
             onClick={showHideFilter}
           >
-            <TuneIcon sx={{ color: (theme) => theme.palette.button.main }} /> {locales[language].FILTER}
+            <img src={filterIcon} style={{ marginLeft: "4px" }} />
+            {locales[language].FILTER}
             <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
           </Button>
 
@@ -200,6 +201,11 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
             onClose={handleClose}
             MenuListProps={{
               "aria-labelledby": "basic-button"
+            }}
+            sx={{
+              ".MuiMenu-paper": {
+                backgroundColor: "#fff"
+              }
             }}
           >
             {!isEmpty(checkBoxDataListInit) &&

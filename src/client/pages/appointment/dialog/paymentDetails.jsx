@@ -12,7 +12,15 @@ import { getClientDetails } from "@redux/slices/client/details.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
-function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleIsCardAdded, cardSelected, setClientCardsList }) {
+function PaymentDetails({
+  clientCardsList,
+  grandTotal,
+  handleCardChange,
+  handleIsCardAdded,
+  cardSelected,
+  setClientCardsList,
+  currencyCode
+}) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
   const customerListData = useSelector((state) => state.addNewClientReducer?.addClientListing?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -193,7 +201,8 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
       <Box sx={{ marginLeft: "30px", marginRight: "30px", marginTop: "30px" }}>
         <Typography sx={AppointmentStyles().paymentCardDescription}>
           {" "}
-          {locales[language].PLEASE_SELECT_CARD} ${grandTotal}
+          {locales[language].PLEASE_SELECT_CARD} {currencyCode}
+          {grandTotal}
         </Typography>
         <RadioGroup
           onChange={handleCardChange}

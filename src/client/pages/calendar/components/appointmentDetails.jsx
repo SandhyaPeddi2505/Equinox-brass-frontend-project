@@ -1,7 +1,7 @@
 import { Box, Button, Grid, Menu, MenuItem, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
 import { getCancelReasons, getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
-import { getCapitalizedText, getFullServiceName } from "@utils/appointment";
+import { getCapitalizedText, getFullServiceName, isLessThan24Hours } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -29,7 +29,7 @@ import { emitter } from "@utils/emitter";
 import { getCachedUser } from "@config/msal-auth";
 import { getYearMonthDateFormat } from "@utils/date";
 import { hasAccess } from "@utils/client";
-import { isEmpty } from "lodash";
+import { isEmpty, first as _first  } from "lodash";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
@@ -57,6 +57,8 @@ const AppointmentDetails = () => {
   const [cancellationReasons, setCancellationReasons] = useState([]);
   const [anchorEl, setAnchorEl] = useState(null);
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
+  const [isLessThan24, setIsLessThan24] = useState(false);
+
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -102,6 +104,7 @@ const AppointmentDetails = () => {
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
+          setIsLessThan24(isLessThan24Hours(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
         }
         setLoading(false);
       })
@@ -202,7 +205,7 @@ const AppointmentDetails = () => {
           isOpen={isOpenAppointmentDialog}
           onClose={() => setIsOpenAppointmentDialog(false)}
           handleAppointmentSuccess={handleAppointmentSuccess}
-          setSuccessData  ={(data) => setSuccessData(data)}
+          setSuccessData={(data) => setSuccessData(data)}
           isRecurringReschedule={isRecurringReschedule}
         />
       )}
@@ -309,6 +312,10 @@ const AppointmentDetails = () => {
             productPaymentDetails={customerData?.productPaymentDetails}
             selectedEvent={selectedEvent}
             setIsPaid={setIsPaid}
+            serviceName={getFullServiceName({
+              parentServiceName: appointmentDetails?.parentServiceName,
+              name: customerData?.serviceDetail?.name
+            })}
             currencyCode={currencyCode}
           />
         </Grid>
@@ -322,16 +329,29 @@ const AppointmentDetails = () => {
         {!isEmpty(customerData) && !isPaid ? (
           <>
             {" "}
-            {!selectedEvent?.cancelled &&
-              hasAccess(PERMISSIONS.CancelBooking, userLocations, selectedEvent?.locationId) && (
-                <Button
-                  type="submit"
-                  onClick={() => setAppointmentCancel(true)}
-                  sx={DialogStyles().appointmentCancelBtnBorder}
-                >
-                  {locales[language].CANCEL_APPOINTMENT}
-                </Button>
-              )}
+            {!selectedEvent?.cancelled && (
+              <>
+                {isLessThan24 ? (
+                  hasAccess(PERMISSIONS.ManageLateCancellation, userLocations, selectedEvent?.locationId) && (
+                    <Button
+                      type="submit"
+                      onClick={() => setAppointmentCancel(true)}
+                      sx={DialogStyles().appointmentCancelBtnBorder}
+                    >
+                      {locales[language].CANCEL_APPOINTMENT}
+                    </Button>
+                  )
+                ) : (
+                  <Button
+                    type="submit"
+                    onClick={() => setAppointmentCancel(true)}
+                    sx={DialogStyles().appointmentCancelBtnBorder}
+                  >
+                    {locales[language].CANCEL_APPOINTMENT}
+                  </Button>
+                )}
+              </>
+            )}
             {!selectedEvent?.cancelled &&
               hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
                 <>

@@ -300,7 +300,7 @@ const PractitionerEdit = () => {
                   InputProps={{
                     endAdornment: (
                       <InputAdornment position="end" sx={{ size: "2px" }}>
-                        <AttachMoneyIcon />
+                        <AttachMoneyIcon sx={{ fontSize: "16px" }} />
                       </InputAdornment>
                     )
                   }}

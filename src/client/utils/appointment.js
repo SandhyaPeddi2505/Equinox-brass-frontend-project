@@ -467,3 +467,13 @@ export const getAnyGenderPractitioners = (language) => {
     anyNonBinaryPractitioner
   };
 };
+export const isLessThan24Hours = (dateString) => {
+  const currentDate = new Date();
+  const difference = currentDate.getTime() - new Date(dateString).getTime();
+  const hoursInMilliSeconds = 1000 * 60 * 60 * 24; // milliseconds * seconds * minutes
+  if (Math.abs(difference) < hoursInMilliSeconds) {
+    return true;
+  } else {
+    return false;
+  }
+};

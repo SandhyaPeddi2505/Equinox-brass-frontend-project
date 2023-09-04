@@ -318,12 +318,12 @@ export default function AppointmentPopover({
         <Box sx={CalendarStyles().popOverContent}>
           <Box sx={CalendarStyles().popOverHeader}>
             <Box sx={CalendarStyles().popOverInitials}>
-              {getInitials(`${selectedEvent?.firstName} ${selectedEvent?.lastName}`)}
+              {getInitials(selectedEvent?.otherAppointmentName || `${selectedEvent?.firstName} ${selectedEvent?.lastName}`)}
             </Box>
             <Box>
               <Typography component="div" sx={CalendarStyles().popOverHeaderText}>
                 {selectedEvent?.otherAppointmentTypeId !== 0
-                  ? getOtherAppointment(selectedEvent?.otherAppointmentTypeId)
+                  ? selectedEvent?.otherAppointmentName
                   : getFullName(selectedEvent?.firstName, selectedEvent?.lastName)}{" "}
                 {selectedEvent?.otherAppointmentTypeId === 0 && (
                   <span style={CalendarStyles().popOverMemberText}>({selectedEvent?.clientType})</span>

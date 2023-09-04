@@ -24,7 +24,6 @@ import CommonStyleConstants from "../../components/CommonStyleConstants";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import Popover from "@mui/material/Popover";
 import ShowAddEventPopover from "./components/popover/showAddEventPopover";
-import TuneIcon from "@mui/icons-material/Tune";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
@@ -36,10 +35,11 @@ import moment from "moment";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
 import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
+import filterIcon from "@assets/images/svg/filter-icon.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
@@ -60,7 +60,7 @@ const CalenderView = ({
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const navigate = useNavigate();
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
   const navigations = useSelector((state) => state.navigationMenus);
@@ -319,9 +319,13 @@ const CalenderView = ({
 
   const handleCancelAppointment = (resource, cancelled) => {
     const filteredCancelEvent = cancelledEvents?.filter((item) => item.employeeId === resource.employeeId);
-    setCancelEventDialogData(filteredCancelEvent);
-    setShowCancelEventPopup(true);
-    setPractitionerSelected(resource);
+    if (filteredCancelEvent.length === 1) {
+      navigate("/appointment-details", { state: { selectedEvent: filteredCancelEvent[0] } });
+    } else {
+      setCancelEventDialogData(filteredCancelEvent);
+      setShowCancelEventPopup(true);
+      setPractitionerSelected(resource);
+    }
   };
 
   const resourceTitleAccessor = (resource) => {
@@ -769,6 +773,11 @@ const CalenderView = ({
               MenuListProps={{
                 "aria-labelledby": "basic-button"
               }}
+              sx={{
+                ".MuiMenu-paper": {
+                  backgroundColor: "#fff"
+                }
+              }}
             >
               <MenuItem
                 sx={
@@ -805,7 +814,7 @@ const CalenderView = ({
               sx={CommonStyleConstants().filterButtonCalendar}
             >
               {locales[language].FILTER}
-              <TuneIcon sx={CalendarStyles().tuneIcon} />
+              <img src={filterIcon} style={{ marginLeft: "8px" }} />
             </Button>
           </Box>
         </Box>

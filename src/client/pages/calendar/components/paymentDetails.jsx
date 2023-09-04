@@ -44,6 +44,7 @@ export default function PaymentDetails({
   customerDetails,
   selectedEvent,
   setIsPaid,
+  serviceName,
   currencyCode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -201,13 +202,14 @@ export default function PaymentDetails({
         handleUpdateClose();
       });
   };
-  const options = ["Desk Staff", "Practner", "Others"];
+  const options = ["Desk Staff", "Practitioner", "Others"];
   const handleSave = (e) => {
     // setLoading(true);
     if (invoiceId && updatedBy) {
       setIsValidForm(true);
       const payload = {
-        updatedBy,
+        updatedByType: updatedBy,
+        updatedBy: getCachedUser().username?.toLowerCase(),
         invoiceId,
         clientId: selectedEvent?.clientId,
         appointmentId: selectedEvent?.eventInstanceId,
@@ -281,7 +283,7 @@ export default function PaymentDetails({
 
             <Divider sx={CalendarStyles().divider} />
             <Typography sx={CalendarStyles().dateTimeText}>
-              {locales[language].DATE_TIME} - {getDateTime(serviceDetails?.dateAndTime, true)}
+              {locales[language].DATE_TIME} - {getDateTime(new Date(), true)}
             </Typography>
             <br />
             {isAdmin ? (
@@ -383,7 +385,7 @@ export default function PaymentDetails({
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
           <Divider sx={CalendarStyles().divider}></Divider>
           <Grid container spacing={2}>
-            {serviceDetails?.name && (
+            {serviceName && (
               <>
                 <Grid
                   item
@@ -394,9 +396,7 @@ export default function PaymentDetails({
                   <Typography>{locales[language].SERVICE?.toUpperCase()}</Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().paymentGridPadding}>
-                  <Typography sx={CalendarStyles().collapseTablePurchaseBold}>
-                    {serviceDetails?.name?.toUpperCase()}
-                  </Typography>
+                  <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceName.toUpperCase()}</Typography>
                 </Grid>
                 <Grid
                   item
