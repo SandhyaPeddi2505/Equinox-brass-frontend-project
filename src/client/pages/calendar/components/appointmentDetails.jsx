@@ -12,6 +12,7 @@ import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
+import CloseIcon from "@mui/icons-material/Close";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import Notes from "./tabs/notes";
 import { PERMISSIONS } from "@config/app-config";
@@ -22,7 +23,7 @@ import ServiceDetails from "../components/tabs/serviceDetails";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { decryptBase64ToJSONArray, getCurrencyByLocationId } from "@utils/common.js";
 import dialogUserImg from "@assets/images/user-img.png";
 import { emitter } from "@utils/emitter";
 import { getCachedUser } from "@config/msal-auth";
@@ -58,6 +59,7 @@ const AppointmentDetails = () => {
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
+  const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -217,7 +219,7 @@ const AppointmentDetails = () => {
           open={appointmentCancel}
           onClose={() => setAppointmentCancel(false)}
           setAppointmentSuccess={setAppointmentSuccess}
-          customerData={selectedEvent}
+          appointmentDetails={appointmentDetails}
           cancellationReasons={cancellationReasons}
         />
       )}
@@ -236,7 +238,7 @@ const AppointmentDetails = () => {
                   <img src={dialogUserImg} alt="logo-icon" style={CalendarStyles().profileImageStyle} />
                   <Typography sx={CalendarStyles().profileTypography}>
                     {`${getCapitalizedText(customerData?.firstname)}
-                     ${getCapitalizedText(customerData?.lastname)}`}
+                      ${getCapitalizedText(customerData?.lastname)}`}
                     <br />
                     <Box sx={CalendarStyles().customerIdContainer}>
                       <Typography sx={CalendarStyles().userHeaderContent}>
@@ -250,15 +252,24 @@ const AppointmentDetails = () => {
                     </Box>
                   </Typography>
                 </Box>
-                {!isCheckIn ? (
-                  <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
-                    <img height={16} src={CheckInIcon} style={CalendarStyles().checkInIcon} />
-                    {locales[language].CHECK_IN}
-                  </Typography>
+                {!selectedEvent?.cancelled ? (
+                  <>
+                    {!isCheckIn ? (
+                      <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
+                        <img height={16} src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                        {locales[language].CHECK_IN}
+                      </Typography>
+                    ) : (
+                      <Typography sx={CalendarStyles().checkedInText}>
+                        <img height={16} src={CheckedInIcon} />
+                        {locales[language].CHECKED_IN}
+                      </Typography>
+                    )}
+                  </>
                 ) : (
-                  <Typography sx={CalendarStyles().checkedInText}>
-                    <img height={16} src={CheckedInIcon} />
-                    {locales[language].CHECKED_IN}
+                  <Typography sx={CalendarStyles().cancelledApptText}>
+                    <CloseIcon />
+                    Appointment Cancelled
                   </Typography>
                 )}
               </Box>
@@ -277,7 +288,7 @@ const AppointmentDetails = () => {
                       name: customerData?.serviceDetail?.name
                     })}
                   </Typography>
-                  <ServiceDetails service={customerData?.serviceDetail} selectedEvent={selectedEvent} />
+                  <ServiceDetails service={customerData?.serviceDetail} />
                 </TabPanel>
                 <TabPanel value="2">
                   <Typography sx={CalendarStyles().notesListTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
@@ -302,6 +313,7 @@ const AppointmentDetails = () => {
               parentServiceName: appointmentDetails?.parentServiceName,
               name: customerData?.serviceDetail?.name
             })}
+            currencyCode={currencyCode}
           />
         </Grid>
       </Grid>
@@ -314,77 +326,79 @@ const AppointmentDetails = () => {
         {!isEmpty(customerData) && !isPaid ? (
           <>
             {" "}
-            {hasAccess(PERMISSIONS.CancelBooking, userLocations, selectedEvent?.locationId) && (
-              <Button
-                type="submit"
-                onClick={() => setAppointmentCancel(true)}
-                sx={DialogStyles().appointmentCancelBtnBorder}
-              >
-                {locales[language].CANCEL_APPOINTMENT}
-              </Button>
-            )}
-            {hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
-              <>
-                {!appointmentDetails?.recurringType ? (
-                  <Button
-                    onClick={() => {
-                      handleRescheduling(false);
-                    }}
-                    sx={DialogStyles().proceedButtons}
-                  >
-                    {locales[language].RESCHEDULE}
-                  </Button>
-                ) : (
-                  <>
+            {!selectedEvent?.cancelled &&
+              hasAccess(PERMISSIONS.CancelBooking, userLocations, selectedEvent?.locationId) && (
+                <Button
+                  type="submit"
+                  onClick={() => setAppointmentCancel(true)}
+                  sx={DialogStyles().appointmentCancelBtnBorder}
+                >
+                  {locales[language].CANCEL_APPOINTMENT}
+                </Button>
+              )}
+            {!selectedEvent?.cancelled &&
+              hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
+                <>
+                  {!appointmentDetails?.recurringType ? (
                     <Button
-                      id="basic-button"
-                      aria-controls={open ? "basic-menu" : undefined}
-                      aria-haspopup="true"
-                      aria-expanded={open ? "true" : undefined}
+                      onClick={() => {
+                        handleRescheduling(false);
+                      }}
                       sx={DialogStyles().proceedButtons}
-                      onClick={handleClick}
                     >
                       {locales[language].RESCHEDULE}
                     </Button>
-                    <Menu
-                      id="basic-menu"
-                      anchorEl={anchorEl}
-                      open={open}
-                      onClose={handleClose}
-                      MenuListProps={{
-                        "aria-labelledby": "basic-button"
-                      }}
-                      anchorOrigin={{
-                        vertical: "top",
-                        horizontal: "center"
-                      }}
-                      transformOrigin={{
-                        vertical: "bottom",
-                        horizontal: "center"
-                      }}
-                    >
-                      <MenuItem
-                        onClick={() => {
-                          handleRescheduling(false);
+                  ) : (
+                    <>
+                      <Button
+                        id="basic-button"
+                        aria-controls={open ? "basic-menu" : undefined}
+                        aria-haspopup="true"
+                        aria-expanded={open ? "true" : undefined}
+                        sx={DialogStyles().proceedButtons}
+                        onClick={handleClick}
+                      >
+                        {locales[language].RESCHEDULE}
+                      </Button>
+                      <Menu
+                        id="basic-menu"
+                        anchorEl={anchorEl}
+                        open={open}
+                        onClose={handleClose}
+                        MenuListProps={{
+                          "aria-labelledby": "basic-button"
+                        }}
+                        anchorOrigin={{
+                          vertical: "top",
+                          horizontal: "center"
+                        }}
+                        transformOrigin={{
+                          vertical: "bottom",
+                          horizontal: "center"
+                        }}
+                      >
+                        <MenuItem
+                          onClick={() => {
+                            handleRescheduling(false);
 
-                          handleClose();
-                        }}
-                      >
-                        {locales[language].THIS_SESSION}
-                      </MenuItem>
-                      <MenuItem
-                        onClick={() => {
-                          handleRescheduling(true);
-                          handleClose();
-                        }}
-                      >
-                        {locales[language].FUTURE_SESSION}
-                      </MenuItem>
-                    </Menu>
-                  </>
-                )}
-              </>
-            )}
+                            handleClose();
+                          }}
+                        >
+                          {locales[language].THIS_SESSION}
+                        </MenuItem>
+                        <MenuItem
+                          onClick={() => {
+                            handleRescheduling(true);
+                            handleClose();
+                          }}
+                        >
+                          {locales[language].FUTURE_SESSION}
+                        </MenuItem>
+                      </Menu>
+                    </>
+                  )}
+                </>
+              )}
           </>
         ) : (
           ""

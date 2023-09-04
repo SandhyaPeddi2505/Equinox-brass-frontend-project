@@ -150,6 +150,7 @@
   "STEPPER_SUBMIT_TEXT_USER": "Save Changes",
   "ADDONS": "Ajouts",
   "CLEANUP_TIME_INFO": "Temps-de nettoyage",
+  "DELETE_AVAILABILITY":"Vous souhaitez supprimer la disponibilité pour",
   "ADDONSERVICE": "Ajouter un service",
   "ADD": "Add",
   "ONS": "Ons",
@@ -496,5 +497,7 @@
   "END": "Fin",
   "ADD_CARD_FAILED_MSG": "Votre carte a été ajoutée avec succès. S'il n'apparaît pas, veuillez cliquer sur le bouton Actualiser",
   "REFRESH": "Actualiser",
-  "ADD_CARD_SUCCESS_MSG": "Votre carte a été ajoutée avec succès."
+  "ADD_CARD_SUCCESS_MSG": "Votre carte a été ajoutée avec succès.",
+  "CANCELLED": "Annulé",
+  "ADD_ON_DURATIONS": "Ajouter de la durée"
 }

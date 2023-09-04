@@ -371,12 +371,23 @@ const CalendarStyles = () => {
   };
   const serviceText = {
     fontWeight: "400",
+    textTransform: "capitalize",
     fontSize: "12px",
     lineHeight: "16px",
     textIndent: 0, // Adjust this value based on the desired leading
     color: (theme) => theme.palette.header.titleColor,
     opacity: "80",
     marginTop: "2px"
+  };
+  const serviceTextWithWidth = {
+    fontWeight: "400",
+    fontSize: "12px",
+    lineHeight: "16px",
+    textIndent: 0, // Adjust this value based on the desired leading
+    color: (theme) => theme.palette.header.titleColor,
+    opacity: "80",
+    marginTop: "2px",
+    maxWidth: "155px"
   };
 
   const clientPaper = {
@@ -996,7 +1007,13 @@ const CalendarStyles = () => {
     paddingLeft: "15px"
   };
   const recurringIcon = { paddingRight: "3px", paddingBottom: "5px" };
+  const cancelBarBox = { backgroundColor: "#ffdae1", color: "#fc7693", marginTop:"10px", marginBottom:"-10px"  };
+  const cancelCount = { width: "100%", backgroundColor: "#ffdae1", marginBottom: "10px", fontWeight: "bold", cursor: "pointer", textAlign: "center", color: "#fc7693" };
+  const cancelCountText = { width: "100%", color: "#fc7693", fontWeight: "bold", cursor: "pointer"};
   return {
+    cancelBarBox,
+    cancelCount,
+    cancelCountText,
     changeTrainerCalendarViewText,
     changeTrainerCalendarViewSubText,
     popOverContainer,
@@ -1177,7 +1194,8 @@ const CalendarStyles = () => {
     paidClientDetailsBox,
     recurringIcon,
     leftScrollButton,
-    rightScrollButton
+    rightScrollButton,
+    serviceTextWithWidth
   };
 };
 

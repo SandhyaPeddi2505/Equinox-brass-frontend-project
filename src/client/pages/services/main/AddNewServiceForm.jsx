@@ -172,7 +172,7 @@ const AddNewServiceForm = ({
                   <Typography sx={ServiceStyles().errorMessage}>{locales[language].SKU_REQUIRE}</Typography>
                 )}
               </Grid>
-              <Grid item lg={6} md={6} mb={2}>
+              {/* <Grid item lg={6} md={6} mb={2}>
                 <TextField
                   label={locales[language].BASE_PRICE}
                   InputProps={{
@@ -189,7 +189,7 @@ const AddNewServiceForm = ({
                 {errors.basePrice && (
                   <Typography sx={ServiceStyles().errorMessage}>{locales[language].BASEPRICE_REQUIRE}</Typography>
                 )}
-              </Grid>
+              </Grid> */}
               <Grid item lg={6} md={6} mb={2}>
                 <TextField
                   label={locales[language].PREPARATION_TIME}

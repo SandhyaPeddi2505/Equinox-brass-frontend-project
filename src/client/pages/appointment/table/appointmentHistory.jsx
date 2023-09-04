@@ -13,12 +13,14 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
+import { getCurrencyByCountryCode } from "@utils/common.js";
 import { locales } from "@translations";
 import moment from "moment";
 import { useSelector } from "react-redux";
 
 function Row(props) {
   const { row } = props;
+  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode)
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -41,17 +43,15 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          ${row.totalAmount}
+          {countryCurrancy} {row.totalAmount}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.status === APPOINTMENT_STATUS.COMPLETED ? (
+          {(row.status === APPOINTMENT_STATUS.SCHEDULED && moment(new Date(row?.dateAndTime)).isBefore(moment(new Date()))) ? (
             <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
-          ) : row.status === APPOINTMENT_STATUS.NO_SHOW ? (
-            <Chip label={locales[language].NO_SHOW} sx={ClientStyles().nonMemberChip}></Chip>
-          ) : row.status === APPOINTMENT_STATUS.SCHEDULED ? (
-            <Chip label={locales[language].SCHEDULED} sx={ClientStyles().memberChip}></Chip>
+          ) : (row.status === APPOINTMENT_STATUS.SCHEDULED) ? (
+            <Chip label={locales[language].SCHEDULED} sx={ClientStyles().nonMemberChip}></Chip>
           ) : (
-            <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
+          <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
           )}
         </TableCell>
       </TableRow>

@@ -11,7 +11,7 @@ import {
   Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { DATE_CONFIG, PREFERENCES } from "@config/app-config";
+import { DATE_CONFIG, PREFERENCES, TIME_UNITS } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { cancelEvent, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import {
@@ -19,7 +19,8 @@ import {
   getFullName,
   getFullServiceName,
   getInitials,
-  getOtherAppointment
+  getOtherAppointment,
+  getSumOfDuration
 } from "@utils/appointment";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -66,28 +67,40 @@ export default function AppointmentPopover({
   const [isLoading, setIsLoading] = useState(false);
   const [isSaveDisabled, setIsSaveDisabled] = useState(true);
   const [timeRange, setTimeRange] = useState([]);
+  const totalDateCount = 14;
 
   const _selectedDate = selectedEvent?.start ?? undefined;
 
-  const getAvailableDateSlotsData = (startDate) => {
-    const options = [];
-    const numberOfDays = 15;
-    const currentDate = new Date(startDate);
+  const getDatesRange = (startDate, endDate) => {
+    const dates = [];
+    const currentDate = moment();
 
-    for (let i = 0; i < numberOfDays; i++) {
-      const nextDate = new Date(currentDate);
-      nextDate.setDate(currentDate.getDate() + i);
-      options.push(moment(nextDate).format(DATE_CONFIG.DATE_FORMAT)); // Format the date as a string
+    // Check if today is within 7 days before the start date
+    if (startDate.isBefore(currentDate) || startDate.isSame(currentDate)) {
+      startDate = currentDate; // Start from today
     }
-    return options;
+
+    for (let i = 0; i <= totalDateCount; i++) {
+      const date = startDate.clone().add(i, "days");
+
+      dates.push(date.format(DATE_CONFIG.DATE_FORMAT));
+    }
+
+    return dates;
+  };
+  const getAvailableDateSlotsData = (startDate) => {
+    const xDate = moment(startDate);
+    const sevenDaysBeforeX = xDate.clone().subtract(totalDateCount / 2, "days");
+    const sevenDaysAfterX = xDate.clone().add(totalDateCount / 2, "days");
+    return getDatesRange(sevenDaysBeforeX, sevenDaysAfterX);
   };
   const dateOptions = getAvailableDateSlotsData(_selectedDate);
   const fetchTimeSlots = (selectedDate) => {
-    //Fetching Time Slot Start
+    // Fetching Time Slot Start
     const selectedService = selectedEvent?.services ?? [];
     if (selectedService.length) {
       const eventTypeId = _first(selectedService)?.id;
-      const addons = _first(selectedService)?.addons;
+      const addons = _first(selectedService)?.addOn?.map((addon) => addon.id);
       const resourceId = selectedEvent?.resourceId;
       const apiPayload = {
         locationId,
@@ -119,9 +132,8 @@ export default function AppointmentPopover({
         setTimeRange(timeSlotPrepData ?? []);
       });
     }
-    //Fetching Time Slot End
+    // Fetching Time Slot End
   };
-
   const isSkip = useRef(true);
   useEffect(() => {
     if (isSkip.current) {
@@ -137,7 +149,7 @@ export default function AppointmentPopover({
     } else {
       (isDateChanged || isTimeSlotChanged) && setIsSaveDisabled(false);
     }
-    if (isDateChanged && timeRange?.length) {
+    if (isDateChanged && !isTimeSlotChanged && timeRange?.length) {
       setTimeSlot(_first(timeRange)?.title ?? "NA");
     }
   }, [isDateChanged, isTimeSlotChanged, timeRange]);
@@ -247,7 +259,7 @@ export default function AppointmentPopover({
       notes: "Other Appointment Cancellation",
       cancelledBy: currentUserId
     };
-    const eventInstanceId = selectedEvent?.id;
+    const eventInstanceId = selectedEvent?.eventInstanceId;
     const payload = {
       newReqPayload,
       eventInstanceId
@@ -277,6 +289,10 @@ export default function AppointmentPopover({
         );
       });
   };
+  const serviceWithAddOns = _first(
+    selectedEvent?.services?.filter((x) => x.eventInstanceId === selectedEvent.eventInstanceId)
+  )?.addOn;
+
   return (
     <>
       <Box
@@ -437,14 +453,14 @@ export default function AppointmentPopover({
           </Grid>
           <Box sx={CalendarStyles().serviceContainer}>
             <Grid container>
-              <Grid item lg={6}>
-                {selectedEvent?.otherAppointmentTypeId === 0 && (
+              {selectedEvent?.otherAppointmentTypeId === 0 && (
+                <Grid item lg={6}>
                   <>
                     <Typography component="div" sx={CalendarStyles().serviceTitles}>
                       {locales[language].SERVICES}
                     </Typography>
 
-                    <Typography component="div" sx={CalendarStyles().serviceText}>
+                    <Typography component="div" sx={CalendarStyles().serviceTextWithWidth}>
                       {selectedEvent?.services
                         ? selectedEvent?.services?.map((x) => {
                             if (x.eventInstanceId === selectedEvent.eventInstanceId) {
@@ -454,8 +470,8 @@ export default function AppointmentPopover({
                         : ""}
                     </Typography>
                   </>
-                )}
-              </Grid>
+                </Grid>
+              )}
               <Grid item lg={6}>
                 <Typography component="div" sx={CalendarStyles().serviceTitles}>
                   {locales[language].LOCATION}
@@ -480,6 +496,57 @@ export default function AppointmentPopover({
                 </Typography>
               </>
             )}
+          </Box>
+          <Box sx={CalendarStyles().serviceContainer}>
+            <Grid container>
+              {selectedEvent?.otherAppointmentTypeId === 0 && (
+                <>
+                  <Grid item lg={4}>
+                    <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                      {locales[language].DURATION}
+                    </Typography>
+
+                    <Typography component="div" sx={CalendarStyles().serviceText}>
+                      {selectedEvent?.services
+                        ? selectedEvent?.services?.map((x) => {
+                            if (x.eventInstanceId === selectedEvent.eventInstanceId) {
+                              return x?.totalDuration - x?.cleanupTime || 0;
+                            }
+                          })
+                        : "0"}{" "}
+                      {TIME_UNITS.MIN}
+                    </Typography>
+                  </Grid>
+
+                  <Grid item lg={4}>
+                    <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                      {locales[language].CLEANUP_TIME}
+                    </Typography>
+                    <Typography component="div" sx={CalendarStyles().serviceText}>
+                      {selectedEvent?.services
+                        ? selectedEvent?.services?.map((x) => {
+                            if (x.eventInstanceId === selectedEvent.eventInstanceId) {
+                              return x?.cleanupTime;
+                            }
+                          })
+                        : "0"}{" "}
+                      {TIME_UNITS.MIN}
+                    </Typography>
+                  </Grid>
+                  <Grid item lg={4}>
+                    <Typography component="div" sx={CalendarStyles().serviceTitles}>
+                      {locales[language].ADD_ON_DURATIONS}
+                    </Typography>
+                    <Typography component="div" sx={CalendarStyles().serviceText}>
+                      {selectedEvent?.services?.length && serviceWithAddOns?.length > 0
+                        ? getSumOfDuration(serviceWithAddOns)
+                        : 0}{" "}
+                      {TIME_UNITS.MIN}
+                    </Typography>
+                  </Grid>
+                </>
+              )}
+            </Grid>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
             {selectedEvent?.otherAppointmentTypeId === 0 && (

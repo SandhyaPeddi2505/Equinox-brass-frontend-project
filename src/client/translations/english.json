@@ -94,6 +94,7 @@
   "PERSONAL_INFORMATION": "Personal Information",
   "ALTERNATE_PHONE": "Alternate Phone Number",
   "ALTERNATE_PHONE_NO": "Alternate Phone No",
+  "ALTERNATE_PHONE_NUMBER": "Alternate Phone No.",
   "GENDER": "Gender",
   "ALTERNATE_EMAIL": "Alternate Email",
   "ALTERNATE_EMAIL_ID": "Alternate Email ID",
@@ -337,7 +338,7 @@
   "COMPLETED": "COMPLETED",
   "NO_SHOW": "NO SHOW",
   "CANECLED": "CANCELED",
-  "SCHEDULED": "Scheduled",
+  "SCHEDULED": "SCHEDULED",
   "MODIFIED_DATE": "Modified Date",
   "CREATED_DATE": "Created Date",
   "MODIFIED_BY": "modified By",
@@ -450,6 +451,7 @@
   "REPEAT": "Repeat",
   "REPEAT_EVERY": "Repeat Every",
   "CHECK_AVAILABILITY": "Check Availability",
+  "DELETE_AVAILABILITY":"You want to delete the availability for",
   "ON": "On",
   "ONTHE": "On The",
   "ONDAY": "on day",
@@ -525,5 +527,7 @@
   "END": "End",
   "ADD_CARD_FAILED_MSG": "Your card has been added successfully. If it does not appear, please click on the refresh button",
   "REFRESH": "Refresh",
-  "ADD_CARD_SUCCESS_MSG": "Your card has been added successfully."
+  "ADD_CARD_SUCCESS_MSG": "Your card has been added successfully.",
+  "CANCELLED": "Cancelled",
+  "ADD_ON_DURATIONS":"Add on duration"
 }

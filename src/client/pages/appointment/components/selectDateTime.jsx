@@ -11,7 +11,11 @@ import CloseIcon from "@mui/icons-material/Close";
 import { DATE_CONFIG } from "@config/app-config";
 import DateCalendarNotes from "./dateCalendarNotes";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import { getPractitionersAvailabilities, resetMultiRecurringPayload,resetMultiRecurringstatusPayload } from "@redux/slices/appointmentSlice";
+import {
+  getPractitionersAvailabilities,
+  resetMultiRecurringPayload,
+  resetMultiRecurringstatusPayload
+} from "@redux/slices/appointmentSlice";
 import { convertDateToUTC } from "@utils/date";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
@@ -39,7 +43,7 @@ const SelectDateTime = ({
   const [isLoading, setIsLoading] = useState(false);
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [availabilities, setAvailabilities] = useState([]);
-  const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
+  const [availabilitiesPayload, setAvailabilitiesPayload] = useState(null);
   const locationId = selectedStates?.location?.id;
   const timeZone = selectedStates?.location?.timeZone;
   // selecting only services which are having practitioners
@@ -63,7 +67,9 @@ const SelectDateTime = ({
         }
       });
     }
-    setServicesWithPractitioners(serviceGroups);
+    setServicesWithPractitioners((prev) =>
+      prev && JSON.stringify(prev) !== JSON.stringify(serviceGroups) ? serviceGroups : prev
+    );
   }, [serviceSelectionGrouped]);
 
   // for default selection of tabs while naviagting
@@ -77,10 +83,11 @@ const SelectDateTime = ({
       const serviceGrp = _first(servicesWithPractitioners);
       if (serviceGrp.serviceGroupId) {
         if (serviceGrp.services?.length && _first(serviceGrp.services)) {
-          setSelectedCriteria({
+          const criteria = {
             serviceId: _first(serviceGrp.services)?.id,
             groupId: serviceGrp.serviceGroupId
-          });
+          };
+          setSelectedCriteria((prev) => (prev && JSON.stringify(prev) !== JSON.stringify(criteria) ? criteria : prev));
         }
       }
     } else {
@@ -96,7 +103,6 @@ const SelectDateTime = ({
     }
     if (locationId && !isEmpty(selectedCriteria) && servicesWithPractitioners?.length) {
       let apiPayload;
-
       servicesWithPractitioners.forEach((serviceGrp) => {
         if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
@@ -261,17 +267,17 @@ const SelectDateTime = ({
             </div>
           </Grid>
           <Grid item lg={4} sx={{ marginTop: "20px" }}>
-              <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
-                <DateCalendarNotes
-                  locationId={locationId}
-                  employeeId={
-                    selectedSlots?.length &&
-                    selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId
-                  }
-                  appointmentDate={selectedDate}
-                  handleAppointmentDate={handleAppointmentDate}
-                />
-              </Paper>
+            <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
+              <DateCalendarNotes
+                locationId={locationId}
+                employeeId={
+                  selectedSlots?.length &&
+                  selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId
+                }
+                appointmentDate={selectedDate}
+                handleAppointmentDate={handleAppointmentDate}
+              />
+            </Paper>
           </Grid>
         </Grid>
       </Box>
