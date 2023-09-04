@@ -24,7 +24,6 @@ import CommonStyleConstants from "../../components/CommonStyleConstants";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import Popover from "@mui/material/Popover";
 import ShowAddEventPopover from "./components/popover/showAddEventPopover";
-import TuneIcon from "@mui/icons-material/Tune";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
@@ -36,6 +35,7 @@ import moment from "moment";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
 import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
+import filterIcon from "@assets/images/svg/filter-icon.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
@@ -769,6 +769,11 @@ const CalenderView = ({
               MenuListProps={{
                 "aria-labelledby": "basic-button"
               }}
+              sx={{
+                ".MuiMenu-paper": {
+                  backgroundColor: "#fff"
+                }
+              }}
             >
               <MenuItem
                 sx={
@@ -805,7 +810,7 @@ const CalenderView = ({
               sx={CommonStyleConstants().filterButtonCalendar}
             >
               {locales[language].FILTER}
-              <TuneIcon sx={CalendarStyles().tuneIcon} />
+              <img src={filterIcon} style={{ marginLeft: "8px" }} />
             </Button>
           </Box>
         </Box>
