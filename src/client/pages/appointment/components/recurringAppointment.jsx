@@ -240,6 +240,14 @@ const RecurringAppointment = ({
         console.log("payload changed");
         setErrorString(null);
         setCheckString(null);
+      } else {
+        if (payload?.recurring?.recurring_err_message) {
+          setErrorString(payload?.recurring?.recurring_err_message);
+        } else {
+          setCheckString(locales[language].SLOTS);
+        }
+        dispatch(setMultiRecurringStatusPayload({ state: "success", data: payload }));
+        console.log("not changed");
       }
     }
   };
@@ -347,18 +355,18 @@ const RecurringAppointment = ({
       setDayInputError(false);
       setIsAvailablity(false);
       setOntheDisabled(false);
+      const typeSelection = {
+        month: {
+          date_of_month: value
+        }
+      };
+      const data = {
+        recurring_type: constants.MONTH,
+        recurring_type_name: RECURRING_TYPES_V2.DATE_OF_MONTH,
+        recurring_type_selections: typeSelection
+      };
+      updateStartDateByRecurringCriteria(data);
     }
-    const typeSelection = {
-      month: {
-        date_of_month: value
-      }
-    };
-    const data = {
-      recurring_type: constants.MONTH,
-      recurring_type_name: RECURRING_TYPES_V2.DATE_OF_MONTH,
-      recurring_type_selections: typeSelection
-    };
-    updateStartDateByRecurringCriteria(data);
   };
   const handleCustomIntervalChange = (event) => {
     const value = event.target.value;
