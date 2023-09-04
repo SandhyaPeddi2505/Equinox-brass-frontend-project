@@ -120,7 +120,7 @@ function BookingSummaryRightPanel({
 
                             <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                {item.taxdetails?.tax ? `${Number(item.taxdetails?.tax)} %` : "0 %"}
+                                {item.taxdetails?.tax ? `${getPriceFormat(item.taxdetails?.tax)} %` : "0 %"}
                               </Typography>
                             </Grid>
                             <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
@@ -156,7 +156,7 @@ function BookingSummaryRightPanel({
                                       <Typography
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
-                                        {eachAddOn?.tax?.tax ? `${eachAddOn?.tax?.tax} %` : "0 %"}
+                                        {eachAddOn?.tax?.tax ? `${getPriceFormat(eachAddOn?.tax?.tax)} %` : "0 %"}
                                       </Typography>
                                     </Grid>
                                     <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
