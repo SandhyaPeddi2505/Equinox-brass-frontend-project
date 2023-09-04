@@ -14,7 +14,8 @@ export default function ShowAddEventPopover({
   trainerId,
   handleCloseShowAddEvent,
   fetchEvents,
-  selectedLocation
+  selectedLocation,
+  setDefaultDate
 }) {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
@@ -47,7 +48,10 @@ export default function ShowAddEventPopover({
     setIsOpenSuccessPopup(true);
     setAppointmentOpen(false);
   };
-
+  const setSuccessPopup = () => {
+    setIsOpenSuccessPopup(false);
+    onClose();
+  };
   return (
     <>
       {showOtherAppointment && (
@@ -64,8 +68,11 @@ export default function ShowAddEventPopover({
       {isOpenSuccessPopup && (
         <SuccessPopUp
           open={isOpenSuccessPopup}
-          onClose={() => setIsOpenSuccessPopup(false)}
+          onClose={() => setSuccessPopup()}
           successData={successData}
+          setDefaultDate={setDefaultDate}
+          fetchEvents={fetchEvents}
+          addEventWithTooltip={true}
         />
       )}
       {isAppointmentOpen && (
@@ -76,6 +83,7 @@ export default function ShowAddEventPopover({
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={(data) => setSuccessData(data)}
           trainerId={event?.resourceId || trainerId}
+          date={event?.start}
         />
       )}
       <Box>
