@@ -14,7 +14,7 @@ import {
   Select,
   CircularProgress
 } from "@mui/material";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { getCachedUser } from "@config/msal-auth";
 import CloseIcon from "@mui/icons-material/Close";
@@ -67,7 +67,12 @@ export default function AddOtherDialog(props) {
       setEndTime(end);
     }
   };
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     getAppointmentOptions();
   }, []);
 
@@ -120,12 +125,16 @@ export default function AddOtherDialog(props) {
         createdBy: currentUserId
       };
       dispatch(getOtherAppointmentCreate(payload))
-        .then(() => {
-          props.handleOtherClose();
+        .unwrap()
+        .then((resp) => {
           setIsLoading(false);
-          props.fetchEvents();
+          if (resp) {
+            props.handleOtherClose();
+            props.fetchEvents();
+          }
         })
         .catch((err) => {
+          console.log(err);
           dispatch(
             showSnackBar({
               open: true,

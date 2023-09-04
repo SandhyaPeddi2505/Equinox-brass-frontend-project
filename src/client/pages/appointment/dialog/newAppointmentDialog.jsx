@@ -251,7 +251,10 @@ const NewAppointmentDialog = ({
     {
       stepCount: 0,
       caption: locales[language].SEARCH_CUSTOMER_HEADER,
-      subCaption: getCustomerName(selectedCustomer) || hookFormName || locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption:
+        (selectUserApproach &&
+          (selectUserApproach === USER_APPROACH.EXISTING ? getCustomerName(selectedCustomer) : hookFormName)) ||
+        locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <NewAppointment
           getValues={getValues}
