@@ -281,7 +281,7 @@ export default function PaymentDetails({
 
             <Divider sx={CalendarStyles().divider} />
             <Typography sx={CalendarStyles().dateTimeText}>
-              {locales[language].DATE_TIME} - {getDateTime(serviceDetails?.dateAndTime, true)}
+              {locales[language].DATE_TIME} - {getDateTime(new Date(), true)}
             </Typography>
             <br />
             {isAdmin ? (
