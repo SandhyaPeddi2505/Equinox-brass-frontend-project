@@ -405,6 +405,7 @@ function BookingSummaryRightPanel({
                         <FormControl>
                           <Select
                             labelId="select-label"
+                            defaultValue={GRATUITY.CUSTOM_PERCENTAGE}
                             onChange={(e) => {
                               if (e.target.value) {
                                 setCustomGratuityValue(10);
