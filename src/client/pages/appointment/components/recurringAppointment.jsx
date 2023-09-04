@@ -180,7 +180,6 @@ const RecurringAppointment = ({
   useEffect(() => {
     const filterServiceId = _first(filteredMultiRecurringPayload)?.serviceId;
     if (filterServiceId != selectedServiceId) {
-      console.log(selectedSlotDate?.date, "selectedSlotDate?.date");
       if (!onDayInput) {
         setOnDayInput(selectedSlotDate?.date);
       }
@@ -195,7 +194,7 @@ const RecurringAppointment = ({
     }
   }, [filteredMultiRecurringPayload]);
 
-  const checkPayloadVaried = (keyValuePair) => {
+  const checkPayloadVaried = (keyValuePair, isEndDateNotNeeded) => {
     if (!isEmpty(savedPayload)) {
       const data = {
         ...savedPayload,
@@ -206,9 +205,11 @@ const RecurringAppointment = ({
       nextDate?.setDate(nextDate?.getDate() + 1);
       const newRecurringData = {
         ...data,
-        start: moment(modifiedStartDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
-        end: moment(nextDate).format(`${DATE_CONFIG.YEAR_FORMAT}`)
+        start: moment(modifiedStartDate).format(`${DATE_CONFIG.YEAR_FORMAT}`)
       };
+      if (!isEndDateNotNeeded) {
+        newRecurringData.end = moment(nextDate).format(`${DATE_CONFIG.YEAR_FORMAT}`);
+      }
       console.log(newRecurringData, modifiedStartDate, "newRecurringData");
       const payload = {
         serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selectedServiceId,
@@ -282,7 +283,6 @@ const RecurringAppointment = ({
           );
         }
         if (monthType === constants.ONDAY) {
-          console.log(recurringSelections?.month?.date_of_month);
           setOnDayInput(
             recurringSelections?.month?.date_of_month
               ? recurringSelections?.month?.date_of_month
@@ -307,7 +307,6 @@ const RecurringAppointment = ({
       setDaysCheckBoxesData([...daysCheckBoxesData]);
     }
   };
-  console.log({ onDayInput });
   const updateStartDateByRecurringCriteria = (typeSelection) => {
     const recurringData = {
       start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
@@ -349,7 +348,6 @@ const RecurringAppointment = ({
 
   const handleOnDayInputChange = (event) => {
     const value = event.target.value;
-    console.log(value, "value");
     const regex = REGEX.ONETOTHIRTYONE;
     if (value === "" || value === null) {
       setDayInputError(true);
@@ -421,7 +419,7 @@ const RecurringAppointment = ({
       }
     }
     setEndDate(date);
-    checkPayloadVaried({ end: moment(date).format(`${DATE_CONFIG.YEAR_FORMAT}`) });
+    checkPayloadVaried({ end: moment(date).format(`${DATE_CONFIG.YEAR_FORMAT}`) }, true);
   };
   const checkAvailabilityCall = (payload) => {
     const checkAvailabilityPayload = {
@@ -633,7 +631,6 @@ const RecurringAppointment = ({
     } else if (recurringType === constants.ONDAY) {
       const date = new Date(moment(startDate).format(DATE_CONFIG.YEAR_FORMAT));
       const day = date.getDate();
-      console.log(day, "day");
       setOnDayInput(day);
       data.recurring_type = constants.MONTH;
       data.recurring_type_name = RECURRING_TYPES_V2.DATE_OF_MONTH;
@@ -662,7 +659,6 @@ const RecurringAppointment = ({
   };
   const handleRadioChange = (event) => {
     const selectedValue = event.target.value;
-    console.log(startDate);
     selectRecurringCriteriaByStartDate(startDate, selectedValue);
 
     if (selectedValue === constants.ONDAY) {
@@ -984,6 +980,7 @@ const RecurringAppointment = ({
         <Grid item lg={9} md={12} sx={{ paddingLeft: "20px" }}>
           <Box sx={AppointmentStyles().recurringSelectLine}>{renderRecurringCriteriaText()}</Box>
         </Grid>
+        {console.log({ errorString })}
         {errorString && (
           <Grid item lg={12} md={12}>
             <Box sx={{ display: "flex", justifyContent: "start" }}>
