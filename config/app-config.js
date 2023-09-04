@@ -179,7 +179,8 @@ module.exports = {
     TIME_24_HRS: "HH:mm",
     HOUR_MINUTE: "HH:mm",
     HOUR_MINUTE_SECOND: "HH:mm:ss",
-    ADD_MINUTES: "minutes"
+    ADD_MINUTES: "minutes",
+    DATETIME_FORMAT: "YYYY-MM-DD HH:mm:ss.S"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
