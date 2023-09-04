@@ -111,8 +111,8 @@ const QuickBookAppointment = ({
   }, [currentStep]);
 
   useEffect(() => {
-    setIsShowAddAppointmentLine(Boolean(customerId));
-  }, [customerId]);
+    setIsShowAddAppointmentLine(Boolean(externalId));
+  }, [externalId]);
 
   const onSubmit = (data) => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
