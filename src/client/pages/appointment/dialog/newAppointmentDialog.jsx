@@ -1,6 +1,6 @@
 import "../index.scss";
 
-import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH, STATUS_CHECKS } from "@config/app-config";
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, STATUS_CHECKS, USER_APPROACH } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
 import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
