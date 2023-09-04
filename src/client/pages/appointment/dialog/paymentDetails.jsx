@@ -18,7 +18,6 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const { language } = globalReducer;
-  const [showRefreshIcon, setShowRefreshIcon] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showRefreshButton, setShowRefreshButton] = useState(false);
   const delayTime = DELAY.CLIENT_ADD_CARD;
@@ -46,11 +45,11 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
 
   const getAddCardTokenDetails = () => {
     const custData = customerDetails || customerListData;
-    const { country, state } = getCountryStateNameByIds(custData?.countryId, custData?.stateId);
+    const { state } = getCountryStateNameByIds(custData?.countryId, custData?.stateId);
     const payload = {
       memberId: custData?.externalId,
       name: custData?.name,
-      country: custData?.countryCode || COUNTRY_NAMES.US,
+      country: custData?.countryCode?.toUpperCase() || COUNTRY_NAMES.US,
       city: custData?.city,
       state,
       postalCode: custData?.zip || "",
@@ -69,9 +68,9 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
     setTimeout(() => {
       stopInterval(intervalId);
       if (isAddCardUpdated.current) {
-        setShowRefreshIcon(true);
+        setShowRefreshButton(true);
       } else {
-        setShowRefreshIcon(false);
+        setShowRefreshButton(false);
       }
       if (!getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
         setIsLoading(false);
@@ -81,6 +80,18 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
 
   const handleRefereshButton = () => {
     setIsLoading(true);
+    if (
+      getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY) &&
+      getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY).toLowerCase() !== STATUS_CHECKS.SUCCESS
+    ) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY),
+          type: STATUS_CHECKS.ERROR
+        })
+      );
+    }
     updateClientCardsList();
   };
 
@@ -114,10 +125,8 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
         setIsLoading(true);
         stopInterval(intervalId);
         isAddCardUpdated.current = false;
-        setShowRefreshIcon(false);
         checkIsClientUpdated();
       } else {
-        setShowRefreshIcon(false);
         setIsLoading(false);
         dispatch(
           showSnackBar({
@@ -143,7 +152,6 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
     dispatch(getClientDetails(customerDetails?.externalId))
       .unwrap()
       .then((resp) => {
-        setShowRefreshIcon(false);
         if (!showRefreshButton) {
           if (resp?.data?.cardOnFile?.length <= cardsCount) {
             timeLapsCount.current = timeLapsCount.current + 1;
@@ -204,14 +212,9 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
               })
             : ""}
         </RadioGroup>
-        {showRefreshIcon && (
-          <Box mt={2}>
-            <RefreshIcon onClick={handleReferesh} />
-          </Box>
-        )}
         {showRefreshButton && (
           <Box
-            disabled={!showRefreshIcon}
+            disabled={!showRefreshButton}
             onClick={() => {
               handleRefereshButton();
             }}
@@ -222,7 +225,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
           </Box>
         )}
         <Box
-          disabled={!showRefreshIcon}
+          disabled={!showRefreshButton}
           onClick={() => {
             handleAddCard();
           }}
