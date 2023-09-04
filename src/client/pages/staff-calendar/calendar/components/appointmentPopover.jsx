@@ -50,6 +50,7 @@ export default function AppointmentPopover({
   fetchEvents,
   currentUserId,
   showMyCalendar,
+  calendarView,
   locationId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -234,13 +235,12 @@ export default function AppointmentPopover({
   };
 
   const navigate = useNavigate();
-
   const handleNavigateViewDetails = () => {
     if (isDateChanged || isTimeSlotChanged) {
       setOpenWarningDialog(true);
     } else {
       onClose();
-      navigate("/appointment-details", { state: { selectedEvent, showMyCalendar } });
+      navigate("/appointment-details", { state: { selectedEvent, showMyCalendar, calendarView } });
     }
   };
 
@@ -249,7 +249,7 @@ export default function AppointmentPopover({
   };
 
   const handleYesButton = () => {
-    navigate("/appointment-details", { state: { selectedEvent, showMyCalendar } });
+    navigate("/appointment-details", { state: { selectedEvent, showMyCalendar, calendarView } });
   };
 
   const cancelOtherEvent = () => {
@@ -318,7 +318,9 @@ export default function AppointmentPopover({
         <Box sx={CalendarStyles().popOverContent}>
           <Box sx={CalendarStyles().popOverHeader}>
             <Box sx={CalendarStyles().popOverInitials}>
-              {getInitials(selectedEvent?.otherAppointmentName || `${selectedEvent?.firstName} ${selectedEvent?.lastName}`)}
+              {getInitials(
+                selectedEvent?.otherAppointmentName || `${selectedEvent?.firstName} ${selectedEvent?.lastName}`
+              )}
             </Box>
             <Box>
               <Typography component="div" sx={CalendarStyles().popOverHeaderText}>
