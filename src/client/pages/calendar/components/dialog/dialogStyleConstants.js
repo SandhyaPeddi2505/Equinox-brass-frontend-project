@@ -169,6 +169,12 @@ const DialogStyles = () => {
   };
   const cancelActionBtn = { display: "flex", justifyContent: "center" };
   const cancelImgDir = { marginLeft: "8px" };
+  const notesListTitle = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: (theme) => theme.palette.dark.main
+  };
+  const staffNameContainer = { padding: "10px 0px" };
   return {
     cancelDialog,
     cancelDialogPaper,
@@ -213,7 +219,9 @@ const DialogStyles = () => {
     appointmentClientName,
     appointmentCancelOutlinedBtn,
     appointmentFooter,
-    validationText
+    validationText,
+    notesListTitle,
+    staffNameContainer
   };
 };
 export default DialogStyles;

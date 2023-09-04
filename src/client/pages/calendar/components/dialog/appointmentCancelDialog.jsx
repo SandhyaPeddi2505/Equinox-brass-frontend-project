@@ -32,6 +32,7 @@ import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
+import { getFullServiceName } from "@utils/appointment";
 
 const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancellationReasons, appointmentDetails }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -113,7 +114,6 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                   <DialogTitle id="customized-dialog-title"></DialogTitle>
                   <Close sx={DialogStyles().appointmentCloseBtn} onClick={onClose}></Close>
                 </Box>
-
                 <Box sx={DialogStyles().appointmentTypographyWrapper}>
                   <img src={cancelAppointmentIcon} height="50" />
                   <Typography sx={DialogStyles().appointmentDoneTypography}>
@@ -131,7 +131,10 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                     {moment(_first(customerData?.serviceDetail?.practitioner?.timeSlots)?.end).format(TIME_FORMAT.TIME)}
                   </Typography>
                   <Typography sx={DialogStyles().appointmentDataboxTypography}>
-                    {customerData?.serviceDetail?.name && customerData?.serviceDetail?.name + "+"}
+                    {getFullServiceName({
+                      parentServiceName: appointmentDetails?.parentServiceName,
+                      name: customerData?.serviceDetail?.name
+                    }) + "+"}
                     {customerData?.serviceDetail?.serviceType && customerData?.serviceDetail?.serviceType + "+"}
                     {locales[language].ADDONS.toUpperCase() + " "}
                     {customerData?.serviceDetail?.addons &&
@@ -140,9 +143,11 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                   </Typography>
                 </Box>
                 <Divider></Divider>
-                <Box sx={DialogStyles().appointmentAlertWrapper}>
-                  <Alert severity="error">{locales[language].CANCELLATION_WARNING}</Alert>
-                </Box>
+                {isLessThan24 && (
+                  <Box sx={DialogStyles().appointmentAlertWrapper}>
+                    <Alert severity="error">{locales[language].CANCELLATION_WARNING}</Alert>
+                  </Box>
+                )}
                 <form onSubmit={handleSubmit(onSubmit)}>
                   {/* Check for whether an appointment is recurred or not */}
                   {_first(customerData?.serviceDetail?.practitioner?.timeSlots)?.isRecurring ? (
@@ -173,13 +178,11 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                     " "
                   )}
 
-                  <Box>
+                  <Box sx={DialogStyles().staffNameContainer}>
                     <Typography variant="div">
                       {" "}
                       {locales[language].STAFF_NAME} - {getCachedUser().name}{" "}
                     </Typography>
-                    <br />
-                    <br />
                   </Box>
                   <Box>
                     <Controller
