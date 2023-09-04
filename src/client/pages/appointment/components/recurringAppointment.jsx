@@ -374,7 +374,6 @@ const RecurringAppointment = ({
   };
   const handleCustomIntervalChange = (event) => {
     const value = event.target.value;
-    checkPayloadVaried({ recurring_frequency: value });
     if (repeatInterval === constants.MONTH) {
       const regex = REGEX.ONETOSIX;
       if (value === "" || value === null) {
@@ -385,6 +384,7 @@ const RecurringAppointment = ({
       } else if (value > 6) {
         setMonthIntervalError(true);
       } else if (regex.test(value)) {
+        checkPayloadVaried({ recurring_frequency: value });
         setCustomInterval(value);
         setCustomIntervalError(false);
         setMonthIntervalError(false);
@@ -397,6 +397,7 @@ const RecurringAppointment = ({
         setCustomInterval(value);
         setIsAvailablity(true);
       } else if (regex.test(value)) {
+        checkPayloadVaried({ recurring_frequency: value });
         setCustomInterval(value);
         setCustomIntervalError(false);
         setIsAvailablity(false);
