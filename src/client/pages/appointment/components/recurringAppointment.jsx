@@ -52,11 +52,10 @@ import {
   daysCheckBoxes,
   getWeekOccurrence,
   getRecurringTypeData,
-  renderRecurringText
+  renderRecurringText,
+  isValuePossible
 } from "@utils/recurringAppointment";
 import { get as _get, isEmpty, first as _first } from "lodash";
-import { getYearMonthDateFormat } from "../../../utils/date";
-import { isValuePossible } from "../../../utils/recurringAppointment";
 
 const RecurringAppointment = ({
   selectedSlots,
