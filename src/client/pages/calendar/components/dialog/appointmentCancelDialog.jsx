@@ -139,16 +139,18 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                     ) + " - "}
                     {moment(_first(customerData?.serviceDetail?.practitioner?.timeSlots)?.end).format(TIME_FORMAT.TIME)}
                   </Typography>
-                  <Typography sx={DialogStyles().appointmentDataboxTypography}>
+                  <Typography>
                     {getFullServiceName({
                       parentServiceName: appointmentDetails?.parentServiceName,
                       name: customerData?.serviceDetail?.name
-                    }) + "+"}
-                    {customerData?.serviceDetail?.serviceType && customerData?.serviceDetail?.serviceType + "+"}
-                    {locales[language].ADDONS.toUpperCase() + " "}
+                    })}
+                  </Typography>
+                  <Typography sx={DialogStyles().appointmentDataboxTypography}>
                     {customerData?.serviceDetail?.addons &&
                       customerData?.serviceDetail?.addons?.length &&
-                      customerData?.serviceDetail?.addons?.map((item) => item.name)}
+                      locales[language].ADDONS.toUpperCase() +
+                        ":" +
+                        customerData?.serviceDetail?.addons?.map((item) => item.name)}
                   </Typography>
                 </Box>
                 <Divider></Divider>
