@@ -457,6 +457,7 @@ const BookingSummaryDialog = ({
                 </Grid>
                 <Grid item lg={5} md={5}>
                   <PaymentDetails
+                    currencyCode={currencyCode}
                     grandTotal={calculateGrandTotal()}
                     clientCardsList={clientCardsListData}
                     handleCardChange={handleCardChange}
