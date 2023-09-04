@@ -319,3 +319,8 @@ export function getWeekOccurrence(date, weekOrder) {
   }
   return weekOccurrence;
 }
+export const isValuePossible = (value, date) => {
+  const currentDate = moment(date);
+  const maxDayOfMonth = currentDate.daysInMonth();
+  return value >= 1 && value <= maxDayOfMonth;
+};
