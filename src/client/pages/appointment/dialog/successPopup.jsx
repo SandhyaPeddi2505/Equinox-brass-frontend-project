@@ -13,18 +13,29 @@ import { first as _first, get as _get, isEmpty } from "lodash";
 import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
 import { getFullServiceName, renderSlot } from "@utils/appointment";
 
-const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
+const SuccessPopUp = ({
+  open,
+  onClose,
+  successData,
+  isRescheduling,
+  setDefaultDate,
+  fetchEvents,
+  addEventWithTooltip
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigate = useNavigate();
   //to handle navigation
   const handleClose = () => {
     onClose();
+    const selectedDate = getYearMonthDateFormat(_first(successData.services)?.appointmentDate);
     if (isRescheduling && !isEmpty(successData)) {
-      const selectedDate = getYearMonthDateFormat(_first(successData.services)?.appointmentDate);
       if (selectedDate) {
         navigate(APPOINTMENT_PATH, { state: { selectedDate } });
       }
+    } else if (addEventWithTooltip) {
+      setDefaultDate(selectedDate);
+      fetchEvents(selectedDate);
     }
   };
   const joinEventTypesWithAddons = (service) => {

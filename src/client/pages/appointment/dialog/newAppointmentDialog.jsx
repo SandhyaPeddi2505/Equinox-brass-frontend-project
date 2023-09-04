@@ -39,7 +39,8 @@ const NewAppointmentDialog = ({
   defaultServiceGroup,
   handleAppointmentSuccess,
   setSuccessData,
-  trainerId
+  trainerId,
+  date
 }) => {
   const formRef = useRef();
   const dispatch = useDispatch();
@@ -84,7 +85,7 @@ const NewAppointmentDialog = ({
   });
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [selectedDate, setSelectedDate] = useState(date || new Date());
 
   const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
   const [practitionerDetails, setPractitionerDetails] = useState([]);
