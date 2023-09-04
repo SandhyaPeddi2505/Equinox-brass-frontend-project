@@ -193,7 +193,13 @@ const RecurringAppointment = ({
       setDaysCheckBoxesData([...daysCheckBoxesData]);
     }
   }, [filteredMultiRecurringPayload]);
-
+  const dataWithoutType = (values, key) => {
+    const newValues = JSON.parse(JSON.stringify(values));
+    if (newValues[key]) {
+      delete newValues[key];
+    }
+    return newValues;
+  };
   const checkPayloadVaried = (keyValuePair, isEndDateNotNeeded) => {
     if (!isEmpty(savedPayload)) {
       const data = {
@@ -204,13 +210,12 @@ const RecurringAppointment = ({
       const nextDate = new Date(modifiedStartDate);
       nextDate?.setDate(nextDate?.getDate() + 1);
       const newRecurringData = {
-        ...data,
+        ...dataWithoutType(data, "recurring_err_message"),
         start: moment(modifiedStartDate).format(`${DATE_CONFIG.YEAR_FORMAT}`)
       };
       if (!isEndDateNotNeeded) {
         newRecurringData.end = moment(nextDate).format(`${DATE_CONFIG.YEAR_FORMAT}`);
       }
-      console.log(newRecurringData, modifiedStartDate, "newRecurringData");
       const payload = {
         serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selectedServiceId,
         employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
@@ -221,27 +226,20 @@ const RecurringAppointment = ({
         },
         recurring: { ...newRecurringData, type: STATUS_CHECKS.ERROR }
       };
-      const dataWithoutType = (values) => {
-        const newValues = JSON.parse(JSON.stringify(values));
-        if (newValues.type) {
-          delete newValues.type;
-        }
-        return newValues;
-      };
-      if (JSON.stringify(dataWithoutType(savedPayload)) !== JSON.stringify(dataWithoutType(payload.recurring))) {
-        dispatch(setMultiRecurringStatusPayload({ state: STATUS_CHECKS.ERROR, data: payload }));
-        console.log("changed");
+
+      if (
+        JSON.stringify(dataWithoutType(savedPayload, "type")) !==
+        JSON.stringify(dataWithoutType(payload.recurring, "type"))
+      ) {
+        dispatch(
+          setMultiRecurringStatusPayload({
+            state: STATUS_CHECKS.ERROR,
+            data: payload
+          })
+        );
+        console.log("payload changed");
         setErrorString(null);
         setCheckString(null);
-        // setChangedPayload(payload?.recurring);
-      } else {
-        if (payload?.recurring?.recurring_err_message) {
-          setErrorString(payload?.recurring?.recurring_err_message);
-        } else {
-          setCheckString(locales[language].SLOTS);
-        }
-        dispatch(setMultiRecurringStatusPayload({ state: "success", data: payload }));
-        console.log("not changed");
       }
     }
   };
@@ -980,7 +978,6 @@ const RecurringAppointment = ({
         <Grid item lg={9} md={12} sx={{ paddingLeft: "20px" }}>
           <Box sx={AppointmentStyles().recurringSelectLine}>{renderRecurringCriteriaText()}</Box>
         </Grid>
-        {console.log({ errorString })}
         {errorString && (
           <Grid item lg={12} md={12}>
             <Box sx={{ display: "flex", justifyContent: "start" }}>
