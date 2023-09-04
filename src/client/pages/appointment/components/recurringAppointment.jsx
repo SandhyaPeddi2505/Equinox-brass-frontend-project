@@ -284,10 +284,18 @@ const RecurringAppointment = ({
           const monthType = monthData?.day_of_month ? constants.ONTHE : constants.ONDAY;
           setRadioValue(monthType);
           if (monthType === constants.ONTHE) {
-            SetWeekChange(monthData?.day_of_month?.week.length ? monthData?.day_of_month?.week : weekChange);
-            SetDayChange(monthData?.day_of_month?.day.length ? monthData?.day_of_month?.day : dayChange);
+            setDisableOnThe(false)
+            setDisableOnDay(true);
+            if(monthData?.day_of_month?.week){
+              SetWeekChange(monthData?.day_of_month?.week);
+            }
+            if(monthData?.day_of_month?.day){
+              SetDayChange(monthData?.day_of_month?.day);
+            }
           }
           if (monthType === constants.ONDAY && monthData?.date_of_month) {
+            setDisableOnThe(true)
+            setDisableOnDay(false);
             setOnDayInput(monthData?.date_of_month);
           }
         }
