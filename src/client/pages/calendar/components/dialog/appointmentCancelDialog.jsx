@@ -76,25 +76,24 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
       newReqPayload,
       eventInstanceId
     };
-    console.log(data, isRecurring);
     setIsLoading(true);
-    // dispatch(cancelEvent(payload))
-    //   .unwrap()
-    //   .then((resp) => {
-    //     setIsLoading(false);
-    //     setAppointmentSuccess(true);
-    //     onClose();
-    //   })
-    //   .catch((err) => {
-    //     setIsLoading(false);
-    //     dispatch(
-    //       showSnackBar({
-    //         open: true,
-    //         message: err?.message,
-    //         type: "error"
-    //       })
-    //     );
-    //   });
+    dispatch(cancelEvent(payload))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        setAppointmentSuccess(true);
+        onClose();
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
   };
 
   useEffect(() => {
