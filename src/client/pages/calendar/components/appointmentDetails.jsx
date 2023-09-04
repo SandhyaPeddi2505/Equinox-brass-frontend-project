@@ -202,7 +202,7 @@ const AppointmentDetails = () => {
           isOpen={isOpenAppointmentDialog}
           onClose={() => setIsOpenAppointmentDialog(false)}
           handleAppointmentSuccess={handleAppointmentSuccess}
-          setSuccessData  ={(data) => setSuccessData(data)}
+          setSuccessData={(data) => setSuccessData(data)}
           isRecurringReschedule={isRecurringReschedule}
         />
       )}
@@ -309,6 +309,10 @@ const AppointmentDetails = () => {
             productPaymentDetails={customerData?.productPaymentDetails}
             selectedEvent={selectedEvent}
             setIsPaid={setIsPaid}
+            serviceName={getFullServiceName({
+              parentServiceName: appointmentDetails?.parentServiceName,
+              name: customerData?.serviceDetail?.name
+            })}
             currencyCode={currencyCode}
           />
         </Grid>

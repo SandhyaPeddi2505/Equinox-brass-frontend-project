@@ -44,6 +44,7 @@ export default function PaymentDetails({
   customerDetails,
   selectedEvent,
   setIsPaid,
+  serviceName,
   currencyCode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -383,7 +384,7 @@ export default function PaymentDetails({
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
           <Divider sx={CalendarStyles().divider}></Divider>
           <Grid container spacing={2}>
-            {serviceDetails?.name && (
+            {serviceName && (
               <>
                 <Grid
                   item
@@ -394,9 +395,7 @@ export default function PaymentDetails({
                   <Typography>{locales[language].SERVICE?.toUpperCase()}</Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().paymentGridPadding}>
-                  <Typography sx={CalendarStyles().collapseTablePurchaseBold}>
-                    {serviceDetails?.name?.toUpperCase()}
-                  </Typography>
+                  <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceName.toUpperCase()}</Typography>
                 </Grid>
                 <Grid
                   item

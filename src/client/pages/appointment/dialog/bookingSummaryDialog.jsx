@@ -121,7 +121,7 @@ const BookingSummaryDialog = ({
   };
 
   const recurringDetails = multiRecurringPayload?.data;
-  //calculating gratuity
+  // calculating gratuity
   useEffect(() => {
     if (servicesTotalAmount > 0) {
       if (gratuityType === GRATUITY.CASH) {
@@ -138,7 +138,7 @@ const BookingSummaryDialog = ({
     }
   }, [gratuityPercent, gratuityType, customGratuityValue, servicesTotalAmount]);
 
-  //calculating total recurring charges for services
+  // calculating total recurring charges for services
   useEffect(() => {
     if (servicesWithRecurring?.length) {
       let allRecurringCharges = servicesWithRecurring.reduce((acc, curr) => acc + curr.recurringCharges, 0);
@@ -154,7 +154,7 @@ const BookingSummaryDialog = ({
     dispatch(resetMultiRecurringstatusPayload());
     handleCloseDialog();
   };
-  //calculating services subtotal and tax based on recurring data
+  // calculating services subtotal and tax based on recurring data
   useEffect(() => {
     let totalServicesAmount = 0;
     let taxByAllServices = 0;
@@ -168,7 +168,7 @@ const BookingSummaryDialog = ({
 
   useEffect(() => {
     if (recurringDetails?.length && serviceSelection?.length && services.length) {
-      let serviceAppointments = [];
+      const serviceAppointments = [];
       recurringDetails.forEach((item) => {
         const service = serviceSelection.find((e) => e.id === item.serviceId);
         if (service) {
@@ -204,7 +204,7 @@ const BookingSummaryDialog = ({
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
   };
-  let successDataServices = [];
+  const successDataServices = [];
   const appointmentPayloadV2 = {
     validationOnly: false,
     locationId: location?.id,
@@ -237,7 +237,7 @@ const BookingSummaryDialog = ({
                     : null,
                   gratuity: {
                     type: gratuityType?.toLowerCase(),
-                    value: gratuityPercent?.toString()
+                    value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
                   }
                 }
               }

@@ -22,22 +22,19 @@ export const addTypeDeteailsApiCall = createAsyncThunk("eventTypeSlice/addTypeDe
   return apiCall({ url: `${EVENTTYPEEAPI.post_types()}`, method: "POST", data: payload });
 });
 
-//FOR EDITING THE Types
+// FOR EDITING THE Types
 export const editTypeDeteailsApiCall = createAsyncThunk("eventTypeSlice/editTypeDeteailsApiCall", (payload) => {
-  console.log(payload);
   return apiCall({ url: `${EVENTTYPEEAPI.edit_types_by_id(payload.id)}`, method: "PUT", data: payload });
 });
-//FOR FETCH BY ID THE Types
+// FOR FETCH BY ID THE Types
 export const fetchByIdTypeDeteailsApiCall = createAsyncThunk("eventTypeSlice/fetchByIdTypeDeteailsApiCall", (id) => {
-  console.log('id',id);
   return apiCall({ url: `${EVENTTYPEEAPI.edit_types_by_id(id)}`, method: "GET" }).then((response) => {
     return response;
   });
 });
 
-//FOR delete THE EVENT
+// FOR delete THE EVENT
 export const deleteTypeDeteailsApiCall = createAsyncThunk("eventTypeSlice/deleteTypeDeteailsApiCall", (payload) => {
-  console.log("payload", payload);
   return apiCall({ url: `${EVENTTYPEEAPI.delete_types_by_id(payload)}`, method: "DELETE", data: payload });
 });
 
@@ -76,7 +73,7 @@ export const eventTypeSlice = createSlice({
       state.idListing.loading = false;
       state.idListing.error = action.error.message;
     });
-    //adding the Types
+    // adding the Types
     builder.addCase(addTypeDeteailsApiCall.pending, (state) => {
       state.addTypeListing.loading = true;
       state.addTypeListing.data = [];
@@ -92,7 +89,7 @@ export const eventTypeSlice = createSlice({
       state.addTypeListing.error = action.error.message;
     });
 
-    //ediing the types
+    // ediing the types
     builder.addCase(editTypeDeteailsApiCall.pending, (state) => {
       state.editTypeListing.loading = true;
       state.editTypeListing.data = [];
@@ -107,7 +104,7 @@ export const eventTypeSlice = createSlice({
       state.editTypeListing.loading = false;
       state.editTypeListing.error = action.error.message;
     });
-    //delete the types
+    // delete the types
     builder.addCase(deleteTypeDeteailsApiCall.pending, (state) => {
       state.deleteTypeListing.loading = true;
       state.deleteTypeListing.data = [];
