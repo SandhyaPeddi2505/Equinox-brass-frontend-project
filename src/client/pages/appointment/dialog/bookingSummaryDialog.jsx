@@ -74,8 +74,6 @@ const BookingSummaryDialog = ({
   };
 
   const getAuthZeroTransaction = (selectedCardNumber) => {
-    console.log("clientCardsList", clientCardsList);
-    console.log("selectedCardNumber", selectedCardNumber);
     const payload = {
       facilityId: location?.id, // -- -> Location Id
       memberId: customerDetails?.externalId, // ---> Member Id / external Id
@@ -238,7 +236,7 @@ const BookingSummaryDialog = ({
                     : null,
                   gratuity: {
                     type: gratuityType?.toLowerCase(),
-                    value: gratuityPercent?.toString()
+                    value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
                   }
                 }
               }
