@@ -32,7 +32,6 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { PickersDay } from "@mui/x-date-pickers/PickersDay";
 import Popover from "@mui/material/Popover";
 import ShowAddEventPopover from "@pages/calendar/components/popover/showAddEventPopover";
-import TuneIcon from "@mui/icons-material/Tune";
 import calendarIconBlue from "@assets/images/svg/calendar-blue-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
@@ -40,6 +39,7 @@ import flatten from "lodash.flatten";
 import { getCachedUser } from "@config/msal-auth";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
+import filterIcon from "@assets/images/svg/filter-icon.svg";
 import { locales } from "@translations";
 import moment from "moment";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
@@ -961,7 +961,7 @@ const CalenderView = ({
               sx={CommonStyleConstants().filterButtonCalendar}
             >
               {locales[language].FILTER}
-              <TuneIcon sx={CalendarStyles().tuneIcon} />
+              <img src={filterIcon} style={{ marginLeft: "4px" }} />
             </Button>
             <Menu
               id="basic-menu"
@@ -970,6 +970,11 @@ const CalenderView = ({
               onClose=""
               MenuListProps={{
                 "aria-labelledby": "basic-button"
+              }}
+              sx={{
+                ".MuiMenu-paper": {
+                  backgroundColor: "#fff"
+                }
               }}
             >
               <MenuItem sx={CalendarStyles().filterListBg}>
