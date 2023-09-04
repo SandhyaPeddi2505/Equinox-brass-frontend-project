@@ -1,6 +1,6 @@
 import "../index.scss";
 
-import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH, STATUS_CHECKS } from "@config/app-config";
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, STATUS_CHECKS, USER_APPROACH } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
 import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
@@ -251,7 +251,7 @@ const NewAppointmentDialog = ({
     {
       stepCount: 0,
       caption: locales[language].SEARCH_CUSTOMER_HEADER,
-      subCaption: getCustomerName(selectedCustomer) || hookFormName || locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption: (selectedCustomer ? getCustomerName(selectedCustomer) : hookFormName) || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <NewAppointment
           getValues={getValues}
