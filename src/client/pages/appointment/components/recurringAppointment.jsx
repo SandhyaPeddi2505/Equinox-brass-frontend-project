@@ -201,6 +201,7 @@ const RecurringAppointment = ({
     }
     return newValues;
   };
+  console.log({ savedPayload });
   const checkPayloadVaried = (keyValuePair, isEndDateNotNeeded) => {
     if (!isEmpty(savedPayload)) {
       const data = {
@@ -227,7 +228,7 @@ const RecurringAppointment = ({
         },
         recurring: { ...newRecurringData, type: STATUS_CHECKS.ERROR }
       };
-
+      console.log(savedPayload, payload.recurring);
       if (
         JSON.stringify(dataWithoutType(savedPayload, "type")) !==
         JSON.stringify(dataWithoutType(payload.recurring, "type"))
@@ -254,6 +255,7 @@ const RecurringAppointment = ({
   };
   const serviceSelectedData = () => {
     const firstRecurringData = _first(filteredMultiRecurringPayload)?.recurring;
+    console.log({ firstRecurringData });
     if (firstRecurringData) {
       setSavedPayload(firstRecurringData);
       const recurringData = firstRecurringData;
@@ -333,7 +335,7 @@ const RecurringAppointment = ({
         setDisableOnThe(false);
         setDisableOnDay(true);
       }
-      selectRecurringCriteriaByStartDate(startDate, radioValue);
+      selectRecurringCriteriaByStartDate(startDate, radioValue, { recurring_frequency: 1 });
     } else if (value === constants.WEEK) {
       selectRecurringCriteriaByStartDate(startDate, constants.WEEK);
     } else {
