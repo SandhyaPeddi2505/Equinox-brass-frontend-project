@@ -356,9 +356,16 @@ const SelectServices = ({
       event.stopPropagation();
     }
     const isServiceAvailableInPackages = isServiceAvailable(service.eventCode, true);
+    if (isServiceAvailableInPackages?.quantity && service) {
+      service.isPackage = true;
+      service.quantity = isServiceAvailableInPackages.quantity;
+      service.serviceName = isServiceAvailableInPackages.serviceName;
+    }
     if (serviceSelection?.length && isServiceSelected(serviceSelection, service)) {
       handleRemoveService(service);
-      handleServicePackage(false, service);
+      if (service?.isPackage) {
+        handleServicePackage(false, service);
+      }
     } else {
       if (service.services) {
         delete service.services;
@@ -382,10 +389,7 @@ const SelectServices = ({
         ...service,
         parentServiceName: parentServiceName?.length ? _first(_uniq(parentServiceName)) : ""
       };
-      if (isServiceAvailableInPackages?.quantity) {
-        modifiedService.isPackage = true;
-        modifiedService.quantity = isServiceAvailableInPackages.quantity;
-        modifiedService.serviceName = isServiceAvailableInPackages.serviceName;
+      if (isServiceAvailableInPackages?.quantity && service) {
         handleServicePackage(true, { ...modifiedService });
       }
       setServiceSelection((prevSelectedNodes) =>

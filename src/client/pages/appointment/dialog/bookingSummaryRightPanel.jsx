@@ -108,7 +108,6 @@ function BookingSummaryRightPanel({
                         _find(servicesWithRecurring, (service) => service?.serviceId === item.id)?.appointmentCount) ||
                       0;
                     const isShowPricing = item.isPackage ? appointmentsCount > item.quantity : true;
-                    console.log(appointmentsCount, item);
                     return (
                       <>
                         {" "}
