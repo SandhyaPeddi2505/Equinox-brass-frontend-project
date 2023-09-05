@@ -1,6 +1,7 @@
 import "@pages/staff-calendar/react-big-staff-calendar.scss";
 
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
+import { CALENDER_VIEWS, DATE_CONFIG } from "@config/app-config";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import CustomPickersDay, {
   CustomHeaderWeek,
@@ -8,19 +9,17 @@ import CustomPickersDay, {
   HeaderDateWeekView
 } from "./components/customPickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
-import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
-import { getTimeZoneAbbreviation, getMomentDate } from "@utils/date";
-import { isEmpty } from "lodash";
 import { getEventServicesFormatted, getServiceByEventInstanceId, getTimeDurationFormatted } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
+import { getMomentDate, getTimeZoneAbbreviation } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import AppointmentPopover from "./components/appointmentPopover";
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "@components/CommonStyleConstants";
-import { DATE_CONFIG, CALENDER_VIEWS } from "@config/app-config";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { PickersDay } from "@mui/x-date-pickers/PickersDay";
@@ -31,6 +30,8 @@ import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import filterIcon from "@assets/images/svg/filter-icon.svg";
 import flatten from "lodash.flatten";
+import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
+import { isEmpty } from "lodash";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import { locales } from "@translations";
@@ -40,7 +41,6 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
-import { useLocation } from "react-router-dom";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
@@ -75,7 +75,7 @@ const CalenderView = ({
   const dispatch = useDispatch();
   const [isRescheduled, setIsRescheduled] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [showMyCalendar, setShowMyCalendar] = useState(true);
+  const [showMyCalendar, setShowMyCalendar] = useState(staffCalenderState || true);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
   const [calendarView, setView] = useState(staffCalendarView || CALENDER_VIEWS.DAY);
@@ -85,6 +85,7 @@ const CalenderView = ({
   const [showCancelEventPopup, setShowCancelEventPopup] = useState(false);
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
+  const navigate = useNavigate();
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = selectedDate || new Date();
     return moment(initialState).startOf("week").format();
@@ -396,7 +397,7 @@ const CalenderView = ({
   const handleCancelAppointment = (employeeId) => {
     const filteredCancelEvent = cancelledEvents?.filter((item) => item.employeeId === employeeId);
     if (filteredCancelEvent.length === 1) {
-      navigate("/appointment-details", { state: { selectedEvent: filteredCancelEvent[0] } });
+      navigate("/appointment-details", { state: { selectedEvent: filteredCancelEvent[0], showMyCalendar } });
     } else {
       setCancelEventDialogData(filteredCancelEvent);
       setShowCancelEventPopup(true);
@@ -647,7 +648,7 @@ const CalenderView = ({
   const openDatePicker = Boolean(dateAnchorEl);
   const idCalendar = openDatePicker ? "simple-popover-date" : undefined;
   const setValue = (val) => {
-    const date = getMomentDate(val);
+    const date = getMomentDate(val?.$d);
     setDefaultDate(date);
     setWeekStart(moment(date).startOf("week").format());
     if (filterApplied) {
