@@ -157,7 +157,8 @@ function PaymentDetails({
   };
 
   const updateClientCardsList = (clientUpdateInterval) => {
-    dispatch(getClientDetails(customerDetails?.externalId))
+    const custData = customerDetails || customerListData;
+    dispatch(getClientDetails(custData?.externalId))
       .unwrap()
       .then((resp) => {
         if (!showRefreshButton) {
