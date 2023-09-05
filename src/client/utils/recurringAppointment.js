@@ -19,7 +19,7 @@ import {
   RECURRING_TYPES_V2
 } from "@config/app-config";
 import { locales } from "@translations";
-import { convertDateToUTC, getDayNameFromDate, getYearMonthDateFormat } from "./date";
+import { convertDateToUTC, getDayNameFromDate, getYearMonthDateFormat, getMomentDate } from "./date";
 import { first as _first } from "lodash";
 import moment from "moment";
 
@@ -124,7 +124,7 @@ export const getWeekdayOccurrences = (momentStartDate, momentEndDate, selectedWe
   const weekdaysOccurrences = [0, 0, 0, 0, 0, 0, 0];
 
   while (momentStartDate.isSameOrBefore(momentEndDate)) {
-    const weekday = new Date(momentStartDate).getDay();
+    const weekday = getMomentDate(momentStartDate).getDay();
     if (selectedWeekdays.includes(weekday)) {
       weekdaysOccurrences[weekday]++;
     }
@@ -155,7 +155,7 @@ export const getNumberOfAppointments = (recurringData) => {
     if (monthData?.date_of_month) {
       const dateOfMonth = Number(monthData?.date_of_month);
       while (momentStartDate.isSameOrBefore(momentEndDate)) {
-        if (Number(new Date(momentStartDate).getDate()) === dateOfMonth) {
+        if (Number(getMomentDate(momentStartDate).getDate()) === dateOfMonth) {
           totalAppointments++;
         }
         momentStartDate = momentStartDate.add(1, "days");
@@ -164,11 +164,12 @@ export const getNumberOfAppointments = (recurringData) => {
       const dayOfWeek = monthData?.day_of_month?.day;
       const weekNumber = monthData?.day_of_month?.week;
       while (momentStartDate.isSameOrBefore(momentEndDate)) {
-        const weekOccurrence = getWeekOccurrence(new Date(momentStartDate));
+        const weekOccurrence = getWeekOccurrence(getMomentDate(momentStartDate));
         if (
-          Number(new Date(momentStartDate).getDay()) === Number(dayOfWeek) &&
+          Number(getMomentDate(momentStartDate).getDay()) === Number(dayOfWeek) &&
           (weekOccurrence === Number(weekNumber) ||
-            (weekOccurrence === 4 && !isOccurrencePossibleInDate(weekNumber, dayOfWeek, new Date(momentStartDate))))
+            (weekOccurrence === 4 &&
+              !isOccurrencePossibleInDate(weekNumber, dayOfWeek, getMomentDate(momentStartDate))))
         ) {
           totalAppointments++;
         }
@@ -310,12 +311,15 @@ export function getDateForOccurrenceOfDayInMonth(occurrence, weekDayNumber, inpu
 
   return targetDate;
 }
-export function getWeekOccurrence(date, weekOrder) {
+export function getWeekOccurrence(date, weekOrder, weekDayNumber) {
+  const dayOfWeek = weekDayNumber === 7 ? 0 : weekDayNumber;
   const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
   const daysIntoMonth = Math.floor((date - firstDayOfMonth) / (24 * 60 * 60 * 1000)) + 1;
   const weekOccurrence = Math.ceil(daysIntoMonth / 7);
   if (weekOrder === 5 && weekOccurrence === 4) {
-    return weekOrder;
+    return weekDayNumber && !isOccurrencePossibleInDate(weekOrder, dayOfWeek, getMomentDate(date))
+      ? weekOrder
+      : weekOccurrence;
   }
   return weekOccurrence;
 }
