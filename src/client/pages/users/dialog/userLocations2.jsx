@@ -34,7 +34,7 @@ import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { successMessage,constants } from "@config/app-config";
+import { successMessage, constants } from "@config/app-config";
 import { triggerLogout, getCachedUser } from "@config/msal-auth";
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 
@@ -135,7 +135,7 @@ const userLocations2 = (props) => {
             const location = {};
             location.id = loc.id;
             location.name = loc.name;
-            location.address = `${loc.addressLine1}${loc.addressLine2 ? `, ${loc.addressLine2}` : ''}`;
+            location.address = `${loc.addressLine1}${loc.addressLine2 ? `, ${loc.addressLine2}` : ""}`;
             location.isDefault = loc.isDefault;
             locationsArray.push(location);
           });
@@ -217,7 +217,7 @@ const userLocations2 = (props) => {
           </>
         )}
         <img
-          style={{ marginLeft: "75px" }}
+          style={{}}
           src={DeleteBlueAction}
           onClick={() => {
             setIsDeleteOpen(true);
@@ -312,27 +312,26 @@ const userLocations2 = (props) => {
     }
     if (formChipsState) setFormChipsState(false);
   };
-  const locationDropUpdate=(res)=>{
-              dispatch(getUserRoles(res))
-              .unwrap()
-              .then((resp) => {
-                  resp&&localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
-              })
-              .catch((err) => {
-                dispatch(
-                  showSnackBar({
-                    open: true,
-                    message: err.message,
-                    type: "error"
-                  })
-                );
-              });
-  }
+  const locationDropUpdate = (res) => {
+    dispatch(getUserRoles(res))
+      .unwrap()
+      .then((resp) => {
+        resp && localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
   const saveUser = () => {
     const { userData, getUsersList, userVals } = props;
     const userRolesLocations = [];
-    
-    
+
     if (props.validPhone) {
       setIsLoading(false);
       return;
@@ -418,10 +417,10 @@ const userLocations2 = (props) => {
           localStorage.removeItem("userLocationRoles");
           setIsLoading(false);
           getUserName().then((res) => {
-            response && locationDropUpdate(res); 
+            response && locationDropUpdate(res);
           });
           props.handleClose();
-          dispatch(getUsers(selectedSpaLocation))
+          dispatch(getUsers(selectedSpaLocation));
           getUsersList(true);
           dispatch(
             showSnackBar({
@@ -434,7 +433,7 @@ const userLocations2 = (props) => {
         .catch((err) => {
           setIsLoading(false);
           props.handleClose();
-          dispatch(getUsers(selectedSpaLocation))
+          dispatch(getUsers(selectedSpaLocation));
           getUsersList(true);
           dispatch(
             showSnackBar({
@@ -450,12 +449,12 @@ const userLocations2 = (props) => {
         .unwrap()
         .then((response) => {
           getUserName().then((res) => {
-              response && locationDropUpdate(res);
+            response && locationDropUpdate(res);
           });
           setIsLoading(false);
           props.handleClose();
           getUsersList(true);
-          dispatch(getUsers(selectedSpaLocation))
+          dispatch(getUsers(selectedSpaLocation));
           dispatch(
             showSnackBar({
               open: true,
@@ -468,7 +467,7 @@ const userLocations2 = (props) => {
         .catch((err) => {
           setIsLoading(false);
           props.handleClose();
-          dispatch(getUsers(selectedSpaLocation))
+          dispatch(getUsers(selectedSpaLocation));
           getUsersList(true);
           dispatch(
             showSnackBar({
@@ -537,8 +536,10 @@ const userLocations2 = (props) => {
                         disablePadding
                         sx={UserStyles().locationListButton}
                       >
-                        <Typography>{obj?.name}</Typography>
-                        <ListItemIcon sx={UserStyles().flexEnd}>
+                        <Typography sx={{ color: "#44455D", fontSize: "12px", fontWeight: "700" }}>
+                          {obj?.name}
+                        </Typography>
+                        <ListItemIcon sx={{ justifyContent: "space-between", minWidth: "100px" }}>
                           {homeAndDeleteIcon(obj?.isDefault, obj.id)}
                         </ListItemIcon>
                       </ListItemButton>
