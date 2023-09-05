@@ -10,9 +10,9 @@ import CustomPickersDay, {
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
 import { getTimeZoneAbbreviation, getMomentDate } from "@utils/date";
-import { getEventServicesFormatted, getTimeDurationFormatted, getServiceByEventInstanceId } from "@utils/calender";
+import { isEmpty } from "lodash";
+import { getEventServicesFormatted, getServiceByEventInstanceId, getTimeDurationFormatted } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
-import { isEmpty, find as _find } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -29,10 +29,10 @@ import ShowAddEventPopover from "@pages/calendar/components/popover/showAddEvent
 import calendarIconBlue from "@assets/images/svg/calendar-blue-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
+import filterIcon from "@assets/images/svg/filter-icon.svg";
 import flatten from "lodash.flatten";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
-import filterIcon from "@assets/images/svg/filter-icon.svg";
 import { locales } from "@translations";
 import moment from "moment";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
@@ -58,7 +58,6 @@ const CalenderView = ({
   successData,
   setSuccessData
 }) => {
-  const currentRoute = window.location.pathname;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
@@ -396,8 +395,13 @@ const CalenderView = ({
 
   const handleCancelAppointment = (employeeId) => {
     const filteredCancelEvent = cancelledEvents?.filter((item) => item.employeeId === employeeId);
-    setCancelEventDialogData(filteredCancelEvent);
-    setShowCancelEventPopup(true);
+    if (filteredCancelEvent.length === 1) {
+      navigate("/appointment-details", { state: { selectedEvent: filteredCancelEvent[0] } });
+    } else {
+      setCancelEventDialogData(filteredCancelEvent);
+      setShowCancelEventPopup(true);
+      setPractitionerSelected(resource);
+    }
   };
 
   const resourceTitleAccessor = (resource) => {
@@ -1197,7 +1201,6 @@ const CalenderView = ({
             currentUserId={loggedinUserId}
             showMyCalendar={showMyCalendar}
             calendarView={calendarView}
-            locationId={selectedLocation?.locationId}
             isAppointmentUpdated={isAppointmentUpdated}
           />
         </Popover>
