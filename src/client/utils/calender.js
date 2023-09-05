@@ -1,10 +1,11 @@
-import React from "react";
-import { Chip } from "@mui/material";
-import { locales } from "@translations";
+import { DATE_CONFIG, MEMBERSHIP_TYPE } from "@config/app-config";
+import { find as _find, toLower as _toLower, toUpper as _toUpper, trim as _trim } from "lodash";
+
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
-import { toLower as _toLower, trim as _trim, toUpper as _toUpper, find as _find } from "lodash";
-import { MEMBERSHIP_TYPE, DATE_CONFIG } from "@config/app-config";
+import { Chip } from "@mui/material";
+import React from "react";
 import { getFullServiceName } from "./appointment";
+import { locales } from "@translations";
 import moment from "moment";
 
 export const calculateServiceDuration = (service) => {
@@ -45,7 +46,7 @@ export const getTimeDurationFormatted = (startDate, endDate, cleanup = 0) => {
   // Calculate duration in minutes
   const duration = Math.round((endDate - startDate) / 1000 / 60) + cleanup;
 
-  if (duration > 1000) {
+  if (duration >= 780) {
     return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | All Day`;
   } else {
     // Construct the final output string
