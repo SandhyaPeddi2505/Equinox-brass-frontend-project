@@ -29,6 +29,8 @@ import {
   popMultiRecurringStatusPayload
 } from "@redux/slices/appointmentSlice";
 import { convertDateToUTC, getDayNameFromDate, getMomentDate } from "@utils/date";
+import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
+
 import {
   Box,
   Checkbox,
@@ -109,9 +111,7 @@ const RecurringAppointment = ({
   const dispatch = useDispatch();
   const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheked);
   const sixMonthsDates = (date) => moment(date).add(6, "months").toDate();
-  const selectedServices = _first(
-    _first(allTabsPayload).services.filter((service) => service.id === selectedServiceId)
-  );
+  const selectedServices = checkPractitionerData(allTabsPayload,selectedServiceId);
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
   const checkFieldsEmpty = () => {
