@@ -202,13 +202,14 @@ export default function PaymentDetails({
         handleUpdateClose();
       });
   };
-  const options = ["Desk Staff", "Practner", "Others"];
+  const options = ["Desk Staff", "Practitioner", "Others"];
   const handleSave = (e) => {
     // setLoading(true);
     if (invoiceId && updatedBy) {
       setIsValidForm(true);
       const payload = {
-        updatedBy,
+        updatedByType: updatedBy,
+        updatedBy: getCachedUser().username?.toLowerCase(),
         invoiceId,
         clientId: selectedEvent?.clientId,
         appointmentId: selectedEvent?.eventInstanceId,

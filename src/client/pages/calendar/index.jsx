@@ -39,7 +39,7 @@ import filterIcon from "@assets/images/svg/filter-icon.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
@@ -60,7 +60,7 @@ const CalenderView = ({
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const navigate = useNavigate();
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
   const navigations = useSelector((state) => state.navigationMenus);
@@ -319,9 +319,13 @@ const CalenderView = ({
 
   const handleCancelAppointment = (resource, cancelled) => {
     const filteredCancelEvent = cancelledEvents?.filter((item) => item.employeeId === resource.employeeId);
-    setCancelEventDialogData(filteredCancelEvent);
-    setShowCancelEventPopup(true);
-    setPractitionerSelected(resource);
+    if (filteredCancelEvent.length === 1) {
+      navigate("/appointment-details", { state: { selectedEvent: filteredCancelEvent[0] } });
+    } else {
+      setCancelEventDialogData(filteredCancelEvent);
+      setShowCancelEventPopup(true);
+      setPractitionerSelected(resource);
+    }
   };
 
   const resourceTitleAccessor = (resource) => {
