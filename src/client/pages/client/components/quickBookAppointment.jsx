@@ -15,7 +15,7 @@ import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS, STATUS_CHECKS } from "@config/app-config";
 import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import { first as _first, get, isEmpty } from "lodash";
+import { first as _first, get, isEmpty, uniq as _uniq } from "lodash";
 import {
   getAddonNames,
   getCustomerName,
@@ -24,9 +24,9 @@ import {
   getServicesNames,
   hasPractitionerData
 } from "@utils/appointmentTabs";
-import { decryptBase64ToJSONArray } from "@utils/common";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { closeSnackBar } from "@redux/slices/global";
+import { isServiceSelected } from "../../../utils/appointmentTabs";
 
 const QuickBookAppointment = ({
   isOpen,
@@ -52,7 +52,7 @@ const QuickBookAppointment = ({
   const [customers, setCustomers] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [hookFormName, setHookFormName] = useState("");
-  const [externalId, setExternalId] = useState(null);
+  const [externalId, setExternalId] = useState(detailsData?.externalId);
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
   /* -----location tab utils----- */
@@ -69,7 +69,6 @@ const QuickBookAppointment = ({
   const [selectedGender, setSelectedGender] = useState({});
   const [anyPractitioner, setAnyPractitioner] = useState([]);
   const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
-
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -152,8 +151,9 @@ const QuickBookAppointment = ({
     }
   };
   const handleRemoveService = (service) => {
-    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
+    if (serviceSelection?.length && isServiceSelected(serviceSelection, service)) {
       if (serviceSelection?.length === 1) {
+        setServiceSelection([]);
         setServiceSelectionGrouped([]);
         setAllTabsPayload([]);
       }
@@ -165,7 +165,7 @@ const QuickBookAppointment = ({
           if (item.services?.length) {
             let modifiedServices = [];
             item.services.forEach((eachService) => {
-              if (eachService.id !== service.id) {
+              if (service.isPackage ? eachService.eventCode !== service.eventCode : eachService.id !== service.id) {
                 const practitionerService = checkPractitionerData(allTabsPayload, eachService.id)
                   ? checkPractitionerData(allTabsPayload, eachService.id)
                   : eachService;
@@ -247,6 +247,7 @@ const QuickBookAppointment = ({
           setSelectedStates={setSelectedStates}
           setPreferredLocationName={setPreferredLocationName}
           setHookFormName={setHookFormName}
+          isQuickBook={true}
         />
       )
     },
@@ -423,8 +424,8 @@ const QuickBookAppointment = ({
       isSkipServices.current = false;
       return;
     }
-    if (serviceSelection?.length || servicePackageSelection?.length) {
-      const allServices = serviceSelection.concat(servicePackageSelection);
+    if (serviceSelection?.length) {
+      const allServices = serviceSelection;
       const grouped_data = _.groupBy(allServices, APPOINTMENT_CONSTANSTS.SERVICEGROUP_NAME);
       const modifiedData = [];
       if (grouped_data) {
@@ -440,7 +441,7 @@ const QuickBookAppointment = ({
       }
       setServiceSelectionGrouped(modifiedData);
     }
-  }, [serviceSelection, servicePackageSelection]);
+  }, [serviceSelection]);
 
   useEffect(() => {
     if (currentStep > 0) {

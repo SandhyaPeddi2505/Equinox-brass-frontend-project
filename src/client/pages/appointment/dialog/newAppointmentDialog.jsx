@@ -31,6 +31,7 @@ import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import get from "lodash.get";
 import { locales } from "@translations";
 import { useForm } from "react-hook-form";
+import { isServiceSelected } from "../../../utils/appointmentTabs";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -178,8 +179,9 @@ const NewAppointmentDialog = ({
     }
   };
   const handleRemoveService = (service) => {
-    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
+    if (serviceSelection?.length && isServiceSelected(serviceSelection, service)) {
       if (serviceSelection?.length === 1) {
+        setServiceSelection([]);
         setServiceSelectionGrouped([]);
         setAllTabsPayload([]);
       }
@@ -191,7 +193,7 @@ const NewAppointmentDialog = ({
           if (item.services?.length) {
             let modifiedServices = [];
             item.services.forEach((eachService) => {
-              if (eachService.id !== service.id) {
+              if (service.isPackage ? eachService.eventCode !== service.eventCode : eachService.id !== service.id) {
                 const practitionerService = checkPractitionerData(allTabsPayload, eachService.id)
                   ? checkPractitionerData(allTabsPayload, eachService.id)
                   : eachService;
@@ -504,8 +506,8 @@ const NewAppointmentDialog = ({
       isSkipServices.current = false;
       return;
     }
-    if (serviceSelection?.length || servicePackageSelection?.length) {
-      const allServices = serviceSelection.concat(servicePackageSelection);
+    if (serviceSelection?.length) {
+      const allServices = serviceSelection;
       const grouped_data = _.groupBy(allServices, APPOINTMENT_CONSTANSTS.SERVICEGROUP_NAME);
       const modifiedData = [];
       if (grouped_data) {
@@ -521,7 +523,7 @@ const NewAppointmentDialog = ({
       }
       setServiceSelectionGrouped(modifiedData);
     }
-  }, [serviceSelection, servicePackageSelection]);
+  }, [serviceSelection]);
   return (
     <>
       {isShowBookingSummary ? (
