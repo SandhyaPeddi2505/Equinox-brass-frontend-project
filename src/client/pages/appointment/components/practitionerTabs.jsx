@@ -106,7 +106,9 @@ function PractitionerGroupTabs({
       serviceSelectionGrouped.forEach((element) => {
         if (element?.services?.length) {
           element?.services.forEach((eachService) => {
-            if (!eachService?.practitioner) {
+            const practitioner =
+              practitionerData?.length > 0 && practitionerData.find((practitioner) => practitioner.id === trainerId);
+            if (!eachService?.practitioner && practitioner) {
               updatePractitionerId(eachService?.id, false, trainerId);
             }
           });
