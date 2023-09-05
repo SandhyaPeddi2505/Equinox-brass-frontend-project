@@ -425,7 +425,8 @@ const AppointmentStyles = () => {
     textAlign: "center",
     cursor: "pointer",
     color: "#84858F",
-    display: "flex"
+    display: "flex",
+    justifyContent: "center"
   };
   const notesSummaryPaper = {
     backgroundColor: (theme) => theme.palette.primary.contrastText,

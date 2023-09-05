@@ -895,7 +895,6 @@ const CalenderView = ({
             isAppointmentCheckedIn={isAppointmentCheckedIn}
             currentUserId={loggedinUserId}
             fetchEvents={fetchEventsList}
-            locationId={selectedSPALocation?.locationId}
           />
         </Popover>
         {/* For Showing ADD Event and Other */}
