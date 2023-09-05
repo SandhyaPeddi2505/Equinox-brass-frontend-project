@@ -190,15 +190,16 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
   let total = 0;
   if (services.length) {
     services.forEach((item) => {
-      if (services.length && validServices.find((e) => e.id === item.id)) {
+      const validServiceData = validServices.find((e) => e.id === item.id);
+      if (services.length && validServiceData) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
-        const addons = validServices.find((e) => e.id === item.id)?.addOns;
+        const addons = validServiceData?.addOns;
         if (recurringService) {
           //recurring service price
           total += recurringService.recurringCharges;
           //recurring addons price
           total += Number(recurringService.addOnRecurringTotalAmount);
-        } else {
+        } else if (!validServiceData?.isPackage) {
           if (addons?.length) {
             // All addons price
             total += addons?.reduce((acc, eachAddon) => acc + eachAddon.rate, 0);
@@ -215,13 +216,14 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
   let totalTax = 0;
   if (services.length) {
     services.forEach((item) => {
-      if (services.length && validServices.find((e) => e.id === item.id)) {
+      const validServiceData = validServices.find((e) => e.id === item.id);
+      if (services.length && validServiceData) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
-        const addons = validServices.find((e) => e.id === item.id)?.addOns;
+        const addons = validServiceData?.addOns;
         if (recurringService) {
           //recurring service tax
           totalTax += Number(recurringService.recurringTax || 0);
-        } else {
+        } else if (!validServiceData?.isPackage) {
           // All addons tax
           if (addons?.length) {
             totalTax += addons.reduce((acc, eachAddon) => {

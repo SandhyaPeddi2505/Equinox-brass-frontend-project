@@ -41,6 +41,7 @@ import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { useNavigate } from "react-router-dom";
+import Backdrop from "@components/loader";
 
 export default function AppointmentPopover({
   selectedEvent,
@@ -209,9 +210,11 @@ export default function AppointmentPopover({
   };
 
   const rescheduleEvent = (payload) => {
+    setIsLoading(true);
     dispatch(updateAppointment(payload))
       .unwrap()
       .then(() => {
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -219,9 +222,10 @@ export default function AppointmentPopover({
             type: "success"
           })
         );
-        isAppointmentUpdated();
+        isAppointmentUpdated(payload?.payload?.event?.startDate);
       })
       .catch((err) => {
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -298,22 +302,13 @@ export default function AppointmentPopover({
         sx={{
           position: "relative",
           boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
+
           borderRadius: "10px",
           padding: "9px 15px 15px 27px",
-          backgroundColor: "white",
-          "&::before": {
-            backgroundColor: "white",
-            content: '""',
-            display: "block",
-            position: "absolute",
-            width: 12,
-            height: 12,
-            top: "50%",
-            transform: "translate(-50%, -50%) rotate(45deg)",
-            left: "calc(1% - 6px)"
-          }
+          backgroundColor: "white"
         }}
       >
+        <Backdrop open={isLoading} />
         <Box sx={CalendarStyles().popOverContent}>
           <Box sx={CalendarStyles().popOverHeader}>
             <Box sx={CalendarStyles().popOverInitials}>

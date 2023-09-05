@@ -20,7 +20,7 @@ import Backdrop from "@components/loader";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import QuickBookAppointment from "./quickBookAppointment";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-
+import { isEmpty } from "lodash";
 import { client as CLIENTPATH } from "@routes/routePaths";
 import { renderMemberStatus } from "@utils/calender";
 
@@ -121,7 +121,7 @@ const Client = (props) => {
               successData={successData}
             />
           )}
-          {isOpenAppointmentDialog && (
+          {isOpenAppointmentDialog && !isEmpty(detailsData) && (
             <QuickBookAppointment
               clientDetails={detailsData}
               isOpen={isOpenAppointmentDialog}

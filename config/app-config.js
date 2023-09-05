@@ -618,5 +618,9 @@ module.exports = {
     male: "Male",
     female: "Female",
     non_binary: "Non Binary"
+  },
+  CALENDER_VIEWS: {
+    DAY: "day",
+    WEEK: "week"
   }
 };
