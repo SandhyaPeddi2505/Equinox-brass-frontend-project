@@ -111,7 +111,7 @@ const RecurringAppointment = ({
   const dispatch = useDispatch();
   const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheked);
   const sixMonthsDates = (date) => moment(date).add(6, "months").toDate();
-  const selectedServices = checkPractitionerData(allTabsPayload,selectedServiceId);
+  const selectedServices = checkPractitionerData(allTabsPayload, selectedServiceId);
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
   const checkFieldsEmpty = () => {
@@ -312,7 +312,6 @@ const RecurringAppointment = ({
     };
     const modifiedStartDate = getMomentDate(getRecurringTypeData(recurringData).startDate);
     checkPayloadVaried(recurringData);
-    setStartDate(modifiedStartDate);
     handleStartDateChange(modifiedStartDate, true);
   };
 
@@ -870,12 +869,12 @@ const RecurringAppointment = ({
     }
     setStartDate(date);
     const momentDate = moment(date);
-    const momentEndDate = momentDate.add(1, "days").toDate();
+    const momentEndDate = getMomentDate(momentDate.add(1, "days"));
     setEndDate(momentEndDate);
     if (!isUpdateNotNeeded) {
       const newValues = {
         start: moment(date).format(`${DATE_CONFIG.YEAR_FORMAT}`),
-        end: momentEndDate.format(`${DATE_CONFIG.YEAR_FORMAT}`)
+        end: moment(momentEndDate).format(`${DATE_CONFIG.YEAR_FORMAT}`)
       };
       if (repeatInterval === constants.MONTH) {
         selectRecurringCriteriaByStartDate(date, radioValue, newValues);
