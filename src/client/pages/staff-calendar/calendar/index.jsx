@@ -9,15 +9,9 @@ import CustomPickersDay, {
 } from "./components/customPickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
-import { getTimeZoneAbbreviation } from "@utils/date";
+import { getTimeZoneAbbreviation, getMomentDate } from "@utils/date";
 import { getEventServicesFormatted, getTimeDurationFormatted, getServiceByEventInstanceId } from "@utils/calender";
-import {
-  getFullName,
-  getInitials,
-  getOtherAppointment,
-  getOtherAppointmentName,
-  getTrainerPrefColors
-} from "@utils/appointment";
+import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { isEmpty, find as _find } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -26,7 +20,7 @@ import AppointmentPopover from "./components/appointmentPopover";
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "@components/CommonStyleConstants";
-import { DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG, CALENDER_VIEWS } from "@config/app-config";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { PickersDay } from "@mui/x-date-pickers/PickersDay";
@@ -36,7 +30,6 @@ import calendarIconBlue from "@assets/images/svg/calendar-blue-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
-import { getCachedUser } from "@config/msal-auth";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import filterIcon from "@assets/images/svg/filter-icon.svg";
@@ -49,8 +42,6 @@ import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import { useLocation } from "react-router-dom";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { getMomentDate } from "../../../utils/date";
-import { CALENDER_VIEWS } from "../../../../../config/app-config";
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
