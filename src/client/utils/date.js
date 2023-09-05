@@ -163,3 +163,6 @@ export function getTimeZoneAbbreviation(timeZoneName) {
 export const convertDateToAMPM = (date) => {
   return moment(date, ["HH:mm"]).format("h:mm A");
 };
+export const getMomentDate = (date) => {
+  return moment(date, DATE_CONFIG.DATETIME_FORMAT).toDate();
+};

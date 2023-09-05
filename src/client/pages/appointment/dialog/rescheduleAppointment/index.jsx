@@ -14,12 +14,11 @@ import Practitioner from "./practitioner";
 import ReccuringComponent from "./recurring";
 import RescheduleStyles from "./RescheduleStyles";
 import SelectDateTime from "./dateTime";
-import { convertDateToUTC } from "@utils/date";
+import { convertDateToUTC, getMomentDate } from "@utils/date";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import { encryptData } from "@utils/common";
 import { findClosestTimeSlot } from "@utils/countDownTimer";
 import { locales } from "@translations";
-import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import stepperStyle from "@components/CommonStyleConstants";
 import { useForm } from "react-hook-form";
@@ -82,7 +81,7 @@ const RescheduleAppointment = ({
       setValue("addons", customerDetails?.serviceDetail?.addons);
       setValue("locationId", appointmentDetails?.locationId);
       setValue("initialPractitioner", practitionerDetails);
-      setValue("appointmentDate", moment(appointmentDetails?.appointmentDate, DATE_CONFIG.DATETIME_FORMAT).toDate());
+      setValue("appointmentDate", getMomentDate(appointmentDetails?.appointmentDate));
       setSelectedPractitioner(practitionerDetails?.id);
       if (appointmentDetails.recurringType && isRecurringReschedule) {
         setReccuringData({
