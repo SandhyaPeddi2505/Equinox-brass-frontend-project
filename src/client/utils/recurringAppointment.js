@@ -311,12 +311,15 @@ export function getDateForOccurrenceOfDayInMonth(occurrence, weekDayNumber, inpu
 
   return targetDate;
 }
-export function getWeekOccurrence(date, weekOrder) {
+export function getWeekOccurrence(date, weekOrder, weekDayNumber) {
+  const dayOfWeek = weekDayNumber === 7 ? 0 : weekDayNumber;
   const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
   const daysIntoMonth = Math.floor((date - firstDayOfMonth) / (24 * 60 * 60 * 1000)) + 1;
   const weekOccurrence = Math.ceil(daysIntoMonth / 7);
   if (weekOrder === 5 && weekOccurrence === 4) {
-    return weekOrder;
+    return weekDayNumber && !isOccurrencePossibleInDate(weekOrder, dayOfWeek, getMomentDate(date))
+      ? weekOrder
+      : weekOccurrence;
   }
   return weekOccurrence;
 }

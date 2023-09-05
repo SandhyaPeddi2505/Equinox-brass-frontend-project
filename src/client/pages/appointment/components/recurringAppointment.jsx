@@ -207,9 +207,8 @@ const RecurringAppointment = ({
         ...savedPayload,
         ...keyValuePair
       };
-      const modifiedStartDate = convertDateToUTC(getRecurringTypeData(data).startDate, true);
-      const nextDate = new Date(modifiedStartDate);
-      nextDate?.setDate(nextDate?.getDate() + 1);
+      const modifiedStartDate = getMomentDate(getRecurringTypeData(data).startDate);
+      const nextDate = moment(modifiedStartDate).add(1, "days");
       const newRecurringData = {
         ...dataWithoutType(data, "recurring_err_message"),
         start: moment(modifiedStartDate).format(`${DATE_CONFIG.YEAR_FORMAT}`)
@@ -641,16 +640,21 @@ const RecurringAppointment = ({
         }
       };
     } else if (recurringType === constants.ONTHE) {
-      const dateName = getDayNameFromDate(startDate);
+      const dateName = getDayNameFromDate(getMomentDate(startDate));
       const index = daysCheckBoxes.findIndex((e) => e.name.toLowerCase() === dateName.toLowerCase());
       SetDayChange(daysCheckBoxes[index]?.id);
-      SetWeekChange(getWeekOccurrence(getMomentDate(startDate), weekChange));
+      const weekChangeValue = getWeekOccurrence(
+        new Date(getMomentDate(startDate)),
+        weekChange,
+        daysCheckBoxes[index]?.id
+      );
+      SetWeekChange(weekChangeValue);
       data.recurring_type = constants.MONTH;
       data.recurring_type_name = RECURRING_TYPES_V2.DAY_OF_MONTH;
       data.recurring_type_selections = {
         month: {
           day_of_month: {
-            week: weekChange,
+            week: weekChangeValue,
             day: daysCheckBoxes[index]?.id
           }
         }
@@ -865,13 +869,13 @@ const RecurringAppointment = ({
       }
     }
     setStartDate(date);
-    let momentEndDate = moment(date);
-    momentEndDate = moment(momentEndDate.add(1, "days")).toDate();
+    const momentDate = moment(date);
+    const momentEndDate = momentDate.add(1, "days").toDate();
     setEndDate(momentEndDate);
     if (!isUpdateNotNeeded) {
       const newValues = {
         start: moment(date).format(`${DATE_CONFIG.YEAR_FORMAT}`),
-        end: moment(momentEndDate).format(`${DATE_CONFIG.YEAR_FORMAT}`)
+        end: momentEndDate.format(`${DATE_CONFIG.YEAR_FORMAT}`)
       };
       if (repeatInterval === constants.MONTH) {
         selectRecurringCriteriaByStartDate(date, radioValue, newValues);
