@@ -49,6 +49,8 @@ import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import { useLocation } from "react-router-dom";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { getMomentDate } from "../../../utils/date";
+import { CALENDER_VIEWS } from "../../../../../config/app-config";
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -81,12 +83,12 @@ const CalenderView = ({
   const staffCalendarView = location?.state?.calendarView;
   const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
   const dispatch = useDispatch();
-  const [isReschuduled, setIsReschuduled] = useState(false);
+  const [isRescheduled, setIsRescheduled] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showMyCalendar, setShowMyCalendar] = useState(true);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
-  const [calendarView, setView] = useState(staffCalendarView || "day");
+  const [calendarView, setView] = useState(staffCalendarView || CALENDER_VIEWS.DAY);
   const [scrollToLeft, setScrollToLeft] = useState(0);
   const [scrollWidth, setScrollWidth] = useState();
   const [cancelledEvents, setCancelledEvents] = useState([]);
@@ -107,21 +109,29 @@ const CalenderView = ({
     }
   }, [staffCalenderState]);
   useEffect(() => {
-    if (isReschuduled) {
-      fetchDayEvents();
-      setIsReschuduled(false);
+    if (isRescheduled) {
+      if (calendarView === CALENDER_VIEWS.WEEK) {
+        const momentWeekStartDate = moment(isRescheduled).startOf("week").format();
+        setWeekStart(momentWeekStartDate);
+        fetchWeekEvents(momentWeekStartDate);
+      } else {
+        fetchDayEvents(isRescheduled);
+      }
+      setIsRescheduled(false);
     }
-  }, [isReschuduled]);
+  }, [isRescheduled]);
+
   useEffect(() => {
-    if (staffCalendarView === "week") {
+    if (staffCalendarView === CALENDER_VIEWS.WEEK) {
       fetchWeekEvents();
     } else {
       fetchDayEvents();
     }
   }, []);
 
-  const isAppointmentUpdated = () => {
-    setIsReschuduled(true);
+  const isAppointmentUpdated = (date) => {
+    setIsRescheduled(date);
+    setDefaultDate(date);
     handleClose();
   };
 
@@ -547,7 +557,7 @@ const CalenderView = ({
   const handleClose = () => {
     setIsPopOver(null);
     if (isCheckInUpdated) {
-      if (calendarView === "week") {
+      if (calendarView === CALENDER_VIEWS.WEEK) {
         fetchWeekEvents();
       } else {
         fetchDayEvents();
@@ -556,7 +566,7 @@ const CalenderView = ({
     setIsCheckInUpdated(null);
   };
   const handleBeforeDay = () => {
-    const lastDate = new Date(moment(defaultDate).add(-1, "days"));
+    const lastDate = getMomentDate(moment(defaultDate).add(-1, "days"));
     setDefaultDate(lastDate);
     if (filterApplied) {
       const data = filters;
@@ -568,7 +578,7 @@ const CalenderView = ({
   };
 
   const handleNextDay = () => {
-    const nextDate = new Date(moment(defaultDate).add(1, "days"));
+    const nextDate = getMomentDate(moment(defaultDate).add(1, "days"));
     setDefaultDate(nextDate);
     if (filterApplied) {
       const data = filters;
@@ -580,8 +590,8 @@ const CalenderView = ({
   };
 
   const showOnlyMyCalendar = () => {
-    if (calendarView === "week") {
-      setView("day");
+    if (calendarView === CALENDER_VIEWS.WEEK) {
+      setView(CALENDER_VIEWS.DAY);
       fetchDayEvents();
     }
     setShowMyCalendar(!showMyCalendar);
@@ -620,12 +630,11 @@ const CalenderView = ({
   };
 
   const handleBeforeWeek = () => {
-    const prevWeek = new Date(moment(weekStartDate).add(-7, "days"));
-    setWeekStart(prevWeek);
+    const prevWeek = getMomentDate(moment(weekStartDate).add(-7, "days"));
     fetchWeekEvents(prevWeek);
   };
   const handleNextWeek = () => {
-    const nextWeek = new Date(moment(weekStartDate).add(7, "days"));
+    const nextWeek = getMomentDate(moment(weekStartDate).add(7, "days"));
     setWeekStart(nextWeek);
     fetchWeekEvents(nextWeek);
   };
@@ -643,16 +652,16 @@ const CalenderView = ({
   const openDatePicker = Boolean(dateAnchorEl);
   const idCalendar = openDatePicker ? "simple-popover-date" : undefined;
   const setValue = (val) => {
-    const date = new Date(val);
+    const date = getMomentDate(val);
     setDefaultDate(date);
     setWeekStart(moment(date).startOf("week").format());
     if (filterApplied) {
-      if (calendarView === "week") setView("day");
+      if (calendarView === CALENDER_VIEWS.WEEK) setView(CALENDER_VIEWS.DAY);
       const data = filters;
       data.date = moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT);
       setFilters(data);
       fetchFilteredEvents(data);
-    } else if (calendarView === "week") {
+    } else if (calendarView === CALENDER_VIEWS.WEEK) {
       fetchWeekEvents(moment(date).startOf("week").format());
     } else {
       fetchDayEvents(date);
@@ -822,7 +831,7 @@ const CalenderView = ({
         setFilterApplied(true);
         setIsLoading(false);
         if (showMyCalendar) setShowMyCalendar(false);
-        if (calendarView === "week") setView("day");
+        if (calendarView === CALENDER_VIEWS.WEEK) setView(CALENDER_VIEWS.DAY);
       })
       .catch((err) => {
         setOpenFilter(false);
@@ -839,7 +848,7 @@ const CalenderView = ({
         setOpenFilter={setOpenFilter}
         setFilterApplied={setFilterApplied}
         filters={filters}
-        fetchEventsList={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
+        fetchEventsList={calendarView === CALENDER_VIEWS.WEEK ? fetchWeekEvents : fetchDayEvents}
         setFilters={setFilters}
       />
       <ClientCancelAppointment
@@ -859,21 +868,21 @@ const CalenderView = ({
           <img
             src={leftArrowPurple}
             onClick={() => {
-              calendarView === "day" && handleBeforeDay();
-              calendarView === "week" && handleBeforeWeek();
+              calendarView === CALENDER_VIEWS.DAY && handleBeforeDay();
+              calendarView === CALENDER_VIEWS.WEEK && handleBeforeWeek();
             }}
             style={CalendarStyles().leftArrowImg}
           />
           <Box onClick={(e) => handleClick(e)}>
-            {showMyCalendar && calendarView === "week"
+            {showMyCalendar && calendarView === CALENDER_VIEWS.WEEK
               ? HeaderDateWeekView(weekStartDate, endOfWeek)
               : HeaderDateDayView(defaultDate)}
           </Box>
           <img
             src={rightArrowPurple}
             onClick={() => {
-              calendarView === "day" && handleNextDay();
-              calendarView === "week" && handleNextWeek();
+              calendarView === CALENDER_VIEWS.DAY && handleNextDay();
+              calendarView === CALENDER_VIEWS.WEEK && handleNextWeek();
             }}
             style={CalendarStyles().RightArrowImg}
           />
@@ -893,7 +902,7 @@ const CalenderView = ({
           }}
           sx={CalendarStyles().datePickerPopoverBox}
         >
-          {calendarView === "day" && (
+          {calendarView === CALENDER_VIEWS.DAY && (
             <DateCalendar
               value={dayjs(defaultDate)}
               onChange={(newValue) => setValue(newValue)}
@@ -912,7 +921,7 @@ const CalenderView = ({
               }}
             />
           )}
-          {calendarView === "week" && (
+          {calendarView === CALENDER_VIEWS.WEEK && (
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DateCalendar
                 sx={{
@@ -1019,7 +1028,7 @@ const CalenderView = ({
           >
             <MenuItem
               disableRipple
-              value={"day"}
+              value={CALENDER_VIEWS.DAY}
               sx={{
                 color: "#232429",
                 fontSize: "12px",
@@ -1072,7 +1081,7 @@ const CalenderView = ({
 
       <Box sx={CalendarStyles().calendarContainer}>
         {!showMyCalendar && (
-          <div className={calendarView === "day" ? "staffDayView" : "staffWeekView"}>
+          <div className={calendarView === CALENDER_VIEWS.DAY ? "staffDayView" : "staffWeekView"}>
             <Box>
               {scrollToLeft > 0 && (
                 <Button
@@ -1127,10 +1136,10 @@ const CalenderView = ({
           </div>
         )}
         {showMyCalendar && (
-          <div className={calendarView === "day" ? "staffDayView" : "staffWeekView"}>
+          <div className={calendarView === CALENDER_VIEWS.DAY ? "staffDayView" : "staffWeekView"}>
             <DragAndDropCalendar
-              defaultDate={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
-              date={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
+              defaultDate={calendarView === CALENDER_VIEWS.DAY ? defaultDate : getMomentDate(weekStartDate)}
+              date={calendarView === CALENDER_VIEWS.DAY ? defaultDate : getMomentDate(weekStartDate)}
               defaultView={Views.DAY}
               view={calendarView}
               onEventDrop={moveEvent}
@@ -1193,7 +1202,7 @@ const CalenderView = ({
             selectedEvent={selectedEvent}
             onClose={handleClose}
             isAppointmentCheckedIn={isAppointmentCheckedIn}
-            fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
+            fetchEvents={calendarView === CALENDER_VIEWS.WEEK ? fetchWeekEvents : fetchDayEvents}
             currentUserId={loggedinUserId}
             showMyCalendar={showMyCalendar}
             calendarView={calendarView}
@@ -1219,7 +1228,7 @@ const CalenderView = ({
             onClose={handleCloseShowAddEvent}
             trainerId={navigations?.data?.practitionerId}
             handleCloseShowAddEvent={handleCloseShowAddEvent}
-            fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
+            fetchEvents={calendarView === CALENDER_VIEWS.WEEK ? fetchWeekEvents : fetchDayEvents}
             selectedLocation={selectedLocation?.locationId}
             isAppointmentOpen={isAppointmentOpen}
             setAppointmentOpen={setAppointmentOpen}
