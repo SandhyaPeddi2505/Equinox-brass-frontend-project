@@ -60,6 +60,9 @@ function BookingSummaryRightPanel({
     { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
     _get(CUSTOM_GRATUITY, `[1]`)
   ];
+  const servicePackages = serviceSelection?.length && serviceSelection.filter((e) => e.isPackage)?.length;
+  const regularServices = serviceSelection?.length && serviceSelection.filter((e) => !e.isPackage)?.length;
+
   const handleCustomGratuityChange = (event) => {
     const inputValue = event.target.value;
     // Validate the input using a regular expression
@@ -119,7 +122,15 @@ function BookingSummaryRightPanel({
                             <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                               <Typography sx={AppointmentStyles().descriptionTitle}>
                                 {getFullServiceName(item)}
-                                {item.isPackage && <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />}
+                                {item.isPackage && (
+                                  <>
+                                    {" "}
+                                    <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
+                                    <span style={{ marginLeft: "8px", fontSize: "12px" }}>
+                                      {`(+${item.quantity})`}{" "}
+                                    </span>
+                                  </>
+                                )}
                               </Typography>
                             </Grid>
 
@@ -193,6 +204,18 @@ function BookingSummaryRightPanel({
                 })
               : ""}
           </Box>
+          {servicePackages > 0 && (
+            <Typography sx={{ fontSize: "12px", paddingTop: "5px" }}>
+              {servicePackages}{" "}
+              {servicePackages > 1
+                ? `${locales[language].SERVICES} ${locales[language].ARE} `
+                : `${locales[language].SERVICE} ${locales[language].IS} `}{" "}
+              {locales[language].SERVICE_PACKAGE_NOTE_1}{" "}
+              {regularServices > 0
+                ? `${regularServices} ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`
+                : ""}
+            </Typography>
+          )}
           {!isUpdateAppointment && (
             <Box sx={AppointmentStyles().addMoreLink}>
               <Button onClick={() => handleServiceAddMore()} sx={AppointmentStyles().addMoreLinkText}>
