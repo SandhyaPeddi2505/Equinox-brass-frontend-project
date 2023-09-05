@@ -179,7 +179,8 @@ module.exports = {
     TIME_24_HRS: "HH:mm",
     HOUR_MINUTE: "HH:mm",
     HOUR_MINUTE_SECOND: "HH:mm:ss",
-    ADD_MINUTES: "minutes"
+    ADD_MINUTES: "minutes",
+    DATETIME_FORMAT: "YYYY-MM-DD HH:mm:ss.S"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -506,7 +507,8 @@ module.exports = {
     ManageLocations: 8,
     ManageBookings: 9,
     ViewSOAPnotes: 10,
-    ManageSKULocations: 17
+    ManageSKULocations: 17,
+    ManageLateCancellation: 18
   },
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",

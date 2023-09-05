@@ -1,6 +1,6 @@
 import "../index.scss";
 
-import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH, STATUS_CHECKS } from "@config/app-config";
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, STATUS_CHECKS, USER_APPROACH } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
 import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
@@ -39,7 +39,8 @@ const NewAppointmentDialog = ({
   defaultServiceGroup,
   handleAppointmentSuccess,
   setSuccessData,
-  trainerId
+  trainerId,
+  date
 }) => {
   const formRef = useRef();
   const dispatch = useDispatch();
@@ -84,7 +85,7 @@ const NewAppointmentDialog = ({
   });
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [selectedDate, setSelectedDate] = useState(date || new Date());
 
   const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
   const [practitionerDetails, setPractitionerDetails] = useState([]);
@@ -250,7 +251,10 @@ const NewAppointmentDialog = ({
     {
       stepCount: 0,
       caption: locales[language].SEARCH_CUSTOMER_HEADER,
-      subCaption: getCustomerName(selectedCustomer) || hookFormName || locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption:
+        (selectUserApproach &&
+          (selectUserApproach === USER_APPROACH.EXISTING ? getCustomerName(selectedCustomer) : hookFormName)) ||
+        locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <NewAppointment
           getValues={getValues}

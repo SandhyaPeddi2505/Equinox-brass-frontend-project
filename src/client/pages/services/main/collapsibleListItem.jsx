@@ -33,7 +33,13 @@ export const GetChildren = (props) => {
   };
   return (
     <>
-      <ListItemButton selected={isSelected} sx={ServiceStyles().listItemButtonCollapse} onClick={handleClick}>
+      <ListItemButton
+        disableRipple
+        disableElevation
+        selected={isSelected}
+        sx={ServiceStyles().listItemButtonCollapseSubGroup}
+        onClick={handleClick}
+      >
         {service}
         {isOpen ? <ExpandLess /> : <ExpandMore />}
       </ListItemButton>
@@ -95,6 +101,7 @@ const collapsibleListItem = (props) => {
               {ss.services.length === 0 && (
                 <ListItemButton
                   disableRipple
+                  disableElevation
                   selected={selectedService?.serviceId === ss.serviceId}
                   onClick={() => {
                     setSelectedService(ss);

@@ -92,7 +92,7 @@ export const convertTime12to24 = (time12h) => {
   let tempTime = time12h;
   if (!timeRegex.test(time12h)) {
     tempTime = moment(time12h).format(DATE_CONFIG.TIME_FORMAT_AM_PM);
-  } 
+  }
 
   const [time, modifier] = tempTime.split(" ");
   let [hours, minutes] = time.split(":");
@@ -304,7 +304,7 @@ export const getCapitalizedText = (text) => {
   return text?.replace(text[0], text[0].toUpperCase());
 };
 export const getPriceFormat = (price) => {
-  if (price) {
+  if (price && Number(price) > 0) {
     return Number(price).toFixed(2);
   }
   return 0;
@@ -466,4 +466,10 @@ export const getAnyGenderPractitioners = (language) => {
     anyMalePractitioner,
     anyNonBinaryPractitioner
   };
+};
+export const isLessThan24Hours = (dateString) => {
+  const currentDate = new Date();
+  const difference = currentDate.getTime() - new Date(dateString).getTime();
+  const hoursInMilliSeconds = 1000 * 60 * 60 * 24; // milliseconds * seconds * minutes
+  return Math.abs(difference) < hoursInMilliSeconds;
 };

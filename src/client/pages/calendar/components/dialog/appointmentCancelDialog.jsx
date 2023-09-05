@@ -59,7 +59,7 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
     }
   };
   const isLessThan24 = isLessThan24Hours(targetDate);
-
+  const isRecurringAppointment = appointmentDetails?.recurringType;
   const onSubmit = (data) => {
     const isRecurring = data.appointment === "recurring";
 
@@ -161,7 +161,7 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                 )}
                 <form onSubmit={handleSubmit(onSubmit)}>
                   {/* Check for whether an appointment is recurred or not */}
-                  {_first(customerData?.serviceDetail?.practitioner?.timeSlots)?.isRecurring ? (
+                  {isRecurringAppointment ? (
                     <FormControl fullWidth>
                       <Controller
                         name="appointment"

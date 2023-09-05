@@ -233,7 +233,7 @@ const BookingSummaryDialog = ({
                 notes: "",
                 payment: {
                   paySourceId: clientDetailsData?.cardOnFile?.length
-                    ? clientDetailsData?.cardOnFile?.find((card) => card?.cardNumber === cardSelected)?.cardId
+                    ? clientDetailsData?.cardOnFile?.find((card) => card?.cardNumber === cardSelected)?.paySourceId
                     : null,
                   gratuity: {
                     type: gratuityType?.toLowerCase(),
