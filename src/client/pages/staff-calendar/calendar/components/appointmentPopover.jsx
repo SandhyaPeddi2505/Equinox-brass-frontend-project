@@ -50,8 +50,7 @@ export default function AppointmentPopover({
   fetchEvents,
   currentUserId,
   showMyCalendar,
-  calendarView,
-  locationId
+  calendarView
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [timeSlot, setTimeSlot] = useState(
@@ -104,7 +103,7 @@ export default function AppointmentPopover({
       const addons = _first(selectedService)?.addOn?.map((addon) => addon.id);
       const resourceId = selectedEvent?.resourceId;
       const apiPayload = {
-        locationId,
+        locationId: selectedEvent?.locationId,
         eventTypeId,
         preference: {
           type: PREFERENCES.PRACTITIONER,

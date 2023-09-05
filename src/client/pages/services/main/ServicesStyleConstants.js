@@ -76,6 +76,7 @@ const ServiceStyles = () => {
   const serviceListItemCollapse = {
     display: "unset",
     borderColor,
+
     bgcolor,
     "&::after": {
       content: '""',
@@ -85,12 +86,14 @@ const ServiceStyles = () => {
       bottom: 0,
       height: "1px",
       width: "90%",
+
       borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
       marginLeft: "24px"
     }
   };
   const listItemButton = {
     color: "#737485",
+
     fontSize: "14",
     fontWeight: "600",
     textTransform: "capitalize",
@@ -105,7 +108,8 @@ const ServiceStyles = () => {
     }
   };
   const listItemButtonCollapseSub = {
-    color: "#737485",
+    color: "#1A1B3B",
+
     fontSize: "12",
     borderBottom: "0.35px solid #D0D1D6",
     fontWeight: "500",
@@ -118,18 +122,19 @@ const ServiceStyles = () => {
       backgroundColor: "transparent"
     },
     "&.Mui-selected": {
+      backgroundColor: "transparent !important",
+      fontWeight: "700",
       color: (theme) => theme.palette.header.groupText
     }
   };
   const listItemButtonCollapse = {
     color: "#737485",
+
     fontSize: "14",
     fontWeight: "600",
     textTransform: "capitalize",
     justifyContent: "space-between",
-    padding: "14px 0px",
-    marginLeft: "23px",
-    marginRight: "22px",
+    padding: "14px 26px",
     "&:hover": {
       cursor: "pointer",
       backgroundColor: "transparent"
@@ -138,8 +143,31 @@ const ServiceStyles = () => {
       color: (theme) => theme.palette.header.groupText
     }
   };
+  const listItemButtonCollapseSubGroup = {
+    color: "#1A1B3B",
+    borderBottom: "0.35px solid #D0D1D6",
+    fontSize: "14",
+    fontWeight: "500",
+
+    textTransform: "capitalize",
+    justifyContent: "space-between",
+    marginLeft: "23px",
+    marginRight: "22px",
+    padding: "14px 0px",
+    "&:hover": {
+      cursor: "pointer",
+      backgroundColor: "transparent"
+    },
+    "&.Mui-selected": {
+      borderBottom: "none",
+      fontWeight: "700",
+      backgroundColor: "transparent !important",
+
+      color: (theme) => theme.palette.header.groupText
+    }
+  };
   const listItemButtonChildrenCollapse = {
-    color: "#44455D",
+    color: "#1A1B3B",
 
     fontSize: "12",
     fontWeight: "500",
@@ -268,7 +296,7 @@ const ServiceStyles = () => {
     fontWeight: "700",
     fontSize: "14px",
     color: "#44455D",
-    // paddingLeft: "53px",
+
     paddingTop: "10px"
   };
   const createServiceDivider = { marginTop: "4px", marginBottom: "4px" };
@@ -314,7 +342,8 @@ const ServiceStyles = () => {
     groupServiceChip,
     createServiceClose,
     createServiceIconClose,
-    createServiceSwitchText
+    createServiceSwitchText,
+    listItemButtonCollapseSubGroup
   };
 };
 
