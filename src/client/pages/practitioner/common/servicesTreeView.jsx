@@ -91,7 +91,10 @@ function ServicesTreeView({
       sx={{
         ".MuiTreeItem-root": {
           ".MuiTreeItem-content": {
-            padding: "0px"
+            padding: "0px",
+            ".MuiTreeItem-label": {
+              backgroundColor: "transparent !important"
+            }
           }
         }
       }}
