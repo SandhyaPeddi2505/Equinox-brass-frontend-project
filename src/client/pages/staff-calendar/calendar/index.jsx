@@ -1220,7 +1220,7 @@ const CalenderView = ({
           <ShowAddEventPopover
             event={selectedEmptySlot}
             onClose={handleCloseShowAddEvent}
-            trainerId={navigations?.data?.practitionerId}
+            trainerId={currentUserId}
             handleCloseShowAddEvent={handleCloseShowAddEvent}
             fetchEvents={calendarView === CALENDER_VIEWS.WEEK ? fetchWeekEvents : fetchDayEvents}
             selectedLocation={selectedLocation?.locationId}
@@ -1232,6 +1232,8 @@ const CalenderView = ({
             setSelectedService={setSelectedService}
             successData={successData}
             setSuccessData={setSuccessData}
+            setDate={calendarView === "week" ? setWeekStart : setDefaultDate}
+            isWeekView={calendarView === "week"}
           />
         </Popover>
       </Box>
