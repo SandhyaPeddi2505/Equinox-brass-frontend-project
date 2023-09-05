@@ -184,7 +184,7 @@ const AppointmentStyles = () => {
     bgcolor: (theme) => theme.palette.button.main,
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
-    },
+    }
   };
   const otherAppointmentSubmitButton = {
     bgcolor: (theme) => theme.palette.button.main,
@@ -522,6 +522,19 @@ const AppointmentStyles = () => {
     display: "flex",
     paddingTop: "5px"
   };
+  const servicePackageCollapseHead = {
+    padding: "16px",
+    fontWeight: "600",
+    fontSize: "12px",
+    color: "rgba(44, 46, 72, 0.8)"
+  };
+  const servicePackageCollapseFirst = {
+    padding: "16px",
+    fontWeight: "600",
+    fontSize: "12px",
+    color: "#131517"
+  };
+  const servicePackageCollapseSecond = { padding: "16px", fontWeight: "500", fontSize: "12px", color: "#232429" };
   const linkStyle = {
     textDecoration: "none",
     fontWeight: "600",
@@ -907,6 +920,7 @@ const AppointmentStyles = () => {
     serviceBalanceChip,
     serviceAvailedChip,
     collapseTableBody,
+    servicePackageCollapseSecond,
     tableBody,
     tableHead,
     paperForDateCalender,
@@ -922,6 +936,8 @@ const AppointmentStyles = () => {
     bookingSummaryTitle,
     summaryClose,
     descriptionPaper,
+    servicePackageCollapseHead,
+    servicePackageCollapseFirst,
     descriptionTitle,
     microdermabrasionBox,
     microdermabrasionRate,
