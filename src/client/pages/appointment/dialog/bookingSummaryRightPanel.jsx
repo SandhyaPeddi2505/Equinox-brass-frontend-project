@@ -14,17 +14,17 @@ import {
 } from "@mui/material";
 import { CUSTOM_GRATUITY, GRATUITY, GRATUITY_PERCENTAGES, REGEX } from "@config/app-config";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
+import { find as _find, first as _first, get as _get } from "lodash";
 import { getFullServiceName, getPriceFormat } from "@utils/appointment";
-import { renderRecurringText } from "@utils/recurringAppointment";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import InfoIcon from "@assets/images/svg/info-icon.svg";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import { find as _find, first as _first, get as _get } from "lodash";
 import { getDateTime } from "@utils/date";
 import { locales } from "@translations";
+import { renderRecurringText } from "@utils/recurringAppointment";
 import { useSelector } from "react-redux";
 
 function BookingSummaryRightPanel({
@@ -125,6 +125,7 @@ function BookingSummaryRightPanel({
                     item?.trainerPref
                   ) {
                     const appointmentsCount = getAppointmentCount(item.id) || 0;
+                    const selectedItemCount = (appointmentsCount > item.quantity) ? item.quantity : appointmentsCount;
                     const isShowPricing = item.isPackage ? appointmentsCount > item.quantity : true;
                     return (
                       <>
@@ -141,7 +142,7 @@ function BookingSummaryRightPanel({
                                   <>
                                     {" "}
                                     <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
-                                    <span style={{ marginLeft: "8px", fontSize: "12px" }}>{`(${item.quantity})`} </span>
+                                    <span style={{ marginLeft: "8px", fontSize: "12px" }}>{`(${selectedItemCount}/${item.quantity})`} </span>
                                   </>
                                 )}
                               </Typography>
@@ -218,16 +219,19 @@ function BookingSummaryRightPanel({
               : ""}
           </Box>
           {servicePackages > 0 && (
-            <Typography sx={{ textTransform: "lowercase", fontSize: "12px", paddingTop: "5px" }}>
-              {servicePackages}{" "}
-              {servicePackages > 1
-                ? `${locales[language].SERVICES} ${locales[language].ARE} `
-                : `${locales[language].SERVICE} ${locales[language].IS} `}{" "}
-              {locales[language].SERVICE_PACKAGE_NOTE_1}{" "}
-              {regularServices > 0
-                ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${regularServices} ${locales[language].SERVICE_PACKAGE_NOTE_3}`
-                : ""}
-            </Typography>
+            <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
+              <img src={InfoIcon} />
+              <Typography sx={{ fontSize: "12px", paddingTop: "5px" }}>
+                {servicePackages}{" "}
+                {servicePackages > 1
+                  ? `${locales[language].SERVICES} ${locales[language].ARE} `
+                  : `${locales[language].SERVICE} ${locales[language].IS} `}{" "}
+                {locales[language].SERVICE_PACKAGE_NOTE_1}{" "}{` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`}
+                {/* {regularServices > 0
+                  ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${regularServices} ${locales[language].SERVICE_PACKAGE_NOTE_3}`
+                  : ""} */}
+              </Typography>
+            </Box>
           )}
           {!isUpdateAppointment && (
             <Box sx={AppointmentStyles().addMoreLink}>
@@ -509,7 +513,7 @@ function BookingSummaryRightPanel({
         {recurringDetails?.length ? (
           <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
             <img src={InfoIcon} />
-            <Typography>{locales[language].RECURRING_APPOINTMENT_NOTE}</Typography>
+            <Typography sx={{ fontSize: "12px" }}>{locales[language].RECURRING_APPOINTMENT_NOTE}</Typography>
           </Box>
         ) : (
           ""
