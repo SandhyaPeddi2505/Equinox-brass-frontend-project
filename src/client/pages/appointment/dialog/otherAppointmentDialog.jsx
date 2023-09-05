@@ -1,37 +1,41 @@
 import {
   Box,
   Button,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
   Divider,
-  Paper,
-  Typography,
   FormControl,
   InputLabel,
   MenuItem,
+  Paper,
   Select,
-  CircularProgress
+  Typography
 } from "@mui/material";
-import React, { useState, useEffect, useRef } from "react";
-import AppointmentStyles from "../AppointmentStyleConstants";
-import { getCachedUser } from "@config/msal-auth";
-import CloseIcon from "@mui/icons-material/Close";
-import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
-import ClockIcon from "@assets/images/svg/clock-dark-icon.svg";
-import moment from "moment";
+import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage } from "@config/app-config";
+import React, { useEffect, useRef, useState } from "react";
+import { first as _first, get } from "lodash";
 import {
   addOtherAppointment,
-  getOtherAppointmentOptions,
-  getOtherAppointmentCreate
+  getOtherAppointmentCreate,
+  getOtherAppointmentOptions
 } from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage } from "@config/app-config";
-import { get, first as _first } from "lodash";
+import { locales } from "@translations";
+
+import AppointmentStyles from "../AppointmentStyleConstants";
+import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
+import ClockIcon from "@assets/images/svg/clock-dark-icon.svg";
+import CloseIcon from "@mui/icons-material/Close";
+import { getCachedUser } from "@config/msal-auth";
+import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 
 export default function AddOtherDialog(props) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.userId;
   const currentEmployeeId = navigations?.data?.employeeId;
@@ -61,8 +65,10 @@ export default function AddOtherDialog(props) {
       setStartTime(start);
       setEndTime(time);
     } else {
-      const start = moment(startTime).startOf("day");
-      const end = moment(startTime).endOf("day");
+      const start = moment(startTime).set({ hour: 7, minute: 0, second: 0, millisecond: 0 }).toDate();
+      const end = moment(startTime).set({ hour: 22, minute: 0, second: 0, millisecond: 0 }).toDate();
+      console.log(start)
+      console.log(end)
       setStartTime(start);
       setEndTime(end);
     }
@@ -128,6 +134,13 @@ export default function AddOtherDialog(props) {
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: locales[language].CREATED_SUCCESSFULLY,
+              type: "success"
+            })
+          );
           if (resp) {
             props.handleOtherClose();
             props.fetchEvents();

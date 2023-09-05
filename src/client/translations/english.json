@@ -529,5 +529,6 @@
   "REFRESH": "Refresh",
   "ADD_CARD_SUCCESS_MSG": "Your card has been added successfully.",
   "CANCELLED": "Cancelled",
-  "ADD_ON_DURATIONS":"Add on duration"
+  "ADD_ON_DURATIONS":"Add on duration",
+  "CREATED_SUCCESSFULLY": "Other Appointment created Successfully."
 }

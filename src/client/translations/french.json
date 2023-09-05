@@ -150,7 +150,7 @@
   "STEPPER_SUBMIT_TEXT_USER": "Save Changes",
   "ADDONS": "Ajouts",
   "CLEANUP_TIME_INFO": "Temps-de nettoyage",
-  "DELETE_AVAILABILITY":"Vous souhaitez supprimer la disponibilité pour",
+  "DELETE_AVAILABILITY": "Vous souhaitez supprimer la disponibilité pour",
   "ADDONSERVICE": "Ajouter un service",
   "ADD": "Add",
   "ONS": "Ons",
@@ -499,5 +499,6 @@
   "REFRESH": "Actualiser",
   "ADD_CARD_SUCCESS_MSG": "Votre carte a été ajoutée avec succès.",
   "CANCELLED": "Annulé",
-  "ADD_ON_DURATIONS": "Ajouter de la durée"
+  "ADD_ON_DURATIONS": "Ajouter de la durée",
+  "CREATED_SUCCESSFULLY": "Autre rendez-vous créé avec succès."
 }
