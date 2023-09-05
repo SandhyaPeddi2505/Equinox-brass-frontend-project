@@ -626,6 +626,7 @@ const CalenderView = ({
 
   const handleBeforeWeek = () => {
     const prevWeek = getMomentDate(moment(weekStartDate).add(-7, "days"));
+    setWeekStart(prevWeek);
     fetchWeekEvents(prevWeek);
   };
   const handleNextWeek = () => {
