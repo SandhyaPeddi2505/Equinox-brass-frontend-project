@@ -119,7 +119,7 @@ function ServiceSelection({
           </Typography>
           <>
             {servicePackageSelection.map((servicePackage) => {
-              const isAvailableInServices = isServiceAvailable(servicePackage.eventTypeId);
+              const isAvailableInServices = false;
               return (
                 <ServicePackageChip
                   key={servicePackage.eventTypeId}

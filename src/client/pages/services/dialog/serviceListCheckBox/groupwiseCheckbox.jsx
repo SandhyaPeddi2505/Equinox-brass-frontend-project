@@ -282,7 +282,20 @@ const GroupwiseCheckbox = ({
                       key={serviceId}
                       nodeId={serviceId}
                       label={displayName}
-                      sx={{ "&.treeGroup > .MuiTreeItem-content": { padding: "10px 8px" } }}
+                      sx={{
+                        ".MuiTreeItem-content": {
+                          padding: "10px 8px",
+                          "&:hover": {
+                            backgroundColor: "transparent !important"
+                          }
+                        },
+                        "&.treeGroup > .MuiTreeItem-content": {
+                          padding: "10px 8px",
+                          "&:hover": {
+                            backgroundColor: "transparent !important"
+                          }
+                        }
+                      }}
                     >
                       {addOnsSubGrpServs.map(({ serviceId, serviceName, displayName }) => (
                         <TreeItem
@@ -310,7 +323,20 @@ const GroupwiseCheckbox = ({
                           key={serviceId}
                           nodeId={serviceId}
                           label={displayName}
-                          sx={{ "&.treeSubGroup > .MuiTreeItem-content": { padding: "10px 8px" } }}
+                          sx={{
+                            ".MuiTreeItem-content": {
+                              padding: "10px 8px",
+                              "&:hover": {
+                                backgroundColor: "transparent !important"
+                              }
+                            },
+                            "&.treeSubGroup > .MuiTreeItem-content": {
+                              padding: "10px 8px",
+                              "&:hover": {
+                                backgroundColor: "transparent !important"
+                              }
+                            }
+                          }}
                         >
                           {services.map(({ serviceId, serviceName, displayName }) => (
                             <TreeItem

@@ -149,8 +149,8 @@ const UserStyles = () => {
   const dialogActions = {
     display: "flex",
     justifyContent: "end",
-
-    mt: 2
+    mt: 2,
+    padding: "14px 18px"
   };
 
   const cancelButton = {
@@ -160,7 +160,7 @@ const UserStyles = () => {
     bordercolor: (theme) => theme.palette.button.main,
     padding: "8px 28px",
     textTransform: "capitalize",
-    mr: 2
+    mr: 1
   };
 
   const proceedButton = {

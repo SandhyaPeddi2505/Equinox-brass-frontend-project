@@ -184,7 +184,7 @@ const AppointmentStyles = () => {
     bgcolor: (theme) => theme.palette.button.main,
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
-    },
+    }
   };
   const otherAppointmentSubmitButton = {
     bgcolor: (theme) => theme.palette.button.main,
@@ -318,7 +318,8 @@ const AppointmentStyles = () => {
   const descriptionTitle = {
     fontWeight: "600",
     fontSize: "12px",
-    color: (theme) => theme.palette.header.groupText
+    color: (theme) => theme.palette.header.groupText,
+    display: "flex"
   };
   const microdermabrasionBox = { backgroundColor: "#F9FAFD", padding: "8px" };
   const microdermabrasionRate = {
@@ -591,7 +592,7 @@ const AppointmentStyles = () => {
     justifyContent: "space-between"
   };
   const servicePackageChipHeader = {
-    fontSize: "12px",
+    fontSize: "13px",
     fontWeight: 500,
     color: "#232429"
   };
@@ -599,7 +600,7 @@ const AppointmentStyles = () => {
     color: "#84858F",
     fontWeight: 400,
     fontSize: "12px",
-    paddingTop: "10px"
+    paddingTop: "1px"
   };
   const servicePackageChipDelete = {
     backgroundColor: "rgba(0, 0, 0, 0.26)",

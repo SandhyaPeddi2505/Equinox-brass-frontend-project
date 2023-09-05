@@ -123,7 +123,7 @@ const Locations = () => {
       field: "name",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].LOCATION}</Box>,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 300,
       flex: 1,
       align: "left"
     },
@@ -131,7 +131,7 @@ const Locations = () => {
       field: "phoneNumber",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].PHONE_NUMBER}</Box>,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 145,
       flex: 1,
       align: "left"
     },
@@ -139,7 +139,7 @@ const Locations = () => {
       field: "addressLine1",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ADDRESS_LINE1}</Box>,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 300,
       flex: 1,
       align: "left"
     },
@@ -147,7 +147,7 @@ const Locations = () => {
       field: "locationCode",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].LOCATION_CODE}</Box>,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 50,
       flex: 1,
       align: "left"
     },
@@ -155,7 +155,7 @@ const Locations = () => {
       field: "zip",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ZIP}</Box>,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 25,
       flex: 1,
       align: "left"
     },
@@ -164,7 +164,7 @@ const Locations = () => {
       headerAlign: "center",
       align: "center",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ACTIONS}</Box>,
-      width: 120,
+      width: 70,
       renderCell: (params) => {
         return (
           <Box>
