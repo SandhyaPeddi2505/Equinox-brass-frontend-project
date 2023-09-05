@@ -1197,7 +1197,6 @@ const CalenderView = ({
             currentUserId={loggedinUserId}
             showMyCalendar={showMyCalendar}
             calendarView={calendarView}
-            locationId={selectedLocation?.locationId}
             isAppointmentUpdated={isAppointmentUpdated}
           />
         </Popover>
