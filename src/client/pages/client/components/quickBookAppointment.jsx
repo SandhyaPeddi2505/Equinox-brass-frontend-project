@@ -27,6 +27,7 @@ import {
 import { decryptBase64ToJSONArray } from "@utils/common";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { closeSnackBar } from "@redux/slices/global";
+import { isServiceSelected } from "../../../utils/appointmentTabs";
 
 const QuickBookAppointment = ({
   isOpen,
@@ -52,7 +53,7 @@ const QuickBookAppointment = ({
   const [customers, setCustomers] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [hookFormName, setHookFormName] = useState("");
-  const [externalId, setExternalId] = useState(null);
+  const [externalId, setExternalId] = useState(detailsData?.externalId);
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
   /* -----location tab utils----- */
@@ -69,7 +70,6 @@ const QuickBookAppointment = ({
   const [selectedGender, setSelectedGender] = useState({});
   const [anyPractitioner, setAnyPractitioner] = useState([]);
   const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
-
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -152,7 +152,7 @@ const QuickBookAppointment = ({
     }
   };
   const handleRemoveService = (service) => {
-    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
+    if (serviceSelection?.length && isServiceSelected(serviceSelection, service)) {
       if (serviceSelection?.length === 1) {
         setServiceSelectionGrouped([]);
         setAllTabsPayload([]);
@@ -247,6 +247,7 @@ const QuickBookAppointment = ({
           setSelectedStates={setSelectedStates}
           setPreferredLocationName={setPreferredLocationName}
           setHookFormName={setHookFormName}
+          isQuickBook={true}
         />
       )
     },

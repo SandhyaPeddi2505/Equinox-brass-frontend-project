@@ -10,6 +10,7 @@ import CustomTooltip from "./tootlTip";
 import { getAllChild } from "@utils/appointment";
 import { SERVICE_TYPES } from "@config/app-config";
 import "../index.scss";
+import { isServiceSelected } from "../../../utils/appointmentTabs";
 
 function ServicesTreeView({
   expanded,
@@ -45,9 +46,9 @@ function ServicesTreeView({
 
   const renderTree = (nodes) => {
     const isDisabled = nodes.isServiceGroup || isDisableFormValues;
-    const isServiceGroup =
-      nodes.isServiceGroup ||
-      (serviceSelection?.length && Boolean(serviceSelection?.find((e) => e.id === nodes.id)?.id));
+    const isSelectedItem =
+      nodes.isServiceGroup || (serviceSelection?.length && Boolean(isServiceSelected(serviceSelection, nodes)));
+    console.log(isSelectedItem);
     return (
       <TreeItem
         key={nodes.id}
@@ -69,7 +70,7 @@ function ServicesTreeView({
               disableElevation
               disabled={nodes.isServiceGroup || isDisableFormValues}
               sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : AppointmentStyles().checkBoxStyle}
-              checked={isServiceGroup}
+              checked={isSelectedItem}
               tabIndex={-1}
               disableRipple
               onClick={(event) => {

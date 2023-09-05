@@ -20,6 +20,7 @@ import SearchInput from "@pages/appointment/components/searchInput";
 import { fetchServicesByLocationId, fetchServicesByLocationIdAndTrainer } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
 import { first as _first, isEmpty, uniq as _uniq } from "lodash";
+import { isServiceSelected } from "../../../utils/appointmentTabs";
 
 const SelectServices = ({
   clientId,
@@ -45,7 +46,258 @@ const SelectServices = ({
   const { language } = globalReducer;
   const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
   const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
-  const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
+  // const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
+  const servicePackagesData = [
+    {
+      id: "42128240",
+
+      servicePackageName: "Promo -Related Spa Service 50-min 1Pk\n",
+
+      startDate: "2023-08-28T00:56:10.020+00:00",
+
+      validTill: "2024-02-27T23:30:00.000+00:00",
+
+      countryCode: "US",
+
+      location: "Equinox Online US",
+
+      totalAmount: 0.0,
+
+      quantity: 1,
+
+      services: [
+        {
+          eventTypeId: null,
+
+          serviceName: "Promo -Related Spa Service 50-min 1Pk\n",
+
+          duration: 50,
+
+          totalDuration: 70,
+
+          isServiceAvailed: null,
+
+          eventCode: "9310",
+
+          addOns: null
+        }
+      ],
+
+      paymentDetails: {
+        servicePackageName: null,
+
+        numberOfPackages: 1,
+
+        discount: null,
+
+        gratuity: null,
+
+        tax: 0.0,
+
+        grandTotal: 0.0
+      }
+    },
+
+    {
+      id: "42128240",
+
+      servicePackageName: "HydraFacial 25 min 1 pk",
+
+      startDate: "2023-08-28T00:56:10.083+00:00",
+
+      validTill: "2024-02-27T23:30:00.000+00:00",
+
+      countryCode: "US",
+
+      location: "Equinox Online US",
+
+      totalAmount: 180.0,
+
+      quantity: 1,
+
+      services: [
+        {
+          eventTypeId: null,
+
+          serviceName: "HydraFacial 25 min 1 pk",
+
+          duration: 25,
+
+          totalDuration: 30,
+
+          isServiceAvailed: null,
+
+          eventCode: "13066253",
+
+          addOns: null
+        }
+      ],
+
+      paymentDetails: {
+        servicePackageName: null,
+
+        numberOfPackages: 1,
+
+        discount: null,
+
+        gratuity: null,
+
+        tax: 0.0,
+
+        grandTotal: 180.0
+      }
+    },
+
+    {
+      id: "42128240",
+
+      servicePackageName: "Bodywork 110 min 1 pk",
+
+      startDate: "2023-08-28T00:56:10.253+00:00",
+
+      validTill: "2024-02-27T23:30:00.000+00:00",
+
+      countryCode: "US",
+
+      location: "Equinox Online US",
+
+      totalAmount: 240.0,
+
+      quantity: 1,
+
+      services: [
+        {
+          eventTypeId: null,
+
+          serviceName: "Bodywork 110 min 1 pk",
+
+          duration: 80,
+
+          totalDuration: 80,
+
+          isServiceAvailed: null,
+
+          eventCode: "17301183",
+
+          addOns: null
+        }
+      ],
+
+      paymentDetails: {
+        servicePackageName: null,
+
+        numberOfPackages: 1,
+
+        discount: null,
+
+        gratuity: null,
+
+        tax: 0.0,
+
+        grandTotal: 240.0
+      }
+    },
+
+    {
+      id: "42128240",
+
+      servicePackageName: "HydraFacial Deluxe 80 min 1 pk",
+
+      startDate: "2023-08-28T00:56:10.143+00:00",
+
+      validTill: "2024-02-27T23:30:00.000+00:00",
+
+      countryCode: "US",
+
+      location: "Equinox Online US",
+
+      totalAmount: 250.0,
+
+      quantity: 1,
+
+      services: [
+        {
+          eventTypeId: null,
+
+          serviceName: "HydraFacial Deluxe 80 min 1 pk",
+
+          duration: 0,
+
+          totalDuration: 0,
+
+          isServiceAvailed: null,
+
+          eventCode: "sr72068",
+
+          addOns: null
+        }
+      ],
+
+      paymentDetails: {
+        servicePackageName: null,
+
+        numberOfPackages: 1,
+
+        discount: null,
+
+        gratuity: null,
+
+        tax: 0.0,
+
+        grandTotal: 250.0
+      }
+    },
+
+    {
+      id: "42128240",
+
+      servicePackageName: "Renew Facial 50 min 6 pk",
+
+      startDate: "2023-08-28T00:56:10.207+00:00",
+
+      validTill: "2024-02-27T23:30:00.000+00:00",
+
+      countryCode: "US",
+
+      location: "Equinox Online US",
+
+      totalAmount: 675.0,
+
+      quantity: 6,
+
+      services: [
+        {
+          eventTypeId: null,
+
+          serviceName: "Renew Facial 50 min 6 pk",
+
+          duration: null,
+
+          totalDuration: null,
+
+          isServiceAvailed: null,
+
+          eventCode: "1790181-06",
+
+          addOns: null
+        }
+      ],
+
+      paymentDetails: {
+        servicePackageName: null,
+
+        numberOfPackages: 6,
+
+        discount: null,
+
+        gratuity: null,
+
+        tax: 0.0,
+
+        grandTotal: 675.0
+      }
+    }
+  ];
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
@@ -70,7 +322,7 @@ const SelectServices = ({
     }
     if (locationId) {
       if (trainerId) {
-        const payload={locationId, trainerId}
+        const payload = { locationId, trainerId };
         dispatch(fetchServicesByLocationIdAndTrainer(payload));
       } else dispatch(fetchServicesByLocationId(locationId));
     }
@@ -103,8 +355,11 @@ const SelectServices = ({
     if (event?.stopPropagation) {
       event.stopPropagation();
     }
-    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
+    const isServiceAvailableInPackages = isServiceAvailable(service.eventCode, true);
+
+    if (serviceSelection?.length && isServiceSelected(serviceSelection, service)) {
       handleRemoveService(service);
+      handleServicePackage(false, service);
     } else {
       if (service.services) {
         delete service.services;
@@ -128,6 +383,13 @@ const SelectServices = ({
         ...service,
         parentServiceName: parentServiceName?.length ? _first(_uniq(parentServiceName)) : ""
       };
+      if (isServiceAvailableInPackages?.quantity) {
+        modifiedService.isPackage = true;
+        modifiedService.quantity = isServiceAvailableInPackages.quantity;
+        modifiedService.serviceName = isServiceAvailableInPackages.serviceName;
+        modifiedService.id = isServiceAvailableInPackages.eventCode;
+        handleServicePackage(true, { ...modifiedService });
+      }
       setServiceSelection((prevSelectedNodes) =>
         serviceSelectionGrouped?.length
           ? [...getPrevData(prevSelectedNodes, modifiedService)]
@@ -135,6 +397,7 @@ const SelectServices = ({
       );
     }
   };
+  console.log({ serviceSelection, servicePackageSelection });
   const handleServicePackage = (checked, packageData) => {
     if (checked) {
       setServicePackageSelection((prev) => [
@@ -145,7 +408,7 @@ const SelectServices = ({
       ]);
     } else {
       if (servicePackageSelection?.length) {
-        const index = servicePackageSelection.findIndex((e) => e.eventTypeId === packageData.eventTypeId);
+        const index = servicePackageSelection.findIndex((e) => e.eventCode === packageData.eventCode);
         if (servicePackageSelection?.length === 1) {
           setServicePackageSelection([]);
         } else {
@@ -170,15 +433,15 @@ const SelectServices = ({
   };
 
   // searching if service is available in direct services/packages
-  const isServiceAvailable = (serviceId, isPackages) => {
+  const isServiceAvailable = (eventCode, isPackages) => {
     let serviceData;
     if (isPackages) {
       if (servicePackagesData?.length) {
         servicePackagesData.forEach((element) => {
           if (element.services?.length) {
             element.services.forEach((item) => {
-              if (item.eventTypeId === serviceId) {
-                serviceData = { ...item, packageId: element.id };
+              if (item.eventCode === eventCode) {
+                serviceData = { ...item, quantity: element.quantity, packageId: element.id };
                 return "";
               }
             });
@@ -188,7 +451,7 @@ const SelectServices = ({
     } else {
       function getServiceDetails(item) {
         item.services.forEach((eachService) => {
-          if (eachService.id === serviceId) {
+          if (eachService.eventCode === eventCode) {
             serviceData = { ...eachService, serviceGroupName: item.serviceGroupName };
             return "";
           } else if (eachService?.services?.length) {

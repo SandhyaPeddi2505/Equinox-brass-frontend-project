@@ -10,12 +10,14 @@ function ServicePackageChip({ details, handleClick, isAvailableInServices, onDel
   return (
     <Box sx={AppointmentStyles().servicePackageChip}>
       <div>
-        <Typography sx={AppointmentStyles().servicePackageChipHeader}>{details.serviceName}</Typography>
-        <Typography sx={AppointmentStyles().servicePackageChipSubHeader}>
-          {"("}
-          {locales[language].USED_FROM} - {details.servicePackageName}
-          {")"}
-        </Typography>
+        <Typography sx={AppointmentStyles().servicePackageChipHeader}>{details.name}</Typography>
+        {details.serviceName && (
+          <Typography sx={AppointmentStyles().servicePackageChipSubHeader}>
+            {"( "}
+            {locales[language].USED_FROM} - {details.serviceName}
+            {" )"}
+          </Typography>
+        )}
         {isAvailableInServices && (
           <Typography sx={AppointmentStyles().servicePackageChipLink} onClick={() => handleClick()}>
             {locales[language].REGULAR_SERVICE}
