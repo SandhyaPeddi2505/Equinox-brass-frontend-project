@@ -1146,7 +1146,8 @@ const CalendarStyles = () => {
     border: 1,
     textTransform: "capitalize",
     paddingRight: "14px",
-    paddingLeft: "14px"
+    paddingLeft: "14px",
+    "&:hover": { backgroundColor: "#8c71df" }
   };
   const timeIcon = { color: "#8c71df", width: "20px" };
   const autoCompleteTextFeild = {

@@ -23,6 +23,7 @@ import {
   getOtherAppointmentOptions
 } from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
+import { locales } from "@translations";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
@@ -33,6 +34,8 @@ import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 
 export default function AddOtherDialog(props) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.userId;
   const currentEmployeeId = navigations?.data?.employeeId;
@@ -131,6 +134,13 @@ export default function AddOtherDialog(props) {
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: locales[language].CREATED_SUCCESSFULLY,
+              type: "success"
+            })
+          );
           if (resp) {
             props.handleOtherClose();
             props.fetchEvents();

@@ -202,7 +202,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
                   >
                     <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
                       {obj.name}
-                      {obj?.isDefault && <HomeOutlinedIcon sx={UserStyles().flexEnd} />}
+                      {obj?.isDefault && <HomeOutlinedIcon />}
                     </ListItemButton>
                   </ListItem>
                 </List>
