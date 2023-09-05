@@ -103,6 +103,12 @@ function BookingSummaryRightPanel({
                     serviceSelection.find((e) => e.id === item.id) &&
                     item?.trainerPref
                   ) {
+                    const appointmentsCount =
+                      (servicesWithRecurring?.length > 0 &&
+                        _find(servicesWithRecurring, (service) => service?.serviceId === item.id)?.appointmentCount) ||
+                      0;
+                    const isShowPricing = item.isPackage ? appointmentsCount > item.quantity : true;
+                    console.log(appointmentsCount, item);
                     return (
                       <>
                         {" "}
@@ -114,19 +120,21 @@ function BookingSummaryRightPanel({
                             <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                               <Typography sx={AppointmentStyles().descriptionTitle}>
                                 {getFullServiceName(item)}
-                                {item.isPackage && <img src={ServicePackagesIcon} />}
+                                {item.isPackage && <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />}
                               </Typography>
                             </Grid>
 
                             <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                {item.taxdetails?.tax ? `${getPriceFormat(item.taxdetails?.tax)} %` : "0 %"}
+                                {item.taxdetails?.tax && isShowPricing
+                                  ? `${getPriceFormat(item.taxdetails?.tax)} %`
+                                  : "0 %"}
                               </Typography>
                             </Grid>
                             <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                 {currencyCode}
-                                {getPriceFormat(item.basePrice)}
+                                {isShowPricing ? getPriceFormat(item.basePrice) : 0}
                               </Typography>
                             </Grid>
                           </Grid>

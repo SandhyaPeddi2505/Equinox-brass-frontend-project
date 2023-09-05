@@ -48,6 +48,8 @@ export const isOptionEqualToValue = (option, value) => {
 };
 export const isServiceSelected = (serviceSelection, service) => {
   return (
-    serviceSelection.find((e) => e.id === service.id) || serviceSelection.find((e) => e.eventCode === service.eventCode)
+    serviceSelection?.length > 0 &&
+    (Boolean(serviceSelection.find((e) => e.id === service.id)) ||
+      Boolean(serviceSelection.find((e) => e.eventCode === service.eventCode)))
   );
 };

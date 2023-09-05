@@ -356,7 +356,6 @@ const SelectServices = ({
       event.stopPropagation();
     }
     const isServiceAvailableInPackages = isServiceAvailable(service.eventCode, true);
-
     if (serviceSelection?.length && isServiceSelected(serviceSelection, service)) {
       handleRemoveService(service);
       handleServicePackage(false, service);
@@ -387,7 +386,6 @@ const SelectServices = ({
         modifiedService.isPackage = true;
         modifiedService.quantity = isServiceAvailableInPackages.quantity;
         modifiedService.serviceName = isServiceAvailableInPackages.serviceName;
-        modifiedService.id = isServiceAvailableInPackages.eventCode;
         handleServicePackage(true, { ...modifiedService });
       }
       setServiceSelection((prevSelectedNodes) =>
@@ -397,7 +395,6 @@ const SelectServices = ({
       );
     }
   };
-  console.log({ serviceSelection, servicePackageSelection });
   const handleServicePackage = (checked, packageData) => {
     if (checked) {
       setServicePackageSelection((prev) => [
@@ -407,6 +404,7 @@ const SelectServices = ({
         }
       ]);
     } else {
+      handleRemoveService(packageData);
       if (servicePackageSelection?.length) {
         const index = servicePackageSelection.findIndex((e) => e.eventCode === packageData.eventCode);
         if (servicePackageSelection?.length === 1) {
@@ -418,7 +416,6 @@ const SelectServices = ({
       }
     }
   };
-
   const handleSearch = (value) => {
     let nodeIds = [];
     if (value && selectedServiceGroupData && !isEmpty(selectedServiceGroupData)) {

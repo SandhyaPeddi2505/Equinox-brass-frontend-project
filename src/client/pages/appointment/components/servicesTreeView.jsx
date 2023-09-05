@@ -47,8 +47,7 @@ function ServicesTreeView({
   const renderTree = (nodes) => {
     const isDisabled = nodes.isServiceGroup || isDisableFormValues;
     const isSelectedItem =
-      nodes.isServiceGroup || (serviceSelection?.length && Boolean(isServiceSelected(serviceSelection, nodes)));
-    console.log(isSelectedItem);
+      nodes.isServiceGroup || (serviceSelection?.length && isServiceSelected(serviceSelection, nodes));
     return (
       <TreeItem
         key={nodes.id}
