@@ -36,14 +36,14 @@ function Availabilities({ availabilities, appointmentDate, appointmentSlot, setS
       if (element?.values?.length) {
         element.values.forEach((availabilityData) => {
           sortTimeSlots(availabilityData.timeSlots).forEach((eachSlot) => {
-            if (isTimeGreaterThanOrEqual(appointmentDate, eachSlot?.startTime)) {
-              element.newSlotsList.push({
-                ...eachSlot,
-                serviceId: availabilities.serviceId,
-                employeeName: getName(availabilityData),
-                employeeId: availabilityData.employeeId
-              });
-            }
+            // if (isTimeGreaterThanOrEqual(appointmentDate, eachSlot?.startTime)) {
+            element.newSlotsList.push({
+              ...eachSlot,
+              serviceId: availabilities.serviceId,
+              employeeName: getName(availabilityData),
+              employeeId: availabilityData.employeeId
+            });
+            // }
           });
         });
       }
