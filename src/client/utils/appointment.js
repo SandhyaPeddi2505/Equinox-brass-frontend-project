@@ -4,6 +4,7 @@ import { DATE_CONFIG } from "@config/app-config";
 import Icons from "@assets/images/icons";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
+import { getMomentDate } from "@utils/date";
 import moment from "moment";
 
 export const getGroupIconURL = (groupIconName = "na") => {
@@ -468,8 +469,8 @@ export const getAnyGenderPractitioners = (language) => {
   };
 };
 export const isLessThan24Hours = (dateString) => {
-  const currentDate = new Date();
-  const difference = currentDate.getTime() - new Date(dateString).getTime();
+  const currentDate = moment().toDate();
+  const difference = currentDate.getTime() - getMomentDate(dateString).getTime();
   const hoursInMilliSeconds = 1000 * 60 * 60 * 24; // milliseconds * seconds * minutes
   return Math.abs(difference) < hoursInMilliSeconds;
 };
