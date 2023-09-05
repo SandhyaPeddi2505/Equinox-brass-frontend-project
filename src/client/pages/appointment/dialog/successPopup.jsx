@@ -17,7 +17,6 @@ const SuccessPopUp = ({
   onClose,
   successData,
   isRescheduling,
-  setDefaultDate,
   fetchCalendarEvents,
   addEventWithTooltip
 }) => {
@@ -33,7 +32,6 @@ const SuccessPopUp = ({
         navigate(APPOINTMENT_PATH, { state: { selectedDate } });
       }
     } else if (addEventWithTooltip) {
-      setDefaultDate(selectedDate);
       fetchCalendarEvents(selectedDate);
     }
   };

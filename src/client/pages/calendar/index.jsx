@@ -926,7 +926,7 @@ const CalenderView = ({
             setSelectedService={setSelectedService}
             successData={successData}
             setSuccessData={setSuccessData}
-            setDefaultDate={setDefaultDate}
+            setDate={setDefaultDate}
           />
         </Popover>
       </Box>

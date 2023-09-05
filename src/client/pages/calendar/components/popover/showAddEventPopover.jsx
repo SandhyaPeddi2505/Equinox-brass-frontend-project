@@ -17,9 +17,10 @@ export default function ShowAddEventPopover({
   handleCloseShowAddEvent,
   fetchEvents,
   selectedLocation,
-  setDefaultDate,
+  setDate,
   isWeekView
 }) {
+  console.log(trainerId, "TrainerId");
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
@@ -60,6 +61,7 @@ export default function ShowAddEventPopover({
     if (isWeekView) {
       selDate = moment(date).startOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
     }
+    setDate(selDate);
     fetchEvents(selDate);
   };
   return (
@@ -80,7 +82,6 @@ export default function ShowAddEventPopover({
           open={isOpenSuccessPopup}
           onClose={() => setSuccessPopup()}
           successData={successData}
-          setDefaultDate={setDefaultDate}
           fetchCalendarEvents={getEvents}
           addEventWithTooltip={true}
         />
