@@ -251,8 +251,8 @@ const renderSortedLocations=(userLocations)=>{
                   defaultValue={selectedSpaLocaion?.locationId}
                   sx={{ m: 1 }}
                 >
-                  {userLocations &&
-                    userLocations?.map((item, key) => {
+                   {userLocations &&
+                    renderSortedLocations(userLocations)?.map((item, key) => {
                       return (
                         <MenuItem key={key} value={item.locationId}>
                           {item.locationName}
