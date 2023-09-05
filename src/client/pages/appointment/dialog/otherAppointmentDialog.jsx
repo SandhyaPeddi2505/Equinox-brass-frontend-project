@@ -29,9 +29,12 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage } from "@config/app-config";
 import { get, first as _first } from "lodash";
+import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
 export default function AddOtherDialog(props) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.userId;
   const currentEmployeeId = navigations?.data?.employeeId;
@@ -128,6 +131,13 @@ export default function AddOtherDialog(props) {
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: locales[language].CREATED_SUCCESSFULLY,
+              type: "success"
+            })
+          );
           if (resp) {
             props.handleOtherClose();
             props.fetchEvents();

@@ -18,7 +18,7 @@ const SuccessPopUp = ({
   successData,
   isRescheduling,
   setDefaultDate,
-  fetchEvents,
+  fetchCalendarEvents,
   addEventWithTooltip
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -34,7 +34,7 @@ const SuccessPopUp = ({
       }
     } else if (addEventWithTooltip) {
       setDefaultDate(selectedDate);
-      fetchEvents(selectedDate);
+      fetchCalendarEvents(selectedDate);
     }
   };
   const joinEventTypesWithAddons = (service) => {

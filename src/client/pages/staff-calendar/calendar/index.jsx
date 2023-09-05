@@ -1229,6 +1229,8 @@ const CalenderView = ({
             setSelectedService={setSelectedService}
             successData={successData}
             setSuccessData={setSuccessData}
+            setDefaultDate={setDefaultDate}
+            isWeekView={calendarView === "week"}
           />
         </Popover>
       </Box>

@@ -5,6 +5,8 @@ import CalendarStyles from "../../calendarStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import AddIcon from "@mui/icons-material/Add";
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
 import AddOtherDialog from "../../../appointment/dialog/otherAppointmentDialog";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 const NewAppointmentDialog = lazy(() => import("../../../appointment/dialog/newAppointmentDialog"));
@@ -15,7 +17,8 @@ export default function ShowAddEventPopover({
   handleCloseShowAddEvent,
   fetchEvents,
   selectedLocation,
-  setDefaultDate
+  setDefaultDate,
+  isWeekView
 }) {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
@@ -52,6 +55,13 @@ export default function ShowAddEventPopover({
     setIsOpenSuccessPopup(false);
     onClose();
   };
+  const getEvents = (date) => {
+    let selDate = date;
+    if (isWeekView) {
+      selDate = moment(date).startOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    }
+    fetchEvents(selDate);
+  };
   return (
     <>
       {showOtherAppointment && (
@@ -71,7 +81,7 @@ export default function ShowAddEventPopover({
           onClose={() => setSuccessPopup()}
           successData={successData}
           setDefaultDate={setDefaultDate}
-          fetchEvents={fetchEvents}
+          fetchCalendarEvents={getEvents}
           addEventWithTooltip={true}
         />
       )}
