@@ -90,7 +90,6 @@ const userLocations2 = (props) => {
     return initialState;
   });
 
-  console.log('assignedLoc',assignedLoc);
   const [locations, setLocation] = useState([]);
   const [isSetupNewLocation, setupNewLocation] = useState(false);
   const [currentLocation, setCurrentLocation] = useState(null);
@@ -104,20 +103,15 @@ const userLocations2 = (props) => {
   const [deleteID, setDeleteID] = useState(false);
   const [showSaveCancel, setShowSaveCancel] = useState(false);
   const [showSave, setShowSave] = useState(false);
-  const [locationWithoutAlloc, setLocationWithoutAlloc] = useState([]);
   const newLocation = {
     label: "AllLocations",
     id: -99
   };
-  console.log('locations',locations);
   useEffect(() => {
     if (props?.userChange) {
       setShowSaveCancel(props?.userChange);
     }
   }, [props.userChange]);
-console.log('allRoles',allRoles);
-console.log('allExistingRolls',allExistingRolls);
-console.log('currentLocation',currentLocation);
   useEffect(() => {
     dispatch(getUserRolesData())
       .unwrap()
@@ -137,7 +131,6 @@ console.log('currentLocation',currentLocation);
   }, []);
 
   useEffect(() => {
-    console.log('newlySelctedLocation',newlySelctedLocation);
     const filteredManagerAdminData = allRoles?.filter(item => {
       const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
       return upperCaseValue === "SPAMANAGER" || upperCaseValue === "ADMIN";
@@ -147,17 +140,14 @@ console.log('currentLocation',currentLocation);
     }else{
       setAllRoles(allExistingRolls);
     }
-    console.log('filteredManagerAdminData',filteredManagerAdminData);
   },[newlySelctedLocation])
   useEffect(() => {   
-    console.log('called');
     dispatch(locationsList())
       .unwrap()
       .then((resp) => {
         const filteredLocationListData = resp?.data?.filter(location => {
           return !assignedLoc.some(allocated => allocated.id === location.id);
         });
-        console.log('filteredLocationListData',filteredLocationListData);
         const locationsArray = [];
         if (resp && resp?.data?.length > 0) {
           filteredLocationListData?.map((loc) => {
@@ -173,8 +163,8 @@ console.log('currentLocation',currentLocation);
         locationsArray.unshift({
           id: newLocation.id,
           name: newLocation.label,
-          address: 'All Locations', // Set the appropriate address here
-          isDefault: false // Set the appropriate default status here
+          address: 'All Locations', 
+          isDefault: false 
         });
         setLocation(locationsArray);
         const modifiedAssignedLoc = [];
@@ -201,6 +191,15 @@ console.log('currentLocation',currentLocation);
       });
   }, []);
   const selectCurrentLocation = (obj) => {
+    const filteredManagerAdminData = allRoles?.filter(item => {
+      const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
+      return upperCaseValue === "SPAMANAGER" || upperCaseValue === "ADMIN";
+    });
+    if(currentLocation?.id===-99){
+      setAllRoles(filteredManagerAdminData);
+    }else{
+      setAllRoles(allExistingRolls);
+    }
     const rolesModified = [];
     obj?.roles?.map((r) => {
       const role = { key: r.id || r.key, value: r.name || r.value };
@@ -218,19 +217,16 @@ console.log('currentLocation',currentLocation);
   };
 
   const handleLocationChange = (e, newValue) => {
-    console.log('inside chage');
     const selctedLoc =
       locations &&
       locations.filter((loc) => {
         if (loc.id === newValue.id || loc.name === newValue.label) return loc;
       });
-    console.log('selctedLoc',selctedLoc);
     const asLoc =
       assignedLoc &&
       assignedLoc.filter((as) => {
         if (allRoles.id === selctedLoc) return as;
       });
-      console.log('asLoc',asLoc);
     const loc = { ...selctedLoc[0], roles: asLoc[0]?.roles || {} };
     setSelectedRoles([]);
     setNewLocation(selctedLoc[0]);
@@ -336,17 +332,14 @@ console.log('currentLocation',currentLocation);
     payload.name = newlySelctedLocation?.name || currentLocation?.name;
     payload.isDefault = newlySelctedLocation?.isDefault || false;
     const currentLoc = payload;
-    console.log('payload',payload);
     currentLoc.roles = selectedRoles;
     setCurrentLocation(currentLoc);
     filterLocations();
     const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === payload.id);
-    console.log('isAssignedLoc',isAssignedLoc);
 
     const allLocations = assignedLoc;
     if (isAssignedLoc) {
       const index = assignedLoc.indexOf(isAssignedLoc);
-      console.log('index',index);
       allLocations.splice(index, 1, payload);
       setAssignedLoc(allLocations);
     } else {
@@ -560,7 +553,6 @@ console.log('currentLocation',currentLocation);
   };
   
   const locationsListData = getLocationsObj();
-console.log('locationsListData',locationsListData);
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={3}>
@@ -660,6 +652,7 @@ console.log('locationsListData',locationsListData);
                     assignButtonText={locales[language].ASSIGN_ROLES}
                     showSave={showSave}
                     setShowSave={setShowSave}
+                    currentLocation={currentLocation}
                   />
                 </Box>
               </FormControl>
@@ -736,6 +729,7 @@ console.log('locationsListData',locationsListData);
                       assignButtonText="Assign roles"
                       showSave={showSave}
                       setShowSave={setShowSave}
+                      currentLocation={currentLocation}
                     />
                   </>
                 )}

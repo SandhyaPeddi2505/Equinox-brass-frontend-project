@@ -16,7 +16,8 @@ const SelectUnselectText = ({
   formChipsState,
   assignButtonText,
   showSave,
-  setShowSave
+  setShowSave,
+  currentLocation
 }) => {
   const [checked, setChecked] = useState();
   // ALREADY SELECTED CHIPS DATA
@@ -28,8 +29,17 @@ const SelectUnselectText = ({
   useEffect(() => {
     setChips(selectData);
     setChecked(false);
+    if(currentLocation?.id===-99){
+      const filteredManagerAdminData = selectData?.filter(item => {
+        const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
+        return upperCaseValue === "SPAMANAGER" || upperCaseValue === "ADMIN";
+      });
+      setChips(filteredManagerAdminData);
+     }else{
+      setChips(selectData);
+     }
   }, [selectData]);
-
+  
   useEffect(() => {
     setSelChips(_uniqBy(assignedData, "key"));
   }, [assignedData]);
