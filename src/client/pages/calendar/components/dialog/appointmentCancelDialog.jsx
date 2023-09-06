@@ -32,7 +32,7 @@ import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
-import { getFullServiceName } from "@utils/appointment";
+import { getFullServiceName, isLessThan24Hours } from "@utils/appointment";
 
 const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancellationReasons, appointmentDetails }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -47,17 +47,7 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
   const customerData = appointmentDetails?.customer;
   const targetDate = _first(customerData?.serviceDetail?.practitioner?.timeSlots)?.start; // date props
   const lessThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "< 24");
-  const greaterThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "> 24");
-  const isLessThan24Hours = (dateString) => {
-    const currentDate = new Date();
-    const difference = currentDate.getTime() - new Date(dateString).getTime();
-    const hoursInMilliSeconds = 1000 * 60 * 60 * 24; // milliseconds * seconds * minutes
-    if (Math.abs(difference) < hoursInMilliSeconds) {
-      return true;
-    } else {
-      return false;
-    }
-  };
+  const greaterThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "> 24"); 
   const isLessThan24 = isLessThan24Hours(targetDate);
   const isRecurringAppointment = appointmentDetails?.recurringType;
   const onSubmit = (data) => {

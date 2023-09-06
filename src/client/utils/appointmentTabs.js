@@ -46,3 +46,10 @@ export const hasPractitionerData = (serviceSelectionGrouped) => {
 export const isOptionEqualToValue = (option, value) => {
   return option.id === value.id;
 };
+export const isServiceSelected = (serviceSelection, service) => {
+  return (
+    serviceSelection?.length > 0 &&
+    (Boolean(serviceSelection.find((e) => e.id === service.id)) ||
+      Boolean(serviceSelection.find((e) => e.eventCode === service.eventCode)))
+  );
+};

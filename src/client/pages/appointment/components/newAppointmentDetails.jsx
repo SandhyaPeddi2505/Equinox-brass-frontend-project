@@ -15,7 +15,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 import { first as _first } from "lodash";
 
-const NewAppointmentDetails = ({ externalId }) => {
+const NewAppointmentDetails = ({ externalId, isQuickBook }) => {
   const dispatch = useDispatch();
   const [activeTab, setActiveTab] = useState("1");
 
@@ -45,12 +45,14 @@ const NewAppointmentDetails = ({ externalId }) => {
       isFirstRun.current = false;
       return;
     }
-    if (externalId) {
+    if (externalId && !isQuickBook) {
       dispatch(getClientDetails(externalId));
+    }
+    if (externalId) {
       dispatch(appointmentHistoryList({ clientId: externalId, flag: true }));
       dispatch(getServicePackageGroups(externalId));
     }
-  }, [externalId]);
+  }, [externalId, isQuickBook]);
 
   const getLastPractitioners = (appointmentHistoryData) => {
     const practitionerName = appointmentHistoryData?.length

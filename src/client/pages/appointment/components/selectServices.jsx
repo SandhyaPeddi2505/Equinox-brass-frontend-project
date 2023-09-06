@@ -20,6 +20,7 @@ import SearchInput from "@pages/appointment/components/searchInput";
 import { fetchServicesByLocationId, fetchServicesByLocationIdAndTrainer } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
 import { first as _first, isEmpty, uniq as _uniq } from "lodash";
+import { isServiceSelected } from "../../../utils/appointmentTabs";
 
 const SelectServices = ({
   clientId,
@@ -46,6 +47,7 @@ const SelectServices = ({
   const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
   const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
+
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
@@ -70,7 +72,7 @@ const SelectServices = ({
     }
     if (locationId) {
       if (trainerId) {
-        const payload={locationId, trainerId}
+        const payload = { locationId, trainerId };
         dispatch(fetchServicesByLocationIdAndTrainer(payload));
       } else dispatch(fetchServicesByLocationId(locationId));
     }
@@ -103,8 +105,17 @@ const SelectServices = ({
     if (event?.stopPropagation) {
       event.stopPropagation();
     }
-    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
+    const isServiceAvailableInPackages = isServiceAvailable(service.eventCode, true);
+    if (isServiceAvailableInPackages?.quantity && service) {
+      service.isPackage = true;
+      service.quantity = isServiceAvailableInPackages.quantity;
+      service.serviceName = isServiceAvailableInPackages.serviceName;
+    }
+    if (serviceSelection?.length && isServiceSelected(serviceSelection, service)) {
       handleRemoveService(service);
+      if (service?.isPackage) {
+        handleServicePackage(false, service);
+      }
     } else {
       if (service.services) {
         delete service.services;
@@ -128,6 +139,9 @@ const SelectServices = ({
         ...service,
         parentServiceName: parentServiceName?.length ? _first(_uniq(parentServiceName)) : ""
       };
+      if (isServiceAvailableInPackages?.quantity && service) {
+        handleServicePackage(true, { ...modifiedService });
+      }
       setServiceSelection((prevSelectedNodes) =>
         serviceSelectionGrouped?.length
           ? [...getPrevData(prevSelectedNodes, modifiedService)]
@@ -144,8 +158,9 @@ const SelectServices = ({
         }
       ]);
     } else {
+      handleRemoveService(packageData);
       if (servicePackageSelection?.length) {
-        const index = servicePackageSelection.findIndex((e) => e.eventTypeId === packageData.eventTypeId);
+        const index = servicePackageSelection.findIndex((e) => e.eventCode === packageData.eventCode);
         if (servicePackageSelection?.length === 1) {
           setServicePackageSelection([]);
         } else {
@@ -155,7 +170,6 @@ const SelectServices = ({
       }
     }
   };
-
   const handleSearch = (value) => {
     let nodeIds = [];
     if (value && selectedServiceGroupData && !isEmpty(selectedServiceGroupData)) {
@@ -170,15 +184,15 @@ const SelectServices = ({
   };
 
   // searching if service is available in direct services/packages
-  const isServiceAvailable = (serviceId, isPackages) => {
+  const isServiceAvailable = (eventCode, isPackages) => {
     let serviceData;
     if (isPackages) {
       if (servicePackagesData?.length) {
         servicePackagesData.forEach((element) => {
           if (element.services?.length) {
             element.services.forEach((item) => {
-              if (item.eventTypeId === serviceId) {
-                serviceData = { ...item, packageId: element.id };
+              if (item.eventCode === eventCode) {
+                serviceData = { ...item, quantity: element.quantity, packageId: element.id };
                 return "";
               }
             });
@@ -188,7 +202,7 @@ const SelectServices = ({
     } else {
       function getServiceDetails(item) {
         item.services.forEach((eachService) => {
-          if (eachService.id === serviceId) {
+          if (eachService.eventCode === eventCode) {
             serviceData = { ...eachService, serviceGroupName: item.serviceGroupName };
             return "";
           } else if (eachService?.services?.length) {

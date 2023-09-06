@@ -67,8 +67,6 @@ export default function AddOtherDialog(props) {
     } else {
       const start = moment(startTime).set({ hour: 7, minute: 0, second: 0, millisecond: 0 }).toDate();
       const end = moment(startTime).set({ hour: 22, minute: 0, second: 0, millisecond: 0 }).toDate();
-      console.log(start)
-      console.log(end)
       setStartTime(start);
       setEndTime(end);
     }
@@ -147,7 +145,6 @@ export default function AddOtherDialog(props) {
           }
         })
         .catch((err) => {
-          console.log(err);
           dispatch(
             showSnackBar({
               open: true,

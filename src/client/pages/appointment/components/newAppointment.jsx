@@ -36,7 +36,8 @@ const NewAppointment = ({
   setSelectedStates,
   setPreferredLocationName,
   setHookFormName,
-  isUpdateAppointment
+  isUpdateAppointment,
+  isQuickBook
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -127,7 +128,7 @@ const NewAppointment = ({
             noOptionsText={locales[language].NOCOUSTOMER}
           />
           {selectUserApproach === USER_APPROACH.EXISTING ? (
-            <NewAppointmentDetails externalId={externalId} />
+            <NewAppointmentDetails externalId={externalId} isQuickBook={isQuickBook} />
           ) : (
             !selectUserApproach && (
               <>

@@ -173,25 +173,32 @@ const BookingSummaryDialog = ({
         const service = serviceSelection.find((e) => e.id === item.serviceId);
         if (service) {
           const totalAppointmentsForEachService = Number(getNumberOfAppointments(item.recurring));
+          const paymentApplicableAppointmentsCount =
+            (service.isPackage &&
+              (totalAppointmentsForEachService > service.quantity
+                ? totalAppointmentsForEachService - service.quantity
+                : 0)) ||
+            totalAppointmentsForEachService;
           const addOns = services.length ? services.find((e) => e.id === item.serviceId)?.addOns : [];
           let addOnRecurringTotalAmount = 0;
           let addOnRecurringTotalTax = 0;
           addOns.forEach((eachAddon) => {
-            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * totalAppointmentsForEachService;
+            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentApplicableAppointmentsCount;
             addOnRecurringTotalTax +=
-              ((Number(eachAddon.rate || 0) * Number(eachAddon.tax?.tax || 0)) / 100) * totalAppointmentsForEachService;
+              ((Number(eachAddon.rate || 0) * Number(eachAddon.tax?.tax || 0)) / 100) *
+              paymentApplicableAppointmentsCount;
           });
           serviceAppointments.push({
             serviceId: item.serviceId,
             appointmentCount: totalAppointmentsForEachService,
             basePrice: service?.basePrice,
             recurringCharges: service?.basePrice
-              ? Number(totalAppointmentsForEachService * Number(service.basePrice))
+              ? Number(paymentApplicableAppointmentsCount * Number(service.basePrice))
               : 0,
             addOnRecurringTotalAmount,
             recurringTax: service?.basePrice
               ? ((Number(service?.basePrice) * Number(service?.taxdetails?.tax || 0)) / 100) *
-                  totalAppointmentsForEachService +
+                  paymentApplicableAppointmentsCount +
                 Number(addOnRecurringTotalTax || 0)
               : 0
           });

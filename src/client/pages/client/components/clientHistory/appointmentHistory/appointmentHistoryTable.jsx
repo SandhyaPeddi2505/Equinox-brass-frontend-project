@@ -48,7 +48,7 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {countryCurrancy} {row.totalAmount}
+          {countryCurrancy} {row?.paymentDetails?.grandTotal}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {(row.status === "Scheduled" && moment(new Date(row?.dateAndTime)).isBefore(moment(new Date()))) ? (

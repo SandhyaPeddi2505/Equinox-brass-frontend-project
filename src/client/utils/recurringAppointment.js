@@ -168,8 +168,7 @@ export const getNumberOfAppointments = (recurringData) => {
         if (
           Number(getMomentDate(momentStartDate).getDay()) === Number(dayOfWeek) &&
           (weekOccurrence === Number(weekNumber) ||
-            (weekOccurrence === 4 &&
-              !isOccurrencePossibleInDate(weekNumber, dayOfWeek, getMomentDate(momentStartDate))))
+            (weekOccurrence === 4 && !isOccurrencePossibleInDate(weekNumber, dayOfWeek, momentStartDate)))
         ) {
           totalAppointments++;
         }
@@ -191,11 +190,11 @@ export const getAppointmentRecurrenceValue = (values, isActualValues) => {
 };
 
 export function formDateWithSameMonthAndYear(givenDateValue, date) {
-  const currentDate = new Date(date);
-  const year = currentDate.getFullYear();
-  const month = currentDate.getMonth();
+  const currentDate = moment(date);
+  const year = currentDate.year();
+  const month = currentDate.month();
 
-  const newDate = new Date(year, month, givenDateValue);
+  const newDate = getMomentDate(moment([year, month, givenDateValue]));
 
   return newDate;
 }
@@ -209,7 +208,7 @@ export function getKeyByValue(object, value) {
   return null;
 }
 export const getStartDateBasedOnWeekDays = (weekData, inputDate) => {
-  let startDate = moment(new Date());
+  let startDate = moment(inputDate);
   weekData.sort((a, b) => a - b);
 
   const selectedDay = getDayNameFromDate(startDate);
@@ -278,46 +277,48 @@ export const getAppointmentsRemainingCount = (recurringDates, appointmentDate) =
 };
 //checking whether given week occurence is possible or not in that month/year
 function isOccurrencePossibleInDate(occurrence, dayOfWeek, inputDate) {
-  const [year, month] = [inputDate.getFullYear(), inputDate.getMonth()];
+  const [year, month] = [inputDate.year(), inputDate.month()];
 
-  const firstDayOfMonth = new Date(year, month, 1);
-  const firstDayOfWeek = firstDayOfMonth.getDay();
+  const firstDayOfMonth = moment([year, month, 1]);
+  const firstDayOfWeek = firstDayOfMonth.day();
 
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const daysInMonth = moment([year, month]).daysInMonth();
 
   const daysToAdd = ((dayOfWeek + 7 - firstDayOfWeek) % 7) + (occurrence - 1) * 7;
-  const possibleDate = firstDayOfMonth.getDate() + daysToAdd;
+  const possibleDate = firstDayOfMonth.date() + daysToAdd;
 
   return possibleDate <= daysInMonth;
 }
+
 //returning  date based on given week index and day index with provided month/year
 export function getDateForOccurrenceOfDayInMonth(occurrence, weekDayNumber, inputDate) {
   const dayOfWeek = weekDayNumber === 7 ? 0 : weekDayNumber;
-  const date = new Date(inputDate);
-  const [monthIndex, targetYear] = [date.getMonth(), date.getFullYear()];
+  const date = moment(inputDate);
+  const [monthIndex, targetYear] = [date.month(), date.year()];
 
   if (occurrence === 5 && !isOccurrencePossibleInDate(occurrence, dayOfWeek, date)) {
     return getDateForOccurrenceOfDayInMonth(occurrence - 1, weekDayNumber, inputDate);
   }
-  const firstDayOfMonth = new Date(targetYear, monthIndex, 1);
-  const firstDayOfWeek = (dayOfWeek - firstDayOfMonth.getDay() + 7) % 7;
+  const firstDayOfMonth = moment([targetYear, monthIndex, 1]);
+  const firstDayOfWeek = (dayOfWeek - firstDayOfMonth.day() + 7) % 7;
 
-  const daysInMonth = new Date(targetYear, monthIndex + 1, 0).getDate();
-  const targetDate = new Date(targetYear, monthIndex, firstDayOfWeek + (occurrence - 1) * 7 + 1);
-
-  if (targetDate.getDate() > daysInMonth) {
-    return new Date(targetYear, monthIndex, daysInMonth);
+  const daysInMonth = moment([targetYear, monthIndex]).daysInMonth();
+  const targetDate = moment([targetYear, monthIndex, firstDayOfWeek + (occurrence - 1) * 7 + 1]);
+  if (targetDate.date() > daysInMonth) {
+    return moment([targetYear, monthIndex, daysInMonth]);
   }
 
-  return targetDate;
+  return targetDate.toDate();
 }
-export function getWeekOccurrence(date, weekOrder, weekDayNumber) {
+export function getWeekOccurrence(inputDate, weekOrder, weekDayNumber) {
   const dayOfWeek = weekDayNumber === 7 ? 0 : weekDayNumber;
-  const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+  const date = moment(inputDate);
+  const [monthIndex, targetYear] = [date.month(), date.year()];
+  const firstDayOfMonth = moment([targetYear, monthIndex, 1]);
   const daysIntoMonth = Math.floor((date - firstDayOfMonth) / (24 * 60 * 60 * 1000)) + 1;
   const weekOccurrence = Math.ceil(daysIntoMonth / 7);
   if (weekOrder === 5 && weekOccurrence === 4) {
-    return weekDayNumber && !isOccurrencePossibleInDate(weekOrder, dayOfWeek, getMomentDate(date))
+    return weekDayNumber && !isOccurrencePossibleInDate(weekOrder, dayOfWeek, moment(date))
       ? weekOrder
       : weekOccurrence;
   }
