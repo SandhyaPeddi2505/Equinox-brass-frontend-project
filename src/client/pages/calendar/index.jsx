@@ -1,18 +1,7 @@
 import "./react-big-calendar.scss";
 
 import { APPOINTMENT_SORTING, DATE_CONFIG } from "@config/app-config";
-import {
-  Badge,
-  Box,
-  Button,
-  Checkbox,
-  FormControlLabel,
-  FormGroup,
-  Menu,
-  MenuItem,
-  Popper,
-  Typography
-} from "@mui/material";
+import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
@@ -877,7 +866,7 @@ const CalenderView = ({
             eventPropGetter={eventStyleGetter}
           />
         </div>
-        <Popper
+        <Popover
           PaperProps={{
             style: {
               backgroundColor: "transparent",
@@ -889,7 +878,6 @@ const CalenderView = ({
           open={open}
           anchorEl={isPopOver}
           onClose={handleClose}
-          placement="right"
           anchorOrigin={{
             vertical: "center",
             horizontal: "right"
@@ -899,14 +887,6 @@ const CalenderView = ({
             horizontal: "left"
           }}
           sx={CalendarStyles().appointmentPopoverBox}
-          modifiers={[
-            {
-              name: "offset",
-              options: {
-                offset: [9, 9]
-              }
-            }
-          ]}
         >
           <AppointmentPopover
             selectedEvent={selectedEvent}
@@ -916,7 +896,7 @@ const CalenderView = ({
             currentUserId={loggedinUserId}
             fetchEvents={fetchEventsList}
           />
-        </Popper>
+        </Popover>
         {/* For Showing ADD Event and Other */}
         <Popover
           open={showAddEvent}
