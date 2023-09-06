@@ -14,17 +14,17 @@ import {
 } from "@mui/material";
 import { CUSTOM_GRATUITY, GRATUITY, GRATUITY_PERCENTAGES, REGEX } from "@config/app-config";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
+import { find as _find, first as _first, get as _get } from "lodash";
 import { getFullServiceName, getPriceFormat } from "@utils/appointment";
-import { renderRecurringText } from "@utils/recurringAppointment";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import InfoIcon from "@assets/images/svg/info-icon.svg";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import { find as _find, first as _first, get as _get } from "lodash";
 import { getDateTime } from "@utils/date";
 import { locales } from "@translations";
+import { renderRecurringText } from "@utils/recurringAppointment";
 import { useSelector } from "react-redux";
 
 function BookingSummaryRightPanel({
@@ -60,6 +60,27 @@ function BookingSummaryRightPanel({
     { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
     _get(CUSTOM_GRATUITY, `[1]`)
   ];
+  const getAppointmentCount = (id) => {
+    return (
+      servicesWithRecurring?.length > 0 &&
+      _find(servicesWithRecurring, (service) => service?.serviceId === id)?.appointmentCount
+    );
+  };
+  const servicePackages = serviceSelection?.length && serviceSelection.filter((e) => e.isPackage)?.length;
+  const getServicePackagesPayable = () => {
+    let count = 0;
+    serviceSelection.forEach((item) => {
+      const aptCount = getAppointmentCount(item.id);
+      if (item.isPackage && aptCount > item.quantity) {
+        count += aptCount - item.quantity;
+      }
+    });
+    return count;
+  };
+  const regularServices =
+    serviceSelection?.length &&
+    serviceSelection.filter((item) => !item.isPackage)?.length + getServicePackagesPayable();
+
   const handleCustomGratuityChange = (event) => {
     const inputValue = event.target.value;
     // Validate the input using a regular expression
@@ -103,10 +124,8 @@ function BookingSummaryRightPanel({
                     serviceSelection.find((e) => e.id === item.id) &&
                     item?.trainerPref
                   ) {
-                    const appointmentsCount =
-                      (servicesWithRecurring?.length > 0 &&
-                        _find(servicesWithRecurring, (service) => service?.serviceId === item.id)?.appointmentCount) ||
-                      0;
+                    const appointmentsCount = getAppointmentCount(item.id) || 0;
+                    const selectedItemCount = (appointmentsCount > item.quantity) ? item.quantity : appointmentsCount;
                     const isShowPricing = item.isPackage ? appointmentsCount > item.quantity : true;
                     return (
                       <>
@@ -119,7 +138,13 @@ function BookingSummaryRightPanel({
                             <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                               <Typography sx={AppointmentStyles().descriptionTitle}>
                                 {getFullServiceName(item)}
-                                {item.isPackage && <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />}
+                                {item.isPackage && (
+                                  <>
+                                    {" "}
+                                    <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
+                                    <span style={{ marginLeft: "8px", fontSize: "12px" }}>{`(${selectedItemCount}/${item.quantity})`} </span>
+                                  </>
+                                )}
                               </Typography>
                             </Grid>
 
@@ -193,6 +218,21 @@ function BookingSummaryRightPanel({
                 })
               : ""}
           </Box>
+          {servicePackages > 0 && (
+            <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
+              <img src={InfoIcon} />
+              <Typography sx={{ fontSize: "12px", paddingTop: "5px" }}>
+                {servicePackages}{" "}
+                {servicePackages > 1
+                  ? `${locales[language].SERVICES} ${locales[language].ARE} `
+                  : `${locales[language].SERVICE} ${locales[language].IS} `}{" "}
+                {locales[language].SERVICE_PACKAGE_NOTE_1}{" "}{` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`}
+                {/* {regularServices > 0
+                  ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${regularServices} ${locales[language].SERVICE_PACKAGE_NOTE_3}`
+                  : ""} */}
+              </Typography>
+            </Box>
+          )}
           {!isUpdateAppointment && (
             <Box sx={AppointmentStyles().addMoreLink}>
               <Button onClick={() => handleServiceAddMore()} sx={AppointmentStyles().addMoreLinkText}>
@@ -235,9 +275,7 @@ function BookingSummaryRightPanel({
                 {recurringDetails.map((item, index) => {
                   const selections = item?.recurring?.recurring_type_selections;
                   const service = _find(services, (service) => service?.id === item.serviceId);
-                  const appointmentsCount =
-                    _find(servicesWithRecurring, (service) => service?.serviceId === item.serviceId)
-                      ?.appointmentCount || 0;
+                  const appointmentsCount = getAppointmentCount(item.serviceId) || 0;
                   return (
                     <>
                       <Box sx={{ marginTop: "20px" }}>
@@ -475,7 +513,7 @@ function BookingSummaryRightPanel({
         {recurringDetails?.length ? (
           <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
             <img src={InfoIcon} />
-            <Typography>{locales[language].RECURRING_APPOINTMENT_NOTE}</Typography>
+            <Typography sx={{ fontSize: "12px" }}>{locales[language].RECURRING_APPOINTMENT_NOTE}</Typography>
           </Box>
         ) : (
           ""
