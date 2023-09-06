@@ -94,7 +94,6 @@ function PractitionerGroupTabs({
     });
     setPractitionerDetails(updatedServiceSelectionGrouped);
   };
-
   // to preselect practitioner for appointment from calender
   const isFirstRun = useRef(true);
   useEffect(() => {
@@ -106,8 +105,7 @@ function PractitionerGroupTabs({
       serviceSelectionGrouped.forEach((element) => {
         if (element?.services?.length) {
           element?.services.forEach((eachService) => {
-            const practitioner =
-              practitionerData?.length > 0 && practitionerData.find((practitioner) => practitioner.id === trainerId);
+            const practitioner = practitionerData.find((item) => item.id?.toString() === trainerId?.toString());
             if (!eachService?.practitioner && practitioner) {
               updatePractitionerId(eachService?.id, false, trainerId);
             }
