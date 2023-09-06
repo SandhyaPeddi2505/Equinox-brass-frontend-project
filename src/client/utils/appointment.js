@@ -2,11 +2,13 @@ import { ANY_PRACTITIONER_IDS, OTHER_MEETINGS } from "../../../config/app-config
 
 import { DATE_CONFIG } from "@config/app-config";
 import Icons from "@assets/images/icons";
-import { find as _find } from "lodash";
+import { find as _find, isEmpty } from "lodash";
 import { locales } from "@translations";
 import { getMomentDate } from "@utils/date";
 import moment from "moment";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 
+require("moment-timezone");
 export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
   return icn ? icn.url : "";
@@ -470,9 +472,13 @@ export const getAnyGenderPractitioners = (language) => {
     anyNonBinaryPractitioner
   };
 };
-export const isLessThan24Hours = (dateString) => {
-  const currentDate = moment().toDate();
-  const difference = currentDate.getTime() - getMomentDate(dateString).getTime();
-  const hoursInMilliSeconds = 1000 * 60 * 60 * 24; // milliseconds * seconds * minutes
-  return Math.abs(difference) < hoursInMilliSeconds;
+export const isLessThanMinutes = (dateString, minutes = 1440) => {
+  let defaultLocation = null;
+
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
+  const targetDate = moment.tz(dateString, DATE_CONFIG.DATETIME_FORMAT, defaultLocation?.timezone);
+  const currentDate = moment().tz(defaultLocation?.timezone);
+  return targetDate.diff(currentDate, "minutes") < minutes;
 };
