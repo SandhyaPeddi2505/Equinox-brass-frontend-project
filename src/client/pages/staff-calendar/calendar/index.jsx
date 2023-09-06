@@ -647,7 +647,7 @@ const CalenderView = ({
   const openDatePicker = Boolean(dateAnchorEl);
   const idCalendar = openDatePicker ? "simple-popover-date" : undefined;
   const setValue = (val) => {
-    const date = getMomentDate(val);
+    const date = getMomentDate(val?.$d);
     setDefaultDate(date);
     setWeekStart(moment(date).startOf("week").format());
     if (filterApplied) {
