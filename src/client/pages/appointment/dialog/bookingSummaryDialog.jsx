@@ -173,7 +173,12 @@ const BookingSummaryDialog = ({
         const service = serviceSelection.find((e) => e.id === item.serviceId);
         if (service) {
           const totalAppointmentsForEachService = Number(getNumberOfAppointments(item.recurring));
-          const paymentApplicableAppointmentsCount = totalAppointmentsForEachService - service.quantity;
+          const paymentApplicableAppointmentsCount =
+            (service.isPackage &&
+              (totalAppointmentsForEachService > service.quantity
+                ? totalAppointmentsForEachService - service.quantity
+                : 0)) ||
+            totalAppointmentsForEachService;
           const addOns = services.length ? services.find((e) => e.id === item.serviceId)?.addOns : [];
           let addOnRecurringTotalAmount = 0;
           let addOnRecurringTotalTax = 0;
