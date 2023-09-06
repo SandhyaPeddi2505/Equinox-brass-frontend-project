@@ -308,6 +308,7 @@ const AppointmentDetails = () => {
         </Grid>
         <Grid item lg={4} md={4}>
           <PaymentDetails
+            appointmentDetails={appointmentDetails}
             customerDetails={customerData}
             serviceDetails={customerData?.serviceDetail}
             servicePaymentDetails={customerData?.servicePaymentDetails}
