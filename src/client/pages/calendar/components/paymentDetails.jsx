@@ -588,7 +588,7 @@ export default function PaymentDetails({
               <Divider sx={CalendarStyles().grandTotalDivider}></Divider>
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
-              <Typography sx={CalendarStyles().gratuityText}>{"Card On File"}</Typography>
+              <Typography sx={CalendarStyles().gratuityText}>{locales[language].CARD_ON_FILE}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
               <img
