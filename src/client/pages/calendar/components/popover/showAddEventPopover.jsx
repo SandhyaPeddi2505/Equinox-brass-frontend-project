@@ -5,6 +5,8 @@ import CalendarStyles from "../../calendarStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import AddIcon from "@mui/icons-material/Add";
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
 import AddOtherDialog from "../../../appointment/dialog/otherAppointmentDialog";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 const NewAppointmentDialog = lazy(() => import("../../../appointment/dialog/newAppointmentDialog"));
@@ -14,8 +16,11 @@ export default function ShowAddEventPopover({
   trainerId,
   handleCloseShowAddEvent,
   fetchEvents,
-  selectedLocation
+  selectedLocation,
+  setDate,
+  isWeekView
 }) {
+  console.log(trainerId, "TrainerId");
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
@@ -47,7 +52,18 @@ export default function ShowAddEventPopover({
     setIsOpenSuccessPopup(true);
     setAppointmentOpen(false);
   };
-
+  const setSuccessPopup = () => {
+    setIsOpenSuccessPopup(false);
+    onClose();
+  };
+  const getEvents = (date) => {
+    let selDate = date;
+    if (isWeekView) {
+      selDate = moment(date).startOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    }
+    setDate(selDate);
+    fetchEvents(selDate);
+  };
   return (
     <>
       {showOtherAppointment && (
@@ -64,8 +80,10 @@ export default function ShowAddEventPopover({
       {isOpenSuccessPopup && (
         <SuccessPopUp
           open={isOpenSuccessPopup}
-          onClose={() => setIsOpenSuccessPopup(false)}
+          onClose={() => setSuccessPopup()}
           successData={successData}
+          fetchCalendarEvents={getEvents}
+          addEventWithTooltip={true}
         />
       )}
       {isAppointmentOpen && (
@@ -76,6 +94,7 @@ export default function ShowAddEventPopover({
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={(data) => setSuccessData(data)}
           trainerId={event?.resourceId || trainerId}
+          date={event?.start}
         />
       )}
       <Box>

@@ -1,10 +1,11 @@
-import React from "react";
-import { Chip } from "@mui/material";
-import { locales } from "@translations";
+import { DATE_CONFIG, MEMBERSHIP_TYPE } from "@config/app-config";
+import { find as _find, toLower as _toLower, toUpper as _toUpper, trim as _trim } from "lodash";
+
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
-import { toLower as _toLower, trim as _trim, toUpper as _toUpper } from "lodash";
-import { MEMBERSHIP_TYPE, DATE_CONFIG } from "@config/app-config";
+import { Chip } from "@mui/material";
+import React from "react";
 import { getFullServiceName } from "./appointment";
+import { locales } from "@translations";
 import moment from "moment";
 
 export const calculateServiceDuration = (service) => {
@@ -26,26 +27,31 @@ export const getEventServicesFormatted = (services, language, parentServiceName)
   }
   return serviceName;
 };
-export const getTimeDurationFormatted = (startDate, endDate) => {
+export const getServiceByEventInstanceId = (services, eventInstanceId) => {
+  return _find(services, (service) => service?.eventInstanceId === eventInstanceId);
+};
+export const getTimeDurationFormatted = (startDate, endDate, cleanup = 0) => {
   // Format start time
   const startTime = startDate.toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
     hour12: true
   });
-
   // Format end time
   const endTime = endDate.toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
     hour12: true
   });
-
   // Calculate duration in minutes
-  const duration = Math.round((endDate - startDate) / 1000 / 60);
+  const duration = Math.round((endDate - startDate) / 1000 / 60) + cleanup;
 
-  // Construct the final output string
-  return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
+  if (duration >= 780) {
+    return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | All Day`;
+  } else {
+    // Construct the final output string
+    return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
+  }
 };
 export function removeSpecialCharacters(str) {
   return str.replace(/[^a-zA-Z0-9]/g, "");

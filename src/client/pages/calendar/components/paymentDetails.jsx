@@ -1,48 +1,51 @@
-import React, { useState, useEffect } from "react";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import CalendarStyles from "../calendarStyleConstants";
-
 import {
   Box,
-  Dialog,
-  Paper,
-  Typography,
-  MenuItem,
-  Grid,
-  Divider,
   Button,
-  TextField,
   Collapse,
-  Select,
-  InputLabel,
+  Dialog,
+  Divider,
   FormControl,
-  InputAdornment
+  Grid,
+  InputAdornment,
+  InputLabel,
+  MenuItem,
+  Paper,
+  Select,
+  TextField,
+  Typography
 } from "@mui/material";
-import { successMessage, GRATUITY_PERCENTAGES, REGEX, GRATUITY } from "@config/app-config";
-import { useForm } from "react-hook-form";
-import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
-import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
-import { locales } from "@translations";
+import { GRATUITY, GRATUITY_PERCENTAGES, REGEX, successMessage, CUSTOM_GRATUITY } from "@config/app-config";
+import React, { useEffect, useState } from "react";
+import { getPercentage, getPriceFormat } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
-import DeleteAction from "@assets/images/svg/deleteAction.svg";
-import { updateMarkAsPaid } from "../../../redux/slices/universalCalendar.slice";
-import { showSnackBar } from "@redux/slices/global";
-import CloseIcon from "@mui/icons-material/Close";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { getDateTime } from "@utils/date.js";
-import { getCachedUser } from "@config/msal-auth";
-import { getFullName } from "@utils/appointment.js";
+
 import Backdrop from "@components/loader";
-import { getPriceFormat, getPercentage } from "@utils/appointment";
+import CalendarStyles from "../calendarStyleConstants";
+import CloseIcon from "@mui/icons-material/Close";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
+import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { getCachedUser } from "@config/msal-auth";
+import { getDateTime } from "@utils/date.js";
+import { getFullName } from "@utils/appointment.js";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { updateMarkAsPaid } from "../../../redux/slices/universalCalendar.slice";
+import { useForm } from "react-hook-form";
+import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
+import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
+import { first as _first, get as _get } from "lodash";
 
 export default function PaymentDetails({
   servicePaymentDetails,
   serviceDetails,
   customerDetails,
   selectedEvent,
-  setIsPaid
+  setIsPaid,
+  serviceName,
+  currencyCode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -56,16 +59,20 @@ export default function PaymentDetails({
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [isMarkAsPaid, setIsMarkAsPaid] = useState(customerDetails?.isPaid);
-  const [customGratuityType, setCustomGratuityType] = useState(GRATUITY.CUSTOM_DOLLAR);
+  const [customGratuityType, setCustomGratuityType] = useState(currencyCode);
   const [isEdit, setIsEdit] = useState(false);
   const [isValidForm, setIsValidForm] = useState(true);
+  const CUSTOM_GRATUITY_OPTIONS = [
+    { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
+    _get(CUSTOM_GRATUITY, `[1]`)
+  ];
   /* This is for temporary purpose, once we are good with the data then we are going to change */
 
   const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
 
   const getAddOnsRate = () => {
-    if (serviceDetails?.addOn) {
-      return serviceDetails?.addOn?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
+    if (serviceDetails?.addons) {
+      return serviceDetails?.addons?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
     } else {
       return 0;
     }
@@ -132,12 +139,12 @@ export default function PaymentDetails({
     if (isMarkAsPaid) {
       const payload = {
         updatedBy: getCachedUser().username?.toLowerCase(),
-        clientId: selectedEvent?.customerId,
-        appointmentId: selectedEvent?.id,
+        clientId: selectedEvent?.clientId,
+        appointmentId: selectedEvent?.eventInstanceId,
         isMarkAsPaid: !isMarkAsPaid
       };
 
-      updateMarkAsPaid1(payload);
+      markAsPaid(payload);
     } else {
       setIsUpdateForm(true);
     }
@@ -164,7 +171,7 @@ export default function PaymentDetails({
     setIsServicePaymentExpanded(!isServicePaymentExpanded);
   };
 
-  const updateMarkAsPaid1 = (payload) => {
+  const markAsPaid = (payload) => {
     setLoading(true);
     dispatch(updateMarkAsPaid(payload))
       .unwrap()
@@ -195,19 +202,20 @@ export default function PaymentDetails({
         handleUpdateClose();
       });
   };
-  const options = ["Desk Staff", "Practner", "Others"];
+  const options = ["Desk Staff", "Practitioner", "Others"];
   const handleSave = (e) => {
     // setLoading(true);
     if (invoiceId && updatedBy) {
       setIsValidForm(true);
       const payload = {
-        updatedBy,
+        updatedByType: updatedBy,
+        updatedBy: getCachedUser().username?.toLowerCase(),
         invoiceId,
-        clientId: selectedEvent?.customerId,
-        appointmentId: selectedEvent?.id,
+        clientId: selectedEvent?.clientId,
+        appointmentId: selectedEvent?.eventInstanceId,
         isMarkAsPaid: !isMarkAsPaid
       };
-      updateMarkAsPaid1(payload);
+      markAsPaid(payload);
     } else {
       setIsValidForm(false);
     }
@@ -266,7 +274,7 @@ export default function PaymentDetails({
                     {getFullName(customerDetails?.firstname, customerDetails?.lastname)}
                   </Typography>
                   <Typography sx={CalendarStyles().grandTotalText}>
-                    {locales[language].GRAND_TOTAL}- {`${GRATUITY.CUSTOM_DOLLAR}${calculateGrandTotal()}`}
+                    {locales[language].GRAND_TOTAL}- {`${currencyCode}${calculateGrandTotal()}`}
                   </Typography>
                 </Box>
               </Box>
@@ -275,7 +283,7 @@ export default function PaymentDetails({
 
             <Divider sx={CalendarStyles().divider} />
             <Typography sx={CalendarStyles().dateTimeText}>
-              {locales[language].DATE_TIME} - {getDateTime(serviceDetails?.dateAndTime, true)}
+              {locales[language].DATE_TIME} - {getDateTime(new Date(), true)}
             </Typography>
             <br />
             {isAdmin ? (
@@ -377,7 +385,7 @@ export default function PaymentDetails({
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
           <Divider sx={CalendarStyles().divider}></Divider>
           <Grid container spacing={2}>
-            {serviceDetails?.name && (
+            {serviceName && (
               <>
                 <Grid
                   item
@@ -388,9 +396,7 @@ export default function PaymentDetails({
                   <Typography>{locales[language].SERVICE?.toUpperCase()}</Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().paymentGridPadding}>
-                  <Typography sx={CalendarStyles().collapseTablePurchaseBold}>
-                    {serviceDetails?.name?.toUpperCase()}
-                  </Typography>
+                  <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceName.toUpperCase()}</Typography>
                 </Grid>
                 <Grid
                   item
@@ -398,13 +404,13 @@ export default function PaymentDetails({
                   md={6}
                   sx={{ ...CalendarStyles().paymentGridPadding, ...CalendarStyles().gridAlignEnd }}
                 >
-                  <Typography sx={CalendarStyles().paymentValue}>{`${GRATUITY.CUSTOM_DOLLAR}${getPriceFormat(
+                  <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${getPriceFormat(
                     serviceDetails?.rate
                   )}`}</Typography>
                 </Grid>
               </>
             )}
-            {serviceDetails?.addOn && (
+            {serviceDetails?.addons && (
               <>
                 <Grid
                   item
@@ -413,15 +419,15 @@ export default function PaymentDetails({
                   sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
                 >
                   <Typography sx={{ ...CalendarStyles().collapseTableBody, ...CalendarStyles().textCaptilize }}>
-                    {serviceDetails?.addOn?.map((addOn, key) => {
-                      return <div key={key}>{addOn?.name}</div>;
+                    {serviceDetails?.addons?.map((item, key) => {
+                      return <div key={key}>{item?.name}</div>;
                     })}
                   </Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
                   <Typography sx={CalendarStyles().collapseTableBody}>
-                    {serviceDetails?.addOn?.map((addOn, key) => {
-                      return <div key={key}>{`${GRATUITY.CUSTOM_DOLLAR}${getPriceFormat(addOn?.rate)}`}</div>;
+                    {serviceDetails?.addons?.map((item, key) => {
+                      return <div key={key}>{`${currencyCode}${getPriceFormat(item?.rate)}`}</div>;
                     })}
                   </Typography>
                 </Grid>
@@ -442,7 +448,7 @@ export default function PaymentDetails({
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
               <Typography sx={CalendarStyles().paymentValue}>
-                {`${GRATUITY.CUSTOM_DOLLAR}${
+                {`${currencyCode}${
                   servicePaymentDetails?.extraDiscount
                     ? getPriceFormat(servicePaymentDetails?.extraDiscount)
                     : getPriceFormat(0)
@@ -458,9 +464,7 @@ export default function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].SUB_TOTAL}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              <Typography sx={CalendarStyles().paymentValue}>{`${GRATUITY.CUSTOM_DOLLAR}${getPriceFormat(
-                subTotal
-              )}`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${getPriceFormat(subTotal)}`}</Typography>
             </Grid>
             <Grid
               item
@@ -471,7 +475,7 @@ export default function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              <Typography sx={CalendarStyles().paymentValue}>{`${GRATUITY.CUSTOM_DOLLAR}${
+              <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${
                 servicePaymentDetails?.tax ? getPriceFormat(servicePaymentDetails?.tax) : getPriceFormat(0)
               }`}</Typography>
             </Grid>
@@ -482,22 +486,26 @@ export default function PaymentDetails({
               sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
             >
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].GRATUITY}</Typography>
-              {!isMarkAsPaid && subTotal > 0 && (
-                <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
-              )}
-              {!isMarkAsPaid && subTotal > 0 && (
-                <img src={DeleteAction} onClick={() => handleGratuityDelete()} style={CalendarStyles().editIcon} />
+              {!selectedEvent?.cancelled && (
+                <>
+                  {!isMarkAsPaid && subTotal > 0 && (
+                    <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
+                  )}
+                  {!isMarkAsPaid && subTotal > 0 && (
+                    <img src={DeleteAction} onClick={() => handleGratuityDelete()} style={CalendarStyles().editIcon} />
+                  )}
+                </>
               )}
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
               {gratuity && (
                 <Typography sx={CalendarStyles().paymentValue}>
                   {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
-                    ? customGratuityType === GRATUITY.CUSTOM_DOLLAR
-                      ? " "
-                      : `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
+                    ? (customGratuityType === currencyCode && " ") ||
+                      `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
                     : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
-                  ${getPriceFormat(gratuityAmount)}
+                  {currencyCode}
+                  {getPriceFormat(gratuityAmount)}
                 </Typography>
               )}
             </Grid>
@@ -544,10 +552,10 @@ export default function PaymentDetails({
                               sx={CalendarStyles().customGratuityDropdown}
                               MenuProps={CommonStyleConstants().selectDropDownBG}
                             >
-                              {[GRATUITY.CUSTOM_DOLLAR, GRATUITY.CUSTOM_PERCENTAGE].map((item) => {
+                              {CUSTOM_GRATUITY_OPTIONS.map((item) => {
                                 return (
-                                  <MenuItem key={item} value={item}>
-                                    {item}
+                                  <MenuItem key={item.value} value={item.key}>
+                                    {item.key}
                                   </MenuItem>
                                 );
                               })}
@@ -580,9 +588,9 @@ export default function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>{locales[language].GRAND_TOTAL}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>{`${
-                GRATUITY.CUSTOM_DOLLAR
-              }${calculateGrandTotal()}`}</Typography>
+              <Typography
+                sx={CalendarStyles().collapseTablePurchaseTotal}
+              >{`${currencyCode}${calculateGrandTotal()}`}</Typography>
             </Grid>
           </Grid>
         </Collapse>

@@ -112,7 +112,12 @@ const SelectLocation = ({
     }
   }, [locationData, selectedStates]);
 
+  const isSkipDuplicateRun = useRef(true);
   useEffect(() => {
+    if (isSkipDuplicateRun.current) {
+      isSkipDuplicateRun.current = false;
+      return;
+    }
     dispatch(masterAllLocations()).then((resp) => {
       setAllMasterLocations(resp?.payload?.data);
     });

@@ -76,7 +76,8 @@ module.exports = {
     notAvailable: "not available",
     emailExist: "Entered email is already exist.",
     selectReason: "Please Select the reason.",
-    phoneNumberLength: "Phone number should have exactly 10 digits"
+    phoneNumberLength: "Phone number should have exactly 10 digits",
+    maxLength: "Max length is 500 characters"
   },
   successMessage: {
     userCreated: "User Created Successfully!",
@@ -178,7 +179,8 @@ module.exports = {
     TIME_24_HRS: "HH:mm",
     HOUR_MINUTE: "HH:mm",
     HOUR_MINUTE_SECOND: "HH:mm:ss",
-    ADD_MINUTES: "minutes"
+    ADD_MINUTES: "minutes",
+    DATETIME_FORMAT: "YYYY-MM-DD HH:mm:ss.S"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -505,7 +507,8 @@ module.exports = {
     ManageLocations: 8,
     ManageBookings: 9,
     ViewSOAPnotes: 10,
-    ManageSKULocations: 17
+    ManageSKULocations: 17,
+    ManageLateCancellation: 18
   },
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
@@ -615,5 +618,9 @@ module.exports = {
     male: "Male",
     female: "Female",
     non_binary: "Non Binary"
+  },
+  CALENDER_VIEWS: {
+    DAY: "day",
+    WEEK: "week"
   }
 };

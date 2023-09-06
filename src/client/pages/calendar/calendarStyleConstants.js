@@ -42,10 +42,6 @@ const CalendarStyles = () => {
     }
   };
   const appointmentPopoverBox = {
-    width: "100%",
-    height: "100%",
-    transform: "translate(0px, 0)",
-    backgroundColor: "rgba(0,0,0,0.3)",
     "&.MuiPaper-root": {
       backgroundColor: "transparent",
       boxShadow: "none"
@@ -921,6 +917,14 @@ const CalendarStyles = () => {
     marginTop: "24px",
     color: (theme) => theme.palette.success.accentGreen
   };
+  const cancelledApptText = {
+    display: "flex",
+    gap: "8px",
+    fontWeight: "500",
+    fontSize: "14px",
+    marginTop: "24px",
+    color: "#E56D8D"
+  };
   const checkInIcon = {
     marginRight: "4px"
   };
@@ -1142,7 +1146,8 @@ const CalendarStyles = () => {
     border: 1,
     textTransform: "capitalize",
     paddingRight: "14px",
-    paddingLeft: "14px"
+    paddingLeft: "14px",
+    "&:hover": { backgroundColor: "#8c71df" }
   };
   const timeIcon = { color: "#8c71df", width: "20px" };
   const autoCompleteTextFeild = {
@@ -1198,7 +1203,21 @@ const CalendarStyles = () => {
     paddingLeft: "15px"
   };
   const recurringIcon = { paddingRight: "3px", paddingBottom: "5px" };
+  const cancelBarBox = { backgroundColor: "#ffdae1", color: "#fc7693", marginTop: "10px", marginBottom: "-10px" };
+  const cancelCount = {
+    width: "100%",
+    backgroundColor: "#ffdae1",
+    marginBottom: "10px",
+    fontWeight: "bold",
+    cursor: "pointer",
+    textAlign: "center",
+    color: "#fc7693"
+  };
+  const cancelCountText = { width: "100%", color: "#fc7693", fontWeight: "bold", cursor: "pointer" };
   return {
+    cancelBarBox,
+    cancelCount,
+    cancelCountText,
     changeTrainerCalendarViewText,
     changeTrainerCalendarViewSubText,
     popOverContainer,
@@ -1407,7 +1426,8 @@ const CalendarStyles = () => {
     validationText,
     clientDetailsBox,
     paidClientDetailsBox,
-    recurringIcon
+    recurringIcon,
+    cancelledApptText
   };
 };
 

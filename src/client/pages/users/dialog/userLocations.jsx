@@ -36,7 +36,6 @@ import { showSnackBar } from "@redux/slices/global";
 
 const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onClose, addNewUser }) => {
   const [currentLocation, setCurrentLocation] = useState({});
-  console.log("✅ currentLocation    ", currentLocation);
 
   const [formChipsState, setFormChipsState] = useState(false);
   const [selectedData, setSelectedData] = useState();
@@ -46,8 +45,6 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
   const [selectedLocationRoles, setSelectedLocationRoles] = useState([]);
   const [selectLocationDetails, setLocationDetails] = useState({});
   const [allLocationList, setAllLocationList] = useState([]);
-
-  console.log("✅ allLocationList    ", allLocationList);
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const locationStore = useSelector((state) => state[REDUX_KEYS.USERS]);
@@ -97,8 +94,6 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
     setCurrentLocation(locationStore.setData.data[0]);
   }, []);
 
-  console.log("✅ allLocationList    ", allLocationList);
-
   function renameKeys(obj, newKeys) {
     const keyValues = Object.keys(obj).map((key) => {
       const newKey = newKeys[key] || key;
@@ -110,7 +105,6 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
   const handleLocationChange = (e) => {
     // e.preventDefault();
     // setNewSelectedLocationId(e.target.value);
-    console.log("✅ element    ", e.target.value);
     const newRole = [];
     locationStore?.setData?.data?.map((data) => {
       if (data.id === e.target.value) {
@@ -130,7 +124,6 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
     // setSelectedLocation(selectedLocation);
   };
   const handleSelectRoles = (obj) => {
-    console.log("✅ obj    ", obj);
     const renamedObj = [];
     obj.map((d) => {
       const newKeys = { key: "id", value: "name" };
@@ -159,8 +152,6 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
   const selectCurrentLocation = (obj) => {
     setCurrentLocation(obj);
   };
-
-  console.log("✅ locationStore.setData.data    ", locationStore);
 
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
@@ -211,7 +202,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
                   >
                     <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
                       {obj.name}
-                      {obj?.isDefault && <HomeOutlinedIcon sx={UserStyles().flexEnd} />}
+                      {obj?.isDefault && <HomeOutlinedIcon />}
                     </ListItemButton>
                   </ListItem>
                 </List>

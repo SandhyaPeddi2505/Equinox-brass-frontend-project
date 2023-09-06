@@ -4,6 +4,7 @@ import { DATE_CONFIG } from "@config/app-config";
 import Icons from "@assets/images/icons";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
+import { getMomentDate } from "@utils/date";
 import moment from "moment";
 
 export const getGroupIconURL = (groupIconName = "na") => {
@@ -92,7 +93,7 @@ export const convertTime12to24 = (time12h) => {
   let tempTime = time12h;
   if (!timeRegex.test(time12h)) {
     tempTime = moment(time12h).format(DATE_CONFIG.TIME_FORMAT_AM_PM);
-  } 
+  }
 
   const [time, modifier] = tempTime.split(" ");
   let [hours, minutes] = time.split(":");
@@ -189,15 +190,16 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
   let total = 0;
   if (services.length) {
     services.forEach((item) => {
-      if (services.length && validServices.find((e) => e.id === item.id)) {
+      const validServiceData = validServices.find((e) => e.id === item.id);
+      if (services.length && validServiceData) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
-        const addons = validServices.find((e) => e.id === item.id)?.addOns;
+        const addons = validServiceData?.addOns;
         if (recurringService) {
           //recurring service price
           total += recurringService.recurringCharges;
           //recurring addons price
           total += Number(recurringService.addOnRecurringTotalAmount);
-        } else {
+        } else if (!validServiceData?.isPackage) {
           if (addons?.length) {
             // All addons price
             total += addons?.reduce((acc, eachAddon) => acc + eachAddon.rate, 0);
@@ -214,13 +216,14 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
   let totalTax = 0;
   if (services.length) {
     services.forEach((item) => {
-      if (services.length && validServices.find((e) => e.id === item.id)) {
+      const validServiceData = validServices.find((e) => e.id === item.id);
+      if (services.length && validServiceData) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
-        const addons = validServices.find((e) => e.id === item.id)?.addOns;
+        const addons = validServiceData?.addOns;
         if (recurringService) {
           //recurring service tax
           totalTax += Number(recurringService.recurringTax || 0);
-        } else {
+        } else if (!validServiceData?.isPackage) {
           // All addons tax
           if (addons?.length) {
             totalTax += addons.reduce((acc, eachAddon) => {
@@ -304,7 +307,7 @@ export const getCapitalizedText = (text) => {
   return text?.replace(text[0], text[0].toUpperCase());
 };
 export const getPriceFormat = (price) => {
-  if (price) {
+  if (price && Number(price) > 0) {
     return Number(price).toFixed(2);
   }
   return 0;
@@ -466,4 +469,10 @@ export const getAnyGenderPractitioners = (language) => {
     anyMalePractitioner,
     anyNonBinaryPractitioner
   };
+};
+export const isLessThan24Hours = (dateString) => {
+  const currentDate = moment().toDate();
+  const difference = currentDate.getTime() - getMomentDate(dateString).getTime();
+  const hoursInMilliSeconds = 1000 * 60 * 60 * 24; // milliseconds * seconds * minutes
+  return Math.abs(difference) < hoursInMilliSeconds;
 };

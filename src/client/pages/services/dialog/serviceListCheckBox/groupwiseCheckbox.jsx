@@ -21,7 +21,7 @@ import { useDispatch, useSelector } from "react-redux";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import SearchIcon from "@mui/icons-material/Search";
-import TuneIcon from "@mui/icons-material/Tune";
+import filterIcon from "@assets/images/svg/filter-icon.svg";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { isEmpty, filter as _filter } from "lodash";
@@ -282,7 +282,20 @@ const GroupwiseCheckbox = ({
                       key={serviceId}
                       nodeId={serviceId}
                       label={displayName}
-                      sx={{ "&.treeGroup > .MuiTreeItem-content": { padding: "10px 8px" } }}
+                      sx={{
+                        ".MuiTreeItem-content": {
+                          padding: "10px 8px",
+                          "&:hover": {
+                            backgroundColor: "transparent !important"
+                          }
+                        },
+                        "&.treeGroup > .MuiTreeItem-content": {
+                          padding: "10px 8px",
+                          "&:hover": {
+                            backgroundColor: "transparent !important"
+                          }
+                        }
+                      }}
                     >
                       {addOnsSubGrpServs.map(({ serviceId, serviceName, displayName }) => (
                         <TreeItem
@@ -310,7 +323,20 @@ const GroupwiseCheckbox = ({
                           key={serviceId}
                           nodeId={serviceId}
                           label={displayName}
-                          sx={{ "&.treeSubGroup > .MuiTreeItem-content": { padding: "10px 8px" } }}
+                          sx={{
+                            ".MuiTreeItem-content": {
+                              padding: "10px 8px",
+                              "&:hover": {
+                                backgroundColor: "transparent !important"
+                              }
+                            },
+                            "&.treeSubGroup > .MuiTreeItem-content": {
+                              padding: "10px 8px",
+                              "&:hover": {
+                                backgroundColor: "transparent !important"
+                              }
+                            }
+                          }}
                         >
                           {services.map(({ serviceId, serviceName, displayName }) => (
                             <TreeItem
@@ -411,7 +437,7 @@ const GroupwiseCheckbox = ({
             sx={CommonStyleConstants().filterButton}
             onClick={showHideFilter}
           >
-            <TuneIcon sx={{ color: (theme) => theme.palette.button.main }} /> {locales[language].FILTER}
+            <img src={filterIcon} style={{ marginLeft: "4px" }} /> {locales[language].FILTER}
             <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
           </Button>
 
@@ -422,6 +448,11 @@ const GroupwiseCheckbox = ({
             onClose={handleClose}
             MenuListProps={{
               "aria-labelledby": "basic-button"
+            }}
+            sx={{
+              ".MuiMenu-paper": {
+                backgroundColor: "#fff"
+              }
             }}
           >
             {!isEmpty(checkBoxDataListInit) &&

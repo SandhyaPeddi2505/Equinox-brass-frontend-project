@@ -300,7 +300,7 @@ const PractitionerEdit = () => {
                   InputProps={{
                     endAdornment: (
                       <InputAdornment position="end" sx={{ size: "2px" }}>
-                        <AttachMoneyIcon />
+                        <AttachMoneyIcon sx={{ fontSize: "16px" }} />
                       </InputAdornment>
                     )
                   }}
@@ -338,6 +338,7 @@ const PractitionerEdit = () => {
                       disableFocusRipple
                       id={loc.id}
                       sx={{
+                        color: "#737485",
                         paddingLeft: "11px",
                         "&:hover": {
                           cursor: "pointer",

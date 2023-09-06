@@ -1,6 +1,6 @@
 import "../index.scss";
 import { Box, Checkbox, Chip, FilledInput, FormControlLabel, IconButton, TextField, Typography } from "@mui/material";
-import { DATE_CONFIG, REGEX, TaxGroup, locationDefault } from "@config/app-config";
+import { DATE_CONFIG, REGEX, TaxGroup, locationDefault, PERMISSIONS } from "@config/app-config";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { useEffect, useState } from "react";
 import { editLocationDetails, editLocationRowDetails, fetchLocationDetails } from "@redux/slices/locationDefultSlice";
@@ -23,7 +23,6 @@ import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { useTheme } from "@mui/material/styles";
 import { hasAccess } from "@utils/client";
-import { PERMISSIONS } from "@config/app-config";
 import { decryptBase64ToJSONArray, getCurrencyByCountryCode } from "@utils/common.js";
 
 const propTypes = {
@@ -293,7 +292,7 @@ const LocationGridTable = (props) => {
                           defaultValue={availableData ? availableData : false}
                           sx={ServiceStyles().serviceAvailablitySelect}
                         >
-                          {AvailabilityDrop &&
+                          {AvailabilityDrop?.length &&
                             AvailabilityDrop.map((option) => (
                               <MenuItem key={option.key} value={option.value} sx={ServiceStyles().availabilityDrop}>
                                 {option.label}
@@ -343,10 +342,10 @@ const LocationGridTable = (props) => {
                           id="demo-simple-select-standard"
                           onChange={handleTaxChange}
                           label={locales[language].SELECT_TAXES}
-                          defaultValue={selectedTaxId ? selectedTaxId : 1}
+                          defaultValue={selectedTaxId || 1}
                           sx={ServiceStyles().serviceAvailablitySelect}
                         >
-                          {locationTaxData &&
+                          {locationTaxData?.length &&
                             locationTaxData?.map((option) => (
                               <MenuItem key={option.id} value={option.id} sx={ServiceStyles().locationTaxDataStyle}>
                                 {option.name}

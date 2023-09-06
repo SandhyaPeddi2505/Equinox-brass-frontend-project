@@ -1,26 +1,27 @@
-import React, { useState, useRef, useEffect } from "react";
-import Practitioner from "./practitioner";
-import { Box, Dialog, Grid, IconButton, Typography, Button } from "@mui/material";
-import { useForm } from "react-hook-form";
-import { useDispatch, useSelector } from "react-redux";
-import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
-import stepperStyle from "@components/CommonStyleConstants";
-import CloseIcon from "@mui/icons-material/Close";
-import Notes from "@pages/appointment/components/notes";
-import RescheduleStyles from "./RescheduleStyles";
+import { ANY_PRACTITIONER_IDS, PRACTITIONER_TYPES, PREFERENCES, RECURRING_TYPES_V2 } from "@config/app-config";
+import { Box, Button, Dialog, Grid, IconButton, Typography } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
+import { first as _first, isEmpty } from "lodash";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
-import { convertDateToUTC, getYearMonthDateFormat } from "@utils/date";
-import { encryptData } from "@utils/common";
-import { isEmpty, first as _first } from "lodash";
+import { useDispatch, useSelector } from "react-redux";
+
 import Availabilities from "./availabilities";
-import { locales } from "@translations";
 import Backdrop from "@components/loader";
-import { showSnackBar } from "@redux/slices/global";
-import SelectDateTime from "./dateTime";
+import CloseIcon from "@mui/icons-material/Close";
+import { DATE_CONFIG } from "@config/app-config";
+import Notes from "@pages/appointment/components/notes";
+import Practitioner from "./practitioner";
 import ReccuringComponent from "./recurring";
+import RescheduleStyles from "./RescheduleStyles";
+import SelectDateTime from "./dateTime";
+import { convertDateToUTC, getMomentDate } from "@utils/date";
+import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
+import { encryptData } from "@utils/common";
 import { findClosestTimeSlot } from "@utils/countDownTimer";
-import { PREFERENCES, RECURRING_TYPES_V2, ANY_PRACTITIONER_IDS, PRACTITIONER_TYPES } from "@config/app-config";
-import moment from "moment";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import stepperStyle from "@components/CommonStyleConstants";
+import { useForm } from "react-hook-form";
 
 const RescheduleAppointment = ({
   appointmentDetails,
@@ -80,7 +81,7 @@ const RescheduleAppointment = ({
       setValue("addons", customerDetails?.serviceDetail?.addons);
       setValue("locationId", appointmentDetails?.locationId);
       setValue("initialPractitioner", practitionerDetails);
-      setValue("appointmentDate", new Date(getYearMonthDateFormat(customerDetails?.appointmentNotes?.date)));
+      setValue("appointmentDate", getMomentDate(appointmentDetails?.appointmentDate));
       setSelectedPractitioner(practitionerDetails?.id);
       if (appointmentDetails.recurringType && isRecurringReschedule) {
         setReccuringData({
@@ -198,7 +199,7 @@ const RescheduleAppointment = ({
                 isReccuring: false,
                 startTime: selectedTimeSlot?.startTime,
                 endTime: selectedTimeSlot?.endTime,
-                addOns: [],
+                addOns: addons || [],
                 practitionerName: selectedTimeSlot?.employeeName
               }
             ]

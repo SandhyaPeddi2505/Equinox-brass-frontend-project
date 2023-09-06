@@ -12,12 +12,20 @@ import { getClientDetails } from "@redux/slices/client/details.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
-function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleIsCardAdded, cardSelected, setClientCardsList }) {
+function PaymentDetails({
+  clientCardsList,
+  grandTotal,
+  handleCardChange,
+  handleIsCardAdded,
+  cardSelected,
+  setClientCardsList,
+  currencyCode
+}) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
+  const customerListData = useSelector((state) => state.addNewClientReducer?.addClientListing?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const { language } = globalReducer;
-  const [showRefreshIcon, setShowRefreshIcon] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showRefreshButton, setShowRefreshButton] = useState(false);
   const delayTime = DELAY.CLIENT_ADD_CARD;
@@ -44,15 +52,16 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   };
 
   const getAddCardTokenDetails = () => {
-    const { country, state } = getCountryStateNameByIds(customerDetails?.countryId, customerDetails?.stateId);
+    const custData = customerDetails || customerListData;
+    const { state } = getCountryStateNameByIds(custData?.countryId, custData?.stateId);
     const payload = {
-      memberId: customerDetails?.externalId,
-      name: customerDetails?.name,
-      country: country || COUNTRY_NAMES.US,
-      city: customerDetails?.city,
+      memberId: custData?.externalId,
+      name: custData?.name,
+      country: custData?.countryCode?.toUpperCase() || COUNTRY_NAMES.US,
+      city: custData?.city,
       state,
-      postalCode: "",
-      email: customerDetails?.email
+      postalCode: custData?.zip || "",
+      email: custData?.email
     };
     return postAxiosCall(payload);
   };
@@ -67,9 +76,9 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
     setTimeout(() => {
       stopInterval(intervalId);
       if (isAddCardUpdated.current) {
-        setShowRefreshIcon(true);
+        setShowRefreshButton(true);
       } else {
-        setShowRefreshIcon(false);
+        setShowRefreshButton(false);
       }
       if (!getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY)) {
         setIsLoading(false);
@@ -79,6 +88,18 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
 
   const handleRefereshButton = () => {
     setIsLoading(true);
+    if (
+      getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY) &&
+      getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY).toLowerCase() !== STATUS_CHECKS.SUCCESS
+    ) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY),
+          type: STATUS_CHECKS.ERROR
+        })
+      );
+    }
     updateClientCardsList();
   };
 
@@ -112,10 +133,8 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
         setIsLoading(true);
         stopInterval(intervalId);
         isAddCardUpdated.current = false;
-        setShowRefreshIcon(false);
         checkIsClientUpdated();
       } else {
-        setShowRefreshIcon(false);
         setIsLoading(false);
         dispatch(
           showSnackBar({
@@ -138,10 +157,10 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
   };
 
   const updateClientCardsList = (clientUpdateInterval) => {
-    dispatch(getClientDetails(customerDetails?.externalId))
+    const custData = customerDetails || customerListData;
+    dispatch(getClientDetails(custData?.externalId))
       .unwrap()
       .then((resp) => {
-        setShowRefreshIcon(false);
         if (!showRefreshButton) {
           if (resp?.data?.cardOnFile?.length <= cardsCount) {
             timeLapsCount.current = timeLapsCount.current + 1;
@@ -183,7 +202,8 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
       <Box sx={{ marginLeft: "30px", marginRight: "30px", marginTop: "30px" }}>
         <Typography sx={AppointmentStyles().paymentCardDescription}>
           {" "}
-          {locales[language].PLEASE_SELECT_CARD} ${grandTotal}
+          {locales[language].PLEASE_SELECT_CARD} {currencyCode}
+          {grandTotal}
         </Typography>
         <RadioGroup
           onChange={handleCardChange}
@@ -202,14 +222,9 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
               })
             : ""}
         </RadioGroup>
-        {showRefreshIcon && (
-          <Box mt={2}>
-            <RefreshIcon onClick={handleReferesh} />
-          </Box>
-        )}
         {showRefreshButton && (
           <Box
-            disabled={!showRefreshIcon}
+            disabled={!showRefreshButton}
             onClick={() => {
               handleRefereshButton();
             }}
@@ -220,7 +235,7 @@ function PaymentDetails({ clientCardsList, grandTotal, handleCardChange, handleI
           </Box>
         )}
         <Box
-          disabled={!showRefreshIcon}
+          disabled={!showRefreshButton}
           onClick={() => {
             handleAddCard();
           }}

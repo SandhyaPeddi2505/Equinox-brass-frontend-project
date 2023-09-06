@@ -1,7 +1,7 @@
 import { Box, Button, Grid, Menu, MenuItem, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
 import { getCancelReasons, getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
-import { getCapitalizedText, getFullServiceName } from "@utils/appointment";
+import { getCapitalizedText, getFullServiceName, isLessThan24Hours } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -12,6 +12,7 @@ import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
+import CloseIcon from "@mui/icons-material/Close";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import Notes from "./tabs/notes";
 import { PERMISSIONS } from "@config/app-config";
@@ -22,13 +23,13 @@ import ServiceDetails from "../components/tabs/serviceDetails";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { decryptBase64ToJSONArray, getCurrencyByLocationId } from "@utils/common.js";
 import dialogUserImg from "@assets/images/user-img.png";
 import { emitter } from "@utils/emitter";
 import { getCachedUser } from "@config/msal-auth";
 import { getYearMonthDateFormat } from "@utils/date";
 import { hasAccess } from "@utils/client";
-import { isEmpty } from "lodash";
+import { isEmpty, first as _first } from "lodash";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
@@ -44,6 +45,7 @@ const AppointmentDetails = () => {
   const location = useLocation();
   const selectedEvent = location?.state?.selectedEvent;
   const showMyCalendar = location?.state?.showMyCalendar;
+  const calendarView = location?.state?.calendarView;
   const [isLoading, setLoading] = useState(false);
   const [isCheckIn, setIsCheckIn] = useState(false);
   const [appointmentCancel, setAppointmentCancel] = useState(false);
@@ -56,8 +58,11 @@ const AppointmentDetails = () => {
   const [cancellationReasons, setCancellationReasons] = useState([]);
   const [anchorEl, setAnchorEl] = useState(null);
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
+  const [isLessThan24, setIsLessThan24] = useState(false);
+
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
+  const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -100,6 +105,7 @@ const AppointmentDetails = () => {
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
+          setIsLessThan24(isLessThan24Hours(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
         }
         setLoading(false);
       })
@@ -172,7 +178,7 @@ const AppointmentDetails = () => {
   };
   const handleBackButton = () => {
     const selectedDate = getYearMonthDateFormat(selectedEvent?.start);
-    navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar } });
+    navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar, calendarView } });
   };
 
   // RESETTING UP HEADER BUTTON
@@ -217,7 +223,7 @@ const AppointmentDetails = () => {
           open={appointmentCancel}
           onClose={() => setAppointmentCancel(false)}
           setAppointmentSuccess={setAppointmentSuccess}
-          customerData={selectedEvent}
+          appointmentDetails={appointmentDetails}
           cancellationReasons={cancellationReasons}
         />
       )}
@@ -226,6 +232,7 @@ const AppointmentDetails = () => {
         appointmentDate={selectedEvent?.start}
         onClose={() => setAppointmentSuccess(false)}
         showMyCalendar={showMyCalendar}
+        calendarView={calendarView}
       />
       <Grid container spacing={4}>
         <Grid item lg={8} md={8}>
@@ -236,7 +243,7 @@ const AppointmentDetails = () => {
                   <img src={dialogUserImg} alt="logo-icon" style={CalendarStyles().profileImageStyle} />
                   <Typography sx={CalendarStyles().profileTypography}>
                     {`${getCapitalizedText(customerData?.firstname)}
-                     ${getCapitalizedText(customerData?.lastname)}`}
+                      ${getCapitalizedText(customerData?.lastname)}`}
                     <br />
                     <Box sx={CalendarStyles().customerIdContainer}>
                       <Typography sx={CalendarStyles().userHeaderContent}>
@@ -250,15 +257,24 @@ const AppointmentDetails = () => {
                     </Box>
                   </Typography>
                 </Box>
-                {!isCheckIn ? (
-                  <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
-                    <img height={16} src={CheckInIcon} style={CalendarStyles().checkInIcon} />
-                    {locales[language].CHECK_IN}
-                  </Typography>
+                {!selectedEvent?.cancelled ? (
+                  <>
+                    {!isCheckIn ? (
+                      <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
+                        <img height={16} src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                        {locales[language].CHECK_IN}
+                      </Typography>
+                    ) : (
+                      <Typography sx={CalendarStyles().checkedInText}>
+                        <img height={16} src={CheckedInIcon} />
+                        {locales[language].CHECKED_IN}
+                      </Typography>
+                    )}
+                  </>
                 ) : (
-                  <Typography sx={CalendarStyles().checkedInText}>
-                    <img height={16} src={CheckedInIcon} />
-                    {locales[language].CHECKED_IN}
+                  <Typography sx={CalendarStyles().cancelledApptText}>
+                    <CloseIcon />
+                    Appointment Cancelled
                   </Typography>
                 )}
               </Box>
@@ -277,7 +293,7 @@ const AppointmentDetails = () => {
                       name: customerData?.serviceDetail?.name
                     })}
                   </Typography>
-                  <ServiceDetails service={customerData?.serviceDetail} selectedEvent={selectedEvent} />
+                  <ServiceDetails service={customerData?.serviceDetail} />
                 </TabPanel>
                 <TabPanel value="2">
                   <Typography sx={CalendarStyles().notesListTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
@@ -298,6 +314,11 @@ const AppointmentDetails = () => {
             productPaymentDetails={customerData?.productPaymentDetails}
             selectedEvent={selectedEvent}
             setIsPaid={setIsPaid}
+            serviceName={getFullServiceName({
+              parentServiceName: appointmentDetails?.parentServiceName,
+              name: customerData?.serviceDetail?.name
+            })}
+            currencyCode={currencyCode}
           />
         </Grid>
       </Grid>
@@ -310,75 +331,94 @@ const AppointmentDetails = () => {
         {!isEmpty(customerData) && !isPaid ? (
           <>
             {" "}
-            {hasAccess(PERMISSIONS.CancelBooking, userLocations, selectedEvent?.locationId) && (
-              <Button
-                type="submit"
-                onClick={() => setAppointmentCancel(true)}
-                sx={DialogStyles().appointmentCancelBtnBorder}
-              >
-                {locales[language].CANCEL_APPOINTMENT}
-              </Button>
-            )}
-            {hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
+            {!selectedEvent?.cancelled && (
               <>
-                {!appointmentDetails?.recurringType ? (
-                  <Button
-                    onClick={() => {
-                      handleRescheduling(false);
-                    }}
-                    sx={DialogStyles().proceedButtons}
-                  >
-                    {locales[language].RESCHEDULE}
-                  </Button>
-                ) : (
-                  <>
+                {isLessThan24 ? (
+                  hasAccess(PERMISSIONS.ManageLateCancellation, userLocations, selectedEvent?.locationId) && (
                     <Button
-                      id="basic-button"
-                      aria-controls={open ? "basic-menu" : undefined}
-                      aria-haspopup="true"
-                      aria-expanded={open ? "true" : undefined}
-                      sx={DialogStyles().proceedButtons}
-                      onClick={handleClick}
+                      type="submit"
+                      onClick={() => setAppointmentCancel(true)}
+                      sx={DialogStyles().appointmentCancelBtnBorder}
                     >
-                      {locales[language].RESCHEDULE}
+                      {locales[language].CANCEL_APPOINTMENT}
                     </Button>
-                    <Menu
-                      id="basic-menu"
-                      anchorEl={anchorEl}
-                      open={open}
-                      onClose={handleClose}
-                      MenuListProps={{
-                        "aria-labelledby": "basic-button"
-                      }}
-                      anchorOrigin={{
-                        vertical: "top",
-                        horizontal: "center"
-                      }}
-                      transformOrigin={{
-                        vertical: "bottom",
-                        horizontal: "center"
-                      }}
-                    >
-                      <MenuItem
-                        onClick={() => {
-                          handleRescheduling(false);
-
-                          handleClose();
-                        }}
-                      >
-                        {locales[language].THIS_SESSION}
-                      </MenuItem>
-                      <MenuItem
-                        onClick={() => {
-                          handleRescheduling(true);
-                          handleClose();
-                        }}
-                      >
-                        {locales[language].FUTURE_SESSION}
-                      </MenuItem>
-                    </Menu>
-                  </>
+                  )
+                ) : (
+                  <Button
+                    type="submit"
+                    onClick={() => setAppointmentCancel(true)}
+                    sx={DialogStyles().appointmentCancelBtnBorder}
+                  >
+                    {locales[language].CANCEL_APPOINTMENT}
+                  </Button>
                 )}
+              </>
+            )}
+            {!isCheckIn && (
+              <>
+                {!selectedEvent?.cancelled &&
+                  hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
+                    <>
+                      {!appointmentDetails?.recurringType ? (
+                        <Button
+                          onClick={() => {
+                            handleRescheduling(false);
+                          }}
+                          sx={DialogStyles().proceedButtons}
+                        >
+                          {locales[language].RESCHEDULE}
+                        </Button>
+                      ) : (
+                        <>
+                          <Button
+                            id="basic-button"
+                            aria-controls={open ? "basic-menu" : undefined}
+                            aria-haspopup="true"
+                            aria-expanded={open ? "true" : undefined}
+                            sx={DialogStyles().proceedButtons}
+                            onClick={handleClick}
+                          >
+                            {locales[language].RESCHEDULE}
+                          </Button>
+                          <Menu
+                            id="basic-menu"
+                            anchorEl={anchorEl}
+                            open={open}
+                            onClose={handleClose}
+                            MenuListProps={{
+                              "aria-labelledby": "basic-button"
+                            }}
+                            anchorOrigin={{
+                              vertical: "top",
+                              horizontal: "center"
+                            }}
+                            transformOrigin={{
+                              vertical: "bottom",
+                              horizontal: "center"
+                            }}
+                          >
+                            <MenuItem
+                              onClick={() => {
+                                handleRescheduling(false);
+
+                                handleClose();
+                              }}
+                            >
+                              {locales[language].THIS_SESSION}
+                            </MenuItem>
+                            <MenuItem
+                              onClick={() => {
+                                handleRescheduling(true);
+                                handleClose();
+                              }}
+                            >
+                              {locales[language].FUTURE_SESSION}
+                            </MenuItem>
+                          </Menu>
+                        </>
+                      )}
+                    </>
+                  )}
               </>
             )}
           </>

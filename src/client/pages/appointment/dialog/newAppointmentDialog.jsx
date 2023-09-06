@@ -1,6 +1,6 @@
 import "../index.scss";
 
-import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH,STATUS_CHECKS } from "@config/app-config";
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, STATUS_CHECKS, USER_APPROACH } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
 import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
@@ -31,6 +31,7 @@ import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import get from "lodash.get";
 import { locales } from "@translations";
 import { useForm } from "react-hook-form";
+import { isServiceSelected } from "../../../utils/appointmentTabs";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -39,7 +40,8 @@ const NewAppointmentDialog = ({
   defaultServiceGroup,
   handleAppointmentSuccess,
   setSuccessData,
-  trainerId
+  trainerId,
+  date
 }) => {
   const formRef = useRef();
   const dispatch = useDispatch();
@@ -73,7 +75,7 @@ const NewAppointmentDialog = ({
   const [serviceSelection, setServiceSelection] = useState([]);
   const [servicePackageSelection, setServicePackageSelection] = useState([]);
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
-  /* -----Select date and time tab utils----- */
+  /* -----Select addons tab utils----- */
   const [serviceAddOns, setServiceAddOns] = useState([]);
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
@@ -84,23 +86,24 @@ const NewAppointmentDialog = ({
   });
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [selectedDate, setSelectedDate] = useState(date || new Date());
 
   const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
   const [practitionerDetails, setPractitionerDetails] = useState([]);
   const [allTabsPayload, setAllTabsPayload] = useState({});
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
-  const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-  const multiRecurringWithStatusPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload)?.data;
-  const hasError = multiRecurringWithStatusPayload.some(item => item.recurring.type === STATUS_CHECKS.ERROR);
+  const multiRecurringWithStatusPayload = useSelector(
+    (state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload
+  )?.data;
+  const hasError = multiRecurringWithStatusPayload.some((item) => item.recurring.type === STATUS_CHECKS.ERROR);
 
   const {
     register,
     handleSubmit,
     control,
     reset,
-    formState: { errors, isDirty },
+    formState: { errors },
     getValues,
     watch,
     trigger,
@@ -176,8 +179,9 @@ const NewAppointmentDialog = ({
     }
   };
   const handleRemoveService = (service) => {
-    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
+    if (serviceSelection?.length && isServiceSelected(serviceSelection, service)) {
       if (serviceSelection?.length === 1) {
+        setServiceSelection([]);
         setServiceSelectionGrouped([]);
         setAllTabsPayload([]);
       }
@@ -189,7 +193,7 @@ const NewAppointmentDialog = ({
           if (item.services?.length) {
             let modifiedServices = [];
             item.services.forEach((eachService) => {
-              if (eachService.id !== service.id) {
+              if (service.isPackage ? eachService.eventCode !== service.eventCode : eachService.id !== service.id) {
                 const practitionerService = checkPractitionerData(allTabsPayload, eachService.id)
                   ? checkPractitionerData(allTabsPayload, eachService.id)
                   : eachService;
@@ -249,7 +253,10 @@ const NewAppointmentDialog = ({
     {
       stepCount: 0,
       caption: locales[language].SEARCH_CUSTOMER_HEADER,
-      subCaption: getCustomerName(selectedCustomer) || hookFormName || locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption:
+        (selectUserApproach &&
+          (selectUserApproach === USER_APPROACH.EXISTING ? getCustomerName(selectedCustomer) : hookFormName)) ||
+        locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <NewAppointment
           getValues={getValues}
@@ -426,6 +433,10 @@ const NewAppointmentDialog = ({
     const result = await trigger(fieldsToBeValidated);
     if (result) {
       const { firstName, lastName, email, phone, membershipStatus } = getValues();
+      const locID = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+      const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
+      const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+      const countryId = _first(locations?.filter((location) => location.id === locID.locationId))?.countryId;
       const payload = {
         firstName,
         lastName,
@@ -433,7 +444,9 @@ const NewAppointmentDialog = ({
         email,
         createdBy,
         membershipStatus,
-        defaultLocation: defaultLocation?.locationName
+        defaultLocation: defaultLocation?.locationName,
+        countryCode: countries[countryId]?.code,
+        countryId: countryId
       };
 
       createNewClient(payload, proceed);
@@ -444,17 +457,10 @@ const NewAppointmentDialog = ({
       if (selectUserApproach === USER_APPROACH.NEW) {
         validateFields(proceed);
       } else {
-        const { firstName, lastName, email, phoneNo, externalId, membershipStatus } = detailsData;
         createNewClient(
           {
-            firstName,
-            lastName,
-            email,
-            phoneNo,
-            createdBy,
-            membershipStatus,
-            defaultLocation: defaultLocation?.locationName,
-            externalId
+            ...detailsData,
+            createdBy
           },
           proceed
         );
@@ -486,7 +492,7 @@ const NewAppointmentDialog = ({
         );
       case 5:
         return (
-          !hasError && 
+          !hasError &&
           selectedSlots?.length > 0 &&
           selectedSlots.length === getAllValidServices(allTabsPayload, serviceAddOns)?.length
         );
@@ -500,8 +506,8 @@ const NewAppointmentDialog = ({
       isSkipServices.current = false;
       return;
     }
-    if (serviceSelection?.length || servicePackageSelection?.length) {
-      const allServices = serviceSelection.concat(servicePackageSelection);
+    if (serviceSelection?.length) {
+      const allServices = serviceSelection;
       const grouped_data = _.groupBy(allServices, APPOINTMENT_CONSTANSTS.SERVICEGROUP_NAME);
       const modifiedData = [];
       if (grouped_data) {
@@ -517,7 +523,7 @@ const NewAppointmentDialog = ({
       }
       setServiceSelectionGrouped(modifiedData);
     }
-  }, [serviceSelection, servicePackageSelection]);
+  }, [serviceSelection]);
   return (
     <>
       {isShowBookingSummary ? (

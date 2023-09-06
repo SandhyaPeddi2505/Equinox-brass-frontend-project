@@ -181,7 +181,13 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
       window.location.reload();
     }
   };
+const renderSortedLocations=(userLocations)=>{
 
+  const sortedLocations = [...userLocations]?.sort((a, b) =>
+  a?.locationName?.localeCompare(b?.locationName)
+);
+  return  sortedLocations;
+}
   return (
     <AppBar
       position="relative"
@@ -245,8 +251,8 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   defaultValue={selectedSpaLocaion?.locationId}
                   sx={{ m: 1 }}
                 >
-                  {userLocations &&
-                    userLocations?.map((item, key) => {
+                   {userLocations &&
+                    renderSortedLocations(userLocations)?.map((item, key) => {
                       return (
                         <MenuItem key={key} value={item.locationId}>
                           {item.locationName}
@@ -296,10 +302,10 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   sx={{ m: 1 }}
                 >
                   {userLocations &&
-                    userLocations?.map((item, key) => {
+                    renderSortedLocations(userLocations)?.map((item, key) => {
                       return (
-                        <MenuItem key={key} value={item.locationId}>
-                          {item.locationName}
+                        <MenuItem key={key} value={item?.locationId}>
+                         {item?.locationName}
                         </MenuItem>
                       );
                     })}

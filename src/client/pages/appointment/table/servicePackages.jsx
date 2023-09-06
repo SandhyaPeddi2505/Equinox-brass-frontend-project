@@ -64,12 +64,15 @@ function Row(props) {
               <Table size="small" aria-label="purchases">
                 <TableHead>
                   <TableRow>
-                    {isServicesTab && <TableCell component="th" scope="row" sx={{ padding: "16px" }}></TableCell>}
-                    <TableCell align="left" sx={{ padding: "16px" }}>
-                      {locales[language].SERVICE_NAME}
+                    {isServicesTab && (
+                      <TableCell component="th" scope="row" sx={AppointmentStyles().servicePackageCollapseHead}>
+                        {locales[language].SERVICE_NAME}
+                      </TableCell>
+                    )}
+                    <TableCell align="left" sx={AppointmentStyles().servicePackageCollapseHead}>
+                      {locales[language].TOTAL_DURATION}
                     </TableCell>
-                    <TableCell align="left">{locales[language].TOTAL_DURATION}</TableCell>
-                    <TableCell align="right"></TableCell>
+                    <TableCell align="left"></TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -96,7 +99,7 @@ function Row(props) {
                                   />
                                 }
                                 name={service.serviceName}
-                                sx={AppointmentStyles().checkBoxLabel}
+                                sx={AppointmentStyles().servicePackageCollapseFirst}
                                 onChange={(e) => {
                                   const isExistService = isServiceAvailable(service.eventTypeId);
                                   handleServicePackage(e.target.checked, {
@@ -112,11 +115,11 @@ function Row(props) {
                               />
                             </TableCell>
                           )}
-                          <TableCell component="th" scope="row" sx={{ padding: "16px" }}>
+                          <TableCell component="th" scope="row" sx={AppointmentStyles().servicePackageCollapseSecond}>
                             {service.serviceName}
                           </TableCell>
                           <TableCell>{service.totalDuration}</TableCell>
-                          <TableCell align="right" sx={{ paddingRight: "100px" }}>
+                          <TableCell align="right" sx={{ textAlign: "end", paddingRight: "0px" }}>
                             <Chip
                               label={locales[language].SERVICE_BALANCE}
                               sx={

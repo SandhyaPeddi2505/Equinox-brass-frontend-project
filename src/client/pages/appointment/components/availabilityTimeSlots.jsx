@@ -38,7 +38,6 @@ function AvailabilityTimeSlots({
   selectedCriteria,
   setSelectedSlots,
   selectedStates,
-  serviceAddOns,
   timeZone
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -65,7 +64,6 @@ function AvailabilityTimeSlots({
       dispatch(popMultiRecurringStatusPayload(selectedCriteria?.serviceId));
     }
   };
-  const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
   const filteredMultiRecurringPayload = multiRecurringPayload?.data?.filter(
     (item) => item.serviceId === selectedCriteria.serviceId
   );
@@ -146,7 +144,7 @@ function AvailabilityTimeSlots({
             timesSlot={timesSlot}
             selectedDate={selectedDate}
             selectedStates={selectedStates}
-            selecteSerId={selectedCriteria?.serviceId}
+            selectedServiceId={selectedCriteria?.serviceId}
             selectedSlots={selectedSlots}
             selectedSlotEmpID={selectedSlotEmpID}
             timeZone={timeZone}
@@ -161,7 +159,7 @@ function AvailabilityTimeSlots({
               timesSlot={timesSlot}
               selectedDate={selectedDate}
               selectedStates={selectedStates}
-              selecteSerId={selectedCriteria?.serviceId}
+              selectedServiceId={selectedCriteria?.serviceId}
               selectedSlots={selectedSlots}
               selectedSlotEmpID={selectedSlotEmpID}
               timeZone={timeZone}
@@ -221,10 +219,7 @@ function AvailabilityTimeSlots({
                 };
                 /* pushing into the stack only if it is selectedslot for that service or
                   slot which is not overlapping with selected slot with same practitioner */
-                if (
-                  (isSlotSelected(slot, selectedSlots) || isUniquePractitionerTimeSlot(slot, selectedSlots)) &&
-                  isTimeGreaterThanOrEqual(selectedDate, slot?.startTime)
-                ) {
+                if (isSlotSelected(slot, selectedSlots) || isUniquePractitionerTimeSlot(slot, selectedSlots)) {
                   element.newSlotsList.push(slot);
                 }
               }

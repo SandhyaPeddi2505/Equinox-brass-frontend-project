@@ -1,7 +1,7 @@
 import React, { lazy, useState, useEffect, useLayoutEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import CommonStyleConstants from "../../../../../../../components/CommonStyleConstants";
-import { Box, Grid, Button, Autocomplete, TextField, CircularProgress, Divider } from "@mui/material";
+import { Box, Grid, Button, Autocomplete, TextField, CircularProgress, Divider, InputAdornment } from "@mui/material";
 import { successMessage, DATE_CONFIG } from "@config/app-config";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
@@ -9,6 +9,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { updateAvailability } from "@redux/slices/standardAvailability.slice.js";
 import { getDurationBetweenTime } from "@utils/date";
 import moment from "moment";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 // Import components
 const DialogPopup = lazy(() => import("@components/dialog"));
@@ -137,68 +138,80 @@ const UpdateAvailabilityDialog = ({
   return (
     <DialogPopup
       fullWidth
-      maxWidth="sm"
+      maxWidth="xs"
       open={isOpen}
       onClose={handleClose}
       loading={isLoading}
       aria-labelledby="responsive-dialog-title"
       title="Edit Availability"
+      sx={{
+        ".MuiDialogTitle-root": {
+          color: "#44455D",
+          fontSize: "14px",
+          fontWeight: "700"
+        },
+        ".MuiDialogContent-root": {
+          paddingTop: "0",
+          color: "#232429",
+          fontSize: "12px",
+          fontWeight: "500"
+        }
+      }}
     >
       <Divider sx={{ mb: 2 }}></Divider>
       To edit your availability for location {locationName} please select the start time and end time
-      <Box component="div" sx={{ mt: 6 }}>
-        <Grid container spacing={1} sx={{ justifyContent: "center", marginTop: "12px" }}>
-          <>
-            <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
-              <Autocomplete
-                freeSolo
-                options={timeSlots}
-                onChange={(event, value) => {
-                  value ? setStartTime(value) : setStartTime("");
-                }}
-                value={startTime}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label={locales[language].START_TIME}
-                    variant="outlined"
-                    sx={{ width: 180, marginRight: "12px" }}
-                    inputProps={{
-                      ...params.inputProps,
-                      readOnly: true,
-                      tabIndex: -1
-                    }}
-                  />
-                )}
-              />
-
-              <Autocomplete
-                freeSolo
-                options={timeSlots}
-                onChange={(event, value) => {
-                  value ? setEndTime(value) : setEndTime("");
-                }}
-                value={endTime}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    error={isEndLower}
-                    helperText={isEndLower === true ? locales[language].END_TIME_GREATER_START_TIME : ""}
-                    label={locales[language].END_TIME}
-                    variant="outlined"
-                    sx={{ width: 180, marginRight: "12px" }}
-                    inputProps={{
-                      ...params.inputProps,
-                      readOnly: true,
-                      tabIndex: -1
-                    }}
-                  />
-                )}
-              />
-            </Box>
-          </>
+      <Box component="div" sx={{ mt: 3 }}>
+        <Grid container spacing={3} sx={{ justifyContent: "center" }}>
+          <Grid item lg={6}>
+            <Autocomplete
+              freeSolo
+              options={timeSlots}
+              onChange={(event, value) => {
+                value ? setStartTime(value) : setStartTime("");
+              }}
+              value={startTime}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label={locales[language].START_TIME}
+                  variant="outlined"
+                  sx={{ width: "100%" }}
+                  inputProps={{
+                    ...params.inputProps,
+                    readOnly: true,
+                    tabIndex: -1
+                  }}
+                />
+              )}
+            />
+          </Grid>
+          <Grid item lg={6}>
+            <Autocomplete
+              freeSolo
+              options={timeSlots}
+              onChange={(event, value) => {
+                value ? setEndTime(value) : setEndTime("");
+              }}
+              value={endTime}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  error={isEndLower}
+                  helperText={isEndLower === true ? locales[language].END_TIME_GREATER_START_TIME : ""}
+                  label={locales[language].END_TIME}
+                  variant="outlined"
+                  sx={{ width: "100%" }}
+                  inputProps={{
+                    ...params.inputProps,
+                    readOnly: true,
+                    tabIndex: -1
+                  }}
+                />
+              )}
+            />
+          </Grid>
         </Grid>
-        <Grid container spacing={1} sx={{ justifyContent: "center", marginTop: "12px" }}>
+        <Grid container spacing={1} sx={{ justifyContent: "center", marginTop: "142px" }}>
           {isLoading ? (
             <CircularProgress color="inherit" size={16} />
           ) : (

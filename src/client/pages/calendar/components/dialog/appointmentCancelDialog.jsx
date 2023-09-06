@@ -14,7 +14,7 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import { DATE_CONFIG, TIME_FORMAT, errorMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import _, { first as _first } from "lodash";
+import _, { first as _first, isEmpty } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
 import Alert from "@mui/material/Alert";
@@ -32,37 +32,24 @@ import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
+import { getFullServiceName, isLessThan24Hours } from "@utils/appointment";
 
-const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess, cancellationReasons }) => {
+const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancellationReasons, appointmentDetails }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.userId;
-  const [staffName, setStaffName] = useState("");
-  const [cancelReason, setCancelReason] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  // handling penalty
-  const targetDate = customerData?.start; // date props
   const { language } = globalReducer;
-  const { control, handleSubmit } = useForm();
-
+  const { control, handleSubmit } = useForm({ mode: "onChange" });
+  const [formData, setFormData] = useState({ reason: "", notes: "" });
+  const [disableSubmit, setDisableSubmit] = useState(true);
+  const customerData = appointmentDetails?.customer;
+  const targetDate = _first(customerData?.serviceDetail?.practitioner?.timeSlots)?.start; // date props
   const lessThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "< 24");
-  const greaterThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "> 24");
-  const isLessThan24Hours = (dateString) => {
-    const currentDate = new Date();
-    const difference = currentDate.getTime() - new Date(dateString).getTime();
-    const hoursInMilliSeconds = 1000 * 60 * 60 * 24; // milliseconds * seconds * minutes
-    if (Math.abs(difference) < hoursInMilliSeconds) {
-      return true;
-    } else {
-      return false;
-    }
-  };
+  const greaterThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "> 24"); 
   const isLessThan24 = isLessThan24Hours(targetDate);
-  const getUserName = () => {
-    return getCachedUser().username;
-  };
-
+  const isRecurringAppointment = appointmentDetails?.recurringType;
   const onSubmit = (data) => {
     const isRecurring = data.appointment === "recurring";
 
@@ -70,11 +57,11 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
       applyToSeries: isRecurring,
       cancellationReasonId: data?.cancelReason?.id,
       notes: data?.notes,
-      clientIds: [customerData?.clientId],
+      clientIds: [customerData?.customerId],
       cancelledBy: currentUserId,
       eligibleForPenalty: isLessThan24
     };
-    const eventInstanceId = customerData?.eventInstanceId;
+    const eventInstanceId = appointmentDetails?.appointmentId; // appointmentID
     const payload = {
       newReqPayload,
       eventInstanceId
@@ -98,6 +85,14 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
         );
       });
   };
+
+  useEffect(() => {
+    if (!isEmpty(formData.notes) && !isEmpty(formData.reason)) {
+      setDisableSubmit(false);
+    } else {
+      setDisableSubmit(true);
+    }
+  }, [formData]);
   return (
     <>
       {isLoading ? (
@@ -118,33 +113,45 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                   <DialogTitle id="customized-dialog-title"></DialogTitle>
                   <Close sx={DialogStyles().appointmentCloseBtn} onClick={onClose}></Close>
                 </Box>
-
                 <Box sx={DialogStyles().appointmentTypographyWrapper}>
                   <img src={cancelAppointmentIcon} height="50" />
                   <Typography sx={DialogStyles().appointmentDoneTypography}>
                     {locales[language].CANCEL_APPOINTMENT}
                   </Typography>
                   <Typography sx={DialogStyles().appointmentnameTypography}>
-                    {customerData?.clientFirstName} {customerData?.clientLastName}
+                    {customerData?.firstname} {customerData?.lastname}
                   </Typography>
                   {/* Need to check it after appointments are available */}
                   <Typography sx={DialogStyles().appointmentClientName}>
-                    {moment(customerData?.date).format(`${DATE_CONFIG.DATE_FORMAT} `)} |{" "}
-                    {moment(customerData?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}-
-                    {moment(customerData?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
+                    {moment(appointmentDetails?.appointmentDate).format(`${DATE_CONFIG.DATE_FORMAT} `)} |{" "}
+                    {moment(_first(customerData?.serviceDetail?.practitioner?.timeSlots)?.start).format(
+                      TIME_FORMAT.TIME
+                    ) + " - "}
+                    {moment(_first(customerData?.serviceDetail?.practitioner?.timeSlots)?.end).format(TIME_FORMAT.TIME)}
+                  </Typography>
+                  <Typography>
+                    {getFullServiceName({
+                      parentServiceName: appointmentDetails?.parentServiceName,
+                      name: customerData?.serviceDetail?.name
+                    })}
                   </Typography>
                   <Typography sx={DialogStyles().appointmentDataboxTypography}>
-                    {_.get(customerData, "services[0].name")} {_.get(customerData, "services[0].serviceType")}{" "}
-                    {_.get(customerData, "services[0].addOn[0].name")}
+                    {customerData?.serviceDetail?.addons &&
+                      customerData?.serviceDetail?.addons?.length &&
+                      locales[language].ADDONS.toUpperCase() +
+                        ":" +
+                        customerData?.serviceDetail?.addons?.map((item) => item.name)}
                   </Typography>
                 </Box>
                 <Divider></Divider>
-                <Box sx={DialogStyles().appointmentAlertWrapper}>
-                  <Alert severity="error">{locales[language].CANCELLATION_WARNING}</Alert>
-                </Box>
+                {isLessThan24 && (
+                  <Box sx={DialogStyles().appointmentAlertWrapper}>
+                    <Alert severity="error">{locales[language].CANCELLATION_WARNING}</Alert>
+                  </Box>
+                )}
                 <form onSubmit={handleSubmit(onSubmit)}>
                   {/* Check for whether an appointment is recurred or not */}
-                  {customerData?.isRecurring ? (
+                  {isRecurringAppointment ? (
                     <FormControl fullWidth>
                       <Controller
                         name="appointment"
@@ -172,13 +179,11 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                     " "
                   )}
 
-                  <Box>
+                  <Box sx={DialogStyles().staffNameContainer}>
                     <Typography variant="div">
                       {" "}
                       {locales[language].STAFF_NAME} - {getCachedUser().name}{" "}
                     </Typography>
-                    <br />
-                    <br />
                   </Box>
                   <Box>
                     <Controller
@@ -187,20 +192,20 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                       rules={{
                         required: errorMessage.Required
                       }}
-                      onChange={(e) => {
-                        setCancelReason(e.target.value);
-                      }}
                       render={({ field, fieldState: { error } }) => (
                         <>
                           <FormControl fullWidth>
                             <InputLabel id="demo-simple-select-label">{locales[language].CANCEL_REASON}</InputLabel>
                             <Select
-                              value={cancelReason}
                               label="{locales[language].CANCEL_REASON}"
                               fullWidth
                               {...field}
                               error={error}
                               helperText={error ? error.message : null}
+                              onChange={(e) => {
+                                field.onChange(e);
+                                setFormData({ ...formData, reason: e?.target?.value?.reasonDescription });
+                              }}
                             >
                               <MenuItem>{locales[language].SELECT_REASON}</MenuItem>
                               {isLessThan24
@@ -228,7 +233,8 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                     name="notes"
                     control={control}
                     rules={{
-                      required: errorMessage.Required
+                      required: errorMessage.Required,
+                      maxLength: { value: 500, message: errorMessage.maxLength }
                     }}
                     render={({ field, fieldState: { error } }) => (
                       <>
@@ -243,16 +249,18 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                           placeholder={locales[language].NOTES}
                           fullWidth
                           {...field}
+                          inputProps={{ maxLength: 500 }}
                           error={error}
                           helperText={error ? error.message : null}
                           onChange={(e) => {
                             field.onChange(e);
+                            setFormData({ ...formData, notes: e.target.value });
                           }}
                         />
                       </>
                     )}
                   />
-                  <Button type="submit" autoFocus sx={DialogStyles().appointmentCancelBtn}>
+                  <Button type="submit" autoFocus sx={DialogStyles().appointmentCancelBtn} disabled={disableSubmit}>
                     {locales[language].CANCEL_APPOINTMENT}
                   </Button>
                 </form>
