@@ -1215,16 +1215,17 @@ const CalendarStyles = () => {
   };
   const cancelCountText = { width: "100%", color: "#fc7693", fontWeight: "bold", cursor: "pointer" };
   const cardOnFileContainer = {
-    padding: "18px"
+    // padding: "18px"
+    margin: "0px 10px"
   };
   const paymentCardPaper = {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
-    height: "100%",
+    height: "260px",
     maxHeight: "100vh",
     overflowY: "auto",
     border: 1,
     borderColor: (theme) => theme.palette.secondary.lightGrey,
-    borderRadius: "8px"
+    borderRadius: "8px",
   };
   const paymentCardBox = {
     display: "flex",
@@ -1250,6 +1251,11 @@ const CalendarStyles = () => {
     display: "flex",
     justifyContent: "center"
   };
+
+  const paymentCardContainer = {
+    margin: "0px 10px",
+  };
+
   return {
     cancelBarBox,
     cancelCount,
@@ -1467,7 +1473,8 @@ const CalendarStyles = () => {
     cardOnFileContainer,
     paymentCardBox,
     paymentCardPaper,
-    addNewGiftCard
+    addNewGiftCard,
+    paymentCardContainer
   };
 };
 

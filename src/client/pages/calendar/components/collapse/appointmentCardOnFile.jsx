@@ -275,8 +275,8 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
-    <Paper disableElevation sx={CalendarStyles().paymentCardPaper}>
-      <Box sx={{ marginLeft: "30px", marginRight: "30px", marginTop: "30px" }}>
+    <Paper elevation={0} sx={CalendarStyles().paymentCardPaper}>
+      <Box sx={CalendarStyles().paymentCardContainer}>
         <RadioGroup
           onChange={handleCardChange}
           aria-labelledby="demo-radio-buttons-group-label"

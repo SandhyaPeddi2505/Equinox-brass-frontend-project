@@ -597,12 +597,12 @@ export default function PaymentDetails({
                 style={CalendarStyles().editIcon}
               />
             </Grid>
-            <Collapse in={isCardOnFileEdit} timeout="auto" unmountOnExit>
-              <AppointmentCardOnFile
-                sx={CalendarStyles().cardOnFileContainer}
-                appointmentDetails={appointmentDetails}
-              />
-            </Collapse>
+            <Grid item lg={12} md={12} sx={CalendarStyles().gridAlignStart}>
+              <Collapse in={isCardOnFileEdit} timeout="auto" unmountOnExit>
+                <AppointmentCardOnFile appointmentDetails={appointmentDetails} />
+              </Collapse>
+            </Grid>
+
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>{locales[language].GRAND_TOTAL}</Typography>
             </Grid>
