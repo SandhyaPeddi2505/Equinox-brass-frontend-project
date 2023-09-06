@@ -244,10 +244,10 @@ const NewAppointmentDialog = ({
     allServicesData?.map((item, index) => {
       const name = get(item, "selectedPractitioner.name", "").split(" ")[0];
       let connector = "";
-      if (name && index !== allServicesData.length - 1) {
-        connector = " ,";
+      if (name && index !== 0) {
+        connector = ", ";
       }
-      return `${name}${connector}`;
+      return `${connector}${name}`;
     });
 
   const selectedPractitionerInTab = practitionerDetails?.length
