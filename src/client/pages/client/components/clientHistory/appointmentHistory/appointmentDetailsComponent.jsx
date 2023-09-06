@@ -100,9 +100,7 @@ const AppointmentDetailsComponent = (props) => {
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
                   <Typography sx={ClientStyles().tableBody}>
-                    {mainData?.paymentDetails?.gratuityType === "percent"
-                      ? `${mainData?.paymentDetails?.gratuityValue} %`
-                      : `${countryCurrancy} ${mainData?.paymentDetails?.gratuityValue}`}
+                    {countryCurrancy} {mainData?.paymentDetails?.gratuity || 0}
                   </Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
