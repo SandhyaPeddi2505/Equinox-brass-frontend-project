@@ -28,15 +28,14 @@ function Row(props) {
 
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
 
-  let total = row?.serviceDetails?.map((data, index) => {
-    return data?.addons?.map((obj) => {
-      let d = 0;
-      d = obj?.rate + d;
-      return d;
-    });
-  });
+  let addOnAmount = 0;
+  row?.serviceDetails?.map((service) =>
+    service.addons?.map((addon) => {
+      addOnAmount = addOnAmount + (addon?.rate || 0) + (addon?.taxAmount || 0);
+    })
+  );
 
-  const totalAmount = row?.paymentDetails?.grandTotal + parseFloat(total);
+  const totalAmount = row?.paymentDetails?.grandTotal + addOnAmount;
 
   return (
     <React.Fragment>
@@ -78,7 +77,7 @@ function Row(props) {
       <TableRow>
         <TableCell style={{ padding: 0 }} colSpan={7}>
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <AppointmentDetailsComponent mainData={row} countryCurrancy={countryCurrancy} />
+            <AppointmentDetailsComponent mainData={row} countryCurrancy={countryCurrancy} totalAmount={totalAmount} />
           </Collapse>
         </TableCell>
       </TableRow>
