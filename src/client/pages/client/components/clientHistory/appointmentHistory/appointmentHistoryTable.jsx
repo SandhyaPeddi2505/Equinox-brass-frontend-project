@@ -26,7 +26,16 @@ function Row(props) {
   const { row } = props;
   const [open, setOpen] = React.useState(false);
 
-  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode)
+  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
+
+  let addOnAmount = 0;
+  row?.serviceDetails?.map((service) =>
+    service.addons?.map((addon) => {
+      addOnAmount = addOnAmount + (addon?.rate || 0) + (addon?.taxAmount || 0);
+    })
+  );
+
+  const totalAmount = row?.paymentDetails?.grandTotal + addOnAmount;
 
   return (
     <React.Fragment>
@@ -48,15 +57,15 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {countryCurrancy} {row?.paymentDetails?.grandTotal}
+          {countryCurrancy} {totalAmount.toFixed(2)}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {(row.status === "Scheduled" && moment(new Date(row?.dateAndTime)).isBefore(moment(new Date()))) ? (
+          {row.status === "Scheduled" && moment(new Date(row?.dateAndTime)).isBefore(moment(new Date())) ? (
             <Chip label="COMPLETED" sx={ClientStyles().memberChip}></Chip>
-          ) : (row.status === "Scheduled") ? (
+          ) : row.status === "Scheduled" ? (
             <Chip label="SCHEDULED" sx={ClientStyles().nonMemberChip}></Chip>
           ) : (
-          <Chip label="CANCELED" sx={ClientStyles().expiredChip}></Chip>
+            <Chip label="CANCELED" sx={ClientStyles().expiredChip}></Chip>
           )}
         </TableCell>
         <TableCell>
@@ -68,7 +77,7 @@ function Row(props) {
       <TableRow>
         <TableCell style={{ padding: 0 }} colSpan={7}>
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <AppointmentDetailsComponent mainData={row} countryCurrancy={countryCurrancy} />
+            <AppointmentDetailsComponent mainData={row} countryCurrancy={countryCurrancy} totalAmount={totalAmount} />
           </Collapse>
         </TableCell>
       </TableRow>

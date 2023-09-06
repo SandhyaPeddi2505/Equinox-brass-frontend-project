@@ -486,7 +486,8 @@ export default function PaymentDetails({
               sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
             >
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].GRATUITY}</Typography>
-              {!selectedEvent?.cancelled && (
+              {/* Keeping this commented code which has options for editing the deleting for gratuity */}
+              {/* {!selectedEvent?.cancelled && (
                 <>
                   {!isMarkAsPaid && subTotal > 0 && (
                     <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
@@ -495,7 +496,7 @@ export default function PaymentDetails({
                     <img src={DeleteAction} onClick={() => handleGratuityDelete()} style={CalendarStyles().editIcon} />
                   )}
                 </>
-              )}
+              )} */}
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
               {gratuity && (
