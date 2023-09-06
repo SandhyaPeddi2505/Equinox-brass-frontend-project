@@ -26,7 +26,7 @@ function Row(props) {
   const { row } = props;
   const [open, setOpen] = React.useState(false);
 
-  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode)
+  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
 
   return (
     <React.Fragment>
@@ -48,15 +48,15 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {countryCurrancy} {row?.paymentDetails?.grandTotal}
+          {countryCurrancy} {row?.paymentDetails?.grandTotal.toFixed(2)}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {(row.status === "Scheduled" && moment(new Date(row?.dateAndTime)).isBefore(moment(new Date()))) ? (
+          {row.status === "Scheduled" && moment(new Date(row?.dateAndTime)).isBefore(moment(new Date())) ? (
             <Chip label="COMPLETED" sx={ClientStyles().memberChip}></Chip>
-          ) : (row.status === "Scheduled") ? (
+          ) : row.status === "Scheduled" ? (
             <Chip label="SCHEDULED" sx={ClientStyles().nonMemberChip}></Chip>
           ) : (
-          <Chip label="CANCELED" sx={ClientStyles().expiredChip}></Chip>
+            <Chip label="CANCELED" sx={ClientStyles().expiredChip}></Chip>
           )}
         </TableCell>
         <TableCell>
