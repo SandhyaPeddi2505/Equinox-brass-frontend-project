@@ -15,6 +15,15 @@ const AppointmentDetailsComponent = (props) => {
   const { language } = globalReducer;
   const { mainData, countryCurrancy } = props;
 
+  let total = mainData?.serviceDetails?.map((data, index) => {
+    return data?.addons?.map((obj) => {
+      let d = 0;
+      d = obj?.rate + d;
+      return d;
+    });
+  });
+
+  const grandTotalAmount = mainData?.paymentDetails?.grandTotal + parseFloat(total);
   return (
     <>
       <Box sx={{ backgroundColor: "#F5F9FF", minWidth: 1000 }}>
@@ -85,6 +94,23 @@ const AppointmentDetailsComponent = (props) => {
                     </>
                   );
                 })}
+                {mainData?.serviceDetails?.map((data, index) => {
+                  return data?.addons?.map((obj) => {
+                    return (
+                      <>
+                        <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
+                          <Typography sx={ClientStyles().collapseTablePurchaseText}>{obj?.name}</Typography>
+                        </Grid>
+                        <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
+                          <Typography sx={ClientStyles().tableBody}>
+                            {countryCurrancy} {obj.rate || 0}
+                          </Typography>
+                        </Grid>
+                      </>
+                    );
+                  });
+                })}
+
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                   <Typography sx={ClientStyles().collapseTablePurchaseText}>
                     {locales[language].EXTRA_DISCOUNT}
@@ -121,7 +147,7 @@ const AppointmentDetailsComponent = (props) => {
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ textAlign: "end" }}>
                   <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
-                    {countryCurrancy} {mainData?.paymentDetails?.grandTotal.toFixed(2)}
+                    {countryCurrancy} {grandTotalAmount.toFixed(2)}
                   </Typography>
                   <Button sx={ClientStyles().reorderButton}>{locales[language].REBOOK_BUTTON}</Button>
                 </Grid>
