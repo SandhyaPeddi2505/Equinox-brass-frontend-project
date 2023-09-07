@@ -1,6 +1,6 @@
 import { Box, Chip, InputAdornment, TextField, Typography, TablePagination } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { closeSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
@@ -9,7 +9,7 @@ import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useNavigate } from "react-router-dom";
-
+import debounce from "lodash.debounce";
 import "../index.scss";
 import { renderMemberStatus } from "@utils/calender";
 
@@ -33,7 +33,10 @@ const defaultProps = {
 const ClientTable = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const searchCustomer = useCallback(
+    debounce((e) => searchValue(e), 1000),
+    []
+  );
   const columnsData = [
     {
       field: "externalId",
@@ -199,7 +202,7 @@ const ClientTable = (props) => {
         size="small"
         sx={{ mb: 2, width: "299px" }}
         label={locales[language].SEARCH_CLIENT}
-        onChange={searchValue}
+        onChange={searchCustomer}
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">
