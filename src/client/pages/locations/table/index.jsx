@@ -5,6 +5,7 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 // import css
 import "../index.scss";
 import PropTypes from "prop-types";
+import { styleData } from "../locationsStyles";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -86,9 +87,9 @@ const PractitionerGridTable = (props) => {
   const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
   return (
     <>
-      <div style={{ height: "100vh" }}>
-        <div style={{ height: "100%" }}>
-          <Box component="div" sx={{ height: "70%", width: "100%" }}>
+      <div style={styleData.dataGridDiv1}>
+        <div style={styleData.dataGridDiv2}>
+          <Box component="div" sx={styleData.dataGridHeightWidth}>
             <DataGrid
               rows={rows}
               columns={columns}

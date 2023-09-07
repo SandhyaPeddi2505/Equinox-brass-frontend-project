@@ -210,7 +210,7 @@ const ClientTable = (props) => {
       />
       {clientList && (
         <>
-          <Box component="div" sx={{ height: "70%", width: "100%" }}>
+          <Box component="div" sx={ClientStyles().dataGridHeightWidth}>
             <DataGrid
               rows={clientList}
               columns={columnsData}

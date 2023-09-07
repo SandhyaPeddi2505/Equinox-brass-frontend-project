@@ -17,6 +17,7 @@ const UserStyles = () => {
     textTransform: "capitalize",
     "&:hover": { backgroundColor: "transparent" }
   };
+  const dataGridHeightWidth = { height: "76%", width: "100%" };
 
   const listItemButton = {
     "&:hover": {
@@ -356,6 +357,7 @@ const UserStyles = () => {
     addLocationTextfield,
     locationList,
     locationListPaper,
+    dataGridHeightWidth,
     userLocationList,
     userAddress,
     tableHead,

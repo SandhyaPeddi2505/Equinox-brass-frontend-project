@@ -5,6 +5,7 @@ import React, { lazy, useState } from "react";
 
 import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
+import UserStyles from "../dialog/userStyleConstants";
 
 const UserEditDialog = lazy(() => import("@components/dialog/userDialog"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
@@ -101,7 +102,7 @@ const DataGridTable = (props) => {
   };
   return (
     <>
-      <div style={{ height: "76%", width: "100%" }}>
+      <div style={UserStyles().dataGridHeightWidth}>
         <DataGrid
           rows={rows}
           columns={columns}

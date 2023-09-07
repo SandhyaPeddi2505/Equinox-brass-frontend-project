@@ -2,6 +2,7 @@ import { Box, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { styleData } from "../practitionerStyles";
 
 import PropTypes from "prop-types";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
@@ -93,7 +94,7 @@ const PractitionerGridTable = (props) => {
   };
   return (
     <>
-      <Box component="div" sx={{ height: "80%", width: "100%" }}>
+      <Box component="div" sx={styleData.dataGridHeightWidth}>
         <DataGrid
           rows={rows}
           columns={columns}
