@@ -200,9 +200,11 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
                     }}
                     // className={obj?.id === currentLocation?.id && "selectedLocation"}
                   >
-                    <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
-                      {obj.name}
-                      {obj?.isDefault && <HomeOutlinedIcon />}
+                    <ListItemButton disablePadding sx={UserStyles().locationListButton}>
+                      <Typography sx={{ color: "#44455D", fontSize: "12px", fontWeight: "700" }}>{obj.name}</Typography>
+                      <ListItemIcon sx={{ justifyContent: "space-between", minWidth: "72px" }}>
+                        {obj?.isDefault && <HomeOutlinedIcon />}
+                      </ListItemIcon>
                     </ListItemButton>
                   </ListItem>
                 </List>
