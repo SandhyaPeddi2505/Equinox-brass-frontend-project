@@ -305,10 +305,13 @@ const LocationGridTable = (props) => {
                     width: "100px",
                     backgroundColor: (theme) =>
                       availableData === true ? theme.palette.success.contrastText : theme.palette.error.contrastText,
-                    color: (theme) => (availableData === true ? theme.palette.success.main : theme.palette.error.main),
+                    color: (theme) =>
+                      availableData === true ? theme.palette.success.vividCyan : theme.palette.error.main,
                     border: 1,
                     borderColor: (theme) =>
-                      availableData === true ? theme.palette.success.main : theme.palette.error.main
+                      availableData === true ? theme.palette.success.vividCyan : theme.palette.error.main,
+                    paddingTop: "3px",
+                    paddingBottom: "0.1px"
                   }}
                 ></Chip>
               </>

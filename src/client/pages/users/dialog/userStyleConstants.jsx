@@ -240,22 +240,24 @@ const UserStyles = () => {
     paddingBottom: "0px"
   };
   const activeChip = {
-    height: "20px",
+    height: "21px",
     width: "80px",
-    lineHeight: "10px",
     backgroundColor: (theme) => theme.palette.success.contrastText,
-    color: (theme) => theme.palette.success.main,
+    color: (theme) => theme.palette.success.vividCyan,
     border: 1,
-    borderColor: (theme) => theme.palette.success.main
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    paddingTop: "3px",
+    paddingBottom: "0.2px"
   };
   const inactiveChip = {
-    height: "20px",
+    height: "21px",
     width: "80px",
-    lineHeight: "10px",
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.error.main,
     border: 1,
-    borderColor: (theme) => theme.palette.error.main
+    borderColor: (theme) => theme.palette.error.main,
+    paddingTop: "3px",
+    paddingBottom: "0.2px"
   };
   const locationListPaper = {
     display: "flex",
