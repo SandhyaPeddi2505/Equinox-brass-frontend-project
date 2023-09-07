@@ -163,7 +163,7 @@ Resources:
         AwsvpcConfiguration:
           AssignPublicIp: DISABLED
           SecurityGroups: [!Ref ServiceSecurityGroup]  # We should create a new daytune/sp/brass security group
-          Subnets: !Split [',', !ImportValue PrivateSubnetIds]
+          Subnets: !Split [',', !ImportValue VpcPrivateSubnetIds]
       LoadBalancers:
         - ContainerPort: !Ref PortParameter
           ContainerName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container' # Load Balancer must be created in core-infrastructure
