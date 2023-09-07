@@ -61,9 +61,9 @@ export default function AddOtherDialog(props) {
     if (id === 1 || id === 2) {
       const durationToAdd = DURATIONS[id].duration;
       const start = get(event, "start");
-      const time = moment(startTime).add(durationToAdd, "minutes");
+      const end = moment(start).add(durationToAdd, "minutes");
       setStartTime(start);
-      setEndTime(time);
+      setEndTime(end);
     } else {
       const start = moment(startTime).set({ hour: 7, minute: 0, second: 0, millisecond: 0 }).toDate();
       const end = moment(startTime).set({ hour: 22, minute: 0, second: 0, millisecond: 0 }).toDate();
@@ -124,6 +124,7 @@ export default function AddOtherDialog(props) {
         startTime: moment(startTime).format(DATE_CONFIG.TIME_24_HRS),
         endTime: moment(endTime).format(DATE_CONFIG.TIME_24_HRS),
         locationId: props?.selectedLocation,
+        isAllDay: Boolean(selectedDurationId === 0),
         eventTypeId: selectReason, // event id need to pass
         employeeId: event?.resourceId || props?.trainerId,
         createdBy: currentUserId

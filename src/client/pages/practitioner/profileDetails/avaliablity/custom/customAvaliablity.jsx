@@ -19,7 +19,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
   const [isLoading, setLoading] = useState(false);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [rowRecord, setRowRecord] = useState({});
-  const [avaiablityList, setAvaiablityList] = useState({});
+  const [avaiablityList, setAvaiablityList] = useState([]);
   const dispatch = useDispatch();
   useEffect(() => {
     return () => {
@@ -173,7 +173,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
     <>
       {isLoading ? (
         <Backdrop open={isLoading} />
-      ) : avaiablityList ? (
+      ) : avaiablityList?.length ? (
         <Table
           hiddenColumnData={{
             // Hide columns status and traderName, the other columns will remain visible
