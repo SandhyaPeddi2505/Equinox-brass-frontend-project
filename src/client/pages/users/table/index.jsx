@@ -101,13 +101,13 @@ const DataGridTable = (props) => {
   };
   return (
     <>
-      <div style={{ height: 400, width: "100%" }}>
+      <div style={{ height: "76%", width: "100%" }}>
         <DataGrid
           rows={rows}
           columns={columns}
           pageSize={9}
           rowsPerPageOptions={[10]}
-          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "0" }}
           getRowId={(row) => row.userId}
           onPaginationModelChange={(model) => setPageSize(model)}
           pageSizeOptions={rowsPerPageOptions}

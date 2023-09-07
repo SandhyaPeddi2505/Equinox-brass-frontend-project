@@ -93,7 +93,7 @@ const PractitionerGridTable = (props) => {
   };
   return (
     <>
-      <Box component="div" sx={{ height: 400, width: "100%" }}>
+      <Box component="div" sx={{ height: "80%", width: "100%" }}>
         <DataGrid
           rows={rows}
           columns={columns}
