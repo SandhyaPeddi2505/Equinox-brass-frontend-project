@@ -7,9 +7,8 @@ const UserStyles = () => {
   const fontBold = { fontWeight: "bold" };
 
   const borderBottomStyle07Solid = {
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-    paddingLeft: "24px",
-    paddingRight: "24px"
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.1)",
+    padding: "18px 24px"
   };
   const addLocationButton = {
     mt: 3,
@@ -294,8 +293,8 @@ const UserStyles = () => {
   const locationListButton = {
     display: "flex",
     justifyContent: "space-between",
-    paddingLeft: "24px",
-    paddingRight: "24px"
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.1)",
+    padding: "18px 24px"
   };
   const selectionLocationItem = {
     fontWeight: "500",

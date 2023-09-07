@@ -539,7 +539,7 @@ const userLocations2 = (props) => {
                         <Typography sx={{ color: "#44455D", fontSize: "12px", fontWeight: "700" }}>
                           {obj?.name}
                         </Typography>
-                        <ListItemIcon sx={{ justifyContent: "space-between", minWidth: "100px" }}>
+                        <ListItemIcon sx={{ justifyContent: "space-between", minWidth: "72px" }}>
                           {homeAndDeleteIcon(obj?.isDefault, obj.id)}
                         </ListItemIcon>
                       </ListItemButton>
