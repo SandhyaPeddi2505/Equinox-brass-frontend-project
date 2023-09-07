@@ -345,22 +345,22 @@ const CalenderView = ({
       style
     };
   };
+  // this event we will be used for drag and drop
+  // const moveEvent = useCallback(
+  //   ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {
+  //     const { allDay } = event;
+  //     if (!allDay && droppedOnAllDaySlot) {
+  //       event.allDay = true;
+  //     }
 
-  const moveEvent = useCallback(
-    ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {
-      const { allDay } = event;
-      if (!allDay && droppedOnAllDaySlot) {
-        event.allDay = true;
-      }
-
-      setMyEvents((prev) => {
-        const existing = prev.find((ev) => ev.id === event.id) ?? {};
-        const filtered = prev.filter((ev) => ev.id !== event.id);
-        return [...filtered, { ...existing, start, end, resourceId, allDay }];
-      });
-    },
-    [setMyEvents, copyEvent]
-  );
+  //     setMyEvents((prev) => {
+  //       const existing = prev.find((ev) => ev.id === event.id) ?? {};
+  //       const filtered = prev.filter((ev) => ev.id !== event.id);
+  //       return [...filtered, { ...existing, start, end, resourceId, allDay }];
+  //     });
+  //   },
+  //   [setMyEvents, copyEvent]
+  // );
 
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
@@ -1105,7 +1105,7 @@ const CalenderView = ({
             <DragAndDropCalendar
               defaultDate={defaultDate}
               defaultView={Views.DAY}
-              onEventDrop={moveEvent}
+              // onEventDrop={moveEvent} // this event we will be used for drag and drop
               onEventResize={resizeEvent}
               views={views}
               events={filterApplied ? filteredData : myEvents}
@@ -1139,7 +1139,7 @@ const CalenderView = ({
               date={calendarView === CALENDER_VIEWS.DAY ? defaultDate : getMomentDate(weekStartDate)}
               defaultView={Views.DAY}
               view={calendarView}
-              onEventDrop={moveEvent}
+              // onEventDrop={moveEvent} // this event we will be used for drag and drop
               onEventResize={resizeEvent}
               views={views}
               events={filterApplied ? onlyMyFilterdEvents : onlyMyAppointments}

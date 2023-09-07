@@ -178,7 +178,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
     setUpdateView(!updateView);
     handleClose();
   };
-  const onEventDrop = ({ event, start, end }) => {};
+  // const onEventDrop = ({ event, start, end }) => {}; // this event we will be used for drag and drop
   const handleSelectSlot = useCallback(
     ({ start, end }) => {
       setSelectedDay(getDayNameFromDate(new Date(start)));
@@ -339,7 +339,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
       <DragAndDropCalendar
         defaultDate={defaultDate}
         events={eventDetails}
-        onEventDrop={onEventDrop}
+        // onEventDrop={onEventDrop} // this event we will be used for drag and drop
         onSelectSlot={handleSelectSlot}
         onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
         onEventResize={resizeEvent}
