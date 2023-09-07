@@ -77,6 +77,7 @@ const ClientStyles = () => {
     postition: "absolute"
   };
 
+  const dataGridHeightWidth = { height: "70%", width: "100%" };
   const dropdownInputStyle = {
     width: "100%",
     ".MuiInputLabel-root": {
@@ -836,6 +837,7 @@ const ClientStyles = () => {
     listButtonStyle,
     listItemButton,
     addServiceButton,
+    dataGridHeightWidth,
     parentBoxList,
     notesPaper,
     parentBoxMeta,

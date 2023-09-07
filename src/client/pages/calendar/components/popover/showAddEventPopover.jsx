@@ -20,7 +20,6 @@ export default function ShowAddEventPopover({
   setDate,
   isWeekView
 }) {
-  console.log(trainerId, "TrainerId");
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);

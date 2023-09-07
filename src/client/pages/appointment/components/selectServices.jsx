@@ -105,11 +105,11 @@ const SelectServices = ({
     if (event?.stopPropagation) {
       event.stopPropagation();
     }
-    const isServiceAvailableInPackages = isServiceAvailable(service.eventCode, true);
-    if (isServiceAvailableInPackages?.quantity && service) {
+    const servicePackage = isServiceAvailableInServicePackages(service.eventCode, true);
+    if (servicePackage?.quantity && service) {
       service.isPackage = true;
-      service.quantity = isServiceAvailableInPackages.quantity;
-      service.serviceName = isServiceAvailableInPackages.serviceName;
+      service.quantity = servicePackage.quantity;
+      service.serviceName = servicePackage.serviceName;
     }
     if (serviceSelection?.length && isServiceSelected(serviceSelection, service)) {
       handleRemoveService(service);
@@ -139,7 +139,7 @@ const SelectServices = ({
         ...service,
         parentServiceName: parentServiceName?.length ? _first(_uniq(parentServiceName)) : ""
       };
-      if (isServiceAvailableInPackages?.quantity && service) {
+      if (servicePackage?.quantity && service) {
         handleServicePackage(true, { ...modifiedService });
       }
       setServiceSelection((prevSelectedNodes) =>
@@ -184,7 +184,7 @@ const SelectServices = ({
   };
 
   // searching if service is available in direct services/packages
-  const isServiceAvailable = (eventCode, isPackages) => {
+  const isServiceAvailableInServicePackages = (eventCode, isPackages) => {
     let serviceData;
     if (isPackages) {
       if (servicePackagesData?.length) {
@@ -299,6 +299,7 @@ const SelectServices = ({
                   selectedServiceGroupData={selectedServiceGroupData}
                   searchParam={searchParam}
                   isDisableFormValues={isDisableFormValues}
+                  isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
                 />
               </Grid>
               {!isDisableFormValues && (
@@ -310,7 +311,6 @@ const SelectServices = ({
                     handleServicePackage={handleServicePackage}
                     handleServiceGroup={handleServiceGroup}
                     isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-                    isServiceAvailable={isServiceAvailable}
                     isFormEditMode={isFormEditMode}
                   />
                 </>
@@ -323,7 +323,7 @@ const SelectServices = ({
           {servicePackagesData && (
             <ServicePackages
               isFormEditMode={isFormEditMode}
-              isServiceAvailable={isServiceAvailable}
+              isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
               handleServicePackage={handleServicePackage}
               servicePackagesData={servicePackagesData}
               servicePackageSelection={servicePackageSelection}

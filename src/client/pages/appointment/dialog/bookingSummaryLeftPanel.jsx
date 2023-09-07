@@ -8,7 +8,7 @@ import { renderRecurringText } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { get, find as _find } from "lodash";
 
-const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
+const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails, serviceSelection }) => {
   const { location, services, customerDetails } = bookingSummaryData;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -50,28 +50,33 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
               <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RECURRING_EVENT}</Typography>
               {recurringDetails.map((item, index) => {
                 const selections = item?.recurring?.recurring_type_selections;
-                const service = _find(services, (service) => service?.id === item.serviceId);
-                return (
-                  <Box sx={{ marginTop: index > 0 ? "10px" : "0px" }} key={item.serviceId}>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>{getFullServiceName(service)}</Typography>{" "}
-                    <Typography sx={AppointmentStyles().summarySubTitle}>
-                      {locales[language].OCCURS} {locales[language].EVERY}{" "}
-                      {selections &&
-                        Object.keys(selections)?.length &&
-                        renderRecurringText(
-                          selections,
-                          item?.recurring?.recurring_type,
-                          item?.recurring?.recurring_frequency,
-                          language
-                        )}{" "}
-                      {locales[language].STARTING}{" "}
-                    </Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>
-                      {getDateTime(item.recurring.start, false)} {locales[language].TO}{" "}
-                      {getDateTime(item.recurring.end, false)}{" "}
-                    </Typography>
-                  </Box>
-                );
+                const service =
+                  serviceSelection?.length > 0 && _find(serviceSelection, (service) => service?.id === item.serviceId);
+
+                if (service) {
+                  return (
+                    <Box sx={{ marginTop: index > 0 ? "10px" : "0px" }} key={item.serviceId}>
+                      <Typography sx={AppointmentStyles().summaryDataLabel}>{getFullServiceName(service)}</Typography>{" "}
+                      <Typography sx={AppointmentStyles().summarySubTitle}>
+                        {locales[language].OCCURS} {locales[language].EVERY}{" "}
+                        {selections &&
+                          Object.keys(selections)?.length &&
+                          renderRecurringText(
+                            selections,
+                            item?.recurring?.recurring_type,
+                            item?.recurring?.recurring_frequency,
+                            language
+                          )}{" "}
+                        {locales[language].STARTING}{" "}
+                      </Typography>
+                      <Typography sx={AppointmentStyles().summaryDataLabel}>
+                        {getDateTime(item.recurring.start, false)} {locales[language].TO}{" "}
+                        {getDateTime(item.recurring.end, false)}{" "}
+                      </Typography>
+                    </Box>
+                  );
+                }
+                return null;
               })}
             </Box>
           ) : (
