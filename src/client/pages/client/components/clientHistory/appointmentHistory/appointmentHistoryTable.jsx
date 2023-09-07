@@ -35,7 +35,7 @@ function Row(props) {
     })
   );
 
-  const totalAmount = row?.paymentDetails?.grandTotal + addOnAmount;
+  const totalAmount = parseFloat((row?.paymentDetails?.grandTotal + addOnAmount).toFixed(2));
 
   return (
     <React.Fragment>
