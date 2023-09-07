@@ -1,6 +1,6 @@
 import "@pages/staff-calendar/react-big-staff-calendar.scss";
 
-import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Popper, Typography } from "@mui/material";
+import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { CALENDER_VIEWS, DATE_CONFIG } from "@config/app-config";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import CustomPickersDay, {
@@ -1167,12 +1167,11 @@ const CalenderView = ({
             />
           </div>
         )}
-        <Popper
+        <Popover
           id={popOverId}
           open={open}
           anchorEl={isPopOver}
           onClose={handleClose}
-          placement="right"
           anchorOrigin={{
             vertical: "center",
             horizontal: "right"
@@ -1182,6 +1181,9 @@ const CalenderView = ({
             horizontal: "left"
           }}
           sx={{
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0,0,0,0.3)",
             "&.MuiPaper-root": {
               backgroundColor: "transparent",
               boxShadow: "none"
@@ -1190,14 +1192,6 @@ const CalenderView = ({
               backgroundColor: "rgba(0,0,0,0.3)"
             }
           }}
-          modifiers={[
-            {
-              name: "offset",
-              options: {
-                offset: [9, 9]
-              }
-            }
-          ]}
         >
           <AppointmentPopover
             sx={{ left: "1000" }}
@@ -1210,7 +1204,7 @@ const CalenderView = ({
             calendarView={calendarView}
             isAppointmentUpdated={isAppointmentUpdated}
           />
-        </Popper>
+        </Popover>
         <Popover
           open={showAddEvent}
           id={idSlotPopover}

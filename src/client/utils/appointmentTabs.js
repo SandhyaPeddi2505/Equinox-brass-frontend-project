@@ -20,13 +20,16 @@ export const getAddonNames = (serviceAddOns) => {
   return serviceAddOns.length ? _first(serviceAddOns)?.name + " " + remainingAddonCount : "";
 };
 export const getPractionerNames = (practitionerDetails) => {
-  return practitionerDetails.map((item) => {
+  return practitionerDetails.map((item, index) => {
     const namesArray = item?.services?.map((it) => it.practitioner?.name?.split(" ")[0]).filter(Boolean);
-
     const response = namesArray?.slice(0, 2).join(", ");
+    let finalResponse = response;
+    if (practitionerDetails.length > 0 && response.length > 0 && index !== 0) {
+      finalResponse = `, ${response}`;
+    }
     const additionalCount = Math.max(namesArray?.length - 2, 0);
 
-    return additionalCount > 0 ? `${response} , + ${additionalCount}` : response || "";
+    return additionalCount > 0 ? `${finalResponse} , + ${additionalCount}` : finalResponse || "";
   });
 };
 export const hasPractitionerData = (serviceSelectionGrouped) => {

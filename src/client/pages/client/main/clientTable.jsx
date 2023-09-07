@@ -173,7 +173,7 @@ const ClientTable = (props) => {
 
   const searchValue = (event) => {
     if (event?.target?.value?.length > 2) {
-      setsearchedValue(event.target.value);
+      setsearchedValue(event?.target?.value?.replace(/[\/\\]/g, "  "));
       setController({ ...controller, page: 0 });
     }
   };

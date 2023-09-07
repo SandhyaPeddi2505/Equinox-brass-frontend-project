@@ -1,7 +1,7 @@
 import { Box, Button, Grid, Menu, MenuItem, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
 import { getCancelReasons, getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
-import { getCapitalizedText, getFullServiceName, isLessThan24Hours } from "@utils/appointment";
+import { getCapitalizedText, getFullServiceName, isLessThanMinutes } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -59,7 +59,7 @@ const AppointmentDetails = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
   const [isLessThan24, setIsLessThan24] = useState(false);
-
+  const [isPastAppointment, setIsPastAppointment] = useState(false);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -105,7 +105,10 @@ const AppointmentDetails = () => {
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
-          setIsLessThan24(isLessThan24Hours(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
+          setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
+          setIsPastAppointment(
+            isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start, 0)
+          );
         }
         setLoading(false);
       })
@@ -328,7 +331,7 @@ const AppointmentDetails = () => {
           justifyContent: "end"
         }}
       >
-        {!isEmpty(customerData) && !isPaid ? (
+        {!isEmpty(customerData) && !isPaid && !isPastAppointment ? (
           <>
             {" "}
             {!selectedEvent?.cancelled && (
