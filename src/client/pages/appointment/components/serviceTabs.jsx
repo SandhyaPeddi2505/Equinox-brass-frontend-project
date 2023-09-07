@@ -21,7 +21,8 @@ function ServiceGroupTabs({
   isExistingUser,
   searchParam,
   setSelectedServiceGroupData,
-  isDisableFormValues
+  isDisableFormValues,
+  isServiceAvailableInServicePackages
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -87,6 +88,7 @@ function ServiceGroupTabs({
             selectedGroupId={selectedGroupId}
             serviceGroupName={selectedServiceGroupData?.serviceGroupName}
             isDisableFormValues={isDisableFormValues}
+            isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
           />
         </Box>
       )}
@@ -94,7 +96,7 @@ function ServiceGroupTabs({
         <Box sx={AppointmentStyles().serviceNoteText}>
           {" "}
           <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceNoteToolTip} />{" "}
-          {locales[language].PART_OF_PACKAGE} {locales[language].SERVICE_NOTE}
+          {locales[language].PART_OF_PACKAGE}
         </Box>
       )}{" "}
     </>

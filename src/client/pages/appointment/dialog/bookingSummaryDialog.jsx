@@ -205,6 +205,8 @@ const BookingSummaryDialog = ({
         }
       });
       setServicesWithRecurring(serviceAppointments);
+    } else {
+      setServicesWithRecurring([]);
     }
   }, [recurringDetails, serviceSelection, services]);
 
@@ -219,7 +221,7 @@ const BookingSummaryDialog = ({
     createdBy,
     events: services?.length
       ? services.map((service) => {
-          const serviceId = service.isPackage ? service.eventTypeId : service.id;
+          const serviceId = service.id;
           const serviceRecurring =
             multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
           const recurringData = serviceRecurring?.recurring;
@@ -342,6 +344,7 @@ const BookingSummaryDialog = ({
             <BookingSummaryLeftPanel
               bookingSummaryData={{ ...bookingSummaryData, services }}
               recurringDetails={recurringDetails}
+              serviceSelection={serviceSelection}
             />
             <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>

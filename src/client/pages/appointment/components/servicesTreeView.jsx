@@ -21,7 +21,8 @@ function ServicesTreeView({
   serviceGroupName,
   searchParam,
   selectedGroupId,
-  isDisableFormValues
+  isDisableFormValues,
+  isServiceAvailableInServicePackages
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -80,7 +81,7 @@ function ServicesTreeView({
               }}
             />
             {nodes.name}{" "}
-            {nodes.isAvailableInServicePackage && (
+            {isServiceAvailableInServicePackages(nodes.eventCode, true) && (
               <CustomTooltip
                 title={locales[language].PART_OF_PACKAGE}
                 placement="right"
