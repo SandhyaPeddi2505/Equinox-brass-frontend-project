@@ -122,10 +122,10 @@ export const renderRecurringText = (selections, recurringType, recurringFrequenc
 };
 export const getWeekdayOccurrences = (momentStartDate, momentEndDate, selectedWeekdays) => {
   const weekdaysOccurrences = [0, 0, 0, 0, 0, 0, 0];
-
+  const modifiedWeekDays = selectedWeekdays.map((day) => (day === 7 ? 0 : day));
   while (momentStartDate.isSameOrBefore(momentEndDate)) {
     const weekday = getMomentDate(momentStartDate).getDay();
-    if (selectedWeekdays.includes(weekday)) {
+    if (modifiedWeekDays.includes(weekday)) {
       weekdaysOccurrences[weekday]++;
     }
     momentStartDate = momentStartDate.add(1, "days");
@@ -161,7 +161,8 @@ export const getNumberOfAppointments = (recurringData) => {
         momentStartDate = momentStartDate.add(1, "days");
       }
     } else if (monthData?.day_of_month) {
-      const dayOfWeek = monthData?.day_of_month?.day;
+      //replacing 7 with 0 as in moment 0 will be considered as sunday
+      const dayOfWeek = monthData?.day_of_month?.day === 7 ? 0 : monthData?.day_of_month?.day;
       const weekNumber = monthData?.day_of_month?.week;
       while (momentStartDate.isSameOrBefore(momentEndDate)) {
         const weekOccurrence = getWeekOccurrence(getMomentDate(momentStartDate));
