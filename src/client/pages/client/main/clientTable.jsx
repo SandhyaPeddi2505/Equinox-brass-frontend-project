@@ -210,34 +210,36 @@ const ClientTable = (props) => {
       />
       {clientList && (
         <>
-          <DataGrid
-            rows={clientList}
-            columns={columnsData}
-            getRowId={(row) => row[id]}
-            loading={isLoading}
-            pagination={false}
-            hideFooter={true}
-            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 600 }}
-            autoHeight={autoHeight}
-            initialState={{
-              sorting: {
-                sortModel: [{ field: sortColumn, sort: sortBy }]
-              }
-            }}
-            slots={{
-              toolbar: Toolbar
-            }}
-            disableRowSelectionOnClick
-            onCellClick={(row) => handleRowClick(row)}
-          />
-          <TablePagination
-            component="div"
-            onPageChange={handlePageChange}
-            page={controller.page}
-            count={passengersCount}
-            rowsPerPage={controller.rowsPerPage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
+          <Box component="div" sx={ClientStyles().dataGridHeightWidth}>
+            <DataGrid
+              rows={clientList}
+              columns={columnsData}
+              getRowId={(row) => row[id]}
+              loading={isLoading}
+              pagination={false}
+              hideFooter={true}
+              sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+              autoHeight={autoHeight}
+              initialState={{
+                sorting: {
+                  sortModel: [{ field: sortColumn, sort: sortBy }]
+                }
+              }}
+              slots={{
+                toolbar: Toolbar
+              }}
+              disableRowSelectionOnClick
+              onCellClick={(row) => handleRowClick(row)}
+            />
+            <TablePagination
+              component="div"
+              onPageChange={handlePageChange}
+              page={controller.page}
+              count={passengersCount}
+              rowsPerPage={controller.rowsPerPage}
+              onRowsPerPageChange={handleChangeRowsPerPage}
+            />
+          </Box>
         </>
       )}
     </>
