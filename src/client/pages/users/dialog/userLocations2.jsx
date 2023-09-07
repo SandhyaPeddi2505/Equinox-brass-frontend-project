@@ -203,19 +203,9 @@ const userLocations2 = (props) => {
     });
     return Object.assign({}, ...keyValues);
   };
-  const homeAndDeleteIcon = (isHomeLocation, id) => {
+  const homeAndDeleteIcon = (id) => {
     return (
       <>
-        {isHomeLocation && (
-          <>
-            <img
-              src={HomeBlue}
-              style={{
-                justifyContent: "flex-start"
-              }}
-            />
-          </>
-        )}
         <img
           style={{}}
           src={DeleteBlueAction}
@@ -538,10 +528,21 @@ const userLocations2 = (props) => {
                       >
                         <Typography sx={{ color: "#44455D", fontSize: "12px", fontWeight: "700" }}>
                           {obj?.name}
+                          {obj?.isDefault && (
+                            <>
+                              <img
+                                src={HomeBlue}
+                                style={{
+                                  justifyContent: "flex-start",
+                                  marginLeft: "4px",
+                                  alignSelf: "center",
+                                  marginBottom: "-3px"
+                                }}
+                              />
+                            </>
+                          )}
                         </Typography>
-                        <ListItemIcon sx={{ justifyContent: "space-between", minWidth: "72px" }}>
-                          {homeAndDeleteIcon(obj?.isDefault, obj.id)}
-                        </ListItemIcon>
+                        <ListItemIcon sx={{ justifyContent: "end" }}>{homeAndDeleteIcon(obj.id)}</ListItemIcon>
                       </ListItemButton>
                     </ListItem>
                   </List>
