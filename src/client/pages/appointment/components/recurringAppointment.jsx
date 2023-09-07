@@ -29,8 +29,7 @@ import {
   popMultiRecurringStatusPayload
 } from "@redux/slices/appointmentSlice";
 import { convertDateToUTC, getDayNameFromDate, getMomentDate } from "@utils/date";
-import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
-
+import { checkPractitionerData } from "@utils/appointment";
 import {
   Box,
   Checkbox,
@@ -58,6 +57,7 @@ import {
   isValuePossible
 } from "@utils/recurringAppointment";
 import { get as _get, isEmpty, first as _first } from "lodash";
+import Backdrop from "@components/loader";
 
 const RecurringAppointment = ({
   selectedSlots,
@@ -106,7 +106,7 @@ const RecurringAppointment = ({
   const [selectedWeekDays, setSelectedWeekDays] = useState();
   const [errorString, setErrorString] = useState();
   const [CheckString, setCheckString] = useState();
-  const [loading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const daysCheked = daysCheckBoxes;
   const dispatch = useDispatch();
   const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheked);
@@ -1008,9 +1008,9 @@ const RecurringAppointment = ({
           </Grid>
         )}
       </Grid>
-
+      <Backdrop open={isLoading} />
       <Box sx={{ textAlign: "end", margin: "8px 0" }}>
-        {loading ? (
+        {isLoading ? (
           <Button
             disableElevation
             variant="contained"

@@ -15,7 +15,6 @@ function ServiceSelection({
   handleServicePackage,
   serviceSelectionGrouped,
   servicePackageSelection,
-  isServiceAvailable,
   isExistingUser
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -59,7 +58,7 @@ function ServiceSelection({
                 </Typography>
                 {serviceGroup?.services?.map((service) => {
                   if (!service.isPackage) {
-                    const isAvailableInServicePackage = isServiceAvailable(service.id, true);
+                    const isAvailableInServicePackage = false;
                     return (
                       <>
                         <Chip

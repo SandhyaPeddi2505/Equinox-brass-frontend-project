@@ -64,11 +64,10 @@ function Row(props) {
               <Table size="small" aria-label="purchases">
                 <TableHead>
                   <TableRow>
-                    {isServicesTab && (
-                      <TableCell component="th" scope="row" sx={AppointmentStyles().servicePackageCollapseHead}>
-                        {locales[language].SERVICE_NAME}
-                      </TableCell>
-                    )}
+                    <TableCell component="th" scope="row" sx={AppointmentStyles().servicePackageCollapseHead}>
+                      {locales[language].SERVICE_NAME}
+                    </TableCell>
+
                     <TableCell align="left" sx={AppointmentStyles().servicePackageCollapseHead}>
                       {locales[language].TOTAL_DURATION}
                     </TableCell>

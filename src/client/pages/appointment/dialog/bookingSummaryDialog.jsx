@@ -205,6 +205,8 @@ const BookingSummaryDialog = ({
         }
       });
       setServicesWithRecurring(serviceAppointments);
+    } else {
+      setServicesWithRecurring([]);
     }
   }, [recurringDetails, serviceSelection, services]);
 
@@ -219,7 +221,7 @@ const BookingSummaryDialog = ({
     createdBy,
     events: services?.length
       ? services.map((service) => {
-          const serviceId = service.isPackage ? service.eventTypeId : service.id;
+          const serviceId = service.id;
           const serviceRecurring =
             multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
           const recurringData = serviceRecurring?.recurring;
@@ -271,80 +273,6 @@ const BookingSummaryDialog = ({
         })
       : ""
   };
-  // const appointmentPayload = {
-  //   locationId: location?.id,
-  //   appointmentDate: convertDateToUTC(appointmentDate),
-  //   customer: {
-  //     firstname: customerDetails.firstName,
-  //     lastname: customerDetails.lastName,
-  //     email: customerDetails.email,
-  //     phone: customerDetails.phone,
-  //     customerId: customerDetails.clientId || 0,
-  //     isGuest: Boolean(!customerDetails.clientId),
-  //     createdBy,
-  //     serviceDetails: services?.length
-  //       ? services.map((service) => {
-  //           const serviceId = service.isPackage ? service.eventTypeId : service.id;
-  //           const serviceRecurring =
-  //             multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
-  //           const recurringData = serviceRecurring?.recurring;
-  //           const recurringTypeSelections = recurringData?.recurring_type_selections;
-  //           return {
-  //             servicePackageId: service.isPackage ? service.packageId : 0,
-  //             id: serviceId,
-  //             name: service.name,
-  //             rate: service.basePrice,
-  //             addons: service.addOns,
-  //             practitioner: {
-  //               id: service.selectedPractitioner?.id,
-  //               name: service.selectedPractitioner?.name,
-  //               trainerPref: service.trainerPref,
-  //               timeSlots: [
-  //                 {
-  //                   start: service.timeSlots?.start,
-  //                   end: calculateServiceDuration(service),
-  //                   isRecurring: Boolean(serviceRecurring),
-  //                   recurring: recurringData
-  //                     ? {
-  //                         start: convertDateToUTC(recurringData.start),
-  //                         end: convertDateToUTC(recurringData.end),
-  //                         recurring_frequency: recurringData.recurring_frequency,
-  //                         recurring_type: recurringData.recurring_type,
-  //                         recurring_type_selections: {
-  //                           day:
-  //                             recurringData.recurring_type === RECURRING_TYPES.DAY ? recurringTypeSelections?.day : 0,
-  //                           week:
-  //                             recurringData.recurring_type === RECURRING_TYPES.WEEK
-  //                               ? recurringTypeSelections?.week
-  //                               : null,
-  //                           month:
-  //                             recurringData.recurring_type === RECURRING_TYPES.MONTH
-  //                               ? recurringTypeSelections?.month
-  //                               : null
-  //                         }
-  //                       }
-  //                     : null
-  //                 }
-  //               ]
-  //             }
-  //           };
-  //         })
-  //       : [],
-
-  //     paymentDetails: {
-  //       gratuity: {
-  //         paymentType: gratuityType !== GRATUITY.CASH ? gratuityType : "",
-  //         isInCash: gratuityType === GRATUITY.CASH,
-  //         percentage: gratuityPercent,
-  //         gratuityAmount: Number(gratuityAmount)
-  //       },
-  //       recurringCharges: 0,
-  //       grandTotal: calculateGrandTotal()
-  //     }
-  //   },
-  //   notes: notes ? encryptData(notes) : "",
-  //   createdBy
-  // };
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {
       dispatch(resetMultiRecurringPayload());
@@ -365,13 +293,6 @@ const BookingSummaryDialog = ({
   const handleSubmit = () => {
     setIsLoading(true);
     if (isUpdateAppointment) {
-      // const updateAppointmentPayload = {
-      //   ...appointmentPayload,
-      //   appointmentId: appointmentDetails.appointmentId,
-      //   appointmentSeriesId: appointmentDetails.appointmentSeriesId,
-      //   appointmentStateId: appointmentDetails.appointmentStateId,
-      //   modifiedBy: createdBy
-      // };
       const updateAppointmentPayload = {
         ...appointmentPayloadV2,
         applyToSeries: false,
@@ -423,6 +344,7 @@ const BookingSummaryDialog = ({
             <BookingSummaryLeftPanel
               bookingSummaryData={{ ...bookingSummaryData, services }}
               recurringDetails={recurringDetails}
+              serviceSelection={serviceSelection}
             />
             <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
