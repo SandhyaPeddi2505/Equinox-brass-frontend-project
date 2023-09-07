@@ -50,7 +50,7 @@ const CommonStyleConstants = () => {
   };
   const borderBlueButtonsSmall = {
     color: "#6391FC",
-    backgroundColor: (theme) => theme.palette.button.contrastText,
+    backgroundColor: "#FAFAFA",
     border: 1,
     padding: "8px 20px",
     fontSize: "12px",
@@ -138,7 +138,15 @@ const CommonStyleConstants = () => {
   };
 
   const stepperContentBox = { border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 };
-
+  const stepperHeader = { display: "flex", justifyContent: "space-between", paddingTop: "20px" };
+  const titleProp = {
+    fontWeight: "700",
+    fontSize: "14px",
+    color: "#44455D",
+    paddingLeft: "45px",
+    paddingTop: "10px"
+  };
+  const stepperDivider = { marginLeft: "45px", marginRight: "25px", marginTop: "12px" };
   return {
     gridContainer,
     checkBoxGroupName,
@@ -160,7 +168,10 @@ const CommonStyleConstants = () => {
     borderBlueButtonsSmall,
     borderBlueButtons,
     proceedButtons,
-    assignedText
+    assignedText,
+    stepperHeader,
+    titleProp,
+    stepperDivider
   };
 };
 

@@ -11,13 +11,22 @@ export const styleData = {
     fontWeight: "400",
     color: (theme) => theme.palette.dark.main
   },
+  dataGridHeightWidth: { height: "70%", width: "100%" },
   actionButtonGroup: {
-    displayt: "flex",
-    justifyContent: "right"
+    display: "flex",
+    justifyContent: "right",
+    gap: "3px",
+    marginRight: "20px"
   },
+  dataGridDiv1: { height: "100vh" },
+  dataGridDiv2: { height: "100%" },
   tableHead: {
     fontWeight: "700"
   },
+  selectListItem: {
+    PaperProps: { style: { background: "#fff", paddingTop: "12px", maxHeight: "30vh" } }
+  },
+
   backgroundColor: {
     backgroundColor: (theme) => theme.palette.primary.contrastText
   },
@@ -28,20 +37,12 @@ export const styleData = {
   },
   dialogTitle: {
     fontSize: "16px",
-
     fontWeight: "bold",
     color: (theme) => theme.palette.header.titleColor
   },
-  closeButton: {
-    position: "absolute",
-    left: "965px",
-    top: "35px",
-    color: (theme) => theme.palette.grey[500]
-  },
+
   buttonClose: {
-    position: "absolute",
-    left: "1175px",
-    top: "35px",
+    left: "11px",
     color: (theme) => theme.palette.grey[500]
   },
   dividerStyle: {

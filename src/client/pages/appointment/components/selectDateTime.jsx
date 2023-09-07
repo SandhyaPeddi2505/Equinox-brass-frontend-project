@@ -1,30 +1,41 @@
-import React, { useState, useEffect } from "react";
+import { Box, Chip, Divider, Grid, IconButton, Paper, Typography } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
+import { find as _find, first as _first, isEmpty } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Typography, Box, Grid, Paper, Divider, Chip, CircularProgress } from "@mui/material";
-import { find as _find } from "lodash";
-import { locales } from "@translations";
-import DateCalendarNotes from "./dateCalendarNotes";
 import AppointmentStyles from "../AppointmentStyleConstants";
-import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
-import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
-import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
 import AvailabilityTabs from "./availabilityTabs";
 import AvailabilityTimeSlots from "./availabilityTimeSlots";
-import { getDateISO } from "@utils/date";
+import Backdrop from "@components/loader";
+import CloseIcon from "@mui/icons-material/Close";
 import { DATE_CONFIG } from "@config/app-config";
+import DateCalendarNotes from "./dateCalendarNotes";
+import calendarIcon from "@assets/images/svg/calendar-icon.svg";
+import {
+  getPractitionersAvailabilities,
+  resetMultiRecurringPayload,
+  resetMultiRecurringstatusPayload
+} from "@redux/slices/appointmentSlice";
+import { convertDateToUTC } from "@utils/date";
+import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
+import { locales } from "@translations";
 import moment from "moment";
+import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
+import { showSnackBar } from "@redux/slices/global";
 
 const SelectDateTime = ({
   selectedStates,
+  handleClose,
   serviceSelectionGrouped,
   setAllTabsPayload,
   allTabsPayload,
   selectedSlots,
   setSelectedSlots,
   selectedDate,
-  setSelectedDate
+  setSelectedDate,
+  servicesWithPractitioners,
+  setServicesWithPractitioners,
+  serviceAddOns
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -32,71 +43,137 @@ const SelectDateTime = ({
   const [isLoading, setIsLoading] = useState(false);
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [availabilities, setAvailabilities] = useState([]);
-  const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
-
-  //for default selection of tabs while naviagting
+  const [availabilitiesPayload, setAvailabilitiesPayload] = useState(null);
+  const locationId = selectedStates?.location?.id;
+  const timeZone = selectedStates?.location?.timeZone;
+  // selecting only services which are having practitioners
   useEffect(() => {
+    const serviceGroups = [];
     if (serviceSelectionGrouped?.length) {
-      const serviceGrp = serviceSelectionGrouped[0];
-      if (serviceGrp.serviceGroupId) {
-        if (serviceGrp.services?.length && serviceGrp.services[0]) {
-          setSelectedCriteria({
-            serviceId: serviceGrp.services[0].serviceId,
-            groupId: serviceGrp.serviceGroupId
+      serviceSelectionGrouped.forEach((serviceGrp) => {
+        const services = [];
+        if (serviceGrp.services?.length) {
+          serviceGrp.services.forEach((element) => {
+            if (element.trainerPref) {
+              services.push(element);
+            }
           });
         }
-      }
+        if (services.length) {
+          serviceGroups.push({
+            ...serviceGrp,
+            services
+          });
+        }
+      });
     }
-  }, []);
+    setServicesWithPractitioners((prev) =>
+      prev && JSON.stringify(prev) !== JSON.stringify(serviceGroups) ? serviceGroups : prev
+    );
+  }, [serviceSelectionGrouped]);
 
+  // for default selection of tabs while naviagting
+  const isSkipRun = useRef(true);
   useEffect(() => {
-    if (Object.keys(selectedCriteria)?.length) {
-      const apiPayload = {
-        selectedIds: [],
-        unselectedIds: null,
-        any: false
-      };
-      serviceSelectionGrouped.forEach((serviceGrp) => {
+    if (isSkipRun.current) {
+      isSkipRun.current = false;
+      return;
+    }
+    if (servicesWithPractitioners?.length) {
+      const serviceGrp = _first(servicesWithPractitioners);
+      if (serviceGrp.serviceGroupId) {
+        if (serviceGrp.services?.length && _first(serviceGrp.services)) {
+          const criteria = {
+            serviceId: _first(serviceGrp.services)?.id,
+            groupId: serviceGrp.serviceGroupId
+          };
+          setSelectedCriteria((prev) => (prev && JSON.stringify(prev) !== JSON.stringify(criteria) ? criteria : prev));
+        }
+      }
+    } else {
+      setSelectedCriteria({});
+    }
+  }, [servicesWithPractitioners]);
+
+  const isSkipFirstRun = useRef(true);
+  useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
+    if (locationId && !isEmpty(selectedCriteria) && servicesWithPractitioners?.length) {
+      let apiPayload;
+      servicesWithPractitioners.forEach((serviceGrp) => {
         if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
-            if (service?.serviceId === selectedCriteria.serviceId) {
-              if (service.practitioner?.id > 0) {
-                apiPayload.selectedIds.push(service.practitioner.id);
-              } else if (service.selectedAnyIds?.length) {
-                service.selectedAnyIds.forEach((item) => {
-                  apiPayload.selectedIds.push(item.id);
-                });
-              } else {
-                apiPayload.any = true;
-              }
-              apiPayload.unselectedIds = service.unSelectedIds?.length
-                ? service.unSelectedIds.map((item) => item.id)
-                : [];
-              setAvailabilitiesPayload(apiPayload);
+            if (service?.id === selectedCriteria.serviceId) {
+              apiPayload = {
+                locationId,
+                eventTypeId: selectedCriteria.serviceId,
+                preference: service.preference,
+                addons: serviceAddOns ? serviceAddOns.filter((e) => e.serviceId === service?.id)?.map((e) => e.id) : []
+              };
             }
           });
         }
       });
+      if (apiPayload) {
+        setAvailabilitiesPayload(apiPayload);
+      }
     }
-  }, [selectedCriteria]);
+  }, [locationId, selectedCriteria, serviceAddOns, servicesWithPractitioners]);
 
+  const handleCloseDialogHere = () => {
+    dispatch(resetMultiRecurringPayload());
+    dispatch(resetMultiRecurringstatusPayload());
+    handleClose();
+  };
   const fetchAvailabilities = (payload) => {
+    const apiPayload = JSON.parse(JSON.stringify(payload));
     setIsLoading(true);
-    dispatch(getPractitionersAvailabilities(payload))
+    if (apiPayload.anyGenderSpecific) {
+      delete apiPayload.anyGenderSpecific;
+    }
+    dispatch(getPractitionersAvailabilities(apiPayload))
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
-        setAvailabilities(resp);
+        const preferenceValue = apiPayload?.preference?.value;
+
+        const modifiedResponse = {
+          any: Boolean(!preferenceValue),
+          selectedIdTimeSlots: resp?.result?.filter((e) => [Number(e.employeeId), e.gender].includes(preferenceValue)),
+          unSelectedIdTimeSlots: resp?.result?.filter(
+            (e) => ![Number(e.employeeId), e.gender].includes(preferenceValue)
+          )
+        };
+        setAvailabilities({
+          ...modifiedResponse,
+          serviceId: apiPayload.eventTypeId,
+          anyGenderSpecific: payload.anyGenderSpecific
+        });
       })
       .catch((err) => {
         setIsLoading(false);
         setAvailabilities([]);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
       });
   };
 
+  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (Object.keys(availabilitiesPayload)?.length) {
-      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getDateISO(selectedDate) });
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
+    if (!isEmpty(availabilitiesPayload) && selectedDate) {
+      fetchAvailabilities({ ...availabilitiesPayload, date: convertDateToUTC(selectedDate, true) });
     }
   }, [availabilitiesPayload, selectedDate]);
 
@@ -104,7 +181,7 @@ const SelectDateTime = ({
     setSelectedCriteria({ groupId, serviceId });
   };
   const handleAppointmentDate = (value) => {
-    setSelectedDate(new Date(value));
+    setSelectedDate(value);
     setSelectedSlots([]);
   };
   const handleDateChange = (isIncrement) => {
@@ -116,17 +193,35 @@ const SelectDateTime = ({
 
   return (
     <>
-      <Box sx={{ margin: "60px" }}>
-        <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
-        <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>
-
-        <Grid container spacing={2}>
+      <Box sx={AppointmentStyles().newAppointmentBox}>
+        <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+          <Box>
+            <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
+            <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>
+          </Box>
+          <IconButton
+            aria-label="close"
+            color="inherit"
+            onClick={handleCloseDialogHere}
+            sx={AppointmentStyles().appointmentIconButton}
+          >
+            <CloseIcon sx={AppointmentStyles().appointmentClose} />
+          </IconButton>
+        </Box>
+        <Grid container spacing={1}>
           <Grid item lg={8}>
             <Divider sx={AppointmentStyles().dividerText}>
               <Chip
                 sx={AppointmentStyles().appointmentDateChip}
                 label={
-                  <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      lineHeight: "19px"
+                    }}
+                  >
                     <img
                       src={leftArrowPurple}
                       style={{ marginLeft: "8px", cursor: "pointer" }}
@@ -134,7 +229,10 @@ const SelectDateTime = ({
                     />
                     <span style={{ display: "flex" }}>
                       <img src={calendarIcon} style={{ marginRight: "8px" }} />
-                      <strong> {moment(new Date(selectedDate)).format(DATE_CONFIG.DATE_MONTH_YEAR_FORMAT)}</strong>
+                      <div style={{ fontSize: "16px", fontWeight: "600" }}>
+                        {" "}
+                        {moment(new Date(selectedDate)).format(DATE_CONFIG.DATE_MONTH_YEAR_FORMAT)}
+                      </div>
                     </span>
                     <img
                       src={rightArrowPurple}
@@ -145,35 +243,39 @@ const SelectDateTime = ({
                 }
               ></Chip>
             </Divider>
-            <div style={{ marginTop: "20px" }}>
+            <div style={{ marginTop: "20px", maxHeight: { xxl: "336px" }, overflow: "auto" }}>
               <AvailabilityTabs
-                serviceSelectionGroupedList={serviceSelectionGrouped}
+                serviceSelectionGroupedList={servicesWithPractitioners}
                 selectedCriteria={selectedCriteria}
                 getGroupData={getGroupData}
-                isLoading={isLoading}
               />
               {isLoading ? (
-                <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
+                <Backdrop open={isLoading} />
               ) : (
                 <AvailabilityTimeSlots
                   availabilities={availabilities}
+                  selectedStates={selectedStates}
                   selectedDate={selectedDate}
                   selectedSlots={selectedSlots}
                   selectedCriteria={selectedCriteria}
                   setSelectedSlots={setSelectedSlots}
                   setAllTabsPayload={setAllTabsPayload}
                   allTabsPayload={allTabsPayload}
+                  timeZone={timeZone}
                 />
               )}
             </div>
           </Grid>
-          <Grid item lg={4}>
+          <Grid item lg={4} sx={{ marginTop: "20px" }}>
             <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
               <DateCalendarNotes
-                locationId={selectedStates?.location?.id}
+                locationId={locationId}
+                employeeId={
+                  selectedSlots?.length &&
+                  selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId
+                }
                 appointmentDate={selectedDate}
                 handleAppointmentDate={handleAppointmentDate}
-                employeeId={7}
               />
             </Paper>
           </Grid>

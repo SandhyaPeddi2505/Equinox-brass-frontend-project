@@ -1,39 +1,39 @@
 import {
-  Button,
   Box,
+  Button,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
+  Divider,
   FormControl,
+  FormHelperText,
   Grid,
-  InputLabel,
   IconButton,
+  InputLabel,
   MenuItem,
   Paper,
   Select,
-  Typography,
-  Divider,
-  CircularProgress,
   TextField,
-  FormHelperText
+  Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import CloseIcon from "@mui/icons-material/Close";
 import { REGEX, errorMessage } from "@config/app-config";
-
 import React, { useEffect, useState } from "react";
 import { createLocation, locationsList } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
+
+import CloseIcon from "@mui/icons-material/Close";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
 import _ from "lodash";
+import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import { masterList } from "@redux/slices/master.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../locationsStyles";
-import { getCachedUser } from "@config/msal-auth";
 
 // TO ADD NEW LOCATION
 const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
@@ -53,7 +53,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
           dispatch(
             showSnackBar({
               open: true,
-              message: err.message,
+              message: err?.message,
               type: "error"
             })
           );
@@ -114,7 +114,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
       addressLine2: "",
       countryId: "",
       stateId: "",
-      cityId: "",
+      city: "",
       locationCode: "",
       zip: "",
       notes: ""
@@ -153,7 +153,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );
@@ -184,10 +184,12 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
         <Paper variant="outlined" sx={styleData.backgroundColor}>
           <Box sx={styleData.boxDialog}>
             <DialogTitle id="responsive-dialog-title" mt={1} sx={styleData.backgroundColor}>
-              <Typography sx={styleData.dialogTitle}> {locales[language].ADD_LOCATION} </Typography>
-              <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
-                <CloseIcon />
-              </IconButton>
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Typography sx={styleData.dialogTitle}> {locales[language].ADD_LOCATION} </Typography>
+                <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
+                  <CloseIcon />
+                </IconButton>
+              </Box>
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>
             <form onSubmit={handleSubmit(onSubmit)} style={{ marginBottom: "8px" }}>
@@ -211,10 +213,8 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                           label={locales[language].LOCATION}
                           variant="outlined"
                           fullWidth
-                          margin="normal"
                           error={!!errors.name}
                           helperText={errors.name ? errors.name.message : null}
-                          sx={{ mb: 2 }}
                         />
                       )}
                     />
@@ -234,10 +234,8 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                           label={locales[language].LOCATION_CODE}
                           variant="outlined"
                           fullWidth
-                          margin="normal"
                           error={!!errors.locationCode}
                           helperText={errors.locationCode ? errors.locationCode.message : null}
-                          sx={{ mb: 2 }}
                         />
                       )}
                     />
@@ -258,10 +256,8 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                           label={locales[language].ADDRESS_LINE1}
                           variant="outlined"
                           fullWidth
-                          margin="normal"
                           error={!!errors.addressLine1}
                           helperText={errors.addressLine1 ? errors.addressLine1.message : null}
-                          sx={{ mb: 2 }}
                         />
                       )}
                     />
@@ -276,14 +272,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       }}
                       defaultValue=""
                       render={({ field }) => (
-                        <TextField
-                          {...field}
-                          label={locales[language].ADDRESS_LINE2}
-                          variant="outlined"
-                          fullWidth
-                          margin="normal"
-                          sx={{ mb: 2 }}
-                        />
+                        <TextField {...field} label={locales[language].ADDRESS_LINE2} variant="outlined" fullWidth />
                       )}
                     />
                   </Grid>
@@ -303,9 +292,10 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                             }}
                             label="Country"
                             labelId="countryLocation"
+                            MenuProps={styleData.selectListItem}
                           >
                             {Object.values(items.countries).map((country) => (
-                              <MenuItem key={country.id} value={country.id}>
+                              <MenuItem key={country.id} value={country.id} sx={CommonStyleConstants().selectListItem}>
                                 {country.name}
                               </MenuItem>
                             ))}
@@ -332,9 +322,10 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                             }}
                             label="State Location"
                             labelId="stateLocation"
+                            MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
                             {Object.values(listStates).map((state) => (
-                              <MenuItem key={state.id} value={state.id}>
+                              <MenuItem key={state.id} value={state.id} sx={CommonStyleConstants().selectListItem}>
                                 {state.name}
                               </MenuItem>
                             ))}
@@ -347,31 +338,24 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                   </Grid>
                   <Grid item lg={3} md={3}>
                     <Controller
-                      name="cityId"
+                      name="city"
                       control={control}
-                      rules={{ required: locales[language].CITYREQUIRED }}
-                      render={({ field: { onChange, value }, fieldState: { error } }) => (
-                        <FormControl fullWidth error={Boolean(error)}>
-                          <InputLabel id="demo-simple-select-label">{locales[language].CITY}</InputLabel>
-                          <Select
-                            value={value}
-                            onChange={(value) => {
-                              onChange(value);
-                              handleCityChange(value);
-                            }}
-                            label="City Location"
-                            labelId="cityLocation"
-                          >
-                            {Object.values(listCities).map((city) => (
-                              <MenuItem key={city.id} value={city.id}>
-                                {city.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                          {error && <FormHelperText>{error.message}</FormHelperText>}
-                        </FormControl>
-                      )}
+                      rules={{
+                        required: locales[language].CITYREQUIRED,
+                        minLength: { value: 2, message: locales[language].MINCITYPATTERN },
+                        maxLength: { value: 50, message: locales[language].MAXCITYPATTERN }
+                      }} 
                       defaultValue=""
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={locales[language].CITY}
+                          variant="outlined"
+                          fullWidth
+                          error={!!errors.city}
+                          helperText={errors.city ? errors.city.message : null}
+                        />
+                      )}
                     />
                   </Grid>
                   <Grid item lg={3} md={3}>
@@ -381,7 +365,6 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       label={locales[language].PHONE_NUMBER}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                       pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
                       error={!!errors.phone}
@@ -395,7 +378,6 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       label={locales[language].ZIP}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                       pattern={{ value: REGEX.ZIP_CODE, message: errorMessage.validZipCode }}
                       error={!!errors.zip}
@@ -425,7 +407,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                   )}
                 </Grid>
               </DialogContent>
-              <DialogActions sx={{ display: "flex", justifyContent: "right", marginRight: "20px" }}>
+              <DialogActions sx={styleData.actionButtonGroup}>
                 <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().backButtons}>
                   {locales[language].CANCEL}
                 </Button>

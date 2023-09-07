@@ -1,10 +1,14 @@
-import React, { useState } from "react";
 import { Grid, TextField } from "@mui/material";
+import React, { useState } from "react";
+
+import ClientStyles from "../../ClientStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 import { Controller } from "react-hook-form";
-import { errorMessage } from "@config/app-config";
 import MenuItem from "@mui/material/MenuItem";
+import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+
 function countryAndState(props) {
   const { personalDetails } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -85,10 +89,11 @@ function countryAndState(props) {
               value={value}
               error={!!errors.country}
               label={locales[language].COUNTRY}
+              SelectProps={ClientStyles().dropdownBackground}
             >
               {countries &&
                 Object.values(countries).map((option) => (
-                  <MenuItem key={option.id} id={option.id} value={option.id} sx={{ minWidth: "100%" }}>
+                  <MenuItem key={option.id} id={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
                     {option.name}
                   </MenuItem>
                 ))}
@@ -111,11 +116,12 @@ function countryAndState(props) {
               }}
               value={value}
               label={locales[language].STATE}
+              SelectProps={ClientStyles().dropdownBackground}
             >
               {countryData &&
                 countryData?.states &&
                 Object.values(countryData?.states).map((option) => (
-                  <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%" }}>
+                  <MenuItem key={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
                     {option.name}
                   </MenuItem>
                 ))}
@@ -127,25 +133,15 @@ function countryAndState(props) {
         <Controller
           name="city"
           control={control}
-          render={({ field: { onChange, value } }) => (
+          defaultValue=""
+          render={({ field }) => (
             <TextField
-              id="outlined-select-currency"
-              sx={{ minWidth: "100%", mt: 2 }}
-              select
-              onChange={(value) => {
-                onChange(value);
-              }}
-              value={value}
+              {...field}
               label={locales[language].CITY}
-            >
-              {stateData &&
-                stateData.cities &&
-                Object.values(stateData.cities).map((option) => (
-                  <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%" }}>
-                    {option.name}
-                  </MenuItem>
-                ))}
-            </TextField>
+              variant="outlined"
+              fullWidth
+              sx={ClientStyles().dropdownBackground}
+            />
           )}
         />
       </Grid>

@@ -196,10 +196,11 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
             maxHeight: "745px",
             overflowY: "scroll",
             msOverflowStyle: "move",
-            "&::-webkit-scrollbar": {
-              display: "none"
-            },
-            scrollbarWidth: "none"
+            // "&::-webkit-scrollbar": {
+            //   display: "none"
+            // },
+            scrollbarWidth: "4px",
+            scrollbarHeight: "8px"
           }}
         >
           {navigations &&
@@ -254,6 +255,7 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
                       }}
                       sx={{
                         justifyContent: "space-evenly",
+                        paddingRight: "3px",
                         "&:hover, &:focus": { "& svg": { opacity: open ? 1 : 0 }, backgroundColor: "transparent" },
                         "&.Mui-selected": {
                           border: "10px solid",
@@ -366,7 +368,8 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
               justifyContent: "center",
               color: "#E56D8D",
               fontWeight: "600",
-              fontSize: "15px"
+              fontSize: "15px",
+              cursor: "pointer"
             }}
           >
             Logout

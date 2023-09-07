@@ -1,18 +1,19 @@
-import React from "react";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
-import ClientStyles from "../../../ClientStyleConstants";
 import { Button, Divider } from "@mui/material";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+
+import Box from "@mui/material/Box";
+import ClientStyles from "../../../ClientStyleConstants";
+import Grid from "@mui/material/Grid";
+import React from "react";
+import Typography from "@mui/material/Typography";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
 import moment from "moment";
-import { TIME_FORMAT } from "@config/app-config";
+import { useSelector } from "react-redux";
 
 const AppointmentDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { mainData } = props;
+  const { mainData, countryCurrancy, totalAmount } = props;
 
   return (
     <>
@@ -25,24 +26,31 @@ const AppointmentDetailsComponent = (props) => {
                   // eslint-disable-next-line react/jsx-key
                   <Box>
                     <Box sx={{ display: "flex", justifyContent: "space-between", mt: 3 }}>
-                      <Typography sx={ClientStyles().collapseTableTitle}>{data.serviceName}</Typography>
+                      <Typography sx={ClientStyles().collapseTableTitle}>{data?.serviceName}</Typography>
                     </Box>
                     <Grid container spacing={2} sx={{ mt: 1 }}>
                       <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].TIME}</Typography>
                         <Typography sx={ClientStyles().collapseTableBodyData}>
-                          {moment(data.startTime, TIME_FORMAT.TIME_PATTERN).format(TIME_FORMAT.TIME)} -
-                          {moment(data.endTime, TIME_FORMAT.TIME_PATTERN).format(TIME_FORMAT.TIME)}
+                          {moment(data?.startTime, DATE_CONFIG.DATETIME_FORMAT).format(TIME_FORMAT.TIME)} -
+                          {moment(data?.endTime, DATE_CONFIG.DATETIME_FORMAT).format(TIME_FORMAT.TIME)}
                         </Typography>
+                        <Typography sx={ClientStyles().collapseTableBody}>{locales[language].ADDON}</Typography>
+
+                        {data?.addons === null
+                          ? "--"
+                          : data?.addons.map((obj) => {
+                              return <Typography sx={ClientStyles().collapseTableBodyData}> {obj.name} </Typography>;
+                            })}
                       </Grid>
                       <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].DURATION}</Typography>
-                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.duration}</Typography>
+                        <Typography sx={ClientStyles().collapseTableBodyData}>{data?.duration} Min</Typography>
                       </Grid>
                       <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PRACTITIONER}</Typography>
                         <Typography sx={ClientStyles().collapseTableBodyData}>
-                          {data.firstName} {data.lastName}
+                          {data?.firstName} {data?.lastName}
                         </Typography>
                       </Grid>
                     </Grid>
@@ -67,33 +75,58 @@ const AppointmentDetailsComponent = (props) => {
                   return (
                     <>
                       <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
-                        <Typography sx={ClientStyles().collapseTablePurchaseBold}>{data.serviceName}</Typography>
+                        <Typography sx={ClientStyles().collapseTablePurchaseBold}>{data?.serviceName}</Typography>
                       </Grid>
                       <Grid item lg={6} md={6} sx={{ textAlign: "end" }}>
-                        <Typography sx={ClientStyles().tableBody}>${data.price}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>
+                          {countryCurrancy} {data?.price}
+                        </Typography>
                       </Grid>
                     </>
                   );
                 })}
+                {mainData?.serviceDetails?.map((data, index) => {
+                  return data?.addons?.map((obj) => {
+                    return (
+                      <>
+                        <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
+                          <Typography sx={ClientStyles().collapseTablePurchaseText}>{obj?.name}</Typography>
+                        </Grid>
+                        <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
+                          <Typography sx={ClientStyles().tableBody}>
+                            {countryCurrancy} {obj.rate || 0}
+                          </Typography>
+                        </Grid>
+                      </>
+                    );
+                  });
+                })}
+
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                   <Typography sx={ClientStyles().collapseTablePurchaseText}>
                     {locales[language].EXTRA_DISCOUNT}
                   </Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                  <Typography sx={ClientStyles().tableBody}>${mainData.paymentDetails.extraDiscount}</Typography>
+                  <Typography sx={ClientStyles().tableBody}>
+                    {countryCurrancy} {mainData?.paymentDetails?.extraDiscount || 0}
+                  </Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                   <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].GRATUITY}</Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                  <Typography sx={ClientStyles().tableBody}>{mainData.paymentDetails.gratuity}%</Typography>
+                  <Typography sx={ClientStyles().tableBody}>
+                    {countryCurrancy} {mainData?.paymentDetails?.gratuity || 0}
+                  </Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                   <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                  <Typography sx={ClientStyles().tableBody}>${mainData.paymentDetails.tax}</Typography>
+                  <Typography sx={ClientStyles().tableBody}>
+                    {countryCurrancy} {mainData?.paymentDetails?.tax || 0}
+                  </Typography>
                 </Grid>
                 <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
                   <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}></Divider>
@@ -105,7 +138,7 @@ const AppointmentDetailsComponent = (props) => {
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ textAlign: "end" }}>
                   <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
-                    ${mainData.paymentDetails.grandTotal}
+                    {countryCurrancy} {totalAmount.toFixed(2)}
                   </Typography>
                   <Button sx={ClientStyles().reorderButton}>{locales[language].REBOOK_BUTTON}</Button>
                 </Grid>

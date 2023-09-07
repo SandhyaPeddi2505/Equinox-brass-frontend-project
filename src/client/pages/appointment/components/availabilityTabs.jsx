@@ -1,17 +1,22 @@
-import React from "react";
+import React,{useEffect} from "react";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Box, Tabs, Tab, Typography } from "@mui/material";
-import { getGroupIconURL } from "@utils/appointment";
+import { getGroupIconURL, getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
-
+import { first as _first } from "lodash";
+import {
+  setEventRecurringState,
+} from "@redux/slices/appointmentSlice";
+import { useDispatch, useSelector } from "react-redux";
 function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedCriteria }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dispatch = useDispatch();
   const selectedServiceGroup =
     serviceSelectionGroupedList?.length &&
     serviceSelectionGroupedList.find((e) => e.serviceGroupId === selectedCriteria.groupId);
+
   return (
     <Box sx={AppointmentStyles().practitionerTabsBox}>
       <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>
@@ -29,13 +34,13 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
                   onClick={() => {
                     getGroupData(
                       serviceGrp.serviceGroupId,
-                      serviceGrp.services?.length && serviceGrp.services[0]?.serviceId
+                      serviceGrp.services?.length && _first(serviceGrp.services)?.id
                     );
                   }}
                   sx={
                     selectedCriteria.groupId === serviceGrp.serviceGroupId
-                      ? ServiceStyles().activeServiceGroup
-                      : ServiceStyles().deactiveServiceGroup
+                      ? ServiceStyles().activeServiceGroupAppointment
+                      : ServiceStyles().deactiveServiceGroupAppointment
                   }
                   icon={
                     <Box sx={AppointmentStyles().tabsButton}>
@@ -56,26 +61,28 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
         <Tabs value={false} variant="scrollable" sx={AppointmentStyles().availabiltyTabs}>
           {selectedServiceGroup?.services?.length
             ? selectedServiceGroup.services.map((eachService) => {
-                return (
-                  <Tab
-                    onClick={() => {
-                      getGroupData(selectedServiceGroup.serviceGroupId, eachService.serviceId);
-                    }}
-                    sx={
-                      selectedCriteria.serviceId === eachService.serviceId
-                        ? AppointmentStyles().activeTabGroup
-                        : AppointmentStyles().deactiveTabGroup
-                    }
-                    icon={
-                      <Box sx={AppointmentStyles().subTabsButton}>
-                        <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                          {eachService.serviceName}
-                        </Typography>
-                      </Box>
-                    }
-                    key={eachService.serviceId}
-                  ></Tab>
-                );
+                if (eachService.trainerPref) {
+                  return (
+                    <Tab
+                      onClick={() => {
+                        getGroupData(selectedServiceGroup.serviceGroupId, eachService.id);
+                      }}
+                      sx={
+                        selectedCriteria.serviceId === eachService.id
+                          ? AppointmentStyles().activeTabGroup
+                          : AppointmentStyles().deactiveTabGroup
+                      }
+                      icon={
+                        <Box sx={AppointmentStyles().subTabsButton}>
+                          <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
+                            {getFullServiceName(eachService)}
+                          </Typography>
+                        </Box>
+                      }
+                      key={eachService.id}
+                    ></Tab>
+                  );
+                }
               })
             : ""}
         </Tabs>

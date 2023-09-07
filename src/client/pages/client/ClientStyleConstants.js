@@ -10,6 +10,18 @@ const ClientStyles = () => {
     fontWeight: "600",
     fontSize: "15px"
   };
+  const backButton = {
+    color: "#84858F",
+    fontSize: "14px",
+    fontWeight: "500",
+    cursor: "pointer",
+    textTransform: "capitalize",
+    marginLeft: "8px",
+    "&:hover": {
+      backgroundColor: "transparent"
+    }
+  };
+  const cardOnRadio = { "&.MuiFormControlLabel-root": { marginLeft: "0px", marginRight: "0px" } };
   const collapseTableBody = {
     color: (theme) => theme.palette.info.greyText,
     fontWeight: "400",
@@ -65,9 +77,9 @@ const ClientStyles = () => {
     postition: "absolute"
   };
 
+  const dataGridHeightWidth = { height: "70%", width: "100%" };
   const dropdownInputStyle = {
     width: "100%",
-    mt: 2,
     ".MuiInputLabel-root": {
       color: "#A1A2AE",
       fontWeight: "400",
@@ -137,8 +149,6 @@ const ClientStyles = () => {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
   const listButtonStyle = {
-    display: "flex",
-    justifyContent: "space-between",
     padding: "0 16px 0 28px",
     "&:hover": {
       cursor: "pointer",
@@ -198,12 +208,13 @@ const ClientStyles = () => {
     color: (theme) => theme.palette.success.vividCyan,
     border: 1,
     borderColor: (theme) => theme.palette.success.vividCyan,
-    width: "100px",
+    width: "110px",
     height: "100%",
     p: 0.3,
     fontWeight: "500",
     fontSize: "12px"
   };
+
   const nonMemberChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.warning.orangeDelight,
@@ -343,7 +354,8 @@ const ClientStyles = () => {
 
   const profileImageStyle = {
     width: "65px",
-    marginRight: "12px"
+    marginRight: "12px",
+    borderRadius: "50%"
   };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
@@ -365,6 +377,12 @@ const ClientStyles = () => {
   const profileDataTitle = {
     fontSize: "14px",
     fontWeight: "600",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const cardOnFileText = {
+    fontSize: "14px",
+    fontWeight: "600",
+    alignSelf: "center",
     color: (theme) => theme.palette.header.groupText
   };
   const profileDataLabel = {
@@ -461,7 +479,7 @@ const ClientStyles = () => {
   const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
   const visaTextField = { width: "90%" };
   const profileData = { fontWeight: "400" };
-  const dialogBox = { ml: 3, mr: 3, mt: 2, mb: 2 };
+  const dialogBox = { ml: 3, mr: 3, mt: 4, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
   const dialogTextField = {
     width: "100%",
@@ -698,6 +716,15 @@ const ClientStyles = () => {
     fontSize: "12px",
     color: "#84858F"
   };
+  const listBoxProps = {
+    style: {
+      backgroundColor: "#fff",
+      paddingTop: "12px",
+      "&:hover": {
+        backgroundColor: "transparent"
+      }
+    }
+  };
   const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
   const servicePackagePaymentInfo = {
     height: "100%",
@@ -715,6 +742,70 @@ const ClientStyles = () => {
     marginTop: "50px",
     paddingBottom: "24px"
   };
+
+  const dropdownBackground = {
+    MenuProps: {
+      PaperProps: {
+        style: {
+          background: "#fff",
+          paddingTop: "12px",
+          maxHeight: "40vh"
+        }
+      }
+    }
+  };
+
+  const selectList = {
+    MenuProps: {
+      PaperProps: {
+        style: {
+          background: "#fff",
+          paddingTop: "12px",
+          maxHeight: "20vh"
+        }
+      }
+    }
+  };
+  const notesTypoLabel = { color: "#44455D", fontSize: "12px", fontWeight: "500", marginLeft: "8px" };
+  const fiberManualRecordRoundedIcon = {
+    marginLeft: "4px",
+    marginRight: "4px",
+    color: "#D9D9D9",
+    height: "8px",
+    width: "8px",
+    marginTop: "5px"
+  };
+  const appointmentHistoryTableHead = { borderBottom: "1px solid rgba(224, 224, 224, 1)" };
+  const appointmentHistoryTable = { minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "#fafafa" };
+  const engagementDataInfo = { display: "flex", justifyContent: "space-between", marginTop: "32px" };
+  const cardType = {
+    paddingTop: "4px",
+    fontSize: "12px",
+    fontWeight: "400",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const paymentCardBox = {
+    display: "flex",
+    pr: 1,
+    pl: 1,
+    justifyContent: "space-between",
+    border: 1,
+    borderColor: "#EBEBED",
+    borderRadius: "4px",
+    mr: 2
+  };
+  const dottedGreyCircle = {
+    color: (theme) => theme.palette.secondary.main,
+    width: "0.9em",
+    height: "0.9em"
+  };
+
+  const noPractitionerText = {
+    padding: "10px"
+  };
+
+  const cardTypeImg = { height: "24px", alignSelf: "center" };
+
   return {
     clientPaper,
     listItemParentBox,
@@ -746,6 +837,7 @@ const ClientStyles = () => {
     listButtonStyle,
     listItemButton,
     addServiceButton,
+    dataGridHeightWidth,
     parentBoxList,
     notesPaper,
     parentBoxMeta,
@@ -781,6 +873,7 @@ const ClientStyles = () => {
     homeIcon,
     errorMessage,
     product,
+    listBoxProps,
     service,
     servicePackage,
     userHeaderBoxContentEdit,
@@ -827,7 +920,22 @@ const ClientStyles = () => {
     mainContent,
     servicePackagePaymentInfo,
     grandTotalGrid,
-    servicePackagesBox
+    servicePackagesBox,
+    backButton,
+    dropdownBackground,
+    appointmentHistoryTable,
+    appointmentHistoryTableHead,
+    selectList,
+    notesTypoLabel,
+    fiberManualRecordRoundedIcon,
+    engagementDataInfo,
+    cardType,
+    cardOnRadio,
+    paymentCardBox,
+    dottedGreyCircle,
+    noPractitionerText,
+    cardOnFileText,
+    cardTypeImg
   };
 };
 

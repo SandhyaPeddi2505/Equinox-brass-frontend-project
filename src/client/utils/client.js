@@ -1,0 +1,45 @@
+import { CARD_TYPES } from "@config/app-config";
+import amexIcon from "@assets/images/svg/AmericanExpress.svg";
+import { decryptData } from "./common";
+import discoverIcon from "@assets/images/svg/Discover.svg";
+import masterIcon from "@assets/images/svg/Mastercard.svg";
+import visaIcon from "@assets/images/svg/visa.svg";
+
+export const renderCardIcon = (type) => {
+  const cardType = type?.toUpperCase();
+
+  switch (cardType) {
+    case CARD_TYPES.VISA?.toUpperCase():
+      return visaIcon;
+    case CARD_TYPES.MASTER?.toUpperCase():
+      return masterIcon;
+    case CARD_TYPES.DISCOVER?.toUpperCase():
+      return discoverIcon;
+    case CARD_TYPES.AMEX?.toUpperCase():
+      return amexIcon;
+  }
+};
+export const hasAccess = (accessId, userLocations, locationId=null) => {
+  if (userLocations.length === 0) {
+    return false;
+  }
+  if (locationId) {
+    return userLocations.find(obj => obj.locationId === locationId)?.roles?.some((role) => role.accessDetails?.some((access) => access.accessId === accessId))
+  }
+  return userLocations.some((item) =>
+    item.roles?.some((role) => role.accessDetails?.some((access) => access.accessId === accessId))
+  );
+};
+
+export const modifyNotesList = (notesList) => {
+  if (notesList?.length) {
+    const updatedNotes = notesList.map((item) => {
+      return {
+        ...item,
+        description: item.description ? decryptData(item.description) : ""
+      };
+    });
+    return updatedNotes;
+  }
+  return [];
+};

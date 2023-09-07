@@ -33,9 +33,7 @@ function Row(props) {
   const { language } = globalReducer;
   return (
     <React.Fragment>
-      <TableRow
-        sx={{ "& > *": { borderBottom: "unset", backgroundColor: (theme) => theme.palette.primary.contrastText } }}
-      >
+      <TableRow sx={{ "& > *": { borderBottom: "unset", backgroundColor: "#fafafa" } }}>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.servicePackageName}
         </TableCell>
@@ -47,9 +45,9 @@ function Row(props) {
             <TableCell align="left" sx={ServiceStyles().tableBody}>
               {row.location}
             </TableCell>
-            <TableCell align="left" sx={ServiceStyles().tableBody}>
+            {/* <TableCell align="left" sx={ServiceStyles().tableBody}>
               {row.totalAmount}
-            </TableCell>
+            </TableCell> */}
           </>
         )}
         <TableCell align="left" sx={ServiceStyles().tableBody}>
@@ -66,12 +64,14 @@ function Row(props) {
               <Table size="small" aria-label="purchases">
                 <TableHead>
                   <TableRow>
-                    {isServicesTab && <TableCell component="th" scope="row" sx={{ padding: "16px" }}></TableCell>}
-                    <TableCell align="left" sx={{ padding: "16px" }}>
+                    <TableCell component="th" scope="row" sx={AppointmentStyles().servicePackageCollapseHead}>
                       {locales[language].SERVICE_NAME}
                     </TableCell>
-                    <TableCell align="left">{locales[language].TOTAL_DURATION}</TableCell>
-                    <TableCell align="right"></TableCell>
+
+                    <TableCell align="left" sx={AppointmentStyles().servicePackageCollapseHead}>
+                      {locales[language].TOTAL_DURATION}
+                    </TableCell>
+                    <TableCell align="left"></TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -83,6 +83,8 @@ function Row(props) {
                               <FormControlLabel
                                 control={
                                   <Checkbox
+                                    disableRipple
+                                    disableElevation
                                     id={service.serviceGroupId}
                                     name={service.serviceName}
                                     checked={
@@ -96,7 +98,7 @@ function Row(props) {
                                   />
                                 }
                                 name={service.serviceName}
-                                sx={AppointmentStyles().checkBoxLabel}
+                                sx={AppointmentStyles().servicePackageCollapseFirst}
                                 onChange={(e) => {
                                   const isExistService = isServiceAvailable(service.eventTypeId);
                                   handleServicePackage(e.target.checked, {
@@ -112,11 +114,11 @@ function Row(props) {
                               />
                             </TableCell>
                           )}
-                          <TableCell component="th" scope="row" sx={{ padding: "16px" }}>
+                          <TableCell component="th" scope="row" sx={AppointmentStyles().servicePackageCollapseSecond}>
                             {service.serviceName}
                           </TableCell>
                           <TableCell>{service.totalDuration}</TableCell>
-                          <TableCell align="right" sx={{ paddingRight: "100px" }}>
+                          <TableCell align="right" sx={{ textAlign: "end", paddingRight: "0px" }}>
                             <Chip
                               label={locales[language].SERVICE_BALANCE}
                               sx={
@@ -168,23 +170,23 @@ export default function ServicePackages({
   const { language } = globalReducer;
   return (
     <TableContainer sx={AppointmentStyles().tableBody}>
-      <Table aria-label="collapsible table">
+      <Table aria-label="collapsible table" sx={{ backgroundColor: "#fafafa" }}>
         <TableHead>
           <TableRow>
             <TableCell align="left" sx={ServiceStyles().tableHead}>
-              {locales[language].SERVICE_PACKAGE_NAME}
+              {locales[language].SERVICE_PACKAGE}
             </TableCell>
             <TableCell align="left" sx={ServiceStyles().tableHead}>
-              {locales[language].VALID_TILL}
+              {locales[language].EXPIRATION_DATE}
             </TableCell>
             {!isServicesTab && (
               <>
                 <TableCell align="left" sx={ServiceStyles().tableHead}>
                   {locales[language].LOCATION}
                 </TableCell>
-                <TableCell align="left" sx={ServiceStyles().tableHead}>
+                {/* <TableCell align="left" sx={ServiceStyles().tableHead}>
                   {locales[language].TOTAL_AMOUNT}
-                </TableCell>
+                </TableCell> */}
               </>
             )}
             <TableCell align="left" sx={ServiceStyles().tableHead}>
@@ -192,17 +194,20 @@ export default function ServicePackages({
             </TableCell>
           </TableRow>
         </TableHead>
-        <TableBody>
-          {servicePackagesData.map((row) => (
-            <Row
-              key={row.name}
-              row={row}
-              isServicesTab={isServicesTab}
-              handleServicePackage={handleServicePackage}
-              servicePackageSelection={servicePackageSelection}
-              isServiceAvailable={isServiceAvailable}
-            />
-          ))}
+        <TableBody sx={{ backgroundColor: "#fafafa" }}>
+          {servicePackagesData?.length
+            ? servicePackagesData.map((row) => (
+                <Row
+                  sx={{ backgroundColor: "#fafafa" }}
+                  key={row.name}
+                  row={row}
+                  isServicesTab={isServicesTab}
+                  handleServicePackage={handleServicePackage}
+                  servicePackageSelection={servicePackageSelection}
+                  isServiceAvailable={isServiceAvailable}
+                />
+              ))
+            : ""}
         </TableBody>
       </Table>
     </TableContainer>

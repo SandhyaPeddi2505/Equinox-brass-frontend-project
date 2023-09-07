@@ -9,7 +9,10 @@ import {
   Grid,
   MenuItem,
   TextField,
-  Typography
+  Typography,
+  Autocomplete,
+  ListItem,
+  CircularProgress
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, genders } from "@config/app-config";
@@ -31,6 +34,7 @@ import { locales } from "@translations";
 import moment from "moment/moment";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
+import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
 
 const AddNewClient = (props) => {
   const {
@@ -48,7 +52,7 @@ const AddNewClient = (props) => {
   const [listCities, setListCities] = useState("");
   const [countryId, setCountryId] = useState("");
   const [stateId, setStateId] = useState("");
-  const [cityId, setcitiesId] = useState("");
+  const [city, setcitiesId] = useState("");
   const [location, setLocation] = useState();
   const [alterEmail, setAlterEmail] = useState("");
   const [email, setEmail] = useState("");
@@ -60,6 +64,7 @@ const AddNewClient = (props) => {
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
   const [findYear, setYear] = useState(false);
   const theme = useTheme();
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
@@ -72,7 +77,7 @@ const AddNewClient = (props) => {
           dispatch(
             closeSnackBar({
               open: true,
-              message: err,
+              message: err?.message,
               type: "error"
             })
           );
@@ -88,7 +93,7 @@ const AddNewClient = (props) => {
           dispatch(
             closeSnackBar({
               open: true,
-              message: err,
+              message: err?.message,
               type: "error"
             })
           );
@@ -134,11 +139,11 @@ const AddNewClient = (props) => {
     setPhone(event.target.value);
   };
   const handleLocationChange = (event) => {
-    setLocation(event.target.value);
+    setLocation(event.target.innerText);
   };
   const onOkayHandler = () => {
     setOpenSuccessDialog(false);
-    handleClose()
+    handleClose();
   };
   const handleAlterPhoneChange = (event) => {
     if (event.target.value === phone) {
@@ -159,8 +164,11 @@ const AddNewClient = (props) => {
 
   const items = JSON.parse(localStorage.getItem("app_meta"));
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+  const defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+
   const onSubmit = (data) => {
     setaddClicked(true);
+    setLoading(true);
     const createdBy = getCachedUser().username;
     const AddNewClientObj = {
       firstName: data.first_name,
@@ -171,10 +179,10 @@ const AddNewClient = (props) => {
       location,
       phoneNo: data.phone,
       alternatePhone: data.alternatePhone,
-      defaultLocation: location,
+      defaultLocation: defaultLocation?.locationName,
       birthDate: data.birthDate,
       addressLine1: data.Address,
-      cityId,
+      city: data.city,
       countryId,
       stateId,
       zip: data.Zip,
@@ -186,12 +194,14 @@ const AddNewClient = (props) => {
       .unwrap()
       .then((resp) => {
         setOpenSuccessDialog(true);
+        setLoading(false);
       })
       .catch((err) => {
+        setLoading(false);
         dispatch(
           closeSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );
@@ -211,6 +221,16 @@ const AddNewClient = (props) => {
     }
   };
 
+  locations?.sort(function (a, b) {
+    if (a.name.toLowerCase() < b.name.toLowerCase()) {
+      return -1;
+    }
+    if (a.name.toLowerCase() > b.name.toLowerCase()) {
+      return 1;
+    }
+    return 0;
+  });
+
   return (
     <>
       <Dialog disableEscapeKeyDown fullWidth onClose={handleClose} open={clientDialogopen} maxWidth="lg">
@@ -229,7 +249,7 @@ const AddNewClient = (props) => {
                 </Box>
 
                 <Box sx={ClientStyles().dialogBox}>
-                  <Grid container spacing={2}>
+                  <Grid container spacing={4}>
                     <Grid item lg={6} md={6}>
                       <Controller
                         name="first_name"
@@ -237,8 +257,6 @@ const AddNewClient = (props) => {
                         rules={{
                           required: locales[language].FIRSTNAME,
                           pattern: { value: REGEX.ALPHABATES, message: locales[language].FIRSTNAMEPATTERN },
-                          minLength: { value: 3, message: locales[language].MINFIRSTNAMEPATTERN },
-                          maxLength: { value: 50, message: locales[language].MAXFIRSTNAMEPATTERN }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -247,7 +265,6 @@ const AddNewClient = (props) => {
                             label={locales[language].FIRSTNAMELABLE}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             error={!!errors.first_name}
                             helperText={errors.first_name ? errors.first_name.message : null}
                             sx={ClientStyles().dialogTextField}
@@ -261,9 +278,7 @@ const AddNewClient = (props) => {
                         control={control}
                         rules={{
                           required: locales[language].LASTNAME,
-                          pattern: { value: REGEX.ALPHABATES, message: locales[language].LASTNAMEPATTERN },
-                          minLength: { value: 3, message: locales[language].MINLASTNAMEPATTERN },
-                          maxLength: { value: 50, message: locales[language].MAXLASTNAMEPATTERN }
+                          pattern: { value: REGEX.NAME, message: locales[language].LASTNAMEPATTERN },
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -272,7 +287,6 @@ const AddNewClient = (props) => {
                             label={locales[language].LAST_NAME}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             error={!!errors.last_name}
                             helperText={errors.last_name ? errors.last_name.message : null}
                             sx={ClientStyles().dialogTextField}
@@ -284,28 +298,18 @@ const AddNewClient = (props) => {
                       <Controller
                         name="default_location"
                         control={control}
-                        render={({ field: { onChange, value }, fieldState: { errors } }) => (
+                        defaultValue=""
+                        render={({ field }) => (
                           <TextField
-                            id="outlined-select-currency"
-                            sx={ClientStyles().dropdownInputStyle}
-                            onChange={(value) => {
-                              handleLocationChange(value);
-                            }}
-                            select
+                            value={defaultLocation?.locationName}
+                            disabled
                             label={locales[language].DEFAULT_LOCATION}
-                          >
-                            {locations &&
-                              locations?.map((option) => (
-                                <MenuItem key={option.key} value={option.name} sx={{ minWidth: "100%" }}>
-                                  {option.name}
-                                </MenuItem>
-                              ))}
-                          </TextField>
+                            variant="outlined"
+                            fullWidth
+                            sx={ClientStyles().dialogTextField}
+                          />
                         )}
                       />
-                      <Box sx={ClientStyles().errorMessage}>
-                        {!location && addClicked ? locales[language].DEFAULTlOCATION : ""}
-                      </Box>
                     </Grid>
                     <Grid item lg={3} md={3}>
                       <Controller
@@ -323,10 +327,15 @@ const AddNewClient = (props) => {
                             error={!!errors.Gender}
                             label={locales[language].GENDER}
                             helperText={errors.Gender ? errors.Gender.message : null}
+                            SelectProps={ClientStyles().dropdownBackground}
                           >
                             {genders &&
                               genders.map((option) => (
-                                <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                                <MenuItem
+                                  key={option.key}
+                                  value={option.value}
+                                  sx={CommonStyleConstants().selectListItem}
+                                >
                                   {option.label}
                                 </MenuItem>
                               ))}
@@ -375,7 +384,6 @@ const AddNewClient = (props) => {
                             label={locales[language].PERSONAL_ADDRESS}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             sx={ClientStyles().dialogTextField}
                           />
                         )}
@@ -396,9 +404,10 @@ const AddNewClient = (props) => {
                               handleCountryChange(value);
                             }}
                             label={locales[language].COUNTRY}
+                            SelectProps={ClientStyles().selectList}
                           >
                             {Object.values(items.countries).map((country) => (
-                              <MenuItem key={country.id} value={country.id}>
+                              <MenuItem key={country.id} value={country.id} sx={CommonStyleConstants().selectListItem}>
                                 {country.name}
                               </MenuItem>
                             ))}
@@ -421,9 +430,10 @@ const AddNewClient = (props) => {
                             onChange={(value) => {
                               handleStateChange(value);
                             }}
+                            SelectProps={ClientStyles().selectList}
                           >
                             {Object.values(listStates).map((state) => (
-                              <MenuItem key={state.id} value={state.id}>
+                              <MenuItem key={state.id} value={state.id} sx={CommonStyleConstants().selectListItem}>
                                 {state.name}
                               </MenuItem>
                             ))}
@@ -435,24 +445,15 @@ const AddNewClient = (props) => {
                       <Controller
                         name="city"
                         control={control}
-                        sx={ClientStyles().dialogTextField}
+                        defaultValue=""
                         render={({ field }) => (
                           <TextField
                             {...field}
-                            id="outlined-select-currency"
-                            sx={ClientStyles().dropdownInputStyle}
-                            select
                             label={locales[language].CITY}
-                            onChange={(value) => {
-                              handleCityChange(value);
-                            }}
-                          >
-                            {Object.values(listCities).map((city) => (
-                              <MenuItem key={city.id} value={city.id}>
-                                {city.name}
-                              </MenuItem>
-                            ))}
-                          </TextField>
+                            variant="outlined"
+                            fullWidth
+                            sx={ClientStyles().dialogTextField}
+                          />
                         )}
                       />
                     </Grid>
@@ -470,7 +471,6 @@ const AddNewClient = (props) => {
                             label={locales[language].ZIP}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             sx={ClientStyles().dialogTextField}
                           />
                         )}
@@ -490,7 +490,6 @@ const AddNewClient = (props) => {
                             label={locales[language].PHONE_NUMBER}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             onChange={(e) => {
                               onChange(e);
                               handlePhoneChange(e);
@@ -515,7 +514,6 @@ const AddNewClient = (props) => {
                             label={locales[language].ALTERNATE_PHONE}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             onChange={(e) => {
                               onChange(e);
                               handleAlterPhoneChange(e);
@@ -545,7 +543,6 @@ const AddNewClient = (props) => {
                         render={({ field: { onChange, value }, fieldState: { error } }) => (
                           <TextField
                             variant="outlined"
-                            margin="normal"
                             fullWidth
                             label={locales[language].EMAIL_ID}
                             autoComplete="email"
@@ -573,7 +570,6 @@ const AddNewClient = (props) => {
                         render={({ field: { onChange, value }, fieldState: { error } }) => (
                           <TextField
                             variant="outlined"
-                            margin="normal"
                             fullWidth
                             label={locales[language].ALTERNATE_EMAIL_ID}
                             autoComplete="email"
@@ -598,14 +594,23 @@ const AddNewClient = (props) => {
                     </Grid>
 
                     <Grid item lg={6} md={6} sx={{ textAlign: "end", marginTop: "18px" }}>
-                      <Button
-                        type="submit"
-                        variant="contained"
-                        onClick={() => setaddClicked(true)}
-                        sx={CommonStyleConstants().saveChangesButton}
-                      >
-                        Add New Client
-                      </Button>
+                      {loading ? (
+                        <>
+                          <Button variant="contained" sx={CommonStyleConstants().saveChangesButton}>
+                            {locales[language].ADD_NEW_CLIENT}
+                            <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                          </Button>
+                        </>
+                      ) : (
+                        <Button
+                          type="submit"
+                          variant="contained"
+                          onClick={() => setaddClicked(true)}
+                          sx={CommonStyleConstants().saveChangesButton}
+                        >
+                          {locales[language].ADD_NEW_CLIENT}
+                        </Button>
+                      )}
                     </Grid>
                   </Grid>
                 </Box>
@@ -614,7 +619,7 @@ const AddNewClient = (props) => {
           </Box>
         </DialogContent>
       </Dialog>
-      <Dialog open={openSuccessDialog} maxWidth="sm"  sx={{ padding: "60px" }}>
+      <Dialog open={openSuccessDialog} maxWidth="sm" sx={{ padding: "60px" }}>
         <DialogContent>
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
             <img src={successDialogIcon} height="150" />

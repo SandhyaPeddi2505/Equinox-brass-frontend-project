@@ -1,15 +1,16 @@
-import { Box, Container, Dialog, Divider, Typography } from "@mui/material";
+import { Box, Container, Dialog, Divider, FormControlLabel, IconButton, Typography } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import AddNewServiceForm from "@pages/services/main/AddNewServiceForm";
 import AddNewServiceSummary from "@pages/services/main/AddNewServiceSummary";
 import GroupwiseCheckbox from "./serviceListCheckBox/groupwiseCheckbox";
-import { SERVICE_TYPES } from "@config/app-config";
+import CloseIcon from "@mui/icons-material/Close";
+import { SERVICE_TYPES, serviceConstant } from "@config/app-config";
 import ServiceStyles from "../ServicesStyleConstants";
 import Stepper from "@components/stepper";
 import { find as _find } from "lodash";
-import { addServicesData } from "@redux/slices/services.slice";
+import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
 import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
@@ -33,7 +34,10 @@ const AddNewServiceDialog = ({
   setGroupData,
   setIsLoading,
   setRefreshServiceGroup,
-  setDataForGroupDetails
+  setDataForGroupDetails,
+  subServiceGroupCheckbox,
+  setSubServiceGroupCheckbox,
+  isSubService
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -127,7 +131,8 @@ const AddNewServiceDialog = ({
       instructions: "",
       locationDefault: null,
       addOns: null,
-      complementaryServices: null
+      complementaryServices: null,
+      eventCode: null
     }
   });
 
@@ -136,14 +141,13 @@ const AddNewServiceDialog = ({
   }, [currentStep]);
 
   const currentFormValues = watch();
-
   const onSubmit = (data) => {
     const createdBy = getCachedUser().username;
     const payLoad = {
-      eventGroupId: data?.serviceGroupId || 0,
+      eventGroupId: data?.serviceGroupId || selectedGroupId,
       parentServiceId: selectedServiceId || 0,
       name: data?.name || "",
-      duration: data?.duration || 0,
+      duration: !subServiceGroupCheckbox ? data?.duration : 0,
       description: data?.description || "",
       displayName: data?.name || "",
       orgClientId: 1,
@@ -156,18 +160,24 @@ const AddNewServiceDialog = ({
       eventCategory: null,
       eventSubCategory: null,
       evetClassification: null,
-      eventCode: "MT",
+      eventCode: data?.eventCode === null ? 0 : data?.eventCode,
       prepTime: data?.preparationTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
-      basePrice: data?.basePrice || 0,
+      basePrice: data?.basePrice || null,
       minClient: 1,
       maxClient: 1,
       isPricingByLocation: true,
       addOnEventTypeIds: isAddOn ? [] : data?.addOnEventTypeIds,
-      complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds
+      complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds,
+      isServiceGroup: subServiceGroupCheckbox
     };
 
-    if (parseFloat(payLoad.duration) < 15) {
+    /* commenting as per Brass-1049
+    if (
+      !subServiceGroupCheckbox &&
+      parseFloat(payLoad.duration) < 15 &&
+      payLoad?.eventServiceType === SERVICE_TYPES.REGULAR
+    ) {
       dispatch(
         showSnackBar({
           open: true,
@@ -176,18 +186,18 @@ const AddNewServiceDialog = ({
         })
       );
       return;
-    }
+    } */
 
     setLoading(true);
     setIsLoading(true);
     dispatch(createServiceDetails(payLoad))
       .unwrap()
-
       .then((resp) => {
         setNewlyAddedServiceId(resp?.data?.id || 0);
         setNewRecordDetails(resp?.data);
         serviceGroups();
         setSelectedGroupId(data?.serviceGroupId);
+        dispatch(setServiceCurrentState({ state: "service.mapped", data: {} }));
         reset();
         setLoading(false);
         setRefreshParent(true);
@@ -195,6 +205,7 @@ const AddNewServiceDialog = ({
         setRecodeAddedSuccessfully(true);
         setGroupId(0);
         setGroupName("");
+        setRefreshServiceGroup(true);
         setSelectedAddOnsList([]);
         setSelectedComplList([]);
       })
@@ -209,6 +220,7 @@ const AddNewServiceDialog = ({
         dispatch(getServiceGroups());
         setRefreshParent(false);
         setLoading(false);
+        setIsLoading(false);
       });
   };
 
@@ -228,7 +240,9 @@ const AddNewServiceDialog = ({
     renderComponent: (
       <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
         <AddNewServiceForm
+          selectedGroupId={selectedGroupId}
           serviceGroup={serviceGroup}
+          handleClose={handleClose}
           setLoading={setLoading}
           control={control}
           errors={errors}
@@ -237,6 +251,9 @@ const AddNewServiceDialog = ({
           setIsAddOn={setIsAddOn}
           groupId={groupId}
           setGroupId={setGroupId}
+          subServiceGroupCheckbox={subServiceGroupCheckbox}
+          setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+          showSwitchBtn={!isSubService}
         />
       </Box>
     )
@@ -244,19 +261,27 @@ const AddNewServiceDialog = ({
 
   const step_1 = {
     stepCount: 1,
-    caption: locales[language].ADD.concat("-", locales[language].ONS),
+    caption: locales[language].ADDONS,
     renderComponent: (
       <>
         <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
-          <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-            {locales[language].CREATE_ADD_ONS_FOR} '{currentFormValues?.name}'
-          </Typography>
+          <Box sx={ServiceStyles().createServiceHeaderBox}>
+            <Typography sx={ServiceStyles().createServiceTitle}>
+              {locales[language].CREATE_ADD_ONS_FOR} '{currentFormValues?.name}'
+            </Typography>
+            <IconButton onClick={handleClose} aria-label="close" sx={ServiceStyles().createServiceIconClose}>
+              <CloseIcon sx={ServiceStyles().createServiceClose} />
+            </IconButton>
+          </Box>
+          <Divider sx={ServiceStyles().createServiceDivider}></Divider>
+
           <GroupwiseCheckbox
             saveCheckBoxData={saveAddOnsData}
             type={SERVICE_TYPES.ADDONS}
             setSelectedAddOnsList={setSelectedAddOnsList}
             addOnComplCheckedItems={selectedAddOnsList}
             checkedItems={selectedAddOnsList}
+            alterSelectedTabIds={selectedComplList}
           />
         </Box>
       </>
@@ -268,15 +293,21 @@ const AddNewServiceDialog = ({
     caption: locales[language].COMPLIMENTARY.concat(" ", locales[language].SERVICE),
     renderComponent: (
       <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
-        <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-          Create Complimentary Service for '{currentFormValues?.name}'
-        </Typography>
-        <Divider sx={{ mt: 4, mb: 4 }}></Divider>
+        <Box sx={ServiceStyles().createServiceHeaderBox}>
+          <Typography sx={ServiceStyles().createServiceTitle}>
+            {locales[language].CREATE_COMPLIMENTARY_SERVICE} '{currentFormValues?.name}'
+          </Typography>
+          <IconButton onClick={handleClose} aria-label="close" sx={ServiceStyles().createServiceIconClose}>
+            <CloseIcon sx={ServiceStyles().createServiceClose} />
+          </IconButton>
+        </Box>
+        <Divider sx={ServiceStyles().createServiceDivider}></Divider>
         <GroupwiseCheckbox
           saveCheckBoxData={saveComplData}
-          type={SERVICE_TYPES.REGULAR}
+          type={SERVICE_TYPES.ADDONS}
           addOnComplCheckedItems={selectedComplList}
           setSelectedAddOnsList={setSelectedComplList}
+          alterSelectedTabIds={selectedAddOnsList}
         />
       </Box>
     )
@@ -289,6 +320,7 @@ const AddNewServiceDialog = ({
       <Box sx={{ margin: "0 32px 0 56px", minHeight: "67vh" }}>
         <AddNewServiceSummary
           getValues={getValues}
+          handleClose={handleClose}
           selectedAddOnsList={selectedAddOnsList}
           selectedComplList={selectedComplList}
           isAddOn={isAddOn}
@@ -299,7 +331,11 @@ const AddNewServiceDialog = ({
   };
 
   const stepDefinations = isAddOn ? [step_0, step_3] : [step_0, step_1, step_2, step_3];
-  const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
+  const stepDefinationsServiceGroup = [step_0];
+  const maxStepsCount = subServiceGroupCheckbox
+    ? stepDefinationsServiceGroup?.length - 1
+    : stepDefinations && stepDefinations?.length - 1;
+
   async function validateFields(proceed) {
     const fieldsToBeValidated = [
       "serviceGroupId",
@@ -309,9 +345,11 @@ const AddNewServiceDialog = ({
       "preparationTime",
       "duration",
       "cleanUpTime",
-      "instructions"
+      "instructions",
+      "eventCode"
     ];
-    const result = await trigger(fieldsToBeValidated);
+    const fieldsToBeValidatedForGroup = ["serviceGroupId", "name"];
+    const result = await trigger(subServiceGroupCheckbox ? fieldsToBeValidatedForGroup : fieldsToBeValidated);
     if (result) {
       if (currentStep < maxStepsCount) {
         typeof proceed === "function" && proceed();
@@ -337,13 +375,13 @@ const AddNewServiceDialog = ({
         <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
           <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
             <Stepper
-              stepDefinations={stepDefinations}
-              handleClose={handleClose}
+              stepDefinations={subServiceGroupCheckbox ? stepDefinationsServiceGroup : stepDefinations}
               showBackButton={true}
               submitButtonText={locales[language].CREATE_SERVICE}
               submitButtonCallBack={onSubmitCallBack}
               setCurrentStepInParent={setCurrentStep}
               isLoading={isLoading}
+              setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
             />
           </form>
         </Container>

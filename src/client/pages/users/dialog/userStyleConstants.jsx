@@ -7,9 +7,8 @@ const UserStyles = () => {
   const fontBold = { fontWeight: "bold" };
 
   const borderBottomStyle07Solid = {
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-    paddingLeft: "24px",
-    paddingRight: "24px"
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.1)",
+    padding: "18px 24px"
   };
   const addLocationButton = {
     mt: 3,
@@ -17,6 +16,7 @@ const UserStyles = () => {
     textTransform: "capitalize",
     "&:hover": { backgroundColor: "transparent" }
   };
+  const dataGridHeightWidth = { height: "76%", width: "100%" };
 
   const listItemButton = {
     "&:hover": {
@@ -32,6 +32,11 @@ const UserStyles = () => {
     marginTop: "12px",
     marginBottom: "12px",
     marginLeft: "22px"
+  };
+  const addNewLocationText = {
+    color: (theme) => theme.palette.header.contrastText,
+    fontWeight: "700",
+    marginBottom: "19px"
   };
   const locationHeaderAdd = {
     color: (theme) => theme.palette.header.contrastText,
@@ -51,10 +56,11 @@ const UserStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     marginRight: "16px",
-    marginBottom: "6px"
+    marginBottom: "6px",
+    lineHeight: 3
   };
   const userHeaderBoxInfo = { fontWeight: "600", fontSize: "16px" };
-  const userHeaderBoxSubInfo = { display: "flex", mt: 1 };
+  const userHeaderBoxSubInfo = { display: "flex", mt: 0 };
   const userHeaderDataLabel = { color: "rgba(35, 36, 41, 1)", paddingLeft: "8px" };
   const locationDetailData = {
     color: "#44455D",
@@ -63,7 +69,7 @@ const UserStyles = () => {
   };
 
   const flexEnd = {
-    justifyContent: "flex-end"
+    justifyContent: "flex-start"
   };
 
   const backGroundColorTheme = {
@@ -86,7 +92,7 @@ const UserStyles = () => {
   const userDialogPaper = {
     padding: "24px",
     paddingBottom: "0px",
-
+    height: "100%",
     maxHeight: "100vh",
     overflowY: "auto",
     backgroundColor,
@@ -134,7 +140,8 @@ const UserStyles = () => {
 
   const closeButton = {
     color: (theme) => theme.palette.secondary.main,
-    ml: 30,
+    left: "18px",
+    bottom: "27px",
 
     "&:hover": { backgroundColor }
   };
@@ -142,8 +149,8 @@ const UserStyles = () => {
   const dialogActions = {
     display: "flex",
     justifyContent: "end",
-
-    mt: 2
+    mt: 2,
+    padding: "14px 18px"
   };
 
   const cancelButton = {
@@ -153,7 +160,7 @@ const UserStyles = () => {
     bordercolor: (theme) => theme.palette.button.main,
     padding: "8px 28px",
     textTransform: "capitalize",
-    mr: 2
+    mr: 1
   };
 
   const proceedButton = {
@@ -193,7 +200,9 @@ const UserStyles = () => {
 
   const inActiveUsersButton = {
     backgroundColor: (theme) => theme.palette.button.active,
-    color: (theme) => theme.palette.dark.main,
+    color: (theme) => theme.palette.background.filterColor,
+    fontWeight: "600",
+    fontSize: "12px",
     height: "80%",
     "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" },
     padding: "8px 28px",
@@ -230,7 +239,34 @@ const UserStyles = () => {
     paddingTop: "0px",
     paddingBottom: "0px"
   };
-  const locationListPaper = { maxHeight: "100vh", overflowY: "auto", backgroundColor, borderRadius: "8px" };
+  const activeChip = {
+    height: "20px",
+    width: "80px",
+    lineHeight: "10px",
+    backgroundColor: (theme) => theme.palette.success.contrastText,
+    color: (theme) => theme.palette.success.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.main
+  };
+  const inactiveChip = {
+    height: "20px",
+    width: "80px",
+    lineHeight: "10px",
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.main
+  };
+  const locationListPaper = {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    backgroundColor,
+    borderRadius: "8px"
+  };
   const checkBoxStyleLocation = {
     color: "#D0D1D6",
     paddingTop: "0px !important",
@@ -254,6 +290,29 @@ const UserStyles = () => {
   };
   const tableHead = { fontWeight: "700", fontSize: "14px", color: (theme) => theme.palette.header.titleColor };
   const tableContent = { fontWeight: "500", fontSize: "13px", color: (theme) => theme.palette.info.greyText };
+  const locationListButton = {
+    display: "flex",
+    justifyContent: "space-between",
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.1)",
+    padding: "18px 24px"
+  };
+  const selectionLocationItem = {
+    fontWeight: "500",
+    fontSize: "13px",
+    color: (theme) => theme.palette.header.groupText,
+    borderBottom: "0.6px solid #EDEDED",
+    paddingLeft: "0px !important",
+    marginLeft: "15px !important",
+    paddingTop: "14px !important",
+    paddingBottom: "14px !important",
+    marginRight: "12px !important",
+    backgroundColor: "transparent !important",
+    "&:hover": {
+      backgroundColor: "transparent !important",
+      fontWeight: "600",
+      fontSize: "14px"
+    }
+  };
 
   return {
     locationHeaderAdd,
@@ -297,10 +356,16 @@ const UserStyles = () => {
     addLocationTextfield,
     locationList,
     locationListPaper,
+    dataGridHeightWidth,
     userLocationList,
     userAddress,
     tableHead,
-    tableContent
+    tableContent,
+    activeChip,
+    inactiveChip,
+    locationListButton,
+    selectionLocationItem,
+    addNewLocationText
   };
 };
 

@@ -130,13 +130,13 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
     return map(availableTimeSlot, (value, key) => {
       return (
         <>
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
             <Typography sx={styleData.calendarnotesTitle}>{value ? locales[language].AVAILABLE_TIME : ""}</Typography>
             <Typography sx={styleData.calendarnotesSubtitle}>
               {value.startTime} - {value.endTime}
             </Typography>
           </Box>
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
             <Typography sx={styleData.calendarnotesTitle}>{value.note ? locales[language].NOTE : ""}</Typography>
             <Typography sx={styleData.calendarnotesSubtitle}>{value.note || ""}</Typography>
           </Box>
@@ -151,10 +151,27 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
           defaultValue={initialValue}
           onMonthChange={handleMonthChange}
           renderLoading={() => <DayCalendarSkeleton />}
+          disablePast={true}
           sx={{
             width: "290px",
             maxHeight: "290px",
-            "& .MuiDateCalendar-root": {}
+
+            ".MuiPickersDay-root": {
+              "&.Mui-selected": {
+                border: "1px solid #737485",
+                backgroundColor: "transparent",
+                color: "rgba(0, 0, 0, 0.87)"
+              },
+              "&:not(.Mui-selected)": {
+                borderColor: "#737485"
+              },
+              "&:focus.Mui-selected": {
+                backgroundColor: "transparent"
+              },
+              "&:hover": {
+                border: "1px solid #737485"
+              }
+            }
           }}
           slots={{
             day: ServerDay
@@ -168,8 +185,8 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
         />
       </LocalizationProvider>
       {availableTimeSlot?.length > 0 && (
-        <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
-          <Box sx={{ display: "flex" }}>
+        <Paper elevation={0} sx={{ padding: "16px 30px 30px 16px", margin: "16px", backgroundColor: "#F7F5FD" }}>
+          <Box sx={{ display: "flex", marginBottom: "16px" }}>
             <Badge
               color="primary"
               variant="dot"
@@ -177,7 +194,7 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
                 vertical: "middle",
                 horizontal: "right"
               }}
-              sx={{ marginRight: "12px" }}
+              sx={{ marginRight: "12px", alignItems: "center" }}
             ></Badge>
             <Typography sx={{ fontWeight: "700", fontSize: "12px" }}>{selectedDate || ""}</Typography>
           </Box>

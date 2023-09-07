@@ -1,8 +1,11 @@
+import React, { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import React, { useState } from "react";
 
+// import css
+import "../index.scss";
 import PropTypes from "prop-types";
+import { styleData } from "../locationsStyles";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -84,34 +87,38 @@ const PractitionerGridTable = (props) => {
   const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
   return (
     <>
-      <Box component="div" sx={{ height: 400, width: "100%" }}>
-        <DataGrid
-          rows={rows}
-          columns={columns}
-          pageSize={9}
-          rowsPerPageOptions={[10]}
-          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "0" }}
-          getRowId={(row) => row[id]}
-          onPaginationModelChange={(model) => setPageSize(model)}
-          pageSizeOptions={rowsPerPageOptions}
-          paginationModel={pageSize}
-          autoHeight={autoHeight}
-          initialState={{
-            sorting: {
-              sortModel: [{ field: sortColumn, sort: sortBy }]
-            }
-          }}
-          slots={{
-            toolbar: Toolbar
-          }}
-          hideFooter={false}
-          hideFooterPagination={false}
-          disableRowSelectionOnClick
-          onCellClick={rowClickAction}
-          columnVisibilityModel={columnVisibilityModel}
-          onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
-        />
-      </Box>
+      <div style={styleData.dataGridDiv1}>
+        <div style={styleData.dataGridDiv2}>
+          <Box component="div" sx={styleData.dataGridHeightWidth}>
+            <DataGrid
+              rows={rows}
+              columns={columns}
+              pageSize={9}
+              rowsPerPageOptions={[10]}
+              sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "0", height: "100%" }}
+              getRowId={(row) => row[id]}
+              onPaginationModelChange={(model) => setPageSize(model)}
+              pageSizeOptions={rowsPerPageOptions}
+              paginationModel={pageSize}
+              autoHeight={autoHeight}
+              initialState={{
+                sorting: {
+                  sortModel: [{ field: sortColumn, sort: sortBy }]
+                }
+              }}
+              slots={{
+                toolbar: Toolbar
+              }}
+              hideFooter={false}
+              hideFooterPagination={false}
+              disableRowSelectionOnClick
+              onCellClick={rowClickAction}
+              columnVisibilityModel={columnVisibilityModel}
+              onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
+            />
+          </Box>
+        </div>
+      </div>
     </>
   );
 };

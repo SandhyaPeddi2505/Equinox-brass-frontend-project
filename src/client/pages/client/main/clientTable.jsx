@@ -1,7 +1,6 @@
-import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
 import { Box, Chip, InputAdornment, TextField, Typography, TablePagination } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { closeSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
@@ -10,11 +9,14 @@ import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useNavigate } from "react-router-dom";
+import debounce from "lodash.debounce";
+import "../index.scss";
+import { renderMemberStatus } from "@utils/calender";
 
 const defaultProps = {
   columns: [],
   rows: [],
-  id: "clientId",
+  id: "externalId",
   paginationModel: { page: 0, pageSize: 10 },
   rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
   height: 372,
@@ -31,17 +33,13 @@ const defaultProps = {
 const ClientTable = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
-  const renderMemberStatus = (status) => {
-    if (status === MEMBERSHIP_TYPE.member)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={ClientStyles().memberChip}></Chip>;
-    if (status === MEMBERSHIP_TYPE.nonMember)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={ClientStyles().nonMemberChip}></Chip>;
-    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={ClientStyles().expiredChip}></Chip>;
-  };
+  const searchCustomer = useCallback(
+    debounce((e) => searchValue(e), 1000),
+    []
+  );
   const columnsData = [
     {
-      field: "clientId",
+      field: "externalId",
       renderHeader: () => <Box sx={ClientStyles().tableHead}>{locales[language].CLIENT_ID}</Box>,
       headerAlign: "left",
       minWidth: 150,
@@ -111,16 +109,24 @@ const ClientTable = (props) => {
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(props.isLoading); // loading of data
   const dispatch = useDispatch();
+  const isSkip = useRef(true);
   useEffect(() => {
-    fetchData();
-  }, [controller, searchedValue]);
+    if (isSkip.current) {
+      isSkip.current = false;
+      return;
+    }
+    if (searchedValue) {
+      fetchData();
+    }
+  }, [controller]);
 
   const fetchData = () => {
     setIsLoading(true);
     const paginationModelData = {
       searchData: searchedValue || "*",
       page: controller.page,
-      pageSize: controller.rowsPerPage
+      pageSize: controller.rowsPerPage,
+      isClientSearch: true
     };
     setClientList([]);
     dispatch(fetchSearchClientList(paginationModelData))
@@ -134,7 +140,7 @@ const ClientTable = (props) => {
         dispatch(
           closeSnackBar({
             open: true,
-            message: err,
+            message: err?.message,
             type: "error"
           })
         );
@@ -163,14 +169,16 @@ const ClientTable = (props) => {
   };
 
   const handleRowClick = (row) => {
-    navigate(`/client/details/${row.row.clientId}`);
+    navigate(`/client/details/${row.row.externalId}`);
   };
 
   const navigate = useNavigate();
 
   const searchValue = (event) => {
-    setsearchedValue(event.target.value);
-    setController({ ...controller, page: 0 });
+    if (event?.target?.value?.length > 2) {
+      setsearchedValue(event?.target?.value?.replace(/[\/\\]/g, "  "));
+      setController({ ...controller, page: 0 });
+    }
   };
 
   const handlePageChange = (event, newPage) => {
@@ -194,7 +202,7 @@ const ClientTable = (props) => {
         size="small"
         sx={{ mb: 2, width: "299px" }}
         label={locales[language].SEARCH_CLIENT}
-        onChange={searchValue}
+        onChange={searchCustomer}
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">
@@ -205,34 +213,36 @@ const ClientTable = (props) => {
       />
       {clientList && (
         <>
-          <DataGrid
-            rows={clientList}
-            columns={columnsData}
-            getRowId={(row) => row[id]}
-            loading={isLoading}
-            pagination={false}
-            hideFooter={true}
-            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 600 }}
-            autoHeight={autoHeight}
-            initialState={{
-              sorting: {
-                sortModel: [{ field: sortColumn, sort: sortBy }]
-              }
-            }}
-            slots={{
-              toolbar: Toolbar
-            }}
-            disableRowSelectionOnClick
-            onCellClick={(row) => handleRowClick(row)}
-          />
-          <TablePagination
-            component="div"
-            onPageChange={handlePageChange}
-            page={controller.page}
-            count={passengersCount}
-            rowsPerPage={controller.rowsPerPage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
+          <Box component="div" sx={ClientStyles().dataGridHeightWidth}>
+            <DataGrid
+              rows={clientList}
+              columns={columnsData}
+              getRowId={(row) => row[id]}
+              loading={isLoading}
+              pagination={false}
+              hideFooter={true}
+              sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+              autoHeight={autoHeight}
+              initialState={{
+                sorting: {
+                  sortModel: [{ field: sortColumn, sort: sortBy }]
+                }
+              }}
+              slots={{
+                toolbar: Toolbar
+              }}
+              disableRowSelectionOnClick
+              onCellClick={(row) => handleRowClick(row)}
+            />
+            <TablePagination
+              component="div"
+              onPageChange={handlePageChange}
+              page={controller.page}
+              count={passengersCount}
+              rowsPerPage={controller.rowsPerPage}
+              onRowsPerPageChange={handleChangeRowsPerPage}
+            />
+          </Box>
         </>
       )}
     </>

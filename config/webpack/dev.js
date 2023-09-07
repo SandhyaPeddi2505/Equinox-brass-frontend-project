@@ -6,7 +6,6 @@ const path = require("path");
 const commonConfig = require("./common");
 
 module.exports = merge(commonConfig, {
-  devtool: "inline-source-map",
   devServer: {
     hot: true,
     open: {

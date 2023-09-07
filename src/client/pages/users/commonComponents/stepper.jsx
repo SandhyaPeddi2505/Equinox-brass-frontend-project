@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CloseIcon from "@mui/icons-material/Close";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import CommonStyleConstants from "./CommonStyleConstants";
+import { Divider } from "@mui/material";
 import DoneIcon from "@mui/icons-material/Done";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
@@ -23,7 +24,8 @@ function Stepper({
   completedStep,
   setCompletedStep,
   currentStep,
-  setCurrentStep
+  setCurrentStep,
+  title
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -99,12 +101,17 @@ function Stepper({
           <Grid item md={9}>
             <Box sx={CommonStyleConstants().stepperStepsColumn}>
               {isFunction && currentStep !== 1 && (
-                <Box sx={CommonStyleConstants().stepperCloseButtonsRight}>
-                  <IconButton onClick={handleClose} aria-label="close">
-                    <CloseIcon />
-                  </IconButton>
-                </Box>
+                <>
+                  <Box sx={CommonStyleConstants().stepperHeader}>
+                    <Typography sx={CommonStyleConstants().titleProp}>{title}</Typography>
+                    <IconButton onClick={handleClose} aria-label="close" sx={{ marginRight: "13px" }}>
+                      <CloseIcon />
+                    </IconButton>
+                  </Box>
+                  <Divider sx={CommonStyleConstants().stepperDivider}></Divider>
+                </>
               )}
+
               {renderSelectedStepComponent(currentStep)}
             </Box>
           </Grid>

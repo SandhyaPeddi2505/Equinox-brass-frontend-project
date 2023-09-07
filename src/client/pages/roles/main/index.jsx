@@ -15,11 +15,14 @@ import {
 import { REGEX, errorMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { deleteUserRole, getUserRolesData, updateUserRolesData } from "@redux/slices/userRoleData";
-import { has, isUndefined } from "lodash";
+import { has, isUndefined, first as _first } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
-
+import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
+import { triggerLogout, getCachedUser } from "@config/msal-auth";
+import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import AttachMoneyIcon from "@mui/icons-material/Search";
+import Backdrop from "@components/loader";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteIcon from "@assets/images/svg/deleteIcon.svg";
 import EditFormIcon from "@assets/images/svg/editAction.svg";
@@ -28,21 +31,18 @@ import RolesStyles from "./rolesStyleConstants";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import TextFieldInput from "@components/textField";
 import { emitter } from "@utils/emitter";
-import { getCachedUser } from "@config/msal-auth";
 import { getUserPermissions } from "@redux/slices/userPermissions";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
-import Backdrop from "@components/loader";
 
 const Roles = () => {
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
-
   const userPermissions = useSelector((state) => state.userPermissions.data);
-
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const [selectRole, setRole] = useState();
 
   const { handleSubmit, control, setValue } = useForm({
     defaultValues: {
@@ -50,11 +50,14 @@ const Roles = () => {
       roleDescription: ""
     },
     values: {
-      roleName: rolesData?.[0]?.roleName,
-      roleDescription: rolesData?.[0]?.roleDescription
+      roleName: selectRole ? selectRole.roleName : _first(rolesData)?.roleName,
+      roleDescription: selectRole ? selectRole?.roleDescription : _first(rolesData)?.roleDescription
     }
   });
-
+  const getUserName = async () => {
+    const username = await getCachedUser()?.username?.toLowerCase();
+    return username;
+  };
   const [open, setOpen] = useState(false);
   const [rolesCompleteList, setRolesCompleteList] = useState(rolesData);
   // *** STATE TO HIDE/SHOW FORM WHEN CLICKED ON PENCIL
@@ -87,7 +90,7 @@ const Roles = () => {
     if (newRole) {
       setRole(newRole?.role);
     } else {
-      setRole(rolesData[0]);
+      setRole(_first(rolesData));
     }
     setCount(rolesData.length);
   }, [rolesData]);
@@ -102,7 +105,6 @@ const Roles = () => {
     });
   }, [language]);
 
-  const [selectRole, setRole] = useState();
 
   const getRole = (e) => {
     rolesData?.map((item, index) => {
@@ -164,12 +166,28 @@ const Roles = () => {
       return [...obj];
     });
   };
-
+  const locationDropUpdate=(res)=>{
+    dispatch(getUserRoles(res))
+    .unwrap()
+    .then((resp) => {
+        resp && localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+       const selectedSpaLocaion = _first(resp?.locationRoles);
+        localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(selectedSpaLocaion));
+    })
+    .catch((err) => {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: err.message,
+          type: "error"
+        })
+      );
+    });
+}
   const onSubmit = (data) => {
     const userId = getCachedUser().username;
-    const selRoleID = has(selectRole, "roleId") ? selectRole.roleId : rolesData[0].roleId;
+    const selRoleID = has(selectRole, "roleId") ? selectRole.roleId : _first(rolesData)?.roleId;
     setLoading(true);
-
     if (selectedPermissions.length === 0) {
       dispatch(
         showSnackBar({
@@ -237,6 +255,7 @@ const Roles = () => {
     dispatch(updateUserRolesData(payload))
       .unwrap()
       .then((resp) => {
+        localStorage.removeItem("selectedSpaLocation");
         dispatch(
           showSnackBar({
             open: true,
@@ -249,6 +268,9 @@ const Roles = () => {
         setFormInputState(false);
         setFormChipsState(false);
         setIsLoading(false);
+        getUserName().then((res) => {
+          locationDropUpdate(res); 
+         });
       })
       .catch((err) => {
         dispatch(
@@ -259,7 +281,7 @@ const Roles = () => {
           })
         );
         setIsLoading(false);
-      });
+      });     
   };
 
   const handleChange = (prop) => (event) => {
@@ -313,6 +335,10 @@ const Roles = () => {
                           : {
                               borderColor: (theme) => theme.palette.button.main,
                               backgroundColor: (theme) => theme.palette.button.contrastText,
+                              color: (theme) => theme.palette.info.greyText,
+                              opacity: "40",
+                              fontWeight: 600,
+                              fontSize: "14px",
                               "&::after": {
                                 content: '""',
                                 position: "absolute",
@@ -357,12 +383,12 @@ const Roles = () => {
               >
                 <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
                   <Typography sx={RolesStyles().subTitle}>
-                    {isUndefined(selectRole) ? rolesData[0]?.roleName : selectRole.roleName}
+                    {isUndefined(selectRole) ? _first(rolesData)?.roleName : selectRole.roleName}
                   </Typography>
                   <img src={EditFormIcon} onClick={() => setFormInputState(true)} />
                 </Box>
                 <Typography sx={RolesStyles().subTitleDesc}>
-                  {isUndefined(selectRole) ? rolesData[0]?.roleDescription : selectRole.roleDescription}
+                  {isUndefined(selectRole) ? _first(rolesData)?.roleDescription : selectRole.roleDescription}
                 </Typography>
               </Box>
             )}
@@ -372,6 +398,7 @@ const Roles = () => {
                 <Grid container spacing={3}>
                   <Grid item xs={6} md={4}>
                     <TextFieldInput
+                      size="small"
                       type={"text"}
                       isRequired
                       id={"roleName"}
@@ -383,13 +410,15 @@ const Roles = () => {
                   <Grid item xs={6} md={8}>
                     <TextFieldInput
                       type={"text"}
-                      size="small"
                       fullWidth
                       isRequired
                       id={"roleDescription"}
                       label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
                       control={control}
-                      pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                      pattern={[
+                        { value: REGEX.ALPHABATES, message: errorMessage.validText },
+                        { value: REGEX.NUMERIC, message: errorMessage.validText }
+                      ]}
                     />
                   </Grid>
                 </Grid>

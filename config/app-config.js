@@ -10,11 +10,15 @@ module.exports = {
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
     EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-    ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
-    NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
+    ZIP_CODE: /^[A-Za-z0-9 ]{5,10}$/,
+    NAME: /^[A-Za-z\s'-]*$/,
     PHONE_NUMBER:
-      /^(?:\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3}|\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-.\s]?\d{4}|\d{2}\s?\d{4}\s?\d{4}|\d{3}\.\d{3}\.\d{4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{4}|\+\d\s?\d{3}[-.\s]?\d{4}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-]\d{4}|\+\d\s?\d{3}[-]\d{3}[-]\d{4})$/,
-    CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g
+      /^(?!0)(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})|\+?1\s?\(\d{3}\)\s?\d{3}[-]\d{4}$/,
+    CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g,
+    CUSTOM_GRATUITY: /^\d*\.?\d{0,2}$/,
+    ONETOTHIRTYONE: /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/,
+    ONETONINTYNINE: /^(?:[1-9]|[1-9][0-9])$/,
+    ONETOSIX: /^[1-6]$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -25,6 +29,41 @@ module.exports = {
     SATURDAY: "Saturday",
     SUNDAY: "Sunday"
   },
+  days: [
+    { value: 1, label: "Monday" },
+    { value: 2, label: "Tuesday" },
+    { value: 3, label: "Wednesday" },
+    { value: 4, label: "Thursday" },
+    { value: 5, label: "Friday" },
+    { value: 6, label: "Saturday" },
+    { value: 7, label: "Sunday" }
+  ],
+  calenderInverval: [
+    { value: "Day", label: "Day" },
+    { value: "Week", label: "Week" },
+    { value: "Month", label: "Month" }
+  ],
+  week: [
+    { value: 1, label: "First" },
+    { value: 2, label: "Second" },
+    { value: 3, label: "Third" },
+    { value: 4, label: "Fourth" },
+    { value: 5, label: "Last" }
+  ],
+  months: [
+    { value: "1", label: "January" },
+    { value: "2", label: "February" },
+    { value: "3", label: "March" },
+    { value: "4", label: "April" },
+    { value: "5", label: "May" },
+    { value: "6", label: "June" },
+    { value: "7", label: "July" },
+    { value: "8", label: "August" },
+    { value: "9", label: "September" },
+    { value: "10", label: "October" },
+    { value: "11", label: "November" },
+    { value: "12", label: "December" }
+  ],
   errorMessage: {
     Required: "This field is required",
     validText: "Please enter valid text",
@@ -34,7 +73,11 @@ module.exports = {
     validPassword: "Password must contain 1 number and be at least 6 characters long.",
     validLastName: "Please enter valid name.",
     selectGender: "Please select the gender.",
-    notAvailable: "not available"
+    notAvailable: "not available",
+    emailExist: "Entered email is already exist.",
+    selectReason: "Please Select the reason.",
+    phoneNumberLength: "Phone number should have exactly 10 digits",
+    maxLength: "Max length is 500 characters"
   },
   successMessage: {
     userCreated: "User Created Successfully!",
@@ -47,7 +90,9 @@ module.exports = {
     genericDelete: "Deleted Successfully!",
     employeeDetailsUpdate: "Employee Details Updated Successfully!",
     avaliablityCreated: "Availbility Created Successfully",
-    availabilityUpdated: "Availbility Updated Successfully"
+    availabilityUpdated: "Availbility Updated Successfully",
+    paymentUpdated: "Payment Updated Successfully",
+    roleAssignMessage: "Please Assign The Roles For Locations"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -98,6 +143,7 @@ module.exports = {
     REPEAT_DAILY: "repeat_daily"
   },
   practitioner: {
+    list: "/practitioner",
     details: "/practitioner/details"
   },
   eventTypesRoutes: {
@@ -115,7 +161,10 @@ module.exports = {
   },
   DATE_CONFIG: {
     FORMAT: "MM/DD/yyyy",
+    YEAR_FORMAT: "yyyy-MM-DD",
+    DATE_FORMAT_DASH: "MM-DD-YYYY",
     DATE_FORMAT: "MM/DD/YYYY",
+    DATE_FORMAR_SLASH: "DD/MM/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
     DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]",
     DATE_DAY_FORMAT: "dddd",
@@ -123,7 +172,15 @@ module.exports = {
     DATE_YEAR_FORMAT: "yy",
     DATE_AND_MONTH_FORMAT: "DD MMM",
     DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
-    TIME_FORMAT: "h:mm A"
+    TIME_FORMAT: "h:mm A",
+    YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD",
+    DAY_DATE_FORMAT: "ddd, DD MMMM YYYY",
+    TIME_FORMAT_AM_PM: "hh:mm A",
+    TIME_24_HRS: "HH:mm",
+    HOUR_MINUTE: "HH:mm",
+    HOUR_MINUTE_SECOND: "HH:mm:ss",
+    ADD_MINUTES: "minutes",
+    DATETIME_FORMAT: "YYYY-MM-DD HH:mm:ss.S"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -172,6 +229,7 @@ module.exports = {
     female: "Female"
   },
   constants: {
+    selectedSpaLocation: "selectedSpaLocation",
     memberId: "Member ID",
     barcode: "Barcode",
     email: "Email",
@@ -180,7 +238,18 @@ module.exports = {
     available: "Available",
     unavailable: "Unavailable",
     error: "Error something went wrong",
-    locationType: "Default Location"
+    locationType: "Default Location",
+    YEAR: "Year",
+    MONTH: "Month",
+    ONDAY: "OnDay",
+    ONTHE: "OnThe",
+    WEEK: "Week",
+    DAY: "Day"
+  },
+  Permission: {
+    ViewSOAPnotes: "ViewSOAPNotes",
+    ManageSOAPnotes: "ManageSOAPNotes",
+    ViewNotes: "ViewNotes"
   },
   bookingReportConstants: {
     all: "All",
@@ -263,10 +332,10 @@ module.exports = {
     durationPattern: "Enter inbetween (0-99)",
     durationMinLength: "Duration must be at least 0 ",
     durationtMaxLength: "Duration cannot exceed 99 ",
-    cleanUpTime: "Cleanup Time is required",
+    cleanUpTime: "Clean-up Time is required",
     cleanUpTimePattern: "Enter inbetween (0-99)",
-    cleanUpTimeMinLength: "Cleanup Time must be at least 0 ",
-    cleanUpTimetMaxLength: "Cleanup Time cannot exceed 99 ",
+    cleanUpTimeMinLength: "Clean-up Time must be at least 0 ",
+    cleanUpTimetMaxLength: "Clean-up Time cannot exceed 99 ",
     instructions: "Instructions is required",
     instructionsMinLength: "Instructions must be at least 5 characters long ",
     instructionstMaxLength: "Instructions cannot exceed 100 characters ",
@@ -337,7 +406,7 @@ module.exports = {
     VISA: "VISA",
     MASTER: "MASTER",
     DISCOVER: "DISCOVER",
-    AMEX: "AMEX"
+    AMEX: "AmericanExpress"
   },
   ERROR_STATUS_CODE: {
     CODE_400: 400,
@@ -351,7 +420,8 @@ module.exports = {
   },
   TIME_FORMAT: {
     TIME: "hh:mm A",
-    TIME_PATTERN: "HHmmss"
+    TIME_PATTERN: "HHmmss",
+    MIN: "min"
   },
   SERVICE_TYPES: {
     ADDONS: "ADDON",
@@ -360,14 +430,18 @@ module.exports = {
   PRACTITIONER_TYPES: {
     MALE_LABEL: "male",
     FEMALE_LABEL: "female",
-    NON_BINARY_LABEL: "nonBinary",
+    NON_BINARY_LABEL: "non_binary",
     MALE: "Male",
     FEMALE: "Female",
-    NA: "NA"
+    NA: "Non-Binary",
+    ANY: "any",
+    REQUEST: "request"
   },
   APPOINTMENT_STATUS: {
     COMPLETED: "Completed",
-    NO_SHOW: "No Show"
+    NO_SHOW: "No Show",
+    SCHEDULED: "Scheduled",
+    CANCELED: "Canceled"
   },
   USER_APPROACH: {
     NEW: "NEW",
@@ -375,16 +449,178 @@ module.exports = {
   },
   GRATUITY: {
     CASH: "CASH",
-    CUSTOM: ""
+    CUSTOM: "CUSTOM",
+    CUSTOM_DOLLAR: "$",
+    CUSTOM_PERCENTAGE: "%",
+    PERCENT: "percent",
+    DOLLAR: "dollar"
   },
-  PRACTITIONER_VALUES: {
-    ANY_MALE: "anyMale",
-    ANY_FEMALE: "anyFemale",
-    ANY_NON_BINARY: "AnyNonBinary"
-  },
+  CUSTOM_GRATUITY: [
+    {
+      key: "$",
+      value: "dollar"
+    },
+    { key: "%", value: "percent" }
+  ],
   ANY_PRACTITIONER_IDS: [
     { name: "Female", id: "-1" },
     { name: "Male", id: "-2" },
-    { name: "NA", id: "-3" }
-  ]
+    { name: "Non-Binary", id: "-3" }
+  ],
+  API_RESPONSE_TYPE: {
+    USER_DETAILS_REJECTED: "userDetails/rejected",
+    USER_DETAILS_PENDING: "userDetails/pending",
+    NAVIGATIONS_REJECTED: "navigations/rejected",
+    NAVIGATIONS_PENDING: "navigations/pending"
+  },
+  APPOINTMENT_SORTING: [
+    { id: 1, name: "Name" },
+    { id: 2, name: "Most Preferred" },
+    { id: 3, name: "Most Active Appointments" }
+  ],
+  GENDERS: [
+    { id: "Male", name: "Male" },
+    { id: "Female", name: "Female" },
+    { id: "Non-Binary", name: "Non Binary" }
+  ],
+  PRACTITIONER_GENDER: [
+    { id: "Male", name: "Male" },
+    { id: "Female", name: "Female" },
+    { id: "Non-Binary", name: "Non Binary" }
+  ],
+  RECURRING_TYPES: {
+    MONTH: "Month",
+    WEEK: "Week",
+    DAY: "Day"
+  },
+  PERMISSIONS: {
+    ManageSOAPnotes: 11,
+    ManageClient: 12,
+    ManageRolesandPermissions: 13,
+    CreateNotes: 15,
+    ManagePractitioner: 16,
+    RescheduleBooking: 9,
+    CancelBooking: 9,
+    ManageUsers: 3,
+    ViewNotes: 6,
+    ManageServices: 7,
+    ManageLocations: 8,
+    ManageBookings: 9,
+    ViewSOAPnotes: 10,
+    ManageSKULocations: 17,
+    ManageLateCancellation: 18
+  },
+  APPOINTMENT_CONSTANSTS: {
+    SERVICEGROUP_NAME: "serviceGroupName",
+    EMPLOYEE_NAME: "employeeName",
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
+    TIME_SLOT_INTERVAL: 15
+  },
+  DURATIONS: {
+    0: { id: 0, duration: 24, unit: "hr", displayText: "All Day" },
+    1: { id: 1, duration: 30, unit: "min", displayText: "30 Min" },
+    2: { id: 2, duration: 60, unit: "min", displayText: "1 Hr" }
+  },
+  OTHER_MEETINGS: [
+    { id: 1, name: "Meal Break" },
+    { id: 2, name: "Team Meeting" },
+    { id: 3, name: "Personal Engagements" }
+  ],
+  GRATUITY_PERCENTAGES: [15, 18, 20],
+  DEFAULT_GRATUITY_PERCENTAGE: 20,
+  TIME_UNITS: {
+    MIN: "min",
+    M: "m",
+    SEC: "sec"
+  },
+  CALCULATION_UNITS: {
+    PERCENT: "%",
+    DOLLAR: "$"
+  },
+
+  COUNTRY_CODES: {
+    UK: "GBP",
+    IN: "INR",
+    US: "USD",
+    CA: "CAD"
+  },
+  COUNTRY_NAMES: {
+    US: "US"
+  },
+  COOKIE: {
+    PAYMENT_ADD_CARD: {
+      CONFIRM_MSG: {
+        KEY: "AddCardConfirmMessage",
+        VALUE: ""
+      },
+      SOURCE: {
+        KEY: "source",
+        VALUE: "spaApp"
+      },
+      PRODUCT_TOKEN: {
+        KEY: "productToken",
+        VALUE: ""
+      },
+      REFERRER: {
+        KEY: "referrer",
+        VALUE: "/appointment"
+      }
+    },
+    CLIENT_ADD_CARD: {
+      CONFIRM_MSG: {
+        KEY: "AddCardConfirmMessage",
+        VALUE: ""
+      },
+      SOURCE: {
+        KEY: "source",
+        VALUE: "spaApp"
+      },
+      PRODUCT_TOKEN: {
+        KEY: "productToken",
+        VALUE: ""
+      },
+      REFERRER: {
+        KEY: "referrer",
+        VALUE: "/client/details/"
+      }
+    }
+  },
+  DELAY: {
+    PAYMENT_ADD_CARD: 3 * 60 * 1000,
+    CLIENT_ADD_CARD: 3 * 60 * 1000
+  },
+  STATUS_CHECKS: {
+    SUCCESS: "success",
+    FAILED: "failed",
+    FAIL: "fail",
+    ERROR: "error",
+    WARNING: "warning"
+  },
+  RECURRING_TYPES_V2: {
+    DAILY: "DAILY",
+    WEEKLY: "WEEKLY",
+    DATE_OF_MONTH: "DATE OF MONTH",
+    DAY_OF_MONTH: "DAY OF MONTH"
+  },
+  LICENCE: [
+    { id: "LE", name: "LE" },
+    { id: "LMT", name: "LMT" },
+    { id: "D", name: "D" },
+    { id: "WS", name: "WS" }
+  ],
+  //sunday as 1
+  RECURRENT_WEEK_VALUES: { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 1 },
+  //monday as 1
+  ACTUAL_WEEK_VALUES: { 1: 7, 2: 3, 3: 2, 4: 3, 5: 6, 6: 5, 7: 1 },
+  PREFERENCES: {
+    PRACTITIONER: "PRACTITIONER",
+    GENDER: "GENDER",
+    male: "Male",
+    female: "Female",
+    non_binary: "Non Binary"
+  },
+  CALENDER_VIEWS: {
+    DAY: "day",
+    WEEK: "week"
+  }
 };

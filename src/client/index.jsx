@@ -11,14 +11,8 @@ import store from "@redux/store";
 // import components
 import App from "./app";
 
-// import fonts
-import "@fontsource/poppins/400.css";
-import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/600.css";
-import "@fontsource/poppins/700.css";
-
 // import css
-import "@assets/scss/_index.scss";
+import "@assets/scss/index.scss";
 
 const root = ReactDOM.createRoot(document.getElementById("app-root"));
 root.render(

@@ -1,62 +1,189 @@
-import "./react-big-calendar.css";
+import "./react-big-calendar.scss";
 
-import { Box, Typography, Badge, Button, Menu, MenuItem, Checkbox } from "@mui/material";
-import CommonStyleConstants from "../../components/CommonStyleConstants";
-// import Grid from "@mui/material/Grid";
-import { getInitials, getTrainerPrefColors, getFullName } from "@utils/appointment";
-import CalendarStyles from "./calendarStyleConstants";
-import { locales } from "@translations";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { DATE_CONFIG } from "@config/app-config";
-import TuneIcon from "@mui/icons-material/Tune";
+import { APPOINTMENT_SORTING, DATE_CONFIG } from "@config/app-config";
+import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import React, { useCallback, useMemo, useState, useEffect } from "react";
+import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
+import { getTimeZoneAbbreviation } from "@utils/date";
+import { getEventServicesFormatted, getTimeDurationFormatted, getServiceByEventInstanceId } from "@utils/calender";
+import {
+  getFullName,
+  getInitials,
+  getOtherAppointment,
+  getOtherAppointmentName,
+  getTrainerPrefColors
+} from "@utils/appointment";
+import { isEmpty, orderBy } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
-import Popover from "@mui/material/Popover";
-import moment from "moment";
-import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
-import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
-import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
-import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
-import CustomFirstFlag from "./components/customFirstFlag";
-import { getResourcesList } from "@redux/slices/universalCalendar.slice";
-import { showSnackBar } from "@redux/slices/global";
-import AppointmentPopover from "./components/appointmentPopover";
-import flatten from "lodash.flatten";
-import Backdrop from "@components/loader";
-const DragAndDropCalendar = withDragAndDrop(Calendar);
 
+import AppointmentPopover from "../staff-calendar/calendar/components/appointmentPopover";
+import Backdrop from "@components/loader";
+import CalendarStyles from "./calendarStyleConstants";
+import CommonStyleConstants from "../../components/CommonStyleConstants";
+import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import Popover from "@mui/material/Popover";
+import ShowAddEventPopover from "./components/popover/showAddEventPopover";
+import calendarIcon from "@assets/images/svg/calendar-icon.svg";
+import dayjs from "dayjs";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import flatten from "lodash.flatten";
+import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
+import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
+import { locales } from "@translations";
+import moment from "moment";
+import paidFlag from "@assets/images/svg/flag-icon-green.svg";
+import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
+import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
+import filterIcon from "@assets/images/svg/filter-icon.svg";
+import { showSnackBar } from "@redux/slices/global";
+import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
+import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
+import { useLocation, useNavigate } from "react-router-dom";
+import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+
+const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
+const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
+const ClientCancelAppointment = lazy(() => import("./components/dialog/clientCancelAppointment"));
+const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
 
-const CalenderView = () => {
+const CalenderView = ({
+  isAppointmentOpen,
+  setAppointmentOpen,
+  isOpenSuccessPopup,
+  setIsOpenSuccessPopup,
+  selectedService,
+  setSelectedService,
+  successData,
+  setSuccessData
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [myEvents, setMyEvents] = useState([]);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const selectedDate = location?.state?.selectedDate;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const currentUserId = navigations?.data?.practitionerId;
+  const loggedinUserId = navigations?.data?.userId;
+  const [pactitionerEvents, setPractitionerEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
-  const [defaultDate, setDefaultDate] = useState(new Date());
+  const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
-  useEffect(() => {
+  const [showAddEvent, setShowAddEvent] = useState(false);
+  const [popOverPosition, setPopOverPosition] = useState({});
+  const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
+  const [isReschuduled, setIsReschuduled] = useState(false);
+  const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
+  const [scrollToLeft, setScrollToLeft] = useState(0);
+  const [scrollWidth, setScrollWidth] = useState();
+  const [cancelledEvents, setCancelledEvents] = useState([]);
+  const [showCancelEventPopup, setShowCancelEventPopup] = useState(false);
+  const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
+  const [practitionerSelected, setPractitionerSelected] = useState("");
+
+  let selectedSPALocation = {};
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
+  const fetchEventsList = (date) => {
     setIsLoading(true);
     const tempEvents = [];
-    const params = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
-    dispatch(getResourcesList(params))
+    const dates = date || defaultDate;
+    const params = {
+      date: moment(dates).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      locationId: selectedSPALocation?.locationId
+    };
+    dispatch(getResourcesListV2(params))
       .unwrap()
       .then((resp) => {
-        setResourceMap(resp);
-        resp?.forEach((resource) => tempEvents.push(resource?.appointments));
-        tempEvents?.flat().forEach((event) => {
-          event.resourceId = event?.practitionerId;
-          delete event?.practitionerId;
-          event.start = new Date(event?.timeSlot?.startTime);
-          event.end = new Date(event?.timeSlot?.endTime);
-        });
-        setMyEvents(flatten(tempEvents));
-
+        if (resp?.result?.length) {
+          setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
+          setScrollToLeft(0);
+          let reso = [];
+          const resoIds = [];
+          const resoMap = {};
+          const tempCancelledEvents = [];
+          resp?.result?.forEach((resource) => {
+            resource.employees.forEach((employee) => {
+              if (!resoMap[employee?.employeeId]) {
+                resoMap[employee?.employeeId] = {
+                  ...employee,
+                  count:
+                    resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                      ? (resoMap[employee?.employeeId]?.count || 0) + 1
+                      : resoMap[employee?.employeeId]?.count,
+                  fName: employee?.firstName.toLowerCase(),
+                  lName: employee?.lastName.toLowerCase()
+                };
+                resoIds.push(employee?.employeeId);
+              } else {
+                resoMap[employee?.employeeId].count =
+                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                    ? (resoMap[employee?.employeeId]?.count || 0) + 1
+                    : resoMap[employee?.employeeId]?.count;
+              }
+            });
+            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
+              const tempResourceObj = {
+                startTime: resource.startTime,
+                start: new Date(resource.startTime),
+                endTime: resource.endTime,
+                end: new Date(resource.endTime),
+                eventInstanceId: resource.eventInstanceId,
+                locationId: resource.locationId,
+                locationName: resource.locationName,
+                isRecurring: resource.isRecurring,
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                eventInstanceStatus: resource.eventInstanceStatus
+              };
+              if (resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+                });
+              } else {
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
+                tempCancelledEvents.push(tempResourceObj);
+              }
+            }
+            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+              const tempResourceObj = {
+                startTime: resource.startTime,
+                start: new Date(resource.startTime),
+                endTime: resource.endTime,
+                end: new Date(resource.endTime),
+                eventInstanceId: resource.eventInstanceId,
+                locationId: resource.locationId,
+                locationName: resource.locationName,
+                isRecurring: resource.isRecurring,
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                otherAppointmentName: resource.otherAppointmentName
+              };
+              if (resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempEvents.push(Object.assign(client, tempResourceObj));
+                });
+              } else {
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
+                tempEvents.push(tempResourceObj);
+              }
+            }
+          });
+          reso = resoIds.map((resoId) => resoMap[resoId]);
+          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+          setResourceMap(reso);
+          setPractitionerEvents(flatten(tempEvents));
+          setCancelledEvents(flatten(tempCancelledEvents));
+        }
         setIsLoading(false);
       })
       .catch((err) => {
@@ -69,16 +196,56 @@ const CalenderView = () => {
         );
         setIsLoading(false);
       });
-  }, [defaultDate]);
+  };
+  const isSkip = useRef(true);
+  useEffect(() => {
+    if (isSkip.current) {
+      isSkip.current = false;
+      return;
+    }
 
+    if (defaultDate || isReschuduled) {
+      fetchEventsList();
+    }
+  }, [isReschuduled]);
+
+  const isAppointmentUpdated = () => {
+    setIsReschuduled(true);
+    handleClose();
+  };
+
+  const isAppointmentCheckedIn = () => {
+    setIsCheckInUpdated(true);
+  };
+  // filter changes
+  const [anchorElMenu, setAnchorElMenu] = useState(null);
+  const [openFilter, setOpenFilter] = useState(false);
+
+  const [slotAnchorEl, setSlotAnchorEl] = useState(null);
+  const openSlotPopover = Boolean(slotAnchorEl);
+  const idSlotPopover = openSlotPopover ? "simple-popover-slot" : undefined;
+  const handleSelectSlot = (event, e) => {
+    setSlotAnchorEl(event.currentTarget);
+    setSelectedEmptySlot(event);
+    setShowAddEvent(true);
+    const position = {
+      x: event?.box?.x,
+      y: event?.box?.y
+    };
+    setPopOverPosition(position);
+  };
+  const handleCloseShowAddEvent = () => {
+    setShowAddEvent(false);
+    setSlotAnchorEl(null);
+  };
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
-      background: getTrainerPrefColors(event.trainerPref).primaryColor,
+      background: getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).primaryColor,
       borderRadius: "4px",
       border: "none",
       margin: "3px",
-      padding: "0px 6px 4px 8px",
-      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
+      padding: "0px 6px 4px 0px",
+      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).secondaryColor}`
     };
 
     return {
@@ -93,31 +260,32 @@ const CalenderView = () => {
         event.allDay = true;
       }
 
-      setMyEvents((prev) => {
+      setPractitionerEvents((prev) => {
         const existing = prev.find((ev) => ev.id === event.id) ?? {};
         const filtered = prev.filter((ev) => ev.id !== event.id);
         return [...filtered, { ...existing, start, end, resourceId, allDay }];
       });
     },
-    [setMyEvents, copyEvent]
+    [setPractitionerEvents, copyEvent]
   );
 
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
-      setMyEvents((prev) => {
+      setPractitionerEvents((prev) => {
         const existing = prev.find((ev) => ev.id === event.id) ?? {};
         const filtered = prev.filter((ev) => ev.id !== event.id);
         return [...filtered, { ...existing, start, end }];
       });
     },
-    [setMyEvents]
+    [setPractitionerEvents]
   );
 
   const { views, formats } = useMemo(
     () => ({
       views: {
         month: true,
-        day: true
+        day: true,
+        week: true
       },
       formats: {
         // the 'date' on each day cell of the 'month' view
@@ -127,124 +295,172 @@ const CalenderView = () => {
         // the day header in the 'week' and 'day' (Time Grid) views
         dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
         // the time in the gutter in the Time Grid views
-        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "hh:mm a", culture)
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "h A", culture)
       }
     }),
     []
   );
 
-  const getEventServicesFormatted = (services) => {
-    return services?.map((item) => {
-      const serviceName = item.name;
-      const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
-      return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
-    });
+  const handleScrollLeft = () => {
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      element.scrollLeft -= 200;
+      setScrollToLeft(element.scrollLeft);
+    }
+  };
+  const handleScrollRight = () => {
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      element.scrollLeft += 200;
+      setScrollToLeft(element.scrollLeft);
+      setScrollWidth(element.scrollWidth - element.clientWidth);
+    }
   };
 
-  const getTimeDurationFormatted = (startDate, endDate) => {
-    // Format start time
-    const startTime = startDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-    // Format end time
-    const endTime = endDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-    // Calculate duration in minutes
-    const duration = Math.round((endDate - startDate) / 1000 / 60);
-
-    // Construct the final output string
-    return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
+  const handleCancelAppointment = (resource, cancelled) => {
+    const filteredCancelEvent = cancelledEvents?.filter((item) => item.employeeId === resource.employeeId);
+    if (filteredCancelEvent.length === 1) {
+      navigate("/appointment-details", { state: { selectedEvent: filteredCancelEvent[0] } });
+    } else {
+      setCancelEventDialogData(filteredCancelEvent);
+      setShowCancelEventPopup(true);
+      setPractitionerSelected(resource);
+    }
   };
 
   const resourceTitleAccessor = (resource) => {
     // Return a JSX element with the custom resource title component
     return (
-      <Box sx={CalendarStyles().resourceHeader}>
-        <Badge
-          badgeContent={resource?.appointments?.length}
-          sx={{
-            "& .MuiBadge-badge": {
-              color: "#fff",
-              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
-            }
-          }}
-        >
-          <Box
+      <>
+        <Box sx={CalendarStyles().resourceHeader}>
+          <Badge
+            badgeContent={resource?.count}
             sx={{
-              width: "35px",
-              height: "35px",
-              background: "#fff",
-              color: getTrainerPrefColors(resource?.gender).secondaryColor,
-              borderRadius: "18px",
-              lineHeight: "34px",
-              marginLeft: "14px",
-              border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
+              "& .MuiBadge-badge": {
+                color: "#fff",
+                backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
+                lineHeight: 0
+              }
             }}
           >
-            {getInitials(`${resource?.trainerFirstName} ${resource?.trainerLastName}`)}
-          </Box>
-        </Badge>
+            <Box
+              sx={{
+                width: "35px",
+                height: "35px",
+                background: "#fff",
+                color: getTrainerPrefColors(resource?.gender).secondaryColor,
+                borderRadius: "18px",
+                lineHeight: "34px",
+                marginLeft: "14px",
+                border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
+              }}
+            >
+              {getInitials(`${resource?.firstName} ${resource?.lastName}`)}
+            </Box>
+          </Badge>
 
-        <Box sx={{ marginLeft: "14px" }}>
-          <Typography component="div" sx={CalendarStyles().resourceTitle}>
-            {resource?.trainerFirstName}
-          </Typography>
-          <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
+          <Box sx={{ marginLeft: "14px" }}>
+            <Typography component="div" sx={CalendarStyles().resourceTitle}>
+              {resource?.firstName}
+            </Typography>
+            <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
+          </Box>
         </Box>
-      </Box>
+        {cancelledEvents?.filter((item) => item.employeeId === resource.employeeId)?.length > 0 && (
+          <Box sx={CalendarStyles().cancelBarBox} onClick={() => handleCancelAppointment(resource, cancelledEvents)}>
+            <Typography component="div" sx={(CalendarStyles().resourceTitle, CalendarStyles().cancelCountText)}>
+              {cancelledEvents?.filter((item) => item.employeeId === resource.employeeId)?.length}{" "}
+              {locales[language].CANCELLED}
+              {/* translation */}
+            </Typography>
+          </Box>
+        )}
+      </>
     );
   };
 
   const CustomEvent = ({ event }) => {
+    const service = getServiceByEventInstanceId(event.services, event.eventInstanceId);
+    const otherServiceName = !isEmpty(event?.otherAppointmentName) ? event?.otherAppointmentName : "-";
     return (
       <>
-        <Box component="div">
-          {event?.isFirstAppointment ? (
-            <Box sx={CalendarStyles().redFlag}>
-              <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
-            </Box>
-          ) : (
-            ""
-          )}
-          <Box sx={CalendarStyles().clientNameText}>
-            <Typography
-              component="span"
-              sx={{
-                fontWeight: "600",
-                fontSize: "12px",
-                lineHeight: "18px",
-                textIndent: 0, // Adjust this value based on the desired leading
-                color: getTrainerPrefColors(event?.trainerPref).secondaryColor
-              }}
-            >
-              {getFullName(event?.clientFirstName, event?.clientLastName)}
-            </Typography>
-            {event?.trainerPref ? (
-              <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                {event?.trainerPref}
-              </Typography>
+        <Box
+        /* For Hover Effect
+            // component="div"
+            // onMouseOver={(e) => {
+            //   setSelectedEvent(event);
+            //   setIsPopOver(e.target);
+            // }}
+          */
+        >
+          <Box
+            component="div"
+            sx={
+              event?.isPaid && event?.otherAppointmentTypeId === 0
+                ? CalendarStyles().paidClientDetailsBox
+                : CalendarStyles().clientDetailsBox
+            }
+          >
+            {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
+              <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
+            )}
+            {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
+              <Box sx={CalendarStyles().redFlag}>
+                <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
+              </Box>
             ) : (
               ""
             )}
-          </Box>
+            <Box sx={CalendarStyles().clientNameText}>
+              <Typography
+                component="span"
+                sx={{
+                  fontWeight: "600",
+                  fontSize: "13px",
+                  lineHeight: "18px",
+                  paddingTop: "5px",
+                  textIndent: 0, // Adjust this value based on the desired leading
+                  color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
+                }}
+              >
+                {!event?.otherAppointmentTypeId ? getFullName(event?.firstName, event?.lastName) : otherServiceName}
+              </Typography>
+              {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
+                <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                  {event?.trainerPref.replace(/_/g, " ")}
+                </Typography>
+              ) : (
+                ""
+              )}
+            </Box>
 
-          <Typography component="span" sx={CalendarStyles().clientTypeText}>
-            {event?.clientType}
-          </Typography>
-          <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event.services)}</Typography>
-          <Typography sx={CalendarStyles().eventDurationText}>
-            {getTimeDurationFormatted(event.start, event.end)}
-          </Typography>
-        </Box>
-        <Box sx={CalendarStyles().shuffelIcon}>
-          <img src={shuffleIcon} />
+            {event?.otherAppointmentTypeId === 0 && (
+              <>
+                <Typography component="span" sx={CalendarStyles().clientTypeText}>
+                  {event?.clientType}
+                </Typography>
+                <Typography sx={CalendarStyles().eventServiceText}>
+                  {getEventServicesFormatted(
+                    event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId),
+                    language,
+                    event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId)[0]?.parentServiceName
+                  )}
+                </Typography>
+                <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
+              </>
+            )}
+            <Typography sx={CalendarStyles().eventDurationText}>
+              {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
+            </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>
+              {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
+            </Typography>
+          </Box>
+          {event?.isRecurring && event?.otherAppointmentTypeId === 0 && (
+            <Box sx={CalendarStyles().shuffelIcon}>
+              <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
+            </Box>
+          )}
         </Box>
       </>
     );
@@ -258,124 +474,406 @@ const CalenderView = () => {
   const open = Boolean(isPopOver);
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
+    if (isCheckInUpdated) {
+      fetchEventsList();
+    }
     setIsPopOver(null);
+    setSelectedEvent(null);
+    setIsCheckInUpdated(null);
   };
   const handleBeforeDay = () => {
-    setDefaultDate(new Date(moment(defaultDate).add(-1, "days")));
+    const lastDate = new Date(moment(defaultDate).add(-1, "days"));
+    setDefaultDate(lastDate);
+    if (filterApplied) {
+      const data = filters;
+      data.date = moment(lastDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else fetchEventsList(lastDate);
   };
 
   const handleNextDay = () => {
-    setDefaultDate(new Date(moment(defaultDate).add(1, "days")));
+    const nextDate = new Date(moment(defaultDate).add(1, "days"));
+    setDefaultDate(nextDate);
+    if (filterApplied) {
+      const data = filters;
+      data.date = moment(nextDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else fetchEventsList(nextDate);
+  };
+
+  const [dateAnchorEl, setDateAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setDateAnchorEl(event.currentTarget);
+  };
+
+  const handleCloseDatePicker = () => {
+    setDateAnchorEl(null);
+  };
+
+  const openDatePicker = Boolean(dateAnchorEl);
+  const idCalendar = openDatePicker ? "simple-popover-date" : undefined;
+  const setValue = (val) => {
+    const date = new Date(val);
+    setDefaultDate(date);
+    if (filterApplied) {
+      const data = filters;
+      data.date = moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else fetchEventsList(date);
+    setDateAnchorEl(null);
+  };
+  const [filteredData, setFilteredData] = useState([]);
+  const [filteredResources, setFilteredResources] = useState([]);
+  const [filterApplied, setFilterApplied] = useState(false);
+  const [filters, setFilters] = useState({});
+  const filterData = (req) => {
+    setDefaultDate(req.date.$d);
+    req.date = moment(req.date.$d).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    setFilters(req);
+    fetchFilteredEvents(req);
+  };
+
+  const fetchFilteredEvents = (request) => {
+    const reqParam = {
+      date: moment(request.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      locationId: request.locationId,
+      payload: {
+        customerId: request?.customerId?.externalId,
+        gender: request.gender,
+        practitionerIds: request.practitionerIds,
+        service: [...new Set(request.service)]
+      }
+    };
+    setIsLoading(true);
+    const tempEvents = [];
+    const tempCancelledEvents = [];
+    dispatch(getResourcesListV2(reqParam))
+      .unwrap()
+      .then((resp) => {
+        if (resp?.result?.length) {
+          setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
+          let reso = [];
+          const resoIds = [];
+          const resoMap = {};
+          resp?.result?.forEach((resource) => {
+            resource.employees.forEach((employee) => {
+              if (!resoMap[employee?.employeeId]) {
+                resoMap[employee?.employeeId] = {
+                  ...employee,
+                  count:
+                    resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                      ? (resoMap[employee?.employeeId]?.count || 0) + 1
+                      : resoMap[employee?.employeeId]?.count,
+                  fName: employee?.firstName.toLowerCase(),
+                  lName: employee?.lastName.toLowerCase()
+                };
+                resoIds.push(employee?.employeeId);
+              } else {
+                resoMap[employee?.employeeId].count =
+                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                    ? (resoMap[employee?.employeeId]?.count || 0) + 1
+                    : resoMap[employee?.employeeId]?.count;
+              }
+            });
+            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
+              const tempResourceObj = {
+                startTime: resource.startTime,
+                start: new Date(resource.startTime),
+                endTime: resource.endTime,
+                end: new Date(resource.endTime),
+                eventInstanceId: resource.eventInstanceId,
+                locationId: resource.locationId,
+                locationName: resource.locationName,
+                isRecurring: resource.isRecurring,
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                eventInstanceStatus: resource.eventInstanceStatus
+              };
+              if (resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+                });
+              } else {
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
+                tempCancelledEvents.push(tempResourceObj);
+              }
+            }
+            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+              const tempResourceObj = {
+                startTime: resource.startTime,
+                start: new Date(resource.startTime),
+                endTime: resource.endTime,
+                end: new Date(resource.endTime),
+                eventInstanceId: resource.eventInstanceId,
+                locationId: resource.locationId,
+                locationName: resource.locationName,
+                isRecurring: resource.isRecurring,
+                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                otherAppointmentName: resource.otherAppointmentName
+              };
+              if (resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempEvents.push(Object.assign(client, tempResourceObj));
+                });
+              } else {
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
+                tempEvents.push(tempResourceObj);
+              }
+            }
+          });
+          reso = resoIds.map((resoId) => resoMap[resoId]);
+          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+          setFilteredResources(reso);
+        } else {
+          setFilteredResources(resp);
+        }
+        setOpenFilter(false);
+        setFilteredData(flatten(tempEvents));
+        setCancelledEvents(flatten(tempCancelledEvents));
+        setFilterApplied(true);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        setOpenFilter(false);
+        setIsLoading(false);
+      });
+  };
+
+  const [selectedSortId, setSelectedSortId] = useState(null);
+
+  const handleCheckboxChange = (event, id) => {
+    const isChecked = event.target.checked;
+    if (isChecked) {
+      setSelectedSortId(id);
+    } else {
+      setSelectedSortId(null);
+    }
+    setAnchorElMenu(null);
+  };
+  const getSortedData = () => {
+    const data = filterApplied ? filteredResources : resourceMap;
+    let dataSorted = data;
+    if (selectedSortId === 1) {
+      dataSorted = orderBy(data, ["fName", "lName"], ["asc", "asc"]);
+    } else if (selectedSortId === 2) {
+      dataSorted = data;
+    }
+    if (selectedSortId === 3) {
+      dataSorted = orderBy(data, ["count"], ["desc"]);
+    }
+    return dataSorted;
   };
   return !isLoading ? (
     <>
+      <FilterDialogTabs
+        open={openFilter}
+        onClose={() => setOpenFilter(false)}
+        practitionersData={resourceMap}
+        filterData={filterData}
+        setOpenFilter={setOpenFilter}
+        setFilterApplied={setFilterApplied}
+        filters={filters}
+        fetchEventsList={fetchEventsList}
+        setFilters={setFilters}
+      />
+      <ClientCancelAppointment
+        open={showCancelEventPopup}
+        closeDialog={() => setShowCancelEventPopup(false)}
+        cancelEventDialogData={cancelEventDialogData}
+        selectedDate={defaultDate}
+        practitionerDetails={practitionerSelected}
+      />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
+          {filterApplied ? filteredData?.length : pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
-          <img src={leftArrowPurple} onClick={() => handleBeforeDay()} style={CalendarStyles().leftArrowImg} />
-          <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
-          {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
-          <span style={CalendarStyles().yearText}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
-          <img src={rightArrowPurple} onClick={() => handleNextDay()} style={CalendarStyles().RightArrowImg} />
+          <img
+            src={leftArrowPurple}
+            onClick={() => {
+              handleBeforeDay();
+            }}
+            style={CalendarStyles().leftArrowImg}
+          />
+          <Box onClick={(e) => handleClick(e)}>
+            <Box sx={{ display: "flex", cursor: "pointer" }}>
+              <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
+              {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
+              <span style={CalendarStyles().yearText}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
+            </Box>
+          </Box>
+          <img
+            src={rightArrowPurple}
+            onClick={() => {
+              handleNextDay();
+            }}
+            style={CalendarStyles().RightArrowImg}
+          />
         </Box>
+        <Popover
+          id={idCalendar}
+          open={openDatePicker}
+          anchorEl={dateAnchorEl}
+          onClose={handleCloseDatePicker}
+          anchorOrigin={{
+            vertical: "bottom",
+            horizontal: "left"
+          }}
+          transformOrigin={{
+            vertical: "top",
+            horizontal: "left"
+          }}
+          sx={CalendarStyles().datePickerPopoverBox}
+        >
+          <DateCalendar
+            value={dayjs(defaultDate)}
+            onChange={(newValue) => setValue(newValue)}
+            sx={{
+              "& .MuiPickersDay-root": {
+                "&.Mui-selected": {
+                  border: "1px solid #A4A4A4",
+                  color: "black",
+                  borderRadius: "50%",
+                  backgroundColor: "#fafafa",
+                  "&:hover": {
+                    backgroundColor: "rgba(0, 0, 0, 0.04)"
+                  }
+                }
+              }
+            }}
+          />
+        </Popover>
         <Box sx={CalendarStyles().filterContainer}>
-          <Button
-            id="basic-button"
-            size="medium"
-            aria-controls=""
-            aria-haspopup="true"
-            aria-expanded=""
-            sx={CommonStyleConstants().filterButton}
-          >
-            <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
-            <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
-          </Button>
-          <Menu
-            id="basic-menu"
-            anchorEl=""
-            open=""
-            onClose=""
-            MenuListProps={{
-              "aria-labelledby": "basic-button"
-            }}
-          >
-            <MenuItem sx={CalendarStyles().filterListBg}>
-              <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                <Checkbox
-                  sx={{
-                    borderRadius: 0,
-                    color: "#E4E4E4",
-                    "&.Mui-checked": { color: "#8C71DF" }
-                  }}
-                />
-                Name
-              </Box>
-            </MenuItem>
-          </Menu>
-          <Button
-            id="basic-button"
-            size="medium"
-            aria-controls=""
-            aria-haspopup="true"
-            aria-expanded=""
-            sx={CommonStyleConstants().filterButton}
-          >
-            <TuneIcon sx={CalendarStyles().tuneIcon} /> {locales[language].FILTER}
-            <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
-          </Button>
-          <Menu
-            id="basic-menu"
-            anchorEl=""
-            open=""
-            onClose=""
-            MenuListProps={{
-              "aria-labelledby": "basic-button"
-            }}
-          >
-            <MenuItem sx={CalendarStyles().filterListBg}>
-              <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                <Checkbox
-                  sx={{
-                    borderRadius: 0,
-                    color: "#E4E4E4",
-                    "&.Mui-checked": { color: "#8C71DF" }
-                  }}
-                />
-                Name
-              </Box>
-            </MenuItem>
-          </Menu>
+          <Box sx={CalendarStyles().filterContainer}>
+            <Button
+              id="basic-button"
+              size="medium"
+              aria-controls=""
+              aria-haspopup="true"
+              aria-expanded=""
+              onClick={(e) => setAnchorElMenu(e.currentTarget)}
+              sx={CommonStyleConstants().filterButtonCalendar}
+            >
+              {locales[language].SORT_BY} <img src={sortIconBlue} style={CalendarStyles().tuneIcon} />
+            </Button>
+            <Menu
+              id="basic-menu"
+              anchorEl={anchorElMenu}
+              open={anchorElMenu}
+              onClose={() => setAnchorElMenu(null)}
+              MenuListProps={{
+                "aria-labelledby": "basic-button"
+              }}
+              sx={{
+                ".MuiMenu-paper": {
+                  backgroundColor: "#fff"
+                }
+              }}
+            >
+              <MenuItem
+                sx={
+                  (CalendarStyles().filterListBg,
+                  { display: "flex-root", "&.MuiMenuItem-root": { "&:hover": { backgroundColor: "#fff" } } })
+                }
+              >
+                <FormGroup>
+                  {APPOINTMENT_SORTING?.map(({ id, name }) => (
+                    <FormControlLabel
+                      key={id}
+                      control={
+                        <Checkbox
+                          disableRipple
+                          disableElevation
+                          sx={CalendarStyles().checkboxStyle}
+                          checked={id === selectedSortId}
+                          onChange={(event) => handleCheckboxChange(event, id)}
+                        />
+                      }
+                      label={name}
+                    />
+                  ))}
+                </FormGroup>
+              </MenuItem>
+            </Menu>
+            <Button
+              id="basic-button"
+              size="medium"
+              aria-controls=""
+              aria-haspopup="true"
+              aria-expanded=""
+              onClick={() => setOpenFilter(!openFilter)}
+              sx={CommonStyleConstants().filterButtonCalendar}
+            >
+              {locales[language].FILTER}
+              <img src={filterIcon} style={{ marginLeft: "8px" }} />
+            </Button>
+          </Box>
         </Box>
       </Box>
       <Box sx={CalendarStyles().calendarContainer}>
-        <DragAndDropCalendar
-          defaultDate={defaultDate}
-          defaultView={Views.DAY}
-          onEventDrop={moveEvent}
-          onEventResize={resizeEvent}
-          views={views}
-          events={myEvents}
-          localizer={localizer}
-          resourceIdAccessor="practitionerId"
-          resources={resourceMap}
-          resourceTitleAccessor={resourceTitleAccessor}
-          startAccessor="start"
-          endAccessor="end"
-          toolbar={false}
-          formats={formats}
-          scrollToTime={new Date()}
-          selectable
-          resizable
-          onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-          components={{
-            event: CustomEvent // Override the default Event component
-          }}
-          step={15}
-          eventPropGetter={eventStyleGetter}
-        />
+        {scrollToLeft > 0 && (
+          <Button
+            className="left"
+            onClick={handleScrollLeft}
+            disableRipple
+            disableElevation
+            sx={CalendarStyles().leftScrollButton}
+          >
+            <img src={leftScroll} />
+          </Button>
+        )}
+        {Math.ceil(scrollToLeft) < scrollWidth && (
+          <Button onClick={handleScrollRight} disableRipple disableElevation sx={CalendarStyles().rightScrollButton}>
+            <img src={rightScroll} />
+          </Button>
+        )}
+        <div className="universalCalendar">
+          <DragAndDropCalendar
+            defaultDate={defaultDate}
+            defaultView={Views.DAY}
+            onEventDrop={moveEvent}
+            onEventResize={resizeEvent}
+            views={views}
+            events={filterApplied ? filteredData : pactitionerEvents}
+            localizer={localizer}
+            resourceIdAccessor={"employeeId"}
+            resources={getSortedData()}
+            resourceTitleAccessor={resourceTitleAccessor}
+            startAccessor="start"
+            endAccessor="end"
+            toolbar={false}
+            formats={formats}
+            scrollToTime={new Date()}
+            min={new Date(0, 0, 0, 7, 0, 0)}
+            max={new Date(0, 0, 0, 22, 5, 0)}
+            selectable
+            resizable
+            onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+            components={{
+              event: CustomEvent // Override the default Event component
+            }}
+            step={30}
+            eventPropGetter={eventStyleGetter}
+          />
+        </div>
         <Popover
+          PaperProps={{
+            style: {
+              backgroundColor: "transparent",
+              boxShadow: "none",
+              borderRadius: 0
+            }
+          }}
           id={popOverId}
           open={open}
           anchorEl={isPopOver}
@@ -384,9 +882,51 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "right"
           }}
-          sx={CalendarStyles().popOverMainContainer}
+          transformOrigin={{
+            vertical: "center",
+            horizontal: "left"
+          }}
+          sx={CalendarStyles().appointmentPopoverBox}
         >
-          <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+          <AppointmentPopover
+            selectedEvent={selectedEvent}
+            onClose={handleClose}
+            isAppointmentUpdated={isAppointmentUpdated}
+            isAppointmentCheckedIn={isAppointmentCheckedIn}
+            currentUserId={loggedinUserId}
+            fetchEvents={fetchEventsList}
+          />
+        </Popover>
+        {/* For Showing ADD Event and Other */}
+        <Popover
+          open={showAddEvent}
+          id={idSlotPopover}
+          anchorEl={slotAnchorEl}
+          onClose={handleCloseShowAddEvent}
+          anchorOrigin={{
+            vertical: popOverPosition?.y,
+            horizontal: popOverPosition?.x
+          }}
+          sx={{
+            ".MuiPaper-root": { borderRadius: "4px", boxShadow: "none" }
+          }}
+        >
+          <ShowAddEventPopover
+            event={selectedEmptySlot}
+            onClose={handleCloseShowAddEvent}
+            handleCloseShowAddEvent={handleCloseShowAddEvent}
+            fetchEvents={fetchEventsList}
+            selectedLocation={selectedSPALocation?.locationId}
+            isAppointmentOpen={isAppointmentOpen}
+            setAppointmentOpen={setAppointmentOpen}
+            isOpenSuccessPopup={isOpenSuccessPopup}
+            setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+            selectedService={selectedService}
+            setSelectedService={setSelectedService}
+            successData={successData}
+            setSuccessData={setSuccessData}
+            setDate={setDefaultDate}
+          />
         </Popover>
       </Box>
     </>

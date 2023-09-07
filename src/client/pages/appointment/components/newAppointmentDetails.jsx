@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Box, CircularProgress, Tab, Tabs } from "@mui/material";
+import { Box, Tab, Tabs } from "@mui/material";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import TabContext from "@mui/lab/TabContext";
@@ -12,8 +12,10 @@ import AppointmentHistoryTable from "../table/appointmentHistory";
 import ServicePackagesTable from "../table/servicePackages";
 import { REDUX_KEYS } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
+import Backdrop from "@components/loader";
+import { first as _first } from "lodash";
 
-const NewAppointmentDetails = ({ customerId }) => {
+const NewAppointmentDetails = ({ externalId, isQuickBook }) => {
   const dispatch = useDispatch();
   const [activeTab, setActiveTab] = useState("1");
 
@@ -22,9 +24,12 @@ const NewAppointmentDetails = ({ customerId }) => {
   };
   const globalReducer = useSelector((state) => state.globalReducer);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+  const addNewClientLoading = useSelector((state) => state.addNewClientReducer?.addClientListing?.loading);
   const detailsDataLoading = useSelector((state) => state.clientDetails?.loading);
+  const appointmentHistoryLoading = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]?.loading);
   const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data.data;
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
+  const servicePackagesDataLoading = useSelector((state) => state.servicePackage?.loading);
   const { language } = globalReducer;
   const AppointmentHistoryTableCells = [
     locales[language].SERVICES,
@@ -40,21 +45,37 @@ const NewAppointmentDetails = ({ customerId }) => {
       isFirstRun.current = false;
       return;
     }
-    if (customerId) {
-      dispatch(getClientDetails(customerId));
-      dispatch(appointmentHistoryList(customerId));
-      dispatch(getServicePackageGroups(customerId));
+    if (externalId && !isQuickBook) {
+      dispatch(getClientDetails(externalId));
     }
-  }, [customerId]);
+    if (externalId) {
+      dispatch(appointmentHistoryList({ clientId: externalId, flag: true }));
+      dispatch(getServicePackageGroups(externalId));
+    }
+  }, [externalId, isQuickBook]);
 
+  const getLastPractitioners = (appointmentHistoryData) => {
+    const practitionerName = appointmentHistoryData?.length
+      ? appointmentHistoryData.map((item) => {
+          if (item.serviceDetails?.length) {
+            return _first(item.serviceDetails)?.firstName;
+          }
+        })
+      : "";
+    return practitionerName && _first(practitionerName).toString();
+  };
   return (
     <>
       <>
-        {detailsDataLoading ? (
-          <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
+        {detailsDataLoading || appointmentHistoryLoading || servicePackagesDataLoading || addNewClientLoading ? (
+          <Backdrop
+            open={detailsDataLoading || appointmentHistoryLoading || servicePackagesDataLoading || addNewClientLoading}
+          />
         ) : (
-          <>
-            <ClientDetails detailsData={detailsData} />
+          <Box sx={AppointmentStyles().newAppointmentDetailsWrapper}>
+            <ClientDetails
+              detailsData={{ ...detailsData, lastPractitioner: getLastPractitioners(appointmentHistoryData) }}
+            />
             <TabContext value={activeTab}>
               <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                 <Tabs value={activeTab} onChange={handleChange}>
@@ -62,18 +83,26 @@ const NewAppointmentDetails = ({ customerId }) => {
                   <Tab label={locales[language].SERVICE_PACKAGES} value="2" />
                 </Tabs>
               </Box>
-              <TabPanel value="1">
+              <TabPanel value="1" sx={{ padding: "0" }}>
                 {" "}
                 <AppointmentHistoryTable
                   cell={AppointmentHistoryTableCells}
                   appointmentHistoryData={appointmentHistoryData}
                 />
               </TabPanel>
-              <TabPanel value="2">
+              <TabPanel
+                value="2"
+                sx={{
+                  padding: "0",
+                  ".MuiTableContainer-root": {
+                    width: "100% !important"
+                  }
+                }}
+              >
                 <ServicePackagesTable servicePackagesData={servicePackagesData} />
               </TabPanel>
             </TabContext>
-          </>
+          </Box>
         )}
       </>
     </>

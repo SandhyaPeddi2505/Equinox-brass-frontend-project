@@ -2,7 +2,7 @@ import "../index.scss";
 
 import { Button, Container, Dialog, DialogContent, DialogContentText, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
+import { addPreference, editPreference } from "@redux/slices/client/preferences.slice";
 import { masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -45,21 +45,17 @@ const AddNewPreference = ({ open, handleClose, formEditMode, currentClientId, cl
           })
         );
       });
-
-    dispatch(getPrefFormData())
-      .unwrap()
-      .then((resp) => {
-        setGroupwisePractitioners(resp.data);
-      });
   }, []);
-
+  const [data, setData] = useState();
   useEffect(() => {
     if (formEditMode) {
       const locationObj = _find(allLocations, { id: clientPrefData?.locationID });
       setFormSelected({
         location: locationObj ? locationObj.name : "",
-        practitioners: clientPrefData.practitioners
+        practitioners: clientPrefData.practitioners,
+        locationID: clientPrefData?.locationID
       });
+      setData(clientPrefData?.locationID);
     }
   }, [allLocations, formEditMode]);
 
@@ -151,7 +147,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, currentClientId, cl
           formSelected={formSelected}
           setLoading={setLoading}
           formEditMode={formEditMode}
-          preferredLocationID={clientPrefData?.locationID}
+          preferredLocationID={data}
         />
       )
     },

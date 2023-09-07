@@ -1,52 +1,40 @@
-import React, { useEffect, useState } from "react";
-import {
-  Autocomplete,
-  Box,
-  Button,
-  Checkbox,
-  FormControl,
-  FormControlLabel,
-  FormGroup,
-  FormLabel,
-  InputAdornment,
-  Radio,
-  RadioGroup,
-  Tab,
-  Tabs,
-  TextField,
-  Typography,
-  Grid
-} from "@mui/material";
+import React, { useEffect, useState, useRef } from "react";
+import { Box, Typography, Grid, IconButton } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import Icons from "@assets/images/icons";
-import SearchIcon from "@mui/icons-material/Search";
-import SkinCareIcon from "@assets/images/svg/skinCareIcon.svg";
 import { locales } from "@translations";
-import { tabsClasses } from "@mui/material/Tabs";
 import { useDispatch, useSelector } from "react-redux";
 import PractitionerGroupTabs from "./practitionerTabs";
-import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
+import SearchInput from "@pages/appointment/components/searchInput";
+import { showSnackBar } from "@redux/slices/global";
+import { first as _first } from "lodash";
+import { getAnyGenderPractitioners } from "@utils/appointment";
 
 const SelectPractitioner = ({
-  defaultServiceGroup,
   selectedGroupId,
   setSelectedGroupId,
-  serviceSelection,
-  setServiceSelection,
+  handleClose,
   serviceSelectionGrouped,
   setServiceSelectionGrouped,
-  getValues,
   control,
-  errors,
-  register,
-  watch,
   setSelectedGender,
   selectedGender,
   practitionerDetails,
-  setPractitionerDetails
+  setPractitionerDetails,
+  anyPractitioner,
+  setAnyPractitioner,
+  selectedPractitionerId,
+  setSelectedPractitionerId,
+  currentStep,
+  isFormEditMode,
+  practitionerId,
+  locationId,
+  setSelectedSlots,
+  defaultService,
+  trainerId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -59,14 +47,36 @@ const SelectPractitioner = ({
   const [practitionerData, setPractitionerData] = useState([]);
   const [serviceId, setServiceId] = useState(null);
   const [selectedCriteria, setSelectedCriteria] = useState({});
+  const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (serviceId) {
-      dispatch(getPractitionerByServiceId(serviceId))
-        .unwrap()
-        .then((resp) => setPractitionerData(resp.data));
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
     }
-  }, [serviceId]);
+    if (serviceId && locationId) {
+      setIsLoading(true);
+      dispatch(getPractitionerByServiceId({ locationId, serviceId }))
+        .unwrap()
+        .then((resp) => {
+          setIsLoading(false);
+          if (resp) {
+            setPractitionerData(resp.data);
+          }
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    }
+  }, [serviceId, locationId]);
 
   useEffect(() => {
     if (practitionerData?.length !== 0) {
@@ -75,15 +85,34 @@ const SelectPractitioner = ({
     }
   }, [serviceId, practitionerData]);
 
-  const male = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
-  const female = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
-  const nonBinary = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
+  useEffect(() => {
+    if (practitioner.length) {
+      const male = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
+      const female = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
+      const nonBinary = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
+      female.length > 0 && female.unshift(anyFemalePractitioner);
+      male.length > 0 && male.unshift(anyMalePractitioner);
+      nonBinary.length > 0 && nonBinary.unshift(anyNonBinaryPractitioner);
+
+      setPractitionerValues({
+        male,
+        female,
+        nonBinary
+      });
+    } else {
+      setPractitionerValues({
+        male: [],
+        female: [],
+        nonBinary: []
+      });
+    }
+  }, [practitioner, currentStep]);
 
   useEffect(() => {
-    if (defaultServiceGroup) {
-      setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
+    if (serviceSelectionGrouped?.length) {
+      setSelectedGroupId(_first(serviceSelectionGrouped)?.serviceGroupId);
     }
-  }, [defaultServiceGroup]);
+  }, [serviceSelectionGrouped]);
 
   useEffect(() => {
     if (serviceGroupsData?.length) {
@@ -95,76 +124,61 @@ const SelectPractitioner = ({
     setServiceId(serviceId);
     setSelectedCriteria({ groupId, serviceId });
   };
+  useEffect(() => {
+    if (defaultService) {
+      getGroupData(defaultService.serviceGroupId, defaultService.id);
+    }
+  }, [defaultService]);
 
   // for default selection of tabs while naviagting
   useEffect(() => {
     if (serviceSelectionGrouped?.length) {
-      const serviceGrp = serviceSelectionGrouped[0];
+      const serviceGrp = _first(serviceSelectionGrouped);
       if (serviceGrp.serviceGroupId) {
-        if (serviceGrp.services?.length && serviceGrp.services[0]) {
+        if (serviceGrp.services?.length && _first(serviceGrp.services)) {
           setSelectedCriteria({
-            serviceId: serviceGrp.services[0].serviceId,
+            serviceId: _first(serviceGrp.services)?.id,
             groupId: serviceGrp.serviceGroupId
           });
-          setServiceId(serviceGrp.services[0].serviceId);
+          setServiceId(_first(serviceGrp.services)?.id);
         }
       }
     }
   }, []);
-
-  const anyFemalePractitioner = {
-    firstName: locales[language].ANY,
-    gender: "Female",
-    id: -1,
-    lastName: ""
-  };
-  const anyMalePractitioner = {
-    firstName: locales[language].ANY,
-    gender: "Male",
-    id: -2,
-    lastName: ""
-  };
-
-  const anyNonBinaryPractitioner = {
-    firstName: locales[language].ANY,
-    gender: "NA",
-    id: -3,
-    lastName: ""
-  };
-
-  female.length > 0 && female.unshift(anyFemalePractitioner);
-  male.length > 0 && male.unshift(anyMalePractitioner);
-  nonBinary.length > 0 && nonBinary.unshift(anyNonBinaryPractitioner);
+  const { anyFemalePractitioner, anyMalePractitioner, anyNonBinaryPractitioner } = getAnyGenderPractitioners(language);
 
   return (
-    <Box sx={{ marginLeft: "60px" }}>
-      <Typography sx={AppointmentStyles().dialogTitle}>
-        {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
-      </Typography>
-      <Typography sx={AppointmentStyles().dialogTitleDesc}>
-        {locales[language].PLEASE.concat(
-          " ",
-          locales[language].SELECT,
-          " ",
-          locales[language].PRACTITIONER,
-          " ",
-          locales[language].TO_CONTINUE
-        )}
-      </Typography>
-      <TextField
-        size="small"
-        fullWidth
+    <Box sx={AppointmentStyles().newAppointmentBox}>
+      <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+        <Box>
+          <Typography sx={AppointmentStyles().dialogTitle}>
+            {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER)}
+          </Typography>
+          <Typography sx={AppointmentStyles().dialogTitleDesc}>
+            {locales[language].PLEASE.concat(
+              " ",
+              locales[language].SELECT,
+              " ",
+              locales[language].PROVIDER,
+              " ",
+              locales[language].TO_CONTINUE
+            )}
+          </Typography>
+        </Box>
+        <IconButton
+          aria-label="close"
+          color="inherit"
+          onClick={handleClose}
+          sx={AppointmentStyles().appointmentIconButton}
+        >
+          <CloseIcon sx={AppointmentStyles().appointmentClose} />
+        </IconButton>
+      </Box>
+      <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
-        sx={{ justifyContent: "end", width: "75%" }}
-        label={locales[language].SEARCH}
+        label={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
         onChange={(e) => setSearchParam(e.target.value)}
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <SearchIcon />
-            </InputAdornment>
-          )
-        }}
+        style={{ width: "60%" }}
       />
       <Grid container spacing={2} sx={{ marginTop: "40px" }}>
         <>
@@ -174,9 +188,6 @@ const SelectPractitioner = ({
               serviceGroups={serviceGroups}
               selectedGroupId={selectedGroupId}
               control={control}
-              maleData={male}
-              femaleData={female}
-              nonBinaryData={nonBinary}
               setSelectedGender={setSelectedGender}
               selectedGender={selectedGender}
               serviceSelectionGrouped={serviceSelectionGrouped}
@@ -188,6 +199,16 @@ const SelectPractitioner = ({
               setPractitionerDetails={setPractitionerDetails}
               selectedCriteria={selectedCriteria}
               getGroupData={getGroupData}
+              anyPractitioner={anyPractitioner}
+              setAnyPractitioner={setAnyPractitioner}
+              selectedPractitionerId={selectedPractitionerId}
+              setSelectedPractitionerId={setSelectedPractitionerId}
+              isLoading={isLoading}
+              practitionerValues={practitionerValues}
+              isFormEditMode={isFormEditMode}
+              practitionerId={practitionerId}
+              setSelectedSlots={setSelectedSlots}
+              trainerId={trainerId}
             />
           </Grid>
         </>

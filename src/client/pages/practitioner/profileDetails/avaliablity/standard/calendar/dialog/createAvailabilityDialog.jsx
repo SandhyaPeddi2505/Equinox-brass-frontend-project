@@ -23,10 +23,12 @@ import filter from "lodash.filter";
 // Import components
 const DialogPopup = lazy(() => import("@components/dialog"));
 
-const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, selectedDay }) => {
+const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, selectedDay, timezone }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const [isLoading, setLoading] = useState(false);
   const [inputList, setInputList] = useState([{ startTime: "", endTime: "", endTimeGreater: false, helperText: "" }]);
   const daysCheckBoxes = [
@@ -148,7 +150,6 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
     let avalabilities = map(daysCheckBoxesData, (daysData) => {
       if (daysData.isChecked) {
         return {
-          activeFromDate: moment(daysData.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
           dayOfWeek: daysData.name,
           timeSlots
         };
@@ -164,7 +165,8 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
           id: employeeId,
           employeeId,
           locationId,
-          avalabilities
+          avalabilities,
+          createdBy
         }
       ]
     };
@@ -360,6 +362,11 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
                         label={locales[language].START_TIME}
                         variant="outlined"
                         sx={{ width: 180, marginRight: "12px" }}
+                        inputProps={{
+                          ...params.inputProps,
+                          readOnly: true,
+                          tabIndex: -1
+                        }}
                       />
                     )}
                   />
@@ -380,6 +387,11 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
                         label={locales[language].END_TIME}
                         variant="outlined"
                         sx={{ width: 180, marginRight: "12px" }}
+                        inputProps={{
+                          ...params.inputProps,
+                          readOnly: true,
+                          tabIndex: -1
+                        }}
                       />
                     )}
                   />

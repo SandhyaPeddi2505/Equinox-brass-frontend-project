@@ -1,10 +1,22 @@
 {
   "LIGHT": {
-    "breakpoints": { "values": { "xs": 0, "sm": 640, "md": 744, "lg": 1250, "xl": 1600 } },
-    "typography": { "fontFamily": "Poppins, sans-serif" },
+    "breakpoints": {
+      "values": {
+        "xs": 0,
+        "sm": 640,
+        "md": 744,
+        "lg": 1250,
+        "doublelg": 1366,
+        "tripplelg": 1440,
+        "xl": 1600,
+        "xxl": 1856,
+        "xxxl": 3072
+      }
+    },
     "translationSupport": false,
-    "logo": { "url": "https://www.mouritech.com/wp-content/uploads/2021/10/Logo-Edit-Final-Oct-12.png" },
-
+    "logo": {
+      "url": "https://www.mouritech.com/wp-content/uploads/2021/10/Logo-Edit-Final-Oct-12.png"
+    },
     "palette": {
       "mode": "light",
       "primary": {
@@ -42,7 +54,8 @@
       "success": {
         "main": "#27a360",
         "contrastText": "#fff",
-        "vividCyan": "#16D5A5"
+        "vividCyan": "#16D5A5",
+        "accentGreen": "#56D8B7"
       },
       "warning": {
         "main": "#f2994a",
@@ -74,14 +87,24 @@
         "contrastText": "#FFF",
         "titleColor": "#131517"
       },
-      "isLocationDefault": true
+      "isLocationDefault": false
     }
   },
   "EQUINOX": {
-    "breakpoints": { "values": { "xs": 0, "sm": 420, "md": 821, "lg": 1024, "xl": 1440 } },
-    "typography": { "fontFamily": "Poppins, sans-serif" },
+    "breakpoints": {
+      "values": {
+        "xs": 0,
+        "sm": 420,
+        "md": 821,
+        "lg": 1024,
+        "xl": 1440
+      }
+    },
+    
     "translationSupport": true,
-    "logo": { "url": "https://assets.cdn-equinox.com/images/equinox-white.svg" },
+    "logo": {
+      "url": "https://assets.cdn-equinox.com/images/equinox-white.svg"
+    },
     "palette": {
       "mode": "dark",
       "primary": {

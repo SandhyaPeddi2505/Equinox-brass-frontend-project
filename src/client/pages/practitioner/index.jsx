@@ -6,21 +6,24 @@ import { useDispatch, useSelector } from "react-redux";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
 import { getAllTechnicians } from "@redux/slices/technicianSlice";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { locales } from "@translations";
 import { practitioner } from "@config/app-config";
 import { useNavigate } from "react-router-dom";
 import Backdrop from "@components/loader";
 import { emitter } from "@utils/emitter";
+import "./index.scss";
 
 const Table = lazy(() => import("@pages/practitioner/table"));
 
-const index = () => {
+const Practitioners = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [technicianList, setTechnicianList] = useState([]);
   const [filteredList, setFilteredList] = useState(technicianList);
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   const dispatch = useDispatch();
   useEffect(() => {
     setIsLoading(true);
@@ -29,7 +32,7 @@ const index = () => {
       isVisible: false
     };
     emitter.setHeaderButtonAttr(btnAttr);
-    dispatch(getAllTechnicians())
+    dispatch(getAllTechnicians(selectedSpaLocation?.locationId))
       .unwrap()
       .then((response) => {
         setTechnicianList(response.data);
@@ -64,7 +67,7 @@ const index = () => {
       <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
-          sx={{ mb: 2, mt: 4, width: "299px" }}
+          sx={{ mb: 2, width: "299px" }}
           label="Search Practitioner Name"
           onChange={searchValue}
           InputProps={{
@@ -83,4 +86,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default Practitioners;

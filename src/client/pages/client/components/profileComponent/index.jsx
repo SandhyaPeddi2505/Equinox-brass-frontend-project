@@ -25,7 +25,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { useParams } from "react-router-dom";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
-const MembershipData = lazy(() => import("./membershipData"));
+const EngagementInfo = lazy(() => import("./engagementInfo"));
 const CardOnFile = lazy(() => import("./cardonFile"));
 const CountryAndState = lazy(() => import("./countryAndState"));
 const createdBy = getCachedUser().username;
@@ -36,7 +36,7 @@ export default function profile() {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-  const detailsData = useSelector((state) => state.clientDetails.data);
+  const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const [enableEdit, setEnableEdit] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [editProfileImage, setEditProfile] = useState(false);
@@ -44,9 +44,9 @@ export default function profile() {
   const [updatedProfileImage, setProfileImage] = useState(null);
   const [locations, setLocations] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const personalDetails = detailsData.data || {};
-  const membershipData = detailsData.membershipData || {};
-  const cardOnFileData = detailsData.cardOnFile || [];
+  const personalDetails = detailsData || {};
+  const engagementData = detailsData?.engagement || {};
+  const cardOnFileData = detailsData?.cardOnFile || [];
   const [dataZip, setData] = useState("");
 
   useEffect(() => {
@@ -91,7 +91,7 @@ export default function profile() {
       moment(personalDetails.birthDate).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
     addressLine1: personalDetails.addressLine1 || "",
-    city: personalDetails.cityId,
+    city: personalDetails.city,
     state: personalDetails.stateId,
     country: personalDetails.countryId,
     zipCode: personalDetails.zip
@@ -137,13 +137,13 @@ export default function profile() {
       membershipData: null,
       cardOnFile: [],
       addressLine1: data?.addressLine1 || "",
-      cityId: data?.city,
+      city: data?.city,
       stateId: data?.state,
       countryId: data?.country,
       zip: dataZip
     };
     payload.personalDetails = data;
-    payload.membershipData = detailsData.membershipData;
+    payload.engagement = detailsData.engagement;
     payload.cardOnFile = detailsData.cardOnFile;
     payload.id = detailsData.id;
     dispatch(updateClientDetails(updatePayload))
@@ -189,9 +189,9 @@ export default function profile() {
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
           <Divider></Divider>
-          <MembershipData membershipData={membershipData} />
+          <EngagementInfo engagementData={engagementData} />
           <Divider></Divider>
-          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} detailsData={detailsData} />
         </>
       ) : (
         <form onSubmit={handleSubmit(onSubmit, onError)}>
@@ -283,10 +283,11 @@ export default function profile() {
                     label={locales[language].DEFAULT_LOCATION}
                     value={String(field?.value)}
                     helperText={errors.defaultLocation ? errors.defaultLocation.message : null}
+                    SelectProps={ClientStyles().dropdownBackground}
                   >
                     {locations &&
                       locations.map((option) => (
-                        <MenuItem key={option.id} value={option.name} sx={{ minWidth: "100%" }}>
+                        <MenuItem key={option.id} value={option.name} sx={CommonStyleConstants().selectListItem}>
                           {option.name}
                         </MenuItem>
                       ))}
@@ -417,10 +418,11 @@ export default function profile() {
                     label={locales[language].GENDER}
                     value={String(field?.value?.toLowerCase())}
                     helperText={errors.gender ? errors.gender.message : null}
+                    SelectProps={ClientStyles().dropdownBackground}
                   >
                     {genders &&
                       genders.map((option) => (
-                        <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                        <MenuItem key={option.key} value={option.value} sx={CommonStyleConstants().selectListItem}>
                           {option.label}
                         </MenuItem>
                       ))}
@@ -466,9 +468,9 @@ export default function profile() {
             </Grid>
           </Grid>
           <Divider></Divider>
-          <MembershipData membershipData={membershipData} />
+          <EngagementInfo engagementData={engagementData} />
           <Divider></Divider>
-          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} detailsData={detailsData}/>
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
               disabled={isLoading}

@@ -9,9 +9,7 @@ import {
   ListItem,
   ListItemAvatar,
   ListItemButton,
-  ListItemText,
   Paper,
-  Switch,
   Tab,
   Tabs,
   TextField,
@@ -31,10 +29,14 @@ import PropTypes from "prop-types";
 import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 import { emitter } from "@utils/emitter";
-import { getTechnicianDetails } from "@redux/slices/technicianSlice";
+import { getTechnicianDetails, getServicesByLocationId } from "@redux/slices/technicianSlice";
+import { getServicesData } from "@redux/slices/services.slice";
+import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { practitioner } from "@config/app-config";
 
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
@@ -84,6 +86,7 @@ const PractitionerEdit = () => {
 
   const [tab, setTab] = React.useState(0);
   const [selectedLocation, setSelectedLocation] = useState(null);
+  const [selectedLocationTZ, setSelectedLocationTZ] = useState(null);
   const [employeeDetails, setEmployeeDetails] = useState(false);
   const dispatch = useDispatch();
   const [technicianDetails, setTechnicianDetails] = useState({});
@@ -93,6 +96,8 @@ const PractitionerEdit = () => {
   const [customUpdateView, setCustomUpdateView] = useState({ viewState: false, data: {} });
   const { employeeId } = useParams();
   const [isLoading, setIsLoading] = useState(false);
+  const [data, setData] = useState([]);
+  const [searchInputValue, setSearchInputValue] = useState("");
 
   const getTechniciansData = (loading) => {
     if (!loading) setIsLoading(true);
@@ -101,7 +106,26 @@ const PractitionerEdit = () => {
       .then((response) => {
         setTechnicianDetails(response.data);
         setSelectedLocation(response?.data?.locations[0]?.id);
+        setSelectedLocationTZ(response?.data?.locations[0]?.timezone);
+        dispatch(getServicesByLocationId(response?.data?.locations[0]?.id))
+          .unwrap()
+          .then((resp) => {
+            setData(resp);
+            if (!loading) setIsLoading(false);
+          })
+          .catch(() => {
+            if (!loading) setIsLoading(false);
+          });
+      })
+      .catch(() => {
         if (!loading) setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
       });
   };
   useEffect(() => {
@@ -118,6 +142,7 @@ const PractitionerEdit = () => {
           setCustomCreateView={setCustomCreateView}
           locationId={selectedLocation}
           employeeId={employeeId}
+          timezone={selectedLocationTZ}
         />
       );
     } else if (customUpdateView.viewState) {
@@ -127,16 +152,22 @@ const PractitionerEdit = () => {
           customUpdateView={customUpdateView}
           locationId={selectedLocation}
           employeeId={employeeId}
+          timezone={selectedLocationTZ}
         />
       );
     } else {
       return (
         <>
-          <Box display="flex" sx={{ justifyContent: "end" }}>
+          <Box display="flex" sx={{ justifyContent: "space-between" }}>
+            <Typography sx={{ color: "#737485", fontSize: "12px", fontWeight: "500", marginTop: "12px" }}>
+              {" "}
+              Add a customer availability to override on standard avaliability{" "}
+            </Typography>
             <Button
               sx={{
-                textTransform: "capitalize",
-                padding: "8px 28px",
+                textTransform: "capitalize !important",
+                padding: { lg: "8px 28px", md: "1px 0px" },
+                minWidth: { lg: "64px", md: "88px" },
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
                 "&:hover": {
@@ -153,35 +184,65 @@ const PractitionerEdit = () => {
             setCustomUpdateView={setCustomUpdateView}
             locationId={selectedLocation}
             employeeId={employeeId}
+            timezone={selectedLocationTZ}
           />
         </>
       );
     }
   }
 
-  const getLocation = (e) => {
+  const getLocation = (e, timeZone) => {
     if (employeeDetails === true) {
       setEmployeeDetails(!employeeDetails);
     }
     setSelectedLocation(e.target.id);
+    setSelectedLocationTZ(timeZone);
+    setIsLoading(true);
+    dispatch(getServicesByLocationId(e.target.id))
+      .unwrap()
+      .then((resp) => {
+        setData(resp);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   };
   const openEmployeeDetails = () => {
     setEmployeeDetails(!employeeDetails);
   };
   const searchValue = (event) => {
+    const searchVal = event.target.value;
+    setSearchInputValue(event.target.value);
+    if (searchVal === "") {
+      setFilteredList(technicianDetails?.locations);
+      return;
+    }
+    const filterBySearch = technicianDetails?.locations?.filter((item) => {
+      if (item?.name.toLowerCase().includes(searchVal.toLowerCase())) {
+        return item;
+      }
+    });
+    setFilteredList(filterBySearch);
     searchLocation(event, technicianDetails, setSearchedValue, setFilteredList);
   };
+
   const locationsList = () => {
     if (filteredList?.length > 0) {
       return filteredList;
-    } else if (searchedValue !== "" && filteredList?.length < 1) {
+    } else if (searchInputValue !== "" && filteredList?.length < 1) {
       return [];
-    } else return technicianDetails?.locations || [];
+    } else return technicianDetails?.locations;
   };
   const locations = locationsList() || [];
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
+  const navigate = useNavigate();
   return !isLoading ? (
     <>
+      <Button onClick={() => navigate(practitioner.list)} disableRipple sx={styleData.backButton}>
+        <img src={leftBackArrow} style={{ marginRight: "8px" }} />
+        Back
+      </Button>
       <Grid container spacing={4}>
         <Grid item lg={4} md={4}>
           <Box
@@ -197,7 +258,7 @@ const PractitionerEdit = () => {
               }}
             >
               <List sx={{ pt: "0px" }}>
-                <ListItem sx={{ paddingLeft: "0px" }}>
+                <ListItem sx={{ paddingLeft: "0px", paddingRight: { lg: "16px", md: "0" } }}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
                       <Avatar sx={styleData.avatarStyle}></Avatar>
@@ -214,7 +275,7 @@ const PractitionerEdit = () => {
 
                     <Box sx={{ display: "flex" }}>
                       <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
-                      <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeId}`}</Typography>
+                      <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeExternalId}`}</Typography>
                     </Box>
                   </Box>
                 </ListItem>
@@ -232,13 +293,14 @@ const PractitionerEdit = () => {
 
               <Box sx={styleData.textfieldBox}>
                 <TextField
+                  size="small"
                   label={locales[language].SEARCH_LOCATIONS}
                   onChange={searchValue}
                   fullWidth
                   InputProps={{
                     endAdornment: (
                       <InputAdornment position="end" sx={{ size: "2px" }}>
-                        <AttachMoneyIcon />
+                        <AttachMoneyIcon sx={{ fontSize: "16px" }} />
                       </InputAdornment>
                     )
                   }}
@@ -270,12 +332,13 @@ const PractitionerEdit = () => {
                     }
                   >
                     <ListItemButton
-                      onClick={getLocation}
+                      onClick={(e) => getLocation(e, loc.timezone)}
                       disablePadding
                       disableRipple
                       disableFocusRipple
                       id={loc.id}
                       sx={{
+                        color: "#737485",
                         paddingLeft: "11px",
                         "&:hover": {
                           cursor: "pointer",
@@ -335,15 +398,15 @@ const PractitionerEdit = () => {
                       getTechniciansData={getTechniciansData}
                       isLoading={isLoading}
                       setIsLoading={setIsLoading}
+                      data={data}
                     />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
                     <StandardAvaliablity
                       sx={{ padding: "0" }}
+                      timezone={selectedLocationTZ}
                       locationId={selectedLocation}
                       employeeId={employeeId}
-                      isLoading={isLoading}
-                      setIsLoading={setIsLoading}
                     />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>

@@ -1,42 +1,40 @@
 // import packages
-import React, { useState, useSyncExternalStore } from "react";
-import { useDispatch } from "react-redux";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { rootPath } from "@routes/routePaths";
 import {
-  MenuItem,
-  Menu,
-  Button,
-  Typography,
-  IconButton,
-  Toolbar,
-  Box,
   AppBar,
   Autocomplete,
+  Box,
+  Button,
+  IconButton,
+  Menu,
+  MenuItem,
   TextField,
-  CircularProgress
+  Select,
+  Toolbar,
+  Typography
 } from "@mui/material";
-import { MenuRounded } from "@mui/icons-material";
-import { useTheme } from "@mui/material/styles";
-import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
-import LocationPin from "@assets/images/svg/location-pin.svg";
-import TranslateIcon from "@mui/icons-material/Translate";
-
-import { emitter } from "@utils/emitter";
-
-// import msal hook action
-import { triggerLogout } from "@config/msal-auth";
-
-// import redux actions
-import { darkModeAction, languageAction } from "@redux/slices/global";
-import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
-import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
-import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
-
-import { getGroupIconURL } from "@utils/appointment";
+import { darkModeAction, languageAction, showSnackBar } from "@redux/slices/global";
+import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 import CommonStyleConstants from "../../CommonStyleConstants";
 import HeaderStyleConstants from "./headerStyleConstant";
-
+import LocationPin from "@assets/images/svg/location-pin.svg";
+import TranslateIcon from "@mui/icons-material/Translate";
+import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
+import { emitter } from "@utils/emitter";
+import { getGroupIconURL } from "@utils/appointment";
+import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
+import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
+import { triggerLogout, getCachedUser } from "@config/msal-auth";
+import { useDispatch, useSelector } from "react-redux";
+import { useTheme } from "@mui/material/styles";
+import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
+import { getUserData } from "@redux/slices/navigationMenuSlice";
+import { isEmpty, first as _first } from "lodash";
+import { locales } from "@translations";
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const theme = useTheme();
   const dispatch = useDispatch();
   const { name } = user;
@@ -44,6 +42,82 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const [anchorElUser, setAnchorElUser] = useState(null);
   const [languageMenu, setLanguageMenu] = useState(null);
   const [time, setTime] = useState(false);
+  const [globalLocation, setGlobalLocation] = useState();
+  const [userLocationRoles, setUserLocationRoles] = useState([]);
+  const [username, setUsername] = useState("");
+  const [headerDisplayName, setHeaderDisplayName] = useState("");
+  let selectedSpaLocaion;
+  const getUserName = async () => {
+    const username = await getCachedUser()?.username?.toLowerCase();
+    setUsername(username);
+    return username;
+  };
+  useEffect(() => {
+    if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+      selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
+    } else {
+      getUserName().then((res) => {
+        dispatch(getUserRoles(res))
+          .unwrap()
+          .then((resp) => {
+            setUserLocationRoles(resp?.locationRoles);
+            localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+            setSPALocation(resp?.locationRoles);
+          })
+          .catch((err) => {
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          });
+      });
+    }
+    dispatch(getUserData())
+      .unwrap()
+      .then((payload) => {
+        setHeaderDisplayName(payload?.displayName || payload?.givenName || "");
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  }, []);
+
+  let userLocations = [];
+  const setSPALocation = async () => {
+    if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+      userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+      selectedSpaLocaion = await userLocations?.filter((data) => {
+        return data.isDefault;
+      });
+    } else {
+      selectedSpaLocaion = await userLocationRoles?.filter((data) => {
+        return data.isDefault;
+      });
+    }
+    if (selectedSpaLocaion?.length > 0) {
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(Object.assign({}, ...selectedSpaLocaion)));
+    } else {
+      selectedSpaLocaion = _first(userLocations);
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(selectedSpaLocaion));
+    }
+  };
+
+  if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+    userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
+  }
+
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
+  }
 
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
@@ -98,6 +172,22 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   if (IsHidden) {
     return null;
   }
+
+  const handleLocation = (e) => {
+    setGlobalLocation(e);
+    if (userLocations) {
+      const result = userLocations && userLocations?.find((item) => item.locationId === e);
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(result));
+      window.location.reload();
+    }
+  };
+const renderSortedLocations=(userLocations)=>{
+
+  const sortedLocations = [...userLocations]?.sort((a, b) =>
+  a?.locationName?.localeCompare(b?.locationName)
+);
+  return  sortedLocations;
+}
   return (
     <AppBar
       position="relative"
@@ -135,9 +225,10 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               color: (theme) => theme.palette.header.contrastText
             }}
           >
-            {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
+            {headerBtnAttr?.pageHeader
+              ? headerBtnAttr?.pageHeader
+              : locales[language].WELCOME_BACK + ", " + headerDisplayName}
             <br></br>
-
             <Box sx={{ mt: 1 }}>
               <img
                 src={LocationPin}
@@ -148,19 +239,28 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   verticalAlign: "middle"
                 }}
               />
-              <Typography
-                sx={{
-                  color: (theme) => theme.palette.secondary.main,
-                  fontWeight: "400",
-                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
-                }}
-                component={"span"}
-              >
-                Dallas Market Place
-              </Typography>
-              <IconButton edge="start" sx={{ marginLeft: { sm: "3px", md: "3px", lg: "4px" }, p: 0, color: "#ACACAC" }}>
-                <KeyboardArrowDownOutlinedIcon />
-              </IconButton>
+              {selectedSpaLocaion && (
+                <Select
+                  variant="standard"
+                  disableUnderline
+                  labelId="demo-select-small-label"
+                  id="demo-select-small"
+                  value={selectedSpaLocaion?.locationId}
+                  onChange={(e) => handleLocation(e.target.value)}
+                  size="small"
+                  defaultValue={selectedSpaLocaion?.locationId}
+                  sx={{ m: 1 }}
+                >
+                   {userLocations &&
+                    renderSortedLocations(userLocations)?.map((item, key) => {
+                      return (
+                        <MenuItem key={key} value={item.locationId}>
+                          {item.locationName}
+                        </MenuItem>
+                      );
+                    })}
+                </Select>
+              )}
             </Box>
           </Typography>
         </Box>
@@ -174,7 +274,9 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               color: (theme) => theme.palette.header.contrastText
             }}
           >
-            {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
+            {headerBtnAttr?.pageHeader
+              ? headerBtnAttr?.pageHeader
+              : locales[language].WELCOME_BACK + ", " + headerDisplayName}
             <br></br>
 
             <Box sx={{ mt: 1 }}>
@@ -187,20 +289,28 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   verticalAlign: "middle"
                 }}
               />
-              <Typography
-                variant="body2"
-                sx={{
-                  color: (theme) => theme.palette.secondary.main,
-                  fontWeight: "400",
-                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
-                }}
-                component={"span"}
-              >
-                Dallas Market Place
-              </Typography>
-              <IconButton edge="start" sx={{ marginLeft: { sm: "3px", md: "3px", lg: "4px" }, p: 0, color: "#ACACAC" }}>
-                <KeyboardArrowDownOutlinedIcon />
-              </IconButton>
+              {selectedSpaLocaion && (
+                <Select
+                  variant="standard"
+                  disableUnderline
+                  labelId="demo-select-small-label"
+                  id="demo-select-small"
+                  value={selectedSpaLocaion?.locationId}
+                  onChange={(e) => handleLocation(e.target.value)}
+                  size="small"
+                  defaultValue={selectedSpaLocaion?.locationId}
+                  sx={{ m: 1 }}
+                >
+                  {userLocations &&
+                    renderSortedLocations(userLocations)?.map((item, key) => {
+                      return (
+                        <MenuItem key={key} value={item?.locationId}>
+                         {item?.locationName}
+                        </MenuItem>
+                      );
+                    })}
+                </Select>
+              )}
             </Box>
           </Typography>
         </Box>
@@ -280,6 +390,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             )}
             {headerBtnAttr?.showMenu && (
               <Menu
+                sx={{ backgroundColor: "rgba(0,0,0,0.3)" }}
                 id="basic-menu"
                 anchorEl={headerBtnAttr.anchorEl}
                 open={headerBtnAttr.open}
@@ -287,25 +398,32 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 MenuListProps={{
                   "aria-labelledby": "basic-button"
                 }}
+                PaperProps={CommonStyleConstants().dropdownBackground}
               >
-                {headerBtnAttr.isLoading ? (
-                  <CircularProgress color="inherit" size={20} sx={CommonStyleConstants().headerButtonLoading} />
-                ) : (
-                  headerBtnAttr.options?.map((option) => {
-                    const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
-                    return (
-                      <MenuItem
-                        key={option.id}
-                        onClick={() => {
-                          headerBtnAttr.menuItemClick(option);
-                        }}
-                      >
-                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} />{" "}
-                        {option.label}
-                      </MenuItem>
-                    );
-                  })
-                )}
+                {headerBtnAttr?.options?.length
+                  ? headerBtnAttr.options.map((option) => {
+                      const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
+                      return (
+                        <MenuItem
+                          disableRipple
+                          key={option.id}
+                          onClick={() => {
+                            headerBtnAttr.menuItemClick(option);
+                          }}
+                          sx={CommonStyleConstants().headerMenuItem}
+                        >
+                          <img
+                            src={IconURL}
+                            alt="servicegroup"
+                            style={{ marginRight: "10px" }}
+                            width={20}
+                            height={20}
+                          />{" "}
+                          {option.label}
+                        </MenuItem>
+                      );
+                    })
+                  : ""}
               </Menu>
             )}
           </Box>

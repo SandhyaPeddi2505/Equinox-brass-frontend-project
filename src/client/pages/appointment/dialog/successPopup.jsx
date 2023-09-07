@@ -1,18 +1,49 @@
 import React from "react";
-import { Box, Button, Dialog, DialogContent, DialogTitle, Typography } from "@mui/material";
+import { Box, Button, Dialog, DialogContent, DialogTitle, Divider, Grid, Typography } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
-import { useTheme } from "@mui/material/styles";
 import moment from "moment";
-import { TIME_FORMAT, DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG } from "@config/app-config";
+import { useNavigate } from "react-router-dom";
+import { first as _first, get as _get, isEmpty } from "lodash";
+import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
+import { getFullServiceName, renderSlot } from "@utils/appointment";
 
-const SuccessPopUp = ({ open, onClose, data }) => {
+const SuccessPopUp = ({
+  open,
+  onClose,
+  successData,
+  isRescheduling,
+  fetchCalendarEvents,
+  addEventWithTooltip
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const theme = useTheme();
+  const navigate = useNavigate();
+  //to handle navigation
+  const handleClose = () => {
+    onClose();
+    const selectedDate = moment(_first(successData.services)?.appointmentDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    if (isRescheduling && !isEmpty(successData)) {
+      if (selectedDate) {
+        navigate(APPOINTMENT_PATH, { state: { selectedDate } });
+      }
+    } else if (addEventWithTooltip) {
+      fetchCalendarEvents(selectedDate);
+    }
+  };
+  const joinEventTypesWithAddons = (service) => {
+    let serviceName = getFullServiceName(service);
+    if (service?.addOns?.length) {
+      service.addOns.forEach((eachAddon) => {
+        serviceName = serviceName + ` + ${locales[language].ADD_ON} ${eachAddon.name}`;
+      });
+    }
+    return serviceName;
+  };
   return (
     <>
       <Dialog
@@ -40,19 +71,41 @@ const SuccessPopUp = ({ open, onClose, data }) => {
               </Box>
 
               <Box sx={AppointmentStyles().appointmentDataBox}>
-                <Typography sx={AppointmentStyles().appointmentClientName}>
-                  {data.clientFirstName} {data.clientLastName}
-                </Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                  {moment(data.startTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-                  {moment(data.startTime).format(TIME_FORMAT.TIME)} - {moment(data.endTime).format(TIME_FORMAT.TIME)}
-                </Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>{data.eventTypeName}</Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                  {locales[language].PRACTITIONERS} : {data.practitionerFirstName} {data.practitionerLastName}
-                </Typography>
+                {!isEmpty(successData) ? (
+                  <Typography sx={AppointmentStyles().appointmentClientName}>
+                    {_get(successData, "customerDetails.firstName")} {_get(successData, "customerDetails.lastName")}
+                  </Typography>
+                ) : (
+                  ""
+                )}
+                <Grid container sx={{ justifyContent: "center" }}>
+                  {!isEmpty(successData) && successData?.services?.length
+                    ? successData.services.map((eachResponse, index) => {
+                        return (
+                          <Grid item lg={12} md={12} key={eachResponse.id} sx={{ padding: "0 20px" }}>
+                            <>
+                              <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
+                                {moment(eachResponse.appointmentDate).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
+                                {renderSlot(eachResponse.startTime)} - {renderSlot(eachResponse.endTime)}
+                              </Typography>
+                              <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
+                                {joinEventTypesWithAddons(eachResponse)}{" "}
+                                {eachResponse.isReccuring ? `(${locales[language].RECURRING_EVENT})` : ""}
+                              </Typography>
+                              <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
+                                {locales[language].PRACTITIONERS} : {eachResponse.practitionerName}{" "}
+                              </Typography>
+                              {index + 1 < successData.services.length && (
+                                <Divider variant="middle" light={false} sx={{ marginBottom: "20px" }} />
+                              )}
+                            </>
+                          </Grid>
+                        );
+                      })
+                    : ""}
+                </Grid>
               </Box>
-              <Button autoFocus onClick={onClose} sx={AppointmentStyles().appointmentDoneBtn}>
+              <Button onClick={handleClose} sx={AppointmentStyles().appointmentDoneBtn}>
                 {locales[language].DONE}
               </Button>
             </Box>

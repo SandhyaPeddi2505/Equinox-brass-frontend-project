@@ -13,7 +13,17 @@ import React, { useEffect, useState } from "react";
 import { showSnackBar } from "@redux/slices/global";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 
-const UserHeaderInfo = ({ setValidEmail, setValidPhone, setPhoneNo, setEmailAdd, setActiveSwitch, setUserChange, data, newUser = false, onClose }) => {
+const UserHeaderInfo = ({
+  setValidEmail,
+  setValidPhone,
+  setPhoneNo,
+  setEmailAdd,
+  setActiveSwitch,
+  setUserChange,
+  data,
+  newUser = false,
+  onClose
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [isActive, setActive] = useState(true);
   const [isEmailEdit, setIsEmailEdit] = useState(false);
@@ -28,9 +38,9 @@ const UserHeaderInfo = ({ setValidEmail, setValidPhone, setPhoneNo, setEmailAdd,
   const formValues = {
     phoneNo: data?.phoneNumber,
     email: data?.email,
-    Active:!data?.accessLocked
+    Active: !data?.accessLocked
   };
-    const {
+  const {
     handleSubmit,
     control,
     reset,
@@ -43,47 +53,45 @@ const UserHeaderInfo = ({ setValidEmail, setValidPhone, setPhoneNo, setEmailAdd,
   const handlePhoneNumberChange = (e) => {
     const value = e.target.value;
     setPhoneNumber(value);
-    setIsPhoneRequired(value.trim() === '');
+    setIsPhoneRequired(value.trim() === "");
     const check = new RegExp(REGEX.PHONE_NUMBER).test(value);
     setIsValidPhone(check);
-    setValidPhone(true)
+    setValidPhone(true);
     if (check) {
-      setPhoneNo(e.target.value)
-      setValidPhone(false)
+      setPhoneNo(e.target.value);
+      setValidPhone(false);
     }
   };
   const handleEmailChange = (e) => {
     const value = e.target.value;
     setemail(value);
-    setIsEmailRequired(value.trim() === '');
-    const newcheck = new RegExp(REGEX.EMAILVALID)
+    setIsEmailRequired(value.trim() === "");
+    const newcheck = new RegExp(REGEX.EMAILVALID);
     const check = newcheck.test(value);
-    setValidEmail(true)
+    setValidEmail(true);
     setIsValidEmail(check);
     if (check) {
-      setEmailAdd(e.target.value)
-      setValidEmail(false)
+      setEmailAdd(e.target.value);
+      setValidEmail(false);
     }
   };
 
-  useEffect(() => {
-  }, [isValidPhone]);
+  useEffect(() => {}, [isValidPhone]);
 
- 
   const handleSwitchActiveState = (e) => {
     setActive(e);
-    setActiveSwitch(e)
-    setUserChange(true)
-  }
+    setActiveSwitch(e);
+    setUserChange(true);
+  };
 
   const onEditPhoneIconClick = () => {
     setIsPhoneEdit(true);
-    setUserChange(true)
-  }
+    setUserChange(true);
+  };
   const onEditEmailIconClick = () => {
     setIsEmailEdit(true);
-    setUserChange(true)
-  }
+    setUserChange(true);
+  };
 
   return (
     <DialogTitle id="responsive-dialog-title" sx={UserStyles().userDetailsHeader}>
@@ -91,35 +99,54 @@ const UserHeaderInfo = ({ setValidEmail, setValidPhone, setPhoneNo, setEmailAdd,
         <img src={dialogUserImg} alt="logo-icon" style={UserStyles().profileImageStyle} />
         <Typography sx={UserStyles().userHeaderBoxInfo}>
           {`${data?.firstName || ""} ${data?.lastName || ""}`}
-          <form >
+          <form>
             <Box sx={UserStyles().userHeaderBoxSubInfo}>
-              <Paper elevation={0} >
+              <Paper
+                elevation={0}
+                sx={{
+                  backgroundColor: (theme) => theme.palette.primary.contrastText,
+                  color: "#8C71DF",
+                  fontSize: "14px",
+                  fontWeight: "600",
+                  marginRight: "16px"
+                }}
+              >
                 <Controller
-
                   name={locales[language].ACTIVE}
                   control={control}
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <>
-                      {locales[language].ACTIVE}
                       <Switch
+                        color="primary"
+                        sx={{
+                          width: 50,
+                          marginRight: "12px",
+                          ".Mui-checked": {
+                            ".MuiSwitch-thumb": {
+                              color: "#8C71DF"
+                            },
+                            ".MuiSwitch-track": {
+                              backgroundColor: "rgba(132, 133, 143, 0.8)"
+                            }
+                          }
+                        }}
                         label={locales[language].ACTIVE}
                         defaultChecked={!data?.accessLocked}
                         onChange={(event) => {
                           onChange(event);
-                          handleSwitchActiveState(value)
-
+                          handleSwitchActiveState(value);
                         }}
                       />
+                      {locales[language].ACTIVE}
                     </>
                   )}
                 />
               </Paper>
               <Typography sx={UserStyles().userHeaderContent}>
-                Employee ID <span style={UserStyles().userHeaderDataLabel}>{`${data?.userId}`}</span>
+                Employee ID <span style={UserStyles().userHeaderDataLabel}>{`${data?.externalId}`}</span>
               </Typography>
               <Typography sx={UserStyles().userHeaderContent}>
-
-                {isPhoneEdit ?
+                {isPhoneEdit ? (
                   <>
                     <TextField
                       label={locales[language].PHONE}
@@ -130,24 +157,26 @@ const UserHeaderInfo = ({ setValidEmail, setValidPhone, setPhoneNo, setEmailAdd,
                       onChange={handlePhoneNumberChange}
                     />
                     {isPhoneRequired && <Box>Phone number is required</Box>}
-                    {!isValidPhone && !isPhoneRequired && (
-                      <Box>Invalid phone number</Box>
-                    )}
+                    {!isValidPhone && !isPhoneRequired && <Box>Invalid phone number</Box>}
                   </>
-                  :
-                  <> Phone
-                    <span style={UserStyles().userHeaderDataLabel}>{` ${data?.phoneNumber || errorMessage.notAvailable
-                      }`}</span>
-                    <img src={UsersEditIcon} fontSize="inherit" style={{ marginLeft: "7px" }} onClick={onEditPhoneIconClick} />
+                ) : (
+                  <>
+                    {" "}
+                    Phone
+                    <span style={UserStyles().userHeaderDataLabel}>{` ${
+                      data?.phoneNumber || errorMessage.notAvailable
+                    }`}</span>
+                    <img
+                      src={UsersEditIcon}
+                      fontSize="inherit"
+                      style={{ marginLeft: "7px", cursor: "pointer" }}
+                      onClick={onEditPhoneIconClick}
+                    />
                   </>
-
-                }
-
+                )}
               </Typography>
               <Typography sx={UserStyles().userHeaderContent}>
-
-                {isEmailEdit ?
-
+                {isEmailEdit ? (
                   <>
                     <TextField
                       label={locales[language].EMAIL}
@@ -158,26 +187,30 @@ const UserHeaderInfo = ({ setValidEmail, setValidPhone, setPhoneNo, setEmailAdd,
                       onChange={handleEmailChange}
                     />
                     {isEmailRequired && <Box>Email is required</Box>}
-                    {!isValidEmail && !isEmailRequired && (
-                      <Box>Invalid Email Address</Box>
-                    )}
+                    {!isValidEmail && !isEmailRequired && <Box>Invalid Email Address</Box>}
                   </>
-                  :
+                ) : (
                   <>
                     Email
-                    <span style={UserStyles().userHeaderDataLabel}>{` ${data?.email || errorMessage.notAvailable}`}</span>
-                    <img src={UsersEditIcon} fontSize="inherit" onClick={onEditEmailIconClick} style={{ marginLeft: "7px" }} />
+                    <span style={UserStyles().userHeaderDataLabel}>{` ${
+                      data?.email || errorMessage.notAvailable
+                    }`}</span>
+                    <img
+                      src={UsersEditIcon}
+                      fontSize="inherit"
+                      onClick={onEditEmailIconClick}
+                      style={{ marginLeft: "7px", cursor: "pointer" }}
+                    />
                   </>
-                }
-
+                )}
               </Typography>
             </Box>
           </form>
         </Typography>
       </Box>
       <Button sx={UserStyles().closeButton} onClick={onClose}>
-          <Close />
-        </Button>
+        <Close />
+      </Button>
     </DialogTitle>
   );
 };

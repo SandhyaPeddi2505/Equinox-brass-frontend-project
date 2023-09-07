@@ -1,10 +1,24 @@
-import React, { useCallback, useEffect, useState } from "react";
-import { Autocomplete, TextField, createFilterOptions } from "@mui/material";
-import { locales } from "@translations";
+import React, { useCallback, useEffect } from "react";
 import { useSelector } from "react-redux";
+import { Autocomplete, TextField, createFilterOptions, ListItem } from "@mui/material";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 import debounce from "lodash.debounce";
+import { locales } from "@translations";
+import { isOptionEqualToValue } from "@utils/appointmentTabs";
 
-function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange, options, resetField, value }) {
+function SearchField({
+  getSuggestions,
+  optionId,
+  optionLabel,
+  loading,
+  onChange,
+  options,
+  resetField,
+  value,
+  disabled,
+  ...rest
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const searchCustomer = useCallback(
@@ -33,9 +47,10 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
       disableClearable
       id="disabled-options-demo"
       loading={loading}
+      disabled={disabled}
       onInputChange={(e) => {
         if (e?.target?.value) {
-          searchCustomer(e);
+          if (e?.target?.value?.length > 2) searchCustomer(e);
         } else {
           resetField();
         }
@@ -49,20 +64,31 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
       }}
       onChange={(event, value) => onChange(event, value)}
       value={value}
-      options={optionsData ? optionsData : []}
+      options={optionsData || []}
       filterOptions={filterOptions}
-      sx={{ width: 540, marginRight: "12px" }}
+      ListboxProps={AppointmentStyles().dropdownItem}
+      sx={{
+        width: 540,
+        marginRight: "12px"
+      }}
       getOptionLabel={(option) => option?.[optionLabel]}
+      isOptionEqualToValue={isOptionEqualToValue}
       renderOption={(props, option) => (
-        <li {...props} value={option?.[optionId]} key={option?.[optionId]}>
-          {option?.[optionLabel]}
-          <span style={{ display: "none" }}>{option.email} </span>
-        </li>
+        <ListItem
+          {...props}
+          value={option?.[optionId]}
+          key={option?.[optionId]}
+          sx={CommonStyleConstants().selectListItem}
+        >
+          {` ${option?.[optionLabel]}
+          ( ${option.email} )`}
+        </ListItem>
       )}
       renderInput={(params) => (
         <TextField {...params} size="small" name="customerName" label={locales[language].SEARCH_CUSTOMER} />
       )}
       noOptionsText={locales[language].NOCOUSTOMER}
+      {...rest}
     />
   );
 }

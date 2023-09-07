@@ -8,6 +8,17 @@ export const styleData = {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
     width: "300px"
   },
+  backButton: {
+    color: "#84858F",
+    fontSize: "14px",
+    fontWeight: "500",
+    cursor: "pointer",
+    textTransform: "capitalize",
+    paddingBottom: "24px",
+    "&:hover": {
+      backgroundColor: "transparent"
+    }
+  },
   profileDataTitle: {
     fontSize: "12px",
     fontWeight: "700",
@@ -15,14 +26,27 @@ export const styleData = {
   },
   dayoffPaper: {
     backgroundColor: (theme) => theme.palette.background.backgroundFilterList,
-    padding: "11px 24px",
-    width: "170px",
+    padding: "0px 0px 0px 24px",
+    width: "138px",
     marginBottom: "28px"
+  },
+  switchLabel: {
+    color: "#44455D",
+    fontSize: "13px",
+    fontWeight: "600"
   },
   calendarBaseStyle: {
     bgcolor: (theme) => theme.palette.background.paper,
     borderRadius: "10px",
     width: "100%"
+  },
+  popOverButton: {
+    p: 2,
+    textTransform: "capitalize",
+    fontWeight: "600",
+    fontSize: "11px",
+    color: (theme) => theme.palette.header.groupText,
+    "&:hover": { backgroundColor: "transparent" }
   },
   availabilityStyles: {
     display: "flex",
@@ -32,6 +56,7 @@ export const styleData = {
   availabilityButtonStyles: {
     display: "flex",
     justifyContent: "end",
+    marginTop: "24px",
     marginBottom: "24px"
   },
   dayoffText: { color: (theme) => theme.palette.header.titleColor, fontWeight: "600", fontSize: "13px" },
@@ -54,7 +79,7 @@ export const styleData = {
   },
   profileDataLabel: {
     marginBottom: "6px",
-    fontSize: "12px",
+    fontSize: { lg: "12px", md: "10px" },
     fontWeight: "400",
     color: (theme) => theme.palette.secondary.main
   },
@@ -62,8 +87,10 @@ export const styleData = {
     marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "400",
-    color: (theme) => theme.palette.dark.main
+    color: (theme) => theme.palette.dark.main,
+    overflowWrap: "break-word"
   },
+  dataGridHeightWidth: { height: "80%", width: "100%" },
   checkBoxLabel: {
     fontWeight: "400",
     alignItems: "center",
@@ -81,7 +108,7 @@ export const styleData = {
   avatarStyle: {
     width: "55px",
     height: "55px",
-    marginRight: "10px"
+    marginRight: { lg: "13px", md: "0" }
   },
   listStyle: {
     bgcolor: (theme) => theme.palette.background.default,
@@ -115,12 +142,29 @@ export const styleData = {
     cursor: "pointer"
   },
   startTime: {
-    width: "140px",
-    marginRight: "12px"
+    width: {
+      xxxl: "284px",
+      xxl: "196px",
+      xl: "",
+      tripplelg: "166px",
+      doublelg: "150px",
+      lg: "144px",
+      md: "130px",
+      sm: "120px"
+    },
+    marginRight: "8px"
   },
   endTime: {
-    width: "140px",
-    marginRight: "12px",
+    width: {
+      xxxl: "284px",
+      xxl: "196px",
+      xl: "",
+      tripplelg: "166px",
+      doublelg: "150px",
+      lg: "144px",
+      md: "130px",
+      sm: "120px"
+    },
     "& .MuiFormHelperText-root": {
       textAlign: "right",
       fontWeight: "400",
@@ -147,8 +191,12 @@ export const styleData = {
     width: "100%"
   },
   datepickerStyle: {
-    width: "220",
-    marginRight: "12px",
+    width: { xxxl: "284px", xxl: "196px", xl: "", lg: "189px", md: "144px", sm: "130px" },
+    marginRight: "10px",
+    svg: { color: "#8C71DF" }
+  },
+  datepickerStyle2: {
+    width: { xxxl: "284px", xxl: "196px", xl: "", lg: "189px", md: "144px", sm: "130px" },
     svg: { color: "#8C71DF" }
   },
   switchStyle: {
@@ -161,7 +209,9 @@ export const styleData = {
   },
   badgeCircle: {
     "& .MuiBadge-anchorOriginBottomRightCircular": {
-      right: "19px"
+      right: "19px",
+      height: "5px",
+      minWidth: "5px"
     }
   },
   arrowIcon: { marginTop: "34px", color: (theme) => theme.palette.button.main },
@@ -185,7 +235,7 @@ export const styleData = {
   },
   listPaper: {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
-    height: "100%",
+    height: "80%",
     maxHeight: "100vh",
     overflowY: "auto",
     border: 1,
@@ -194,5 +244,15 @@ export const styleData = {
   },
   text_no_cursor: {
     cursor: "default"
+  },
+  dropdownBackground: {
+    sx: { height: "45px" },
+    MenuProps: {
+      PaperProps: {
+        style: {
+          background: "#fff"
+        }
+      }
+    }
   }
 };

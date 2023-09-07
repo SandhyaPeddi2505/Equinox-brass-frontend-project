@@ -33,7 +33,13 @@ export const GetChildren = (props) => {
   };
   return (
     <>
-      <ListItemButton selected={isSelected} sx={ServiceStyles().listItemButtonCollapse} onClick={handleClick}>
+      <ListItemButton
+        disableRipple
+        disableElevation
+        selected={isSelected}
+        sx={ServiceStyles().listItemButtonCollapseSubGroup}
+        onClick={handleClick}
+      >
         {service}
         {isOpen ? <ExpandLess /> : <ExpandMore />}
       </ListItemButton>
@@ -46,7 +52,7 @@ export const GetChildren = (props) => {
               onClick={() => setSelectedService(ss)}
               sx={ServiceStyles().listItemButtonChildrenCollapse}
             >
-              {ss.serviceName}
+              {ss.displayName}
             </ListItemButton>
           ))}
         </List>
@@ -65,12 +71,14 @@ const collapsibleListItem = (props) => {
     selectedService,
     serviceId,
     isSelected,
-    isChildSelected
+    isChildSelected,
+    setDisableGroupFields
   } = props;
   const [open, setOpen] = useState(false);
   const handleClick = () => {
     click();
     setOpen(!open);
+    setDisableGroupFields(true);
   };
   return (
     <>
@@ -85,7 +93,7 @@ const collapsibleListItem = (props) => {
           sx={{
             listStyle: "none",
             color: "#747474",
-            fontSize: "12px",
+            fontSize: "12px"
           }}
         >
           {subServices?.map((ss) => (
@@ -93,11 +101,15 @@ const collapsibleListItem = (props) => {
               {ss.services.length === 0 && (
                 <ListItemButton
                   disableRipple
+                  disableElevation
                   selected={selectedService?.serviceId === ss.serviceId}
-                  onClick={() => setSelectedService(ss)}
+                  onClick={() => {
+                    setSelectedService(ss);
+                    setDisableGroupFields(false);
+                  }}
                   sx={ServiceStyles().listItemButtonCollapseSub}
                 >
-                  {ss.serviceName}
+                  {ss.displayName}
                 </ListItemButton>
               )}
               {ss.services.length > 0 && (
@@ -107,6 +119,7 @@ const collapsibleListItem = (props) => {
                   setSelectedService={setSelectedService}
                   click={() => {
                     setSelectedService(ss);
+                    setDisableGroupFields(false);
                   }}
                   newlyAddedServiceId={newlyAddedServiceId}
                   serviceId={ss.serviceId}

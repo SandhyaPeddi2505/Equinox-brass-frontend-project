@@ -31,7 +31,7 @@ export default function AppointmentHistory(props) {
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    dispatch(appointmentHistoryList(clientId));
+    dispatch(appointmentHistoryList({ clientId, flag: false }));
   }, []);
 
   const appointmentHistorySearch = (event) => {
@@ -64,7 +64,7 @@ export default function AppointmentHistory(props) {
       <TextField
         size="medium"
         onChange={appointmentHistorySearch}
-        sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
+        sx={{ mb: 2, mt: 1, width: "300px" }}
         label={locales[language].SEARCH_APPOINTMENT_HISTORY}
         InputProps={{
           endAdornment: (

@@ -1,18 +1,25 @@
-import Icons from "@assets/images/icons";
-import { find as _find } from "lodash";
-import { ANY_PRACTITIONER_IDS } from "../../../config/app-config";
+import { ANY_PRACTITIONER_IDS, OTHER_MEETINGS } from "../../../config/app-config";
 
+import { DATE_CONFIG } from "@config/app-config";
+import Icons from "@assets/images/icons";
+import { find as _find, isEmpty } from "lodash";
+import { locales } from "@translations";
+import { getMomentDate } from "@utils/date";
+import moment from "moment";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+
+require("moment-timezone");
 export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
   return icn ? icn.url : "";
 };
-//BFS algorithm to find node by his ID
+// BFS algorithm to find node by his ID
 export const bfsSearch = (graph, targetId) => {
   const queue = [...graph];
 
   while (queue.length > 0) {
     const currNode = queue.shift();
-    if (currNode.serviceId === targetId) {
+    if (currNode.serviceId === targetId || currNode.id === targetId) {
       return currNode;
     }
     if (currNode.services) {
@@ -30,13 +37,12 @@ export const getAllFathers = (id, data, list = []) => {
 
     return getAllFathers(node.parentServiceId, data, list);
   }
-
   return list;
 };
 // Get IDs of specific node
 export const findServiceElementId = (value, data, list = []) => {
-  for (let item of data) {
-    const name = item.serviceName.toLowerCase();
+  for (const item of data) {
+    const name = item.name.toLowerCase();
     if (name.includes(value.toLowerCase())) {
       list.push(item);
     }
@@ -49,8 +55,8 @@ export const findServiceElementId = (value, data, list = []) => {
 
 export const getTimeSlots = (timeSlots) => {
   const data = [];
-  timeSlots.forEach((x) => {
-    data.push(`${x.start} - ${x.end}`);
+  timeSlots?.forEach((x) => {
+    data.push(`${renderSlot(x.startTime)} - ${renderSlot(x.endTime)}`);
   });
   return data;
 };
@@ -59,8 +65,8 @@ export const getInitials = (fullName) => {
   const names = fullName.split(" ");
   let initials = "";
 
-  for (let i = 0; i < names.length; i++) {
-    const name = names[i];
+  for (const element of names) {
+    const name = element;
     if (name.length > 0) {
       initials += name[0].toUpperCase();
     }
@@ -73,46 +79,86 @@ export const renderSlot = (slot) => {
   if (slot) {
     const hour = Number(slot.substring(0, 2));
     const minutes = Number(slot.substring(3, 5));
-    return hour === 12 ? `${slot} PM` : hour >= 12 ? `${hour - 12}:${minutes > 0 ? minutes : "00"} PM` : `${slot} AM`;
+    if (hour === 12) {
+      return `${slot} PM`;
+    } else if (hour >= 12) {
+      return `${hour - 12}:${minutes.toString().padStart(2, "0")} PM`;
+    } else {
+      return `${slot} AM`;
+    }
   }
+};
+
+export const convertTime12to24 = (time12h) => {
+  const dateTimeRegex = /^\w+\s\w+\s\d{2}\s\d{4}\s\d{2}:\d{2}:\d{2}\s\w+\+\d{4}\s\(.+\)$/; // Full Date Time format
+  const timeRegex = /^(0?[1-9]|1[0-2]):[0-5][0-9]\s[APap][Mm]$/; // Time format
+  let tempTime = time12h;
+  if (!timeRegex.test(time12h)) {
+    tempTime = moment(time12h).format(DATE_CONFIG.TIME_FORMAT_AM_PM);
+  }
+
+  const [time, modifier] = tempTime.split(" ");
+  let [hours, minutes] = time.split(":");
+  if (hours === "12") {
+    hours = "00";
+  }
+  if (modifier === "PM") {
+    hours = parseInt(hours, 10) + 12;
+  }
+  return `${hours}:${minutes}`;
 };
 
 export const getName = (userInfo) => {
   if (userInfo) {
-    return `${userInfo.lastName} ${userInfo.firstName}`;
+    return `${userInfo.firstName} ${userInfo.lastName}`;
   }
 };
 
 export function getUniqueObjects(arr, propertiesToCheck = []) {
   return arr.filter((obj, index, self) => {
     // Find the index of the first occurrence of the object
-    const firstIndex = self.findIndex(
-      (item) =>
-        propertiesToCheck?.length &&
-        item[propertiesToCheck[0]] === obj[propertiesToCheck[0]] &&
-        item[propertiesToCheck[1]] === obj[propertiesToCheck[1]] &&
-        item[propertiesToCheck[2]] === obj[propertiesToCheck[2]]
+    const firstIndex = self.findIndex((item) =>
+      propertiesToCheck.every((property) => item[property] === obj[property])
     );
-
     // Return true if the current index is the same as the first index
     return index === firstIndex;
   });
 }
 
-export const getTrainerPrefColors = (genderPreference) => {
-  switch (genderPreference) {
-    case "Male":
+export const getTrainerPrefColors = (genderPreference, otherAppointmentTypeId) => {
+  const temp =
+    otherAppointmentTypeId && otherAppointmentTypeId !== 0 ? otherAppointmentTypeId : genderPreference?.toLowerCase();
+  switch (temp) {
+    case "male":
       return { primaryColor: "#EDF2FA", secondaryColor: "#4F7BD0" };
-    case "Female":
+    case "female":
       return { primaryColor: "#F9DBE2", secondaryColor: "#DF4970" };
-    case "Non Binary":
+    case "na":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
-    case "Any":
+    case "non binary":
+      return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
+    case "non-binary":
+      return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
+    case "any":
       return { primaryColor: "#E4FAF4", secondaryColor: "#56D8B7" };
-    case "Request":
+    case "request":
       return { primaryColor: "#FFDBDC", secondaryColor: "#F26469" };
+    case 2:
+      return { primaryColor: "#FFF2DA", secondaryColor: "#FFBF45" };
+    case 1:
+      return { primaryColor: "#EDEDED", secondaryColor: "#737485" };
+    case 3:
+      return { primaryColor: "#EDEDED", secondaryColor: "#737485" };
     default:
       return { primaryColor: "#FFF2DA", secondaryColor: "#FFBF45" };
+  }
+};
+export const getOtherAppointmentName = (id, name) => {
+  switch (id) {
+    case 2:
+      return name;
+    default:
+      return "Time Blocked";
   }
 };
 export const getSelectedKeyValue = (data, employeeId, serviceId) => {
@@ -122,40 +168,93 @@ export const getSelectedKeyValue = (data, employeeId, serviceId) => {
       element.services.forEach((item) => {
         if (employeeId) {
           if (
-            (item.practitioner?.id > 0 && item.practitioner?.id === employeeId) ||
-            ((!item.practitioner || item.practitioner.id < 0) && item.serviceId === serviceId)
+            ((item.practitioner?.id > 0 && item.practitioner?.id === employeeId) ||
+              !item.practitioner ||
+              item.practitioner.id < 0) &&
+            item.id === serviceId
           ) {
-            value = item.serviceId;
+            value = item.id;
             return "";
           }
-        } else if (serviceId) {
-          if (item.serviceId === serviceId) {
-            value = item.practitioner;
-            return "";
-          }
+        } else if (serviceId && item.id === serviceId && item.practitioner) {
+          value = item.practitioner;
+          return "";
         }
       });
     });
   }
+  if (employeeId && !value) {
+    value = serviceId;
+  }
   return value;
 };
-export function getServicesTotalAmount(services) {
+export function getServicesTotalAmount(services, validServices, servicesWithRecurring) {
   let total = 0;
   if (services.length) {
     services.forEach((item) => {
-      total += item.basePrice;
+      const validServiceData = validServices.find((e) => e.id === item.id);
+      if (services.length && validServiceData) {
+        const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
+        const addons = validServiceData?.addOns;
+        if (recurringService) {
+          //recurring service price
+          total += recurringService.recurringCharges;
+          //recurring addons price
+          total += Number(recurringService.addOnRecurringTotalAmount);
+        } else if (!validServiceData?.isPackage) {
+          if (addons?.length) {
+            // All addons price
+            total += addons?.reduce((acc, eachAddon) => acc + eachAddon.rate, 0);
+          }
+          // service price
+          total += Number(item.basePrice || 0);
+        }
+      }
     });
   }
   return total;
 }
+export function getServicesTotalTax(services, validServices, servicesWithRecurring) {
+  let totalTax = 0;
+  if (services.length) {
+    services.forEach((item) => {
+      const validServiceData = validServices.find((e) => e.id === item.id);
+      if (services.length && validServiceData) {
+        const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
+        const addons = validServiceData?.addOns;
+        if (recurringService) {
+          //recurring service tax
+          totalTax += Number(recurringService.recurringTax || 0);
+        } else if (!validServiceData?.isPackage) {
+          // All addons tax
+          if (addons?.length) {
+            totalTax += addons.reduce((acc, eachAddon) => {
+              return acc + (Number(eachAddon.tax?.tax || 0) * Number(eachAddon.rate || 0)) / 100;
+            }, 0);
+          }
+          // Service tax
+          totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
+        }
+      }
+    });
+  }
+  return totalTax;
+}
 
-//BFS algorithm to find node by his ID
+export function getPercentage(partialValue, totalValue) {
+  if (partialValue && totalValue) {
+    return (100 * partialValue) / totalValue;
+  } else {
+    return 0;
+  }
+}
+// BFS algorithm to find node by his ID
 export const bfsSearchName = (graph, targetName) => {
   const queue = graph ? [...graph] : [];
 
   while (queue.length > 0) {
     const currNode = queue.shift();
-    if (currNode.serviceName?.toLowerCase().includes(targetName?.toLowerCase())) {
+    if (currNode.name?.toLowerCase().includes(targetName?.toLowerCase())) {
       return currNode;
     }
     if (currNode.services?.length) {
@@ -166,8 +265,8 @@ export const bfsSearchName = (graph, targetName) => {
 };
 // Retrieve all ids from node to his children's
 function getAllIds(node, idList = []) {
-  if (node.serviceName) {
-    idList.push(node.serviceName);
+  if (node.name) {
+    idList.push(node.name);
   }
   if (node.services?.length) {
     node.services.forEach((child) => getAllIds(child, idList));
@@ -182,8 +281,8 @@ export function getFullName(firstName, lastName) {
   return `${firstName} ${lastName}`;
 }
 export function getSpecificPractioners(practitionerData, idList) {
-  let filteredData = [];
-  let genders = [];
+  const filteredData = [];
+  const genders = [];
   if (idList?.length) {
     ANY_PRACTITIONER_IDS.forEach((e) => {
       if (idList.filter((item) => item.id == e.id)?.length) {
@@ -202,18 +301,184 @@ export function getSpecificPractioners(practitionerData, idList) {
   return filteredData;
 }
 
-export const filterServicePackages = (services) => {
-  let grouped_data = [];
-  if (services.length) {
-    const packages = services.filter((e) => e.isPackage);
-    grouped_data = _.groupBy(packages, "packageId");
-  }
-  return grouped_data;
+export const getSumOfDuration = (addOns) => {
+  return `${addOns?.reduce((sum, x) => sum + Number(x?.duration || 0), 0)}`;
 };
-export const filterDirectServices = (services) => {
-  let directServices = [];
-  if (services.length) {
-    directServices = services.filter((e) => !e.isPackage);
+
+export const getCapitalizedText = (text) => {
+  return text?.replace(text[0], text[0].toUpperCase());
+};
+export const getPriceFormat = (price) => {
+  if (price && Number(price) > 0) {
+    return Number(price).toFixed(2);
   }
-  return directServices;
+  return 0;
+};
+export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ignorePractitionerAvailability) => {
+  if (allTabsPayload?.length) {
+    allTabsPayload.forEach((group) => {
+      if (group.services?.length) {
+        group.services.forEach((item) => {
+          if (!ignorePractitionerAvailability ? item.trainerPref : true) {
+            const addOns = serviceAddOns?.length ? serviceAddOns.filter((e) => e.serviceId === item.id) : [];
+            item.addOns = [];
+            if (addOns?.length) {
+              item.addOns = addOns.map((item) => {
+                return {
+                  id: item.id,
+                  name: item.name,
+                  rate: item.rate,
+                  tax: item.taxdetails,
+                  cleanupTime: item.cleanupTime,
+                  duration: item.duration
+                };
+              });
+            }
+            list.push(item);
+          }
+        });
+      }
+    });
+  }
+  return list;
+};
+
+export const checkPractitionerData = (practitionerDetails, serviceId) => {
+  let serviceData;
+  if (practitionerDetails?.length) {
+    practitionerDetails.forEach((group) => {
+      if (group?.services?.length) {
+        group.services.forEach((service) => {
+          if (serviceId === service.id) {
+            serviceData = service;
+          }
+        });
+      }
+    });
+  }
+  return serviceData;
+};
+export const isSlotSelected = (timeSlot, selectedSlots) => {
+  const slotData = selectedSlots?.length ? selectedSlots.find((e) => e.serviceId === timeSlot.serviceId)?.timeData : {};
+  return (
+    slotData?.start === timeSlot.startTime &&
+    slotData?.end === timeSlot.endTime &&
+    slotData?.employeeId === timeSlot.employeeId
+  );
+};
+export const isUniquePractitionerTimeSlot = (practitionerTimeSlot, selectedSlots) => {
+  let isSlotAvailable = true;
+  if (selectedSlots?.length && selectedSlots.filter((e) => e.employeeId === practitionerTimeSlot.employeeId)?.length) {
+    const slotsData = selectedSlots.filter((e) => e.employeeId === practitionerTimeSlot.employeeId);
+    if (slotsData?.length) {
+      slotsData.forEach((item) => {
+        if (
+          item?.timeData &&
+          item.timeData.start === practitionerTimeSlot.startTime &&
+          item.timeData.end === practitionerTimeSlot.endTime
+        ) {
+          isSlotAvailable = false;
+          return "";
+        }
+      });
+    }
+  }
+  return isSlotAvailable;
+};
+export const removeItemFromArray = (items, timeSlot) => {
+  const { serviceId, startTime, endTime } = timeSlot;
+  const index = items.findIndex(
+    (item) => item.serviceId === serviceId && item.timeData.start === startTime && item.timeData.end === endTime
+  );
+
+  if (index !== -1) {
+    items.splice(index, 1);
+  }
+  return items;
+};
+export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
+  let serviceData;
+  if (allTabsPayload?.length) {
+    allTabsPayload.forEach((group) => {
+      if (group.services?.length) {
+        group.services.forEach((item) => {
+          if (item.id === serviceId) {
+            serviceData = item;
+            return "";
+          }
+        });
+      }
+    });
+  }
+  return serviceData;
+};
+export const getAllParentServiceNames = (services, parentServiceIdList, list = []) => {
+  if (services?.length) {
+    services.forEach((item) => {
+      if (parentServiceIdList.includes(item.id) || parentServiceIdList.includes(item.serviceId)) {
+        if (item.name) {
+          list.push(item.name);
+        } else if (item.serviceName) {
+          list.push(item.serviceName);
+        }
+      }
+      return getAllParentServiceNames(item.services, parentServiceIdList, list);
+    });
+  }
+  return list;
+};
+
+export const getFullServiceName = (service, separator) => {
+  return (
+    service &&
+    (service?.parentServiceName
+      ? service?.parentServiceName + (separator || " ") + service?.name
+      : "" + service?.name || "")
+  );
+};
+
+export const getOtherAppointment = (id) => {
+  let name = null;
+  OTHER_MEETINGS.find((m) => {
+    if (m.id === id) {
+      name = m.name;
+    }
+  });
+  return name;
+};
+export const getAnyGenderPractitioners = (language) => {
+  const anyFemalePractitioner = {
+    firstName: locales[language].ANY,
+    gender: "Female",
+    id: -1,
+    lastName: ""
+  };
+  const anyMalePractitioner = {
+    firstName: locales[language].ANY,
+    gender: "Male",
+    id: -2,
+    lastName: ""
+  };
+
+  const anyNonBinaryPractitioner = {
+    firstName: locales[language].ANY,
+    gender: "NA",
+    id: -3,
+    lastName: ""
+  };
+  return {
+    anyFemalePractitioner,
+    anyMalePractitioner,
+    anyNonBinaryPractitioner
+  };
+};
+export const isLessThanMinutes = (dateString, minutes = 1440) => {
+  let defaultLocation = null;
+
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
+  const targetDate = moment.tz(dateString, DATE_CONFIG.DATETIME_FORMAT, defaultLocation?.timezone);
+  const currentDate = moment().tz(defaultLocation?.timezone);
+  return targetDate.diff(currentDate, "minutes") < minutes;
 };

@@ -1,0 +1,22 @@
+[
+    {
+        "availableSlots": [
+            {
+                "date": "2023-05-12",
+                "dayOfWeek": "Friday",
+                "timeSlots": [
+                    {
+                        "startTime": "09:00",
+                        "endTime": "09:30",
+                        "note": null
+                    },
+                    {
+                        "startTime": "09:00",
+                        "endTime": "09:30",
+                        "note": null
+                    }
+                ]
+            }
+        ]
+    }
+]

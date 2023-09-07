@@ -16,46 +16,26 @@ import {
 import React, { useEffect, useState } from "react";
 import { getServicesData, setServicesData } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
-
+import filterIcon from "@assets/images/svg/filter-icon.svg";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { REDUX_KEYS } from "@config/app-config";
 import SearchIcon from "@mui/icons-material/Search";
-import TuneIcon from "@mui/icons-material/Tune";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
 
 const GroupwiseCheckbox = (props) => {
   const dispatch = useDispatch();
-  const { selectedDataIDs, saveCheckBoxData, type, currentDataID, editable, getTechniciansData } = props;
+  const { selectedDataIDs, saveCheckBoxData, type, currentDataID, editable, getTechniciansData, servicesData } = props;
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
-
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData.data);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData.data);
   const cancleFilter = () => {
-
     if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
-
   };
-
-  useEffect(() => {
-    if (!servicesData.length) {
-      dispatch(getServicesData())
-        .unwrap()
-        .then((resp) => {
-          setCheckBoxDataListInit(resp.data);
-          setServicesData(resp.data);
-          setCheckBoxDataList(resp.data);
-        });
-    } else {
-      setCheckBoxDataList(servicesData.data);
-      setCheckBoxDataListInit(servicesData.data);
-    }
-  }, []);
 
   const checkBoxLabel = {
     fontWeight: "400",
@@ -101,7 +81,7 @@ const GroupwiseCheckbox = (props) => {
         if (obj.serviceGroupName.toLowerCase().includes(searchVal)) {
           newFilteredList.push(obj);
         } else {
-          const matchedSubGroups = obj.services.filter((ob) => ob.serviceName.toLowerCase().includes(searchVal));
+          const matchedSubGroups = obj.services.filter((ob) => ob.name.toLowerCase().includes(searchVal));
           if (matchedSubGroups.length) {
             newFilteredList.push({
               serviceGroupId: obj.serviceGroupId,
@@ -204,7 +184,7 @@ const GroupwiseCheckbox = (props) => {
             sx={CommonStyleConstants().filterButton}
             onClick={showHideFilter}
           >
-            <TuneIcon sx={{ color: (theme) => theme.palette.button.main }} /> {locales[language].FILTER}
+            <img src={filterIcon} style={{ marginLeft: "4px" }} /> {locales[language].FILTER}
             <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
           </Button>
 
@@ -215,6 +195,11 @@ const GroupwiseCheckbox = (props) => {
             onClose={handleClose}
             MenuListProps={{
               "aria-labelledby": "basic-button"
+            }}
+            sx={{
+              ".MuiMenu-paper": {
+                backgroundColor: "#fff"
+              }
             }}
           >
             {!isEmpty(checkBoxDataListInit) &&
@@ -254,13 +239,7 @@ const GroupwiseCheckbox = (props) => {
                       <FormGroup>
                         <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
                         {services?.map(
-                          ({
-                            serviceId,
-                            serviceName,
-                            eventServiceType,
-                            addOnEventTypeIds,
-                            complementoryEventTypeIds
-                          }) => {
+                          ({ id, name, eventServiceType, addOnEventTypeIds, complementoryEventTypeIds }) => {
                             const parentMapped =
                               type === locales[language].REGULAR.toUpperCase() &&
                               complementoryEventTypeIds?.length &&
@@ -268,18 +247,18 @@ const GroupwiseCheckbox = (props) => {
 
                             return (
                               (type === locales[language].ALL.toUpperCase() ||
-                                (type == eventServiceType && currentDataID !== serviceId && !parentMapped)) && (
+                                (type == eventServiceType && currentDataID !== id && !parentMapped)) && (
                                 <FormControlLabel
-                                  key={serviceId}
+                                  key={id}
                                   sx={{ checkBoxLabel }}
                                   control={
                                     <Checkbox
                                       sx={CommonStyleConstants().groupwiseCheckbox}
-                                      onChange={() => handleFilterItemChecked(serviceId)}
-                                      checked={checkedItems.includes(serviceId)}
+                                      onChange={() => handleFilterItemChecked(id)}
+                                      checked={checkedItems.includes(id)}
                                     />
                                   }
-                                  label={serviceName}
+                                  label={name}
                                 />
                               )
                             );

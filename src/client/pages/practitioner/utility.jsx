@@ -1,3 +1,9 @@
+import { Box } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
+
+import React from "react";
+
 // get data for selected location
 export const getDataBasedOnLocations = (technicianDetails, selectedLocation) => {
   const locations = technicianDetails?.locations || [];
@@ -29,56 +35,80 @@ export const filterTechnicianList = (event, setsearchedValue, setFilteredList, t
   });
   setFilteredList(filterBySearch);
 };
-
-import React from "react";
-import { Box, Checkbox, Chip, Stack, TextField } from "@mui/material";
+const CustomTooltip = styled(({ className, ...props }) => <Tooltip {...props} classes={{ popper: className }} />)(
+  ({ theme }) => ({
+    [`& .${tooltipClasses.tooltip}`]: {
+      backgroundColor: "#232429",
+      color: "#DDDEE4",
+      fontSize: 11,
+      borderRadius: "0px",
+      fontWeight: "normal"
+    }
+  })
+);
 export const columnsData = (locales, language) => {
   return [
     {
-      field: "employeeId",
+      field: "employeeExternalId",
       headerName: locales[language].EMPLOYEE_ID,
       headerAlign: "left",
-      minWidth: 150,
-      flex: 1,
+
+      flex: 2,
       align: "left"
     },
     {
       field: "firstName",
-      headerName: locales[language].NAME,
+      valueGetter: (params) => `${params.row.firstName || ""} ${params.row.lastName || ""}`,
+      headerName: locales[language].PRACTITIONER_NAME,
       headerAlign: "left",
-      minWidth: 150,
-      flex: 1,
+
+      flex: 3,
       align: "left"
     },
     {
       field: "gender",
       headerName: locales[language].GENDER,
       headerAlign: "left",
-      minWidth: 150,
-      flex: 1,
+
+      flex: 2,
       align: "left"
     },
     {
       field: "locations",
-      headerName: locales[language].LOCATIONS,
+      headerName: locales[language].LOCATION,
       headerAlign: "left",
-      minWidth: 150,
-      flex: 1,
+
+      flex: 6,
       align: "left",
       renderCell: (params) => {
         const locations = params?.row?.locations;
         return (
           <>
-            <Box>
-              {locations.map((location, index) => {
-                return (
-                  <span>
-                    {location.name}
-                    {index > locations.length-1 && ", "}
-                  </span>
-                );
-              })}
-            </Box>
+            <CustomTooltip
+              title={
+                <Box>
+                  {locations.map((location, index) => {
+                    return (
+                      <span key={location.id}>
+                        {location.name}
+                        {index < locations.length - 1 && ", "}
+                      </span>
+                    );
+                  })}
+                </Box>
+              }
+            >
+              <Box>
+                {locations.map((location, index) => {
+                  return (
+                    <span key={location.id}>
+                      {location.name}
+                      {index < locations.length - 1 && ", "}
+                    </span>
+                  );
+                })}
+              </Box>
+            </CustomTooltip>
           </>
         );
       }

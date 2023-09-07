@@ -1,57 +1,242 @@
-import React, { useEffect, useState } from "react";
+import { Box, Button, Grid, Menu, MenuItem, Paper, Tab, Tabs, Typography } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
+import { getCancelReasons, getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
+import { getCapitalizedText, getFullServiceName, isLessThanMinutes } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Chip, Paper, Tab, Typography, Tabs, Grid, Divider } from "@mui/material";
-import TabContext from "@mui/lab/TabContext";
-import { locales } from "@translations";
-import TabPanel from "@mui/lab/TabPanel";
+import { useLocation, useNavigate } from "react-router-dom";
 
-import { addServicesData } from "@redux/slices/services.slice";
-import dialogUserImg from "@assets/images/user-img.png";
+import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
+import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
+import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
+import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
-import ServiceDetails from "../components/tabs/serviceDetails";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
-import { getEventDetails } from "@redux/slices/universalCalendar.slice";
+import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
+import CloseIcon from "@mui/icons-material/Close";
+import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
+import Notes from "./tabs/notes";
+import { PERMISSIONS } from "@config/app-config";
+import PaymentDetails from "./paymentDetails";
+import ProfileDetails from "./tabs/profileDetails";
+import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
+import ServiceDetails from "../components/tabs/serviceDetails";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
+import TabContext from "@mui/lab/TabContext";
+import TabPanel from "@mui/lab/TabPanel";
+import { decryptBase64ToJSONArray, getCurrencyByLocationId } from "@utils/common.js";
+import dialogUserImg from "@assets/images/user-img.png";
+import { emitter } from "@utils/emitter";
+import { getCachedUser } from "@config/msal-auth";
+import { getYearMonthDateFormat } from "@utils/date";
+import { hasAccess } from "@utils/client";
+import { isEmpty, first as _first } from "lodash";
+import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
+import { locales } from "@translations";
+import { renderMemberStatus } from "@utils/calender";
 import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "@pages/practitioner/practitionerStyles";
 
-const AppointmentDetails = (props) => {
+const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
   const dispatch = useDispatch();
-  const [profileDetails, setProfileDetails] = useState({});
-  const [serviceDetails, setServiceDetails] = useState({});
-  const [paymentDetails, setPaymentDetails] = useState({});
-  const [locationId, setLocationId] = useState("");
+  const [customerData, setCusomerData] = useState({});
+  const location = useLocation();
+  const selectedEvent = location?.state?.selectedEvent;
+  const showMyCalendar = location?.state?.showMyCalendar;
+  const calendarView = location?.state?.calendarView;
+  const [isLoading, setLoading] = useState(false);
+  const [isCheckIn, setIsCheckIn] = useState(false);
+  const [appointmentCancel, setAppointmentCancel] = useState(false);
+  const [appointmentSuccess, setAppointmentSuccess] = useState(false);
+  const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
+  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
+  const [successData, setSuccessData] = useState(null);
+  const [appointmentDetails, setAppointmentDetails] = useState(null);
+  const [isPaid, setIsPaid] = useState(false);
+  const [cancellationReasons, setCancellationReasons] = useState([]);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
+  const [isLessThan24, setIsLessThan24] = useState(false);
+  const [isPastAppointment, setIsPastAppointment] = useState(false);
+  const navigate = useNavigate();
+  const open = Boolean(anchorEl);
+  const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  let userLocations = [];
+
+  if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+    userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
+  }
+
+  // Get Cancellation Reasons
+  const isSkipCancelFirstRun = useRef(true);
   useEffect(() => {
-    return () => {
-      dispatch(getEventDetails())
-        .unwrap()
-        .then((resp) => {
-          setProfileDetails(resp?.customer);
-          setServiceDetails(resp?.customer?.serviceDetails[0]);
-          setPaymentDetails(resp?.paymentDetails);
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-    };
+    if (isSkipCancelFirstRun.current) {
+      isSkipCancelFirstRun.current = false;
+      return;
+    }
+    dispatch(getCancelReasons())
+      .unwrap()
+      .then((res) => {
+        setCancellationReasons(res?.data);
+      })
+      .catch(() => {});
   }, []);
+  const fetchEventDetails = () => {
+    setLoading(true);
+    const params = {
+      appointmentId: selectedEvent?.eventInstanceId,
+      clientId: selectedEvent?.clientId
+    };
+    dispatch(getEventDetails(params))
+      .unwrap()
+      .then((resp) => {
+        if (resp) {
+          setAppointmentDetails(resp);
+          setCusomerData(resp.customer);
+          setIsCheckIn(resp.customer?.isCheckedIn);
+          setIsPaid(resp.customer?.isPaid);
+          setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
+          setIsPastAppointment(
+            isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start, 0)
+          );
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
+
+  const isSkipFirstRun = useRef(true);
+  useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
+    fetchEventDetails();
+  }, []);
+
+  const isSkipSecondRun = useRef(true);
+  useEffect(() => {
+    if (isSkipSecondRun.current) {
+      isSkipSecondRun.current = false;
+      return;
+    }
+    if (isCheckIn) {
+      fetchEventDetails();
+    }
+  }, [isCheckIn]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
   };
 
-  function getCapitalizedText(text) {
-    return text?.replace(text[0], text[0].toUpperCase());
-  }
-  return (
+  const handleCheckIn = () => {
+    const body = {
+      params: {
+        isCheckIn: !customerData?.isCheckedIn,
+        clientId: selectedEvent?.clientId,
+        appointmentId: selectedEvent?.eventInstanceId,
+        updatedBy: getCachedUser().username?.toLowerCase()
+      },
+      body: {}
+    };
+    dispatch(updateCheckIn(body))
+      .unwrap()
+      .then((resp) => {
+        if (resp) {
+          setIsCheckIn(true);
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
+  const handleAppointmentSuccess = () => {
+    setIsOpenSuccessPopup(true);
+    setIsOpenAppointmentDialog(false);
+  };
+  const handleBackButton = () => {
+    const selectedDate = getYearMonthDateFormat(selectedEvent?.start);
+    navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar, calendarView } });
+  };
+
+  // RESETTING UP HEADER BUTTON
+  useEffect(() => {
+    emitter.setHeaderButtonAttr({});
+  }, []);
+
+  const handleRescheduling = (value) => {
+    setIsOpenAppointmentDialog(true);
+    setIsRecurringReschedule(value);
+  };
+  return !isLoading ? (
     <>
+      {isOpenSuccessPopup && (
+        <SuccessPopUp
+          open={isOpenSuccessPopup}
+          onClose={() => setIsOpenSuccessPopup(false)}
+          successData={successData}
+          isRescheduling={true}
+        />
+      )}
+      {isOpenAppointmentDialog && (
+        <RescheduleAppointment
+          appointmentDetails={appointmentDetails}
+          isOpen={isOpenAppointmentDialog}
+          onClose={() => setIsOpenAppointmentDialog(false)}
+          handleAppointmentSuccess={handleAppointmentSuccess}
+          setSuccessData={(data) => setSuccessData(data)}
+          isRecurringReschedule={isRecurringReschedule}
+        />
+      )}
+      <Box sx={CalendarStyles().backButtonContainer}>
+        <Button onClick={handleBackButton} disableRipple sx={styleData.backButton}>
+          <img src={leftBackArrow} style={{ marginRight: "8px" }} />
+          {locales[language].BACK}
+        </Button>
+      </Box>
+      <br />
+      <br />
+      {appointmentCancel && (
+        <AppointmentCancelDialog
+          open={appointmentCancel}
+          onClose={() => setAppointmentCancel(false)}
+          setAppointmentSuccess={setAppointmentSuccess}
+          appointmentDetails={appointmentDetails}
+          cancellationReasons={cancellationReasons}
+        />
+      )}
+      <AppointmentSuccessDialog
+        open={appointmentSuccess}
+        appointmentDate={selectedEvent?.start}
+        onClose={() => setAppointmentSuccess(false)}
+        showMyCalendar={showMyCalendar}
+        calendarView={calendarView}
+      />
       <Grid container spacing={4}>
         <Grid item lg={8} md={8}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
@@ -60,39 +245,41 @@ const AppointmentDetails = (props) => {
                 <Box sx={CalendarStyles().userHeaderBoxContent}>
                   <img src={dialogUserImg} alt="logo-icon" style={CalendarStyles().profileImageStyle} />
                   <Typography sx={CalendarStyles().profileTypography}>
-                    {`${getCapitalizedText(profileDetails?.firstname)}  
-                     ${getCapitalizedText(profileDetails?.lastname)}`}
+                    {`${getCapitalizedText(customerData?.firstname)}
+                      ${getCapitalizedText(customerData?.lastname)}`}
                     <br />
                     <Box sx={CalendarStyles().customerIdContainer}>
                       <Typography sx={CalendarStyles().userHeaderContent}>
                         {locales[language].CLIENT_ID}
-                        <span style={CalendarStyles().customerIdText}> - {profileDetails?.customerId}</span>
+                        <span style={CalendarStyles().customerIdText}> - {customerData?.externalId}</span>
                       </Typography>
 
                       <Typography sx={CalendarStyles().userHeaderContent}>
-                        <Chip label={profileDetails?.clientType} size="small" sx={CalendarStyles().profileChip}></Chip>
-
-                        {/* Non Member Chip */}
-                        {/* <Chip
-                        label={locales[language].NON_MEMBER}
-                        size="small"
-                        sx={CalendarStyles().profileChipNonMember}
-                      ></Chip> */}
-
-                        {/* Expiref Chip */}
-                        {/* <Chip
-                        label={locales[language].EXPIRED}
-                        size="small"
-                        sx={CalendarStyles().profileChipExpired}
-                      ></Chip> */}
+                        {!isEmpty(customerData) && renderMemberStatus(customerData?.clientType)}
                       </Typography>
                     </Box>
                   </Typography>
                 </Box>
-                <Typography sx={CalendarStyles().checkInText}>
-                  <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
-                  {locales[language].CHECK_IN}
-                </Typography>
+                {!selectedEvent?.cancelled ? (
+                  <>
+                    {!isCheckIn ? (
+                      <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
+                        <img height={16} src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                        {locales[language].CHECK_IN}
+                      </Typography>
+                    ) : (
+                      <Typography sx={CalendarStyles().checkedInText}>
+                        <img height={16} src={CheckedInIcon} />
+                        {locales[language].CHECKED_IN}
+                      </Typography>
+                    )}
+                  </>
+                ) : (
+                  <Typography sx={CalendarStyles().cancelledApptText}>
+                    <CloseIcon />
+                    Appointment Cancelled
+                  </Typography>
+                )}
               </Box>
               <TabContext value={activeTab}>
                 <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
@@ -103,167 +290,148 @@ const AppointmentDetails = (props) => {
                   </Tabs>
                 </Box>
                 <TabPanel value="1">
-                  <Typography sx={CalendarStyles().notesListTitle}>{serviceDetails?.serviceGroupName}</Typography>
-                  <ServiceDetails services={serviceDetails?.services} />
+                  <Typography sx={CalendarStyles().notesListTitle}>
+                    {getFullServiceName({
+                      parentServiceName: appointmentDetails?.parentServiceName,
+                      name: customerData?.serviceDetail?.name
+                    })}
+                  </Typography>
+                  <ServiceDetails service={customerData?.serviceDetail} />
                 </TabPanel>
                 <TabPanel value="2">
                   <Typography sx={CalendarStyles().notesListTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
-                  <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={CalendarStyles().profileDataContainer}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          {locales[language].DEFAULT_LOCATION}
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          {profileDetails?.defaultLocation}
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={CalendarStyles().profileDataContainer}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          {locales[language].PHONE}
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          {profileDetails?.phone}
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={CalendarStyles().profileDataContainer}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          {locales[language].ALTERNATE_PHONE_NO}
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          {profileDetails?.alternatePhone}
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={CalendarStyles().profileDataContainer}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          {locales[language].ALTERNATE_EMAIL}
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          {profileDetails?.alternateEmail}
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={CalendarStyles().emailDataContainer}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          {locales[language].EMAIL}
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          {profileDetails?.email}
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={CalendarStyles().emailDataContainer}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          {locales[language].BIRTHDATE_SMALL}
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          {profileDetails?.DOB}
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={CalendarStyles().emailDataContainer}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          {locales[language].GENDER}
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          {profileDetails?.gender}
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={8} md={8}>
-                      <Box sx={CalendarStyles().emailDataContainer}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          {locales[language].PERSONAL_ADDRESS}
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          {profileDetails?.personalAddress}
-                        </Typography>
-                      </Box>
-                    </Grid>
-                  </Grid>
+                  <ProfileDetails profileDetails={customerData?.profileDetails} />
                 </TabPanel>
                 <TabPanel value="3">
-                  {/* <Notes /> */}
-                  <Typography sx={CalendarStyles().profileDataLabel}>{profileDetails?.notes?.date}</Typography>
-                  <Typography sx={CalendarStyles().profileData}>{profileDetails?.notes?.content}</Typography>
+                  <Notes notes={customerData?.appointmentNotes} />
                 </TabPanel>
               </TabContext>
             </Box>
           </Paper>
         </Grid>
         <Grid item lg={4} md={4}>
-          <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
-            <Typography sx={CalendarStyles().paymentSummaryText}>PAYMENT SUMMARY</Typography>
-            <Typography sx={CalendarStyles().collapseTableBody}>
-              Order ID <span>JK50B0129</span>
-            </Typography>
-            <Divider sx={{ mt: 2, mb: 2 }}></Divider>
-            <Grid container spacing={2}>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
-                <Typography sx={CalendarStyles().collapseTablePurchaseBold}>BODY SCRUB</Typography>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>$38.00</Typography>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "start" }}>
-                <Typography sx={CalendarStyles().collapseTableBody}>
-                  Calendula Deep Cleansing Foaming Face Wash
-                </Typography>
-              </Grid>
-            </Grid>
-            <Divider sx={{ mt: 2, mb: 2 }}></Divider>
-            <Grid container spacing={2}>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
-                <Typography sx={CalendarStyles().collapseTablePurchaseText}>
-                  {locales[language].EXTRA_DISCOUNT}
-                </Typography>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>-$5.00</Typography>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
-                <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].GRATUITY}</Typography>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>$40 (15%)</Typography>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
-                <Typography sx={CalendarStyles().collapseTablePurchaseText}>Sub Total</Typography>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>$73.00</Typography>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
-                <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>$76.00</Typography>
-              </Grid>
-              <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
-                <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}></Divider>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
-                <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>
-                  {locales[language].GRAND_TOTAL}
-                </Typography>
-              </Grid>
-              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>$76.00</Typography>
-              </Grid>
-            </Grid>
-          </Paper>
+          <PaymentDetails
+            customerDetails={customerData}
+            serviceDetails={customerData?.serviceDetail}
+            servicePaymentDetails={customerData?.servicePaymentDetails}
+            productPaymentDetails={customerData?.productPaymentDetails}
+            selectedEvent={selectedEvent}
+            setIsPaid={setIsPaid}
+            serviceName={getFullServiceName({
+              parentServiceName: appointmentDetails?.parentServiceName,
+              name: customerData?.serviceDetail?.name
+            })}
+            currencyCode={currencyCode}
+          />
         </Grid>
       </Grid>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "end"
+        }}
+      >
+        {!isEmpty(customerData) && !isPaid && !isPastAppointment ? (
+          <>
+            {" "}
+            {!selectedEvent?.cancelled && (
+              <>
+                {isLessThan24 ? (
+                  hasAccess(PERMISSIONS.ManageLateCancellation, userLocations, selectedEvent?.locationId) && (
+                    <Button
+                      type="submit"
+                      onClick={() => setAppointmentCancel(true)}
+                      sx={DialogStyles().appointmentCancelBtnBorder}
+                    >
+                      {locales[language].CANCEL_APPOINTMENT}
+                    </Button>
+                  )
+                ) : (
+                  <Button
+                    type="submit"
+                    onClick={() => setAppointmentCancel(true)}
+                    sx={DialogStyles().appointmentCancelBtnBorder}
+                  >
+                    {locales[language].CANCEL_APPOINTMENT}
+                  </Button>
+                )}
+              </>
+            )}
+            {!isCheckIn && (
+              <>
+                {!selectedEvent?.cancelled &&
+                  hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
+                    <>
+                      {!appointmentDetails?.recurringType ? (
+                        <Button
+                          onClick={() => {
+                            handleRescheduling(false);
+                          }}
+                          sx={DialogStyles().proceedButtons}
+                        >
+                          {locales[language].RESCHEDULE}
+                        </Button>
+                      ) : (
+                        <>
+                          <Button
+                            id="basic-button"
+                            aria-controls={open ? "basic-menu" : undefined}
+                            aria-haspopup="true"
+                            aria-expanded={open ? "true" : undefined}
+                            sx={DialogStyles().proceedButtons}
+                            onClick={handleClick}
+                          >
+                            {locales[language].RESCHEDULE}
+                          </Button>
+                          <Menu
+                            id="basic-menu"
+                            anchorEl={anchorEl}
+                            open={open}
+                            onClose={handleClose}
+                            MenuListProps={{
+                              "aria-labelledby": "basic-button"
+                            }}
+                            anchorOrigin={{
+                              vertical: "top",
+                              horizontal: "center"
+                            }}
+                            transformOrigin={{
+                              vertical: "bottom",
+                              horizontal: "center"
+                            }}
+                          >
+                            <MenuItem
+                              onClick={() => {
+                                handleRescheduling(false);
+
+                                handleClose();
+                              }}
+                            >
+                              {locales[language].THIS_SESSION}
+                            </MenuItem>
+                            <MenuItem
+                              onClick={() => {
+                                handleRescheduling(true);
+                                handleClose();
+                              }}
+                            >
+                              {locales[language].FUTURE_SESSION}
+                            </MenuItem>
+                          </Menu>
+                        </>
+                      )}
+                    </>
+                  )}
+              </>
+            )}
+          </>
+        ) : (
+          ""
+        )}
+      </Box>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 export default AppointmentDetails;

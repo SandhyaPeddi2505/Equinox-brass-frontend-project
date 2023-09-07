@@ -11,6 +11,7 @@ import {
   TablePagination,
   IconButton
 } from "@mui/material";
+import "../index.scss";
 import ClientStyles from "../ClientStyleConstants";
 import DataDetailsComponent from "../components/dataDetailsComponent";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -18,16 +19,16 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
 import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
-
+import { getCurrencyByCountryCode } from "@utils/common";
 function Row(props) {
   const { row } = props;
   const [open, setOpen] = React.useState(false);
 
   return (
     <React.Fragment>
-      <TableRow key={row.servicePackageName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
+      <TableRow key={row?.servicePackageName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
         <TableCell component="th" scope="row" sx={ClientStyles().tableBody}>
-          {row.servicePackageName}
+          {row?.servicePackageName}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.startDate ? <>{moment(row.startDate).format(DATE_CONFIG.DATE_FORMAT)}</> : "--"}
@@ -38,17 +39,18 @@ function Row(props) {
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.location}
         </TableCell>
-        <TableCell align="left" sx={ClientStyles().tableBody}>
-          ${row.totalAmount}
-        </TableCell>
+        {/* <TableCell align="left" sx={ClientStyles().tableBody}>
+          {getCurrencyByCountryCode(row?.countryCode)}
+          {row.totalAmount}
+        </TableCell> */}
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.quantity}
         </TableCell>
-        <TableCell>
+        {/* <TableCell>
           <IconButton aria-label="expand row" size="small" onClick={() => setOpen(!open)}>
             {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
           </IconButton>
-        </TableCell>
+        </TableCell> */}
       </TableRow>
       <TableRow>
         <TableCell style={{ padding: 0 }} colSpan={7}>
@@ -95,7 +97,18 @@ export default function ClientDataTable(props) {
   return (
     <Box>
       <TableContainer>
-        <Table sx={{ minWidth: 500, margin: "0", backgroundColor: "white" }} aria-label="simple table">
+        <Table
+          sx={{
+            minWidth: 500,
+            margin: "0",
+            backgroundColor: "white",
+            "&.MuiDataGrid-root": {
+              borderTop: "none !important",
+              borderBottom: "none !important"
+            }
+          }}
+          aria-label="simple table"
+        >
           <TableHead>
             <TableRow>
               {cell.map((cellName) => {

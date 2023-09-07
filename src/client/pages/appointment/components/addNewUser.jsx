@@ -1,21 +1,22 @@
-import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
-
-import { Autocomplete, Typography, Box, Button, Grid } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Typography, Box, Grid, TextField, IconButton } from "@mui/material";
 import TextFieldInput from "@components/textField";
-import { find as _find, isEmpty } from "lodash";
+import { get as isEmpty } from "lodash";
 import { locales } from "@translations";
-import customerServices from "@assets/images/customer-services.jpg";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { REGEX, errorMessage } from "@config/app-config";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import { Controller } from "react-hook-form";
+import Backdrop from "@components/loader";
+import { Close } from "@mui/icons-material";
 
-const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch }) => {
+const AddNewUser = ({ control, setIsShowAddAppointmentLine, getValues, watch, setHookFormName, handleClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const addNewClientLoading = useSelector((state) => state.addNewClientReducer?.addClientListing?.loading);
   const { language } = globalReducer;
   const { firstName, lastName, email, phone } = getValues();
 
   useEffect(() => {
-    setIsShowAddAppointmentLine(true);
     watch("firstName");
     watch("lastName");
     watch("email");
@@ -23,23 +24,48 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
   }, []);
 
   useEffect(() => {
-    if (!isEmpty(firstName) && !isEmpty(lastName) && !isEmpty(email) && !isEmpty(phone)) {
+    if (firstName && lastName) {
+      setHookFormName(firstName + " " + lastName);
+    } else if (!isEmpty(firstName) && !isEmpty(lastName) && !isEmpty(email) && !isEmpty(phone)) {
       setIsShowAddAppointmentLine(true);
     } else {
       setIsShowAddAppointmentLine(false);
+      setHookFormName("");
     }
   }, [firstName, lastName, email, phone]);
 
-  return (
-    <>
-      <Box sx={{ margin: "60px" }}>
-        <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-          {locales[language].ADD_NEW_CUSTOMER}
-        </Typography>
-        <Typography variant="body2" sx={{ marginBottom: "16px" }}>
-          {locales[language].MENDETORY_FIELDS}
-        </Typography>
-        <Grid container spacing={2}>
+  const validatePhone = async (phone) => {
+    if (phone && phone?.length !== 10) {
+      return errorMessage.phoneNumberLength;
+    }
+    return true;
+  };
+  const validateEmailExists = async (email) => {
+    if (!REGEX.EMAILVALID.test(email)) {
+      return errorMessage.validEmail;
+    }
+  };
+
+  return addNewClientLoading ? (
+    <Backdrop open={addNewClientLoading} />
+  ) : (
+    <form>
+      <Box sx={AppointmentStyles().newAppointmentBox}>
+        <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+          <Box>
+            <Typography sx={AppointmentStyles().dialogTitle}>{locales[language].ADD_NEW_CUSTOMER}</Typography>
+            <Typography sx={AppointmentStyles().dialogTitleDesc}>{locales[language].MENDETORY_FIELDS}</Typography>
+          </Box>
+          <IconButton
+            aria-label="close"
+            color="inherit"
+            onClick={handleClose}
+            sx={AppointmentStyles().appointmentIconButton}
+          >
+            <Close sx={AppointmentStyles().appointmentClose} />
+          </IconButton>
+        </Box>
+        <Grid container spacing={3} mt={1}>
           <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired
@@ -47,7 +73,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
               label={locales[language].FIRST_NAME}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
+              sx={{ mb: 3 }}
               control={control}
               pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
             />
@@ -59,38 +85,70 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
               label={locales[language].LAST_NAME}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
+              sx={{ mb: 3 }}
               control={control}
-              pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+              pattern={{ value: REGEX.NAME, message: errorMessage.validText }}
             />
           </Grid>
           <Grid item lg={6} md={6}>
-            <TextFieldInput
-              isRequired
-              id="email"
-              label={locales[language].EMAIL}
-              variant="outlined"
-              fullWidth
-              sx={{ mb: 2 }}
+            <Controller
+              name="email"
               control={control}
-              pattern={{ value: REGEX.EMAILVALID, message: errorMessage.validEmail }}
+              rules={{
+                required: errorMessage.Required,
+                pattern: { value: REGEX.EMAILVALID, message: errorMessage.validEmail },
+                validate: validateEmailExists
+              }}
+              render={({ field, fieldState: { error } }) => (
+                <>
+                  <TextField
+                    id="email"
+                    name="email"
+                    label={locales[language].EMAIL_ID}
+                    variant="outlined"
+                    fullWidth
+                    {...field}
+                    sx={{ mb: 2 }}
+                    error={error}
+                    helperText={error ? error.message : null}
+                    onChange={(e) => {
+                      field.onChange(e);
+                    }}
+                  />
+                </>
+              )}
             />
           </Grid>
           <Grid item lg={6} md={6}>
-            <TextFieldInput
+            <Controller
+              name="phone"
               control={control}
-              isRequired
-              id="phone"
-              label={locales[language].PHONE_NUMBER}
-              variant="outlined"
-              fullWidth
-              sx={{ mb: 2 }}
-              pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
+              rules={{
+                required: errorMessage.Required,
+                pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber },
+                validate: validatePhone
+              }}
+              render={({ field, fieldState: { error } }) => (
+                <TextField
+                  id="phone"
+                  name="phone"
+                  label={locales[language].PHONE_NUMBER}
+                  variant="outlined"
+                  fullWidth
+                  {...field}
+                  sx={{ mb: 2 }}
+                  error={error}
+                  helperText={error ? error.message : null}
+                  onChange={(e) => {
+                    field.onChange(e);
+                  }}
+                />
+              )}
             />
           </Grid>
         </Grid>
       </Box>
-    </>
+    </form>
   );
 };
 

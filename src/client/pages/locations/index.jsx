@@ -1,15 +1,16 @@
-import React, { useEffect, lazy, useState } from "react";
+import { ACTION_OPTIONS, REDUX_KEYS } from "@config/app-config";
 import { Box, TextField } from "@mui/material";
-import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
+import React, { lazy, useEffect, useState } from "react";
+import { deleteLocation, locationsList } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
-import InputAdornment from "@mui/material/InputAdornment";
+
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import { locationsList, deleteLocation } from "@redux/slices/locations.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { locales } from "@translations";
-import { emitter } from "@utils/emitter";
-import { styleData } from "./locationsStyles";
 import Backdrop from "@components/loader";
+import InputAdornment from "@mui/material/InputAdornment";
+import { emitter } from "@utils/emitter";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "./locationsStyles";
 
 const Table = lazy(() => import("./table/index"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
@@ -96,16 +97,24 @@ const Locations = () => {
       setFilteredList(listData);
       return;
     }
-    const filterBySearch = listData.data?.filter((item) => {
-      if (item.name.toLowerCase().includes(searchVal.toLowerCase())) {
+    const filterBySearch = listData?.data?.filter((item) => {
+      if (item?.name.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
-      } else if (item.zip.includes(searchVal)) {
+      } else if (item?.zip.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
-      } else if (item.locationCode.includes(searchVal)) {
+      } else if (item?.locationCode?.toLowerCase()?.includes(searchVal.toLowerCase())) {
         return item;
       }
     });
     setFilteredList(filterBySearch);
+  };
+
+  const locationsTableList = () => {
+    if (filteredList.length > 0) {
+      return filteredList;
+    } else if (searchedValue !== "" && filteredList.length < 1) {
+      return [];
+    } else return listData.data;
   };
 
   // DATA COLUMNS
@@ -114,7 +123,7 @@ const Locations = () => {
       field: "name",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].LOCATION}</Box>,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 300,
       flex: 1,
       align: "left"
     },
@@ -122,7 +131,7 @@ const Locations = () => {
       field: "phoneNumber",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].PHONE_NUMBER}</Box>,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 145,
       flex: 1,
       align: "left"
     },
@@ -130,7 +139,7 @@ const Locations = () => {
       field: "addressLine1",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ADDRESS_LINE1}</Box>,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 300,
       flex: 1,
       align: "left"
     },
@@ -138,7 +147,7 @@ const Locations = () => {
       field: "locationCode",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].LOCATION_CODE}</Box>,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 50,
       flex: 1,
       align: "left"
     },
@@ -146,7 +155,7 @@ const Locations = () => {
       field: "zip",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ZIP}</Box>,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 25,
       flex: 1,
       align: "left"
     },
@@ -155,7 +164,7 @@ const Locations = () => {
       headerAlign: "center",
       align: "center",
       renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ACTIONS}</Box>,
-      width: 120,
+      width: 70,
       renderCell: (params) => {
         return (
           <Box>
@@ -194,7 +203,7 @@ const Locations = () => {
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );
@@ -211,26 +220,22 @@ const Locations = () => {
         <TextField
           size="small"
           placeholder="Search"
-          sx={{ mb: 2, mt: 4, width: "300px", height: "38px" }}
+          sx={{ mb: 2, mt: 0, width: "300px", height: "38px" }}
           label={"Search Location"}
           onChange={searchValue}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <AttachMoneyIcon />
+                <AttachMoneyIcon style={{ fontSize: "18px" }} />
               </InputAdornment>
-            )
+            ),
+            style: { height: "38px" }
           }}
         />
       </Box>
       <Box mt={2}>
         {listData.data ? (
-          <Table
-            labelRowsPerPage={"Per"}
-            rows={filteredList?.length ? filteredList : listData?.data}
-            rowClickAction={viewDetails}
-            columns={columns}
-          />
+          <Table labelRowsPerPage={"Per"} rows={locationsTableList()} rowClickAction={viewDetails} columns={columns} />
         ) : null}
       </Box>
       <AddLocation isOpen={isOpenAddLocation} onClose={handleDialogCreateOpen} setIsLoading={setIsLoading} />

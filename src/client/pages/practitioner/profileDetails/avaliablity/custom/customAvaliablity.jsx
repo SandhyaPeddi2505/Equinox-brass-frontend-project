@@ -19,7 +19,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
   const [isLoading, setLoading] = useState(false);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [rowRecord, setRowRecord] = useState({});
-  const [avaiablityList, setAvaiablityList] = useState({});
+  const [avaiablityList, setAvaiablityList] = useState([]);
   const dispatch = useDispatch();
   useEffect(() => {
     return () => {
@@ -121,7 +121,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
       field: "days",
       headerName: locales[language].DAYS,
       headerAlign: "left",
-      minWidth: 50,
+      minWidth: 100,
       flex: 1,
       align: "left"
     },
@@ -129,7 +129,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
       field: "startTime",
       headerName: locales[language].START_TIME,
       headerAlign: "left",
-      minWidth: 50,
+      minWidth: 25,
       flex: 1,
       align: "left"
     },
@@ -137,7 +137,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
       field: "endTime",
       headerName: locales[language].END_TIME,
       headerAlign: "left",
-      minWidth: 50,
+      minWidth: 25,
       flex: 1,
       align: "left"
     },
@@ -145,7 +145,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
       field: "note",
       headerName: locales[language].NOTES,
       headerAlign: "left",
-      minWidth: 50,
+      minWidth: 70,
       flex: 1,
       align: "left"
     },
@@ -154,7 +154,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
       headerAlign: "left",
       align: "left",
       headerName: locales[language].ACTIONS,
-      width: 120,
+      width: 100,
       renderCell: (params) => {
         return (
           <Box>
@@ -173,7 +173,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
     <>
       {isLoading ? (
         <Backdrop open={isLoading} />
-      ) : avaiablityList ? (
+      ) : avaiablityList?.length ? (
         <Table
           hiddenColumnData={{
             // Hide columns status and traderName, the other columns will remain visible

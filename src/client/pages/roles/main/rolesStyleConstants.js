@@ -33,6 +33,7 @@ const RolesStyles = () => {
 
   const rolesPaperGrid = {
     padding: "24px",
+    height: "100%",
     maxHeight: "500px",
     overflowY: "auto",
     backgroundColor: (theme) => theme.palette.primary.contrastText,
@@ -96,8 +97,14 @@ const RolesStyles = () => {
   };
 
   const dialogSize = { width: "700px", margin: "auto" };
-  const dialogBorder = { border: "1px solid #EEE", m: 3 };
+  const dialogBorder = { border: "1px solid #EEE", borderRadius: "8px", m: 3 };
   const dialogTitle = { fontSize: "14px", fontWeight: "bold", color: (theme) => theme.palette.header.titleColor };
+  const dialogTitleAddRole = {
+    fontSize: "14px",
+    fontWeight: "bold",
+    color: (theme) => theme.palette.header.titleColor,
+    borderRadius: "8px"
+  };
   const listNoData = { fontWeight: "bold", ml: "15px", p: 2, textAlign: "center" };
   const dialogClose = { color: (theme) => theme.palette.secondary.main, float: "right" };
   const dialogDivider = { ml: 2, mr: 2, mb: 1 };
@@ -129,6 +136,7 @@ const RolesStyles = () => {
     }
   };
   const dialogBackground = { backgroundColor: (theme) => theme.palette.primary.contrastText };
+  const dialogActionBox = { display: "flex", justifyContent: "center !important", gap: "13px" };
   return {
     backgroundColor,
     rolesPaper,
@@ -156,7 +164,9 @@ const RolesStyles = () => {
     deleteLocationIcon,
     subTitleDesc,
     listStyle,
-    dialogBackground
+    dialogBackground,
+    dialogActionBox,
+    dialogTitleAddRole
   };
 };
 

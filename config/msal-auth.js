@@ -58,9 +58,13 @@ export const triggerLogin = () => {
 };
 
 export const triggerLogout = () => {
-  sessionStorage.clear();
+  const logoutRequest = {
+    clientId: process.env.MSAL_AUTH_CLIENT_ID,
+    authority: process.env.MSAL_AUTH_AUTHORITY,
+    postLogoutRedirectUri: "/"
+  };
+  instance.logoutRedirect(logoutRequest);
   localStorage.clear();
-  window.location = "/";
 };
 
 export const getCachedUser = () => {

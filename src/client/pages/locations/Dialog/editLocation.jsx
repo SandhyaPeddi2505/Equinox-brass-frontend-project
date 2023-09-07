@@ -1,41 +1,41 @@
-import React, { useEffect, useState } from "react";
 import {
-  Button,
   Box,
+  Button,
+  CircularProgress,
   Dialog,
-  IconButton,
   DialogActions,
   DialogContent,
+  Divider,
   FormControl,
   Grid,
+  IconButton,
   InputLabel,
   MenuItem,
   Paper,
   Select,
-  Typography,
-  Divider,
-  CircularProgress
+  Typography
 } from "@mui/material";
-import { useDispatch, useSelector } from "react-redux";
-import CloseIcon from "@mui/icons-material/Close";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage } from "@config/app-config";
-import { showSnackBar } from "@redux/slices/global";
+import React, { useEffect, useState } from "react";
 import { locationsList, updateLocation } from "@redux/slices/locations.slice";
+import { useDispatch, useSelector } from "react-redux";
+
+import CloseIcon from "@mui/icons-material/Close";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
-import { styleData } from "../locationsStyles";
-import { locales } from "@translations";
 import { getCachedUser } from "@config/msal-auth";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "../locationsStyles";
 
 const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) => {
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const createdBy = getCachedUser().username;
-
   const dispatch = useDispatch();
 
   const [isLoading, setLoading] = useState(false);
@@ -59,7 +59,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   }, [data, listStates]);
 
   useEffect(() => {
-    handleCityChange({ target: { value: data.cityId } });
+    handleCityChange({ target: { value: data.city } });
   }, [data]);
 
   // TO EDIT COUNTRY,STATE AND CITY
@@ -105,7 +105,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
       address2Line: data.addressLine2,
       countryId: data.countryId,
       stateId: data.stateId,
-      cityId: data.cityId,
+      city: data.city,
       locationCode: data.code,
       zip: data.zip,
       notes: data.notes
@@ -118,7 +118,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
       addressLine2: data.addressLine2,
       countryId: data.countryId,
       stateId: data.state,
-      cityId: data.city,
+      city: data.city,
       locationCode: data.locationCode,
       zip: data.zip,
       notes: data.notes
@@ -155,7 +155,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );
@@ -186,10 +186,12 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
         <Paper variant="outlined" sx={styleData.backgroundColor}>
           <Box sx={styleData.boxDialog}>
             <DialogTitle id="responsive-dialog-title" mt={1} sx={styleData.backgroundColor}>
-              <Typography sx={styleData.dialogTitle}>{locales[language].EDIT_LOCATION}</Typography>
-              <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
-                <CloseIcon />
-              </IconButton>
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Typography sx={styleData.dialogTitle}>{locales[language].EDIT_LOCATION}</Typography>
+                <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
+                  <CloseIcon />
+                </IconButton>
+              </Box>
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -204,7 +206,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].LOCATION}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                     />
                   </Grid>
@@ -215,7 +216,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].LOCATION_CODE}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                     />
                   </Grid>
@@ -226,7 +226,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].ADDRESS_LINE1}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                     />
                   </Grid>
@@ -236,7 +235,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].ADDRESS_LINE2}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                     />
                   </Grid>
@@ -258,9 +256,10 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             }}
                             label="Country"
                             labelId="countryLocation"
+                            MenuProps={styleData.selectListItem}
                           >
                             {Object.values(items.countries).map((country) => (
-                              <MenuItem key={country.id} value={country.id}>
+                              <MenuItem key={country.id} value={country.id} sx={CommonStyleConstants().selectListItem}>
                                 {country.name}
                               </MenuItem>
                             ))}
@@ -287,39 +286,11 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             }}
                             label="State Location"
                             labelId="stateLocation"
+                            MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
                             {Object.values(listStates).map((state) => (
-                              <MenuItem key={state.id} value={state.id}>
+                              <MenuItem key={state.id} value={state.id} sx={CommonStyleConstants().selectListItem}>
                                 {state.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        </FormControl>
-                      )}
-                    />
-                  </Grid>
-                  <Grid item lg={3} md={3}>
-                    <Controller
-                      name="cityId"
-                      control={control}
-                      rules={{ required: "City Required" }}
-                      defaultValue={data.cityId}
-                      render={({ field: { onChange, value } }) => (
-                        <FormControl fullWidth>
-                          <InputLabel id="demo-simple-select-label">{locales[language].CITY}</InputLabel>
-                          <Select
-                            fullWidth
-                            value={value}
-                            onChange={(value) => {
-                              onChange(value);
-                              handleCityChange(value);
-                            }}
-                            label="City Location"
-                            labelId="cityLocation"
-                          >
-                            {Object.values(listCities).map((city) => (
-                              <MenuItem key={city.id} value={city.id}>
-                                {city.name}
                               </MenuItem>
                             ))}
                           </Select>
@@ -330,11 +301,20 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                   <Grid item lg={3} md={3}>
                     <TextFieldInput
                       isRequired
+                      id="city"
+                      label={locales[language].CITY}
+                      variant="outlined"
+                      fullWidth
+                      control={control}
+                    />
+                  </Grid>
+                  <Grid item lg={3} md={3}>
+                    <TextFieldInput
+                      isRequired
                       id="phoneNumber"
                       label={locales[language].PHONE_NUMBER}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                       pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
                       error={!!errors.phone}
@@ -348,7 +328,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].ZIP}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                       pattern={{ value: REGEX.ZIP_CODE, message: errorMessage.validZipCode }}
                       error={!!errors.zip}
@@ -361,7 +340,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                   </Grid>
                 </Grid>
               </DialogContent>
-              <DialogActions sx={(styleData.actionButtonGroup, { marginRight: "20px" })}>
+              <DialogActions sx={styleData.actionButtonGroup}>
                 <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().backButtons}>
                   {locales[language].CANCEL}
                 </Button>

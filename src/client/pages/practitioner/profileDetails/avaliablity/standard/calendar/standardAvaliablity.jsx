@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG, dayOfWeek } from "@config/app-config";
 import { Divider, Button, Box, Typography } from "@mui/material";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
 import Popover from "@mui/material/Popover";
@@ -11,11 +11,14 @@ import { standardAvailabilityList } from "@redux/slices/standardAvailability.sli
 import { getDayNameFromDate, getMilitaryTime, getDateTime } from "@utils/date";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import map from "lodash.map";
-import find from "lodash.find";
 import flatten from "lodash.flatten";
-import "./react-big-calendar.css";
+import "./react-big-calendar-practitioner.scss";
 import { locales } from "@translations";
+import { styleData } from "../../../../practitionerStyles";
 import { deleteAvailability } from "@redux/slices/standardAvailability.slice";
+import purpleBullet from "@assets/images/svg/purple-bullet.svg";
+import greyBullet from "@assets/images/svg/grey-bullet.svg";
+import cancelAppointmentIcon from "@assets/images/svg/exclaimation-icon.svg";
 import DeleteAction from "@assets/images/svg/delete-icon-black.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
 import AllLocationsIcon from "@assets/images/svg/all-locations-pin-icon.svg";
@@ -27,7 +30,7 @@ const DragAndDropCalendar = withDragAndDrop(Calendar);
 const CreateAvailabilityDialog = lazy(() => import("./dialog/createAvailabilityDialog"));
 const UpdateAvailabilityDialog = lazy(() => import("./dialog/updateAvailabilityDialog"));
 
-const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoading, setIsLoading }) => {
+const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timezone }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [eventDetails, setevent] = useState([]);
@@ -41,6 +44,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
   const [isPopOver, setIsPopOver] = React.useState(null);
   const [showAllLocations, setShowAllLocations] = useState(true);
   const [allLocationRecords, setAllLocationsRecords] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
@@ -72,26 +76,49 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
     };
   }, [updateView]);
 
+  const getDateByDay = (day) => {
+    switch (day.toLowerCase()) {
+      case dayOfWeek.SUNDAY.toLowerCase():
+        return "2023-05-07";
+      case dayOfWeek.MONDAY.toLowerCase():
+        return "2023-05-08";
+      case dayOfWeek.TUESDAY.toLowerCase():
+        return "2023-05-09";
+      case dayOfWeek.WEDNESDAY.toLowerCase():
+        return "2023-05-10";
+      case dayOfWeek.THRUSDAY.toLowerCase():
+        return "2023-05-11";
+      case dayOfWeek.FRIDAY.toLowerCase():
+        return "2023-05-12";
+      case dayOfWeek.SATURDAY.toLowerCase():
+        return "2023-05-13";
+    }
+  };
+
   const getScheduleSlotsByLocations = (standardAvaliabilityRecords, locationId) => {
-    const currentLocationDetails = find(standardAvaliabilityRecords.empWorkingHours, { locationId });
-    const tempData = [];
-    setWorkingHoursId(currentLocationDetails?.id);
-    const locationName = currentLocationDetails?.locationName ? currentLocationDetails?.locationName : "";
-    const scheduledData = map(currentLocationDetails?.avalabilities, (availability, key) => {
-      const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);
-      return map(availability.timeSlots, (timeSlots, key) => {
-        const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
-        const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
-        tempData.push({
-          id: 0,
-          title: locationName,
-          start: new Date(dateWitStartTime),
-          end: new Date(dateWitEndTime),
-          locationId
-        });
-      })[0];
-    });
-    return tempData;
+    if (locationId && standardAvailabilityList) {
+      const currentLocationDetails = standardAvaliabilityRecords?.empWorkingHours?.find(
+        (x) => parseInt(x.locationId) === parseInt(locationId)
+      );
+      const tempData = [];
+      setWorkingHoursId(currentLocationDetails?.id);
+      const locationName = currentLocationDetails?.locationName ? currentLocationDetails?.locationName : "";
+      const scheduledData = map(currentLocationDetails?.avalabilities, (availability, key) => {
+        const availabilityDate = moment(getDateByDay(availability?.dayOfWeek)).format(DATE_CONFIG.FORMAT);
+        return map(availability?.timeSlots, (timeSlots, key) => {
+          const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
+          const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
+          tempData.push({
+            id: 0,
+            title: locationName,
+            start: new Date(dateWitStartTime),
+            end: new Date(dateWitEndTime),
+            locationId
+          });
+        })[0];
+      });
+      return tempData;
+    }
   };
 
   const getScheduleSlotsAllLocations = (standardAvaliabilityRecords) => {
@@ -101,7 +128,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
       const locationId = record.locationId;
       setWorkingHoursId(record.id);
       return map(record.avalabilities, (availability, key) => {
-        const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);
+        const availabilityDate = moment(getDateByDay(availability?.dayOfWeek)).format(DATE_CONFIG.FORMAT);
         return map(availability.timeSlots, (timeSlots, key) => {
           const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
           const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
@@ -131,7 +158,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
         // the day header in the 'week' and 'day' (Time Grid) views
         dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
         // the time in the gutter in the Time Grid views
-        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "hh:mm a", culture)
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "h A", culture)
       }
     }),
     []
@@ -171,7 +198,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
     setEndTime(getMilitaryTime(end));
     setSlotDate(getDateTime(start, false));
     setLocationName(title);
-    setIsPopOver(e.target);
+    if (selectedLocationId === event.locationId) setIsPopOver(e.target);
   };
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
@@ -204,16 +231,19 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
     };
     dispatch(deleteAvailability(data))
       .then((resp) => {
+        const errMsg = resp?.error?.message;
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].AVAILABILITY.concat(
-              " ",
-              locales[language].DELETED,
-              " ",
-              locales[language].SUCCESSFULLY
-            ),
-            type: "success"
+            message:
+              errMsg ||
+              locales[language].AVAILABILITY.concat(
+                " ",
+                locales[language].DELETED,
+                " ",
+                locales[language].SUCCESSFULLY
+              ),
+            type: errMsg ? "error" : "success"
           })
         );
         handleDialogDeleteOpen(false);
@@ -233,7 +263,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
     let backgroundColor = "#BAAAEC";
     let color = "#232429";
 
-    if (event.locationId !== parseInt(selectedLocationId)) {
+    if (parseInt(event?.locationId) !== parseInt(selectedLocationId)) {
       backgroundColor = "#F0F0F0";
       color = "rgba(132, 133, 143, 0.8)";
     }
@@ -253,7 +283,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
   };
 
   return !isLoading ? (
-    <>
+    <div className="standardAvailability">
       <Box
         sx={{
           display: "flex",
@@ -272,15 +302,22 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
               fontWeight: "400",
               fontSize: "12px",
               color: (theme) => theme.palette.header.groupText,
-              marginRight: "8px"
+              marginRight: "24px",
+              alignSelf: "center"
             }}
           >
-            <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#BAAAEC" }} />
+            <img src={purpleBullet} style={{ marginRight: "8px", marginBottom: "-3px" }} />
             {locales[language].CURRENT_LOCATION}
           </Typography>
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}>
-            {" "}
-            <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#F0F0F0" }} />
+          <Typography
+            sx={{
+              fontWeight: "400",
+              fontSize: "12px",
+              color: (theme) => theme.palette.header.groupText,
+              alignSelf: "center"
+            }}
+          >
+            <img src={greyBullet} style={{ marginRight: "8px", marginBottom: "-3px" }} />
             {locales[language].DIFFERENT_LOCATION}
           </Typography>
         </Box>
@@ -318,6 +355,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
         selectable
         resizable
         eventPropGetter={eventStyleGetter}
+        min={new Date(0, 0, 0, 7, 0, 0)}
+        max={new Date(0, 0, 0, 22, 5, 0)}
       />
       <Popover
         id={popOverId}
@@ -326,18 +365,18 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
         onClose={handleClose}
         anchorOrigin={{
           vertical: "center",
-          horizontal: "right"
+          horizontal: "center"
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "left"
         }}
         sx={{ width: "125px", height: "auto" }}
       >
         <Button
-          sx={{
-            p: 2,
-            textTransform: "capitalize",
-            fontWeight: "600",
-            fontSize: "11px",
-            color: (theme) => theme.palette.header.groupText
-          }}
+          disableRipple
+          disableElevation
+          sx={styleData.popOverButton}
           onClick={() => {
             handleDialogUpdateOpen();
           }}
@@ -346,22 +385,14 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
           {locales[language].EDIT}
         </Button>
         <Divider sx={{ ml: 2, mr: 2 }}></Divider>
-        <Button
-          sx={{
-            p: 2,
-            textTransform: "capitalize",
-            fontWeight: "600",
-            fontSize: "11px",
-            color: (theme) => theme.palette.header.groupText
-          }}
-          onClick={() => handleDialogDeleteOpen()}
-        >
+        <Button disableRipple disableElevation sx={styleData.popOverButton} onClick={() => handleDialogDeleteOpen()}>
           <img src={DeleteAction} style={{ marginRight: "8px" }} />
           {locales[language].DELETE}
         </Button>
       </Popover>
       <CreateAvailabilityDialog
         isOpen={isOpen}
+        timezone={timezone}
         onClose={handleDialogCreateOpen}
         locationId={selectedLocationId}
         employeeId={employeeId}
@@ -372,6 +403,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
         onClose={handleDialogUpdateOpen}
         locationId={selectedLocationId}
         locationName={locationName}
+        timezone={timezone}
         workingHoursId={workingHoursId}
         employeeId={employeeId}
         slotStartTime={startTime}
@@ -381,16 +413,23 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={handleDialogDeleteOpen}
-        btnTxt={locales[language].YES}
-        btnCancelTxt={locales[language].NO}
-        showCancel={true}
+        showStandard={true}
         onSave={() => handleDelete()}
       >
-        <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
+        <Box sx={{ textAlign: "center", padding: "32px , 52px", marginTop: "0px" }}>
+          <img src={cancelAppointmentIcon} height="50" />
+          <Typography
+            sx={{ color: "#232429", fontSize: "19px", fontWeight: "600", marginBottom: "18px", marginTop: "26px" }}
+          >
+            {locales[language].ARE_YOU_SURE}
+          </Typography>
+          <Typography sx={{ color: "#232429", fontSize: "14px", fontWeight: "600" }}>
+            {locales[language].DELETE_AVAILABILITY}
+          </Typography>
+          <Typography sx={{ color: "#232429", fontSize: "14px", fontWeight: "600" }}>{locationName}</Typography>
         </Box>
       </ConfirmDialog>
-    </>
+    </div>
   ) : (
     <Backdrop open={isLoading} />
   );

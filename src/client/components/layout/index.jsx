@@ -8,6 +8,7 @@ import { useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { InteractionStatus } from "@azure/msal-browser";
 import { getCachedUser } from "@config/msal-auth";
 import { useLocation } from "react-router-dom";
+import "@assets/scss/index.scss";
 
 // import route paths
 
@@ -66,19 +67,20 @@ export default function BaseLayout({ children }) {
             overflowY: "auto"
           }}
         >
-          <Header
-            IsHidden={IsHidden}
-            user={user}
-            handleDrawerToggle={handleDrawerToggle}
-            sx={{ paddingRight: { sm: "0px", md: "0px", lg: location.pathname === rootPath ? "0px" : "100px" } }}
-          />
+          {isAuthenticated && (
+            <Header
+              IsHidden={IsHidden}
+              user={user}
+              handleDrawerToggle={handleDrawerToggle}
+              sx={{ paddingRight: { sm: "0px", md: "0px", lg: location.pathname === rootPath ? "0px" : "100px" } }}
+            />
+          )}
           {IsHidden && showRender && children}
           {!IsHidden && (
             <>
               <Box
                 sx={{
                   marginTop: "26px",
-                  p: 2,
                   height: `calc(100vh - (${toolbar?.minHeight}px + ${8}px))`,
                   backgroundColor: (theme) => theme.palette.background.default,
                   paddingRight: { sm: "0px", md: "30px", lg: location.pathname === rootPath ? "0px" : "100px" },

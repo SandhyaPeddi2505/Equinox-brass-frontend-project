@@ -1,19 +1,22 @@
 import "./index.scss";
 
-import { ACTION_OPTIONS, successMessage } from "@config/app-config";
-import { Box, Button, Checkbox, TextField,Chip, Switch, } from "@mui/material";
+import { ACTION_OPTIONS, successMessage, constants } from "@config/app-config";
+import { Box, Button, Checkbox, Chip, Switch, TextField } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
 import { DisabledByDefaultRounded, KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 
+import Backdrop from "@components/loader";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 import InputAdornment from "@mui/material/InputAdornment";
 import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import Backdrop from "@components/loader";
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
@@ -34,10 +37,12 @@ const Users = () => {
   const [showInactiveUsers, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
-
+  const selectedSpaLocation = decryptBase64ToJSONArray(
+    localStorage.getItem(constants?.selectedSpaLocation)
+  )?.locationId;
   const getUsersList = (loading, loadData) => {
     if (loading) setIsLoading(true);
-    dispatch(getUsers())
+    dispatch(getUsers(selectedSpaLocation))
       .unwrap()
       .then((response) => {
         setUserList(manageUsersData(response.users));
@@ -81,7 +86,7 @@ const Users = () => {
     if (option === ACTION_OPTIONS.DELETE) {
       setDeleteOpen(!isDeleteOpen);
     } else if (option === ACTION_OPTIONS.EDIT) {
-      viewDetails(rowData)
+      viewDetails(rowData);
     }
   };
   const handleChange = (event) => {
@@ -138,29 +143,40 @@ const Users = () => {
         );
       });
   };
+
+  const CustomTooltip = styled(({ className, ...props }) => <Tooltip {...props} classes={{ popper: className }} />)(
+    ({ theme }) => ({
+      [`& .${tooltipClasses.tooltip}`]: {
+        backgroundColor: "#232429",
+        color: "#DDDEE4",
+        fontSize: 11,
+        borderRadius: "0px"
+      }
+    })
+  );
   const columns = [
     {
       field: "userId",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].USER_ID}</Box>,
       headerAlign: "left",
-      minWidth: 50,
-      flex: 1,
+      minWidth: 70,
+      flex: 0.5,
       align: "left"
     },
     {
       field: "firstName",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].FIRST_NAME}</Box>,
       headerAlign: "left",
-      minWidth: 150,
-      flex: 1,
+      flex: 0.4,
+      minWidth: 120,
       align: "left"
     },
     {
       field: "lastName",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].LAST_NAME}</Box>,
       headerAlign: "left",
-      minWidth: 150,
-      flex: 1,
+      flex: 0.5,
+      minWidth: 130,
       align: "left"
     },
     {
@@ -168,32 +184,48 @@ const Users = () => {
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].EMAIL}</Box>,
       headerAlign: "left",
       minWidth: 150,
-      flex: 1,
+      flex: 1.1,
       align: "left"
     },
     {
       field: "userLocationRoles",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].LOCATIONS}</Box>,
       headerAlign: "left",
-      minWidth: 160,
-      flex: 1,
+      minWidth: 150,
+      flex: 1.2,
       align: "left",
       renderCell: (params) => {
         const locations = params?.row?.userLocationRoles || [];
         return (
           <>
             {locations?.length > 0 ? (
-              <Box>
-                {locations?.slice(0, 2).map((location, index) => {
-                  return (
-                    <span>
-                      {location?.locationName}
-                      {locations?.length - 1 > index && ", "}
-                    </span>
-                  );
-                })}
-                {locations?.length > 2 && <span>{`+${locations?.length - 2}`}</span>}
-              </Box>
+              <CustomTooltip
+                title={
+                  <Box>
+                    {locations?.slice(0, 2).map((location, index) => {
+                      return (
+                        <span key={index}>
+                          {location?.locationName}
+                          {locations?.length - 1 > index && ", "}
+                        </span>
+                      );
+                    })}
+                    {locations?.length > 2 && <span>{`+${locations?.length - 2}`}</span>}
+                  </Box>
+                }
+              >
+                <Box>
+                  {locations?.slice(0, 2).map((location, index) => {
+                    return (
+                      <span key={index}>
+                        {location?.locationName}
+                        {locations?.length - 1 > index && ", "}
+                      </span>
+                    );
+                  })}
+                  {locations?.length > 2 && <span>{`+${locations?.length - 2}`}</span>}
+                </Box>
+              </CustomTooltip>
             ) : (
               "--"
             )}
@@ -207,38 +239,14 @@ const Users = () => {
 
       width: 100,
       headerAlign: "left",
+      minWidth: 70,
+      flex: 0.5,
       align: "left",
       renderCell: (params) => {
         return (
           <Box>
-            {!params.row.accessLocked && (
-              <Chip
-              label={'ACTIVE'}
-              sx={{
-                height: "20px",
-                width: "80px",
-                backgroundColor: (theme) =>
-                    theme.palette.success.contrastText,
-                color: (theme) =>theme.palette.success.main ,
-                border: 1,
-                borderColor: (theme) => theme.palette.success.main
-              }}
-            ></Chip>
-            )}
-            {params.row.accessLocked && (
-              <Chip
-              label={'INACTIVE'}
-              sx={{
-                height: "20px",
-                width: "80px",
-                backgroundColor: (theme) =>
-                theme.palette.error.contrastText,
-                color: (theme) =>theme.palette.error.main,
-                border: 1,
-                borderColor: (theme) => theme.palette.error.main
-              }}
-            ></Chip>
-            )}
+            {!params.row.accessLocked && <Chip label={"ACTIVE"} sx={UserStyles().activeChip}></Chip>}
+            {params.row.accessLocked && <Chip label={"INACTIVE"} sx={UserStyles().inactiveChip}></Chip>}
           </Box>
         );
       }
@@ -246,6 +254,8 @@ const Users = () => {
     {
       field: "actions",
       headerAlign: "left",
+      minWidth: 70,
+      flex: 0.5,
       align: "left",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].ACTIONS}</Box>,
 
@@ -279,7 +289,7 @@ const Users = () => {
       .unwrap()
       .then((resp) => {
         getUsersList();
-        dispatch(getUsers())
+        dispatch(getUsers(selectedSpaLocation));
         dispatch(
           showSnackBar({
             open: true,
@@ -304,8 +314,8 @@ const Users = () => {
   };
 
   const viewDetails = (rowData) => {
-      setRowRecord(rowData);
-      setDetailsOpen(!isDetailsDialogOpen);
+    setRowRecord(rowData);
+    setDetailsOpen(!isDetailsDialogOpen);
   };
   const closeDetails = () => {
     setDetailsOpen(!isDetailsDialogOpen);
@@ -377,9 +387,10 @@ const Users = () => {
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <Search />
+                <Search style={{ fontSize: 18 }} />
               </InputAdornment>
-            )
+            ),
+            style: { height: "38px" }
           }}
         />
         <Button
@@ -391,7 +402,7 @@ const Users = () => {
       </Box>
 
       {!isLoading ? (
-        <Table labelRowsPerPage={"Per"}  rows={usersList()} columns={columns} />
+        <Table labelRowsPerPage={"Per"} rows={usersList()} columns={columns} />
       ) : (
         <Backdrop open={isLoading} />
       )}

@@ -124,9 +124,25 @@ export default function AddNewRoleDialog(props) {
         <Paper variant="outlined" sx={RolesStyles().dialogBackground}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <Box sx={RolesStyles().dialogBorder}>
-              <DialogTitle id="responsive-dialog-title" sx={RolesStyles().dialogBackground}>
-                <Box sx={{ display: "flex", justifyContent: "space-between", marginLeft: "4px", marginRight: "1px" }}>
-                  <Typography component="span" sx={RolesStyles().dialogTitle}>
+              <DialogTitle
+                id="responsive-dialog-title"
+                sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, borderRadius: "8px" }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    marginLeft: "4px",
+                    marginRight: "1px"
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontSize: "14px",
+                      fontWeight: "bold",
+                      color: (theme) => theme.palette.header.titleColor
+                    }}
+                  >
                     {locales[language].ADD_NEW_ROLE}
                   </Typography>
                   <CloseIcon onClick={closeDialog} sx={RolesStyles().dialogClose}></CloseIcon>
@@ -136,13 +152,27 @@ export default function AddNewRoleDialog(props) {
                 <Divider sx={RolesStyles().dialogDivider}></Divider>
               </Box>
               <DialogContent sx={RolesStyles().backgroundColor}>
-                <Box sx={{ mb: 3 }}>
+                <Box sx={{ marginBottom: "24px" }}>
                   <TextFieldInput
                     isRequired
                     type={"text"}
                     control={control}
                     id="roleName"
-                    label={locales[language].ROLE.concat(" ", locales[language].NAME)}
+                    label={
+                      <span
+                        style={{
+                          fontWeight: "400",
+
+                          fontSize: "12px",
+
+                          color: "#CCCCCC",
+
+                          "&:hover": { color: "#000" }
+                        }}
+                      >
+                        {locales[language].ROLE.concat(" ", locales[language].NAME)}
+                      </span>
+                    }
                     variant="outlined"
                     fullWidth
                     sx={{ marginBottom: "12px" }}
@@ -155,11 +185,28 @@ export default function AddNewRoleDialog(props) {
                     type={"text"}
                     control={control}
                     id="roleDescription"
-                    label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
+                    label={
+                      <span
+                        style={{
+                          fontWeight: "400",
+
+                          fontSize: "12px",
+
+                          color: "#CCCCCC",
+
+                          "&:hover": { color: "#000" }
+                        }}
+                      >
+                        {locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
+                      </span>
+                    }
                     variant="outlined"
                     fullWidth
                     sx={{ marginTop: "12px" }}
-                    pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                    pattern={[
+                      { value: REGEX.ALPHABATES, message: errorMessage.validText },
+                      { value: REGEX.NUMERIC, message: errorMessage.validText }
+                    ]}
                   />
                 </Box>
                 <Box>
@@ -187,14 +234,14 @@ export default function AddNewRoleDialog(props) {
                   assignButtonText="Assign Permission"
                 />
               </DialogContent>
-              <DialogActions sx={{ display: "flex", justifyContent: "center" }}>
+              <Box sx={RolesStyles().dialogActionBox}>
                 <Button autoFocus onClick={closeDialog} sx={RolesStyles().cancelRoleButton}>
                   {locales[language].CANCEL}
                 </Button>
                 <Button type="submit" onClick={validationMessage} autoFocus sx={RolesStyles().addRoleButton}>
                   {locales[language].ADD_ROLE}
                 </Button>
-              </DialogActions>
+              </Box>
             </Box>
           </form>
         </Paper>

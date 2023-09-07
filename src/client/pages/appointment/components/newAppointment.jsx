@@ -1,34 +1,43 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Typography, Box, Button } from "@mui/material";
+import { Typography, Box, Button, IconButton } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
-import customerServices from "@assets/images/customer-services.jpg";
+import customerServices from "@assets/images/customer-services.png";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import NewAppointmentDetails from "./newAppointmentDetails";
 import { showSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import AddNewUser from "./addNewUser";
-import SearchField from "./searchField";
+import AutoCompleteSearch from "./autoCompleteSearch";
 import { USER_APPROACH } from "@config/app-config";
 
 const NewAppointment = ({
   control,
   watch,
-  customerId,
+  handleClose,
+  externalId,
   customers,
   errors,
   getValues,
   register,
-  setCustomerId,
+  setExternalId,
   setCustomers,
   selectedCustomer,
   setSelectedCustomer,
   setIsShowAddAppointmentLine,
   setSelectUserApproach,
   selectUserApproach,
-  setIsShowBackButton
+  setIsShowBackButton,
+  isFormEditMode,
+  isDisableFormValues,
+  setSelectedStates,
+  setPreferredLocationName,
+  setHookFormName,
+  isUpdateAppointment,
+  isQuickBook
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -36,11 +45,12 @@ const NewAppointment = ({
   const [loading, setLoading] = useState(false);
 
   const getSuggestions = async (e) => {
-    const word = e?.target?.value;
+    const word = e?.target?.value?.replace(/[\/\\]/g, "  ");
     const paginationData = {
       searchData: word || "*",
       page: 0,
-      pageSize: 0
+      pageSize: 0,
+      isClientSearch: false
     };
     if (word && typeof word === "string") {
       setLoading(true);
@@ -52,7 +62,7 @@ const NewAppointment = ({
             const modifiedData = resp.data.filteredClient.map((item) => {
               return {
                 ...item,
-                value: item.clientId,
+                value: item.externalId,
                 name: `${item.firstName} ${item.lastName}`
               };
             });
@@ -76,17 +86,35 @@ const NewAppointment = ({
     <>
       {selectUserApproach !== USER_APPROACH.NEW ? (
         <Box sx={AppointmentStyles().newAppointmentBox}>
-          <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].NEW_APPOINTMENT}</Typography>
-          <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_OR_ADD_CUSTOMER}</Typography>
-          <SearchField
+          <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+            <Box>
+              <Typography sx={AppointmentStyles().preferenceDialogTitle}>
+                {isUpdateAppointment ? locales[language].RESCHEDULE_APPOINTMENT : locales[language].NEW_APPOINTMENT}
+              </Typography>
+              <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_OR_ADD_CUSTOMER}</Typography>
+            </Box>
+            <IconButton
+              aria-label="close"
+              color="inherit"
+              onClick={handleClose}
+              sx={AppointmentStyles().appointmentIconButton}
+            >
+              <CloseIcon sx={AppointmentStyles().appointmentClose} />
+            </IconButton>
+          </Box>
+
+          <AutoCompleteSearch
             id="disabled-options-demo"
             loading={loading}
+            disabled={isDisableFormValues}
             onChange={(event, value) => {
               if (event.target.value) {
                 setSelectUserApproach(USER_APPROACH.EXISTING);
                 setIsShowBackButton(true);
                 setSelectedCustomer(value);
-                setCustomerId(value.clientId);
+                setExternalId(value.externalId);
+                setSelectedStates({});
+                setPreferredLocationName(null);
               }
             }}
             resetField={() => {
@@ -95,12 +123,12 @@ const NewAppointment = ({
             getSuggestions={getSuggestions}
             value={selectedCustomer}
             options={customers}
-            optionId={"clientId"}
+            optionId={"externalId"}
             optionLabel={"name"}
             noOptionsText={locales[language].NOCOUSTOMER}
           />
           {selectUserApproach === USER_APPROACH.EXISTING ? (
-            <NewAppointmentDetails customerId={customerId} />
+            <NewAppointmentDetails externalId={externalId} isQuickBook={isQuickBook} />
           ) : (
             !selectUserApproach && (
               <>
@@ -109,10 +137,11 @@ const NewAppointment = ({
                   {locales[language].SCHEDULE_APPOINTMENT}
                 </Typography>
                 <Button
-                  sx={CommonStyleConstants().borderBlueButtons}
+                  sx={CommonStyleConstants().borderBlueButtonsAppointment}
                   onClick={() => {
                     setSelectUserApproach(USER_APPROACH.NEW);
                     setIsShowBackButton(true);
+                    setExternalId(null);
                   }}
                 >
                   {locales[language]._ADD_NEW}
@@ -125,11 +154,13 @@ const NewAppointment = ({
         selectUserApproach === USER_APPROACH.NEW && (
           <AddNewUser
             control={control}
+            handleClose={handleClose}
             watch={watch}
             errors={errors}
             register={register}
             getValues={getValues}
             setIsShowAddAppointmentLine={setIsShowAddAppointmentLine}
+            setHookFormName={setHookFormName}
           />
         )
       )}

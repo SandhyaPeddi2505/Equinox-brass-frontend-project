@@ -169,7 +169,7 @@ export default function ServiceGroupDialog(props) {
                     variant="outlined"
                     fullWidth
                     sx={{ marginBottom: "12px" }}
-                    pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                    pattern={{ message: errorMessage.validText }}
                   />
                 </Box>
                 <TextField
@@ -205,16 +205,24 @@ export default function ServiceGroupDialog(props) {
                   </Typography>
                   <Divider sx={{ ml: 4, mr: 4 }} />
                   <MenuItem
+                    disableRipple
                     sx={{
                       padding: "8px 26px",
                       backgroundColor: "#fff",
                       "&:hover": {
                         backgroundColor: "#fff",
                         cursor: "pointer"
+                      },
+                      "&.MuiMenuItem-root.Mui-selected": {
+                        backgroundColor: "#fff",
+                        "&:hover": {
+                          backgroundColor: "#fff"
+                        }
                       }
                     }}
                   >
                     <List
+                      disableRipple
                       component="div"
                       sx={{
                         paddingTop: "0px",
@@ -227,6 +235,7 @@ export default function ServiceGroupDialog(props) {
                       }}
                     >
                       <ListItemButton
+                        disableRipple
                         height="24"
                         sx={{
                           padding: "0",

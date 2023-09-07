@@ -1,3 +1,4 @@
+import "../index.scss";
 import React, { useEffect, useState } from "react";
 import {
   Box,
@@ -38,8 +39,8 @@ export default function EditServiceGroupDialog(props) {
   const { open, seteditopen, editdata, setRefreshServiceGroup, setSelectedGroupId } = props;
   const { handleSubmit, control, reset, setValue } = useForm({
     defaultValues: {
-      name: "",
-      description: ""
+      name: editdata?.serviceGroupName,
+      description: editdata?.description
     }
   });
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -156,10 +157,16 @@ export default function EditServiceGroupDialog(props) {
   };
   return (
     <>
-      <Dialog aria-labelledby="customized-dialog-title" open={open} fullWidth maxWidth="md">
+      <Dialog
+        aria-labelledby="customized-dialog-title"
+        open={open}
+        fullWidth
+        maxWidth="md"
+        sx={{ width: "700px", margin: "auto" }}
+      >
         <Paper variant="outlined" sx={{ backgroundColor: "#fff" }}>
-          <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 }}>
-            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2.4 }}>
+            <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "8px" }}>
               <DialogTitle
                 sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D" }}
                 id="customized-dialog-title"
@@ -168,17 +175,21 @@ export default function EditServiceGroupDialog(props) {
                 }}
               >
                 {locales[language].EDIT_SERVICE_GROUP}
-                <img src={DeleteAction} onClick={oepnDeleteDialog} style={{ marginLeft: "12px", cursor: "pointer" }} />
               </DialogTitle>
               <CloseIcon
                 onClick={handleClose}
-                sx={{ color: (theme) => theme.palette.secondary.main, margin: "16px 20px 16px 0", cursor: "pointer" }}
+                sx={{
+                  color: (theme) => theme.palette.secondary.main,
+                  margin: "11px 13px 16px 0",
+                  cursor: "pointer",
+                  fontSize: "27px"
+                }}
               ></CloseIcon>
             </Box>
-            <Divider sx={{ borderBottomWidth: 1, marginLeft: "26px", marginRight: "26px" }} />
+            <Divider sx={{ borderBottomWidth: 1, marginLeft: "26px", marginRight: "26px", marginBottom: "12px" }} />
             <form onSubmit={handleSubmit(onSubmit)}>
               <DialogContent>
-                <Box sx={{ marginBottom: "15px" }}>
+                <Box sx={{ marginBottom: "27px" }}>
                   <TextFieldInput
                     isRequired
                     type={"text"}
@@ -187,11 +198,10 @@ export default function EditServiceGroupDialog(props) {
                     label={locales[language].SERVICE_GROUP_NAME}
                     variant="outlined"
                     fullWidth
-                    sx={{ marginBottom: "12px" }}
                     pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                   />
                 </Box>
-                <Box sx={{ marginBottom: "15px" }}>
+                <Box sx={{ marginBottom: "27px" }}>
                   <TextFieldInput
                     isRequired
                     type={"text"}
@@ -200,12 +210,10 @@ export default function EditServiceGroupDialog(props) {
                     label={locales[language].DESCRIPTION}
                     variant="outlined"
                     fullWidth
-                    sx={{ marginBottom: "12px" }}
-                    pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                    pattern={{ message: errorMessage.validText }}
                   />
                 </Box>
                 <TextField
-                  sx={{ backgroundColor: "#fff" }}
                   id="iconUrl"
                   select
                   value={imgValue}
@@ -241,16 +249,24 @@ export default function EditServiceGroupDialog(props) {
                   </Typography>
                   <Divider sx={{ ml: 4, mr: 4 }} />
                   <MenuItem
+                    disableRipple
                     sx={{
                       padding: "8px 26px",
                       backgroundColor: "#fff",
                       "&:hover": {
                         backgroundColor: "#fff",
                         cursor: "pointer"
+                      },
+                      "&.MuiMenuItem-root.Mui-selected": {
+                        backgroundColor: "#fff",
+                        "&:hover": {
+                          backgroundColor: "#fff"
+                        }
                       }
                     }}
                   >
                     <List
+                      disableRipple
                       component="div"
                       disablePadding
                       sx={{
@@ -264,6 +280,7 @@ export default function EditServiceGroupDialog(props) {
                       }}
                     >
                       <ListItemButton
+                        disableRipple
                         sx={{
                           padding: "0",
                           "&:hover": {
@@ -307,9 +324,29 @@ export default function EditServiceGroupDialog(props) {
                     <CircularProgress color="inherit" size={16} />
                   </Button>
                 ) : (
-                  <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
-                    Update
-                  </Button>
+                  <Box sx={{ display: "flex", gap: "18px", marginRight: "19px" }}>
+                    <Button
+                      onClick={oepnDeleteDialog}
+                      sx={{
+                        color: (theme) => theme.palette.error.main,
+                        backgroundColor: (theme) => theme.palette.button.contrastText,
+                        border: 1,
+                        borderColor: (theme) => theme.palette.error.main,
+                        margin: "70px auto 25px auto",
+                        textTransform: "capitalize",
+                        padding: "8px 24px",
+                        "&:hover": {
+                          bgcolor: "transparent"
+                        }
+                      }}
+                    >
+                      {locales[language].DELETE_SERVICE_GROUP}
+                    </Button>
+
+                    <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
+                      {locales[language].SAVE}
+                    </Button>
+                  </Box>
                 )}
               </DialogActions>
             </form>

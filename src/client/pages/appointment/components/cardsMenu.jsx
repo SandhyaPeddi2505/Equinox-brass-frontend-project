@@ -1,9 +1,11 @@
 import { Button, Menu, MenuItem } from "@mui/material";
 import React, { useState } from "react";
 import AppointmentStyles from "../AppointmentStyleConstants";
+import { takeRight as _takeRight } from "lodash";
+import { renderCardIcon } from "@utils/client";
 
 const HoverMenu = (props) => {
-  const { anchor, buttonLabel, cardImages, handleAction, options } = props;
+  const { anchor, buttonLabel, options } = props;
   const [anchorId, setAnchorId] = useState(anchor);
   const open = Boolean(anchorId);
   const handleClick = (event) => {
@@ -11,7 +13,6 @@ const HoverMenu = (props) => {
   };
   const handleMenuItem = (option) => {
     setAnchorId(null);
-    handleAction(option);
   };
 
   const handleClose = () => {
@@ -48,14 +49,15 @@ const HoverMenu = (props) => {
                 return (
                   <MenuItem
                     key={option}
+                    sx={AppointmentStyles().cardOptionDropdownStyle}
                     onClick={() => {
                       handleMenuItem(option);
                     }}
                   >
-                    {cardImages[option.cardType] && (
-                      <img src={cardImages[option.cardType]} style={AppointmentStyles().visaIconStyle} />
+                    {renderCardIcon(option.cardType) && (
+                      <img src={renderCardIcon(option.cardType)} style={AppointmentStyles().visaIconStyle} />
                     )}{" "}
-                    XXXX XXXX XXXX {option.cardNumber}
+                    XXXX XXXX XXXX {_takeRight(option.cardNumber?.replace(/\s/g, ""), 4)?.join("")}
                   </MenuItem>
                 );
               })

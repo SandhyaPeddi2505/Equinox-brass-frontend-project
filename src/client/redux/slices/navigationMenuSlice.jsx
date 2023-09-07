@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { NAVIGATIONS } from "@config/api-config";
 import { REDUX_KEYS } from "@config/app-config";
 import { apiCall } from "@config/http-config";
-import { getRoutes } from "../utility";
+import { getRoutes, sortMenus } from "../utility";
 import { mockPermissionsData } from "@redux/mockData/permissions-mock";
 
 const initialState = {
@@ -40,7 +40,7 @@ export const navigations = createSlice({
     });
     builder.addCase(fetchNavigationMenu.fulfilled, (state, action) => {
       state.loading = false;
-      state.menus = action.payload;
+      state.menus = sortMenus(action.payload);
       state.routes = getRoutes(action.payload?.menu);
       state.error = "";
     });

@@ -18,7 +18,8 @@ const ServiceStyles = () => {
   const profileContent = {
     fontWeight: "600",
     fontSize: "12px",
-    color: (theme) => theme.palette.header.groupText
+    color: (theme) => theme.palette.header.groupText,
+    marginTop: "2px"
   };
   const parentBoxList = {
     width: "30%",
@@ -75,6 +76,7 @@ const ServiceStyles = () => {
   const serviceListItemCollapse = {
     display: "unset",
     borderColor,
+
     bgcolor,
     "&::after": {
       content: '""',
@@ -84,16 +86,18 @@ const ServiceStyles = () => {
       bottom: 0,
       height: "1px",
       width: "90%",
+
       borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
       marginLeft: "24px"
     }
   };
   const listItemButton = {
     color: "#737485",
+
     fontSize: "14",
     fontWeight: "600",
     textTransform: "capitalize",
-    paddingLeft: "26px",
+    padding: "14px 26px",
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
@@ -104,26 +108,33 @@ const ServiceStyles = () => {
     }
   };
   const listItemButtonCollapseSub = {
-    color: "#737485",
+    color: "#1A1B3B",
+
     fontSize: "12",
+    borderBottom: "0.35px solid #D0D1D6",
     fontWeight: "500",
     textTransform: "capitalize",
-    paddingLeft: "26px",
+    marginLeft: "23px",
+    marginRight: "22px",
+    padding: "14px 0px",
     "&:hover": {
       cursor: "pointer",
       backgroundColor: "transparent"
     },
     "&.Mui-selected": {
+      backgroundColor: "transparent !important",
+      fontWeight: "700",
       color: (theme) => theme.palette.header.groupText
     }
   };
   const listItemButtonCollapse = {
     color: "#737485",
+
     fontSize: "14",
     fontWeight: "600",
     textTransform: "capitalize",
-    paddingLeft: "26px",
     justifyContent: "space-between",
+    padding: "14px 26px",
     "&:hover": {
       cursor: "pointer",
       backgroundColor: "transparent"
@@ -132,8 +143,32 @@ const ServiceStyles = () => {
       color: (theme) => theme.palette.header.groupText
     }
   };
+  const listItemButtonCollapseSubGroup = {
+    color: "#1A1B3B",
+    borderBottom: "0.35px solid #D0D1D6",
+    fontSize: "14",
+    fontWeight: "500",
+
+    textTransform: "capitalize",
+    justifyContent: "space-between",
+    marginLeft: "23px",
+    marginRight: "22px",
+    padding: "14px 0px",
+    "&:hover": {
+      cursor: "pointer",
+      backgroundColor: "transparent"
+    },
+    "&.Mui-selected": {
+      borderBottom: "none",
+      fontWeight: "700",
+      backgroundColor: "transparent !important",
+
+      color: (theme) => theme.palette.header.groupText
+    }
+  };
   const listItemButtonChildrenCollapse = {
-    color: "#44455D",
+    color: "#1A1B3B",
+
     fontSize: "12",
     fontWeight: "500",
     textTransform: "capitalize",
@@ -162,14 +197,16 @@ const ServiceStyles = () => {
     bgcolor,
     color,
     borderWidth: "1px",
-    width: "88%",
+    width: "85%",
     marginBottom: "24px",
     alignSelf: "center",
     padding: (theme) => theme.spacing(1, 2),
-    marginLeft: "24px",
+    marginLeft: "2px",
     marginTop: "100px",
     textTransform: "capitalize"
   };
+  const groupServiceChip = { ml: 1, height: "26px", paddingTop: "2px" };
+
   const addSubServiceButton = {
     borderColor,
     borderRadius: "4px",
@@ -177,11 +214,15 @@ const ServiceStyles = () => {
     bgcolor,
     color,
     borderWidth: "1px",
-    marginBottom: "24px",
+    marginBottom: "20px",
+    marginRight: "24px",
     alignSelf: "center",
-    padding: "14px 28px",
-    marginTop: "14px",
-    textTransform: "capitalize"
+    padding: "5px 32px",
+    marginTop: "100px",
+    textTransform: "capitalize",
+    position: "absolute",
+    bottom: "0px",
+    right: "0px"
   };
   const switchStyle = {
     width: 50,
@@ -241,6 +282,31 @@ const ServiceStyles = () => {
     },
     "&:hover": { backgroundColor: "transparent" }
   };
+  const serviceListPaper = {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    backgroundColor: (theme) => theme.palette.primary.contrastText
+  };
+  const createServiceHeaderBox = { display: "flex", justifyContent: "space-between", paddingTop: "10px" };
+  const createServiceTitle = {
+    fontWeight: "700",
+    fontSize: "14px",
+    color: "#44455D",
+
+    paddingTop: "10px"
+  };
+  const createServiceDivider = { marginTop: "4px", marginBottom: "4px" };
+  const createServiceIconClose = { left: "17px", "&:hover": { backgroundColor: "transparent" } };
+  const createServiceClose = { fontSize: 25, color: (theme) => theme.palette.secondary.main };
+  const createServiceSwitchText = {
+    color: "#2C2E48",
+    fontSize: "12px",
+    fontWeight: "400"
+  };
   return {
     servicePaper,
     stepperTitle,
@@ -268,7 +334,16 @@ const ServiceStyles = () => {
     serviceSummaryLabel,
     serviceSummaryLabelInfo,
     errorMessage,
-    checkBoxStyle
+    checkBoxStyle,
+    serviceListPaper,
+    createServiceHeaderBox,
+    createServiceTitle,
+    createServiceDivider,
+    groupServiceChip,
+    createServiceClose,
+    createServiceIconClose,
+    createServiceSwitchText,
+    listItemButtonCollapseSubGroup
   };
 };
 

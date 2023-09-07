@@ -123,9 +123,8 @@ export default function Preferences(props) {
   };
 
   return (
-
     <>
-      {!isLoading ?
+      {!isLoading ? (
         <>
           <Box sx={{ textAlign: "end", marginBottom: "12px" }}>
             <Button autoFocus onClick={handlePrefDialog} sx={CommonStyleConstants().saveChangesButton}>
@@ -153,13 +152,18 @@ export default function Preferences(props) {
                                 handleEditPreferences(preference.locationId);
                               }}
                               style={{ marginRight: "16px", cursor: "pointer" }}
+                              alt="Edit-Icon"
                             />
                             <img
                               src={DeleteAction}
                               onClick={() =>
-                                setConfirmDeleteData({ id: preference.locationId, locationName: preference.locationName })
+                                setConfirmDeleteData({
+                                  id: preference.locationId,
+                                  locationName: preference.locationName
+                                })
                               }
                               style={{ cursor: "pointer" }}
+                              alt="Delete-Icon"
                             />
                           </Box>
                         </Box>
@@ -202,7 +206,10 @@ export default function Preferences(props) {
                 </Typography>
                 <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
                   {locales[language].DELETE_PREF_LOC}
-                  <Typography variant="subtitle1" sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}>
+                  <Typography
+                    variant="subtitle1"
+                    sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}
+                  >
                     {confirmDeleteData?.locationName}
                   </Typography>
                 </Typography>
@@ -242,11 +249,9 @@ export default function Preferences(props) {
             </DialogContent>
           </Dialog>
         </>
-
-        : (
-          <Backdrop open={isLoading} />
-
-        )}
+      ) : (
+        <Backdrop open={isLoading} />
+      )}
     </>
   );
 }

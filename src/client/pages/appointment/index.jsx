@@ -1,110 +1,62 @@
 import "../appointment/index.scss";
 
-import React, { lazy, useEffect, useState, useRef } from "react";
-import { useDispatch, useSelector } from "react-redux";
-
-import { getServiceGroups } from "@redux/slices/serviceGroup";
-import { showSnackBar } from "@redux/slices/global";
-import { locales } from "@translations";
-import { emitter } from "@utils/emitter";
+import React, { useState } from "react";
 import CalendarView from "../calendar/index.jsx";
-
-const NewAppointmentDialog = lazy(() => import("./dialog/newAppointmentDialog"));
-
+import StaffCalendar from "../staff-calendar/calendar/index";
+import NewAppointmentButton from "../common/newAppointmentButton";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { get, isEmpty } from "lodash";
 const Appointment = () => {
-  const dispatch = useDispatch();
-  const [isLoading, setLoading] = useState(false);
-  const [serviceGroups, setServiceGroups] = useState([]);
+  let userLocationRoles = {};
+
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
+  const roles = get(userLocationRoles, "roles", []);
+  const isPractitioner = roles?.some((role) => {
+    if (role?.roleName?.toLowerCase().includes("practitioner")) return role;
+  });
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
-  const globalReducer = useSelector((state) => state.globalReducer);
-
-  /* -----new appointment dropdown utils----- */
-  const { language } = globalReducer;
-  const [anchorEl, setAnchorEl] = useState(null);
-  const open = Boolean(anchorEl);
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-  const handleDialogOpen = (service) => {
-    handleClose();
-    setAppointmentOpen(!isAppointmentOpen);
-    if (service) {
-      setSelectedService(service);
-    }
-  };
-
-  // SETTING UP HEADER BUTTON
-  useEffect(() => {
-    emitter.setHeaderButtonAttr({
-      anchorEl,
-      ariaControls: anchorEl ? "basic-menu" : undefined,
-      ariaHaspopup: "true",
-      ariaExpanded: anchorEl ? "true" : undefined,
-      handleClose,
-      id: "basic-button",
-      isVisible: true,
-      isLoading,
-      menuItemClick: handleDialogOpen,
-      onClickMethod: handleClick,
-      open,
-      options: serviceGroups,
-      pageHeader: "Scheduler",
-      showMenu: true,
-      title: locales[language].NEW_APPOINTMENT
-    });
-  }, [language, serviceGroups, open, anchorEl]);
-
-  const isSkipFirstRun = useRef(true);
-  useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
-    setLoading(true);
-    dispatch(getServiceGroups())
-      .unwrap()
-      .then((resp) => {
-        if (resp?.data?.length) {
-          setServiceGroups(
-            resp?.data.map((item) => {
-              return {
-                ...item,
-                label: item.serviceGroupName,
-                id: item.serviceGroupId
-              };
-            })
-          );
-        }
-        setLoading(false);
-      })
-      .catch((err) => {
-        setLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
-  }, []);
-
+  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
+  const [successData, setSuccessData] = useState(null);
   return (
     <>
-      {isAppointmentOpen ? (
-        <NewAppointmentDialog
-          isOpen={isAppointmentOpen}
-          onClose={handleDialogOpen}
-          defaultServiceGroup={selectedService}
-        />
-      ) : (
-        <CalendarView />
-      )}
+      <NewAppointmentButton
+        isAppointmentOpen={isAppointmentOpen}
+        setAppointmentOpen={setAppointmentOpen}
+        isOpenSuccessPopup={isOpenSuccessPopup}
+        setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+        selectedService={selectedService}
+        setSelectedService={setSelectedService}
+        successData={successData}
+        setSuccessData={setSuccessData}
+      />
+
+      {!isAppointmentOpen &&
+        (isPractitioner ? (
+          <StaffCalendar
+            isAppointmentOpen={isAppointmentOpen}
+            setAppointmentOpen={setAppointmentOpen}
+            isOpenSuccessPopup={isOpenSuccessPopup}
+            setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+            selectedService={selectedService}
+            setSelectedService={setSelectedService}
+            successData={successData}
+            setSuccessData={setSuccessData}
+          />
+        ) : (
+          <CalendarView
+            isAppointmentOpen={isAppointmentOpen}
+            setAppointmentOpen={setAppointmentOpen}
+            isOpenSuccessPopup={isOpenSuccessPopup}
+            setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+            selectedService={selectedService}
+            setSelectedService={setSelectedService}
+            successData={successData}
+            setSuccessData={setSuccessData}
+          />
+        ))}
     </>
   );
 };

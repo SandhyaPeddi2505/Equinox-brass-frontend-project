@@ -1,11 +1,12 @@
 import { Box, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { useState } from "react";
-import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "../practitionerStyles";
 
 import PropTypes from "prop-types";
+import { getTechnicianDetails } from "@redux/slices/technicianSlice";
+import { showSnackBar } from "@redux/slices/global";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -93,7 +94,7 @@ const PractitionerGridTable = (props) => {
   };
   return (
     <>
-      <Box component="div" sx={{ height: 400, width: "100%" }}>
+      <Box component="div" sx={styleData.dataGridHeightWidth}>
         <DataGrid
           rows={rows}
           columns={columns}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Box, Tab, Tabs, Typography } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
@@ -7,6 +7,7 @@ import ServiceStyles from "../../services/ServicesStyleConstants";
 import { getGroupIconURL } from "@utils/appointment";
 import ServicesTreeView from "./servicesTreeView";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+import { isEmpty } from "lodash";
 
 function ServiceGroupTabs({
   serviceGroups,
@@ -18,13 +19,19 @@ function ServiceGroupTabs({
   setExpanded,
   selectedServiceGroupData,
   isExistingUser,
-  searchParam
+  searchParam,
+  setSelectedServiceGroupData,
+  isDisableFormValues,
+  isServiceAvailableInServicePackages
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const getGroupData = (id) => {
-    setSelectedGroupId(id);
+    if (id !== selectedGroupId) {
+      setSelectedGroupId(id);
+      setSelectedServiceGroupData(null);
+    }
   };
   return (
     <>
@@ -33,7 +40,7 @@ function ServiceGroupTabs({
           value={false}
           variant="scrollable"
           aria-label="visible arrows tabs example"
-          sx={AppointmentStyles().practitionerTabs}
+          sx={AppointmentStyles().appointmentTabs}
         >
           {serviceGroups?.length === 0 ? (
             <Typography variant="body2" sx={{ padding: "0 26px" }}>
@@ -51,11 +58,11 @@ function ServiceGroupTabs({
                   }}
                   sx={
                     selectedGroupId === serviceGrp.serviceGroupId
-                      ? ServiceStyles().activeServiceGroup
-                      : ServiceStyles().deactiveServiceGroup
+                      ? ServiceStyles().activeServiceGroupAppointment
+                      : ServiceStyles().deactiveServiceGroupAppointment
                   }
                   icon={
-                    <Box sx={AppointmentStyles().tabsButton}>
+                    <Box sx={AppointmentStyles().tabsButtonAppointment}>
                       {IconURL && <img src={IconURL} alt="no-icon" style={{ marginLeft: "15px" }} />}
                       <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
                         {serviceGrp.serviceGroupName}
@@ -69,9 +76,8 @@ function ServiceGroupTabs({
           )}
         </Tabs>
       </Box>
-      {selectedServiceGroupData && (
-        <>
-          <Typography sx={AppointmentStyles().checkBoxTitle}>{selectedServiceGroupData.name}</Typography>
+      {selectedServiceGroupData && !isEmpty(selectedServiceGroupData) && (
+        <Box>
           <ServicesTreeView
             serviceSelection={serviceSelection}
             handleServiceGroup={handleServiceGroup}
@@ -81,14 +87,16 @@ function ServiceGroupTabs({
             setExpanded={setExpanded}
             selectedGroupId={selectedGroupId}
             serviceGroupName={selectedServiceGroupData?.serviceGroupName}
+            isDisableFormValues={isDisableFormValues}
+            isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
           />
-        </>
+        </Box>
       )}
       {isExistingUser && (
         <Box sx={AppointmentStyles().serviceNoteText}>
           {" "}
           <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceNoteToolTip} />{" "}
-          {locales[language].PART_OF_PACKAGE} {locales[language].SERVICE_NOTE}
+          {locales[language].PART_OF_PACKAGE}
         </Box>
       )}{" "}
     </>

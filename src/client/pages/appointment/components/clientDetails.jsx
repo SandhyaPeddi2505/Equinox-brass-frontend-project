@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Typography, Box, Grid, Divider, Link } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 
 import dialogUserImg from "@assets/images/user-img.png";
 import memberIdIcon from "@assets/images/svg/member-id-icon.svg";
-import clientTypeIcon from "@assets/images/svg/client-type-icon.svg";
 import VISA from "@assets/images/svg/visa.svg";
 import MASTER from "@assets/images/svg/Mastercard.svg";
 import { locales } from "@translations";
@@ -12,6 +11,10 @@ import { useSelector } from "react-redux";
 import CardsMenu from "./cardsMenu";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
+import { first as _first, takeRight as _takeRight } from "lodash";
+import { renderMemberStatus } from "@utils/calender";
+import { renderCardIcon } from "@utils/client";
+import ClientStyles from "../../client/ClientStyleConstants";
 
 const ClientDetails = ({ detailsData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -23,61 +26,61 @@ const ClientDetails = ({ detailsData }) => {
 
   return (
     <>
-      <Box sx={AppointmentStyles().userHeaderBoxContent}>
-        <Box>
+      <div style={{ marginTop: "10px" }}>
+        <Box sx={ClientStyles().userHeaderBoxContent}>
           <img
             src={detailsData?.profileImage || dialogUserImg}
             alt="logo-icon"
-            style={AppointmentStyles().profileImageStyle}
+            style={ClientStyles().profileImageStyle}
           />
-        </Box>
-        <Box>
-          <Typography sx={AppointmentStyles().profileTypography}>
-            {detailsData?.firstName} {detailsData?.lastName}
+          <Typography sx={ClientStyles().profileTypography}>
+            {`${detailsData?.firstName} ${detailsData?.lastName}`}
             <br />
             <Box sx={{ display: "flex", mt: 1 }}>
-              <Typography sx={AppointmentStyles().userHeaderContent}>
-                <img src={memberIdIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
-                {locales[language].MEMBER_ID} -{" "}
-                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.clientId}</span>
+              <Typography sx={ClientStyles().userHeaderContent}>
+                {locales[language].CLIENT_ID} -{" "}
+                <span style={{ color: "rgba(35, 36, 41, 1)", marginRight: 15 }}>{detailsData?.externalId}</span>
               </Typography>
-              <Typography sx={AppointmentStyles().userHeaderContent}>
-                <img src={clientTypeIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
-                {locales[language].CLIENT_TYPE} -{" "}
-                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.status}</span>
+
+              <Typography sx={ClientStyles().userHeaderContent}>
+                {renderMemberStatus(detailsData?.membershipStatus)}
               </Typography>
             </Box>
           </Typography>
         </Box>
-      </Box>
+      </div>
       <Divider sx={AppointmentStyles().dividerStyle} />
-      <Grid container spacing={2}>
-        <Grid item lg={3} md={3}>
+      <Grid container spacing={2} mb={3}>
+        <Grid item lg={2} md={2}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].PHONE}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.phoneNo}</Typography>
         </Grid>
-        <Grid item lg={3} md={3}>
+        <Grid item lg={2} md={2}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].EMAIL}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.email}</Typography>
         </Grid>
-        <Grid item lg={3} md={3}>
-          <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].BIRTH_DATE}</Typography>
+        <Grid item lg={2} md={2}>
+          <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].BIRTHDAY}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>
             {detailsData?.birthDate ? moment(detailsData?.birthDate).format(DATE_CONFIG.DATE_FORMAT) : ""}{" "}
           </Typography>
         </Grid>
-        <Grid item lg={3} md={3}>
+        <Grid item lg={2} md={2}>
+          <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].LAST_PRACTITIONER} </Typography>
+          <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.lastPractitioner}</Typography>
+        </Grid>
+        <Grid item lg={4} md={4}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].CARD_DETAILS}</Typography>
           {detailsData?.cardOnFile?.length ? (
-            <Typography sx={AppointmentStyles().userHeaderSubContent}>
-              {cardImages[detailsData.cardOnFile[0].cardType] && (
+            <Typography sx={{ ...AppointmentStyles().userHeaderSubContent, ...AppointmentStyles().cardMenuLabelStyle }}>
+              {renderCardIcon(_first(detailsData.cardOnFile)?.cardType) && (
                 <img
-                  src={cardImages[detailsData.cardOnFile[0].cardType]}
+                  src={renderCardIcon(_first(detailsData.cardOnFile)?.cardType)}
                   style={AppointmentStyles().visaIconStyle}
                   alt="card-icon"
                 />
               )}
-              XXXX XXXX XXXX {detailsData.cardOnFile[0].cardNumber}
+              XXXX XXXX XXXX {_takeRight(_first(detailsData.cardOnFile)?.cardNumber?.replace(/\s/g, ""), 4).join("")}
               {detailsData.cardOnFile.length - 1 > 0 ? (
                 <Link sx={AppointmentStyles().linkStyle}>
                   <CardsMenu

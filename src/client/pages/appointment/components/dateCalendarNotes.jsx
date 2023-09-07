@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Badge from "@mui/material/Badge";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -16,8 +16,8 @@ import PropTypes from "prop-types";
 import dayjs from "dayjs";
 import { DATE_CONFIG } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
-
-const moment = require("moment");
+import { first as _first, isEmpty } from "lodash";
+import moment from "moment";
 
 function ServerDay(props) {
   const { highlightedDays = [], day, ...other } = props;
@@ -59,32 +59,48 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
   const [note, setNote] = useState("");
   const [availableTimeSlot, setAvailableTimeSlot] = useState([]);
   const [selectedDate, setSelectedDate] = useState("");
+  const [showCalender, setShowCalender] = useState(false);
   const [initialValue, setInitialValue] = useState(dayjs(new Date()));
   const dispatch = useDispatch();
   useEffect(() => {
     if (appointmentDate) {
       setInitialValue(dayjs(appointmentDate));
+      setNotesRecord([]);
     }
+    setShowCalender(true);
   }, [appointmentDate]);
 
   useEffect(() => {
-    dispatch(
-      calanderNotesList({
-        locationId,
-        employeeId,
-        month: getMonthFromDate(new Date()),
-        year: getYearFromDate(new Date())
-      })
-    )
-      .unwrap()
-      .then((response) => {
-        if (response.length > 0) {
-          setCalenderDates(response[0]);
-        } else {
-          setHighlightedDays([]);
-        }
-      });
-  }, []);
+    if (!employeeId) {
+      setHighlightedDays([]);
+    }
+  }, [employeeId]);
+
+  const isSkipFirstRun = useRef(true);
+  useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
+    if (employeeId > 0 && appointmentDate) {
+      dispatch(
+        calanderNotesList({
+          locationId,
+          employeeId,
+          month: getMonthFromDate(new Date(appointmentDate)),
+          year: getYearFromDate(new Date(appointmentDate))
+        })
+      )
+        .unwrap()
+        .then((response) => {
+          if (!isEmpty(response)) {
+            setCalenderDates(response);
+          } else {
+            setHighlightedDays([]);
+          }
+        });
+    }
+  }, [employeeId, appointmentDate]);
 
   const setCalenderDates = (calendarList) => {
     setNotesRecord(calendarList.notes);
@@ -97,68 +113,103 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
     setNote("");
     setAvailableTimeSlot([]);
     const month = getMonthFromDate(date.$d);
-    dispatch(calanderNotesList({ locationId: 1, employeeId, month }))
-      .unwrap()
-      .then((response) => {
-        if (response.length > 0) {
-          setCalenderDates(response[0]);
-        } else {
-          setHighlightedDays([]);
-        }
-      });
+    if (employeeId > 0) {
+      dispatch(calanderNotesList({ locationId, employeeId, month, year: getYearFromDate(new Date(date)) }))
+        .unwrap()
+        .then((response) => {
+          if (!isEmpty(response)) {
+            setCalenderDates(response);
+          } else {
+            setHighlightedDays([]);
+          }
+        });
+    }
   };
-  const handleDateClick = (newValue) => {
-    setInitialValue(newValue);
-    setSelectedDate(moment(newValue.$d).format(DATE_CONFIG.FORMAT));
-    handleAppointmentDate(newValue.$d);
-    const noteRecord = filter(notesRecord, (value, key) => {
-      if (moment(value.date).date() - 1 === moment(newValue.$d).date()) {
-        if (value.note) {
-          return { note: value.note, timeSlots: value.timeSlots };
-        }
-      }
-    });
+  useEffect(() => {
+    const noteRecord =
+      notesRecord?.length && initialValue
+        ? filter(notesRecord, (value, key) => {
+            if (moment(value.date).date() === moment(initialValue?.$d).date()) {
+              if (value.note || value.timeSlots?.length) {
+                return { note: value.note, timeSlots: value.timeSlots };
+              }
+            }
+          })
+        : [];
     if (noteRecord.length > 0) {
-      setNote(noteRecord[0]?.note);
-      setAvailableTimeSlot(noteRecord[0]?.timeSlots);
+      setNote(_first(noteRecord)?.note);
+      setAvailableTimeSlot(_first(noteRecord)?.timeSlots);
     } else {
       setNote("");
       setAvailableTimeSlot([]);
     }
+  }, [notesRecord, initialValue]);
+
+  const handleDateClick = (newValue) => {
+    setInitialValue(newValue);
+    setSelectedDate(moment(newValue.$d).format(DATE_CONFIG.FORMAT));
+    handleAppointmentDate(newValue.$d);
   };
   const renderTimeSlot = () => {
     return map(availableTimeSlot, (value, key) => {
       return (
         <p>
-          {value.start} - {value.end}
+          {value.startTime} - {value.endTime}
         </p>
       );
     });
   };
+
+  function shouldDisableDate(date) {
+    // disabling date after 6 months from current date
+    const maxDate = new Date();
+    maxDate.setMonth(maxDate.getMonth() + 6);
+    return date > maxDate;
+  }
   return (
     <>
-      <LocalizationProvider dateAdapter={AdapterDayjs}>
-        <DateCalendar
-          defaultValue={initialValue}
-          value={initialValue}
-          onMonthChange={handleMonthChange}
-          renderLoading={() => <DayCalendarSkeleton />}
-          sx={{
-            width: "276px",
-            maxHeight: "290px",
-            "& .MuiDateCalendar-root": {}
-          }}
-          slots={{
-            day: ServerDay
-          }}
-          slotProps={{
-            day: {
-              highlightedDays
-            }
-          }}
-          onChange={(newValue) => handleDateClick(newValue)}
-        />
-      </LocalizationProvider>
+      {showCalender && (
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+          <DateCalendar
+            defaultValue={initialValue}
+            value={initialValue}
+            onMonthChange={handleMonthChange}
+            renderLoading={() => <DayCalendarSkeleton />}
+            sx={{
+              width: "276px",
+              maxHeight: "322px",
+
+              ".MuiPickersDay-root": {
+                "&.Mui-selected": {
+                  border: "1px solid #737485",
+                  backgroundColor: "transparent",
+                  color: "rgba(0, 0, 0, 0.87)"
+                },
+                "&:not(.Mui-selected)": {
+                  borderColor: "#737485"
+                },
+                "&:focus.Mui-selected": {
+                  backgroundColor: "transparent"
+                },
+                "&:hover": {
+                  border: "1px solid #737485"
+                }
+              }
+            }}
+            slots={{
+              day: ServerDay
+            }}
+            slotProps={{
+              day: {
+                highlightedDays
+              }
+            }}
+            onChange={(newValue) => handleDateClick(newValue)}
+            disablePast={true}
+            shouldDisableDate={shouldDisableDate}
+          />
+        </LocalizationProvider>
+      )}
       {(availableTimeSlot?.length || note) && (
         <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
           <Box sx={{ display: "flex" }}>
