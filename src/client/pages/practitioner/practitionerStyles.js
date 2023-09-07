@@ -90,6 +90,7 @@ export const styleData = {
     color: (theme) => theme.palette.dark.main,
     overflowWrap: "break-word"
   },
+  dataGridHeightWidth: { height: "80%", width: "100%" },
   checkBoxLabel: {
     fontWeight: "400",
     alignItems: "center",

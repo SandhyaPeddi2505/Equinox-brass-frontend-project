@@ -11,12 +11,15 @@ export const styleData = {
     fontWeight: "400",
     color: (theme) => theme.palette.dark.main
   },
+  dataGridHeightWidth: { height: "70%", width: "100%" },
   actionButtonGroup: {
     display: "flex",
     justifyContent: "right",
     gap: "3px",
     marginRight: "20px"
   },
+  dataGridDiv1: { height: "100vh" },
+  dataGridDiv2: { height: "100%" },
   tableHead: {
     fontWeight: "700"
   },
