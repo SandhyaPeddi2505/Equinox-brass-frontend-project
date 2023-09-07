@@ -229,7 +229,7 @@ function BookingSummaryRightPanel({
                   ? `${locales[language].SERVICES} ${locales[language].ARE} `
                   : `${locales[language].SERVICE} ${locales[language].IS} `}{" "}
                 {locales[language].SERVICE_PACKAGE_NOTE_1}{" "}
-                {` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`}
+                {serviceSelection.filter(e=>!e.isPackage)?.length?` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`:''}
                 {/* need clarification regrading regular service visibility */}
                 {/* {regularServices > 0
                   ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${regularServices} ${locales[language].SERVICE_PACKAGE_NOTE_3}`
