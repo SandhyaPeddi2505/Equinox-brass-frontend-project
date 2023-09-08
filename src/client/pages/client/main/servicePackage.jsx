@@ -31,7 +31,8 @@ export default function ServicePackage(props) {
     // };
   }, [getServicePackageGroups]);
 
-  const servicePackageSearch = (e) => {
+  /* This will be used for searching the service packages. */
+  /* const servicePackageSearch = (e) => {
     const packages = [];
     servicePackage?.map((packageData) => {
       packageData.services.map((serviceList) => {
@@ -44,7 +45,7 @@ export default function ServicePackage(props) {
       }
     });
     setServicePackages(packages);
-  };
+  }; */
 
   return (
     <Box p={0}>
