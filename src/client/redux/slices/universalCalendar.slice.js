@@ -14,7 +14,8 @@ const initialState = {
   availableSlots: { loading: false, data: [], error: "" },
   weeklyEvents: { loading: false, data: [], error: "" },
   updateEvent: { loading: false, data: [], error: "" },
-  cancelReasons: { loading: false, data: [], error: "" }
+  cancelReasons: { loading: false, data: [], error: "" },
+  updateGratuity: { loading: false, data: [], error: "" }
 };
 
 export const universalCalendarSlice = createSlice({
@@ -188,6 +189,24 @@ export const universalCalendarSlice = createSlice({
       state.updateCheckIn.eventDetails.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
       state.updateCheckIn.eventDetails.error = ""; // action.error.message;
       state.updateCheckIn.eventDetails.data = [];
+    });
+    builder.addCase(updateGratuity.pending, (state) => {
+      state.updateGratuity.loading = true;
+      state.updateGratuity.error = "";
+      state.updateGratuity.success = "";
+      state.updateGratuity.data = [];
+    });
+    builder.addCase(updateGratuity.fulfilled, (state, action) => {
+      state.updateGratuity.loading = false;
+      state.updateGratuity.success = "success";
+      state.updateGratuity.data = [action.payload];
+      state.updateGratuity.error = "";
+    });
+    builder.addCase(updateGratuity.rejected, (state, action) => {
+      state.updateGratuity.eventDetails.loading = false;
+      state.updateGratuity.eventDetails.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.updateGratuity.eventDetails.error = ""; // action.error.message;
+      state.updateGratuity.eventDetails.data = [];
     });
     builder.addCase(cancelEvent.pending, (state) => {
       state.eventDetails.loading = true;
@@ -363,6 +382,12 @@ export const updateEvent = createAsyncThunk("updateEvent", (data) => {
 export const updateCheckIn = createAsyncThunk("updateCheckIn", (body) => {
   const data = body?.body;
   return apiCall({ url: UNIVERSAL_CALENDAR.updateCheckIn(body?.params), method: "PUT", data }).then((response) => {
+    return response;
+  });
+});
+export const updateGratuity = createAsyncThunk("updateGratuity", (body) => {
+  const data = body?.body;
+  return apiCall({ url: UNIVERSAL_CALENDAR.updateGratuity(body?.params), method: "PUT", data }).then((response) => {
     return response;
   });
 });
