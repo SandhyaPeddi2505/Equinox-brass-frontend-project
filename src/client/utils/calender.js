@@ -44,7 +44,7 @@ export const getTimeDurationFormatted = (startDate, endDate, cleanup = 0) => {
     hour12: true
   });
   // Calculate duration in minutes
-  const duration = Math.round((endDate - startDate) / 1000 / 60) + cleanup;
+  const duration = Math.round((endDate - startDate) / 1000 / 60);
 
   if (duration >= 780) {
     return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | All Day`;
