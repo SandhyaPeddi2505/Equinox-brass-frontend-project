@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
+import React, { useMemo, useState, useCallback, lazy, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { DATE_CONFIG, dayOfWeek } from "@config/app-config";
@@ -22,7 +22,6 @@ import cancelAppointmentIcon from "@assets/images/svg/exclaimation-icon.svg";
 import DeleteAction from "@assets/images/svg/delete-icon-black.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
 import AllLocationsIcon from "@assets/images/svg/all-locations-pin-icon.svg";
-import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import Backdrop from "@components/loader";
 const localizer = momentLocalizer(moment);
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -52,28 +51,31 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
   const [slotDate, setSlotDate] = useState("");
   const [updateView, setUpdateView] = useState(false);
 
+  const isFirstRun = useRef(true);
   useEffect(() => {
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
     setIsLoading(true);
-    return () => {
-      dispatch(standardAvailabilityList({ employeeId }))
-        .unwrap()
-        .then((resp) => {
-          setAllLocationsRecords(resp);
-          const scheduledData = getScheduleSlotsByLocations(resp, selectedLocationId);
-          setevent(scheduledData);
-          setIsLoading(false);
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-          setIsLoading(false);
-        });
-    };
+    dispatch(standardAvailabilityList({ employeeId }))
+      .unwrap()
+      .then((resp) => {
+        setAllLocationsRecords(resp);
+        const scheduledData = getScheduleSlotsByLocations(resp, selectedLocationId);
+        setevent(scheduledData);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
   }, [updateView]);
 
   const getDateByDay = (day) => {
