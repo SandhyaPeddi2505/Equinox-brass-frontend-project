@@ -9,12 +9,12 @@ import Typography from "@mui/material/Typography";
 import { locales } from "@translations";
 import moment from "moment";
 import { useSelector } from "react-redux";
+import { isEmpty } from "lodash";
 
 const AppointmentDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { mainData, countryCurrancy, totalAmount } = props;
-
   return (
     <>
       <Box sx={{ backgroundColor: "#F5F9FF", minWidth: 1000 }}>
@@ -53,6 +53,14 @@ const AppointmentDetailsComponent = (props) => {
                           {data?.firstName} {data?.lastName}
                         </Typography>
                       </Grid>
+                      {!isEmpty(mainData?.cancelledReason) && (
+                        <Grid item lg={4} md={4}>
+                          <Typography sx={ClientStyles().collapseTableBody}>
+                            {locales[language].CANCEL_REASON}
+                          </Typography>
+                          <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.cancelledReason}</Typography>
+                        </Grid>
+                      )}
                     </Grid>
                     <Divider
                       sx={{

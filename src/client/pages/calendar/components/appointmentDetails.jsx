@@ -296,7 +296,10 @@ const AppointmentDetails = () => {
                       name: customerData?.serviceDetail?.name
                     })}
                   </Typography>
-                  <ServiceDetails service={customerData?.serviceDetail} />
+                  <ServiceDetails
+                    service={customerData?.serviceDetail}
+                    cancelledReason={appointmentDetails?.cancelledReason}
+                  />
                 </TabPanel>
                 <TabPanel value="2">
                   <Typography sx={CalendarStyles().notesListTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
