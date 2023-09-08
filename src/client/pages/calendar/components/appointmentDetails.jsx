@@ -315,6 +315,7 @@ const AppointmentDetails = () => {
             serviceDetails={customerData?.serviceDetail}
             servicePaymentDetails={customerData?.servicePaymentDetails}
             productPaymentDetails={customerData?.productPaymentDetails}
+            appointmentDetails={appointmentDetails}
             selectedEvent={selectedEvent}
             setIsPaid={setIsPaid}
             serviceName={getFullServiceName({

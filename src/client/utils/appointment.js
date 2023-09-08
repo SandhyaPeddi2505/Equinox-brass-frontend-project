@@ -1,6 +1,6 @@
 import { ANY_PRACTITIONER_IDS, OTHER_MEETINGS } from "../../../config/app-config";
 
-import { DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG, GRATUITY } from "@config/app-config";
 import Icons from "@assets/images/icons";
 import { find as _find, isEmpty } from "lodash";
 import { locales } from "@translations";
@@ -481,4 +481,30 @@ export const isLessThanMinutes = (dateString, minutes = 1440) => {
   const targetDate = moment.tz(dateString, DATE_CONFIG.DATETIME_FORMAT, defaultLocation?.timezone);
   const currentDate = moment().tz(defaultLocation?.timezone);
   return targetDate.diff(currentDate, "minutes") < minutes;
+};
+
+export const getGratuityType = (gratuity, customGratuityValue, customGratuityType) => {
+  if (gratuity === GRATUITY.CASH) {
+    return {
+      type: GRATUITY.CASH,
+      value: 0
+    };
+  } else if (gratuity === GRATUITY.CUSTOM) {
+    if (customGratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
+      return {
+        type: GRATUITY.PERCENT,
+        value: customGratuityValue
+      };
+    } else {
+      return {
+        type: GRATUITY.DOLLAR,
+        value: gratuity
+      };
+    }
+  } else {
+    return {
+      type: GRATUITY.PERCENT,
+      value: gratuity
+    };
+  }
 };

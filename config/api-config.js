@@ -253,6 +253,9 @@ export const UNIVERSAL_CALENDAR = {
   updateCheckIn: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}/${data?.updatedBy}`;
   },
+  updateGratuity: (data) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/payment/${data?.eventInstanceId}`;
+  },
   cancelEvent: (eventInstanceId) => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${eventInstanceId}/cancel`;
   },

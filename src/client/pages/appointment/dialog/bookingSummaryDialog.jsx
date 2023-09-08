@@ -78,7 +78,7 @@ const BookingSummaryDialog = ({
     const payload = {
       facilityId: location?.id, // -- -> Location Id
       memberId: customerDetails?.externalId, // ---> Member Id / external Id
-      paySourceId: _first(clientCardsListData?.filter((x) => x.cardNumber === selectedCardNumber))?.paySourceId
+      paySourceId: _first(clientCardsListData?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId
     };
     dispatch(zeroDollarTransaction(payload))
       .unwrap()
@@ -242,7 +242,7 @@ const BookingSummaryDialog = ({
                 notes: "",
                 payment: {
                   paySourceId: clientDetailsData?.cardOnFile?.length
-                    ? clientDetailsData?.cardOnFile?.find((card) => card?.cardNumber === cardSelected)?.paySourceId
+                    ? clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))?.paySourceId
                     : null,
                   gratuity: {
                     type: gratuityType?.toLowerCase(),

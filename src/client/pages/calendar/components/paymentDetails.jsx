@@ -16,7 +16,7 @@ import {
 } from "@mui/material";
 import { GRATUITY, GRATUITY_PERCENTAGES, REGEX, successMessage, CUSTOM_GRATUITY } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import { getPercentage, getPriceFormat } from "@utils/appointment";
+import { getPercentage, getPriceFormat, getGratuityType } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 
 import Backdrop from "@components/loader";
@@ -32,7 +32,7 @@ import { getDateTime } from "@utils/date.js";
 import { getFullName } from "@utils/appointment.js";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { updateMarkAsPaid } from "../../../redux/slices/universalCalendar.slice";
+import { updateMarkAsPaid, updateGratuity } from "@redux/slices/universalCalendar.slice";
 import { useForm } from "react-hook-form";
 import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
@@ -45,7 +45,8 @@ export default function PaymentDetails({
   selectedEvent,
   setIsPaid,
   serviceName,
-  currencyCode
+  currencyCode,
+  appointmentDetails
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -62,14 +63,15 @@ export default function PaymentDetails({
   const [customGratuityType, setCustomGratuityType] = useState(currencyCode);
   const [isEdit, setIsEdit] = useState(false);
   const [isValidForm, setIsValidForm] = useState(true);
+  const [isSaveEnable, setIsSaveEnable] = useState(false);
   const CUSTOM_GRATUITY_OPTIONS = [
     { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
     _get(CUSTOM_GRATUITY, `[1]`)
   ];
   /* This is for temporary purpose, once we are good with the data then we are going to change */
-
   const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
-
+  const navigations = useSelector((state) => state.navigationMenus);
+  const currentUserId = navigations?.data?.practitionerId;
   const getAddOnsRate = () => {
     if (serviceDetails?.addons) {
       return serviceDetails?.addons?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
@@ -111,6 +113,7 @@ export default function PaymentDetails({
 
   const handleGratuityEdit = () => {
     setIsEdit(!isEdit);
+    setIsSaveEnable(false);
   };
   const handleGratuityDelete = () => {
     setGratuityAmount(0);
@@ -224,12 +227,85 @@ export default function PaymentDetails({
 
   const handleCustomGratuityChange = (event) => {
     const inputValue = event.target.value;
+    setIsSaveEnable(true);
     // Validate the input using a regular expression
     const isValidInput = REGEX.CUSTOM_GRATUITY.test(inputValue);
     if (isValidInput && inputValue) {
       setCustomGratuityValue(inputValue);
     }
   };
+
+  const handleUpdateGratuity = () => {
+    const payload = {
+      body: {
+        modifiedBy: Number(currentUserId),
+        clientId: selectedEvent?.clientId?.toString(),
+        payment: {
+          paySourceId: appointmentDetails?.paysourceId?.toString(),
+          gratuity: {
+            type: getGratuityType(gratuity, customGratuityValue, customGratuityType)?.type,
+            value: getGratuityType(gratuity, customGratuityValue, customGratuityType)?.value
+          }
+        }
+      },
+      params: {
+        eventInstanceId: selectedEvent?.eventInstanceId
+      }
+    };
+    updateGratuityAPI(payload);
+  };
+
+  const updateGratuityAPI = (payload) => {
+    dispatch(updateGratuity(payload))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.paymentUpdated,
+            type: "success"
+          })
+        );
+        setLoading(false);
+        setIsEdit(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setLoading(false);
+      });
+  };
+
+  // const getGratuityType = (gratuity, customGratuityValue) => {
+  //   if (gratuity === GRATUITY.CASH) {
+  //     return {
+  //       type: GRATUITY.CASH,
+  //       value: 0
+  //     };
+  //   } else if (gratuity === GRATUITY.CUSTOM) {
+  //     if (customGratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
+  //       return {
+  //         type: GRATUITY.PERCENT,
+  //         value: customGratuityValue
+  //       };
+  //     } else {
+  //       return {
+  //         type: GRATUITY.DOLLAR,
+  //         value: gratuity
+  //       };
+  //     }
+  //   } else {
+  //     return {
+  //       type: GRATUITY.PERCENT,
+  //       value: gratuity
+  //     };
+  //   }
+  // };
   return !isLoading ? (
     <>
       {/* Warning Confirm Dialog */}
@@ -487,7 +563,7 @@ export default function PaymentDetails({
             >
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].GRATUITY}</Typography>
               {/* Keeping this commented code which has options for editing the deleting for gratuity */}
-              {/* {!selectedEvent?.cancelled && (
+              {!selectedEvent?.cancelled && (
                 <>
                   {!isMarkAsPaid && subTotal > 0 && (
                     <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
@@ -496,7 +572,7 @@ export default function PaymentDetails({
                     <img src={DeleteAction} onClick={() => handleGratuityDelete()} style={CalendarStyles().editIcon} />
                   )}
                 </>
-              )} */}
+              )}
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
               {gratuity && (
@@ -520,7 +596,10 @@ export default function PaymentDetails({
                           gratuity === item ? CalendarStyles().gratuitySelected : CalendarStyles().gratuityCollapseBox
                         }
                         key={item}
-                        onClick={() => setGratuity(item)}
+                        onClick={() => {
+                          setGratuity(item);
+                          setIsSaveEnable(true);
+                        }}
                       >
                         <Typography sx={CalendarStyles().smallFont}>
                           {item}
@@ -549,7 +628,10 @@ export default function PaymentDetails({
                                 setGratuity(GRATUITY.CUSTOM);
                               }}
                               labelId="select-label"
-                              onChange={(e) => setCustomGratuityType(e.target.value)}
+                              onChange={(e) => {
+                                setCustomGratuityType(e.target.value);
+                                setIsSaveEnable(true);
+                              }}
                               sx={CalendarStyles().customGratuityDropdown}
                               MenuProps={CommonStyleConstants().selectDropDownBG}
                             >
@@ -575,10 +657,25 @@ export default function PaymentDetails({
                     }
                     onClick={() => {
                       setGratuity(GRATUITY.CASH);
+                      setIsSaveEnable(true);
                     }}
                   >
                     <Typography sx={CalendarStyles().smallFont}> {locales[language].CASH}</Typography>
                   </Box>
+                </Box>
+              </Grid>
+              <Grid item lg={12} md={12} sx={{ ...CalendarStyles().gridAlignEnd, paddingTop: "10px" }}>
+                <Box>
+                  <Button
+                    disabled={!isSaveEnable}
+                    type="button"
+                    onClick={() => {
+                      handleUpdateGratuity();
+                    }}
+                    sx={CommonStyleConstants().confirmYesButton}
+                  >
+                    <Box>{locales[language].SAVE}</Box>
+                  </Button>
                 </Box>
               </Grid>
             </Collapse>
