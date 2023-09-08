@@ -568,9 +568,9 @@ export default function PaymentDetails({
                   {!isMarkAsPaid && subTotal > 0 && (
                     <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
                   )}
-                  {!isMarkAsPaid && subTotal > 0 && (
+                  {/* {!isMarkAsPaid && subTotal > 0 && (
                     <img src={DeleteAction} onClick={() => handleGratuityDelete()} style={CalendarStyles().editIcon} />
-                  )}
+                  )} */}
                 </>
               )}
             </Grid>
