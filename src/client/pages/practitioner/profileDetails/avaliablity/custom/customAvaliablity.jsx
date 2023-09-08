@@ -28,19 +28,19 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
       .unwrap()
       .then((response) => {
         let data = [];
-        if (response.empCustomWorkingHours?.length) {
-          data = map(response.empCustomWorkingHours, (value, key) => {
+        if (response?.empCustomWorkingHours?.length) {
+          data = map(response?.empCustomWorkingHours, (value, key) => {
             const days =
-              getDateTime(value.effectiveStartDate, false) + "-" + getDateTime(value.effectiveEndDate, false);
+              getDateTime(value?.effectiveStartDate, false) + "-" + getDateTime(value?.effectiveEndDate, false);
             return {
-              id: value.workinghoursId,
-              fromDate: getDateTime(value.effectiveStartDate, true),
-              toDate: getDateTime(value.effectiveEndDate, true),
+              id: value?.workinghoursId,
+              fromDate: getDateTime(value?.effectiveStartDate, true),
+              toDate: getDateTime(value?.effectiveEndDate, true),
               isDayOff: value?.isDayOff,
               days,
-              startTime: value.startTime,
-              endTime: value.endTime,
-              note: value.note
+              startTime: value?.startTime,
+              endTime: value?.endTime,
+              note: value?.note
             };
           });
         }
