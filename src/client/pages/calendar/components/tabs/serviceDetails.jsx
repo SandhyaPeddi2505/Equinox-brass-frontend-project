@@ -7,9 +7,9 @@ import { getSumOfDuration } from "@utils/appointment";
 import { locales } from "@translations";
 import moment from "moment";
 import { useSelector } from "react-redux";
-import _, { first as _first } from "lodash";
+import _, { first as _first, isEmpty } from "lodash";
 
-export default function ServiceDetails({ service }) {
+export default function ServiceDetails({ service, cancelledReason }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -85,6 +85,20 @@ export default function ServiceDetails({ service }) {
             </Typography>
           </Box>
         </Grid>
+        {!isEmpty(cancelledReason) && (
+          <Grid item lg={4} md={4}>
+            <Box sx={CalendarStyles().emailDataContainer}>
+              <Box sx={CalendarStyles().dateAndTimeText}>
+                <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
+                  {locales[language].CANCEL_REASON}
+                </Typography>
+              </Box>
+              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                {cancelledReason}
+              </Typography>
+            </Box>
+          </Grid>
+        )}
       </Grid>
     </>
   );

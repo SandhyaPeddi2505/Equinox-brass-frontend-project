@@ -535,5 +535,6 @@
   "SERVICE_PACKAGE_NOTE_2": "& other",
   "SERVICE_PACKAGE_NOTE_3": "are selected from regular thus payment will be carried out for regular only.",
   "IS": "is",
-  "ARE": "are"
+  "ARE": "are",
+  "ADD_CUSTOM_AVAILABILITY": "Add a customer availability to override on standard avaliability"
 }

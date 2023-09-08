@@ -505,5 +505,6 @@
   "SERVICE_PACKAGE_NOTE_2": "& autre",
   "SERVICE_PACKAGE_NOTE_3": "sélectionné parmi les réguliers, le paiement sera donc effectué pour les réguliers uniquement.",
   "IS": "est",
-  "ARE": "sont"
+  "ARE": "sont",
+  "ADD_CUSTOM_AVAILABILITY": "Ajouter une disponibilité cliente pour remplacer la disponibilité standard"
 }

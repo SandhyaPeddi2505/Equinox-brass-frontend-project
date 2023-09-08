@@ -15,7 +15,7 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import React, { lazy, useEffect, useState } from "react";
+import React, { lazy, useEffect, useState, useRef } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -128,7 +128,12 @@ const PractitionerEdit = () => {
         );
       });
   };
+  const isFirstRun = useRef(true);
   useEffect(() => {
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
     getTechniciansData();
   }, []);
 
@@ -161,7 +166,7 @@ const PractitionerEdit = () => {
           <Box display="flex" sx={{ justifyContent: "space-between" }}>
             <Typography sx={{ color: "#737485", fontSize: "12px", fontWeight: "500", marginTop: "12px" }}>
               {" "}
-              Add a customer availability to override on standard avaliability{" "}
+              {locales[language].ADD_CUSTOM_AVAILABILITY}
             </Typography>
             <Button
               sx={{
