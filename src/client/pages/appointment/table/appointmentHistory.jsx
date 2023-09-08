@@ -29,7 +29,7 @@ function Row(props) {
       addOnAmount = addOnAmount + (addon?.rate || 0) + (addon?.taxAmount || 0);
     })
   );
-  const grandTotal = row?.paymentDetails?.grandTotal + addOnAmount;
+  const grandTotal = parseFloat((row?.paymentDetails?.grandTotal + addOnAmount).toFixed(2));
   return (
     <React.Fragment>
       <TableRow key={row.serviceName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
