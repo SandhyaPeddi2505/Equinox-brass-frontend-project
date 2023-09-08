@@ -1,12 +1,12 @@
 import { ANY_PRACTITIONER_IDS, OTHER_MEETINGS } from "../../../config/app-config";
+import { find as _find, isEmpty } from "lodash";
 
 import { DATE_CONFIG, GRATUITY } from "@config/app-config";
 import Icons from "@assets/images/icons";
-import { find as _find, isEmpty } from "lodash";
-import { locales } from "@translations";
-import { getMomentDate } from "@utils/date";
-import moment from "moment";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { getMomentDate } from "@utils/date";
+import { locales } from "@translations";
+import moment from "moment";
 
 require("moment-timezone");
 export const getGroupIconURL = (groupIconName = "na") => {
@@ -474,7 +474,6 @@ export const getAnyGenderPractitioners = (language) => {
 };
 export const isLessThanMinutes = (dateString, minutes = 1440) => {
   let defaultLocation = null;
-
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
@@ -507,4 +506,14 @@ export const getGratuityType = (gratuity, customGratuityValue, customGratuityTyp
       value: gratuity
     };
   }
+};
+
+export const isPastDate = (dateString) => {
+  let defaultLocation = null;
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
+  const targetDate = moment.tz(dateString, DATE_CONFIG.DATETIME_FORMAT, defaultLocation?.timezone);
+  const currentDate = moment().tz(defaultLocation?.timezone).startOf('day');
+  return targetDate.isBefore(currentDate);
 };

@@ -8,6 +8,7 @@ import {
   updateAppointment,
   zeroDollarTransaction
 } from "@redux/slices/appointmentSlice";
+import { encryptData, getCurrencyByLocationId } from "@utils/common";
 import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
@@ -21,7 +22,6 @@ import Notes from "../components/notes";
 import PaymentDetails from "./paymentDetails";
 import { first as _first } from "lodash";
 import { convertDateToUTC } from "@utils/date";
-import { encryptData, getCurrencyByLocationId } from "@utils/common";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
@@ -123,16 +123,12 @@ const BookingSummaryDialog = ({
   const recurringDetails = multiRecurringPayload?.data;
   // calculating gratuity
   useEffect(() => {
-    if (servicesTotalAmount > 0) {
-      if (gratuityType === GRATUITY.CASH) {
-        setGratuityAmount(0);
-      } else if (gratuityType === GRATUITY.PERCENT && gratuityPercent) {
-        setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
-      } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
-        setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
-      } else {
-        setGratuityAmount(0);
-      }
+    if (gratuityType === GRATUITY.CASH) {
+      setGratuityAmount(0);
+    } else if (servicesTotalAmount > 0 && gratuityType === GRATUITY.PERCENT && gratuityPercent) {
+      setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
+    } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
+      setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
     } else {
       setGratuityAmount(0);
     }
