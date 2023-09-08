@@ -88,7 +88,11 @@ export default function PaymentDetails({
   };
   const subTotal = calculateSubTotal();
   const [gratuity, setGratuity] = useState(
-    gratuityAmount ? getPriceFormat(getPercentage(gratuityAmount, subTotal)) : 15
+    gratuityAmount
+      ? getPriceFormat(getPercentage(gratuityAmount, subTotal))
+      : servicePaymentDetails?.gratuity?.paymentType === GRATUITY.CASH
+      ? GRATUITY.CASH
+      : 15
   );
   const isAdminTrue = () => {
     return selectedSPALocation?.roles?.find((role) => role?.roleName?.toLowerCase() === "admin");
@@ -243,8 +247,8 @@ export default function PaymentDetails({
         payment: {
           paySourceId: appointmentDetails?.paysourceId?.toString(),
           gratuity: {
-            type: getGratuityType(gratuity, customGratuityValue, customGratuityType)?.type,
-            value: getGratuityType(gratuity, customGratuityValue, customGratuityType)?.value
+            type: getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount)?.type,
+            value: getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount)?.value
           }
         }
       },
