@@ -44,7 +44,6 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
             };
           });
         }
-        console.log(data);
         setAvaiablityList(data);
         setLoading(false);
       })
