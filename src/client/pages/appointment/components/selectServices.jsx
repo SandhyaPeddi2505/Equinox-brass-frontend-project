@@ -176,7 +176,11 @@ const SelectServices = ({
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       // Collecting all parent ID's to expand the tree
       nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
-      getAllFathers(_first(nodeIds), selectedServiceGroupData.services, nodeIds);
+      if (nodeIds?.length) {
+        nodeIds.forEach((item) => {
+          getAllFathers(item, selectedServiceGroupData.services, nodeIds);
+        });
+      }
     }
 
     setExpanded(nodeIds);
@@ -191,7 +195,7 @@ const SelectServices = ({
         servicePackagesData.forEach((element) => {
           if (element.services?.length) {
             element.services.forEach((item) => {
-              if (item.eventCode === eventCode) {
+              if (item.eventCode.includes(eventCode) || item.eventCode === eventCode) {
                 serviceData = { ...item, quantity: element.quantity, packageId: element.id };
                 return "";
               }
