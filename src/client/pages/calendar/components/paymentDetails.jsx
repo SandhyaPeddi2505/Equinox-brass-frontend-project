@@ -281,31 +281,6 @@ export default function PaymentDetails({
       });
   };
 
-  // const getGratuityType = (gratuity, customGratuityValue) => {
-  //   if (gratuity === GRATUITY.CASH) {
-  //     return {
-  //       type: GRATUITY.CASH,
-  //       value: 0
-  //     };
-  //   } else if (gratuity === GRATUITY.CUSTOM) {
-  //     if (customGratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
-  //       return {
-  //         type: GRATUITY.PERCENT,
-  //         value: customGratuityValue
-  //       };
-  //     } else {
-  //       return {
-  //         type: GRATUITY.DOLLAR,
-  //         value: gratuity
-  //       };
-  //     }
-  //   } else {
-  //     return {
-  //       type: GRATUITY.PERCENT,
-  //       value: gratuity
-  //     };
-  //   }
-  // };
   return !isLoading ? (
     <>
       {/* Warning Confirm Dialog */}
