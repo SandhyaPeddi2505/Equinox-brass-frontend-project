@@ -1,36 +1,38 @@
 import * as React from "react";
+
 import {
   Autocomplete,
+  Box,
   Button,
   Dialog,
-  Divider,
-  Box,
-  Tab,
-  Tabs,
   DialogActions,
   DialogContent,
-  Typography,
+  Divider,
+  Link,
   List,
   ListItem,
   ListItemButton,
+  Tab,
+  Tabs,
   TextField,
-  Link
+  Typography
 } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import { createUser, getUsers } from "@redux/slices/users";
+
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import DialogTitle from "@mui/material/DialogTitle";
+import MenuItem from "@mui/material/MenuItem";
+import PropTypes from "prop-types";
 // import SwipeableViews from "react-swipeable-views";
 import TabContext from "@mui/lab/TabContext";
-import PropTypes from "prop-types";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
-import { useForm, Controller } from "react-hook-form";
-import DialogTitle from "@mui/material/DialogTitle";
-import { useTheme } from "@mui/material/styles";
-import MenuItem from "@mui/material/MenuItem";
 import addNewUserImg from "@assets/images/add-new-user-sidenav-img.png";
-import { useDispatch } from "react-redux";
-import { createUser, getUsers } from "@redux/slices/users";
-import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import { useDispatch } from "react-redux";
+import { useTheme } from "@mui/material/styles";
 
 const TabPanelAvailability = (props) => {
   const { children, value, index, ...other } = props;
@@ -142,6 +144,7 @@ export default function AddNewUserDialog(props) {
         <Divider sx={{ ml: 2, mr: 2 }}></Divider>
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+            {/* for the future scope kept this code commented */}
             {/* <TabContext value={value}>
               <Box
                 sx={{

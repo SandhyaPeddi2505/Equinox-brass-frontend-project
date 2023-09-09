@@ -1,30 +1,30 @@
-import React from "react";
-import { useSelector } from "react-redux";
 import {
   Box,
   Divider,
   FormControl,
   Grid,
+  IconButton,
   InputLabel,
   MenuItem,
   Select,
-  TextField,
-  Typography,
   Switch,
-  IconButton
+  TextField,
+  Typography
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
+
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import Checkbox from "@mui/material/Checkbox";
+import CloseIcon from "@mui/icons-material/Close";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import { Controller } from "react-hook-form";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormGroup from "@mui/material/FormGroup";
 import InputAdornment from "@mui/material/InputAdornment";
-
+import React from "react";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
+import { useSelector } from "react-redux";
 
 const AddNewServiceForm = ({
   serviceGroup,
@@ -172,6 +172,7 @@ const AddNewServiceForm = ({
                   <Typography sx={ServiceStyles().errorMessage}>{locales[language].SKU_REQUIRE}</Typography>
                 )}
               </Grid>
+              {/* for the future scope kept this code commented */}
               {/* <Grid item lg={6} md={6} mb={2}>
                 <TextField
                   label={locales[language].BASE_PRICE}
@@ -190,7 +191,7 @@ const AddNewServiceForm = ({
                   <Typography sx={ServiceStyles().errorMessage}>{locales[language].BASEPRICE_REQUIRE}</Typography>
                 )}
               </Grid> */}
-              <Grid item lg={6} md={6} mb={2}>
+              {/* <Grid item lg={6} md={6} mb={2}>
                 <TextField
                   label={locales[language].PREPARATION_TIME}
                   InputProps={{
@@ -207,7 +208,7 @@ const AddNewServiceForm = ({
                 {errors.preparationTime && (
                   <Typography sx={ServiceStyles().errorMessage}>{locales[language].PREPARATION_REQUIRE}</Typography>
                 )}
-              </Grid>
+              </Grid> */}
               <Grid item lg={6} md={6} mb={2}>
                 <TextField
                   label={locales[language].DURATION}
@@ -226,7 +227,7 @@ const AddNewServiceForm = ({
                   <Typography sx={ServiceStyles().errorMessage}>{locales[language].DURATION_REQUIRE}</Typography>
                 )}
               </Grid>
-              <Grid item lg={6} md={6} mb={2}>
+              {!isAddOn && <Grid item lg={6} md={6} mb={2}>
                 <TextField
                   label={locales[language].CLEANUP_TIME}
                   InputProps={{
@@ -238,12 +239,12 @@ const AddNewServiceForm = ({
                   }}
                   variant="outlined"
                   fullWidth
-                  {...register("cleanUpTime", { required: true, min: 0 })}
+                  {...register("cleanUpTime", { required: false, min: 0 })}
                 />
                 {errors.cleanUpTime && (
                   <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
                 )}
-              </Grid>
+              </Grid>}
               <Grid item lg={12} md={12} mb={2}>
                 <TextField
                   label={locales[language].INSTRUCTIONS}
