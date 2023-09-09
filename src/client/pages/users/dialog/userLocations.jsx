@@ -161,6 +161,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
             <List>
               <Typography sx={UserStyles().locationHeader}>Locations </Typography>
             </List>
+            {/* for the future scope kept this code commented */}
             {/* {!addNewUser ? (
                 locations?.map((location) => {
                   return (

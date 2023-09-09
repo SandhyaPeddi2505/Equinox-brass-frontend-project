@@ -1,21 +1,22 @@
-import React from "react";
-import { useForm, Controller } from "react-hook-form";
-import { Button, Box, Grid, Container } from "@mui/material";
-import TextFieldInput from "@components/textField";
-import SelectDropdown from "../../../components/select-dropdown";
+import { Box, Button, Container, Grid } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import { errorMessage, sampleCrudRoutes } from "@config/app-config";
+
 import BodyHeader from "@components/layout/header/bodyHeader";
+import Checkbox from "@mui/material/Checkbox";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormGroup from "@mui/material/FormGroup";
+import FormLabel from "@mui/material/FormLabel";
 import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import FormGroup from "@mui/material/FormGroup";
-import Checkbox from "@mui/material/Checkbox";
-import { errorMessage, sampleCrudRoutes } from "@config/app-config";
-import { useDispatch } from "react-redux";
+import React from "react";
+import SelectDropdown from "../../../components/select-dropdown";
+import TextFieldInput from "@components/textField";
 import { createMemberData } from "@redux/slices/sampleCRUD";
-import { useNavigate } from "react-router-dom";
 import { showSnackBar } from "@redux/slices/global";
-import FormLabel from "@mui/material/FormLabel";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 const CreateMember = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -102,7 +103,6 @@ const CreateMember = () => {
                   )}
                 />
               </Grid>
-              {/* <Grid item xs={6} md={3}></Grid> */}
               <Grid item xs={6} md={6}>
                 <Controller
                   name={"checkbox"}
