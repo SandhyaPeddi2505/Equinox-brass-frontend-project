@@ -1,27 +1,28 @@
-import React from "react";
-import sicon from "@assets/images/svg/sicon.svg";
-import micon from "@assets/images/svg/micon.svg";
-import wicon from "@assets/images/svg/wicon.svg";
-import ticon from "@assets/images/svg/ticon.svg";
-import ficon from "@assets/images/svg/ficon.svg";
-import siconselected from "@assets/images/svg/siconselected.svg";
-import miconselected from "@assets/images/svg/miconselected.svg";
-import wiconselected from "@assets/images/svg/wiconselected.svg";
-import ticonselected from "@assets/images/svg/ticonselected.svg";
-import ficonselected from "@assets/images/svg/ficonselected.svg";
 import {
   ACTUAL_WEEK_VALUES,
   RECURRENT_WEEK_VALUES,
-  dayOfWeek,
-  constants,
-  week,
   RECURRING_TYPES,
-  RECURRING_TYPES_V2
+  RECURRING_TYPES_V2,
+  constants,
+  dayOfWeek,
+  week
 } from "@config/app-config";
-import { locales } from "@translations";
-import { convertDateToUTC, getDayNameFromDate, getYearMonthDateFormat, getMomentDate } from "./date";
+import { convertDateToUTC, getDayNameFromDate, getMomentDate, getYearMonthDateFormat } from "./date";
+
+import React from "react";
 import { first as _first } from "lodash";
+import ficon from "@assets/images/svg/ficon.svg";
+import ficonselected from "@assets/images/svg/ficonselected.svg";
+import { locales } from "@translations";
+import micon from "@assets/images/svg/micon.svg";
+import miconselected from "@assets/images/svg/miconselected.svg";
 import moment from "moment";
+import sicon from "@assets/images/svg/sicon.svg";
+import siconselected from "@assets/images/svg/siconselected.svg";
+import ticon from "@assets/images/svg/ticon.svg";
+import ticonselected from "@assets/images/svg/ticonselected.svg";
+import wicon from "@assets/images/svg/wicon.svg";
+import wiconselected from "@assets/images/svg/wiconselected.svg";
 
 export const daysCheckBoxes = [
   {
@@ -99,7 +100,7 @@ export const renderRecurringText = (selections, recurringType, recurringFrequenc
       return (
         <>
           {recurringFrequency > 1
-            ? `${recurringFrequency} ${locales[language].MONTHS} `
+            ? `${recurringFrequency} ${locales[language].MONTHS} ${criteria}`
             : `${locales[language].MONTH} ${criteria}`}
         </>
       );
