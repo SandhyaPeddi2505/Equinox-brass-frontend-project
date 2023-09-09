@@ -92,9 +92,6 @@ Resources:
             - Name: ELASTIC_APM_ENDPOINT
               Value: '{{resolve:ssm:/ops/elastic/apm_endpoint}}'
             # DOUBLECHECK PARAMETERS REQUIRED TO USE APM.  APP_NAME, ELASTIC_APM_ENDPOINT, APP_ENV where all required instead of the above in user-access
-          Secrets:
-            - Name: ELASTIC_APM_SECRET_TOKEN
-              ValueFrom: '/ops/elastic/apm_token'
           LogConfiguration:
             LogDriver: awsfirelens
             Options:
