@@ -20,7 +20,7 @@ import CommonStyleConstants from "../../CommonStyleConstants";
 import HeaderStyleConstants from "./headerStyleConstant";
 import LocationPin from "@assets/images/svg/location-pin.svg";
 import TranslateIcon from "@mui/icons-material/Translate";
-import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
+import dtResponsiveLogo from "@assets/images/equinoxlogo.svg";
 import { emitter } from "@utils/emitter";
 import { getGroupIconURL } from "@utils/appointment";
 import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
@@ -181,13 +181,10 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
       window.location.reload();
     }
   };
-const renderSortedLocations=(userLocations)=>{
-
-  const sortedLocations = [...userLocations]?.sort((a, b) =>
-  a?.locationName?.localeCompare(b?.locationName)
-);
-  return  sortedLocations;
-}
+  const renderSortedLocations = (userLocations) => {
+    const sortedLocations = [...userLocations]?.sort((a, b) => a?.locationName?.localeCompare(b?.locationName));
+    return sortedLocations;
+  };
   return (
     <AppBar
       position="relative"
@@ -251,7 +248,7 @@ const renderSortedLocations=(userLocations)=>{
                   defaultValue={selectedSpaLocaion?.locationId}
                   sx={{ m: 1 }}
                 >
-                   {userLocations &&
+                  {userLocations &&
                     renderSortedLocations(userLocations)?.map((item, key) => {
                       return (
                         <MenuItem key={key} value={item.locationId}>
@@ -305,7 +302,7 @@ const renderSortedLocations=(userLocations)=>{
                     renderSortedLocations(userLocations)?.map((item, key) => {
                       return (
                         <MenuItem key={key} value={item?.locationId}>
-                         {item?.locationName}
+                          {item?.locationName}
                         </MenuItem>
                       );
                     })}

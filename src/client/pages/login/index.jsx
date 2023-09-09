@@ -7,7 +7,7 @@ import BGIMG from "@assets/images/login-background.jpg";
 import BGIMG2 from "@assets/images/login-overlay.png";
 import Backdrop from "@components/loader";
 // import images
-import dtLogo from "@assets/images/DT-Logo.png";
+import dtLogo from "@assets/images/equinoxlogo.svg";
 // import route paths
 import { homePath } from "@routes/routePaths";
 import outlookSiginIcon from "@assets/images/svg/outlook-signin-img.svg";
@@ -37,7 +37,7 @@ const Login = () => {
   }, 1000);
   return (
     <>
-      <Backdrop sx={{ color:"white" }} open={isLoading} />
+      <Backdrop sx={{ color: "white" }} open={isLoading} />
       <Grid container sx={{ height: "100vh", background: "#fff" }}>
         <Grid
           item

@@ -305,10 +305,13 @@ const LocationGridTable = (props) => {
                     width: "100px",
                     backgroundColor: (theme) =>
                       availableData === true ? theme.palette.success.contrastText : theme.palette.error.contrastText,
-                    color: (theme) => (availableData === true ? theme.palette.success.main : theme.palette.error.main),
+                    color: (theme) =>
+                      availableData === true ? theme.palette.success.vividCyan : theme.palette.error.main,
                     border: 1,
                     borderColor: (theme) =>
-                      availableData === true ? theme.palette.success.main : theme.palette.error.main
+                      availableData === true ? theme.palette.success.vividCyan : theme.palette.error.main,
+                    paddingTop: "3px",
+                    paddingBottom: "0.1px"
                   }}
                 ></Chip>
               </>
@@ -469,7 +472,7 @@ const LocationGridTable = (props) => {
 
   return (
     <>
-      <Box component="div" sx={{ height: 600, width: "100%" }}>
+      <Box component="div" sx={{ height: "80%", width: "100%" }}>
         {locationDetailsRecord ? (
           <DataGrid
             rows={locationDetailsRecord}
@@ -477,7 +480,16 @@ const LocationGridTable = (props) => {
             columns={columnsData}
             pageSize={9}
             rowsPerPageOptions={[10]}
-            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "none", borderTop: "none" }}
+            sx={{
+              borderLeft: "0",
+              borderRight: "0",
+              borderRadius: "0",
+              borderBottom: "none",
+              borderTop: "none",
+              ".MuiDataGrid-main": {
+                display: "block !important"
+              }
+            }}
             getRowId={(row) => row[id]}
             onPaginationModelChange={(model) => setPageSize(model)}
             pageSizeOptions={rowsPerPageOptions}

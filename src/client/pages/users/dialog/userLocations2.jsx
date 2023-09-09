@@ -356,6 +356,7 @@ const userLocations2 = (props) => {
       validationOnly: true,
       ignoreWarnings: true,
       user: {
+        isActive: true,
         externalId: userData?.externalId || userData?.employeeId || 0,
         firstName: userData?.firstName || "",
         lastName: userData?.lastName || "",

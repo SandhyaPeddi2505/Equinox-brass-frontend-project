@@ -252,22 +252,22 @@ const CalenderView = ({
       style
     };
   };
+  // this event we will be used for drag and drop
+  // const moveEvent = useCallback(
+  //   ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {
+  //     const { allDay } = event;
+  //     if (!allDay && droppedOnAllDaySlot) {
+  //       event.allDay = true;
+  //     }
 
-  const moveEvent = useCallback(
-    ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {
-      const { allDay } = event;
-      if (!allDay && droppedOnAllDaySlot) {
-        event.allDay = true;
-      }
-
-      setPractitionerEvents((prev) => {
-        const existing = prev.find((ev) => ev.id === event.id) ?? {};
-        const filtered = prev.filter((ev) => ev.id !== event.id);
-        return [...filtered, { ...existing, start, end, resourceId, allDay }];
-      });
-    },
-    [setPractitionerEvents, copyEvent]
-  );
+  //     setPractitionerEvents((prev) => {
+  //       const existing = prev.find((ev) => ev.id === event.id) ?? {};
+  //       const filtered = prev.filter((ev) => ev.id !== event.id);
+  //       return [...filtered, { ...existing, start, end, resourceId, allDay }];
+  //     });
+  //   },
+  //   [setPractitionerEvents, copyEvent]
+  // );
 
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
@@ -840,7 +840,7 @@ const CalenderView = ({
           <DragAndDropCalendar
             defaultDate={defaultDate}
             defaultView={Views.DAY}
-            onEventDrop={moveEvent}
+            // onEventDrop={moveEvent} // this event we will be used for drag and drop
             onEventResize={resizeEvent}
             views={views}
             events={filterApplied ? filteredData : pactitionerEvents}
