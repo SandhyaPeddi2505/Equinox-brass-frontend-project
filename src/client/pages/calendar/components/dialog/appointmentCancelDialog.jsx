@@ -276,7 +276,14 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                       </Box>
                     </>
                   )}
-                  <Button type="submit" autoFocus sx={DialogStyles().appointmentCancelBtn} disabled={disableSubmit}>
+                  <Button
+                    type="submit"
+                    autoFocus
+                    disabled={disableSubmit}
+                    sx={
+                      disableSubmit ? DialogStyles().disableappointmentCancelBtn : DialogStyles().appointmentCancelBtn
+                    }
+                  >
                     {locales[language].CANCEL_APPOINTMENT}
                   </Button>
                 </form>
