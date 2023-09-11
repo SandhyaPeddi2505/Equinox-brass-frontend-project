@@ -1,6 +1,8 @@
 import React from "react";
 import { Typography, Box, Grid, Divider, Link } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
+import { styled } from "@mui/material/styles";
+import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
 
 import dialogUserImg from "@assets/images/user-img.png";
 import memberIdIcon from "@assets/images/svg/member-id-icon.svg";
@@ -15,6 +17,18 @@ import { first as _first, takeRight as _takeRight } from "lodash";
 import { renderMemberStatus } from "@utils/calender";
 import { renderCardIcon } from "@utils/client";
 import ClientStyles from "../../client/ClientStyleConstants";
+
+const CustomTooltip = styled(({ className, ...props }) => <Tooltip {...props} classes={{ popper: className }} />)(
+  ({ theme }) => ({
+    [`& .${tooltipClasses.tooltip}`]: {
+      backgroundColor: "#232429",
+      color: "#DDDEE4",
+      fontSize: 11,
+      borderRadius: "0px",
+      fontWeight: "normal"
+    }
+  })
+);
 
 const ClientDetails = ({ detailsData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -57,7 +71,9 @@ const ClientDetails = ({ detailsData }) => {
         </Grid>
         <Grid item lg={2} md={2}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].EMAIL}</Typography>
-          <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.email}</Typography>
+          <CustomTooltip title={detailsData?.email}>
+            <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.email}</Typography>
+          </CustomTooltip>
         </Grid>
         <Grid item lg={2} md={2}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].BIRTHDAY}</Typography>
@@ -67,7 +83,9 @@ const ClientDetails = ({ detailsData }) => {
         </Grid>
         <Grid item lg={2} md={2}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].LAST_PRACTITIONER} </Typography>
-          <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.lastPractitioner}</Typography>
+          <CustomTooltip title={detailsData?.lastPractitioner}>
+            <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.lastPractitioner}</Typography>
+          </CustomTooltip>
         </Grid>
         <Grid item lg={4} md={4}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].CARD_DETAILS}</Typography>
