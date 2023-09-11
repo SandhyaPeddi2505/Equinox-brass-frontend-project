@@ -4,6 +4,7 @@ import { REDUX_KEYS } from "@config/app-config";
 import { apiCall } from "@config/http-config";
 import { getRoutes, sortMenus } from "../utility";
 import { mockPermissionsData } from "@redux/mockData/permissions-mock";
+import { cloneDeep } from "lodash";
 
 const initialState = {
   loading: false,
@@ -58,7 +59,11 @@ export const fetchNavigationMenu = createAsyncThunk("navigations", (userId) => {
 });
 
 export const getUserData = createAsyncThunk("userDetails", (userId) => {
-  return apiCall({ url: NAVIGATIONS.getUserDetails(), method: "GET" }).then((response) => response);
+  return apiCall({ url: NAVIGATIONS.getUserDetails(), method: "GET" }).then((response) => {
+    const updatedUserData = cloneDeep(response);
+    updatedUserData.userId = parseInt(updatedUserData.userId, 10);
+    return updatedUserData;
+  });
 });
 
 export default navigations.reducer;
