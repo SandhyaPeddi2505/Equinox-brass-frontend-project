@@ -521,7 +521,9 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     paddingTop: "5px",
-    overflowWrap: "break-word"
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whitespace: "nowrap"
   };
   const servicePackageCollapseHead = {
     padding: "16px",
