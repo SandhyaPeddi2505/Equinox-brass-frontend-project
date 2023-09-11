@@ -67,6 +67,7 @@ const NewAppointmentDialog = ({
   }
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
+  console.log(createdBy, "createdBy", typeof createdBy);
   /* -----location tab utils----- */
   const [preferredLocationName, setPreferredLocationName] = useState(null);
 

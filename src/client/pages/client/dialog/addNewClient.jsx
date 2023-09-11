@@ -43,7 +43,8 @@ const AddNewClient = (props) => {
     formState: { errors },
     reset
   } = useForm();
-
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const { clientDialogopen, dialogHandleClose } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -169,7 +170,6 @@ const AddNewClient = (props) => {
   const onSubmit = (data) => {
     setaddClicked(true);
     setLoading(true);
-    const createdBy = getCachedUser().username;
     const AddNewClientObj = {
       firstName: data.first_name,
       lastName: data.last_name,

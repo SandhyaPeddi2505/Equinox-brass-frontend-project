@@ -28,13 +28,14 @@ const PersonalDetails = lazy(() => import("./personalDetails"));
 const EngagementInfo = lazy(() => import("./engagementInfo"));
 const CardOnFile = lazy(() => import("./cardonFile"));
 const CountryAndState = lazy(() => import("./countryAndState"));
-const createdBy = getCachedUser().username;
 
 export default function profile() {
   const { clientId } = useParams();
   const clientID = clientId || "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const [enableEdit, setEnableEdit] = useState(false);
