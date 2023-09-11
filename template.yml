@@ -303,6 +303,9 @@ Resources:
       Priority: 20
   WebTargetGroup:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    DependsOn:
+      - LoadBalancer
+      - LoadBalancerListenerHTTPS
     Properties:
       VpcId: !ImportValue VpcVpcId
       Port: !Ref PortParameter
