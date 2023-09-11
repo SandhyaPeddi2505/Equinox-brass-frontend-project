@@ -80,6 +80,7 @@ const BookingSummaryDialog = ({
       memberId: customerDetails?.externalId, // ---> Member Id / external Id
       paySourceId: _first(clientCardsListData?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId
     };
+    setIsLoading(true);
     dispatch(zeroDollarTransaction(payload))
       .unwrap()
       .then((resp) => {
@@ -96,6 +97,7 @@ const BookingSummaryDialog = ({
           );
           handleIsCardAdded(true);
         } else {
+          setIsLoading(false);
           dispatch(
             showSnackBar({
               open: true,
@@ -108,6 +110,7 @@ const BookingSummaryDialog = ({
         }
       })
       .catch((err) => {
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
