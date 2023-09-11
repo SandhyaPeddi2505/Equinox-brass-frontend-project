@@ -367,13 +367,13 @@ export const MASTER = {
     return `${API_BASE_ENDPOINT}location-manager-service/v1/location/getAllCountriesStatesCities`;
   },
   masterLocationList: () => {
-    return `${API_BASE_ENDPOINT}client-manager-service/v1/client/`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location`;
   },
   masterLocationsById: (id) => {
     return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_line/select_location/${id}`;
   },
   masterAllLocations: () => {
-    return `${API_BASE_ENDPOINT}client-manager-service/v1/client/`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location`;
   }
 };
 export const CLIENTLISTDETAILS = {
