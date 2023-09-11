@@ -46,13 +46,14 @@ export default function AddNewRoleDialog(props) {
   });
 
   const [selectedRoles, setSelectedRoles] = useState();
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
 
   const handleSelectPermission = (dt) => {
     setSelectedRoles((pdt) => [...dt]);
   };
 
   const onSubmit = (data) => {
-    const userId = getCachedUser().username;
     const accessIds = selectedRoles.map(({ key: accessId, value: accessName }) => ({
       accessId,
       accessName,
@@ -69,7 +70,7 @@ export default function AddNewRoleDialog(props) {
         applicationId: 1
       },
       createdBy: {
-        userId,
+        userId: createdBy,
         role: "MEMBER"
       },
       asyncRequest: true

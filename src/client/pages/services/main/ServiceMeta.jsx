@@ -214,6 +214,9 @@ const ServiceMeta = ({
         dispatch(getServiceDetailsById(serviceDetails.id));
       });
   };
+  const navigations = useSelector((state) => state.navigationMenus);
+
+  const createdBy = navigations?.data?.userId;
   const handleChangeValue = (e) => {
     const payload = {
       id: serviceDetails.id,
@@ -226,7 +229,7 @@ const ServiceMeta = ({
       orgClientId: serviceDetails?.orgClientId,
       isActive: serviceDetails?.isActive,
       createdBy: serviceDetails?.createdBy,
-      modifiedBy: getCachedUser().username,
+      modifiedBy: createdBy,
       eventServiceType: serviceDetails?.eventServiceType,
       remarks: null,
       instructions: serviceDetails?.instructions,

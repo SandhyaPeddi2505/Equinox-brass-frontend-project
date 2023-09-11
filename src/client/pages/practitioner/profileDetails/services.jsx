@@ -43,6 +43,7 @@ const getSelectedIds = (technicianDetails, selectedLocation) => {
   }
   return selected;
 };
+
 const PractitionerServices = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -54,7 +55,8 @@ const PractitionerServices = (props) => {
     const selected = getSelectedIds(technicianDetails, selectedLocation);
     return selected;
   });
-
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   useEffect(() => {
     setSelectedIds(getSelectedIds(technicianDetails, selectedLocation));
   }, [technicianDetails]);
@@ -168,10 +170,10 @@ const PractitionerServices = (props) => {
       employeeId: technicianDetails?.employeeId,
       locationId: selectedLocation,
       services: servicesData,
-      createdBy: getCachedUser().username,
+      createdBy,
       createdOn: moment.utc(moment().utc()).format(),
       modifiedOn: moment.utc(moment().utc()).format(),
-      modifiedBy: getCachedUser().username
+      modifiedBy: createdBy
     };
     dispatch(updateServices(finalPayload))
       .unwrap()

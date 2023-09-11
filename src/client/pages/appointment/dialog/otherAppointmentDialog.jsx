@@ -37,7 +37,7 @@ export default function AddOtherDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
-  const currentUserId = navigations?.data?.userId;
+  const createdBy = navigations?.data?.userId;
   const currentEmployeeId = navigations?.data?.employeeId;
   const dispatch = useDispatch();
   const { event } = props;
@@ -127,7 +127,7 @@ export default function AddOtherDialog(props) {
         isAllDay: Boolean(selectedDurationId === 0),
         eventTypeId: selectReason, // event id need to pass
         employeeId: event?.resourceId || props?.trainerId,
-        createdBy: currentUserId
+        createdBy
       };
       dispatch(getOtherAppointmentCreate(payload))
         .unwrap()

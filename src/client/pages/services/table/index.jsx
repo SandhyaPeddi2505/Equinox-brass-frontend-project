@@ -102,9 +102,10 @@ const LocationGridTable = (props) => {
 
   // const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data.TaxGroup);
   const locationTaxData = TaxGroup;
+  const navigations = useSelector((state) => state.navigationMenus);
 
+  const createdBy = navigations?.data?.userId;
   const onEditDone = (details) => {
-    const createdBy = getCachedUser().username;
     const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
     const editLocationArray = _.map(locationDetailsRecord, (locationDetails) => {
       if (locationDetails.locationId === rowDetails.locationId) {

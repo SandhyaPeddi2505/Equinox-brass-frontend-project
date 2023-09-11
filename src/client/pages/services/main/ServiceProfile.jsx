@@ -112,11 +112,13 @@ const ServiceProfile = ({
     textAlign: "left",
     color: theme.palette.text.secondary
   }));
+  const navigations = useSelector((state) => state.navigationMenus);
 
+  const createdBy = navigations?.data?.userId;
   const onSubmit = (obj) => {
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
-    obj.createdBy = getCachedUser().username;
+    obj.createdBy = createdBy;
     obj.basePrice = parseInt(obj.basePrice);
     obj.prepTime = parseInt(obj.prepTime);
     // obj.isPricingByLocation = selectedPricingByLoc;
