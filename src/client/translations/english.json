@@ -252,6 +252,7 @@
   "CLIENT_ID": "Client Id",
   "CLIENTS_LIST": "Clients List",
   "ADD_NEW_CLIENT": "Add New Client",
+  "PENALTY_CANCEL_TEXT":"Cancellation with penalty",
   "MEMBER": "MEMBER",
   "NON_MEMBER": "NON MEMBER",
   "EXPIRED": "EXPIRED",

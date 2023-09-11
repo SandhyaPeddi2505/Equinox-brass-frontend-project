@@ -263,7 +263,7 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                   />
                   {isLessThan24 && (
                     <>
-                      <Box>
+                      <Box sx={DialogStyles().penaltyCancelText}>
                         <Typography>
                           <Checkbox
                             checked={isLessThan24Check}
@@ -271,7 +271,7 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                               setIsLessThan24Check(!isLessThan24Check);
                             }}
                           />
-                          Cancellation with penalty
+                          {locales[language].PENALTY_CANCEL_TEXT}
                         </Typography>
                       </Box>
                     </>

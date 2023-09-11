@@ -167,6 +167,7 @@ const DialogStyles = () => {
     },
     textTransform: "capitalize"
   };
+  const penaltyCancelText = { marginTop: "-16px", marginLeft: "-9px", marginBottom: "2px" };
   const cancelActionBtn = { display: "flex", justifyContent: "center" };
   const cancelImgDir = { marginLeft: "8px" };
   const notesListTitle = {
@@ -203,6 +204,7 @@ const DialogStyles = () => {
     appointmentDoneTypography,
     checkBoxStyle,
     radioLabel,
+    penaltyCancelText,
     commentTextBox,
     appointmentAlertWrapper,
     appointmentSuccessData,
