@@ -175,13 +175,13 @@ Resources:
       GroupDescription: !Sub 'Group used by ${ServiceNameParameter} Service'
       VpcId: !ImportValue VpcVpcId
       SecurityGroupIngress:
-        - Description: Allow all TCP from alb subnets
-          CidrIp: !If [IsPublic, !Split [',', !ImportValue VpcPublicSubnetCidrs], !Split [',', !ImportValue VpcPrivateSubnetCidrs]]
+        - Description: Allow all TCP from private subnets
+          CidrIp: !Select [0, !Split [',', !ImportValue VpcPrivateSubnetCidrs]]
           IpProtocol: tcp
           FromPort: !Ref PortParameter
           ToPort: !Ref PortParameter
-        - Description: Allow all TCP from alb subnets
-          CidrIp: !If [IsPublic, !Split [',', !ImportValue VpcPublicSubnetCidrs], !Split [',', !ImportValue VpcPrivateSubnetCidrs]]
+        - Description: Allow all TCP from private subnets
+          CidrIp: !Select [1, !Split [',', !ImportValue VpcPrivateSubnetCidrs]]
           IpProtocol: tcp
           FromPort: !Ref PortParameter
           ToPort: !Ref PortParameter
@@ -212,6 +212,16 @@ Resources:
           ToPort: !Ref PortParameter
         - Description: Allow all TCP from office subnets
           CidrIp: !Select [1, !Split [',', !ImportValue CorporateOfficeCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from the alb
+          SourceSecurityGroupId: !Ref LoadBalancerSecurityGroup
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from the alb
+          SourceSecurityGroupId: !Ref LoadBalancerSecurityGroup
           IpProtocol: tcp
           FromPort: !Ref PortParameter
           ToPort: !Ref PortParameter
