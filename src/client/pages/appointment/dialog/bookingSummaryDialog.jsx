@@ -408,7 +408,7 @@ const BookingSummaryDialog = ({
                   {locales[language].BACK}
                 </Button>
                 {serviceSelection?.length > 0 && (
-                  <Button sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
+                  <Button disabled={!isCardAdded} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                     {" "}
                     {isUpdateAppointment ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                   </Button>
