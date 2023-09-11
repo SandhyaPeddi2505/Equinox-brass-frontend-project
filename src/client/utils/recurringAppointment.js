@@ -179,7 +179,8 @@ export const getNumberOfAppointments = (recurringData) => {
     }
   }
   if (recurringData.recurring_type !== RECURRING_TYPES.DAY && Number(frequency) > 1 && totalAppointments > 1) {
-    totalAppointments = Math.round(totalAppointments / Number(frequency));
+    const appointmentsNumber = totalAppointments / Number(frequency);
+    totalAppointments = appointmentsNumber % 1 === 0 ? appointmentsNumber : Math.ceil(appointmentsNumber);
   }
   return totalAppointments;
 };

@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 import { REDUX_KEYS } from "@config/app-config";
-import { SERVICES } from "@config/api-config";
+import { SERVICES, SERVICEDETAILS } from "@config/api-config";
 import { apiCall } from "@config/http-config";
 import { getAllServices, getAllServicesList } from "../utility";
 const initialState = {
@@ -46,24 +46,6 @@ export const services = createSlice({
       state.addOnsData.error = "";
       state.addOnsData.data = [];
     });
-    builder.addCase(compleServicesData.pending, (state) => {
-      state.compleData.loading = true;
-      state.compleData.error = "";
-      state.compleData.success = "";
-      state.compleData.data = [];
-    });
-    builder.addCase(compleServicesData.fulfilled, (state, action) => {
-      state.compleData.loading = false;
-      state.compleData.success = "success";
-      state.compleData.data = action.payload;
-      state.compleData.error = "";
-    });
-    builder.addCase(compleServicesData.rejected, (state, action) => {
-      state.compleData.loading = false;
-      state.compleData.success = { IsSuccess: true };
-      state.compleData.error = "";
-      state.compleData.data = [];
-    });
     builder.addCase(getServicesData.pending, (state) => {
       state.addOnsData.loading = true;
       state.addOnsData.error = "";
@@ -86,31 +68,23 @@ export const services = createSlice({
 });
 
 export const getServicesData = createAsyncThunk("getServicesData", (data) => {
-  return apiCall({ url: SERVICES.addServices("event-service/service-group/"), method: "GET", data }).then(
-    (response) => {
-      return response;
-    }
-  );
+  return apiCall({ url: SERVICES.getServicesData(), method: "GET", data }).then((response) => {
+    return response;
+  });
 });
 
 export const getServicesDetailsById = createAsyncThunk("getServicesDetailsById", (data) => {
-  return apiCall({ url: SERVICES.getServiceDetailsById(data), method: "GET", data }).then((response) => {
+  return apiCall({ url: SERVICEDETAILS.getServiceDetailsById(data), method: "GET", data }).then((response) => {
     return response;
   });
 });
 
 export const addServicesData = createAsyncThunk("addServicesData", (data) => {
   return apiCall({
-    url: SERVICES.addServices("event-service/event-type/saveAddonOrComplementory"),
+    url: SERVICES.addServices(),
     method: "POST",
     data
   }).then((response) => {
-    return response;
-  });
-});
-
-export const compleServicesData = createAsyncThunk("compleServicesData", (data) => {
-  return apiCall({ url: SERVICES.compleServices("complementary"), method: "POST", data }).then((response) => {
     return response;
   });
 });

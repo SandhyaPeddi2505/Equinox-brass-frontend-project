@@ -354,8 +354,11 @@ export const SERVICEGROUP = {
 };
 
 export const SERVICES = {
-  addServices: (type) => {
-    return `${API_BASE_ENDPOINT}${type}`;
+  getServicesData: () => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/`;
+  },
+  addServices: () => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/saveAddonOrComplementory`;
   }
 };
 
