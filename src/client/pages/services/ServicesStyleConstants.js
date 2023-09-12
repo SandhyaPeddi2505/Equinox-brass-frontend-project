@@ -284,6 +284,7 @@ const ServiceStyles = () => {
     margin: "auto",
     ".MuiPaper-root": { borderRadius: "10px" }
   };
+  const successDialogServicesWidth = { maxWidth: "300px" };
   return {
     servicePaper,
     listItemParentBox,
@@ -339,7 +340,8 @@ const ServiceStyles = () => {
     creationServiceText,
     newRecordSuccess,
     newRecordDetails,
-    successDialogServices
+    successDialogServices,
+    successDialogServicesWidth
   };
 };
 

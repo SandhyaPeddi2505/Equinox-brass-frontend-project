@@ -520,8 +520,10 @@ const AppointmentStyles = () => {
     paddingRight: "8px",
     fontWeight: "400",
     fontSize: "12px",
-    display: "flex",
-    paddingTop: "5px"
+    paddingTop: "5px",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whitespace: "nowrap"
   };
   const servicePackageCollapseHead = {
     padding: "16px",

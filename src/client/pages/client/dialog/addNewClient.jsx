@@ -10,8 +10,6 @@ import {
   MenuItem,
   TextField,
   Typography,
-  Autocomplete,
-  ListItem,
   CircularProgress
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
@@ -26,15 +24,13 @@ import { Close } from "@mui/icons-material";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
-import PropTypes from "prop-types";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { closeSnackBar } from "@redux/slices/global";
-import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import moment from "moment/moment";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
-import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 const AddNewClient = (props) => {
   const {
@@ -43,7 +39,8 @@ const AddNewClient = (props) => {
     formState: { errors },
     reset
   } = useForm();
-
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const { clientDialogopen, dialogHandleClose } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -169,7 +166,6 @@ const AddNewClient = (props) => {
   const onSubmit = (data) => {
     setaddClicked(true);
     setLoading(true);
-    const createdBy = getCachedUser().username;
     const AddNewClientObj = {
       firstName: data.first_name,
       lastName: data.last_name,
@@ -256,7 +252,7 @@ const AddNewClient = (props) => {
                         control={control}
                         rules={{
                           required: locales[language].FIRSTNAME,
-                          pattern: { value: REGEX.ALPHABATES, message: locales[language].FIRSTNAMEPATTERN },
+                          pattern: { value: REGEX.ALPHABATES, message: locales[language].FIRSTNAMEPATTERN }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -278,7 +274,7 @@ const AddNewClient = (props) => {
                         control={control}
                         rules={{
                           required: locales[language].LASTNAME,
-                          pattern: { value: REGEX.NAME, message: locales[language].LASTNAMEPATTERN },
+                          pattern: { value: REGEX.NAME, message: locales[language].LASTNAMEPATTERN }
                         }}
                         defaultValue=""
                         render={({ field }) => (
