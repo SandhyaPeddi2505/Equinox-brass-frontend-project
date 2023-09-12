@@ -49,7 +49,7 @@ export default function profile() {
   const engagementData = detailsData?.engagement || {};
   const cardOnFileData = detailsData?.cardOnFile || [];
   const [dataZip, setData] = useState("");
-
+  console.log(personalDetails, "personalDetails");
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
@@ -141,7 +141,8 @@ export default function profile() {
       city: data?.city,
       stateId: data?.state,
       countryId: data?.country,
-      zip: dataZip
+      zip: dataZip,
+      externalId: personalDetails?.externalId
     };
     payload.personalDetails = data;
     payload.engagement = detailsData.engagement;
