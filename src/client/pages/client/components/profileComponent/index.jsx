@@ -111,7 +111,7 @@ export default function profile() {
     const payload = {};
     // commented this code as it needs to be tested with real API
     // data.profileImage = updatedProfileImage;
-    const myBirthDate = data.dob ? moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT) : null;
+    const myBirthDate = data.dob === "Invalid date" ? null : moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT);
 
     const updatePayload = {
       clientId: data?.clientId,
@@ -141,7 +141,8 @@ export default function profile() {
       city: data?.city,
       stateId: data?.state,
       countryId: data?.country,
-      zip: dataZip
+      zip: dataZip,
+      externalId: personalDetails?.externalId
     };
     payload.personalDetails = data;
     payload.engagement = detailsData.engagement;
@@ -392,6 +393,7 @@ export default function profile() {
                 render={({ field: { value, ...rest } }) => (
                   <DatePicker
                     value={moment(value)}
+                    defaultValue={null}
                     name={"dob"}
                     sx={{ width: "100%", mt: 2 }}
                     label={locales[language].DOB}

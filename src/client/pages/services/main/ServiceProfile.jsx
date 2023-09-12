@@ -386,7 +386,7 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid> */}
-                {selectedServiceData?.eventServiceType !== "ADDON" && <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
@@ -481,7 +481,7 @@ const ServiceProfile = ({
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.prepTime || "NA"}</Typography>
                 </Item>
               </Grid> */}
-              {selectedServiceData?.eventServiceType !== "ADDON" && <Grid xs={2} sm={4} md={4} p={0}>
+              {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.cleanupTime || "NA"}</Typography>
