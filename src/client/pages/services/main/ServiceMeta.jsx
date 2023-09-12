@@ -63,6 +63,8 @@ const ServiceMeta = ({
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const serviceDetails = serviceDetailsData.data;
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
 
   const isFirstRun = useRef(true);
   useEffect(() => {
@@ -100,10 +102,8 @@ const ServiceMeta = ({
       serviceType: "ADDON",
       eventTypeId: selectedService.serviceId,
       addOnEventTypeID: addOnIds,
-      createdOn: "",
-      modifiedOn: "",
-      createdBy: "",
-      modifiedBy: ""
+      createdBy,
+      modifiedBy: createdBy
     };
 
     dispatch(addServicesData(data))
@@ -141,10 +141,8 @@ const ServiceMeta = ({
       serviceType: "REGULAR",
       eventTypeId: selectedService.serviceId,
       addOnEventTypeID: compleIDs,
-      createdOn: "",
-      modifiedOn: "",
-      createdBy: "",
-      modifiedBy: ""
+      createdBy,
+      modifiedBy: createdBy
     };
 
     dispatch(addServicesData(data))
@@ -214,9 +212,6 @@ const ServiceMeta = ({
         dispatch(getServiceDetailsById(serviceDetails.id));
       });
   };
-  const navigations = useSelector((state) => state.navigationMenus);
-
-  const createdBy = navigations?.data?.userId;
   const handleChangeValue = (e) => {
     const payload = {
       id: serviceDetails.id,
@@ -418,7 +413,7 @@ const ServiceMeta = ({
                   </Box>
                   <TabPanel value={1}>
                     <ServiceProfile
-                      serviceGrpCheck={selectedService?.isServiceGroup ? true : false}
+                      serviceGrpCheck={!!selectedService?.isServiceGroup}
                       selectedServiceData={selectedService}
                       Profile={serviceDetails}
                       ServiceType={serviceDetails?.eventServiceType}
