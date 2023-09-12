@@ -23,7 +23,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty } from "lodash";
 import { client as CLIENTPATH } from "@routes/routePaths";
 import { renderMemberStatus } from "@utils/calender";
-
+import IntakeForm from "./intakeForm";
 const Client = (props) => {
   const navigate = useNavigate();
   const { clientId } = useParams();
@@ -182,7 +182,9 @@ const Client = (props) => {
                   <TabPanel value="4">
                     <ServicePackage setIsLoading={setIsLoading} />
                   </TabPanel>
-                  <TabPanel value="5">Intake Form</TabPanel>
+                  <TabPanel value="5">
+                    <IntakeForm />
+                  </TabPanel>
                   <TabPanel value="6">{renderNotesAsPermission()}</TabPanel>
                 </TabContext>
               </Box>
