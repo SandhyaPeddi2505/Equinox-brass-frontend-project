@@ -291,12 +291,13 @@ const Services = (props) => {
         open={recodeAddedSuccessfully}
         onClose={handleInfoPopupModalClose}
         btnTxt={locales[language].OKAY}
+        showSave={true}
         showCancel={false}
         onSave={() => setRecodeAddedSuccessfully(false)}
         buttonAlign="center"
         sx={serviceManagerStyle().successDialogServices}
       >
-        <Box component="div">
+        <Box component="div" sx={serviceManagerStyle().successDialogServicesWidth}>
           <Grid container>
             <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
               <CheckCircleIcon sx={{ color: "#5DCFB3", fontSize: 60 }}></CheckCircleIcon>
