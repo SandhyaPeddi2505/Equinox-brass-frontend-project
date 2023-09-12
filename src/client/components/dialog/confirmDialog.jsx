@@ -20,6 +20,7 @@ const ConfirmDialog = ({
   showCancel,
   buttonAlign,
   showStandard,
+  showSave,
   isLoading,
   ...rest
 }) => {
@@ -81,6 +82,8 @@ const ConfirmDialog = ({
                 {renderSaveButton()}
               </>
             )}
+
+            {showSave && <>{renderSaveButton()}</>}
 
             {showStandard && (
               <Box sx={CommonStyleConstants().showStandardButtonBox}>
