@@ -230,9 +230,9 @@ const Roles = () => {
         accessDetails: [...accessIds],
         applicationId: 1
       },
-      createdBy: {
+      modifiedBy: {
         userId: createdBy,
-        role: data.roleName
+        role: "MEMBER"
       },
       asyncRequest: true
     };
@@ -247,7 +247,7 @@ const Roles = () => {
       },
       createdBy: {
         userId: createdBy,
-        role: data.roleName
+        role: "MEMBER"
       },
       asyncRequest: true
     });
