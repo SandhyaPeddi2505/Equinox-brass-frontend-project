@@ -245,7 +245,7 @@ const BookingSummaryDialog = ({
                         ?.paySourceId
                     : null,
                   gratuity: {
-                    type: gratuityType?.toLowerCase(),
+                    typeId: gratuityType?.toLowerCase() === GRATUITY.PERCENT ? 1 : 2,
                     value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
                   }
                 }

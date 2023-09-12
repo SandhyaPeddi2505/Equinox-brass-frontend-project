@@ -35,7 +35,8 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const createdBy = getCachedUser().username;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const dispatch = useDispatch();
 
   const [isLoading, setLoading] = useState(false);

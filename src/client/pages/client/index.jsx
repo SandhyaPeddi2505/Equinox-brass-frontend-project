@@ -17,28 +17,6 @@ const Client = (props) => {
   const dispatch = useDispatch();
 
   const dialogHandleClose = () => {
-    setIsLoading(true);
-    const paginationData = {
-      searchData: "" || "*",
-      page: 0,
-      pageSize: 0,
-      isClientSearch: true
-    };
-    dispatch(fetchClientList(paginationData))
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-        setIsLoading(false);
-      });
     setClientDialogopen(!clientDialogopen);
   };
 

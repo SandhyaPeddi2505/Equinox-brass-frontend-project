@@ -72,7 +72,8 @@ const Notes = (props) => {
   } = props;
   const { accounts } = useMsal();
   const account = useAccount(accounts[0] || {});
-  const createdBy = account?.name;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
 
   const [allNotes, setAllNotes] = useState(modifyNotesList(notesList));
   const [selectedList, setSelectedList] = useState(_first(modifyNotesList(notesList)));
