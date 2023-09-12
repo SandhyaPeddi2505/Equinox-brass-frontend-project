@@ -395,7 +395,7 @@ export const POSTCLIENTDETAILS = {
 
 export const SERVICEDETAILS = {
   getServiceDetailsById: (id) => {
-    return `${API_BASE_ENDPOINT}/event-service/v1/type/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/${id}`;
   },
   createServiceDetails: () => {
     return `${API_BASE_ENDPOINT}event-service/v1/type`;
