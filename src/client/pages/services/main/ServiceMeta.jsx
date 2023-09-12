@@ -100,6 +100,7 @@ const ServiceMeta = ({
   const saveAddOnsData = (addOnIds) => {
     const data = {
       serviceType: "ADDON",
+      isPaid: true,
       eventTypeId: selectedService.serviceId,
       addOnEventTypeID: addOnIds,
       createdBy,
@@ -456,10 +457,10 @@ const ServiceMeta = ({
                         type={SERVICE_TYPES.ADDONS}
                         currentDataID={selectedService?.serviceId}
                         selectedDataIDs={
-                          updatedAddOnServiceIds?.length ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
+                          updatedAddOnServiceIds?.length > 0 ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
                         }
                         alterSelectedTabIds={
-                          updatedComplementryServiceIds?.length
+                          updatedComplementryServiceIds?.length > 0
                             ? updatedComplementryServiceIds
                             : serviceDetails?.complementoryEventTypeIds
                         }
@@ -474,12 +475,12 @@ const ServiceMeta = ({
                         type={SERVICE_TYPES.ADDONS}
                         currentDataID={selectedService?.serviceId}
                         selectedDataIDs={
-                          updatedComplementryServiceIds?.length
+                          updatedComplementryServiceIds?.length > 0
                             ? updatedComplementryServiceIds
                             : serviceDetails?.complementoryEventTypeIds
                         }
                         alterSelectedTabIds={
-                          updatedAddOnServiceIds?.length ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
+                          updatedAddOnServiceIds?.length > 0 ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
                         }
                         editable={true}
                       />
