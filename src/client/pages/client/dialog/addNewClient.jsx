@@ -191,6 +191,7 @@ const AddNewClient = (props) => {
       .then((resp) => {
         setOpenSuccessDialog(true);
         setLoading(false);
+        reset();
       })
       .catch((err) => {
         setLoading(false);
@@ -201,8 +202,6 @@ const AddNewClient = (props) => {
             type: "error"
           })
         );
-        reset();
-        handleClose();
       });
   };
 
