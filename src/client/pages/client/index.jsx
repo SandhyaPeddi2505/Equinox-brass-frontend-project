@@ -18,7 +18,13 @@ const Client = (props) => {
 
   const dialogHandleClose = () => {
     setIsLoading(true);
-    dispatch(fetchClientList())
+    const paginationData = {
+      searchData: "" || "*",
+      page: 0,
+      pageSize: 0,
+      isClientSearch: true
+    };
+    dispatch(fetchClientList(paginationData))
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
