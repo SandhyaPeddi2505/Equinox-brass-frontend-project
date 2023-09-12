@@ -133,7 +133,7 @@ const LocationGridTable = (props) => {
         basePrice: (price && price) || details.basePrice,
         createdOn: createdOn || details.createdOn,
         modifiedOn: details.modifiedOn,
-        modifiedBy: details.modifiedBy,
+        modifiedBy: createdBy,
         createdBy
       }
     ];

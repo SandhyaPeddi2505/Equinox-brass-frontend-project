@@ -42,6 +42,8 @@ const ServiceProfile = ({
   serviceGrpCheck,
   setRefreshServiceGroup
 }) => {
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [open, setIsOpen] = useState(false);
@@ -92,8 +94,8 @@ const ServiceProfile = ({
       displayName: Profile?.displayName,
       maxClient: Profile?.maxClient,
       minClient: Profile?.minClient,
-      createdBy: Profile?.createdBy,
-      modifiedBy: getCachedUser().username,
+      createdBy,
+      modifiedBy: createdBy,
       basePrice: Profile?.basePrice,
       eventCode: Profile?.eventCode,
       duration: Profile?.duration,
@@ -112,9 +114,7 @@ const ServiceProfile = ({
     textAlign: "left",
     color: theme.palette.text.secondary
   }));
-  const navigations = useSelector((state) => state.navigationMenus);
 
-  const createdBy = navigations?.data?.userId;
   const onSubmit = (obj) => {
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
