@@ -240,8 +240,8 @@ const ServiceMeta = ({
       minClient: null,
       maxClient: null,
       showInMemberApp: e.target.checked,
-      addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
-      complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds,
+      // addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
+      // complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds,
       isServiceGroup: serviceDetails?.isServiceGroup
     };
     dispatch(updateServiceDetails(payload))

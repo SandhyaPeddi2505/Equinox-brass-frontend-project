@@ -123,8 +123,8 @@ const ServiceProfile = ({
     obj.prepTime = parseInt(obj.prepTime);
     // obj.isPricingByLocation = selectedPricingByLoc;
     obj.isPricingByLocation = null;
-    obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
-    obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
+    obj.addOnEventTypeIds = null;
+    obj.complementoryEventTypeIds = null;
     obj.eventServiceType = eventServiceType;
     obj.parentServiceId = Profile?.parentServiceId || 0;
     obj.displayName = obj.name;
@@ -141,10 +141,10 @@ const ServiceProfile = ({
       return;
     } */
     // WHEN SERVICE TYPE CHANGED, ALL PREVIOUS LINKED ADDON & COMPL SERVICES SHOULD BE UNLINKED
-    if (ServiceType !== obj.eventServiceType) {
-      obj.addOnEventTypeIds = [];
-      obj.complementoryEventTypeIds = [];
-    }
+    // if (ServiceType !== obj.eventServiceType) {
+    //   obj.addOnEventTypeIds = [];
+    //   obj.complementoryEventTypeIds = [];
+    // }
 
     setLoading(true);
     dispatch(updateServiceDetails(obj))
