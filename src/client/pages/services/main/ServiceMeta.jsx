@@ -140,6 +140,7 @@ const ServiceMeta = ({
   const saveCompleData = (compleIDs) => {
     const data = {
       serviceType: "REGULAR",
+      isPaid: false,
       eventTypeId: selectedService.serviceId,
       addOnEventTypeID: compleIDs,
       createdBy,
