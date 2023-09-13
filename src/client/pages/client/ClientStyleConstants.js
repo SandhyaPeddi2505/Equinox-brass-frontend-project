@@ -800,37 +800,14 @@ const ClientStyles = () => {
 
   const deleteNoteSuccessDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px" } };
 
-  const addNewSuccessDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px", padding: "0px 28px" } };
-
-  const addNewClientSuccessText = {
-    marginTop: "25px",
-    marginBottom: "29px",
-    fontWeight: "400",
-    fontSize: "14px",
-    color: (theme) => theme.palette.secondary.grey
-  };
-
-  const addNewClientSuccessButton = {
-    marginBottom: "18px",
-    bgcolor: (theme) => theme.palette.button.main,
-    color: (theme) => theme.palette.button.contrastText,
-    padding: "8px 28px",
-    textTransform: "capitalize",
-    "&:hover": {
-      bgcolor: (theme) => theme.palette.button.main
-    }
-  };
-  const addNewClientSuccessContent = { textAlign: "center", padding: "0px 20px" };
   return {
     clientPaper,
     listItemParentBox,
-    addNewClientSuccessText,
-    addNewClientSuccessContent,
-    addNewClientSuccessButton,
+
     listHeaderTypograph,
     deleteNoteSuccessDialog,
     serviceListHeaderCountBadge,
-    addNewSuccessDialog,
+
     serviceList,
     serviceAutoComplete,
     collapseTableTitle,
