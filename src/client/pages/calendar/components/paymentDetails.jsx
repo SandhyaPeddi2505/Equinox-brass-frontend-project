@@ -246,10 +246,7 @@ export default function PaymentDetails({
         clientId: selectedEvent?.clientId?.toString(),
         payment: {
           paySourceId: appointmentDetails?.paysourceId?.toString(),
-          gratuity: {
-            type: getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount)?.type,
-            value: getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount)?.value
-          }
+          gratuity: getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount)
         }
       },
       params: {
