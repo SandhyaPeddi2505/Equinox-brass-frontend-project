@@ -238,7 +238,7 @@ export const getRecurringTypeData = (recurringData) => {
   };
   const recurringTypeSelections = recurringData?.recurring_type_selections;
   if (recurringData.recurring_type === RECURRING_TYPES.DAY) {
-    recurrenceType.typeId = RECURRING_TYPES_V2_ENUM.DAY;
+    recurrenceType.typeId = RECURRING_TYPES_V2_ENUM.DAILY;
   } else if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
     recurrenceType.typeId = RECURRING_TYPES_V2_ENUM.WEEKLY;
     recurrenceType.values = getAppointmentRecurrenceValue(recurringTypeSelections.week);
