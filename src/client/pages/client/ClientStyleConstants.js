@@ -797,14 +797,40 @@ const ClientStyles = () => {
   };
 
   const cardTypeImg = { height: "24px", alignSelf: "center" };
+
   const deleteNoteSuccessDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px" } };
 
+  const addNewSuccessDialog = { ".MuiPaper-root": { borderRadius: "10px" } };
+
+  const addNewClientSuccessText = {
+    marginTop: "25px",
+    marginBottom: "29px",
+    fontWeight: "600",
+    fontSize: "18px",
+    color: (theme) => theme.palette.header.groupText
+  };
+
+  const addNewClientSuccessButton = {
+    marginBottom: "18px",
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
+  const addNewClientSuccessContent = { textAlign: "center", padding: "0px 20px" };
   return {
     clientPaper,
     listItemParentBox,
+    addNewClientSuccessText,
+    addNewClientSuccessContent,
+    addNewClientSuccessButton,
     listHeaderTypograph,
     deleteNoteSuccessDialog,
     serviceListHeaderCountBadge,
+    addNewSuccessDialog,
     serviceList,
     serviceAutoComplete,
     collapseTableTitle,
