@@ -1,10 +1,8 @@
-import { ANY_PRACTITIONER_IDS, OTHER_MEETINGS } from "../../../config/app-config";
 import { find as _find, isEmpty } from "lodash";
 
-import { DATE_CONFIG, GRATUITY } from "@config/app-config";
+import { ANY_PRACTITIONER_IDS, GRATUITY_TYPE, OTHER_MEETINGS, DATE_CONFIG, GRATUITY } from "@config/app-config";
 import Icons from "@assets/images/icons";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { getMomentDate } from "@utils/date";
 import { locales } from "@translations";
 import moment from "moment";
 
@@ -486,23 +484,27 @@ export const getGratuityType = (gratuity, customGratuityValue, customGratuityTyp
   if (gratuity === GRATUITY.CASH) {
     return {
       type: GRATUITY.CASH,
+      typeId: GRATUITY_TYPE.CASH,
       value: 0
     };
   } else if (gratuity === GRATUITY.CUSTOM) {
     if (customGratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
       return {
         type: GRATUITY.PERCENT,
+        typeId: GRATUITY_TYPE.PERCENT,
         value: customGratuityValue
       };
     } else {
       return {
         type: GRATUITY.DOLLAR,
+        typeId: GRATUITY_TYPE.DOLLAR,
         value: gratuityAmount
       };
     }
   } else {
     return {
       type: GRATUITY.PERCENT,
+      typeId: GRATUITY_TYPE.PERCENT,
       value: gratuity
     };
   }

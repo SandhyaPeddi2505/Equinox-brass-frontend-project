@@ -31,15 +31,15 @@ const DeleteSuccess = ({ deletePopupSuccessOpen, closeDeleteSuccessDialog, typeI
 
   return (
     <>
-      <Dialog open={deletePopupSuccessOpen} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
+      <Dialog open={deletePopupSuccessOpen} maxWidth="md" fullWidth sx={ClientStyles().deleteNoteSuccessDialog}>
         <DialogContent>
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
-            <img src={successIcon} height="70" style={{ marginTop: "20px" }} />
+            <img src={successIcon} height="56" style={{ marginTop: "8px" }} />
             <Typography variant="h6" sx={ClientStyles().DeleteSuccesOkayNote}>
               {locales[language].SUCCESS}
             </Typography>
             <Typography sx={ClientStyles().DeleteSuccesNote}>
-            {`Your ${typeId == 1 ? 'Soap' : 'General'} ${locales[language].NOTES_DELETE} ${action} successfully!`}
+              {`Your ${typeId == 1 ? "Soap" : "General"} ${locales[language].NOTES_DELETE} ${action} successfully!`}
             </Typography>
             <Button onClick={closeDeleteSuccessDialog} sx={ClientStyles().deleteOkayBtn}>
               {locales[language].OKAY}

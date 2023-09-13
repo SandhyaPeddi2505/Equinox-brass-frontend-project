@@ -36,13 +36,13 @@ export default function SampleDialog(props) {
         open={props.open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
-        maxWidth="sm"
+        maxWidth="md"
         fullWidth
-        sx={{ padding: "20px" }}
+        sx={ClientStyles().clientUpdateDialog}
       >
         <DialogContent>
-          <DialogContentText sx={{ textAlign: "center", marginTop: "30px" }}>
-            <img src={successDialogIcon} height="150" />
+          <DialogContentText sx={ClientStyles().clientUpdateDialogContent}>
+            <img src={successDialogIcon} height="144px" />
             <Typography sx={ClientStyles().profileSuccessDone}>{locales[language].DONE}!</Typography>
 
             <Typography sx={ClientStyles().profileSuccessMsg}>{locales[language].PROFILE_UPDATION}</Typography>

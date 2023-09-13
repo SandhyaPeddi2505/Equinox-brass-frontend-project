@@ -462,8 +462,8 @@ export const CLIENT = {
   preferences: (prefID) =>
     prefID
       ? `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/${prefID}`
-      : `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/`,
-  addEditPreferences: (methodStr) => `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/`,
+      : `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences`,
+  addEditPreferences: (methodStr) => `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences`,
   groupwisePractitioners: (data) =>
     `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/serviceGroupsPractitioners/${data}`,
   // NOTE: can remove this and use locations api directly later.

@@ -455,6 +455,11 @@ module.exports = {
     PERCENT: "percent",
     DOLLAR: "dollar"
   },
+  GRATUITY_TYPE: {
+    CASH: 1,
+    PERCENT: 2,
+    DOLLAR: 3
+  },
   CUSTOM_GRATUITY: [
     {
       key: "$",
