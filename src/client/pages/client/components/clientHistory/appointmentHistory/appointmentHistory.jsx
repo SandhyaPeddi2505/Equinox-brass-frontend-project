@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import { Search } from "@mui/icons-material";
 import TextField from "@mui/material/TextField";
@@ -29,8 +29,12 @@ export default function AppointmentHistory(props) {
 
   const [filteredList, setFilteredList] = useState(appointmentHistoryData);
   const [searchedValue, setsearchedValue] = useState("");
-
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     dispatch(appointmentHistoryList({ clientId, flag: false }));
   }, []);
 
