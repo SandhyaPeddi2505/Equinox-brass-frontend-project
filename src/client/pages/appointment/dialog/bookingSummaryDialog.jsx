@@ -1,5 +1,5 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
-import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS, GRATUITY_TYPE } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import {
   createAppointment,
@@ -212,6 +212,16 @@ const BookingSummaryDialog = ({
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
   };
+  const getGratuityType = (type) => {
+    switch (type) {
+      case GRATUITY.CASH:
+        return GRATUITY_TYPE.CASH;
+      case GRATUITY.PERCENT:
+        return GRATUITY_TYPE.PERCENT;
+      case GRATUITY.DOLLAR:
+        return GRATUITY_TYPE.DOLLAR;
+    }
+  };
   const successDataServices = [];
   const appointmentPayloadV2 = {
     validationOnly: false,
@@ -245,7 +255,7 @@ const BookingSummaryDialog = ({
                         ?.paySourceId
                     : null,
                   gratuity: {
-                    typeId: gratuityType?.toLowerCase() === GRATUITY.PERCENT ? 1 : 2,
+                    typeId: getGratuityType(gratuityType?.toLowerCase()),
                     value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
                   }
                 }
