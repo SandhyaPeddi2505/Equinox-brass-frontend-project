@@ -361,8 +361,8 @@ const GroupwiseCheckbox = ({
                                 }
                               />
                             );
-                            return null;
                           }
+                          return null;
                         })}
                       </TreeItem>
                     ))}
