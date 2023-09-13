@@ -1,7 +1,8 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { apiCall } from "@config/http-config";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+
 import { REDUX_KEYS } from "@config/app-config";
 import { TECHNICIANS } from "@config/api-config";
+import { apiCall } from "@config/http-config";
 
 const initialState = {
   loading: false,
@@ -159,7 +160,7 @@ export const updateTechnicianDetailsData = createAsyncThunk("updateTechnicianDet
 });
 
 export const updateServices = createAsyncThunk("updateServices", (data) => {
-  return apiCall({ url: `${TECHNICIANS.getSelectedServices()}`, method: "PUT", data }).then((response) => response);
+  return apiCall({ url: `${TECHNICIANS.updateSelectedServices()}`, method: "PUT", data }).then((response) => response);
 });
 
 export const getPractitionerByServiceId = createAsyncThunk("getPractitionerByServiceId", (data) => {

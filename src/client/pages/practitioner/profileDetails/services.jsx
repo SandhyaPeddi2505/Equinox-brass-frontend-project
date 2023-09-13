@@ -1,17 +1,3 @@
-import { useDispatch, useSelector } from "react-redux";
-import React, { useState, useEffect } from "react";
-import CommonStyleConstants from "@components/CommonStyleConstants";
-import moment from "moment";
-import SearchIcon from "@mui/icons-material/Search";
-import { showSnackBar } from "@redux/slices/global";
-import { successMessage } from "@config/app-config";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import filterIcon from "@assets/images/svg/filter-icon.svg";
-import { updateServices } from "@redux/slices/technicianSlice";
-import ServicesTreeView from "@pages/practitioner/common/servicesTreeView";
-import { findServiceElementId, getAllFathers } from "@utils/appointment";
-import { isEmpty } from "lodash";
-import { getCachedUser } from "@config/msal-auth";
 import {
   Box,
   Button,
@@ -24,7 +10,23 @@ import {
   Toolbar,
   Typography
 } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { findServiceElementId, getAllFathers } from "@utils/appointment";
+import { useDispatch, useSelector } from "react-redux";
+
+import CommonStyleConstants from "@components/CommonStyleConstants";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import SearchIcon from "@mui/icons-material/Search";
+import ServicesTreeView from "@pages/practitioner/common/servicesTreeView";
+import filterIcon from "@assets/images/svg/filter-icon.svg";
+import { getCachedUser } from "@config/msal-auth";
+import { isEmpty } from "lodash";
 import { locales } from "@translations";
+import moment from "moment";
+import { showSnackBar } from "@redux/slices/global";
+import { successMessage } from "@config/app-config";
+import { updateServices } from "@redux/slices/technicianSlice";
+
 const getSelectedIds = (technicianDetails, selectedLocation) => {
   const selectedLoc = technicianDetails?.locations?.filter((loc) => {
     if (String(loc.id) === String(selectedLocation)) {
@@ -168,7 +170,7 @@ const PractitionerServices = (props) => {
     const servicesData = getSelectedServiceIds(data?.data);
     const finalPayload = {
       employeeId: technicianDetails?.employeeId,
-      locationId: selectedLocation,
+      locationId: parseInt(selectedLocation),
       services: servicesData,
       createdBy,
       createdOn: moment.utc(moment().utc()).format(),

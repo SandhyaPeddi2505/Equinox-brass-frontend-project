@@ -16,7 +16,7 @@ import {
   InputLabel,
   Select
 } from "@mui/material";
-import React, { lazy, useState, useEffect } from "react";
+import React, { lazy, useState, useEffect, useRef } from "react";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
 import { Tune } from "@mui/icons-material";
@@ -105,7 +105,12 @@ const Notes = (props) => {
   const maxCharacters = 300;
   const FilterDropDownData = FilterAllTypes;
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     dispatch(fetchSharingOptionsListing())
       .unwrap()
       .then((resp) => {
@@ -115,8 +120,18 @@ const Notes = (props) => {
         setshowLoader(false);
       });
     dispatch(fetchGetNoteType());
-    dispatch(fetchAllnotes(clientId));
   }, []);
+
+  const isSkipRun = useRef(true);
+  useEffect(() => {
+    if (isSkipRun.current) {
+      isSkipRun.current = false;
+      return;
+    }
+    if (clientId) {
+      dispatch(fetchAllnotes(clientId));
+    }
+  }, [clientId]);
 
   const onEditorChange = (e) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
@@ -485,17 +500,19 @@ const Notes = (props) => {
               </>
             )}
 
-       {notesList && <Button
-              id="add-notes-button"
-              autoFocus
-              aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
-              aria-haspopup="true"
-              aria-expanded={newFilterVisibleState ? "true" : undefined}
-              sx={CommonStyleConstants().saveChangesButton}
-              onClick={(e) => handleDialogOpen(e)}
-            >
-              + {locales[language].ADDNOTES}
-            </Button>}
+            {notesList && (
+              <Button
+                id="add-notes-button"
+                autoFocus
+                aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
+                aria-haspopup="true"
+                aria-expanded={newFilterVisibleState ? "true" : undefined}
+                sx={CommonStyleConstants().saveChangesButton}
+                onClick={(e) => handleDialogOpen(e)}
+              >
+                + {locales[language].ADDNOTES}
+              </Button>
+            )}
             <Menu
               id="add-notes-menu"
               anchorEl={newAnchor}
