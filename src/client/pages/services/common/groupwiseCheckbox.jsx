@@ -289,6 +289,9 @@ const GroupwiseCheckbox = ({
                         padding: "10px 8px",
                         "&:hover": {
                           backgroundColor: "transparent !important"
+                        },
+                        "&.Mui-selected": {
+                          backgroundColor: "transparent !important"
                         }
                       },
                       "&.treeGroup > .MuiTreeItem-content": {
@@ -301,6 +304,17 @@ const GroupwiseCheckbox = ({
                   >
                     {addOnsSubGrpServs.map(({ serviceId, displayName }) => (
                       <TreeItem
+                        sx={{
+                          ".MuiTreeItem-content": {
+                            padding: "10px 8px",
+                            "&:hover": {
+                              backgroundColor: "transparent !important"
+                            },
+                            "&.Mui-selected": {
+                              backgroundColor: "transparent !important"
+                            }
+                          }
+                        }}
                         key={serviceId}
                         nodeId={serviceId}
                         label={
@@ -330,6 +344,9 @@ const GroupwiseCheckbox = ({
                             padding: "10px 8px",
                             "&:hover": {
                               backgroundColor: "transparent !important"
+                            },
+                            "&.Mui-selected": {
+                              backgroundColor: "transparent !important"
                             }
                           },
                           "&.treeSubGroup > .MuiTreeItem-content": {
@@ -344,6 +361,17 @@ const GroupwiseCheckbox = ({
                           if (eventServiceType === SERVICE_TYPES.ADDONS) {
                             return (
                               <TreeItem
+                                sx={{
+                                  ".MuiTreeItem-content": {
+                                    padding: "10px 8px",
+                                    "&:hover": {
+                                      backgroundColor: "transparent !important"
+                                    },
+                                    "&.Mui-selected": {
+                                      backgroundColor: "transparent !important"
+                                    }
+                                  }
+                                }}
                                 key={serviceId}
                                 nodeId={serviceId}
                                 label={
@@ -374,7 +402,18 @@ const GroupwiseCheckbox = ({
                 <TreeItem
                   key={serviceId}
                   nodeId={serviceId}
-                  sx={{ "& .MuiTreeItem-iconContainer": { display: "none !important" } }}
+                  sx={{
+                    ".MuiTreeItem-content": {
+                      padding: "10px 8px",
+                      "&:hover": {
+                        backgroundColor: "transparent !important"
+                      },
+                      "&.Mui-selected": {
+                        backgroundColor: "transparent !important"
+                      }
+                    },
+                    "& .MuiTreeItem-iconContainer": { display: "none !important" }
+                  }}
                   label={
                     <FormControlLabel
                       sx={{ checkBoxLabel }}
