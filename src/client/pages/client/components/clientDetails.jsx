@@ -1,5 +1,5 @@
 import { Box, Paper, Tab, Typography, Tabs, Button } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ClientHistory from "@pages/client/main/history";
 import ServicePackage from "@pages/client/main/servicePackage";
@@ -73,7 +73,12 @@ const Client = (props) => {
 
     emitter.setHeaderButtonAttr(btnAttr);
   }, []);
+  const isSkipRun = useRef(true);
   useEffect(() => {
+    if (isSkipRun.current) {
+      isSkipRun.current = false;
+      return;
+    }
     setIsLoading(true);
     dispatch(getClientDetails(clientId))
       .then(() => {

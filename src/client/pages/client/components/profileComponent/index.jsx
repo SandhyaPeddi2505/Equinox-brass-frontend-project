@@ -1,7 +1,7 @@
 import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
 import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
-import React, { lazy, useEffect, useState } from "react";
+import React, { lazy, useEffect, useState, useRef } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -50,7 +50,12 @@ export default function profile() {
   const cardOnFileData = detailsData?.cardOnFile || [];
   const [dataZip, setData] = useState("");
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
         .unwrap()
@@ -473,7 +478,7 @@ export default function profile() {
           <Divider></Divider>
           <EngagementInfo engagementData={engagementData} />
           <Divider></Divider>
-          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} detailsData={detailsData}/>
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} detailsData={detailsData} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
               disabled={isLoading}
