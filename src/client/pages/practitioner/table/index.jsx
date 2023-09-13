@@ -98,6 +98,9 @@ const PractitionerGridTable = (props) => {
             borderLeft: "0",
             borderRight: "0",
             borderRadius: "0",
+            ".MuiDataGrid-main": {
+              display: "block !important"
+            },
             borderBottom: "0"
           }}
           getRowId={(row) => (row.employeeId ? row.employeeId : row.id)}
