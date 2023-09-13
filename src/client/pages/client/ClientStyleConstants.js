@@ -79,12 +79,7 @@ const ClientStyles = () => {
 
   const dataGridHeightWidth = { height: "70%", width: "100%" };
   const dropdownInputStyle = {
-    width: "100%",
-    ".MuiInputLabel-root": {
-      color: "#A1A2AE",
-      fontWeight: "400",
-      fontSize: "12px"
-    }
+    width: "100%"
   };
   const parentBoxList = {
     width: "30%",
@@ -482,12 +477,7 @@ const ClientStyles = () => {
   const dialogBox = { ml: 3, mr: 3, mt: 4, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
   const dialogTextField = {
-    width: "100%",
-    ".MuiInputLabel-root": {
-      color: "#A1A2AE",
-      fontWeight: "400",
-      fontSize: "12px"
-    }
+    width: "100%"
   };
   const cardTitle = { fontWeight: "600", fontSize: "15px", color: (theme) => theme.palette.header.groupText };
   const cardSubTitle = { marginTop: "24px", fontWeight: "600", fontSize: "14px" };
