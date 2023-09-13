@@ -1,7 +1,8 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { apiCall } from "@config/http-config";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+
 import { REDUX_KEYS } from "@config/app-config";
 import { STANDARDAVAILABILITY } from "@config/api-config";
+import { apiCall } from "@config/http-config";
 
 const initialState = {
   loading: false,
@@ -107,7 +108,7 @@ export const createAvailability = createAsyncThunk("createAvailability", (data) 
 });
 
 export const updateAvailability = createAsyncThunk("updateAvailability", (data) => {
-  return apiCall({ url: STANDARDAVAILABILITY.update(), method: "PUT", data }).then((response) => {
+  return apiCall({ url: STANDARDAVAILABILITY.update(), method: "POST", data }).then((response) => {
     return response;
   });
 });
