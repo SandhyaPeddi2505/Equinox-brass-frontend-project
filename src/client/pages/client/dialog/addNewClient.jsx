@@ -614,10 +614,11 @@ const AddNewClient = (props) => {
           </Box>
         </DialogContent>
       </Dialog>
-      <Dialog open={openSuccessDialog} maxWidth="sm" sx={ClientStyles().addNewSuccessDialog}>
+      <Dialog open={openSuccessDialog} maxWidth="lg" sx={ClientStyles().addNewSuccessDialog}>
         <DialogContent>
           <DialogContentText id="alert-dialog-description" sx={ClientStyles().addNewClientSuccessContent}>
             <img src={successDialogIcon} height="144" />
+            <Typography sx={ClientStyles().profileSuccessDone}>{locales[language].DONE}!</Typography>
             <Typography sx={ClientStyles().addNewClientSuccessText}>{locales[language].NEW_CLIENT_CREATED}</Typography>
             <Button autoFocus onClick={onOkayHandler} sx={ClientStyles().addNewClientSuccessButton}>
               Okay

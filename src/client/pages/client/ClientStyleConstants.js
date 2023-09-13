@@ -716,7 +716,7 @@ const ClientStyles = () => {
     }
   };
   const clientUpdateDialogContent = { textAlign: "center", marginTop: "13px" };
-  const clientUpdateDialog = { ".MuiPaper-root": { borderRadius: "0px", maxWidth: "400px" } };
+  const clientUpdateDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px" } };
   const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
   const servicePackagePaymentInfo = {
     height: "100%",
@@ -800,14 +800,14 @@ const ClientStyles = () => {
 
   const deleteNoteSuccessDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px" } };
 
-  const addNewSuccessDialog = { ".MuiPaper-root": { borderRadius: "10px" } };
+  const addNewSuccessDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px", padding: "0px 28px" } };
 
   const addNewClientSuccessText = {
     marginTop: "25px",
     marginBottom: "29px",
-    fontWeight: "600",
-    fontSize: "18px",
-    color: (theme) => theme.palette.header.groupText
+    fontWeight: "400",
+    fontSize: "14px",
+    color: (theme) => theme.palette.secondary.grey
   };
 
   const addNewClientSuccessButton = {
