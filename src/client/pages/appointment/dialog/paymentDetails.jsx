@@ -112,6 +112,9 @@ function PaymentDetails({
         showRetryMessage();
       }
     }, 4000);
+    setTimeout(() => {
+      stopInterval(clientUpdateInterval);
+    }, 12000);
   };
 
   const showRetryMessage = () => {

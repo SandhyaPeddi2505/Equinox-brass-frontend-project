@@ -423,6 +423,9 @@ export const TECHNICIANS = {
   getSelectedServices: () => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee`;
   },
+  updateSelectedServices: () => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee/location/services`;
+  },
   updateTechnicianData: () => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee`;
   },
@@ -439,7 +442,7 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    return `${API_BASE_ENDPOINT}client-manager-service/v1/client/appointment_history/${data.clientId}?isFromAppointmentLine=${data.flag}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/appointment_history/${data.clientId}?isFromAppointmentLine=${data.flag}`;
   },
   purchaseHistoryList: (data) => {
     return `${API_BASE_ENDPOINT}client-manager-service/v1/client/purchase_history/${data}`;

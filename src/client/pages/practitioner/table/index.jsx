@@ -98,10 +98,11 @@ const PractitionerGridTable = (props) => {
             borderLeft: "0",
             borderRight: "0",
             borderRadius: "0",
+            borderBottom: "0",
             ".MuiDataGrid-main": {
-              display: "block !important"
-            },
-            borderBottom: "0"
+              display: "block !important",
+              overflowY: "scroll"
+            }
           }}
           getRowId={(row) => (row.employeeId ? row.employeeId : row.id)}
           onPaginationModelChange={(model) => setPageSize(model)}
