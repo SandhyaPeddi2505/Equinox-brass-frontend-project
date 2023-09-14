@@ -130,7 +130,6 @@ export default function AppointmentPopover({
           const et = convertDateToAMPM(timeSlotObj?.endTime);
           timeSlotPrepData.push({ title: st + " - " + et });
         });
-        console.log("timeSlotPrepData", timeSlotPrepData);
         setTimeRange(timeSlotPrepData ?? []);
         if (timeSlotPrepData?.length === 0) {
           setShowTimeRangeErrorMessage(true);
