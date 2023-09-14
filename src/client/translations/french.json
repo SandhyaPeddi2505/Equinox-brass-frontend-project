@@ -499,7 +499,7 @@
   "ADD_CARD_FAILED_MSG": "Votre carte a été ajoutée avec succès. S'il n'apparaît pas, veuillez cliquer sur le bouton Actualiser",
   "REFRESH": "Actualiser",
   "ADD_CARD_SUCCESS_MSG": "Votre carte a été ajoutée avec succès.",
-  "CANCELLED": "Annulé",
+  "CANCELLED": "Annulé tardivement",
   "ADD_ON_DURATIONS": "Ajouter de la durée",
   "CREATED_SUCCESSFULLY": "Autre rendez-vous créé avec succès.",
   "SERVICE_PACKAGE_NOTE_1": "sélectionné parmi les packages ",
