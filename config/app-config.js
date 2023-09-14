@@ -521,6 +521,10 @@ module.exports = {
     SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
     TIME_SLOT_INTERVAL: 15
   },
+  EVENTINSTANCESTATUS: {
+    LATECANCELWITHPENALTY: "LateCancelledWithPenalty",
+    LATECANCELWITHOUTPENALTY: "LateCancelledWithoutPenalty"
+  },
   DURATIONS: {
     0: { id: 0, duration: 24, unit: "hr", displayText: "All Day" },
     1: { id: 1, duration: 30, unit: "min", displayText: "30 Min" },
