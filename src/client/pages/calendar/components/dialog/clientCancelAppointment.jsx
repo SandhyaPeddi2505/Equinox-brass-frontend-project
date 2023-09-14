@@ -18,12 +18,14 @@ import { useSelector } from "react-redux";
 import rightArrowBlue from "@assets/images/svg/right-arrow-blue.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
+import { get as _get } from "lodash";
 
 export default function ClientCancelAppointment(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigate = useNavigate();
   const { open, closeDialog, cancelEventDialogData, selectedDate, practitionerDetails } = props;
+  console.log("CancleEventDialog ", cancelEventDialogData);
 
   const handleClose = () => {
     closeDialog();
@@ -69,14 +71,16 @@ export default function ClientCancelAppointment(props) {
                     </Typography>
                     <Typography sx={DialogStyles().cancelClientType}>{item?.clientType}</Typography>
                     <Typography sx={DialogStyles().cancelServiceName}>
-                      {item && item.services[0]?.parentServiceName + " " + item.services[0]?.name}
+                      {item && _get(item, "services[0].parentServiceName") !== null
+                        ? _get(item, "services[0].parentServiceName")
+                        : "" + " " + _get(item, "services[0].name")}
                     </Typography>
                     <Box sx={DialogStyles().cancelTime}>
                       <Typography sx={DialogStyles().cancelTimeContent}>
-
                         {item?.start && moment(item?.start).format(TIME_FORMAT.TIME)}
                         {"-"}
-                        {item?.end && moment(item?.end).format(TIME_FORMAT.TIME)} {"|"} {item && item?.services[0]?.name}
+                        {item?.end && moment(item?.end).format(TIME_FORMAT.TIME)} {"|"}{" "}
+                        {item && _get(item, "services[0].name")}
                       </Typography>
                       <Button sx={DialogStyles().cancelSubmitBtn} onClick={() => navigateToViewDetails(item, key)}>
                         View Details
