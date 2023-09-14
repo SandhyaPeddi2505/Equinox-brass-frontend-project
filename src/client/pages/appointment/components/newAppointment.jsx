@@ -45,7 +45,7 @@ const NewAppointment = ({
   const [loading, setLoading] = useState(false);
 
   const getSuggestions = async (e) => {
-    const word = e?.target?.value;
+    const word = e?.target?.value?.replace(/[\/\\]/g, "  ");
     const paginationData = {
       searchData: word || "*",
       page: 0,

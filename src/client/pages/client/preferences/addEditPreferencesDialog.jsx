@@ -20,7 +20,8 @@ import { getCachedUser } from "@config/msal-auth";
 const AddNewPreference = ({ open, handleClose, formEditMode, currentClientId, clientPrefData, setRefreshList }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   // FORM DATA FOR DROPDOWNS AND RADIO
@@ -100,7 +101,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, currentClientId, cl
     }
 
     setLoading(true);
-    formSelected.createdBy = getCachedUser().username;
+    formSelected.createdBy = createdBy;
     const postPayload = formSelected?.practitioners.map((item) => {
       return {
         groupId: item.groupID,

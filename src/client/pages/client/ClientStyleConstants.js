@@ -77,13 +77,9 @@ const ClientStyles = () => {
     postition: "absolute"
   };
 
+  const dataGridHeightWidth = { height: "70%", width: "100%" };
   const dropdownInputStyle = {
-    width: "100%",
-    ".MuiInputLabel-root": {
-      color: "#A1A2AE",
-      fontWeight: "400",
-      fontSize: "12px"
-    }
+    width: "100%"
   };
   const parentBoxList = {
     width: "30%",
@@ -481,12 +477,7 @@ const ClientStyles = () => {
   const dialogBox = { ml: 3, mr: 3, mt: 4, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
   const dialogTextField = {
-    width: "100%",
-    ".MuiInputLabel-root": {
-      color: "#A1A2AE",
-      fontWeight: "400",
-      fontSize: "12px"
-    }
+    width: "100%"
   };
   const cardTitle = { fontWeight: "600", fontSize: "15px", color: (theme) => theme.palette.header.groupText };
   const cardSubTitle = { marginTop: "24px", fontWeight: "600", fontSize: "14px" };
@@ -635,7 +626,8 @@ const ClientStyles = () => {
     paddingBottom: "10px"
   };
   const deleteOkayBtn = {
-    width: "150px",
+    width: "80px",
+    marginBottom: "8px",
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
     textTransform: "capitalize",
@@ -655,14 +647,14 @@ const ClientStyles = () => {
     }
   };
   const profileSuccessDone = {
-    marginTop: "20px",
+    marginTop: "14px",
     fontWeight: "600",
     fontSize: "18px",
     color: (theme) => theme.palette.header.groupText
   };
   const profileSuccessMsg = {
-    marginTop: "15px",
-    marginBottom: "40px",
+    marginTop: "11px",
+    marginBottom: "37px",
     fontWeight: "400",
     fontSize: "14px",
     color: (theme) => theme.palette.secondary.grey
@@ -693,8 +685,7 @@ const ClientStyles = () => {
     }
   };
   const DeleteSuccesNote = {
-    marginBottom: "16px",
-    marginTop: " 20px",
+    marginBottom: "19px",
     fontWeight: "600",
 
     fontSize: "14px",
@@ -702,11 +693,11 @@ const ClientStyles = () => {
     color: "#84858F"
   };
   const DeleteSuccesOkayNote = {
-    marginBottom: "16px",
-    marginTop: " 20px",
+    marginBottom: "9px",
+    marginTop: "16px",
     fontWeight: "600",
 
-    fontSize: "19px",
+    fontSize: "18px",
 
     color: "#232429"
   };
@@ -724,6 +715,8 @@ const ClientStyles = () => {
       }
     }
   };
+  const clientUpdateDialogContent = { textAlign: "center", marginTop: "13px" };
+  const clientUpdateDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px" } };
   const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
   const servicePackagePaymentInfo = {
     height: "100%",
@@ -805,11 +798,16 @@ const ClientStyles = () => {
 
   const cardTypeImg = { height: "24px", alignSelf: "center" };
 
+  const deleteNoteSuccessDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px" } };
+
   return {
     clientPaper,
     listItemParentBox,
+
     listHeaderTypograph,
+    deleteNoteSuccessDialog,
     serviceListHeaderCountBadge,
+
     serviceList,
     serviceAutoComplete,
     collapseTableTitle,
@@ -828,6 +826,8 @@ const ClientStyles = () => {
     filterButton,
     tuneIcon,
     blueChip,
+    clientUpdateDialog,
+    clientUpdateDialogContent,
     keyBoardArrowDown,
     notesPaperDetails,
     notesData,
@@ -836,6 +836,7 @@ const ClientStyles = () => {
     listButtonStyle,
     listItemButton,
     addServiceButton,
+    dataGridHeightWidth,
     parentBoxList,
     notesPaper,
     parentBoxMeta,

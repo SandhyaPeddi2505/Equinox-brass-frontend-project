@@ -1,6 +1,6 @@
 import "@pages/staff-calendar/react-big-staff-calendar.scss";
 
-import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Popper, Typography } from "@mui/material";
+import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { CALENDER_VIEWS, DATE_CONFIG } from "@config/app-config";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import CustomPickersDay, {
@@ -120,11 +120,26 @@ const CalenderView = ({
     }
   }, []);
 
+  useEffect(() => {
+    fetchDayEvents();
+  }, [showMyCalendar]);
+
   const isAppointmentUpdated = (date) => {
     setIsRescheduled(date);
     setDefaultDate(date);
     handleClose();
   };
+
+  const calculateCount = (selectedLocation, resource, employee, resoMap) => {
+    const isLocationMatch = (selectedLocation?.locationId === resource?.locationId) || showMyCalendar;
+    const isEventScheduled = resource?.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled";
+    const employeeId = employee?.employeeId;
+    const employeeCount = resoMap[employeeId]?.count || 0;
+  
+    return isLocationMatch && isEventScheduled
+      ? employeeCount + 1
+      : employeeCount;
+  }
 
   const fetchDayEvents = (date) => {
     setIsLoading(true);
@@ -151,70 +166,66 @@ const CalenderView = ({
               if (!resoMap[employee?.employeeId]) {
                 resoMap[employee?.employeeId] = {
                   ...employee,
-                  count:
-                    resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
-                      ? (resoMap[employee?.employeeId]?.count || 0) + 1
-                      : resoMap[employee?.employeeId]?.count,
+                  count: calculateCount(selectedLocation, resource, employee, resoMap),
                   fName: employee?.firstName.toLowerCase(),
                   lName: employee?.lastName.toLowerCase()
                 };
                 resoIds.push(employee?.employeeId);
               } else {
-                resoMap[employee?.employeeId].count =
-                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
-                    ? (resoMap[employee?.employeeId]?.count || 0) + 1
-                    : resoMap[employee?.employeeId]?.count;
+                resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap);
               }
             });
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
-              const tempResourceObj = {
-                startTime: resource.startTime,
-                start: new Date(resource.startTime),
-                endTime: resource.endTime,
-                end: new Date(resource.endTime),
-                eventInstanceId: resource.eventInstanceId,
-                locationId: resource.locationId,
-                locationName: resource.locationName,
-                isRecurring: resource.isRecurring,
-                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
-              };
-
-              // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
-              if (resource?.clients) {
-                resource?.clients?.map((client) => {
-                  tempResourceObj.resourceId = client?.employeeId;
+            if(selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
+              if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
+                const tempResourceObj = {
+                  startTime: resource.startTime,
+                  start: new Date(resource.startTime),
+                  endTime: resource.endTime,
+                  end: new Date(resource.endTime),
+                  eventInstanceId: resource.eventInstanceId,
+                  locationId: resource.locationId,
+                  locationName: resource.locationName,
+                  isRecurring: resource.isRecurring,
+                  otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+                };
+  
+                // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
+                if (resource?.clients) {
+                  resource?.clients?.map((client) => {
+                    tempResourceObj.resourceId = client?.employeeId;
+                    delete tempResourceObj.employeeId;
+                    tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+                  });
+                } else {
+                  tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
                   delete tempResourceObj.employeeId;
-                  tempCancelledEvents.push(Object.assign(client, tempResourceObj));
-                });
-              } else {
-                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
-                delete tempResourceObj.employeeId;
-                tempCancelledEvents.push(tempResourceObj);
+                  tempCancelledEvents.push(tempResourceObj);
+                }
               }
-            }
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
-              const tempResourceObj = {
-                startTime: resource.startTime,
-                start: new Date(resource.startTime),
-                endTime: resource.endTime,
-                end: new Date(resource.endTime),
-                eventInstanceId: resource.eventInstanceId,
-                locationId: resource.locationId,
-                locationName: resource.locationName,
-                isRecurring: resource.isRecurring,
-                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                otherAppointmentName: resource.otherAppointmentName
-              };
-              if (resource?.clients) {
-                resource?.clients?.map((client) => {
-                  tempResourceObj.resourceId = client?.employeeId;
+              if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+                const tempResourceObj = {
+                  startTime: resource.startTime,
+                  start: new Date(resource.startTime),
+                  endTime: resource.endTime,
+                  end: new Date(resource.endTime),
+                  eventInstanceId: resource.eventInstanceId,
+                  locationId: resource.locationId,
+                  locationName: resource.locationName,
+                  isRecurring: resource.isRecurring,
+                  otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                  otherAppointmentName: resource.otherAppointmentName
+                };
+                if (resource?.clients) {
+                  resource?.clients?.map((client) => {
+                    tempResourceObj.resourceId = client?.employeeId;
+                    delete tempResourceObj.employeeId;
+                    tempEvents.push(Object.assign(client, tempResourceObj));
+                  });
+                } else {
+                  tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
                   delete tempResourceObj.employeeId;
-                  tempEvents.push(Object.assign(client, tempResourceObj));
-                });
-              } else {
-                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
-                delete tempResourceObj.employeeId;
-                tempEvents.push(tempResourceObj);
+                  tempEvents.push(tempResourceObj);
+                }
               }
             }
           });
@@ -345,22 +356,22 @@ const CalenderView = ({
       style
     };
   };
+  // this event we will be used for drag and drop
+  // const moveEvent = useCallback(
+  //   ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {
+  //     const { allDay } = event;
+  //     if (!allDay && droppedOnAllDaySlot) {
+  //       event.allDay = true;
+  //     }
 
-  const moveEvent = useCallback(
-    ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {
-      const { allDay } = event;
-      if (!allDay && droppedOnAllDaySlot) {
-        event.allDay = true;
-      }
-
-      setMyEvents((prev) => {
-        const existing = prev.find((ev) => ev.id === event.id) ?? {};
-        const filtered = prev.filter((ev) => ev.id !== event.id);
-        return [...filtered, { ...existing, start, end, resourceId, allDay }];
-      });
-    },
-    [setMyEvents, copyEvent]
-  );
+  //     setMyEvents((prev) => {
+  //       const existing = prev.find((ev) => ev.id === event.id) ?? {};
+  //       const filtered = prev.filter((ev) => ev.id !== event.id);
+  //       return [...filtered, { ...existing, start, end, resourceId, allDay }];
+  //     });
+  //   },
+  //   [setMyEvents, copyEvent]
+  // );
 
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
@@ -586,11 +597,11 @@ const CalenderView = ({
   };
 
   const showOnlyMyCalendar = () => {
+    setShowMyCalendar(!showMyCalendar);
     if (calendarView === CALENDER_VIEWS.WEEK) {
       setView(CALENDER_VIEWS.DAY);
-      fetchDayEvents();
     }
-    setShowMyCalendar(!showMyCalendar);
+    // fetchDayEvents();
   };
   const changeCalendarView = (e) => {
     setView(e.target.value.toString());
@@ -747,69 +758,65 @@ const CalenderView = ({
               if (!resoMap[employee?.employeeId]) {
                 resoMap[employee?.employeeId] = {
                   ...employee,
-                  count:
-                    resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
-                      ? (resoMap[employee?.employeeId]?.count || 0) + 1
-                      : resoMap[employee?.employeeId]?.count,
+                  count: calculateCount(selectedLocation, resource, employee, resoMap),
                   fName: employee?.firstName.toLowerCase(),
                   lName: employee?.lastName.toLowerCase()
                 };
                 resoIds.push(employee?.employeeId);
               } else {
-                resoMap[employee?.employeeId].count =
-                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
-                    ? (resoMap[employee?.employeeId]?.count || 0) + 1
-                    : resoMap[employee?.employeeId]?.count;
+                resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap)
               }
             });
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
-              const tempResourceObj = {
-                startTime: resource.startTime,
-                start: new Date(resource.startTime),
-                endTime: resource.endTime,
-                end: new Date(resource.endTime),
-                eventInstanceId: resource.eventInstanceId,
-                locationId: resource.locationId,
-                locationName: resource.locationName,
-                isRecurring: resource.isRecurring,
-                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                eventInstanceStatus: resource.eventInstanceStatus
-              };
-              if (resource?.clients) {
-                resource?.clients?.map((client) => {
-                  tempResourceObj.resourceId = client?.employeeId;
+            if(selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
+              if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
+                const tempResourceObj = {
+                  startTime: resource.startTime,
+                  start: new Date(resource.startTime),
+                  endTime: resource.endTime,
+                  end: new Date(resource.endTime),
+                  eventInstanceId: resource.eventInstanceId,
+                  locationId: resource.locationId,
+                  locationName: resource.locationName,
+                  isRecurring: resource.isRecurring,
+                  otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                  eventInstanceStatus: resource.eventInstanceStatus
+                };
+                if (resource?.clients) {
+                  resource?.clients?.map((client) => {
+                    tempResourceObj.resourceId = client?.employeeId;
+                    delete tempResourceObj.employeeId;
+                    tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+                  });
+                } else {
+                  tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
                   delete tempResourceObj.employeeId;
-                  tempCancelledEvents.push(Object.assign(client, tempResourceObj));
-                });
-              } else {
-                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
-                delete tempResourceObj.employeeId;
-                tempCancelledEvents.push(tempResourceObj);
+                  tempCancelledEvents.push(tempResourceObj);
+                }
               }
-            }
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
-              const tempResourceObj = {
-                startTime: resource.startTime,
-                start: new Date(resource.startTime),
-                endTime: resource.endTime,
-                end: new Date(resource.endTime),
-                eventInstanceId: resource.eventInstanceId,
-                locationId: resource.locationId,
-                locationName: resource.locationName,
-                isRecurring: resource.isRecurring,
-                otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                otherAppointmentName: resource.otherAppointmentName
-              };
-              if (resource?.clients) {
-                resource?.clients?.map((client) => {
-                  tempResourceObj.resourceId = client?.employeeId;
+              if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+                const tempResourceObj = {
+                  startTime: resource.startTime,
+                  start: new Date(resource.startTime),
+                  endTime: resource.endTime,
+                  end: new Date(resource.endTime),
+                  eventInstanceId: resource.eventInstanceId,
+                  locationId: resource.locationId,
+                  locationName: resource.locationName,
+                  isRecurring: resource.isRecurring,
+                  otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+                  otherAppointmentName: resource.otherAppointmentName
+                };
+                if (resource?.clients) {
+                  resource?.clients?.map((client) => {
+                    tempResourceObj.resourceId = client?.employeeId;
+                    delete tempResourceObj.employeeId;
+                    tempEvents.push(Object.assign(client, tempResourceObj));
+                  });
+                } else {
+                  tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
                   delete tempResourceObj.employeeId;
-                  tempEvents.push(Object.assign(client, tempResourceObj));
-                });
-              } else {
-                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
-                delete tempResourceObj.employeeId;
-                tempEvents.push(tempResourceObj);
+                  tempEvents.push(tempResourceObj);
+                }
               }
             }
           });
@@ -1105,7 +1112,7 @@ const CalenderView = ({
             <DragAndDropCalendar
               defaultDate={defaultDate}
               defaultView={Views.DAY}
-              onEventDrop={moveEvent}
+              // onEventDrop={moveEvent} // this event we will be used for drag and drop
               onEventResize={resizeEvent}
               views={views}
               events={filterApplied ? filteredData : myEvents}
@@ -1139,7 +1146,7 @@ const CalenderView = ({
               date={calendarView === CALENDER_VIEWS.DAY ? defaultDate : getMomentDate(weekStartDate)}
               defaultView={Views.DAY}
               view={calendarView}
-              onEventDrop={moveEvent}
+              // onEventDrop={moveEvent} // this event we will be used for drag and drop
               onEventResize={resizeEvent}
               views={views}
               events={filterApplied ? onlyMyFilterdEvents : onlyMyAppointments}
@@ -1167,12 +1174,11 @@ const CalenderView = ({
             />
           </div>
         )}
-        <Popper
+        <Popover
           id={popOverId}
           open={open}
           anchorEl={isPopOver}
           onClose={handleClose}
-          placement="right"
           anchorOrigin={{
             vertical: "center",
             horizontal: "right"
@@ -1182,6 +1188,9 @@ const CalenderView = ({
             horizontal: "left"
           }}
           sx={{
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0,0,0,0.3)",
             "&.MuiPaper-root": {
               backgroundColor: "transparent",
               boxShadow: "none"
@@ -1190,14 +1199,6 @@ const CalenderView = ({
               backgroundColor: "rgba(0,0,0,0.3)"
             }
           }}
-          modifiers={[
-            {
-              name: "offset",
-              options: {
-                offset: [9, 9]
-              }
-            }
-          ]}
         >
           <AppointmentPopover
             sx={{ left: "1000" }}
@@ -1210,7 +1211,7 @@ const CalenderView = ({
             calendarView={calendarView}
             isAppointmentUpdated={isAppointmentUpdated}
           />
-        </Popper>
+        </Popover>
         <Popover
           open={showAddEvent}
           id={idSlotPopover}

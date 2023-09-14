@@ -139,10 +139,10 @@ const AddNewServiceDialog = ({
   useEffect(() => {
     clearErrors();
   }, [currentStep]);
-
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const currentFormValues = watch();
   const onSubmit = (data) => {
-    const createdBy = getCachedUser().username;
     const payLoad = {
       eventGroupId: data?.serviceGroupId || selectedGroupId,
       parentServiceId: selectedServiceId || 0,

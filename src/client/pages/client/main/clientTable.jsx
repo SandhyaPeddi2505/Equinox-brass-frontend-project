@@ -1,6 +1,6 @@
 import { Box, Chip, InputAdornment, TextField, Typography, TablePagination } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { closeSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
@@ -9,7 +9,7 @@ import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useNavigate } from "react-router-dom";
-
+import debounce from "lodash.debounce";
 import "../index.scss";
 import { renderMemberStatus } from "@utils/calender";
 
@@ -33,7 +33,10 @@ const defaultProps = {
 const ClientTable = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const searchCustomer = useCallback(
+    debounce((e) => searchValue(e), 1000),
+    []
+  );
   const columnsData = [
     {
       field: "externalId",
@@ -173,7 +176,7 @@ const ClientTable = (props) => {
 
   const searchValue = (event) => {
     if (event?.target?.value?.length > 2) {
-      setsearchedValue(event.target.value);
+      setsearchedValue(event?.target?.value?.replace(/[\/\\]/g, "  "));
       setController({ ...controller, page: 0 });
     }
   };
@@ -199,7 +202,7 @@ const ClientTable = (props) => {
         size="small"
         sx={{ mb: 2, width: "299px" }}
         label={locales[language].SEARCH_CLIENT}
-        onChange={searchValue}
+        onChange={searchCustomer}
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">
@@ -210,34 +213,36 @@ const ClientTable = (props) => {
       />
       {clientList && (
         <>
-          <DataGrid
-            rows={clientList}
-            columns={columnsData}
-            getRowId={(row) => row[id]}
-            loading={isLoading}
-            pagination={false}
-            hideFooter={true}
-            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 600 }}
-            autoHeight={autoHeight}
-            initialState={{
-              sorting: {
-                sortModel: [{ field: sortColumn, sort: sortBy }]
-              }
-            }}
-            slots={{
-              toolbar: Toolbar
-            }}
-            disableRowSelectionOnClick
-            onCellClick={(row) => handleRowClick(row)}
-          />
-          <TablePagination
-            component="div"
-            onPageChange={handlePageChange}
-            page={controller.page}
-            count={passengersCount}
-            rowsPerPage={controller.rowsPerPage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
+          <Box component="div" sx={ClientStyles().dataGridHeightWidth}>
+            <DataGrid
+              rows={clientList}
+              columns={columnsData}
+              getRowId={(row) => row[id]}
+              loading={isLoading}
+              pagination={false}
+              hideFooter={true}
+              sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+              autoHeight={autoHeight}
+              initialState={{
+                sorting: {
+                  sortModel: [{ field: sortColumn, sort: sortBy }]
+                }
+              }}
+              slots={{
+                toolbar: Toolbar
+              }}
+              disableRowSelectionOnClick
+              onCellClick={(row) => handleRowClick(row)}
+            />
+            <TablePagination
+              component="div"
+              onPageChange={handlePageChange}
+              page={controller.page}
+              count={passengersCount}
+              rowsPerPage={controller.rowsPerPage}
+              onRowsPerPageChange={handleChangeRowsPerPage}
+            />
+          </Box>
         </>
       )}
     </>

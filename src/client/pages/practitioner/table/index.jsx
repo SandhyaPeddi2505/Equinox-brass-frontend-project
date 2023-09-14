@@ -1,11 +1,8 @@
 import { Box, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-
+import { styleData } from "../practitionerStyles";
 import PropTypes from "prop-types";
-import { getTechnicianDetails } from "@redux/slices/technicianSlice";
-import { showSnackBar } from "@redux/slices/global";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -65,7 +62,6 @@ const PractitionerGridTable = (props) => {
     rowClickAction
   } = props;
   const [pageSize, setPageSize] = useState(paginationModel);
-  const dispatch = useDispatch();
   const Toolbar = () => {
     return (
       <Box
@@ -87,19 +83,27 @@ const PractitionerGridTable = (props) => {
     );
   };
   const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
-  const handleSearchValue = (event) => {};
   const handleRowClick = (e) => {
     rowClickAction(e?.row);
   };
   return (
     <>
-      <Box component="div" sx={{ height: 400, width: "100%" }}>
+      <Box component="div" sx={styleData.dataGridHeightWidth}>
         <DataGrid
           rows={rows}
           columns={columns}
           pageSize={9}
           rowsPerPageOptions={[10]}
-          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "0" }}
+          sx={{
+            borderLeft: "0",
+            borderRight: "0",
+            borderRadius: "0",
+            borderBottom: "0",
+            ".MuiDataGrid-main": {
+              display: "block !important",
+              overflowY: "scroll"
+            }
+          }}
           getRowId={(row) => (row.employeeId ? row.employeeId : row.id)}
           onPaginationModelChange={(model) => setPageSize(model)}
           pageSizeOptions={rowsPerPageOptions}

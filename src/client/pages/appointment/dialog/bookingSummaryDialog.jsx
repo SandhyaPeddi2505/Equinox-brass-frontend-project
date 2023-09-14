@@ -1,5 +1,5 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
-import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS, GRATUITY_TYPE } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import {
   createAppointment,
@@ -8,6 +8,7 @@ import {
   updateAppointment,
   zeroDollarTransaction
 } from "@redux/slices/appointmentSlice";
+import { encryptData, getCurrencyByLocationId } from "@utils/common";
 import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
@@ -21,7 +22,6 @@ import Notes from "../components/notes";
 import PaymentDetails from "./paymentDetails";
 import { first as _first } from "lodash";
 import { convertDateToUTC } from "@utils/date";
-import { encryptData, getCurrencyByLocationId } from "@utils/common";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
@@ -78,8 +78,9 @@ const BookingSummaryDialog = ({
     const payload = {
       facilityId: location?.id, // -- -> Location Id
       memberId: customerDetails?.externalId, // ---> Member Id / external Id
-      paySourceId: _first(clientCardsListData?.filter((x) => x.cardNumber === selectedCardNumber))?.paySourceId
+      paySourceId: _first(clientCardsListData?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId
     };
+    setIsLoading(true);
     dispatch(zeroDollarTransaction(payload))
       .unwrap()
       .then((resp) => {
@@ -96,6 +97,7 @@ const BookingSummaryDialog = ({
           );
           handleIsCardAdded(true);
         } else {
+          setIsLoading(false);
           dispatch(
             showSnackBar({
               open: true,
@@ -108,6 +110,7 @@ const BookingSummaryDialog = ({
         }
       })
       .catch((err) => {
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -123,16 +126,12 @@ const BookingSummaryDialog = ({
   const recurringDetails = multiRecurringPayload?.data;
   // calculating gratuity
   useEffect(() => {
-    if (servicesTotalAmount > 0) {
-      if (gratuityType === GRATUITY.CASH) {
-        setGratuityAmount(0);
-      } else if (gratuityType === GRATUITY.PERCENT && gratuityPercent) {
-        setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
-      } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
-        setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
-      } else {
-        setGratuityAmount(0);
-      }
+    if (gratuityType === GRATUITY.CASH) {
+      setGratuityAmount(0);
+    } else if (servicesTotalAmount > 0 && gratuityType === GRATUITY.PERCENT && gratuityPercent) {
+      setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
+    } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
+      setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
     } else {
       setGratuityAmount(0);
     }
@@ -205,11 +204,23 @@ const BookingSummaryDialog = ({
         }
       });
       setServicesWithRecurring(serviceAppointments);
+    } else {
+      setServicesWithRecurring([]);
     }
   }, [recurringDetails, serviceSelection, services]);
 
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
+  };
+  const getGratuityType = (type) => {
+    switch (type) {
+      case GRATUITY.CASH:
+        return GRATUITY_TYPE.CASH;
+      case GRATUITY.PERCENT:
+        return GRATUITY_TYPE.PERCENT;
+      case GRATUITY.DOLLAR:
+        return GRATUITY_TYPE.DOLLAR;
+    }
   };
   const successDataServices = [];
   const appointmentPayloadV2 = {
@@ -219,7 +230,7 @@ const BookingSummaryDialog = ({
     createdBy,
     events: services?.length
       ? services.map((service) => {
-          const serviceId = service.isPackage ? service.eventTypeId : service.id;
+          const serviceId = service.id;
           const serviceRecurring =
             multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
           const recurringData = serviceRecurring?.recurring;
@@ -240,10 +251,11 @@ const BookingSummaryDialog = ({
                 notes: "",
                 payment: {
                   paySourceId: clientDetailsData?.cardOnFile?.length
-                    ? clientDetailsData?.cardOnFile?.find((card) => card?.cardNumber === cardSelected)?.paySourceId
+                    ? clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))
+                        ?.paySourceId
                     : null,
                   gratuity: {
-                    type: gratuityType?.toLowerCase(),
+                    typeId: getGratuityType(gratuityType?.toLowerCase()),
                     value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
                   }
                 }
@@ -271,80 +283,6 @@ const BookingSummaryDialog = ({
         })
       : ""
   };
-  // const appointmentPayload = {
-  //   locationId: location?.id,
-  //   appointmentDate: convertDateToUTC(appointmentDate),
-  //   customer: {
-  //     firstname: customerDetails.firstName,
-  //     lastname: customerDetails.lastName,
-  //     email: customerDetails.email,
-  //     phone: customerDetails.phone,
-  //     customerId: customerDetails.clientId || 0,
-  //     isGuest: Boolean(!customerDetails.clientId),
-  //     createdBy,
-  //     serviceDetails: services?.length
-  //       ? services.map((service) => {
-  //           const serviceId = service.isPackage ? service.eventTypeId : service.id;
-  //           const serviceRecurring =
-  //             multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
-  //           const recurringData = serviceRecurring?.recurring;
-  //           const recurringTypeSelections = recurringData?.recurring_type_selections;
-  //           return {
-  //             servicePackageId: service.isPackage ? service.packageId : 0,
-  //             id: serviceId,
-  //             name: service.name,
-  //             rate: service.basePrice,
-  //             addons: service.addOns,
-  //             practitioner: {
-  //               id: service.selectedPractitioner?.id,
-  //               name: service.selectedPractitioner?.name,
-  //               trainerPref: service.trainerPref,
-  //               timeSlots: [
-  //                 {
-  //                   start: service.timeSlots?.start,
-  //                   end: calculateServiceDuration(service),
-  //                   isRecurring: Boolean(serviceRecurring),
-  //                   recurring: recurringData
-  //                     ? {
-  //                         start: convertDateToUTC(recurringData.start),
-  //                         end: convertDateToUTC(recurringData.end),
-  //                         recurring_frequency: recurringData.recurring_frequency,
-  //                         recurring_type: recurringData.recurring_type,
-  //                         recurring_type_selections: {
-  //                           day:
-  //                             recurringData.recurring_type === RECURRING_TYPES.DAY ? recurringTypeSelections?.day : 0,
-  //                           week:
-  //                             recurringData.recurring_type === RECURRING_TYPES.WEEK
-  //                               ? recurringTypeSelections?.week
-  //                               : null,
-  //                           month:
-  //                             recurringData.recurring_type === RECURRING_TYPES.MONTH
-  //                               ? recurringTypeSelections?.month
-  //                               : null
-  //                         }
-  //                       }
-  //                     : null
-  //                 }
-  //               ]
-  //             }
-  //           };
-  //         })
-  //       : [],
-
-  //     paymentDetails: {
-  //       gratuity: {
-  //         paymentType: gratuityType !== GRATUITY.CASH ? gratuityType : "",
-  //         isInCash: gratuityType === GRATUITY.CASH,
-  //         percentage: gratuityPercent,
-  //         gratuityAmount: Number(gratuityAmount)
-  //       },
-  //       recurringCharges: 0,
-  //       grandTotal: calculateGrandTotal()
-  //     }
-  //   },
-  //   notes: notes ? encryptData(notes) : "",
-  //   createdBy
-  // };
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {
       dispatch(resetMultiRecurringPayload());
@@ -365,13 +303,6 @@ const BookingSummaryDialog = ({
   const handleSubmit = () => {
     setIsLoading(true);
     if (isUpdateAppointment) {
-      // const updateAppointmentPayload = {
-      //   ...appointmentPayload,
-      //   appointmentId: appointmentDetails.appointmentId,
-      //   appointmentSeriesId: appointmentDetails.appointmentSeriesId,
-      //   appointmentStateId: appointmentDetails.appointmentStateId,
-      //   modifiedBy: createdBy
-      // };
       const updateAppointmentPayload = {
         ...appointmentPayloadV2,
         applyToSeries: false,
@@ -423,6 +354,7 @@ const BookingSummaryDialog = ({
             <BookingSummaryLeftPanel
               bookingSummaryData={{ ...bookingSummaryData, services }}
               recurringDetails={recurringDetails}
+              serviceSelection={serviceSelection}
             />
             <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -489,7 +421,7 @@ const BookingSummaryDialog = ({
                   {locales[language].BACK}
                 </Button>
                 {serviceSelection?.length > 0 && (
-                  <Button sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
+                  <Button disabled={!isCardAdded} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                     {" "}
                     {isUpdateAppointment ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                   </Button>

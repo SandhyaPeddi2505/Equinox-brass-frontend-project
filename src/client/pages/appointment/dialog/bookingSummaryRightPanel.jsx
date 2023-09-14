@@ -124,8 +124,8 @@ function BookingSummaryRightPanel({
                     serviceSelection.find((e) => e.id === item.id) &&
                     item?.trainerPref
                   ) {
-                    const appointmentsCount = getAppointmentCount(item.id) || 0;
-                    const selectedItemCount = (appointmentsCount > item.quantity) ? item.quantity : appointmentsCount;
+                    const appointmentsCount = getAppointmentCount(item.id) || 1;
+                    const selectedItemCount = appointmentsCount > item.quantity ? item.quantity : appointmentsCount;
                     const isShowPricing = item.isPackage ? appointmentsCount > item.quantity : true;
                     return (
                       <>
@@ -142,7 +142,9 @@ function BookingSummaryRightPanel({
                                   <>
                                     {" "}
                                     <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
-                                    <span style={{ marginLeft: "8px", fontSize: "12px" }}>{`(${selectedItemCount}/${item.quantity})`} </span>
+                                    <span style={{ marginLeft: "8px", fontSize: "12px" }}>
+                                      {`(${selectedItemCount}/${item.quantity})`}{" "}
+                                    </span>
                                   </>
                                 )}
                               </Typography>
@@ -226,7 +228,9 @@ function BookingSummaryRightPanel({
                 {servicePackages > 1
                   ? `${locales[language].SERVICES} ${locales[language].ARE} `
                   : `${locales[language].SERVICE} ${locales[language].IS} `}{" "}
-                {locales[language].SERVICE_PACKAGE_NOTE_1}{" "}{` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`}
+                {locales[language].SERVICE_PACKAGE_NOTE_1}{" "}
+                {serviceSelection.filter(e=>!e.isPackage)?.length?` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`:''}
+                {/* need clarification regrading regular service visibility */}
                 {/* {regularServices > 0
                   ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${regularServices} ${locales[language].SERVICE_PACKAGE_NOTE_3}`
                   : ""} */}

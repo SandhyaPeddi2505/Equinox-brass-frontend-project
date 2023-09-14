@@ -1,6 +1,6 @@
 import { Box, Chip, Divider, FormLabel, Grid, IconButton, Typography } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
 
+import CloseIcon from "@mui/icons-material/Close";
 import React from "react";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
@@ -101,22 +101,23 @@ const AddNewServiceSummary = ({
               {summary?.duration} Min
             </Typography>
           </Item>
-          <Item>
+          {/* for the future scope kept this code commented */}
+          {/* <Item>
             <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].PREPARATION_TIME}
             </FormLabel>
             <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
               {summary?.preparationTime} Min
             </Typography>
-          </Item>
-          <Item>
+          </Item> */}
+          {!isAddOn && <Item>
             <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].CLEANUP_TIME}
             </FormLabel>
             <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
               {summary?.cleanUpTime} Min
             </Typography>
-          </Item>
+          </Item>}
         </Grid>
         <Grid item xs={12} container spacing={2}>
           <Item>

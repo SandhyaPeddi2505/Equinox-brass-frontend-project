@@ -17,22 +17,6 @@ const Client = (props) => {
   const dispatch = useDispatch();
 
   const dialogHandleClose = () => {
-    setIsLoading(true);
-    dispatch(fetchClientList())
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-        setIsLoading(false);
-      });
     setClientDialogopen(!clientDialogopen);
   };
 

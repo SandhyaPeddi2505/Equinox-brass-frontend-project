@@ -23,6 +23,13 @@ function Row(props) {
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode)
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  let addOnAmount = 0;
+  row?.serviceDetails?.map((service) =>
+    service.addons?.map((addon) => {
+      addOnAmount = addOnAmount + (addon?.rate || 0) + (addon?.taxAmount || 0);
+    })
+  );
+  const grandTotal = parseFloat((row?.paymentDetails?.grandTotal + addOnAmount).toFixed(2));
   return (
     <React.Fragment>
       <TableRow key={row.serviceName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
@@ -43,7 +50,7 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {countryCurrancy} {row.totalAmount}
+          {countryCurrancy} {grandTotal}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {(row.status === APPOINTMENT_STATUS.SCHEDULED && moment(new Date(row?.dateAndTime)).isBefore(moment(new Date()))) ? (

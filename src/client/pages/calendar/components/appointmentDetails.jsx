@@ -1,7 +1,9 @@
 import { Box, Button, Grid, Menu, MenuItem, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
+import { first as _first, isEmpty } from "lodash";
+import { decryptBase64ToJSONArray, getCurrencyByLocationId } from "@utils/common.js";
 import { getCancelReasons, getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
-import { getCapitalizedText, getFullServiceName, isLessThan24Hours } from "@utils/appointment";
+import { getCapitalizedText, getFullServiceName, isLessThanMinutes, isPastDate } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -23,13 +25,11 @@ import ServiceDetails from "../components/tabs/serviceDetails";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel";
-import { decryptBase64ToJSONArray, getCurrencyByLocationId } from "@utils/common.js";
 import dialogUserImg from "@assets/images/user-img.png";
 import { emitter } from "@utils/emitter";
 import { getCachedUser } from "@config/msal-auth";
 import { getYearMonthDateFormat } from "@utils/date";
 import { hasAccess } from "@utils/client";
-import { isEmpty, first as _first } from "lodash";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
@@ -59,7 +59,7 @@ const AppointmentDetails = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
   const [isLessThan24, setIsLessThan24] = useState(false);
-
+  const [isPastAppointment, setIsPastAppointment] = useState(false);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -105,7 +105,10 @@ const AppointmentDetails = () => {
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
-          setIsLessThan24(isLessThan24Hours(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
+          setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
+          setIsPastAppointment(
+            isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start)
+          );
         }
         setLoading(false);
       })
@@ -293,7 +296,10 @@ const AppointmentDetails = () => {
                       name: customerData?.serviceDetail?.name
                     })}
                   </Typography>
-                  <ServiceDetails service={customerData?.serviceDetail} />
+                  <ServiceDetails
+                    service={customerData?.serviceDetail}
+                    cancelledReason={appointmentDetails?.cancelledReason}
+                  />
                 </TabPanel>
                 <TabPanel value="2">
                   <Typography sx={CalendarStyles().notesListTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
@@ -313,6 +319,7 @@ const AppointmentDetails = () => {
             serviceDetails={customerData?.serviceDetail}
             servicePaymentDetails={customerData?.servicePaymentDetails}
             productPaymentDetails={customerData?.productPaymentDetails}
+            appointmentDetails={appointmentDetails}
             selectedEvent={selectedEvent}
             setIsPaid={setIsPaid}
             serviceName={getFullServiceName({
@@ -329,7 +336,7 @@ const AppointmentDetails = () => {
           justifyContent: "end"
         }}
       >
-        {!isEmpty(customerData) && !isPaid ? (
+        {!isEmpty(customerData) && !isPaid && !isPastAppointment ? (
           <>
             {" "}
             {!selectedEvent?.cancelled && (

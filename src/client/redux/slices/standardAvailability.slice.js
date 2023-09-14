@@ -1,7 +1,8 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { apiCall } from "@config/http-config";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+
 import { REDUX_KEYS } from "@config/app-config";
 import { STANDARDAVAILABILITY } from "@config/api-config";
+import { apiCall } from "@config/http-config";
 
 const initialState = {
   loading: false,

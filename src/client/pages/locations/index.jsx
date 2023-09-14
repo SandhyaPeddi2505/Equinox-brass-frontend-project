@@ -27,6 +27,10 @@ const Locations = () => {
   const listData = useSelector((store) => store[REDUX_KEYS.LOCATIONS]).data;
 
   useEffect(() => {
+    getLocationList();
+  }, []);
+
+  const getLocationList = () => {
     setIsLoading(true);
     dispatch(locationsList())
       .unwrap()
@@ -36,8 +40,7 @@ const Locations = () => {
       .catch(() => {
         setIsLoading(false);
       });
-  }, []);
-
+  };
   // SETTING UP HEADER BUTTON
   useEffect(() => {
     const onClickMethod = handleDialogCreateOpen;
@@ -69,6 +72,7 @@ const Locations = () => {
   };
   const handleDialogEditOpen = () => {
     setEditOpen(!isEditOpen);
+    getLocationList();
   };
   const handleDialogDetailOpen = () => {
     setDetailOpen(!isDetailOpen);

@@ -5,16 +5,12 @@ import { useDispatch, useSelector } from "react-redux";
 
 import ServiceStyles from "../cssConstants";
 import Stepper from "./../commonComponents/stepper";
-import UserHeaderInfo from "./userHeaderInfo";
 import UserLoc from "./userLocations2";
-import UserLocations from "./userLocations";
 import UserStyles from "./userStyleConstants";
-import { createUser } from "@redux/slices/users";
 import { errorMessage } from "@config/app-config";
 import isLoading from "lodash";
 import { locales } from "@translations";
 import { useForm } from "react-hook-form";
-import { useTheme } from "@mui/material/styles";
 
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {

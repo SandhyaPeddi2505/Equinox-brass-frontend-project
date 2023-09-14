@@ -42,6 +42,9 @@ const CalendarStyles = () => {
     }
   };
   const appointmentPopoverBox = {
+    width: "100%",
+    height: "100%",
+    backgroundColor: "rgba(0,0,0,0.3)",
     "&.MuiPaper-root": {
       backgroundColor: "transparent",
       boxShadow: "none"
@@ -178,6 +181,9 @@ const CalendarStyles = () => {
     },
     ".MuiOutlinedInput-root": {
       padding: "4px 0px !important"
+    },
+    ".MuiSvgIcon-root": {
+      right: "0px !important"
     },
     width: "45px"
   };

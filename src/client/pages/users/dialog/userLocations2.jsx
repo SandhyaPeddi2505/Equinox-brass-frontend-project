@@ -203,19 +203,9 @@ const userLocations2 = (props) => {
     });
     return Object.assign({}, ...keyValues);
   };
-  const homeAndDeleteIcon = (isHomeLocation, id) => {
+  const homeAndDeleteIcon = (id) => {
     return (
       <>
-        {isHomeLocation && (
-          <>
-            <img
-              src={HomeBlue}
-              style={{
-                justifyContent: "flex-start"
-              }}
-            />
-          </>
-        )}
         <img
           style={{}}
           src={DeleteBlueAction}
@@ -276,6 +266,9 @@ const userLocations2 = (props) => {
     });
     setLocation(filteredList);
   };
+  const navigations = useSelector((state) => state.navigationMenus);
+
+  const createdBy = navigations?.data?.userId;
   const saveChanges = () => {
     setShowSaveCancel(true);
     const payload = {};
@@ -366,6 +359,7 @@ const userLocations2 = (props) => {
       validationOnly: true,
       ignoreWarnings: true,
       user: {
+        isActive: true,
         externalId: userData?.externalId || userData?.employeeId || 0,
         firstName: userData?.firstName || "",
         lastName: userData?.lastName || "",
@@ -400,13 +394,13 @@ const userLocations2 = (props) => {
       payload.user.userId = userVals.userId;
       payload.user.accessLocked = props?.activeSwitch;
       payload.modifiedBy = {
-        userId: getCachedUser().username,
+        userId: createdBy,
         role: "MEMBER"
       };
     }
     if (props.module === "addUser") {
       payload.createdBy = {
-        userId: getCachedUser().username,
+        userId: createdBy,
         role: "MEMBER"
       };
     }
@@ -538,10 +532,21 @@ const userLocations2 = (props) => {
                       >
                         <Typography sx={{ color: "#44455D", fontSize: "12px", fontWeight: "700" }}>
                           {obj?.name}
+                          {obj?.isDefault && (
+                            <>
+                              <img
+                                src={HomeBlue}
+                                style={{
+                                  justifyContent: "flex-start",
+                                  marginLeft: "4px",
+                                  alignSelf: "center",
+                                  marginBottom: "-3px"
+                                }}
+                              />
+                            </>
+                          )}
                         </Typography>
-                        <ListItemIcon sx={{ justifyContent: "space-between", minWidth: "100px" }}>
-                          {homeAndDeleteIcon(obj?.isDefault, obj.id)}
-                        </ListItemIcon>
+                        <ListItemIcon sx={{ justifyContent: "end" }}>{homeAndDeleteIcon(obj.id)}</ListItemIcon>
                       </ListItemButton>
                     </ListItem>
                   </List>

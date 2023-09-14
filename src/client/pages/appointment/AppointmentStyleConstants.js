@@ -520,8 +520,10 @@ const AppointmentStyles = () => {
     paddingRight: "8px",
     fontWeight: "400",
     fontSize: "12px",
-    display: "flex",
-    paddingTop: "5px"
+    paddingTop: "5px",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whitespace: "nowrap"
   };
   const servicePackageCollapseHead = {
     padding: "16px",
@@ -842,44 +844,35 @@ const AppointmentStyles = () => {
     width: { lg: "100%", md: "94%" }
   };
   const memberChip = {
-    backgroundColor: (theme) => theme.palette.error.contrastText,
+    height: "22px",
+    width: "107px",
+    backgroundColor: (theme) => theme.palette.success.contrastText,
     color: (theme) => theme.palette.success.vividCyan,
     border: 1,
     borderColor: (theme) => theme.palette.success.vividCyan,
-    height: "20px",
-    pt: 0.3,
-    pb: 0.3,
-    Pl: 1.2,
-    pr: 0,
-    fontWeight: "500",
-    fontSize: "12px"
+    paddingTop: "3px",
+    paddingBottom: "0.2px"
   };
 
   const nonMemberChip = {
-    backgroundColor: (theme) => theme.palette.error.contrastText,
+    height: "21px",
+    width: "107px",
+    backgroundColor: (theme) => theme.palette.success.contrastText,
     color: (theme) => theme.palette.warning.orangeDelight,
     border: 1,
     borderColor: (theme) => theme.palette.warning.orangeDelight,
-    height: "20px",
-    pt: 0.3,
-    pb: 0.3,
-    Pl: 1.2,
-    pr: 0,
-    fontWeight: "500",
-    fontSize: "12px"
+    paddingTop: "3px",
+    paddingBottom: "0.2px"
   };
   const expiredChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.error.lightRed,
     border: 1,
     borderColor: (theme) => theme.palette.error.lightRed,
-    height: "20px",
-    pt: 0.3,
-    pb: 0.3,
-    Pl: 1.2,
-    pr: 0,
-    fontWeight: "500",
-    fontSize: "12px"
+    height: "21px",
+    width: "107px",
+    paddingTop: "3px",
+    paddingBottom: "0.2px"
   };
   const cardOptionDropdownStyle = {
     fontSize: "14px"

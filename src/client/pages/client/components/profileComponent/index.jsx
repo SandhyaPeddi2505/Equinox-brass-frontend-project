@@ -1,7 +1,7 @@
 import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
 import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
-import React, { lazy, useEffect, useState } from "react";
+import React, { lazy, useEffect, useState, useRef } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -28,13 +28,14 @@ const PersonalDetails = lazy(() => import("./personalDetails"));
 const EngagementInfo = lazy(() => import("./engagementInfo"));
 const CardOnFile = lazy(() => import("./cardonFile"));
 const CountryAndState = lazy(() => import("./countryAndState"));
-const createdBy = getCachedUser().username;
 
 export default function profile() {
   const { clientId } = useParams();
   const clientID = clientId || "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const [enableEdit, setEnableEdit] = useState(false);
@@ -49,7 +50,12 @@ export default function profile() {
   const cardOnFileData = detailsData?.cardOnFile || [];
   const [dataZip, setData] = useState("");
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
         .unwrap()
@@ -110,7 +116,7 @@ export default function profile() {
     const payload = {};
     // commented this code as it needs to be tested with real API
     // data.profileImage = updatedProfileImage;
-    const myBirthDate = data.dob ? moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT) : null;
+    const myBirthDate = data.dob === "Invalid date" ? null : moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT);
 
     const updatePayload = {
       clientId: data?.clientId,
@@ -140,7 +146,8 @@ export default function profile() {
       city: data?.city,
       stateId: data?.state,
       countryId: data?.country,
-      zip: dataZip
+      zip: dataZip,
+      externalId: personalDetails?.externalId
     };
     payload.personalDetails = data;
     payload.engagement = detailsData.engagement;
@@ -391,6 +398,7 @@ export default function profile() {
                 render={({ field: { value, ...rest } }) => (
                   <DatePicker
                     value={moment(value)}
+                    defaultValue={null}
                     name={"dob"}
                     sx={{ width: "100%", mt: 2 }}
                     label={locales[language].DOB}
@@ -470,7 +478,7 @@ export default function profile() {
           <Divider></Divider>
           <EngagementInfo engagementData={engagementData} />
           <Divider></Divider>
-          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} detailsData={detailsData}/>
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} detailsData={detailsData} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
               disabled={isLoading}

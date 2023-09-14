@@ -89,6 +89,9 @@ const Users = () => {
       viewDetails(rowData);
     }
   };
+  const navigations = useSelector((state) => state.navigationMenus);
+
+  const createdBy = navigations?.data?.userId;
   const handleChange = (event) => {
     setIsLoading(true);
     const targetUser =
@@ -113,7 +116,7 @@ const Users = () => {
         userLocationRoles: targetUser[0]?.userLocationRoles || null
       },
       modifiedBy: {
-        userId: "string",
+        userId: createdBy,
         role: "MEMBER"
       },
       asyncRequest: true

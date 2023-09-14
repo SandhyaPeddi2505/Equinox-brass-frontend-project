@@ -243,12 +243,18 @@ const NewAppointmentDialog = ({
 
   const selectedPractitionerInTimeSlot =
     allServicesData?.length > 0 &&
-    allServicesData?.map((item) => get(item, "selectedPractitioner.name", "").split(" ")[0]);
+    allServicesData?.map((item, index) => {
+      const name = get(item, "selectedPractitioner.name", "").split(" ")[0];
+      let connector = "";
+      if (name && index !== 0) {
+        connector = ", ";
+      }
+      return `${connector}${name}`;
+    });
 
   const selectedPractitionerInTab = practitionerDetails?.length
     ? getPractionerNames(practitionerDetails)
     : locales[language].STEPPER_REQUIRED_TEXT;
-
   const stepDefinations = [
     {
       stepCount: 0,

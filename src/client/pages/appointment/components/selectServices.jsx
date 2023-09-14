@@ -105,11 +105,11 @@ const SelectServices = ({
     if (event?.stopPropagation) {
       event.stopPropagation();
     }
-    const isServiceAvailableInPackages = isServiceAvailable(service.eventCode, true);
-    if (isServiceAvailableInPackages?.quantity && service) {
+    const servicePackage = isServiceAvailableInServicePackages(service.eventCode, true);
+    if (servicePackage?.quantity && service) {
       service.isPackage = true;
-      service.quantity = isServiceAvailableInPackages.quantity;
-      service.serviceName = isServiceAvailableInPackages.serviceName;
+      service.quantity = servicePackage.quantity;
+      service.serviceName = servicePackage.serviceName;
     }
     if (serviceSelection?.length && isServiceSelected(serviceSelection, service)) {
       handleRemoveService(service);
@@ -139,7 +139,7 @@ const SelectServices = ({
         ...service,
         parentServiceName: parentServiceName?.length ? _first(_uniq(parentServiceName)) : ""
       };
-      if (isServiceAvailableInPackages?.quantity && service) {
+      if (servicePackage?.quantity && service) {
         handleServicePackage(true, { ...modifiedService });
       }
       setServiceSelection((prevSelectedNodes) =>
@@ -176,7 +176,11 @@ const SelectServices = ({
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       // Collecting all parent ID's to expand the tree
       nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
-      getAllFathers(_first(nodeIds), selectedServiceGroupData.services, nodeIds);
+      if (nodeIds?.length) {
+        nodeIds.forEach((item) => {
+          getAllFathers(item, selectedServiceGroupData.services, nodeIds);
+        });
+      }
     }
 
     setExpanded(nodeIds);
@@ -184,14 +188,14 @@ const SelectServices = ({
   };
 
   // searching if service is available in direct services/packages
-  const isServiceAvailable = (eventCode, isPackages) => {
+  const isServiceAvailableInServicePackages = (eventCode, isPackages) => {
     let serviceData;
     if (isPackages) {
       if (servicePackagesData?.length) {
         servicePackagesData.forEach((element) => {
           if (element.services?.length) {
             element.services.forEach((item) => {
-              if (item.eventCode === eventCode) {
+              if (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode) {
                 serviceData = { ...item, quantity: element.quantity, packageId: element.id };
                 return "";
               }
@@ -227,7 +231,7 @@ const SelectServices = ({
         const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
         // Collecting all parent ID's to expand the tree
         nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
-        getAllFathers(_first(nodeIds), selectedServiceGroupData.services, nodeIds);
+        getAllFathers(_first(nodeIds), selectedServiceGroupData?.services, nodeIds);
       }
       setExpanded(nodeIds);
     }
@@ -299,6 +303,7 @@ const SelectServices = ({
                   selectedServiceGroupData={selectedServiceGroupData}
                   searchParam={searchParam}
                   isDisableFormValues={isDisableFormValues}
+                  isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
                 />
               </Grid>
               {!isDisableFormValues && (
@@ -310,7 +315,6 @@ const SelectServices = ({
                     handleServicePackage={handleServicePackage}
                     handleServiceGroup={handleServiceGroup}
                     isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-                    isServiceAvailable={isServiceAvailable}
                     isFormEditMode={isFormEditMode}
                   />
                 </>
@@ -323,7 +327,7 @@ const SelectServices = ({
           {servicePackagesData && (
             <ServicePackages
               isFormEditMode={isFormEditMode}
-              isServiceAvailable={isServiceAvailable}
+              isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
               handleServicePackage={handleServicePackage}
               servicePackagesData={servicePackagesData}
               servicePackageSelection={servicePackageSelection}

@@ -59,7 +59,8 @@ const AppointmentSucessDialog = (props) => {
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
   const [findYear, setYear] = useState(false);
   const theme = useTheme();
-
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
@@ -107,7 +108,6 @@ const AppointmentSucessDialog = (props) => {
 
   const onSubmit = (data) => {
     setaddClicked(true);
-    const createdBy = getCachedUser().username;
     const AddNewClientObj = {
       firstName: data.first_name,
       lastName: data.last_name,

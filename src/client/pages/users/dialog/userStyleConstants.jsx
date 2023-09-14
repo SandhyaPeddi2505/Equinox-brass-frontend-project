@@ -7,9 +7,8 @@ const UserStyles = () => {
   const fontBold = { fontWeight: "bold" };
 
   const borderBottomStyle07Solid = {
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-    paddingLeft: "24px",
-    paddingRight: "24px"
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.1)",
+    padding: "18px 24px"
   };
   const addLocationButton = {
     mt: 3,
@@ -17,6 +16,7 @@ const UserStyles = () => {
     textTransform: "capitalize",
     "&:hover": { backgroundColor: "transparent" }
   };
+  const dataGridHeightWidth = { height: "76%", width: "100%" };
 
   const listItemButton = {
     "&:hover": {
@@ -240,22 +240,24 @@ const UserStyles = () => {
     paddingBottom: "0px"
   };
   const activeChip = {
-    height: "20px",
+    height: "21px",
     width: "80px",
-    lineHeight: "10px",
     backgroundColor: (theme) => theme.palette.success.contrastText,
-    color: (theme) => theme.palette.success.main,
+    color: (theme) => theme.palette.success.vividCyan,
     border: 1,
-    borderColor: (theme) => theme.palette.success.main
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    paddingTop: "3px",
+    paddingBottom: "0.2px"
   };
   const inactiveChip = {
-    height: "20px",
+    height: "21px",
     width: "80px",
-    lineHeight: "10px",
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.error.main,
     border: 1,
-    borderColor: (theme) => theme.palette.error.main
+    borderColor: (theme) => theme.palette.error.main,
+    paddingTop: "3px",
+    paddingBottom: "0.2px"
   };
   const locationListPaper = {
     display: "flex",
@@ -293,8 +295,8 @@ const UserStyles = () => {
   const locationListButton = {
     display: "flex",
     justifyContent: "space-between",
-    paddingLeft: "24px",
-    paddingRight: "24px"
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.1)",
+    padding: "18px 24px"
   };
   const selectionLocationItem = {
     fontWeight: "500",
@@ -356,6 +358,7 @@ const UserStyles = () => {
     addLocationTextfield,
     locationList,
     locationListPaper,
+    dataGridHeightWidth,
     userLocationList,
     userAddress,
     tableHead,

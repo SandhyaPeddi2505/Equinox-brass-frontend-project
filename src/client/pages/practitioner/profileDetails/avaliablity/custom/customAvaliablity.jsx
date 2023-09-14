@@ -1,5 +1,5 @@
-import React, { lazy, useEffect, useState } from "react";
-import { Box, CircularProgress } from "@mui/material";
+import React, { lazy, useEffect, useState, useRef } from "react";
+import { Box } from "@mui/material";
 import { ACTION_OPTIONS, successMessage } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import { showSnackBar } from "@redux/slices/global";
@@ -19,32 +19,31 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
   const [isLoading, setLoading] = useState(false);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [rowRecord, setRowRecord] = useState({});
-  const [avaiablityList, setAvaiablityList] = useState({});
+  const [avaiablityList, setAvaiablityList] = useState([]);
   const dispatch = useDispatch();
-  useEffect(() => {
-    return () => {
-      getCustomAvaiablityList(locationId, employeeId);
-    };
-  }, []);
 
   const getCustomAvaiablityList = (locationId, employeeId) => {
     setLoading(true);
     dispatch(customAvaiablityList({ locationId, employeeId }))
       .unwrap()
       .then((response) => {
-        const data = map(response.empCustomWorkingHours, (value, key) => {
-          const days = getDateTime(value.effectiveStartDate, false) + "-" + getDateTime(value.effectiveEndDate, false);
-          return {
-            id: value.workinghoursId,
-            fromDate: getDateTime(value.effectiveStartDate, true),
-            toDate: getDateTime(value.effectiveEndDate, true),
-            isDayOff: value?.isDayOff,
-            days,
-            startTime: value.startTime,
-            endTime: value.endTime,
-            note: value.note
-          };
-        });
+        let data = [];
+        if (response?.empCustomWorkingHours?.length) {
+          data = map(response?.empCustomWorkingHours, (value, key) => {
+            const days =
+              getDateTime(value?.effectiveStartDate, false) + "-" + getDateTime(value?.effectiveEndDate, false);
+            return {
+              id: value?.workinghoursId,
+              fromDate: getDateTime(value?.effectiveStartDate, true),
+              toDate: getDateTime(value?.effectiveEndDate, true),
+              isDayOff: value?.isDayOff,
+              days,
+              startTime: value?.startTime,
+              endTime: value?.endTime,
+              note: value?.note
+            };
+          });
+        }
         setAvaiablityList(data);
         setLoading(false);
       })
@@ -59,6 +58,17 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
         setLoading(false);
       });
   };
+  const isFirstRun = useRef(true);
+  useEffect(() => {
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
+    if (locationId && employeeId) {
+      getCustomAvaiablityList(locationId, employeeId);
+    }
+  }, [locationId, employeeId]);
+
   const deleteAvaiablityRecord = () => {
     setLoading(true);
     dispatch(deleteAvaiablity({ locationId, employeeId, availabilityId: rowRecord.id }))
@@ -171,9 +181,8 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
   ];
   return (
     <>
-      {isLoading ? (
-        <Backdrop open={isLoading} />
-      ) : avaiablityList ? (
+      {isLoading && <Backdrop open={isLoading} />}{" "}
+      {avaiablityList?.length > 0 ? (
         <Table
           hiddenColumnData={{
             // Hide columns status and traderName, the other columns will remain visible
