@@ -209,6 +209,7 @@ const CalenderView = ({
 
   const isAppointmentUpdated = () => {
     setIsReschuduled(true);
+    fetchEventsList();
     handleClose();
   };
 
