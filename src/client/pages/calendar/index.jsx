@@ -203,12 +203,15 @@ const CalenderView = ({
     }
 
     if (defaultDate || isReschuduled) {
+      console.log("Calling");
       fetchEventsList();
     }
   }, [isReschuduled]);
 
   const isAppointmentUpdated = () => {
+    console.log("Here /.........")
     setIsReschuduled(true);
+    fetchEventsList();
     handleClose();
   };
 
