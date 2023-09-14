@@ -200,7 +200,9 @@ const PurchaseDetailsComponent = (props) => {
                     </Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
-                    <Typography sx={ClientStyles().tableBody}>${mainData?.paymentDetails?.extraDiscount || 0}</Typography>
+                    <Typography sx={ClientStyles().tableBody}>
+                      ${mainData?.paymentDetails?.extraDiscount || 0}
+                    </Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
@@ -220,7 +222,7 @@ const PurchaseDetailsComponent = (props) => {
                     <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
                       ${mainData?.paymentDetails?.grandTotal}
                     </Typography>
-                    <Button sx={ClientStyles().reorderButton}>{locales[language].REORDER_BUTTON}</Button>
+                    {/* <Button sx={ClientStyles().reorderButton}>{locales[language].REORDER_BUTTON}</Button> */}
                   </Grid>
                 </Grid>
               </Grid>
@@ -297,7 +299,9 @@ const PurchaseDetailsComponent = (props) => {
                     </Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
-                    <Typography sx={ClientStyles().tableBody}>${mainData?.paymentDetails?.extraDiscount || 0}</Typography>
+                    <Typography sx={ClientStyles().tableBody}>
+                      ${mainData?.paymentDetails?.extraDiscount || 0}
+                    </Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
@@ -317,7 +321,7 @@ const PurchaseDetailsComponent = (props) => {
                     <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
                       ${mainData?.paymentDetails?.grandTotal}
                     </Typography>
-                    <Button sx={ClientStyles().reorderButton}>{locales[language].REORDER_BUTTON}</Button>
+                    {/* <Button sx={ClientStyles().reorderButton}>{locales[language].REORDER_BUTTON}</Button> */}
                   </Grid>
                 </Grid>
               </Grid>
