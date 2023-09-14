@@ -535,5 +535,6 @@
   "SERVICE_PACKAGE_NOTE_3": "are selected from regular thus payment will be carried out for regular only.",
   "IS": "is",
   "ARE": "are",
-  "ADD_CUSTOM_AVAILABILITY": "Add a customer availability to override on standard avaliability"
+  "ADD_CUSTOM_AVAILABILITY": "Add a customer availability to override on standard avaliability",
+  "NO_TIMESLOTS_ERRO_MSG": "This date and time is not available"
 }
