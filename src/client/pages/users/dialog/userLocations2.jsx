@@ -305,6 +305,9 @@ const userLocations2 = (props) => {
     // });
     setLocation(filteredList);
   };
+  const navigations = useSelector((state) => state.navigationMenus);
+
+  const createdBy = navigations?.data?.userId;
   const saveChanges = () => {
     setShowSaveCancel(true);
     const payload = {};
@@ -431,13 +434,13 @@ const userLocations2 = (props) => {
       payload.user.userId = userVals.userId;
       payload.user.accessLocked = props?.activeSwitch;
       payload.modifiedBy = {
-        userId: getCachedUser().username,
+        userId: createdBy,
         role: "MEMBER"
       };
     }
     if (props.module === "addUser") {
       payload.createdBy = {
-        userId: getCachedUser().username,
+        userId: createdBy,
         role: "MEMBER"
       };
     }

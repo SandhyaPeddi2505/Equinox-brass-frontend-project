@@ -1,19 +1,8 @@
 // import packages
-import React, { useState, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  Drawer,
-  Typography,
-  Box,
-  Toolbar,
-  Link,
-  List,
-  ListItem,
-  ListItemButton,
-  ListItemText,
-  ListItemIcon
-} from "@mui/material";
+import { Drawer, Typography, Box, Toolbar, Link, List, ListItem, ListItemButton, ListItemText } from "@mui/material";
 import dashboardIcon from "@assets/images/svg/dashboard-icon-grey.svg";
 import schedulerIcon from "@assets/images/svg/scheduler-icon-grey.svg";
 import servicesIcon from "@assets/images/svg/services-icon-grey.svg";
@@ -24,8 +13,7 @@ import servicesIconHover from "@assets/images/svg/services-hover-icon.svg";
 import adminIconHover from "@assets/images/svg/admin-hover-icon.svg";
 import sidebarProfilePic from "@assets/images/svg/sidebar-profile-pic.svg";
 import downArrow from "@assets/images/svg/down-arrow.svg";
-import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
-import dtLogo from "@assets/images/dt-gradient-logo.png";
+import dtLogo from "@assets/images/equinoxlogo.svg";
 import { triggerLogout } from "@config/msal-auth";
 
 // import css
@@ -174,7 +162,7 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         <List>
           <ListItem sx={{ justifyContent: "center" }}>
             <Box sx={{ maxWidth: { xs: "14rem", md: "18rem" } }}>
-              <img src={dtLogo} alt="logo-icon" style={{ marginTop: "18px", width: "44px", marginBottom: "0" }} />
+              <img src={dtLogo} alt="logo-icon" style={{ marginTop: "18px", width: "125px", marginBottom: "0" }} />
             </Box>
           </ListItem>
         </List>

@@ -182,6 +182,9 @@ const CalendarStyles = () => {
     ".MuiOutlinedInput-root": {
       padding: "4px 0px !important"
     },
+    ".MuiSvgIcon-root": {
+      right: "0px !important"
+    },
     width: "45px"
   };
   const popOverMemberText = {

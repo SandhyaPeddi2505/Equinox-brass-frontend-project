@@ -2,8 +2,8 @@ import * as React from "react";
 
 import {
   Box,
-  Chip,
   Checkbox,
+  Chip,
   Collapse,
   FormControlLabel,
   IconButton,
@@ -16,15 +16,15 @@ import {
 } from "@mui/material";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import ServiceStyles from "@pages/client/ClientStyleConstants";
+import ClientStyles from "../../client/ClientStyleConstants";
+import { DATE_CONFIG } from "@config/app-config";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
-import { useSelector } from "react-redux";
+import ServiceStyles from "@pages/client/ClientStyleConstants";
 import { locales } from "@translations";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
-import ClientStyles from "../../client/ClientStyleConstants";
+import { useSelector } from "react-redux";
 
 function Row(props) {
   const { handleServicePackage, isServicesTab, row, servicePackageSelection, isServiceAvailable } = props;
@@ -45,6 +45,7 @@ function Row(props) {
             <TableCell align="left" sx={ServiceStyles().tableBody}>
               {row.location}
             </TableCell>
+            {/* for the future scope kept this code commented */}
             {/* <TableCell align="left" sx={ServiceStyles().tableBody}>
               {row.totalAmount}
             </TableCell> */}

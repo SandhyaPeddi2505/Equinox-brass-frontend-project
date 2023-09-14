@@ -59,7 +59,7 @@ const TmpProfile = lazy(() => import("@pages/services/main/ServiceProfile"));
 
 // LOCATIONS
 const Locations = lazy(() => import("@pages/locations"));
-//STAFF-CALENDAR
+// STAFF-CALENDAR
 const StaffCalendar = lazy(() => import("@pages/staff-calendar"));
 
 // component
@@ -110,14 +110,13 @@ const AllRoutes = () => {
                 <Route path={paths.practitionerMain} element={<PractitionerMain />} />
                 <Route path={paths.practitioner} element={<Practitioner />} />
               </Route>
+              <Route path={paths.locations} element={<Locations />} />
+              <Route path={paths.appointmentDetails} element={<AppointmentDetails />} />
+              <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
+              <Route path={paths.groupwiseCheckboxes} element={<GroupwiseCheckboxes />} />
+              <Route path={paths.tmpClientPref} element={<TmpClientPref />} />
+              <Route path={paths.tmpProfile} element={<TmpProfile />} />
             </Route>
-            <Route path={paths.appointmentDetails} element={<AppointmentDetails />} />
-            <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
-            <Route path={paths.groupwiseCheckboxes} element={<GroupwiseCheckboxes />} />
-            <Route path={paths.tmpClientPref} element={<TmpClientPref />} />
-            <Route path={paths.tmpProfile} element={<TmpProfile />} />
-
-            <Route path={paths.locations} element={<Locations />} />
             <Route path={paths.pageNotFound} element={<RouteNotFound />} />
 
             <Route

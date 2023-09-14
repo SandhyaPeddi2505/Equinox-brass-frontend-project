@@ -102,9 +102,10 @@ const LocationGridTable = (props) => {
 
   // const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data.TaxGroup);
   const locationTaxData = TaxGroup;
+  const navigations = useSelector((state) => state.navigationMenus);
 
+  const createdBy = navigations?.data?.userId;
   const onEditDone = (details) => {
-    const createdBy = getCachedUser().username;
     const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
     const editLocationArray = _.map(locationDetailsRecord, (locationDetails) => {
       if (locationDetails.locationId === rowDetails.locationId) {
@@ -132,7 +133,7 @@ const LocationGridTable = (props) => {
         basePrice: (price && price) || details.basePrice,
         createdOn: createdOn || details.createdOn,
         modifiedOn: details.modifiedOn,
-        modifiedBy: details.modifiedBy,
+        modifiedBy: createdBy,
         createdBy
       }
     ];
@@ -472,7 +473,7 @@ const LocationGridTable = (props) => {
 
   return (
     <>
-      <Box component="div" sx={{ height: 600, width: "100%" }}>
+      <Box component="div" sx={{ height: "80%", width: "100%" }}>
         {locationDetailsRecord ? (
           <DataGrid
             rows={locationDetailsRecord}
@@ -480,7 +481,16 @@ const LocationGridTable = (props) => {
             columns={columnsData}
             pageSize={9}
             rowsPerPageOptions={[10]}
-            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "none", borderTop: "none" }}
+            sx={{
+              borderLeft: "0",
+              borderRight: "0",
+              borderRadius: "0",
+              borderBottom: "none",
+              borderTop: "none",
+              ".MuiDataGrid-main": {
+                display: "block !important"
+              }
+            }}
             getRowId={(row) => row[id]}
             onPaginationModelChange={(model) => setPageSize(model)}
             pageSizeOptions={rowsPerPageOptions}

@@ -21,7 +21,7 @@ function CardonFile(props) {
   const [showRefreshButton, setShowRefreshButton] = useState(false);
   const delayTime = DELAY.CLIENT_ADD_CARD;
   const isAddCardUpdated = useRef(false);
-  const cardsCount = clientCardsListData?.length;
+  const cardsCount = clientCardsListData?.length || 0;
   const timeLapsCount = useRef(0);
   const dispatch = useDispatch();
   const cookieOptions = {
@@ -142,7 +142,7 @@ function CardonFile(props) {
       .unwrap()
       .then((resp) => {
         if (!showRefreshButton) {
-          if (resp?.data?.cardOnFile?.length <= cardsCount) {
+          if ((resp?.data?.cardOnFile?.length || 0) <= cardsCount) {
             timeLapsCount.current = timeLapsCount.current + 1;
           } else {
             stopInterval(clientUpdateInterval);
@@ -150,7 +150,7 @@ function CardonFile(props) {
           }
           setClientCardsListData(resp?.data?.cardOnFile);
         } else {
-          if (resp?.data?.cardOnFile?.length > cardsCount) {
+          if ((resp?.data?.cardOnFile?.length || 0) > cardsCount) {
             setShowRefreshButton(false);
             dispatch(
               showSnackBar({
@@ -207,7 +207,8 @@ function CardonFile(props) {
                 color: "#84858F",
                 border: 1,
                 borderColor: "#EBEBED",
-                display: "flex"
+                display: "flex",
+                marginRight: "10px"
               }}
             >
               <RefreshIcon style={{ alignSelf: "center", fontSize: "20px" }} />

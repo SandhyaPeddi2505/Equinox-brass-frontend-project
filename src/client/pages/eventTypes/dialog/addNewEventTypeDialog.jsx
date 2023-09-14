@@ -1,22 +1,23 @@
-import React from "react";
 import {
   Button,
   Container,
   Dialog,
-  Grid,
   DialogActions,
   DialogContent,
+  Divider,
+  Grid,
   TextField,
-  Typography,
-  Divider
+  Typography
 } from "@mui/material";
-import { closeSnackBar } from "@redux/slices/global";
-import DialogTitle from "@mui/material/DialogTitle";
-import { useTheme } from "@mui/material/styles";
-import { useForm, Controller } from "react-hook-form";
-import { useDispatch } from "react-redux";
+import { Controller, useForm } from "react-hook-form";
 import { addTypeDeteailsApiCall, fetchTypeDeteailsApiCall } from "@redux/slices/eventTypeSlice";
+
+import DialogTitle from "@mui/material/DialogTitle";
 import { EVENT_TYPE_VALIDATION } from "@config/app-config";
+import React from "react";
+import { closeSnackBar } from "@redux/slices/global";
+import { useDispatch } from "react-redux";
+import { useTheme } from "@mui/material/styles";
 
 export default function AddNewEventTypeDialog(props) {
   const { open, handleClose } = props;
@@ -312,7 +313,8 @@ export default function AddNewEventTypeDialog(props) {
                     )}
                   />
                 </Grid>
-                <Grid item xs={6} md={4}>
+                {/* for the future scope kept this code commented */}
+                {/* <Grid item xs={6} md={4}>
                   <Controller
                     name="prepTime"
                     control={control}
@@ -336,7 +338,7 @@ export default function AddNewEventTypeDialog(props) {
                       />
                     )}
                   />
-                </Grid>
+                </Grid> */}
                 <Grid item xs={6} md={4}>
                   <Controller
                     name="duration"

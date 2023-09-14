@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import Box from "@mui/material/Box";
 import { Search } from "@mui/icons-material";
 import TextField from "@mui/material/TextField";
@@ -30,7 +30,12 @@ export default function PurchaseHistory(props) {
   const [filteredList, setFilteredList] = useState(servicePackage);
   const [searchedValue, setsearchedValue] = useState("");
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     dispatch(purchaseHistoryList(clientId));
   }, []);
 

@@ -18,8 +18,8 @@ import { closeSnackBar } from "@redux/slices/global";
 import { useDispatch } from "react-redux";
 
 import NewAppointmentButton from "./newAppointmentButton";
-const NewAppointmentDialog = lazy(() => import("../appointment/dialog/newAppointmentDialog"));
 import "@assets/scss/index.scss";
+const NewAppointmentDialog = lazy(() => import("../appointment/dialog/newAppointmentDialog"));
 const BorderLinearProgressGreen = styled(LinearProgress)(({ theme }) => ({
   height: 5,
   borderRadius: 5,
@@ -245,7 +245,7 @@ const Home = () => {
                 <Typography sx={{ color: "#232429", fontSize: "12px", fontWeight: "500" }}>No Show</Typography>
               </Paper>
             </Grid>
-            <Grid item lg={12} md={6} sm={12}>
+            <Grid item lg={12} md={12} sm={12}>
               <Paper
                 variant="outlined"
                 sx={{
@@ -256,7 +256,7 @@ const Home = () => {
               >
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                   <Typography sx={{ color: "#151734", fontSize: "16px", fontWeight: "700" }}>
-                    Today’s Schedule{" "}
+                    Today’s Schedule
                   </Typography>
                   <Link
                     href="#"

@@ -1,19 +1,20 @@
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { Controller, useForm } from "react-hook-form";
 import { Box, Button, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import React, { useEffect, useState } from "react";
 import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
+import { useDispatch, useSelector } from "react-redux";
+
 import AddNewServiceDialog from "../dialog/addNewService";
 import CommonStyleConstants from "@components/CommonStyleConstants";
+import { SERVICE_TYPES } from "@config/app-config";
 import ServiceStyles from "./ServicesStyleConstants";
 import TextFieldInput from "@components/textField";
 import { getCachedUser } from "@config/msal-auth.js";
+import { getCurrencyByLocationId } from "@utils/common.js";
 import { locales } from "@translations";
 import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { SERVICE_TYPES } from "@config/app-config";
 import { experimentalStyled as styled } from "@mui/material/styles";
-import { getCurrencyByLocationId } from "@utils/common.js";
 
 const ServiceProfile = ({
   Profile,
@@ -41,6 +42,8 @@ const ServiceProfile = ({
   serviceGrpCheck,
   setRefreshServiceGroup
 }) => {
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [open, setIsOpen] = useState(false);
@@ -91,8 +94,8 @@ const ServiceProfile = ({
       displayName: Profile?.displayName,
       maxClient: Profile?.maxClient,
       minClient: Profile?.minClient,
-      createdBy: Profile?.createdBy,
-      modifiedBy: getCachedUser().username,
+      createdBy,
+      modifiedBy: createdBy,
       basePrice: Profile?.basePrice,
       eventCode: Profile?.eventCode,
       duration: Profile?.duration,
@@ -115,13 +118,13 @@ const ServiceProfile = ({
   const onSubmit = (obj) => {
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
-    obj.createdBy = getCachedUser().username;
+    obj.createdBy = createdBy;
     obj.basePrice = parseInt(obj.basePrice);
     obj.prepTime = parseInt(obj.prepTime);
     // obj.isPricingByLocation = selectedPricingByLoc;
     obj.isPricingByLocation = null;
-    obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
-    obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
+    obj.addOnEventTypeIds = null;
+    obj.complementoryEventTypeIds = null;
     obj.eventServiceType = eventServiceType;
     obj.parentServiceId = Profile?.parentServiceId || 0;
     obj.displayName = obj.name;
@@ -138,10 +141,10 @@ const ServiceProfile = ({
       return;
     } */
     // WHEN SERVICE TYPE CHANGED, ALL PREVIOUS LINKED ADDON & COMPL SERVICES SHOULD BE UNLINKED
-    if (ServiceType !== obj.eventServiceType) {
-      obj.addOnEventTypeIds = [];
-      obj.complementoryEventTypeIds = [];
-    }
+    // if (ServiceType !== obj.eventServiceType) {
+    //   obj.addOnEventTypeIds = [];
+    //   obj.complementoryEventTypeIds = [];
+    // }
 
     setLoading(true);
     dispatch(updateServiceDetails(obj))
@@ -370,7 +373,7 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid>
-                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                {/* <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
@@ -382,20 +385,20 @@ const ServiceProfile = ({
                       control={control}
                     />
                   </Item>
-                </Grid>
-                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                </Grid> */}
+                {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
                       id="cleanupTime"
-                      label={locales[language].CLEANUP_TIME_INFO}
+                      label={locales[language].CLEANUP_TIME}
                       variant="outlined"
                       fullWidth
                       sx={{ mb: 2 }}
                       control={control}
                     />
                   </Item>
-                </Grid>
+                </Grid>}
                 <Grid xs={12} sm={12} md={12} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextField
@@ -446,7 +449,7 @@ const ServiceProfile = ({
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.eventCode || "NA"}</Typography>
                 </Item>
               </Grid>
-              {/* for the future scope we will kept this code commented */}
+              {/* for the future scope kept this code commented */}
               {/* <Grid xs={2} sm={4} md={4} p={0}>           
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].PRICING_BY_LOCATION}</Typography>
@@ -471,18 +474,19 @@ const ServiceProfile = ({
                   </Typography>
                 </Item>
               </Grid>
-              <Grid xs={2} sm={4} md={4} p={0}>
+              {/* for the future scope kept this code commented */}
+              {/* <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].PREPARATION_TIME}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.prepTime || "NA"}</Typography>
                 </Item>
-              </Grid>
-              <Grid xs={2} sm={4} md={4} p={0}>
+              </Grid> */}
+              {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
-                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME_INFO}</Typography>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.cleanupTime || "NA"}</Typography>
                 </Item>
-              </Grid>
+              </Grid>}
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].INSTRUCTIONS}</Typography>

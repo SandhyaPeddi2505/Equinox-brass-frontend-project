@@ -8,7 +8,7 @@ import ClientStyles from "@pages/client/ClientStyleConstants";
 function CardFile({ card, isEdit }) {
   return (
     <>
-      {isEdit && <FormControlLabel sx={ClientStyles().cardOnRadio} value={card?.cardNumber} control={<Radio />} />}
+      {isEdit && <FormControlLabel sx={ClientStyles().cardOnRadio} value={card?.paySourceId} control={<Radio />} />}
       <Box>
         <Typography sx={ClientStyles().cardType} gutterBottom>
           {card.cardType}

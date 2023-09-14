@@ -1,8 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import Box from "@mui/material/Box";
-import { Search } from "@mui/icons-material";
-import TextField from "@mui/material/TextField";
-import InputAdornment from "@mui/material/InputAdornment";
 import ClientDataTable from "../table";
 import { useSelector, useDispatch } from "react-redux";
 import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
@@ -18,20 +15,26 @@ export default function ServicePackage(props) {
   const [isLoading, setIsLoading] = useState([]);
   const { clientId } = useParams();
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    setIsLoading(true);
-    // return () => {
-    dispatch(getServicePackageGroups(clientId))
-      .then(() => {
-        setIsLoading(false);
-      })
-      .catch(() => {
-        setIsLoading(false);
-      });
-    // };
-  }, [getServicePackageGroups]);
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
+    if (clientId) {
+      setIsLoading(true);
+      dispatch(getServicePackageGroups(clientId))
+        .then(() => {
+          setIsLoading(false);
+        })
+        .catch(() => {
+          setIsLoading(false);
+        });
+    }
+  }, [clientId]);
 
-  const servicePackageSearch = (e) => {
+  /* This will be used for searching the service packages. */
+  /* const servicePackageSearch = (e) => {
     const packages = [];
     servicePackage?.map((packageData) => {
       packageData.services.map((serviceList) => {
@@ -44,7 +47,7 @@ export default function ServicePackage(props) {
       }
     });
     setServicePackages(packages);
-  };
+  }; */
 
   return (
     <Box p={0}>

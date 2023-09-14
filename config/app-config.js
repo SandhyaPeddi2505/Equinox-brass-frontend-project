@@ -462,6 +462,11 @@ module.exports = {
     PERCENT: "percent",
     DOLLAR: "dollar"
   },
+  GRATUITY_TYPE: {
+    CASH: 1,
+    PERCENT: 2,
+    DOLLAR: 3
+  },
   CUSTOM_GRATUITY: [
     {
       key: "$",
@@ -609,15 +614,21 @@ module.exports = {
     DATE_OF_MONTH: "DATE OF MONTH",
     DAY_OF_MONTH: "DAY OF MONTH"
   },
+  RECURRING_TYPES_V2_ENUM: {
+    DAILY: 1,
+    WEEKLY: 2,
+    DATE_OF_MONTH: 3,
+    DAY_OF_MONTH: 4
+  },
   LICENCE: [
     { id: "LE", name: "LE" },
     { id: "LMT", name: "LMT" },
     { id: "D", name: "D" },
     { id: "WS", name: "WS" }
   ],
-  //sunday as 1
+  // sunday as 1
   RECURRENT_WEEK_VALUES: { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 1 },
-  //monday as 1
+  // monday as 1
   ACTUAL_WEEK_VALUES: { 1: 7, 2: 3, 3: 2, 4: 3, 5: 6, 6: 5, 7: 1 },
   PREFERENCES: {
     PRACTITIONER: "PRACTITIONER",

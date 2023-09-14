@@ -69,6 +69,9 @@ export default function ServiceGroupDialog(props) {
       setMessage(true);
     }
   };
+  const navigations = useSelector((state) => state.navigationMenus);
+
+  const createdBy = navigations?.data?.userId;
 
   const onSubmit = (data) => {
     if (isUndefined(iconName)) {
@@ -76,7 +79,6 @@ export default function ServiceGroupDialog(props) {
       return false;
     }
     setLoading(true);
-    const createdBy = getCachedUser().username;
     const createdOn = moment().format("YYYY-MM-DDTHH:mm:ss.sss[Z]");
     const serviceGroupData = {
       serviceGroupName: data.name,
