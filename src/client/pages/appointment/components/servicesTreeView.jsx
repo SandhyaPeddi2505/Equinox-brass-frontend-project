@@ -81,7 +81,7 @@ function ServicesTreeView({
               }}
             />
             {nodes.name}{" "}
-            {isServiceAvailableInServicePackages(nodes.eventCode, true) && (
+            {isServiceAvailableInServicePackages && isServiceAvailableInServicePackages(nodes.eventCode, true) && (
               <CustomTooltip
                 title={locales[language].PART_OF_PACKAGE}
                 placement="right"

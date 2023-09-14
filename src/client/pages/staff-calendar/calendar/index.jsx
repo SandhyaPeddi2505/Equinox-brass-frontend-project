@@ -1,7 +1,7 @@
 import "@pages/staff-calendar/react-big-staff-calendar.scss";
 
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
-import { CALENDER_VIEWS, DATE_CONFIG } from "@config/app-config";
+import { CALENDER_VIEWS, DATE_CONFIG, EVENTINSTANCESTATUS } from "@config/app-config";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import CustomPickersDay, {
   CustomHeaderWeek,
@@ -131,15 +131,13 @@ const CalenderView = ({
   };
 
   const calculateCount = (selectedLocation, resource, employee, resoMap) => {
-    const isLocationMatch = (selectedLocation?.locationId === resource?.locationId) || showMyCalendar;
+    const isLocationMatch = selectedLocation?.locationId === resource?.locationId || showMyCalendar;
     const isEventScheduled = resource?.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled";
     const employeeId = employee?.employeeId;
     const employeeCount = resoMap[employeeId]?.count || 0;
-  
-    return isLocationMatch && isEventScheduled
-      ? employeeCount + 1
-      : employeeCount;
-  }
+
+    return isLocationMatch && isEventScheduled ? employeeCount + 1 : employeeCount;
+  };
 
   const fetchDayEvents = (date) => {
     setIsLoading(true);
@@ -175,8 +173,12 @@ const CalenderView = ({
                 resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap);
               }
             });
-            if(selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
-              if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
+            if (selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
+              if (
+                resource.eventInstanceId !== 0 &&
+                (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
+                  resource.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHOUTPENALTY)
+              ) {
                 const tempResourceObj = {
                   startTime: resource.startTime,
                   start: new Date(resource.startTime),
@@ -188,7 +190,7 @@ const CalenderView = ({
                   isRecurring: resource.isRecurring,
                   otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
                 };
-  
+
                 // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
                 if (resource?.clients) {
                   resource?.clients?.map((client) => {
@@ -299,7 +301,11 @@ const CalenderView = ({
                 tempEvents.push(tempResourceObj);
               }
             }
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
+            if (
+              resource.eventInstanceId !== 0 &&
+              (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
+                resource.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHOUTPENALTY)
+            ) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -764,11 +770,15 @@ const CalenderView = ({
                 };
                 resoIds.push(employee?.employeeId);
               } else {
-                resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap)
+                resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap);
               }
             });
-            if(selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
-              if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
+            if (selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
+              if (
+                resource.eventInstanceId !== 0 &&
+                (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
+                  resource.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHOUTPENALTY)
+              ) {
                 const tempResourceObj = {
                   startTime: resource.startTime,
                   start: new Date(resource.startTime),

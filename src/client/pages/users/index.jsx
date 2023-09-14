@@ -291,8 +291,6 @@ const Users = () => {
     dispatch(deleteUser(String(userId)))
       .unwrap()
       .then((resp) => {
-        getUsersList();
-        dispatch(getUsers(selectedSpaLocation));
         dispatch(
           showSnackBar({
             open: true,
@@ -302,6 +300,7 @@ const Users = () => {
         );
         setDeleteOpen(!isDeleteOpen);
         setIsLoading(false);
+        getUsersList();
       })
       .catch((err) => {
         dispatch(

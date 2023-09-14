@@ -92,7 +92,8 @@ module.exports = {
     avaliablityCreated: "Availbility Created Successfully",
     availabilityUpdated: "Availbility Updated Successfully",
     paymentUpdated: "Payment Updated Successfully",
-    roleAssignMessage: "Please Assign The Roles For Locations"
+    roleAssignMessage: "Please Assign The Roles For Locations",
+    defaultLocation: "Please select any one location as Default Location."
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -520,6 +521,10 @@ module.exports = {
     EMPLOYEE_NAME: "employeeName",
     SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
     TIME_SLOT_INTERVAL: 15
+  },
+  EVENTINSTANCESTATUS: {
+    LATECANCELWITHPENALTY: "LateCancelledWithPenalty",
+    LATECANCELWITHOUTPENALTY: "LateCancelledWithoutPenalty"
   },
   DURATIONS: {
     0: { id: 0, duration: 24, unit: "hr", displayText: "All Day" },
