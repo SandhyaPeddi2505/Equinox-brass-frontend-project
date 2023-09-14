@@ -285,6 +285,9 @@ const userLocations2 = (props) => {
     payload.address = newlySelctedLocation?.address || currentLocation?.address;
     payload.name = newlySelctedLocation?.name || currentLocation?.name;
     payload.isDefault = newlySelctedLocation?.isDefault || false;
+    if (currentLocation && !newlySelctedLocation) {
+      payload.isDefault = currentLocation?.isDefault;
+    }
     const currentLoc = payload;
     currentLoc.roles = selectedRoles;
     setCurrentLocation(currentLoc);
