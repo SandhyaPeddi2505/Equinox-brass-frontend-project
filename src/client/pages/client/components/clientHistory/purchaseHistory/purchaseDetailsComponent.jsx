@@ -239,22 +239,22 @@ const PurchaseDetailsComponent = (props) => {
                 <Grid container spacing={2} sx={{ mt: 1 }}>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].INVOICE_ID}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.service?.invoiceId}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.invoiceId}</Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PURCHASED_ON}</Typography>
                     <Typography sx={ClientStyles().collapseTableBodyData}>
-                      {moment(mainData?.service?.purchasedOn).format(DATE_CONFIG.DATE_FORMAT)} -
-                      {moment(mainData?.service?.purchasedOn).format(TIME_FORMAT.TIME)}
+                      {moment(mainData?.date).format(DATE_CONFIG.DATE_FORMAT)} -
+                      {moment(mainData?.date).format(TIME_FORMAT.TIME)}
                     </Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].SKU}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.service?.sku}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.itemId}</Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].LOCATION_ADDRESS}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.service?.address}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.location}</Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PAYMENT}</Typography>

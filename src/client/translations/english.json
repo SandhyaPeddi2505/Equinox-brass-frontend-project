@@ -527,7 +527,7 @@
   "ADD_CARD_FAILED_MSG": "Your card has been added successfully. If it does not appear, please click on the refresh button",
   "REFRESH": "Refresh",
   "ADD_CARD_SUCCESS_MSG": "Your card has been added successfully.",
-  "CANCELLED": "Cancelled",
+  "CANCELLED": "Late Cancelled",
   "ADD_ON_DURATIONS": "Add on duration",
   "CREATED_SUCCESSFULLY": "Other Appointment created Successfully.",
   "SERVICE_PACKAGE_NOTE_1": "selected from packages ",
@@ -535,5 +535,6 @@
   "SERVICE_PACKAGE_NOTE_3": "are selected from regular thus payment will be carried out for regular only.",
   "IS": "is",
   "ARE": "are",
-  "ADD_CUSTOM_AVAILABILITY": "Add a customer availability to override on standard avaliability"
+  "ADD_CUSTOM_AVAILABILITY": "Add a customer availability to override on standard avaliability",
+  "NO_TIMESLOTS_ERRO_MSG": "This date and time is not available"
 }
