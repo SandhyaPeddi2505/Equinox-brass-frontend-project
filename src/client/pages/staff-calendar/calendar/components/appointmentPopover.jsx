@@ -60,7 +60,7 @@ export default function AppointmentPopover({
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-
+  const [showTimeRangeErrorMessage, setShowTimeRangeErrorMessage] = useState(false);
   const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.start).format(DATE_CONFIG.DATE_FORMAT));
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
@@ -131,6 +131,11 @@ export default function AppointmentPopover({
           timeSlotPrepData.push({ title: st + " - " + et });
         });
         setTimeRange(timeSlotPrepData ?? []);
+        if (timeSlotPrepData?.length === 0) {
+          setShowTimeRangeErrorMessage(true);
+        } else {
+          setShowTimeRangeErrorMessage(false);
+        }
       });
     }
     // Fetching Time Slot End
@@ -447,6 +452,9 @@ export default function AppointmentPopover({
               />
             </Grid>
           </Grid>
+          {showTimeRangeErrorMessage && (
+            <Box sx={CalendarStyles().errorMessage}> {locales[language].NO_TIMESLOTS_ERRO_MSG}</Box>
+          )}
           <Box sx={CalendarStyles().serviceContainer}>
             <Grid container>
               {selectedEvent?.otherAppointmentTypeId === 0 && (
