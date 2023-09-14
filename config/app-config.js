@@ -92,7 +92,8 @@ module.exports = {
     avaliablityCreated: "Availbility Created Successfully",
     availabilityUpdated: "Availbility Updated Successfully",
     paymentUpdated: "Payment Updated Successfully",
-    roleAssignMessage: "Please Assign The Roles For Locations"
+    roleAssignMessage: "Please Assign The Roles For Locations",
+    defaultLocation: "Please select any one location as Default Location."
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
