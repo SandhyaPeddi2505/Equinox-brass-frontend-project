@@ -1,11 +1,26 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Button } from "@mui/material";
 import cookies from "browser-cookies";
 import { useSelector } from "react-redux";
 import { fetchAccessToken } from "@config/msal-auth";
 const intakeForm = () => {
-  const trainerDetails = { trainerId: "8e68dac8-2ed6-4ce4-917a-41cea45cfbaf" };
+  const eraseCookies = () => {
+    // cookies.erase("memberId", { domain: ".equinox.com" });
+    // cookies.erase("TrainerDetails", { domain: ".equinox.com" });
+    // cookies.erase("Application", { domain: ".equinox.com" });
+    // cookies.erase("mosoId", { domain: ".equinox.com" });
+    cookies.erase("memberId");
+    cookies.erase("TrainerDetails");
+    cookies.erase("Application");
+    cookies.erase("mosoId");
+  };
+  useEffect(() => {
+    eraseCookies();
+  });
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+  const navigations = useSelector((state) => state.navigationMenus);
+  console.log(navigations.data);
+  const trainerDetails = { trainerId: navigations?.data?.id };
   const mosoIdEncrypted = btoa(detailsData.externalId);
   const memberData = {
     memberEmail: detailsData?.email,
