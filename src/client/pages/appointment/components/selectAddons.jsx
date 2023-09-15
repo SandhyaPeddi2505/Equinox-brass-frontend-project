@@ -19,6 +19,9 @@ import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { showSnackBar } from "@redux/slices/global";
 import Backdrop from "@components/loader";
 import { getFullServiceName } from "../../../utils/appointment";
+import CustomTooltip from "./tootlTip";
+import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+
 function SelectAddons({
   selectedServicesList,
   serviceAddOns,
@@ -156,6 +159,17 @@ function SelectAddons({
                                       })
                                     }
                                   />
+                                  {serviceDetails?.isPackage && (
+                                    <CustomTooltip
+                                      title={locales[language].PART_OF_PACKAGE}
+                                      placement="right"
+                                      size="lg"
+                                      variant="outline"
+                                      color=""
+                                    >
+                                      <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                                    </CustomTooltip>
+                                  )}
                                 </Grid>
                               );
                             }
