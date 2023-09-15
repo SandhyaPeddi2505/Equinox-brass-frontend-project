@@ -175,6 +175,10 @@ function BookingSummaryRightPanel({
                         </Box>
                         {item.addOns?.length
                           ? item.addOns.map((eachAddOn) => {
+                              const isShowAddOnPricing = eachAddOn.isPackageAddon
+                                ? appointmentsCount > eachAddOn.quantity
+                                : true;
+
                               return (
                                 <Box
                                   sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
@@ -184,7 +188,7 @@ function BookingSummaryRightPanel({
                                     <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                                       <Typography sx={AppointmentStyles().addonTitle}>
                                         {locales[language].ADD_ON} {eachAddOn.name}
-                                        {item.isPackage && (
+                                        {eachAddOn.isPackageAddon && (
                                           <>
                                             {" "}
                                             <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
@@ -199,7 +203,7 @@ function BookingSummaryRightPanel({
                                       <Typography
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
-                                        {isShowPricing && eachAddOn?.tax?.tax
+                                        {isShowAddOnPricing && eachAddOn?.tax?.tax
                                           ? `${getPriceFormat(eachAddOn?.tax?.tax)} %`
                                           : "0 %"}
                                       </Typography>
@@ -209,7 +213,7 @@ function BookingSummaryRightPanel({
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
                                         {currencyCode}
-                                        {isShowPricing ? getPriceFormat(eachAddOn.rate) : "0"}
+                                        {isShowAddOnPricing ? getPriceFormat(eachAddOn.rate) : "0"}
                                       </Typography>
                                     </Grid>
                                   </Grid>

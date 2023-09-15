@@ -21,7 +21,7 @@ import Backdrop from "@components/loader";
 import { getFullServiceName } from "../../../utils/appointment";
 import CustomTooltip from "./tootlTip";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
-
+import { SERVICE_TYPES } from "@config/app-config";
 function SelectAddons({
   selectedServicesList,
   serviceAddOns,
@@ -37,6 +37,7 @@ function SelectAddons({
   const [isLoading, setIsLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
   const dispatch = useDispatch();
 
   const isSkipFirstRun = useRef(true);
@@ -89,6 +90,25 @@ function SelectAddons({
     return hasAddOnsForSelectedServices;
   };
 
+  const isAddOnAvailableInPackages = (eventCode) => {
+    let addOnData;
+    if (servicePackagesData?.length) {
+      servicePackagesData.forEach((element) => {
+        if (element.services?.length) {
+          element.services.forEach((item) => {
+            if (
+              item.eventServiceType === SERVICE_TYPES.ADDONS &&
+              (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
+            ) {
+              addOnData = { ...item, quantity: element.quantity, packageId: element.id };
+              return "";
+            }
+          });
+        }
+      });
+    }
+    return addOnData;
+  };
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
@@ -134,6 +154,7 @@ function SelectAddons({
 
                           {service.addons.map((item) => {
                             if (item.name.toLowerCase().includes(searchParam)) {
+                              const addOnPackage = isAddOnAvailableInPackages(item.eventCode);
                               return (
                                 <Grid item lg={12} md={12} key={item.id}>
                                   <FormControlLabel
@@ -153,13 +174,15 @@ function SelectAddons({
                                     onChange={() =>
                                       handleAddOnChange({
                                         ...item,
+                                        isPackageAddon: Boolean(addOnPackage),
+                                        quantity: addOnPackage ? addOnPackage.quantity : 0,
                                         serviceName: service.serviceName,
                                         parentServiceName: serviceDetails?.parentServiceName,
                                         serviceId: service.serviceId
                                       })
                                     }
                                   />
-                                  {serviceDetails?.isPackage && (
+                                  {Boolean(addOnPackage) && (
                                     <CustomTooltip
                                       title={locales[language].PART_OF_PACKAGE}
                                       placement="right"

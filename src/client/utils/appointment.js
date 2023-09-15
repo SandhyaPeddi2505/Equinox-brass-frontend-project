@@ -328,7 +328,9 @@ export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ig
                   rate: item.rate,
                   tax: item.taxdetails,
                   cleanupTime: item.cleanupTime,
-                  duration: item.duration
+                  duration: item.duration,
+                  isPackageAddon: item.isPackageAddon,
+                  quantity: item.quantity
                 };
               });
             }
@@ -516,6 +518,6 @@ export const isPastDate = (dateString) => {
     defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
   const targetDate = moment.tz(dateString, DATE_CONFIG.DATETIME_FORMAT, defaultLocation?.timezone);
-  const currentDate = moment().tz(defaultLocation?.timezone).startOf('day');
+  const currentDate = moment().tz(defaultLocation?.timezone).startOf("day");
   return targetDate.isBefore(currentDate);
 };

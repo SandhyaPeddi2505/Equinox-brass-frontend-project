@@ -15,7 +15,7 @@ import {
   getAllFathers,
   getAllParentServiceNames
 } from "@utils/appointment";
-import { USER_APPROACH } from "@config/app-config";
+import { USER_APPROACH, SERVICE_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { fetchServicesByLocationId, fetchServicesByLocationIdAndTrainer } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
@@ -195,7 +195,10 @@ const SelectServices = ({
         servicePackagesData.forEach((element) => {
           if (element.services?.length) {
             element.services.forEach((item) => {
-              if (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode) {
+              if (
+                item.eventServiceType === SERVICE_TYPES.REGULAR &&
+                (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
+              ) {
                 serviceData = { ...item, quantity: element.quantity, packageId: element.id };
                 return "";
               }
