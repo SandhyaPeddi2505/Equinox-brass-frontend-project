@@ -28,7 +28,8 @@ const CustomerTab = (props) => {
     const paginationData = {
       searchData: word || "*",
       page: 0,
-      pageSize: 0
+      pageSize: 0,
+      isClientSearch: true
     };
     if (word && typeof word === "string") {
       setLoading(true);
