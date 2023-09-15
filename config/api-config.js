@@ -442,7 +442,7 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/appointment_history/${data.clientId}?isFromAppointmentLine=${data.flag}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/appointment-history/${data.clientId}?isFromAppointmentLine=${data.flag}`;
   },
   purchaseHistoryList: (data) => {
     return `${API_BASE_ENDPOINT}client-manager-service/v1/client/purchase_history/${data}`;
