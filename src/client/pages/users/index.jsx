@@ -300,6 +300,8 @@ const Users = () => {
         );
         setDeleteOpen(!isDeleteOpen);
         setIsLoading(false);
+        setsearchedValue("");
+        setFilteredList([]);
         getUsersList();
       })
       .catch((err) => {
@@ -332,23 +334,22 @@ const Users = () => {
     setIsEdit(!isEdit);
   };
   const searchValue = (event) => {
-    const searchVal = event.target.value;
     setsearchedValue(event.target.value);
-    if (searchVal === "") {
+    if (searchedValue === "") {
       setFilteredList(userList);
       return;
     }
     const filterBySearch = userList.filter((item) => {
-      if (item.firstName.toLowerCase().includes(searchVal.toLowerCase())) {
+      if (item.firstName.toLowerCase().includes(searchedValue.toLowerCase())) {
         return item;
-      } else if (item.lastName.toLowerCase().includes(searchVal.toLowerCase())) {
+      } else if (item.lastName.toLowerCase().includes(searchedValue.toLowerCase())) {
         return item;
-      } else if (item.email.toLowerCase().includes(searchVal.toLowerCase())) {
+      } else if (item.email.toLowerCase().includes(searchedValue.toLowerCase())) {
         return item;
       } else if (item.userLocationRoles && item.userLocationRoles.length > 0) {
         let matchningItem = null;
         item.userLocationRoles.filter((loc) => {
-          if (loc.locationName.toLowerCase().includes(searchVal.toLowerCase())) {
+          if (loc.locationName.toLowerCase().includes(searchedValue.toLowerCase())) {
             matchningItem = item;
           }
         });
@@ -385,6 +386,8 @@ const Users = () => {
           size="small"
           sx={UserStyles().subHeaderTextField}
           label={locales[language].SEARCH_USERS}
+          value={searchedValue}
+          defaultValue={""}
           onChange={searchValue}
           InputProps={{
             endAdornment: (
