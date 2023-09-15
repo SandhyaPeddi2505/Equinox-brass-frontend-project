@@ -212,7 +212,7 @@ export const STANDARDAVAILABILITY = {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability`;
   },
   update: (id) => {
-    return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standardAvailability`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability`;
   },
   delete: (data) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability?day=${data.slotDate}&employeeId=${data.userId}&locationId=${data.locationId}`;
