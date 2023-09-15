@@ -173,8 +173,8 @@ const BookingSummaryDialog = ({
         if (service) {
           const totalAppointmentsForEachService = Number(getNumberOfAppointments(item.recurring));
           const paymentApplicableAppointmentsCount = service.isPackage
-            ? (totalAppointmentsForEachService > service.quantity &&
-                totalAppointmentsForEachService - service.quantity) ||
+            ? (totalAppointmentsForEachService > service?.quantity &&
+                totalAppointmentsForEachService - service?.quantity) ||
               0
             : totalAppointmentsForEachService;
 
@@ -183,8 +183,8 @@ const BookingSummaryDialog = ({
           let addOnRecurringTotalTax = 0;
           addOns.forEach((eachAddon) => {
             const paymentAppointmentsCountForAddons = eachAddon.isPackageAddon
-              ? (totalAppointmentsForEachService > eachAddon.quantity &&
-                  totalAppointmentsForEachService - eachAddon.quantity) ||
+              ? (totalAppointmentsForEachService > eachAddon?.quantity &&
+                  totalAppointmentsForEachService - eachAddon?.quantity) ||
                 0
               : totalAppointmentsForEachService;
             addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentAppointmentsCountForAddons;

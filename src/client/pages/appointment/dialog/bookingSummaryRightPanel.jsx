@@ -160,7 +160,7 @@ function BookingSummaryRightPanel({
                             <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                 {currencyCode}
-                                {isShowPricing ? getPriceFormat(item.basePrice) : 0}
+                                {isShowPricing ? getPriceFormat(item?.basePrice) : 0}
                               </Typography>
                             </Grid>
                           </Grid>
@@ -175,8 +175,8 @@ function BookingSummaryRightPanel({
                         </Box>
                         {item.addOns?.length
                           ? item.addOns.map((eachAddOn) => {
-                              const isShowAddOnPricing = eachAddOn.isPackageAddon
-                                ? appointmentsCount > eachAddOn.quantity
+                              const isShowAddOnPricing = eachAddOn?.isPackageAddon
+                                ? appointmentsCount > eachAddOn?.quantity
                                 : true;
 
                               return (
@@ -188,12 +188,12 @@ function BookingSummaryRightPanel({
                                     <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                                       <Typography sx={AppointmentStyles().addonTitle}>
                                         {locales[language].ADD_ON} {eachAddOn.name}
-                                        {eachAddOn.isPackageAddon && (
+                                        {eachAddOn?.isPackageAddon && (
                                           <>
                                             {" "}
                                             <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
                                             <span style={{ marginLeft: "8px", fontSize: "12px" }}>
-                                              {`(${selectedItemCount}/${item.quantity})`}{" "}
+                                              {`(${selectedItemCount}/${item?.quantity})`}{" "}
                                             </span>
                                           </>
                                         )}
@@ -213,7 +213,7 @@ function BookingSummaryRightPanel({
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
                                         {currencyCode}
-                                        {isShowAddOnPricing ? getPriceFormat(eachAddOn.rate) : "0"}
+                                        {isShowAddOnPricing ? getPriceFormat(eachAddOn?.rate) : "0"}
                                       </Typography>
                                     </Grid>
                                   </Grid>

@@ -37,7 +37,7 @@ function SelectAddons({
   const [isLoading, setIsLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
+  const servicePackagesData = useSelector((state) => state?.servicePackage?.data?.data);
   const dispatch = useDispatch();
 
   const isSkipFirstRun = useRef(true);
