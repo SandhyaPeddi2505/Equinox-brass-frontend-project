@@ -16,6 +16,9 @@ import { updateTechnicianDetailsData } from "@redux/slices/technicianSlice";
 
 const details = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const navigations = useSelector((state) => state.navigationMenus);
+
+  const createdBy = navigations?.data?.userId;
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const { getData } = props;
@@ -32,6 +35,7 @@ const details = (props) => {
     license: technicianDetails?.license || "",
     manager: technicianDetails?.manager || ""
   };
+
 
   const {
     handleSubmit,
@@ -75,7 +79,7 @@ const details = (props) => {
       createdOn: technicianDetails?.createdOn,
       modifiedOn: technicianDetails?.modifiedOn,
       createdBy: technicianDetails?.createdBy,
-      modifiedBy: getCachedUser().username,
+      modifiedBy: createdBy,
       locationId: technicianDetails?.locationId,
       locationList: technicianDetails?.locations?.map((item) => item.id),
       addressList: technicianDetails?.addressList

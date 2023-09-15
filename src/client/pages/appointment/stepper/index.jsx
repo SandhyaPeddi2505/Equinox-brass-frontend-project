@@ -164,6 +164,7 @@ function Stepper({
                 )}
               </Box>
             </Box>
+            {/* for the future scope kept this code commented */}
             {/* <Grid item lg={12} md={12}>
               <Box sx={stepperStyle().stepperButtonsRight}>
                 {showBackButton && !hideBackButton && (

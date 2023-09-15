@@ -29,7 +29,6 @@ import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
 import _ from "lodash";
-import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import { masterList } from "@redux/slices/master.slice";
 import { showSnackBar } from "@redux/slices/global";
@@ -39,7 +38,8 @@ import { styleData } from "../locationsStyles";
 const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const createdBy = getCachedUser().username;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
 
   const dispatch = useDispatch();
   useEffect(() => {

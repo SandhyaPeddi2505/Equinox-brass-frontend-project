@@ -1,5 +1,5 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
-import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS, GRATUITY_TYPE } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import {
   createAppointment,
@@ -80,6 +80,7 @@ const BookingSummaryDialog = ({
       memberId: customerDetails?.externalId, // ---> Member Id / external Id
       paySourceId: _first(clientCardsListData?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId
     };
+    setIsLoading(true);
     dispatch(zeroDollarTransaction(payload))
       .unwrap()
       .then((resp) => {
@@ -96,6 +97,7 @@ const BookingSummaryDialog = ({
           );
           handleIsCardAdded(true);
         } else {
+          setIsLoading(false);
           dispatch(
             showSnackBar({
               open: true,
@@ -108,6 +110,7 @@ const BookingSummaryDialog = ({
         }
       })
       .catch((err) => {
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -169,20 +172,25 @@ const BookingSummaryDialog = ({
         const service = serviceSelection.find((e) => e.id === item.serviceId);
         if (service) {
           const totalAppointmentsForEachService = Number(getNumberOfAppointments(item.recurring));
-          const paymentApplicableAppointmentsCount =
-            (service.isPackage &&
-              (totalAppointmentsForEachService > service.quantity
-                ? totalAppointmentsForEachService - service.quantity
-                : 0)) ||
-            totalAppointmentsForEachService;
+          const paymentApplicableAppointmentsCount = service.isPackage
+            ? (totalAppointmentsForEachService > service?.quantity &&
+                totalAppointmentsForEachService - service?.quantity) ||
+              0
+            : totalAppointmentsForEachService;
+
           const addOns = services.length ? services.find((e) => e.id === item.serviceId)?.addOns : [];
           let addOnRecurringTotalAmount = 0;
           let addOnRecurringTotalTax = 0;
           addOns.forEach((eachAddon) => {
-            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentApplicableAppointmentsCount;
+            const paymentAppointmentsCountForAddons = eachAddon.isPackageAddon
+              ? (totalAppointmentsForEachService > eachAddon?.quantity &&
+                  totalAppointmentsForEachService - eachAddon?.quantity) ||
+                0
+              : totalAppointmentsForEachService;
+            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentAppointmentsCountForAddons;
             addOnRecurringTotalTax +=
               ((Number(eachAddon.rate || 0) * Number(eachAddon.tax?.tax || 0)) / 100) *
-              paymentApplicableAppointmentsCount;
+              paymentAppointmentsCountForAddons;
           });
           serviceAppointments.push({
             serviceId: item.serviceId,
@@ -208,6 +216,16 @@ const BookingSummaryDialog = ({
 
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
+  };
+  const getGratuityType = (type) => {
+    switch (type) {
+      case GRATUITY.CASH:
+        return GRATUITY_TYPE.CASH;
+      case GRATUITY.PERCENT:
+        return GRATUITY_TYPE.PERCENT;
+      case GRATUITY.DOLLAR:
+        return GRATUITY_TYPE.DOLLAR;
+    }
   };
   const successDataServices = [];
   const appointmentPayloadV2 = {
@@ -238,10 +256,11 @@ const BookingSummaryDialog = ({
                 notes: "",
                 payment: {
                   paySourceId: clientDetailsData?.cardOnFile?.length
-                    ? clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))?.paySourceId
+                    ? clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))
+                        ?.paySourceId
                     : null,
                   gratuity: {
-                    type: gratuityType?.toLowerCase(),
+                    typeId: getGratuityType(gratuityType?.toLowerCase()),
                     value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
                   }
                 }
@@ -407,7 +426,7 @@ const BookingSummaryDialog = ({
                   {locales[language].BACK}
                 </Button>
                 {serviceSelection?.length > 0 && (
-                  <Button sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
+                  <Button disabled={!isCardAdded} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                     {" "}
                     {isUpdateAppointment ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                   </Button>

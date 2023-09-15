@@ -69,7 +69,8 @@ const DialogStyles = () => {
   };
   const appointmentCancelBtn = {
     bgcolor: "#DF4970",
-    color: (theme) => theme.palette.button.contrastText,
+    color: "#fff !important",
+
     padding: "8px 26px",
     fontSize: "14px",
     fontWeight: "500",
@@ -81,6 +82,20 @@ const DialogStyles = () => {
     marginLeft: "auto",
     marginRight: "auto"
   };
+  const disableappointmentCancelBtn = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: "#ffff",
+    backgroundColor: "#d0d1d6",
+    border: 1,
+    textTransform: "capitalize",
+    padding: "8px 26px",
+    fontSize: "14px",
+    fontWeight: "500",
+    display: "flex",
+    marginLeft: "auto",
+    marginRight: "auto"
+  };
+
   const appointmentCancelBtnBorder = {
     bgcolor: "transparent",
     color: "#E25B7E",
@@ -167,6 +182,7 @@ const DialogStyles = () => {
     },
     textTransform: "capitalize"
   };
+  const penaltyCancelText = { marginTop: "-16px", marginLeft: "-9px", marginBottom: "2px" };
   const cancelActionBtn = { display: "flex", justifyContent: "center" };
   const cancelImgDir = { marginLeft: "8px" };
   const notesListTitle = {
@@ -203,6 +219,8 @@ const DialogStyles = () => {
     appointmentDoneTypography,
     checkBoxStyle,
     radioLabel,
+    penaltyCancelText,
+    disableappointmentCancelBtn,
     commentTextBox,
     appointmentAlertWrapper,
     appointmentSuccessData,

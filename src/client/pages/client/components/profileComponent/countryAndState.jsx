@@ -135,13 +135,7 @@ function countryAndState(props) {
           control={control}
           defaultValue=""
           render={({ field }) => (
-            <TextField
-              {...field}
-              label={locales[language].CITY}
-              variant="outlined"
-              fullWidth
-              sx={ClientStyles().dropdownBackground}
-            />
+            <TextField {...field} label={locales[language].CITY} variant="outlined" fullWidth sx={{ mt: 2 }} />
           )}
         />
       </Grid>
