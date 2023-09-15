@@ -42,9 +42,6 @@ function ServicesList({
 
   const handleChange = (prop) => (event) => {
     setSearchService(event?.target?.value);
-    // const filteredServiceList = servicesListData?.filter(({ serviceName }) => {
-    //   return serviceName?.toLowerCase()?.includes(event?.target?.value?.toLowerCase());
-    // });
     const filterServices = (data, searchText) => {
       if (searchText === "") {
         return data;
