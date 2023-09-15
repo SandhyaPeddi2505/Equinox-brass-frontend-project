@@ -42,10 +42,25 @@ function ServicesList({
 
   const handleChange = (prop) => (event) => {
     setSearchService(event?.target?.value);
-    const filteredServiceList = servicesListData?.filter(({ serviceName }) => {
-      return serviceName?.toLowerCase()?.includes(event?.target?.value?.toLowerCase());
-    });
-    setServiceAutoCompleteList(filteredServiceList || servicesListData);
+    const filterServices = (data, searchText) => {
+      if (searchText === "") {
+        return data;
+      }
+      const filtered = data.filter((service) => {
+        if (service && service.serviceName) {
+          return service.serviceName.toLowerCase().includes(searchText.toLowerCase());
+        }
+        return false;
+      });
+      data.forEach((service) => {
+        if (service && service?.services && service?.services?.length > 0) {
+          const childFiltered = filterServices(service.services, searchText);
+          filtered.push(...childFiltered);
+        }
+      });
+      return filtered;
+    };
+    setServiceAutoCompleteList(filterServices(servicesListData, event?.target?.value) || servicesListData);
   };
 
   useEffect(() => {
@@ -59,16 +74,16 @@ function ServicesList({
   }, []);
   const isChildSelected = (service) => {
     const isChildSel =
-      service?.services.length > 0 &&
-      service?.services.filter((s) => {
+      service?.services?.length > 0 &&
+      service?.services?.filter((s) => {
         if (s.serviceId === selectedService?.serviceId) return s;
       });
     const isGrandChildSel =
-      isChildSel.length > 0 &&
+      isChildSel?.length > 0 &&
       isChildSel[0]?.services?.some((s) => {
         if (s.serviceId === selectedService?.serviceId) return s;
       });
-    return isChildSel.length > 0 || isGrandChildSel;
+    return isChildSel?.length > 0 || isGrandChildSel;
   };
   return (
     <Box sx={ServiceStyles().parentBoxList}>
