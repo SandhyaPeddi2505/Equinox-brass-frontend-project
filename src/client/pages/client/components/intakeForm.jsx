@@ -3,6 +3,7 @@ import { Button } from "@mui/material";
 import cookies from "browser-cookies";
 import { useSelector } from "react-redux";
 import { fetchAccessToken } from "@config/msal-auth";
+import { COUNTRY_CODES } from "@config/app-config";
 const intakeForm = () => {
   const eraseCookies = () => {
     // cookies.erase("memberId", { domain: ".equinox.com" });
@@ -19,25 +20,23 @@ const intakeForm = () => {
   });
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const navigations = useSelector((state) => state.navigationMenus);
-  console.log(navigations.data);
   const trainerDetails = { trainerId: navigations?.data?.id };
   const mosoIdEncrypted = btoa(detailsData.externalId);
+  const countryCode = COUNTRY_CODES[detailsData.countryCode.toUpperCase()];
   const memberData = {
     memberEmail: detailsData?.email,
     memberName: `${detailsData?.firstName} ${detailsData?.lastName}`,
     memberId: detailsData.externalId,
-    memberCountryCode: 1,
+    memberCountryCode: countryCode,
     userId: 290753
   };
-  console.log(mosoIdEncrypted);
-  console.log(detailsData);
   const openAssessmentApp = async () => {
     const token = await fetchAccessToken();
     const memberId = { userId: 290753 };
     const assessmentAppLink = "http://localhost:8082/overview";
     cookies.set("memberId", JSON.stringify(memberId));
     cookies.set("TrainerDetails", JSON.stringify(trainerDetails));
-    cookies.set("Application", "PT");
+    cookies.set("Application", "SPA");
     cookies.set("trainerapp-token", `${token}`);
     cookies.set("mosoId", mosoIdEncrypted);
     cookies.set(mosoIdEncrypted, JSON.stringify(memberData));

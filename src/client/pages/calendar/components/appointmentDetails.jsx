@@ -106,9 +106,7 @@ const AppointmentDetails = () => {
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
           setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
-          setIsPastAppointment(
-            isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start)
-          );
+          setIsPastAppointment(isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
         }
         setLoading(false);
       })
@@ -287,6 +285,7 @@ const AppointmentDetails = () => {
                     <Tab label={locales[language].SERVICE_DETAILS} value="1" />
                     <Tab label={locales[language].PROFILE_DETAILS} value="2" />
                     <Tab label={locales[language].NOTES} value="3" />
+                    <Tab label={locales[language].INTAKE_FORM} value="4" />
                   </Tabs>
                 </Box>
                 <TabPanel value="1">
@@ -307,6 +306,9 @@ const AppointmentDetails = () => {
                 </TabPanel>
                 <TabPanel value="3">
                   <Notes notes={customerData?.appointmentNotes} />
+                </TabPanel>
+                <TabPanel value="4">
+                  <div>intakeForm</div>
                 </TabPanel>
               </TabContext>
             </Box>

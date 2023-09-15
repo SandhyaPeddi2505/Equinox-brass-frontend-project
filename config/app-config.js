@@ -622,5 +622,10 @@ module.exports = {
   CALENDER_VIEWS: {
     DAY: "day",
     WEEK: "week"
-  }
+  },
+  COUNTRY_CODES: {
+    US: 1,
+    UK: 5,
+    CA: 6
+  },
 };
