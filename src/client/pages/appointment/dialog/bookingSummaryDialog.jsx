@@ -172,20 +172,25 @@ const BookingSummaryDialog = ({
         const service = serviceSelection.find((e) => e.id === item.serviceId);
         if (service) {
           const totalAppointmentsForEachService = Number(getNumberOfAppointments(item.recurring));
-          const paymentApplicableAppointmentsCount =
-            (service.isPackage &&
-              (totalAppointmentsForEachService > service.quantity
-                ? totalAppointmentsForEachService - service.quantity
-                : 0)) ||
-            totalAppointmentsForEachService;
+          const paymentApplicableAppointmentsCount = service.isPackage
+            ? (totalAppointmentsForEachService > service?.quantity &&
+                totalAppointmentsForEachService - service?.quantity) ||
+              0
+            : totalAppointmentsForEachService;
+
           const addOns = services.length ? services.find((e) => e.id === item.serviceId)?.addOns : [];
           let addOnRecurringTotalAmount = 0;
           let addOnRecurringTotalTax = 0;
           addOns.forEach((eachAddon) => {
-            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentApplicableAppointmentsCount;
+            const paymentAppointmentsCountForAddons = eachAddon.isPackageAddon
+              ? (totalAppointmentsForEachService > eachAddon?.quantity &&
+                  totalAppointmentsForEachService - eachAddon?.quantity) ||
+                0
+              : totalAppointmentsForEachService;
+            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentAppointmentsCountForAddons;
             addOnRecurringTotalTax +=
               ((Number(eachAddon.rate || 0) * Number(eachAddon.tax?.tax || 0)) / 100) *
-              paymentApplicableAppointmentsCount;
+              paymentAppointmentsCountForAddons;
           });
           serviceAppointments.push({
             serviceId: item.serviceId,
