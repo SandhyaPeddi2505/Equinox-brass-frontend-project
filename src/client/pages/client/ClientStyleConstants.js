@@ -716,7 +716,7 @@ const ClientStyles = () => {
     }
   };
   const clientUpdateDialogContent = { textAlign: "center", marginTop: "13px" };
-  const clientUpdateDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px" } };
+  const clientUpdateDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "390px", textAlign: "center" } };
   const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
   const servicePackagePaymentInfo = {
     height: "100%",
