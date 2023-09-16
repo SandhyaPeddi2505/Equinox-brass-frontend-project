@@ -113,6 +113,10 @@ module.exports = {
     { id: 1, name: "SOAP Notes" },
     { id: 2, name: "General Notes" }
   ],
+  NOTE_TYPES: {
+    GENERAL: "General Notes",
+    SOAP: "SOAP Notes"
+  },
   TaxGroup: [
     {
       id: 1,
