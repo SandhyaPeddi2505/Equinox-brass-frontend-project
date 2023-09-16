@@ -45,21 +45,13 @@ export default function Notes({ notes, clientNotes }) {
         </>
       )}
 
-      {/* {generalNotes.length > 0 && (
+      {hasViewnotes && generalNotes.length > 0 && (
         <>
           <Typography sx={CalendarStyles().notesTitle}>General Notes</Typography>
           {generalNotes.map((generalNote, index) => (
             <>
               <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
-                {generalNote?.date && moment(generalNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)}
-              </Typography>
-              <Typography
-                key={index}
-                sx={{
-                  ...CalendarStyles().profileData,
-                  ...CalendarStyles().smallFont
-                }}
-              >
+                {generalNote?.date && moment(generalNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)} |{" "}
                 {generalNote.noteTile}
               </Typography>
               <Typography
@@ -72,27 +64,18 @@ export default function Notes({ notes, clientNotes }) {
                 }}
                 dangerouslySetInnerHTML={{ __html: decryptData(generalNote.notes) }}
               ></Typography>
-              <hr></hr>
             </>
           ))}
           <br />
         </>
-      )} */}
-      {/* {soapNotes.length > 0 && (
+      )}
+      {hasViewnotes && hasViewSOAPnotes && soapNotes.length > 0 && (
         <>
           <Typography sx={CalendarStyles().notesTitle}>SOAP Notes</Typography>
           {soapNotes.map((soapNote, index) => (
             <>
               <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
-                {soapNote?.date && moment(soapNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)}
-              </Typography>
-              <Typography
-                key={index}
-                sx={{
-                  ...CalendarStyles().profileData,
-                  ...CalendarStyles().smallFont
-                }}
-              >
+                {soapNote?.date && moment(soapNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)} |{" "}
                 {soapNote.noteTile}
               </Typography>
               <Typography
@@ -105,57 +88,6 @@ export default function Notes({ notes, clientNotes }) {
                 }}
                 dangerouslySetInnerHTML={{ __html: decryptData(soapNote.notes) }}
               ></Typography>
-            </>
-          ))}
-          <br />
-        </>
-      )} */}
-
-      {hasViewnotes && generalNotes.length > 0 && (
-        <>
-          <Typography sx={CalendarStyles().notesTitle}>{locales[language].GENERAL_NOTE}</Typography>
-          {generalNotes.map((generalNote, index) => (
-            <>
-              <Accordion>
-                <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">
-                  <Grid container>
-                    <Grid item xs={6}>
-                      <Typography>{generalNote.noteTile}</Typography>
-                    </Grid>
-                    <Grid item xs={6} sx={{ textAlign: "right" }}>
-                      {generalNote?.date && moment(generalNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)}
-                    </Grid>
-                  </Grid>
-                </AccordionSummary>
-                <AccordionDetails>
-                  <Typography dangerouslySetInnerHTML={{ __html: decryptData(generalNote.notes) }}></Typography>
-                </AccordionDetails>
-              </Accordion>
-            </>
-          ))}
-          <br />
-        </>
-      )}
-      {hasViewnotes && hasViewSOAPnotes && soapNotes.length > 0 && (
-        <>
-          <Typography sx={CalendarStyles().notesTitle}>{locales[language].SOAP_NOTE}</Typography>
-          {soapNotes.map((soapNote, index) => (
-            <>
-              <Accordion>
-                <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">
-                  <Grid container>
-                    <Grid item xs={6}>
-                      <Typography>{soapNote.noteTile}</Typography>
-                    </Grid>
-                    <Grid item xs={6} sx={{ textAlign: "right" }}>
-                      {soapNote?.date && moment(soapNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)}
-                    </Grid>
-                  </Grid>
-                </AccordionSummary>
-                <AccordionDetails>
-                  <Typography dangerouslySetInnerHTML={{ __html: decryptData(soapNote.notes) }}></Typography>
-                </AccordionDetails>
-              </Accordion>
             </>
           ))}
           <br />
