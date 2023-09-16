@@ -559,7 +559,7 @@ export default function AppointmentPopover({
                   {locales[language].NOTES}
                 </Typography>
                 <Typography component="div" sx={CalendarStyles().serviceTextNotes}>
-                  {selectedEvent?.appointmentNotes?.notes && decryptData(selectedEvent?.appointmentNotes?.notes)}
+                  {selectedEvent?.appointmentNotes && decryptData(selectedEvent?.appointmentNotes)}
                 </Typography>
               </>
             )}
