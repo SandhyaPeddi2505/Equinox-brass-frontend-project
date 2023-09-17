@@ -1,11 +1,12 @@
-import React from "react";
-import { Box, Typography, Grid, Accordion, AccordionSummary, AccordionDetails } from "@mui/material";
+import { Accordion, AccordionDetails, AccordionSummary, Box, Grid, Typography } from "@mui/material";
+import { DATE_CONFIG, NOTE_TYPES, Permission, constants } from "@config/app-config";
+import { decryptBase64ToJSONArray, decryptData } from "@utils/common";
+
 import CalendarStyles from "../../calendarStyleConstants";
-import moment from "moment";
-import { DATE_CONFIG, NOTE_TYPES, constants, Permission } from "@config/app-config";
-import { decryptData, decryptBase64ToJSONArray } from "@utils/common";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import React from "react";
 import { locales } from "@translations";
+import moment from "moment";
 import { useSelector } from "react-redux";
 
 export default function Notes({ notes, clientNotes }) {
@@ -69,7 +70,7 @@ export default function Notes({ notes, clientNotes }) {
           <br />
         </>
       )}
-      {hasViewnotes && hasViewSOAPnotes && soapNotes.length > 0 && (
+      {hasViewSOAPnotes && soapNotes.length > 0 && (
         <>
           <Typography sx={CalendarStyles().notesTitle}>SOAP Notes</Typography>
           {soapNotes.map((soapNote, index) => (
