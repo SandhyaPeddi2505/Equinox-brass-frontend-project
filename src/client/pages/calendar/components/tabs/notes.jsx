@@ -46,7 +46,7 @@ export default function Notes({ notes, clientNotes }) {
         </>
       )}
 
-      {hasViewnotes && generalNotes.length > 0 && (
+      {generalNotes.length > 0 && (
         <>
           <Typography sx={CalendarStyles().notesTitle}>General Notes</Typography>
           {generalNotes.map((generalNote, index) => (
