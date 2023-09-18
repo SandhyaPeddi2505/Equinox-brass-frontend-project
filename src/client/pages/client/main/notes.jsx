@@ -133,9 +133,16 @@ const Notes = (props) => {
     }
   }, [clientId]);
 
+  function removeHtmlTagsAndCountCharacters(input) {
+    const plainText = input.replace(/<[^>]*>/g, "");
+    const normalizedText = plainText.replace(/&nbsp;/g, " ");
+    const characterCount = normalizedText.length;
+    return characterCount;
+  }
+
   const onEditorChange = (e) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
-    const contentLength = cleanedContent.length;
+    const contentLength = removeHtmlTagsAndCountCharacters(e);
     setCharacterCount(contentLength);
     if (contentLength > maxCharacters) {
       setDisplayCountError(true);
@@ -147,7 +154,7 @@ const Notes = (props) => {
   const onEditorDiscriptionChange = (e) => {
     setAddDescreption(e);
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
-    const contentLength = cleanedContent.length;
+    const contentLength = removeHtmlTagsAndCountCharacters(e);
 
     if (contentLength > maxCharacters) {
       setDisplayCountError(true);

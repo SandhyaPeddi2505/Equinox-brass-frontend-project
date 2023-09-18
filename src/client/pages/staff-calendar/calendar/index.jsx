@@ -1090,7 +1090,9 @@ const CalenderView = ({
               onClick={() => handleCancelAppointment(currentUserId, cancelledEvents)}
             >
               <Typography component="div" sx={(CalendarStyles().resourceTitle, CalendarStyles().cancelCount)}>
-                {cancelledEvents?.filter((item) => item.employeeId === currentUserId)?.length + " Cancelled "}
+                {`${cancelledEvents?.filter((item) => item.employeeId === currentUserId)?.length} ${
+                  locales[language].CANCELLED
+                }`}
               </Typography>
             </Box>
           )}
