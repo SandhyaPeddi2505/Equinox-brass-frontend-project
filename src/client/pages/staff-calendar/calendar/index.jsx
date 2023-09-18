@@ -121,8 +121,10 @@ const CalenderView = ({
   }, []);
 
   useEffect(() => {
-    fetchDayEvents();
-  }, [showMyCalendar]);
+    if (!showMyCalendar || staffCalendarView !== CALENDER_VIEWS.WEEK) {
+      fetchDayEvents();
+    }
+  }, [staffCalendarView, showMyCalendar]);
 
   const isAppointmentUpdated = (date) => {
     setIsRescheduled(date);
@@ -174,7 +176,7 @@ const CalenderView = ({
                 resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap);
               }
             });
-            if (selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
+            if ((selectedLocation?.locationId === resource?.locationId || showMyCalendar)) {
               if (
                 resource.eventInstanceId !== 0 &&
                 (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
@@ -412,7 +414,7 @@ const CalenderView = ({
     []
   );
 
-  const handleCancelAppointment = (employeeId) => {
+  const handleCancelAppointment = (employeeId, resource) => {
     const filteredCancelEvent = cancelledEvents?.filter((item) => item.employeeId === employeeId);
     if (filteredCancelEvent.length === 1) {
       navigate("/appointment-details", { state: { selectedEvent: filteredCancelEvent[0], showMyCalendar } });
@@ -461,7 +463,10 @@ const CalenderView = ({
           </Box>
         </Box>
         {cancelledEvents?.filter((item) => item.employeeId === resource.employeeId)?.length > 0 && (
-          <Box sx={CalendarStyles().cancelBarBox} onClick={() => handleCancelAppointment(resource.employeeId)}>
+          <Box
+            sx={CalendarStyles().cancelBarBox}
+            onClick={() => handleCancelAppointment(resource.employeeId, resource)}
+          >
             <Typography component="div" sx={(CalendarStyles().resourceTitle, CalendarStyles().cancelCountText)}>
               {cancelledEvents?.filter((item) => item.employeeId === resource.employeeId)?.length}{" "}
               {locales[language].CANCELLED}

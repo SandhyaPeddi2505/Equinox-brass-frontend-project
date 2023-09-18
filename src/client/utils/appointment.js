@@ -1,6 +1,6 @@
+import { ANY_PRACTITIONER_IDS, DATE_CONFIG, GRATUITY, GRATUITY_TYPE, OTHER_MEETINGS } from "@config/app-config";
 import { find as _find, isEmpty } from "lodash";
 
-import { ANY_PRACTITIONER_IDS, GRATUITY_TYPE, OTHER_MEETINGS, DATE_CONFIG, GRATUITY } from "@config/app-config";
 import Icons from "@assets/images/icons";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { locales } from "@translations";
@@ -416,8 +416,8 @@ export const getAllParentServiceNames = (services, parentServiceIdList, list = [
   if (services?.length) {
     services.forEach((item) => {
       if (parentServiceIdList.includes(item.id) || parentServiceIdList.includes(item.serviceId)) {
-        if (item.name) {
-          list.push(item.name);
+        if (item.displayName || item.name) {
+          list.push(item.displayName || item.name);
         } else if (item.serviceName) {
           list.push(item.serviceName);
         }
