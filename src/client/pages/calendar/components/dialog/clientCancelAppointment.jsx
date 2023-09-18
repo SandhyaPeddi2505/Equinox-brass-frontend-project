@@ -69,11 +69,13 @@ export default function ClientCancelAppointment(props) {
                       {item?.firstName + " " + item?.lastName}
                     </Typography>
                     <Typography sx={DialogStyles().cancelClientType}>{item?.clientType}</Typography>
-                    <Typography sx={DialogStyles().cancelServiceName}>
-                      {item && _get(item, "services[0].parentServiceName") !== null
-                        ? _get(item, "services[0].parentServiceName")
-                        : "" + " " + _get(item, "services[0].name")}
-                    </Typography>
+                    {item && item?.services && item?.services?.length && (
+                      <>
+                        <Typography sx={DialogStyles().cancelServiceName}>
+                          {item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.parentServiceName}
+                        </Typography>
+                      </>
+                    )}
                     <Box sx={DialogStyles().cancelTime}>
                       <Typography sx={DialogStyles().cancelTimeContent}>
                         {item?.start && moment(item?.start).format(TIME_FORMAT.TIME)}
