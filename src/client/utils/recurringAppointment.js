@@ -149,7 +149,7 @@ export const getNumberOfAppointments = (recurringData) => {
   const frequency = recurringData.recurring_frequency;
   if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
     const selectedWeekdays = recurringData?.recurring_type_selections?.week;
-    const occurrences = getWeekdayOccurrences(momentStartDate, momentEndDate, selectedWeekdays, recurringData);
+    const occurrences = getWeekdayOccurrences(momentStartDate, momentEndDate, selectedWeekdays, Number(frequency));
 
     totalAppointments = occurrences?.length;
   } else if (recurringData.recurring_type === RECURRING_TYPES.DAY) {
