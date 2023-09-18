@@ -491,12 +491,12 @@ module.exports = {
   GENDERS: [
     { id: "Male", name: "Male" },
     { id: "Female", name: "Female" },
-    { id: "Non-Binary", name: "Non Binary" }
+    { id: "Non-Binary", name: "Non-Binary" }
   ],
   PRACTITIONER_GENDER: [
     { id: "Male", name: "Male" },
     { id: "Female", name: "Female" },
-    { id: "Non-Binary", name: "Non Binary" }
+    { id: "Non-Binary", name: "Non-Binary" }
   ],
   RECURRING_TYPES: {
     MONTH: "Month",
@@ -637,7 +637,7 @@ module.exports = {
     GENDER: "GENDER",
     male: "Male",
     female: "Female",
-    non_binary: "Non Binary"
+    non_binary: "Non-Binary"
   },
   CALENDER_VIEWS: {
     DAY: "day",

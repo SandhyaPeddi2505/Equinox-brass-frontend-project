@@ -1,11 +1,12 @@
-import React from "react";
-import { Grid, Box, Typography, Checkbox, FormControlLabel, FormGroup, IconButton } from "@mui/material";
-import FilterStyles from "../filterStyleConstant";
-import { useSelector } from "react-redux";
-import { locales } from "@translations";
-import { GENDERS } from "@config/app-config";
-import { Close } from "@mui/icons-material";
+import { Box, Checkbox, FormControlLabel, FormGroup, Grid, IconButton, Typography } from "@mui/material";
+
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import { Close } from "@mui/icons-material";
+import FilterStyles from "../filterStyleConstant";
+import { GENDERS } from "@config/app-config";
+import React from "react";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
 
 const GenderTab = (props) => {
   const { genderPref, setGenderPref, handleClose } = props;
@@ -60,7 +61,7 @@ const GenderTab = (props) => {
                         onChange={(event) => handleCheckboxChange(event, id)}
                       />
                     }
-                    label={name}
+                    label={name?.replaceAll("-", " ")}
                   />
                 ))}
               </FormGroup>
