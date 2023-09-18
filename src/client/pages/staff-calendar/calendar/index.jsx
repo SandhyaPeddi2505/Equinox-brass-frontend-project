@@ -174,7 +174,7 @@ const CalenderView = ({
                 resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap);
               }
             });
-            if ((selectedLocation?.locationId === resource?.locationId || showMyCalendar) && !staffCalendarView) {
+            if ((selectedLocation?.locationId === resource?.locationId || showMyCalendar)) {
               if (
                 resource.eventInstanceId !== 0 &&
                 (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
