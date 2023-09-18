@@ -1221,7 +1221,20 @@ const CalendarStyles = () => {
     color: "#fc7693"
   };
   const cancelCountText = { width: "100%", color: "#fc7693", fontWeight: "bold", cursor: "pointer" };
+
+  const notesTitle = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: (theme) => theme.palette.dark.main,
+    marginBottom: "10px"
+  };
+  const notesDescription = {
+    marginTop: "5px",
+    marginBottom: "10px"
+  };
   return {
+    notesDescription,
+    notesTitle,
     cancelBarBox,
     cancelCount,
     cancelCountText,

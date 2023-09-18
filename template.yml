@@ -42,12 +42,12 @@ Mappings:
       NodeEnv: staging
       DomainName: 'brass.staging.spa.equinox.com'
       Scheme: internal
-    prod:
+    production:
       MinCount: 1 # for now, do not scale-in production until further testing is completed
       DesiredCount: 1 # the desired count during peak times, will be set to this when service is updated and during peak
       MaxCount: 10 # times. this is set to scale up if necessary, but scale back down slowly
-      Cpu: 1024
-      Memory: 2048
+      Cpu: 2048
+      Memory: 4096
       NodeEnv: production
       DomainName: 'brass.spa.equinox.com'
       Scheme: internet-facing
@@ -163,7 +163,7 @@ Resources:
         AwsvpcConfiguration:
           AssignPublicIp: DISABLED
           SecurityGroups: [!Ref ServiceSecurityGroup]  # We should create a new daytune/sp/brass security group
-          Subnets: !Split [',', !ImportValue PrivateSubnetIds]
+          Subnets: !Split [',', !ImportValue VpcPrivateSubnetIds]
       LoadBalancers:
         - ContainerPort: !Ref PortParameter
           ContainerName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container' # Load Balancer must be created in core-infrastructure
@@ -212,6 +212,16 @@ Resources:
           ToPort: !Ref PortParameter
         - Description: Allow all TCP from office subnets
           CidrIp: !Select [1, !Split [',', !ImportValue CorporateOfficeCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from the alb
+          SourceSecurityGroupId: !Ref LoadBalancerSecurityGroup
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from the alb
+          SourceSecurityGroupId: !Ref LoadBalancerSecurityGroup
           IpProtocol: tcp
           FromPort: !Ref PortParameter
           ToPort: !Ref PortParameter
@@ -306,6 +316,9 @@ Resources:
       Priority: 20
   WebTargetGroup:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    DependsOn:
+      - LoadBalancer
+      - LoadBalancerListenerHTTPS
     Properties:
       VpcId: !ImportValue VpcVpcId
       Port: !Ref PortParameter

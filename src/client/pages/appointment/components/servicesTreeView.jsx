@@ -1,16 +1,18 @@
-import React from "react";
-import { TreeItem, TreeView } from "@mui/lab";
+import "../index.scss";
+
+import { Box, Checkbox } from "@mui/material";
 import { ChevronRight, ExpandMore } from "@mui/icons-material";
-import { Checkbox, Box } from "@mui/material";
-import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
-import { locales } from "@translations";
-import { useSelector } from "react-redux";
+import { TreeItem, TreeView } from "@mui/lab";
+
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CustomTooltip from "./tootlTip";
-import { getAllChild } from "@utils/appointment";
+import React from "react";
 import { SERVICE_TYPES } from "@config/app-config";
-import "../index.scss";
+import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+import { getAllChild } from "@utils/appointment";
 import { isServiceSelected } from "../../../utils/appointmentTabs";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
 
 function ServicesTreeView({
   expanded,
@@ -80,7 +82,7 @@ function ServicesTreeView({
                 });
               }}
             />
-            {nodes.name}{" "}
+            {nodes?.displayName || nodes?.name}{" "}
             {isServiceAvailableInServicePackages && isServiceAvailableInServicePackages(nodes.eventCode, true) && (
               <CustomTooltip
                 title={locales[language].PART_OF_PACKAGE}

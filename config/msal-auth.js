@@ -1,4 +1,4 @@
-import { PublicClientApplication, EventType } from "@azure/msal-browser";
+import { EventType, PublicClientApplication } from "@azure/msal-browser";
 
 export const graphConfig = {
   graphMeEndpoint: "https://graph.microsoft.com/v1.0/me"
@@ -37,7 +37,7 @@ export const loginRequest = {
 export async function callMsGraph(accessToken) {
   const headers = new Headers();
   const bearer = `Bearer ${accessToken}`;
-  headers.append("Authorization", bearer);
+  headers.append("authorizationtoken", bearer);
   const options = {
     method: "GET",
     headers

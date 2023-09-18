@@ -160,7 +160,7 @@ function BookingSummaryRightPanel({
                             <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                 {currencyCode}
-                                {isShowPricing ? getPriceFormat(item.basePrice) : 0}
+                                {isShowPricing ? getPriceFormat(item?.basePrice) : 0}
                               </Typography>
                             </Grid>
                           </Grid>
@@ -175,6 +175,10 @@ function BookingSummaryRightPanel({
                         </Box>
                         {item.addOns?.length
                           ? item.addOns.map((eachAddOn) => {
+                              const isShowAddOnPricing = eachAddOn?.isPackageAddon
+                                ? appointmentsCount > eachAddOn?.quantity
+                                : true;
+
                               return (
                                 <Box
                                   sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
@@ -184,13 +188,24 @@ function BookingSummaryRightPanel({
                                     <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                                       <Typography sx={AppointmentStyles().addonTitle}>
                                         {locales[language].ADD_ON} {eachAddOn.name}
+                                        {eachAddOn?.isPackageAddon && (
+                                          <>
+                                            {" "}
+                                            <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
+                                            <span style={{ marginLeft: "8px", fontSize: "12px" }}>
+                                              {`(${selectedItemCount}/${item?.quantity})`}{" "}
+                                            </span>
+                                          </>
+                                        )}
                                       </Typography>
                                     </Grid>
                                     <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                                       <Typography
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
-                                        {eachAddOn?.tax?.tax ? `${getPriceFormat(eachAddOn?.tax?.tax)} %` : "0 %"}
+                                        {isShowAddOnPricing && eachAddOn?.tax?.tax
+                                          ? `${getPriceFormat(eachAddOn?.tax?.tax)} %`
+                                          : "0 %"}
                                       </Typography>
                                     </Grid>
                                     <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
@@ -198,7 +213,7 @@ function BookingSummaryRightPanel({
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
                                         {currencyCode}
-                                        {getPriceFormat(eachAddOn.rate)}
+                                        {isShowAddOnPricing ? getPriceFormat(eachAddOn?.rate) : "0"}
                                       </Typography>
                                     </Grid>
                                   </Grid>
@@ -229,7 +244,9 @@ function BookingSummaryRightPanel({
                   ? `${locales[language].SERVICES} ${locales[language].ARE} `
                   : `${locales[language].SERVICE} ${locales[language].IS} `}{" "}
                 {locales[language].SERVICE_PACKAGE_NOTE_1}{" "}
-                {serviceSelection.filter(e=>!e.isPackage)?.length?` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`:''}
+                {serviceSelection.filter((e) => !e.isPackage)?.length
+                  ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`
+                  : ""}
                 {/* need clarification regrading regular service visibility */}
                 {/* {regularServices > 0
                   ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${regularServices} ${locales[language].SERVICE_PACKAGE_NOTE_3}`
