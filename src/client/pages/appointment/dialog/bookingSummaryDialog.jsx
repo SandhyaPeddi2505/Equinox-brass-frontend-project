@@ -219,11 +219,11 @@ const BookingSummaryDialog = ({
   };
   const getGratuityType = (type) => {
     switch (type) {
-      case GRATUITY.CASH:
+      case GRATUITY.CASH.toLowerCase():
         return GRATUITY_TYPE.CASH;
-      case GRATUITY.PERCENT:
+      case GRATUITY.PERCENT.toLowerCase():
         return GRATUITY_TYPE.PERCENT;
-      case GRATUITY.DOLLAR:
+      case GRATUITY.DOLLAR.toLowerCase():
         return GRATUITY_TYPE.DOLLAR;
     }
   };
@@ -252,7 +252,7 @@ const BookingSummaryDialog = ({
             employees: [service.selectedPractitioner?.id],
             clients: [
               {
-                clientId: customerDetails.clientId || 0,
+                clientId: customerDetails.clientId,
                 notes: "",
                 payment: {
                   paySourceId: clientDetailsData?.cardOnFile?.length

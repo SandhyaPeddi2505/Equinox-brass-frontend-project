@@ -521,3 +521,7 @@ export const isPastDate = (dateString) => {
   const currentDate = moment().tz(defaultLocation?.timezone).startOf("day");
   return targetDate.isBefore(currentDate);
 };
+
+export const getCountryIdByCountryCode = (countries, code) => {
+  return Number(Object.keys(countries).find((x) => countries[x]?.code?.toLowerCase() === code?.toLowerCase()));
+};
