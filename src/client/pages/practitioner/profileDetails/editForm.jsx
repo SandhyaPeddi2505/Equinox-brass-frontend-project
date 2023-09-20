@@ -403,6 +403,15 @@ const details = (props) => {
                   width="100%"
                   error={!!errors.manager}
                   helperText={errors.manager ? errors.manager.message : null}
+                  onKeyDown={(event) => {
+                    const key = event.key;
+                    if (key === "Backspace" || key === "Delete" || key === " ") {
+                      return;
+                    }
+                    if (!REGEX.ONLY_ALPHABET.test(key)) {
+                      event.preventDefault();
+                    }
+                  }}
                   inputProps={{
                     style: {
                       height: "12px"
