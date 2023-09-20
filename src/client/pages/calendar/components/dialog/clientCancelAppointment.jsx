@@ -19,12 +19,22 @@ import rightArrowBlue from "@assets/images/svg/right-arrow-blue.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import { get as _get } from "lodash";
+import { HeaderDateWeekView, HeaderDateDayView } from "../../../staff-calendar/calendar/components/customPickersDay";
 
 export default function ClientCancelAppointment(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigate = useNavigate();
-  const { open, closeDialog, cancelEventDialogData, selectedDate, practitionerDetails } = props;
+  const {
+    open,
+    closeDialog,
+    cancelEventDialogData,
+    selectedDate,
+    practitionerDetails,
+    endOfWeek,
+    weekStartDate,
+    calendarView
+  } = props;
 
   const handleClose = () => {
     closeDialog();
@@ -56,7 +66,15 @@ export default function ClientCancelAppointment(props) {
             </Box>
             <Box sx={DialogStyles().textAlignCenter}>
               <Typography sx={DialogStyles().cancelBoxTypography}>
-                {selectedDate && moment(selectedDate).format(DATE_CONFIG.DATE_MONTH_YEAR_FORMAT)}
+                {selectedDate && calendarView === "day"
+                  ? moment(selectedDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT) +
+                    " " +
+                    moment(selectedDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)
+                  : moment(weekStartDate).format("DD") +
+                    "-" +
+                    moment(endOfWeek).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT) +
+                    " " +
+                    moment(endOfWeek).format(DATE_CONFIG.DATE_YEAR_FORMAT)}
               </Typography>
             </Box>
           </DialogTitle>
