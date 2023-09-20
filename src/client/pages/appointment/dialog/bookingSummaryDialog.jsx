@@ -349,11 +349,10 @@ const BookingSummaryDialog = ({
     }
   };
 
-  return isLoading ? (
-    <Backdrop open={isLoading} />
-  ) : (
+  return (
     <Dialog disableEscapeKeyDown open={open} onClose={onClose} fullWidth maxWidth="xl">
       <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px" }}>
+        {isLoading && <Backdrop open={isLoading} />}
         <Box>
           <Grid container>
             <BookingSummaryLeftPanel

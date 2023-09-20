@@ -68,7 +68,7 @@ const Client = (props) => {
       pageHeader: "Client",
       title: locales[language].QUICK_BOOK,
       onClickMethod,
-      disabled: !detailsData,
+      disabled: isEmpty(detailsData),
       isVisible: true
     };
 
@@ -127,7 +127,7 @@ const Client = (props) => {
               successData={successData}
             />
           )}
-          {isOpenAppointmentDialog && !isEmpty(detailsData) && (
+          {isOpenAppointmentDialog && (
             <QuickBookAppointment
               clientDetails={detailsData}
               isOpen={isOpenAppointmentDialog}
