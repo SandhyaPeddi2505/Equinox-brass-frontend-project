@@ -137,11 +137,11 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                     })}
                   </Typography>
                   <Typography sx={DialogStyles().appointmentDataboxTypography}>
-                    {customerData?.serviceDetail?.addons &&
-                      customerData?.serviceDetail?.addons?.length &&
-                      locales[language].ADDONS.toUpperCase() +
+                    {customerData?.serviceDetail?.addons && customerData?.serviceDetail?.addons?.length > 0
+                      ? locales[language].ADDONS.toUpperCase() +
                         ":" +
-                        customerData?.serviceDetail?.addons?.map((item) => item.name)}
+                        customerData?.serviceDetail?.addons?.map((item) => item.name)
+                      : ""}
                   </Typography>
                 </Box>
                 <Divider></Divider>
