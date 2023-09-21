@@ -477,6 +477,7 @@
   "SEARCH_CUSTOMERS_CAPTION": "Please select customer by name, member Id, email",
   "SEARCH_MEMBER_ID_NAME": "Search member ID, Name",
   "DATE_CAPTION": "Please select date to filter scheduler",
+  "SELECT_JOINING_DATE": "Please Select Joining Date",
   "GENDER_CAPTION": "Please select gender to filter scheduler",
   "PROVIDER": "Provider",
   "MALE_PROVIDER": "Male Provider",
