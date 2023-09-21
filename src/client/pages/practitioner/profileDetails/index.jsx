@@ -421,7 +421,11 @@ const PractitionerEdit = () => {
               </Box>
             </Paper>
           ) : (
-            <ProfileDetails technicianDetails={technicianDetails} getData={getTechniciansData} />
+            <ProfileDetails
+              technicianDetails={technicianDetails}
+              getData={getTechniciansData}
+              timezone={selectedLocationTZ}
+            />
           )}
         </Grid>
       </Grid>

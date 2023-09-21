@@ -450,6 +450,7 @@
   "SEARCH_CUSTOMERS": "Rechercher des clients",
   "SEARCH_CUSTOMERS_CAPTION": "Veuillez sélectionner le client par nom, identifiant de membre, e-mail",
   "DATE_CAPTION": "Veuillez sélectionner la date pour filtrer le planificateur",
+  "SELECT_JOINING_DATE": "Veuillez sélectionner la date d'adhésion",
   "GENDER_CAPTION": "Veuillez sélectionner le sexe pour filtrer le planificateur",
   "PROVIDER": "Fournisseuse",
   "MALE_PROVIDER": "Prestataire masculin",
