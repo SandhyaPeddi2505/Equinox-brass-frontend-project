@@ -877,6 +877,9 @@ const CalenderView = ({
         cancelEventDialogData={cancelEventDialogData}
         selectedDate={defaultDate}
         practitionerDetails={practitionerSelected}
+        endOfWeek={endOfWeek}
+        weekStartDate={weekStartDate}
+        calendarView={calendarView}
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
@@ -895,8 +898,8 @@ const CalenderView = ({
           />
           <Box onClick={(e) => handleClick(e)}>
             {showMyCalendar && calendarView === CALENDER_VIEWS.WEEK
-              ? HeaderDateWeekView(weekStartDate, endOfWeek)
-              : HeaderDateDayView(defaultDate)}
+              ? HeaderDateWeekView(weekStartDate, endOfWeek, false)
+              : HeaderDateDayView(defaultDate, false)}
           </Box>
           <img
             src={rightArrowPurple}
