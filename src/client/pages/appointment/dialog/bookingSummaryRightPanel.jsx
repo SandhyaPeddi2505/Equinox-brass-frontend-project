@@ -178,6 +178,8 @@ function BookingSummaryRightPanel({
                               const isShowAddOnPricing = eachAddOn?.isPackageAddon
                                 ? appointmentsCount > eachAddOn?.quantity
                                 : true;
+                              const selectedAddonCount =
+                                appointmentsCount > eachAddOn.quantity ? eachAddOn.quantity : appointmentsCount;
 
                               return (
                                 <Box
@@ -193,7 +195,7 @@ function BookingSummaryRightPanel({
                                             {" "}
                                             <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
                                             <span style={{ marginLeft: "8px", fontSize: "12px" }}>
-                                              {`(${selectedItemCount}/${item?.quantity})`}{" "}
+                                              {`(${selectedAddonCount}/${eachAddOn?.quantity})`}{" "}
                                             </span>
                                           </>
                                         )}

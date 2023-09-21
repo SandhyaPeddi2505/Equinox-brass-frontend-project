@@ -1,13 +1,13 @@
 import { Box, Button, Grid, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, PRACTITIONER_GENDER, successMessage, LICENCE } from "@config/app-config";
-import React from "react";
+import { LICENCE, PRACTITIONER_GENDER, REGEX, errorMessage, successMessage } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import MenuItem from "@mui/material/MenuItem";
 import PersonalInfoIcon from "@assets/images/svg/personal-Info-Icon.svg";
 import ProfessionalInfoIcon from "@assets/images/svg/professional-Info-Icon.svg";
+import React from "react";
 import { getCachedUser } from "@config/msal-auth.js";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -257,7 +257,7 @@ const details = (props) => {
                   {PRACTITIONER_GENDER &&
                     PRACTITIONER_GENDER.map((option) => (
                       <MenuItem key={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
-                        {option.name}
+                        {option.name?.replaceAll("-", " ")}
                       </MenuItem>
                     ))}
                 </TextField>

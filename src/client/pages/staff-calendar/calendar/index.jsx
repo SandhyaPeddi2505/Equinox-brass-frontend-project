@@ -121,8 +121,10 @@ const CalenderView = ({
   }, []);
 
   useEffect(() => {
-    fetchDayEvents();
-  }, [showMyCalendar]);
+    if (!showMyCalendar || staffCalendarView !== CALENDER_VIEWS.WEEK) {
+      fetchDayEvents();
+    }
+  }, [staffCalendarView, showMyCalendar]);
 
   const isAppointmentUpdated = (date) => {
     setIsRescheduled(date);
