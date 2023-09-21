@@ -510,6 +510,7 @@
   "SERVICE_PACKAGE_NOTE_3": "sélectionné parmi les réguliers, le paiement sera donc effectué pour les réguliers uniquement.",
   "IS": "est",
   "ARE": "sont",
+  "AND": "et",
   "ADD_CUSTOM_AVAILABILITY": "Ajouter une disponibilité cliente pour remplacer la disponibilité standard",
   "NO_TIMESLOTS_ERRO_MSG": "Cette date et cette heure ne sont pas disponibles"
 }
