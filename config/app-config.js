@@ -18,7 +18,8 @@ module.exports = {
     CUSTOM_GRATUITY: /^\d*\.?\d{0,2}$/,
     ONETOTHIRTYONE: /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/,
     ONETONINTYNINE: /^(?:[1-9]|[1-9][0-9])$/,
-    ONETOSIX: /^[1-6]$/
+    ONETOSIX: /^[1-6]$/,
+    ONLY_ALPHABET: /^[A-Za-z]+$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -409,7 +410,7 @@ module.exports = {
   },
   CARD_TYPES: {
     VISA: "VISA",
-    MASTER: "MASTER",
+    MASTER: "MASTERCARD",
     DISCOVER: "DISCOVER",
     AMEX: "AmericanExpress"
   },

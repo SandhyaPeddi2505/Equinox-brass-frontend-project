@@ -877,6 +877,9 @@ const CalenderView = ({
         cancelEventDialogData={cancelEventDialogData}
         selectedDate={defaultDate}
         practitionerDetails={practitionerSelected}
+        endOfWeek={endOfWeek}
+        weekStartDate={weekStartDate}
+        calendarView={calendarView}
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
@@ -895,8 +898,8 @@ const CalenderView = ({
           />
           <Box onClick={(e) => handleClick(e)}>
             {showMyCalendar && calendarView === CALENDER_VIEWS.WEEK
-              ? HeaderDateWeekView(weekStartDate, endOfWeek)
-              : HeaderDateDayView(defaultDate)}
+              ? HeaderDateWeekView(weekStartDate, endOfWeek, false)
+              : HeaderDateDayView(defaultDate, false)}
           </Box>
           <img
             src={rightArrowPurple}
@@ -1092,7 +1095,9 @@ const CalenderView = ({
               onClick={() => handleCancelAppointment(currentUserId, cancelledEvents)}
             >
               <Typography component="div" sx={(CalendarStyles().resourceTitle, CalendarStyles().cancelCount)}>
-                {cancelledEvents?.filter((item) => item.employeeId === currentUserId)?.length + " Cancelled "}
+                {`${cancelledEvents?.filter((item) => item.employeeId === currentUserId)?.length} ${
+                  locales[language].CANCELLED
+                }`}
               </Typography>
             </Box>
           )}
