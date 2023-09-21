@@ -410,7 +410,7 @@ module.exports = {
   },
   CARD_TYPES: {
     VISA: "VISA",
-    MASTER: "MASTER",
+    MASTER: "MASTERCARD",
     DISCOVER: "DISCOVER",
     AMEX: "AmericanExpress"
   },
