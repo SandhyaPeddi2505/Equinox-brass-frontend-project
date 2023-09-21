@@ -94,6 +94,15 @@ function BookingSummaryRightPanel({
       setCustomGratuityValue(inputValue);
     }
   };
+  let addonCount;
+  const servicesText = locales[language].SERVICES;
+  const serviceText = locales[language].SERVICE;
+  const andText = locales[language].AND;
+  const areText = locales[language].ARE;
+  const isText = locales[language].IS;
+  const addOnsText = locales[language].ADDONS;
+  const addOnText = locales[language].ADDON;
+
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
@@ -180,7 +189,7 @@ function BookingSummaryRightPanel({
                                 : true;
                               const selectedAddonCount =
                                 appointmentsCount > eachAddOn.quantity ? eachAddOn.quantity : appointmentsCount;
-
+                              addonCount = selectedAddonCount || "";
                               return (
                                 <Box
                                   sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
@@ -243,9 +252,9 @@ function BookingSummaryRightPanel({
               <Typography sx={{ fontSize: "12px", paddingTop: "5px" }}>
                 {servicePackages}{" "}
                 {servicePackages > 1
-                  ? `${locales[language].SERVICES} ${locales[language].ARE} `
-                  : `${locales[language].SERVICE} ${locales[language].IS} `}{" "}
-                {locales[language].SERVICE_PACKAGE_NOTE_1}{" "}
+                  ? `${servicesText} ${addonCount ? andText + " " + addonCount + " " + addOnsText : " "} ${areText}`
+                  : `${serviceText} ${addonCount ? andText + " " + addonCount + " " + addOnText : " "} ${isText}`}{" "}
+                {locales[language].SERVICE_PACKAGE_NOTE_1}
                 {serviceSelection.filter((e) => !e.isPackage)?.length
                   ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`
                   : ""}
