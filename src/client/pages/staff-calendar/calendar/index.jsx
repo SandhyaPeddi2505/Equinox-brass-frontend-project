@@ -338,6 +338,7 @@ const CalenderView = ({
           setCancelledEvents(flatten(tempCancelledEvents));
         } else {
           setCancelledEvents([]);
+          setOnlyMyAppointments([]);
         }
         setIsLoading(false);
       })
