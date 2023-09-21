@@ -1,4 +1,4 @@
-import { Box, TextField } from "@mui/material";
+import { Box, TextField, Typography } from "@mui/material";
 import React, { lazy, useEffect, useState } from "react";
 import { columnsData, filterTechnicianList } from "./utility";
 import { useDispatch, useSelector } from "react-redux";
@@ -13,6 +13,7 @@ import { useNavigate } from "react-router-dom";
 import Backdrop from "@components/loader";
 import { emitter } from "@utils/emitter";
 import "./index.scss";
+import { styleData } from "./practitionerStyles";
 
 const Table = lazy(() => import("@pages/practitioner/table"));
 
@@ -79,7 +80,11 @@ const Practitioners = () => {
           }}
         />
       </Box>
-      <Table rows={techniciansList()} rowClickAction={viewDetails} columns={columnsData(locales, language)} />
+      {techniciansList().length === 0 ? (
+        <Typography sx={styleData.noDataText}>{locales[language].NO_DATA}</Typography>
+      ) : (
+        <Table rows={techniciansList()} rowClickAction={viewDetails} columns={columnsData(locales, language)} />
+      )}
     </>
   ) : (
     <Backdrop open={isLoading} />
