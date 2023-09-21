@@ -35,7 +35,7 @@ export const CreateNote = createAsyncThunk("notesSlice/CreateNote", (payload) =>
 });
 
 export const UpdateNote = createAsyncThunk("notesSlice/UpdateNote", (payload) => {
-  return apiCall({ url: NOTES.updateNote(payload), method: "PUT", data: payload }).then((response) => {
+  return apiCall({ url: NOTES.updateNote(payload), method: "POST", data: payload }).then((response) => {
     return response;
   });
 });

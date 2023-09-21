@@ -476,6 +476,10 @@ const AppointmentStyles = () => {
     textTransform: "capitalize",
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
+    },
+    "&:disabled": {
+      cursor: "not-allowed",
+      pointerEvents: "unset"
     }
   };
   const locationRadioInfo = {

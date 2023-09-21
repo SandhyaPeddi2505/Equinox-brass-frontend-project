@@ -18,12 +18,23 @@ import { useSelector } from "react-redux";
 import rightArrowBlue from "@assets/images/svg/right-arrow-blue.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
+import { get as _get } from "lodash";
+import { HeaderDateWeekView, HeaderDateDayView } from "../../../staff-calendar/calendar/components/customPickersDay";
 
 export default function ClientCancelAppointment(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigate = useNavigate();
-  const { open, closeDialog, cancelEventDialogData, selectedDate, practitionerDetails } = props;
+  const {
+    open,
+    closeDialog,
+    cancelEventDialogData,
+    selectedDate,
+    practitionerDetails,
+    endOfWeek,
+    weekStartDate,
+    calendarView
+  } = props;
 
   const handleClose = () => {
     closeDialog();
@@ -55,7 +66,15 @@ export default function ClientCancelAppointment(props) {
             </Box>
             <Box sx={DialogStyles().textAlignCenter}>
               <Typography sx={DialogStyles().cancelBoxTypography}>
-                {selectedDate && moment(selectedDate).format(DATE_CONFIG.DATE_MONTH_YEAR_FORMAT)}
+                {selectedDate && calendarView === "day"
+                  ? moment(selectedDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT) +
+                    " " +
+                    moment(selectedDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)
+                  : moment(weekStartDate).format("DD") +
+                    "-" +
+                    moment(endOfWeek).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT) +
+                    " " +
+                    moment(endOfWeek).format(DATE_CONFIG.DATE_YEAR_FORMAT)}
               </Typography>
             </Box>
           </DialogTitle>
@@ -68,15 +87,26 @@ export default function ClientCancelAppointment(props) {
                       {item?.firstName + " " + item?.lastName}
                     </Typography>
                     <Typography sx={DialogStyles().cancelClientType}>{item?.clientType}</Typography>
-                    <Typography sx={DialogStyles().cancelServiceName}>
-                      {item && item.services[0]?.parentServiceName + " " + item.services[0]?.name}
-                    </Typography>
+                    {item && item?.services && item?.services?.length && (
+                      <>
+                        <Typography sx={DialogStyles().cancelServiceName}>
+                          {item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.parentServiceName ||
+                            item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.name}
+                        </Typography>
+                        <Typography sx={DialogStyles().cancelServiceName}>
+                          {item.services
+                            .find((x) => x.eventInstanceId === item.eventInstanceId)
+                            ?.addOn?.map((addOn) => addOn?.name)
+                            .join(",")}
+                        </Typography>
+                      </>
+                    )}
                     <Box sx={DialogStyles().cancelTime}>
                       <Typography sx={DialogStyles().cancelTimeContent}>
-
                         {item?.start && moment(item?.start).format(TIME_FORMAT.TIME)}
                         {"-"}
-                        {item?.end && moment(item?.end).format(TIME_FORMAT.TIME)} {"|"} {item && item?.services[0]?.name}
+                        {item?.end && moment(item?.end).format(TIME_FORMAT.TIME)} {"|"}{" "}
+                        {item && _get(item, "services[0].name")}
                       </Typography>
                       <Button sx={DialogStyles().cancelSubmitBtn} onClick={() => navigateToViewDetails(item, key)}>
                         View Details

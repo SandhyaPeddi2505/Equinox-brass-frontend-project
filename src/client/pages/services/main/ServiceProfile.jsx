@@ -42,6 +42,8 @@ const ServiceProfile = ({
   serviceGrpCheck,
   setRefreshServiceGroup
 }) => {
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [open, setIsOpen] = useState(false);
@@ -92,8 +94,8 @@ const ServiceProfile = ({
       displayName: Profile?.displayName,
       maxClient: Profile?.maxClient,
       minClient: Profile?.minClient,
-      createdBy: Profile?.createdBy,
-      modifiedBy: getCachedUser().username,
+      createdBy,
+      modifiedBy: createdBy,
       basePrice: Profile?.basePrice,
       eventCode: Profile?.eventCode,
       duration: Profile?.duration,
@@ -116,13 +118,13 @@ const ServiceProfile = ({
   const onSubmit = (obj) => {
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
-    obj.createdBy = getCachedUser().username;
+    obj.createdBy = createdBy;
     obj.basePrice = parseInt(obj.basePrice);
     obj.prepTime = parseInt(obj.prepTime);
     // obj.isPricingByLocation = selectedPricingByLoc;
     obj.isPricingByLocation = null;
-    obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
-    obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
+    obj.addOnEventTypeIds = null;
+    obj.complementoryEventTypeIds = null;
     obj.eventServiceType = eventServiceType;
     obj.parentServiceId = Profile?.parentServiceId || 0;
     obj.displayName = obj.name;
@@ -139,10 +141,10 @@ const ServiceProfile = ({
       return;
     } */
     // WHEN SERVICE TYPE CHANGED, ALL PREVIOUS LINKED ADDON & COMPL SERVICES SHOULD BE UNLINKED
-    if (ServiceType !== obj.eventServiceType) {
-      obj.addOnEventTypeIds = [];
-      obj.complementoryEventTypeIds = [];
-    }
+    // if (ServiceType !== obj.eventServiceType) {
+    //   obj.addOnEventTypeIds = [];
+    //   obj.complementoryEventTypeIds = [];
+    // }
 
     setLoading(true);
     dispatch(updateServiceDetails(obj))
@@ -384,7 +386,7 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid> */}
-                {selectedServiceData?.eventServiceType !== "ADDON" && <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
@@ -479,7 +481,7 @@ const ServiceProfile = ({
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.prepTime || "NA"}</Typography>
                 </Item>
               </Grid> */}
-              {selectedServiceData?.eventServiceType !== "ADDON" && <Grid xs={2} sm={4} md={4} p={0}>
+              {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.cleanupTime || "NA"}</Typography>

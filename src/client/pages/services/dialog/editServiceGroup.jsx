@@ -111,10 +111,12 @@ export default function EditServiceGroupDialog(props) {
     reset();
     setImgValue(undefined);
   };
+  const navigations = useSelector((state) => state.navigationMenus);
+
+  const createdBy = navigations?.data?.userId;
 
   const onSubmit = (data) => {
     setLoading(true);
-    const modifiedBy = getCachedUser().username;
     const modifiedOn = moment().format("YYYY-MM-DDTHH:mm:ss.sss[Z]");
     const payload = {
       serviceGroupId: editdata.serviceGroupId,
@@ -123,7 +125,7 @@ export default function EditServiceGroupDialog(props) {
       displayName: data.serviceGroupName,
       orgClientId: 0,
       modifiedOn,
-      modifiedBy,
+      modifiedBy: createdBy,
       iconURL: iconName,
       isActive: true
     };

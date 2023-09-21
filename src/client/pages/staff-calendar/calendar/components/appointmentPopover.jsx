@@ -26,6 +26,7 @@ import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices
 import { useDispatch, useSelector } from "react-redux";
 
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import Backdrop from "@components/loader";
 import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
 import CalendarStyles from "../calendarStyleConstants";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
@@ -41,7 +42,6 @@ import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { useNavigate } from "react-router-dom";
-import Backdrop from "@components/loader";
 
 export default function AppointmentPopover({
   selectedEvent,
@@ -60,7 +60,7 @@ export default function AppointmentPopover({
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-
+  const [showTimeRangeErrorMessage, setShowTimeRangeErrorMessage] = useState(false);
   const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.start).format(DATE_CONFIG.DATE_FORMAT));
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
@@ -131,6 +131,11 @@ export default function AppointmentPopover({
           timeSlotPrepData.push({ title: st + " - " + et });
         });
         setTimeRange(timeSlotPrepData ?? []);
+        if (timeSlotPrepData?.length === 0) {
+          setShowTimeRangeErrorMessage(true);
+        } else {
+          setShowTimeRangeErrorMessage(false);
+        }
       });
     }
     // Fetching Time Slot End
@@ -305,7 +310,8 @@ export default function AppointmentPopover({
 
           borderRadius: "10px",
           padding: "9px 15px 15px 27px",
-          backgroundColor: "white"
+          backgroundColor: "white",
+          maxWidth: "442px"
         }}
       >
         <Backdrop open={isLoading} />
@@ -447,6 +453,9 @@ export default function AppointmentPopover({
               />
             </Grid>
           </Grid>
+          {showTimeRangeErrorMessage && (
+            <Box sx={CalendarStyles().errorMessage}> {locales[language].NO_TIMESLOTS_ERRO_MSG}</Box>
+          )}
           <Box sx={CalendarStyles().serviceContainer}>
             <Grid container>
               {selectedEvent?.otherAppointmentTypeId === 0 && (
@@ -551,7 +560,7 @@ export default function AppointmentPopover({
                   {locales[language].NOTES}
                 </Typography>
                 <Typography component="div" sx={CalendarStyles().serviceTextNotes}>
-                  {selectedEvent?.appointmentNotes?.notes && decryptData(selectedEvent?.appointmentNotes?.notes)}
+                  {selectedEvent?.appointmentNotes && decryptData(selectedEvent?.appointmentNotes)}
                 </Typography>
               </>
             )}

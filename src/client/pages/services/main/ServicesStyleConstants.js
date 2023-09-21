@@ -96,7 +96,6 @@ const ServiceStyles = () => {
 
     fontSize: "14",
     fontWeight: "600",
-    textTransform: "capitalize",
     padding: "14px 26px",
     "&:hover": {
       cursor: "pointer",

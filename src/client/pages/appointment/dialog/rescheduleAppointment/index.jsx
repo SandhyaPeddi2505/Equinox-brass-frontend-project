@@ -1,7 +1,8 @@
-import { ANY_PRACTITIONER_IDS, PRACTITIONER_TYPES, PREFERENCES, RECURRING_TYPES_V2 } from "@config/app-config";
+import { ANY_PRACTITIONER_IDS, PRACTITIONER_TYPES, PREFERENCES, RECURRING_TYPES_V2, RECURRING_TYPES_V2_ENUM } from "@config/app-config";
 import { Box, Button, Dialog, Grid, IconButton, Typography } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
+import { convertDateToUTC, getMomentDate } from "@utils/date";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -14,7 +15,6 @@ import Practitioner from "./practitioner";
 import ReccuringComponent from "./recurring";
 import RescheduleStyles from "./RescheduleStyles";
 import SelectDateTime from "./dateTime";
-import { convertDateToUTC, getMomentDate } from "@utils/date";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import { encryptData } from "@utils/common";
 import { findClosestTimeSlot } from "@utils/countDownTimer";
@@ -106,7 +106,7 @@ const RescheduleAppointment = ({
       setSelectedTimeSlot(null);
       const modifiedString = ANY_PRACTITIONER_IDS.find(
         (e) => Number(e.id) === Number(selectedPractitioner)
-      )?.name?.replace("-", " ");
+      )?.name;
       const apiPayload = {
         eventTypeId: serviceId,
         addons: addons?.length ? addons.map((item) => item.id) : [],
@@ -170,6 +170,7 @@ const RescheduleAppointment = ({
     if (reccuringData) {
       const recurrenceType = {
         type: reccuringData.recurringType,
+        typeId: RECURRING_TYPES_V2_ENUM[reccuringData?.recurringType?.replaceAll(" ", "_")],
         values: selectedReccuringValues?.values || []
       };
       if (selectedReccuringValues?.weekIndex) {

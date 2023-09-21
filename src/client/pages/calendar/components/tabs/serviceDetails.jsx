@@ -21,7 +21,7 @@ export default function ServiceDetails({ service, cancelledReason }) {
               {locales[language].ADD_ONS}
             </Typography>
             <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
-              {service?.addons?.length && service?.addons?.map((addOn) => addOn?.name)?.join(", ")}
+              {service?.addons?.length > 0 ? service?.addons?.map((addOn) => addOn?.name)?.join(", ") : ""}
             </Typography>
           </Box>
         </Grid>

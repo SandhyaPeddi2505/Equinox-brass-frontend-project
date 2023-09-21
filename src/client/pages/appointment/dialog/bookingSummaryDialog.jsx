@@ -1,5 +1,5 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
-import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS, GRATUITY_TYPE } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import {
   createAppointment,
@@ -172,20 +172,25 @@ const BookingSummaryDialog = ({
         const service = serviceSelection.find((e) => e.id === item.serviceId);
         if (service) {
           const totalAppointmentsForEachService = Number(getNumberOfAppointments(item.recurring));
-          const paymentApplicableAppointmentsCount =
-            (service.isPackage &&
-              (totalAppointmentsForEachService > service.quantity
-                ? totalAppointmentsForEachService - service.quantity
-                : 0)) ||
-            totalAppointmentsForEachService;
+          const paymentApplicableAppointmentsCount = service.isPackage
+            ? (totalAppointmentsForEachService > service?.quantity &&
+                totalAppointmentsForEachService - service?.quantity) ||
+              0
+            : totalAppointmentsForEachService;
+
           const addOns = services.length ? services.find((e) => e.id === item.serviceId)?.addOns : [];
           let addOnRecurringTotalAmount = 0;
           let addOnRecurringTotalTax = 0;
           addOns.forEach((eachAddon) => {
-            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentApplicableAppointmentsCount;
+            const paymentAppointmentsCountForAddons = eachAddon.isPackageAddon
+              ? (totalAppointmentsForEachService > eachAddon?.quantity &&
+                  totalAppointmentsForEachService - eachAddon?.quantity) ||
+                0
+              : totalAppointmentsForEachService;
+            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentAppointmentsCountForAddons;
             addOnRecurringTotalTax +=
               ((Number(eachAddon.rate || 0) * Number(eachAddon.tax?.tax || 0)) / 100) *
-              paymentApplicableAppointmentsCount;
+              paymentAppointmentsCountForAddons;
           });
           serviceAppointments.push({
             serviceId: item.serviceId,
@@ -212,6 +217,16 @@ const BookingSummaryDialog = ({
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
   };
+  const getGratuityType = (type) => {
+    switch (type) {
+      case GRATUITY.CASH.toLowerCase():
+        return GRATUITY_TYPE.CASH;
+      case GRATUITY.PERCENT.toLowerCase():
+        return GRATUITY_TYPE.PERCENT;
+      case GRATUITY.DOLLAR.toLowerCase():
+        return GRATUITY_TYPE.DOLLAR;
+    }
+  };
   const successDataServices = [];
   const appointmentPayloadV2 = {
     validationOnly: false,
@@ -237,7 +252,7 @@ const BookingSummaryDialog = ({
             employees: [service.selectedPractitioner?.id],
             clients: [
               {
-                clientId: customerDetails.clientId || 0,
+                clientId: customerDetails.clientId,
                 notes: "",
                 payment: {
                   paySourceId: clientDetailsData?.cardOnFile?.length
@@ -245,7 +260,7 @@ const BookingSummaryDialog = ({
                         ?.paySourceId
                     : null,
                   gratuity: {
-                    type: gratuityType?.toLowerCase(),
+                    typeId: getGratuityType(gratuityType?.toLowerCase()),
                     value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
                   }
                 }
@@ -334,11 +349,10 @@ const BookingSummaryDialog = ({
     }
   };
 
-  return isLoading ? (
-    <Backdrop open={isLoading} />
-  ) : (
+  return (
     <Dialog disableEscapeKeyDown open={open} onClose={onClose} fullWidth maxWidth="xl">
       <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px" }}>
+        {isLoading && <Backdrop open={isLoading} />}
         <Box>
           <Grid container>
             <BookingSummaryLeftPanel

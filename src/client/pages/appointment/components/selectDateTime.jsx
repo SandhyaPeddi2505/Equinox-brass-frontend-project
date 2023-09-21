@@ -1,6 +1,11 @@
 import { Box, Chip, Divider, Grid, IconButton, Paper, Typography } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
 import { find as _find, first as _first, isEmpty } from "lodash";
+import {
+  getPractitionersAvailabilities,
+  resetMultiRecurringPayload,
+  resetMultiRecurringstatusPayload
+} from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -11,11 +16,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import { DATE_CONFIG } from "@config/app-config";
 import DateCalendarNotes from "./dateCalendarNotes";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import {
-  getPractitionersAvailabilities,
-  resetMultiRecurringPayload,
-  resetMultiRecurringstatusPayload
-} from "@redux/slices/appointmentSlice";
 import { convertDateToUTC } from "@utils/date";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";

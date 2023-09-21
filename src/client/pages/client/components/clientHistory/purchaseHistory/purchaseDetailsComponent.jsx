@@ -1,15 +1,15 @@
-import React from "react";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
-import Chip from "@mui/material/Chip";
 import { Button, Divider } from "@mui/material";
-import { locales } from "@translations";
-import { useSelector } from "react-redux";
-import ClientStyles from "../../../ClientStyleConstants";
 import { CLIENT_HISTORY, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import ClientStyles from "../../../ClientStyleConstants";
+import Grid from "@mui/material/Grid";
+import React from "react";
+import Typography from "@mui/material/Typography";
+import { locales } from "@translations";
 import moment from "moment";
+import { useSelector } from "react-redux";
 
 const PurchaseDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -90,7 +90,7 @@ const PurchaseDetailsComponent = (props) => {
                           </Grid>
                           <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
                             <Typography sx={ClientStyles().tableBody}>
-                              {mainData?.paymentDetails?.extraDiscount}
+                              {mainData?.paymentDetails?.extraDiscount || 0}
                             </Typography>
                           </Grid>
                           <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
@@ -200,7 +200,9 @@ const PurchaseDetailsComponent = (props) => {
                     </Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
-                    <Typography sx={ClientStyles().tableBody}>${mainData?.paymentDetails?.extraDiscount}</Typography>
+                    <Typography sx={ClientStyles().tableBody}>
+                      ${mainData?.paymentDetails?.extraDiscount || 0}
+                    </Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
@@ -220,7 +222,7 @@ const PurchaseDetailsComponent = (props) => {
                     <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
                       ${mainData?.paymentDetails?.grandTotal}
                     </Typography>
-                    <Button sx={ClientStyles().reorderButton}>{locales[language].REORDER_BUTTON}</Button>
+                    {/* <Button sx={ClientStyles().reorderButton}>{locales[language].REORDER_BUTTON}</Button> */}
                   </Grid>
                 </Grid>
               </Grid>
@@ -237,22 +239,22 @@ const PurchaseDetailsComponent = (props) => {
                 <Grid container spacing={2} sx={{ mt: 1 }}>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].INVOICE_ID}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.service?.invoiceId}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.invoiceId}</Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PURCHASED_ON}</Typography>
                     <Typography sx={ClientStyles().collapseTableBodyData}>
-                      {moment(mainData?.service?.purchasedOn).format(DATE_CONFIG.DATE_FORMAT)} -
-                      {moment(mainData?.service?.purchasedOn).format(TIME_FORMAT.TIME)}
+                      {moment(mainData?.date).format(DATE_CONFIG.DATE_FORMAT)} -
+                      {moment(mainData?.date).format(TIME_FORMAT.TIME)}
                     </Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].SKU}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.service?.sku}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.itemId}</Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].LOCATION_ADDRESS}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.service?.address}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.location}</Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PAYMENT}</Typography>
@@ -297,7 +299,9 @@ const PurchaseDetailsComponent = (props) => {
                     </Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
-                    <Typography sx={ClientStyles().tableBody}>${mainData?.paymentDetails?.extraDiscount}</Typography>
+                    <Typography sx={ClientStyles().tableBody}>
+                      ${mainData?.paymentDetails?.extraDiscount || 0}
+                    </Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
@@ -317,7 +321,7 @@ const PurchaseDetailsComponent = (props) => {
                     <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
                       ${mainData?.paymentDetails?.grandTotal}
                     </Typography>
-                    <Button sx={ClientStyles().reorderButton}>{locales[language].REORDER_BUTTON}</Button>
+                    {/* <Button sx={ClientStyles().reorderButton}>{locales[language].REORDER_BUTTON}</Button> */}
                   </Grid>
                 </Grid>
               </Grid>

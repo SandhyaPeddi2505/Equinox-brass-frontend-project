@@ -266,6 +266,9 @@ const userLocations2 = (props) => {
     });
     setLocation(filteredList);
   };
+  const navigations = useSelector((state) => state.navigationMenus);
+
+  const createdBy = navigations?.data?.userId;
   const saveChanges = () => {
     setShowSaveCancel(true);
     const payload = {};
@@ -282,6 +285,9 @@ const userLocations2 = (props) => {
     payload.address = newlySelctedLocation?.address || currentLocation?.address;
     payload.name = newlySelctedLocation?.name || currentLocation?.name;
     payload.isDefault = newlySelctedLocation?.isDefault || false;
+    if (currentLocation && !newlySelctedLocation) {
+      payload.isDefault = currentLocation?.isDefault;
+    }
     const currentLoc = payload;
     currentLoc.roles = selectedRoles;
     setCurrentLocation(currentLoc);
@@ -391,84 +397,98 @@ const userLocations2 = (props) => {
       payload.user.userId = userVals.userId;
       payload.user.accessLocked = props?.activeSwitch;
       payload.modifiedBy = {
-        userId: getCachedUser().username,
+        userId: createdBy,
         role: "MEMBER"
       };
     }
     if (props.module === "addUser") {
       payload.createdBy = {
-        userId: getCachedUser().username,
+        userId: createdBy,
         role: "MEMBER"
       };
     }
-    if (props.module === "addUser") {
-      dispatch(createUser(payload))
-        .unwrap()
-        .then((response) => {
-          localStorage.removeItem("userLocationRoles");
-          setIsLoading(false);
-          getUserName().then((res) => {
-            response && locationDropUpdate(res);
-          });
-          props.handleClose();
-          dispatch(getUsers(selectedSpaLocation));
-          getUsersList(true);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: successMessage.userCreated,
-              type: "success"
-            })
-          );
+    const isDefaultSelected = userRolesLocations?.some((loc) => {
+      if (loc.isDefault) return loc;
+    });
+    if (!isDefaultSelected) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: successMessage.defaultLocation,
+          type: "error"
         })
-        .catch((err) => {
-          setIsLoading(false);
-          props.handleClose();
-          dispatch(getUsers(selectedSpaLocation));
-          getUsersList(true);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-    }
-    if (props.module === "editUser" || props.module === "details") {
-      dispatch(updateUser(payload))
-        .unwrap()
-        .then((response) => {
-          getUserName().then((res) => {
-            response && locationDropUpdate(res);
+      );
+      setIsLoading(false);
+    } else {
+      if (props.module === "addUser") {
+        dispatch(createUser(payload))
+          .unwrap()
+          .then((response) => {
+            localStorage.removeItem("userLocationRoles");
+            setIsLoading(false);
+            getUserName().then((res) => {
+              response && locationDropUpdate(res);
+            });
+            props.handleClose();
+            dispatch(getUsers(selectedSpaLocation));
+            getUsersList(true);
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: successMessage.userCreated,
+                type: "success"
+              })
+            );
+          })
+          .catch((err) => {
+            setIsLoading(false);
+            props.handleClose();
+            dispatch(getUsers(selectedSpaLocation));
+            getUsersList(true);
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
           });
-          setIsLoading(false);
-          props.handleClose();
-          getUsersList(true);
-          dispatch(getUsers(selectedSpaLocation));
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: successMessage.userUpdated,
-              type: "success"
-            })
-          );
-          setShowSaveCancel(false);
-        })
-        .catch((err) => {
-          setIsLoading(false);
-          props.handleClose();
-          dispatch(getUsers(selectedSpaLocation));
-          getUsersList(true);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-          setShowSaveCancel(false);
-        });
+      }
+      if (props.module === "editUser" || props.module === "details") {
+        dispatch(updateUser(payload))
+          .unwrap()
+          .then((response) => {
+            getUserName().then((res) => {
+              response && locationDropUpdate(res);
+            });
+            setIsLoading(false);
+            props.handleClose();
+            getUsersList(true);
+            dispatch(getUsers(selectedSpaLocation));
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: successMessage.userUpdated,
+                type: "success"
+              })
+            );
+            setShowSaveCancel(false);
+          })
+          .catch((err) => {
+            setIsLoading(false);
+            props.handleClose();
+            dispatch(getUsers(selectedSpaLocation));
+            getUsersList(true);
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+            setShowSaveCancel(false);
+          });
+      }
     }
   };
   const handleChange = (event) => {

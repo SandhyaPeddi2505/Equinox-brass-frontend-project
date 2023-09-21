@@ -305,7 +305,7 @@ const AppointmentDetails = () => {
                   <ProfileDetails profileDetails={customerData?.profileDetails} />
                 </TabPanel>
                 <TabPanel value="3">
-                  <Notes notes={customerData?.appointmentNotes} />
+                  <Notes notes={customerData?.appointmentNotes} clientNotes={customerData?.clientNotes} />
                 </TabPanel>
                 <TabPanel value="4">
                   <div>intakeForm</div>

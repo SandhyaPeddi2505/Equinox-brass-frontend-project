@@ -32,7 +32,7 @@ function PaymentDetails({
   const isAddCardUpdated = useRef(false);
   const timeLapsCount = useRef(0);
 
-  const cardsCount = clientCardsList?.length;
+  const cardsCount = clientCardsList?.length || 0;
   const redirectURL = process.env.PAYMENT_APP_HOST;
   const cookieOptions = {
     expires: new Date(Date.now() + 20 * 60 * 1000),
@@ -52,7 +52,7 @@ function PaymentDetails({
   };
 
   const getAddCardTokenDetails = () => {
-    const custData = customerDetails || customerListData;
+    const custData = customerListData || customerDetails;
     const { state } = getCountryStateNameByIds(custData?.countryId, custData?.stateId);
     const payload = {
       memberId: custData?.externalId,
@@ -112,6 +112,9 @@ function PaymentDetails({
         showRetryMessage();
       }
     }, 4000);
+    setTimeout(() => {
+      stopInterval(clientUpdateInterval);
+    }, 12000);
   };
 
   const showRetryMessage = () => {
@@ -157,12 +160,12 @@ function PaymentDetails({
   };
 
   const updateClientCardsList = (clientUpdateInterval) => {
-    const custData = customerDetails || customerListData;
+    const custData = customerListData || customerDetails;
     dispatch(getClientDetails(custData?.externalId))
       .unwrap()
       .then((resp) => {
         if (!showRefreshButton) {
-          if (resp?.data?.cardOnFile?.length <= cardsCount) {
+          if ((resp?.data?.cardOnFile?.length || 0) <= cardsCount) {
             timeLapsCount.current = timeLapsCount.current + 1;
           } else {
             stopInterval(clientUpdateInterval);
@@ -170,7 +173,7 @@ function PaymentDetails({
           }
           setClientCardsList(resp?.data?.cardOnFile);
         } else {
-          if (resp?.data?.cardOnFile?.length > cardsCount) {
+          if ((resp?.data?.cardOnFile?.length || 0) > cardsCount) {
             setShowRefreshButton(false);
             dispatch(
               showSnackBar({

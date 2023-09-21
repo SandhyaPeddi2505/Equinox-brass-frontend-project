@@ -16,7 +16,7 @@ import {
   InputLabel,
   Select
 } from "@mui/material";
-import React, { lazy, useState, useEffect } from "react";
+import React, { lazy, useState, useEffect, useRef } from "react";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
 import { Tune } from "@mui/icons-material";
@@ -72,7 +72,8 @@ const Notes = (props) => {
   } = props;
   const { accounts } = useMsal();
   const account = useAccount(accounts[0] || {});
-  const createdBy = account?.name;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
 
   const [allNotes, setAllNotes] = useState(modifyNotesList(notesList));
   const [selectedList, setSelectedList] = useState(_first(modifyNotesList(notesList)));
@@ -104,7 +105,12 @@ const Notes = (props) => {
   const maxCharacters = 300;
   const FilterDropDownData = FilterAllTypes;
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     dispatch(fetchSharingOptionsListing())
       .unwrap()
       .then((resp) => {
@@ -114,12 +120,29 @@ const Notes = (props) => {
         setshowLoader(false);
       });
     dispatch(fetchGetNoteType());
-    dispatch(fetchAllnotes(clientId));
   }, []);
+
+  const isSkipRun = useRef(true);
+  useEffect(() => {
+    if (isSkipRun.current) {
+      isSkipRun.current = false;
+      return;
+    }
+    if (clientId) {
+      dispatch(fetchAllnotes(clientId));
+    }
+  }, [clientId]);
+
+  function removeHtmlTagsAndCountCharacters(input) {
+    const plainText = input.replace(/<[^>]*>/g, "");
+    const normalizedText = plainText.replace(/&nbsp;/g, " ");
+    const characterCount = normalizedText.length;
+    return characterCount;
+  }
 
   const onEditorChange = (e) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
-    const contentLength = cleanedContent.length;
+    const contentLength = removeHtmlTagsAndCountCharacters(e);
     setCharacterCount(contentLength);
     if (contentLength > maxCharacters) {
       setDisplayCountError(true);
@@ -131,7 +154,7 @@ const Notes = (props) => {
   const onEditorDiscriptionChange = (e) => {
     setAddDescreption(e);
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
-    const contentLength = cleanedContent.length;
+    const contentLength = removeHtmlTagsAndCountCharacters(e);
 
     if (contentLength > maxCharacters) {
       setDisplayCountError(true);
@@ -484,17 +507,19 @@ const Notes = (props) => {
               </>
             )}
 
-       {notesList && <Button
-              id="add-notes-button"
-              autoFocus
-              aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
-              aria-haspopup="true"
-              aria-expanded={newFilterVisibleState ? "true" : undefined}
-              sx={CommonStyleConstants().saveChangesButton}
-              onClick={(e) => handleDialogOpen(e)}
-            >
-              + {locales[language].ADDNOTES}
-            </Button>}
+            {notesList && (
+              <Button
+                id="add-notes-button"
+                autoFocus
+                aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
+                aria-haspopup="true"
+                aria-expanded={newFilterVisibleState ? "true" : undefined}
+                sx={CommonStyleConstants().saveChangesButton}
+                onClick={(e) => handleDialogOpen(e)}
+              >
+                + {locales[language].ADDNOTES}
+              </Button>
+            )}
             <Menu
               id="add-notes-menu"
               anchorEl={newAnchor}
@@ -573,15 +598,15 @@ const Notes = (props) => {
                               )}
                             </Typography>
                             <Typography sx={ClientStyles().notesTimeDate}>
-                              {data?.modifiedBy ? (
+                              {data?.modifiedByName ? (
                                 <>
                                   {locales[language].MODIFIED_BY}
-                                  <span style={ClientStyles().notesTypoLabel}>{data?.modifiedBy}</span>
+                                  <span style={ClientStyles().notesTypoLabel}>{data?.modifiedByName}</span>
                                 </>
                               ) : (
                                 <>
                                   {locales[language].CREATED_BY}{" "}
-                                  <span style={ClientStyles().notesTypoLabel}>{data?.createdBy}</span>
+                                  <span style={ClientStyles().notesTypoLabel}>{data?.createdByName}</span>
                                 </>
                               )}
                             </Typography>
@@ -791,7 +816,7 @@ const Notes = (props) => {
                         <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
                         <Box sx={{ display: "flex" }}>
                           <Box sx={ClientStyles().defaultContent}>
-                            {selectedList?.modifiedBy ? selectedList?.modifiedBy : selectedList?.createdBy}
+                            {selectedList?.modifiedByName ? selectedList?.modifiedByName : selectedList?.createdByName}
                           </Box>
                           <FiberManualRecordRoundedIcon
                             fontSize="1px"

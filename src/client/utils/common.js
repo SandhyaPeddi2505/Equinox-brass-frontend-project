@@ -1,8 +1,8 @@
+import { APPOINTMENTS } from "@config/api-config";
 import { COUNTRY_CODES } from "@config/app-config";
 import CryptoJS from "crypto-js";
 import { first as _first } from "lodash";
 import axios from "axios";
-import { APPOINTMENTS } from "@config/api-config";
 import cookies from "browser-cookies";
 
 export const decryptBase64ToJSONArray = (base64EncodedString) => {
@@ -69,7 +69,11 @@ export const decryptData = (data) => {
   if (data) {
     const randomPassphrase = process.env.CRYPTO_SECRET_KEY;
     const bytes = CryptoJS.AES.decrypt(data, randomPassphrase);
-    return bytes.toString(CryptoJS.enc.Utf8);
+    try {
+      return bytes.toString(CryptoJS.enc.Utf8);
+    } catch (error) {
+      return bytes.toString();
+    } 
   }
   return "";
 };

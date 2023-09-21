@@ -246,10 +246,7 @@ export default function PaymentDetails({
         clientId: selectedEvent?.clientId?.toString(),
         payment: {
           paySourceId: appointmentDetails?.paysourceId?.toString(),
-          gratuity: {
-            type: getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount)?.type,
-            value: getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount)?.value
-          }
+          gratuity: getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount)
         }
       },
       params: {
@@ -542,16 +539,14 @@ export default function PaymentDetails({
             >
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].GRATUITY}</Typography>
               {/* Keeping this commented code which has options for editing the deleting for gratuity */}
-              {!selectedEvent?.cancelled && (
-                <>
-                  {!isMarkAsPaid && subTotal > 0 && (
-                    <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
-                  )}
-                  {/* {!isMarkAsPaid && subTotal > 0 && (
+              <>
+                {!isMarkAsPaid && subTotal > 0 && (
+                  <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
+                )}
+                {/* {!isMarkAsPaid && subTotal > 0 && (
                     <img src={DeleteAction} onClick={() => handleGratuityDelete()} style={CalendarStyles().editIcon} />
                   )} */}
-                </>
-              )}
+              </>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
               {gratuity && (

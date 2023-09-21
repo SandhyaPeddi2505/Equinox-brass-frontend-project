@@ -71,7 +71,8 @@ const Roles = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [delID, setDelID] = useState(0);
   const [newRole, setNewRole] = useState();
-
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   useEffect(() => {
     setIsLoading(true);
     dispatch(getUserPermissions());
@@ -185,7 +186,6 @@ const Roles = () => {
     });
 }
   const onSubmit = (data) => {
-    const userId = getCachedUser().username;
     const selRoleID = has(selectRole, "roleId") ? selectRole.roleId : _first(rolesData)?.roleId;
     setLoading(true);
     if (selectedPermissions.length === 0) {
@@ -216,7 +216,7 @@ const Roles = () => {
         applicationId: 1
       },
       createdBy: {
-        userId,
+        userId: createdBy,
         role: data.roleName
       },
       asyncRequest: true
@@ -230,9 +230,9 @@ const Roles = () => {
         accessDetails: [...accessIds],
         applicationId: 1
       },
-      createdBy: {
-        userId,
-        role: data.roleName
+      modifiedBy: {
+        userId: createdBy,
+        role: "MEMBER"
       },
       asyncRequest: true
     };
@@ -246,8 +246,8 @@ const Roles = () => {
         applicationId: 1
       },
       createdBy: {
-        userId,
-        role: data.roleName
+        userId: createdBy,
+        role: "MEMBER"
       },
       asyncRequest: true
     });

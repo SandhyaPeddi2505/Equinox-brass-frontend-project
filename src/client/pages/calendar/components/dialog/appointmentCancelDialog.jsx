@@ -46,8 +46,8 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
   const [disableSubmit, setDisableSubmit] = useState(true);
   const customerData = appointmentDetails?.customer;
   const targetDate = _first(customerData?.serviceDetail?.practitioner?.timeSlots)?.start; // date props
-  const lessThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "< 24");
-  const greaterThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "> 24");
+  const lessThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === "<24");
+  const greaterThan24Reasons = cancellationReasons?.filter((x) => x.reasonVisibility.toUpperCase() === ">24");
   const [isLessThan24Check, setIsLessThan24Check] = useState(isLessThanMinutes(targetDate));
   const isLessThan24 = isLessThanMinutes(targetDate);
   const isRecurringAppointment = appointmentDetails?.recurringType;
@@ -137,11 +137,11 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                     })}
                   </Typography>
                   <Typography sx={DialogStyles().appointmentDataboxTypography}>
-                    {customerData?.serviceDetail?.addons &&
-                      customerData?.serviceDetail?.addons?.length &&
-                      locales[language].ADDONS.toUpperCase() +
+                    {customerData?.serviceDetail?.addons && customerData?.serviceDetail?.addons?.length > 0
+                      ? locales[language].ADDONS.toUpperCase() +
                         ":" +
-                        customerData?.serviceDetail?.addons?.map((item) => item.name)}
+                        customerData?.serviceDetail?.addons?.map((item) => item.name)
+                      : ""}
                   </Typography>
                 </Box>
                 <Divider></Divider>

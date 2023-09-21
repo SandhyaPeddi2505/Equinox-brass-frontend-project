@@ -20,7 +20,7 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
     async (config) => {
       // add token  ----> getAppToken();
       const token = await fetchAccessToken();
-      if (token) config.headers.Authorization = `${token}`;
+      if (token) config.headers.authorizationtoken = `${token}`;
       return config;
     },
     (error) => Promise.reject(error)

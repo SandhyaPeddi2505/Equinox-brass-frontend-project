@@ -63,6 +63,8 @@ const ServiceMeta = ({
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const serviceDetails = serviceDetailsData.data;
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
 
   const isFirstRun = useRef(true);
   useEffect(() => {
@@ -98,12 +100,11 @@ const ServiceMeta = ({
   const saveAddOnsData = (addOnIds) => {
     const data = {
       serviceType: "ADDON",
+      isPaid: true,
       eventTypeId: selectedService.serviceId,
       addOnEventTypeID: addOnIds,
-      createdOn: "",
-      modifiedOn: "",
-      createdBy: "",
-      modifiedBy: ""
+      createdBy,
+      modifiedBy: createdBy
     };
 
     dispatch(addServicesData(data))
@@ -139,12 +140,11 @@ const ServiceMeta = ({
   const saveCompleData = (compleIDs) => {
     const data = {
       serviceType: "REGULAR",
+      isPaid: false,
       eventTypeId: selectedService.serviceId,
       addOnEventTypeID: compleIDs,
-      createdOn: "",
-      modifiedOn: "",
-      createdBy: "",
-      modifiedBy: ""
+      createdBy,
+      modifiedBy: createdBy
     };
 
     dispatch(addServicesData(data))
@@ -226,7 +226,7 @@ const ServiceMeta = ({
       orgClientId: serviceDetails?.orgClientId,
       isActive: serviceDetails?.isActive,
       createdBy: serviceDetails?.createdBy,
-      modifiedBy: getCachedUser().username,
+      modifiedBy: createdBy,
       eventServiceType: serviceDetails?.eventServiceType,
       remarks: null,
       instructions: serviceDetails?.instructions,
@@ -240,8 +240,8 @@ const ServiceMeta = ({
       minClient: null,
       maxClient: null,
       showInMemberApp: e.target.checked,
-      addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
-      complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds,
+      // addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
+      // complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds,
       isServiceGroup: serviceDetails?.isServiceGroup
     };
     dispatch(updateServiceDetails(payload))
@@ -415,7 +415,7 @@ const ServiceMeta = ({
                   </Box>
                   <TabPanel value={1}>
                     <ServiceProfile
-                      serviceGrpCheck={selectedService?.isServiceGroup ? true : false}
+                      serviceGrpCheck={!!selectedService?.isServiceGroup}
                       selectedServiceData={selectedService}
                       Profile={serviceDetails}
                       ServiceType={serviceDetails?.eventServiceType}
@@ -458,10 +458,10 @@ const ServiceMeta = ({
                         type={SERVICE_TYPES.ADDONS}
                         currentDataID={selectedService?.serviceId}
                         selectedDataIDs={
-                          updatedAddOnServiceIds?.length ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
+                          updatedAddOnServiceIds?.length > 0 ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
                         }
                         alterSelectedTabIds={
-                          updatedComplementryServiceIds?.length
+                          updatedComplementryServiceIds?.length > 0
                             ? updatedComplementryServiceIds
                             : serviceDetails?.complementoryEventTypeIds
                         }
@@ -476,12 +476,12 @@ const ServiceMeta = ({
                         type={SERVICE_TYPES.ADDONS}
                         currentDataID={selectedService?.serviceId}
                         selectedDataIDs={
-                          updatedComplementryServiceIds?.length
+                          updatedComplementryServiceIds?.length > 0
                             ? updatedComplementryServiceIds
                             : serviceDetails?.complementoryEventTypeIds
                         }
                         alterSelectedTabIds={
-                          updatedAddOnServiceIds?.length ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
+                          updatedAddOnServiceIds?.length > 0 ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
                         }
                         editable={true}
                       />
