@@ -1,5 +1,5 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
-import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS, GRATUITY_TYPE } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, GRATUITY_TYPE, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import {
   createAppointment,
@@ -131,7 +131,7 @@ const BookingSummaryDialog = ({
     } else if (servicesTotalAmount > 0 && gratuityType === GRATUITY.PERCENT && gratuityPercent) {
       setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
     } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
-      setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
+      setGratuityAmount(getPriceFormat(Number(customGratuityValue)) * services.length);
     } else {
       setGratuityAmount(0);
     }
