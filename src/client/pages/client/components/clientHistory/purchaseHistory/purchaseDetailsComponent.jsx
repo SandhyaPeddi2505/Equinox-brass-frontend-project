@@ -292,12 +292,13 @@ const PurchaseDetailsComponent = (props) => {
                   </Grid>
                   <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>
-                      {countryCurrancy} {mainData?.paymentDetails?.unitPrice}
+                      {`${countryCurrancy}${mainData?.paymentDetails?.unitPrice}`}
                     </Typography>
                   </Grid>
                   <Grid item lg={3} md={3}>
-                    {countryCurrancy}
-                    <Typography sx={ClientStyles().tableBody}>{mainData?.paymentDetails?.netPrice}</Typography>
+                    <Typography sx={ClientStyles().tableBody}>
+                      {`${countryCurrancy}${mainData?.paymentDetails?.netPrice}`}
+                    </Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>
@@ -306,15 +307,16 @@ const PurchaseDetailsComponent = (props) => {
                   </Grid>
                   <Grid item lg={6} md={6}>
                     <Typography sx={ClientStyles().tableBody}>
-                      {countryCurrancy} {mainData?.paymentDetails?.extraDiscount || 0}
+                      {`${countryCurrancy}${mainData?.paymentDetails?.extraDiscount || 0}`}
                     </Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
                   </Grid>
                   <Grid item lg={6} md={6}>
-                    {countryCurrancy}
-                    <Typography sx={ClientStyles().tableBody}>{mainData?.paymentDetails?.tax}</Typography>
+                    <Typography sx={ClientStyles().tableBody}>
+                      {`${countryCurrancy}${mainData?.paymentDetails?.tax}`}
+                    </Typography>
                   </Grid>
                   <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
                     <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}></Divider>
@@ -326,7 +328,7 @@ const PurchaseDetailsComponent = (props) => {
                   </Grid>
                   <Grid item lg={6} md={6} sx={{ textAlign: "end" }}>
                     <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
-                      {countryCurrancy} {mainData?.paymentDetails?.grandTotal}
+                      {`${countryCurrancy}${mainData?.paymentDetails?.grandTotal}`}
                     </Typography>
                     {/* <Button sx={ClientStyles().reorderButton}>{locales[language].REORDER_BUTTON}</Button> */}
                   </Grid>

@@ -47,8 +47,7 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {countryCurrancy}
-          {row.totalAmount}
+          {`${countryCurrancy}${row.totalAmount}`}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.quantity}
