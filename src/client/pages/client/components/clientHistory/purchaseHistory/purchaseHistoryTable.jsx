@@ -16,8 +16,8 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PurchaseDetailsComponent from "@pages/client/components/clientHistory/purchaseHistory/purchaseDetailsComponent.jsx";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
-import { TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+
 import TablePagination from "@mui/material/TablePagination";
 import { getCurrencyByCountryCode } from "@utils/common.js";
 
@@ -25,7 +25,7 @@ function Row(props) {
   const { row } = props;
   const [open, setOpen] = React.useState(false);
 
-  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
+  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode || "US");
 
   return (
     <React.Fragment>

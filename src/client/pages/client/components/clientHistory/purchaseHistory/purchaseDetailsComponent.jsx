@@ -17,7 +17,7 @@ const PurchaseDetailsComponent = (props) => {
   const { language } = globalReducer;
   const { mainData } = props;
 
-  const countryCurrancy = getCurrencyByCountryCode(mainData?.paymentDetails?.countryCode);
+  const countryCurrancy = getCurrencyByCountryCode(mainData?.paymentDetails?.countryCode || "US");
 
   const typeDetail = (mainData) => {
     if (mainData.type === CLIENT_HISTORY.SERVICE_PACKAGES) {
