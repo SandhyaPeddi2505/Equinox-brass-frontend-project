@@ -1,4 +1,3 @@
-import React, { useEffect } from "react";
 import {
   Box,
   Button,
@@ -10,16 +9,18 @@ import {
   Paper,
   Typography
 } from "@mui/material";
-import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
-import { useNavigate } from "react-router-dom";
-import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
-import { useSelector } from "react-redux";
-import rightArrowBlue from "@assets/images/svg/right-arrow-blue.svg";
+import { HeaderDateDayView, HeaderDateWeekView } from "../../../staff-calendar/calendar/components/customPickersDay";
+import React, { useEffect } from "react";
+
 import CloseIcon from "@mui/icons-material/Close";
-import { locales } from "@translations";
+import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import { get as _get } from "lodash";
-import { HeaderDateWeekView, HeaderDateDayView } from "../../../staff-calendar/calendar/components/customPickersDay";
+import { locales } from "@translations";
+import moment from "moment";
+import rightArrowBlue from "@assets/images/svg/right-arrow-blue.svg";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 export default function ClientCancelAppointment(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -36,6 +37,12 @@ export default function ClientCancelAppointment(props) {
     calendarView,
     showMyCalendar
   } = props;
+
+  cancelEventDialogData?.sort((a, b) => {
+    const dateA = new Date(a.startTime);
+    const dateB = new Date(b.startTime);
+    return dateA - dateB;
+  });
 
   const handleClose = () => {
     closeDialog();
