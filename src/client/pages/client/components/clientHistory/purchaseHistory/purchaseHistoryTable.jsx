@@ -16,8 +16,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PurchaseDetailsComponent from "@pages/client/components/clientHistory/purchaseHistory/purchaseDetailsComponent.jsx";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
-import { TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, CLIENT_HISTORY, TIME_FORMAT, CALCULATION_UNITS } from "@config/app-config";
 import TablePagination from "@mui/material/TablePagination";
 
 function Row(props) {
@@ -44,15 +43,16 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          ${row.totalAmount}
+          {CALCULATION_UNITS.DOLLAR}
+          {row.totalAmount}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.quantity}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.type === "servicePackage" ? (
+          {row?.type?.toUpperCase() === CLIENT_HISTORY.SERVICE_PACKAGES?.toUpperCase() ? (
             <Chip label="SERVICE PACKAGE" sx={ClientStyles().purchaseServicePackage}></Chip>
-          ) : row.type === "Product" ? (
+          ) : row.type.toUpperCase() === CLIENT_HISTORY.PRODUCT?.toUpperCase() ? (
             <Chip label="PRODUCT" sx={ClientStyles().purchaseProduct}></Chip>
           ) : (
             <Chip label="SERVICE" sx={ClientStyles().purchaseService}></Chip>
