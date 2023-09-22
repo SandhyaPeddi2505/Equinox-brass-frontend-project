@@ -9,6 +9,8 @@ import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
 import debounce from "lodash.debounce";
+import { useNavigate } from "react-router-dom";
+
 import "../index.scss";
 import { renderMemberStatus } from "@utils/calender";
 import PropTypes from "prop-types";
@@ -203,6 +205,12 @@ const ClientTable = (props) => {
     );
   };
 
+  const handleRowClick = (row) => {
+    navigate(`/client/details/${row?.row?.externalId}`);
+  };
+
+  const navigate = useNavigate();
+
   const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
 
   const searchValue = (event) => {
@@ -253,7 +261,7 @@ const ClientTable = (props) => {
               disableRowSelectionOnClick
               hideFooter={false}
               hideFooterPagination={false}
-              onCellClick={rowClickAction}
+              onCellClick={(row) => handleRowClick(row)}
               columnVisibilityModel={columnVisibilityModel}
               onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
             />

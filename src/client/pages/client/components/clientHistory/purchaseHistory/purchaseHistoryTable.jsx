@@ -19,10 +19,13 @@ import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
 import { TIME_FORMAT } from "@config/app-config";
 import TablePagination from "@mui/material/TablePagination";
+import { getCurrencyByCountryCode } from "@utils/common.js";
 
 function Row(props) {
   const { row } = props;
   const [open, setOpen] = React.useState(false);
+
+  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
 
   return (
     <React.Fragment>
@@ -44,7 +47,7 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          ${row.totalAmount}
+          {`${countryCurrancy}${row?.totalAmount}`}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.quantity}
