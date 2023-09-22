@@ -1,5 +1,5 @@
 import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
-import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, clientGenders, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
 import React, { lazy, useEffect, useState, useRef } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
@@ -428,8 +428,8 @@ export default function profile() {
                     helperText={errors.gender ? errors.gender.message : null}
                     SelectProps={ClientStyles().dropdownBackground}
                   >
-                    {genders &&
-                      genders.map((option) => (
+                    {clientGenders &&
+                      clientGenders.map((option) => (
                         <MenuItem key={option.key} value={option.value} sx={CommonStyleConstants().selectListItem}>
                           {option.label}
                         </MenuItem>
