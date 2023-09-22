@@ -1,4 +1,4 @@
-import { Box, Chip, InputAdornment, TextField, Typography, TablePagination } from "@mui/material";
+import { Box, InputAdornment, TextField, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { useEffect, useState, useRef, useCallback } from "react";
 import { closeSnackBar } from "@redux/slices/global";
@@ -8,16 +8,35 @@ import { useDispatch, useSelector } from "react-redux";
 import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
-import { useNavigate } from "react-router-dom";
 import debounce from "lodash.debounce";
 import "../index.scss";
 import { renderMemberStatus } from "@utils/calender";
+import PropTypes from "prop-types";
+
+const propTypes = {
+  columns: PropTypes.array.isRequired,
+  rows: PropTypes.array.isRequired,
+  id: PropTypes.string.isRequired,
+  paginationModel: PropTypes.objectOf(PropTypes.number.isRequired),
+  rowsPerPageOptions: PropTypes.array,
+  height: PropTypes.number,
+  autoHeight: PropTypes.bool,
+  sortColumn: PropTypes.string,
+  sortBy: PropTypes.string,
+  filters: PropTypes.bool,
+  title: PropTypes.string,
+  toggleTitle: PropTypes.bool,
+  hideFooter: PropTypes.bool,
+  emptyData: PropTypes.string,
+  hiddenColumnData: PropTypes.object,
+  rowClickAction: PropTypes.func
+};
 
 const defaultProps = {
   columns: [],
   rows: [],
   id: "externalId",
-  paginationModel: { page: 0, pageSize: 10 },
+  paginationModel: { page: 0, pageSize: 5 },
   rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
   height: 372,
   autoHeight: false,
@@ -27,7 +46,9 @@ const defaultProps = {
   title: "",
   toggleTitle: true,
   hideFooter: false,
-  emptyData: "No Data Found"
+  emptyData: "No Data Found",
+  hiddenColumnData: {},
+  rowClickAction: () => {}
 };
 
 const ClientTable = (props) => {
@@ -98,7 +119,21 @@ const ClientTable = (props) => {
     }
   ];
 
-  const { id, autoHeight, sortColumn, sortBy, filters, title, toggleTitle } = props;
+  const {
+    id,
+    autoHeight,
+    sortColumn,
+    sortBy,
+    filters,
+    title,
+    toggleTitle,
+    paginationModel,
+    rowsPerPageOptions,
+    hiddenColumnData,
+    rowClickAction
+  } = props;
+  const [pageSize, setPageSize] = useState(paginationModel);
+
   const [clientList, setClientList] = useState([]);
   const [passengersCount, setPassengersCount] = useState(0);
   const [controller, setController] = useState({
@@ -168,32 +203,13 @@ const ClientTable = (props) => {
     );
   };
 
-  const handleRowClick = (row) => {
-    navigate(`/client/details/${row.row.externalId}`);
-  };
-
-  const navigate = useNavigate();
+  const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
 
   const searchValue = (event) => {
     if (event?.target?.value?.length > 2) {
       setsearchedValue(event?.target?.value?.replace(/[\/\\]/g, "  "));
       setController({ ...controller, page: 0 });
     }
-  };
-
-  const handlePageChange = (event, newPage) => {
-    setController({
-      ...controller,
-      page: newPage
-    });
-  };
-
-  const handleChangeRowsPerPage = (event) => {
-    setController({
-      ...controller,
-      rowsPerPage: parseInt(event.target.value, 10),
-      page: 0
-    });
   };
 
   return (
@@ -217,10 +233,13 @@ const ClientTable = (props) => {
             <DataGrid
               rows={clientList}
               columns={columnsData}
+              pageSize={9}
+              rowsPerPageOptions={[10]}
               getRowId={(row) => row[id]}
               loading={isLoading}
-              pagination={false}
-              hideFooter={true}
+              onPaginationModelChange={(model) => setPageSize(model)}
+              pageSizeOptions={rowsPerPageOptions}
+              paginationModel={pageSize}
               sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
               autoHeight={autoHeight}
               initialState={{
@@ -232,15 +251,11 @@ const ClientTable = (props) => {
                 toolbar: Toolbar
               }}
               disableRowSelectionOnClick
-              onCellClick={(row) => handleRowClick(row)}
-            />
-            <TablePagination
-              component="div"
-              onPageChange={handlePageChange}
-              page={controller.page}
-              count={passengersCount}
-              rowsPerPage={controller.rowsPerPage}
-              onRowsPerPageChange={handleChangeRowsPerPage}
+              hideFooter={false}
+              hideFooterPagination={false}
+              onCellClick={rowClickAction}
+              columnVisibilityModel={columnVisibilityModel}
+              onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
             />
           </Box>
         </>
@@ -248,5 +263,6 @@ const ClientTable = (props) => {
     </>
   );
 };
+ClientTable.propTypes = propTypes;
 ClientTable.defaultProps = defaultProps;
 export default ClientTable;
