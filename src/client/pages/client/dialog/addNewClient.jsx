@@ -31,7 +31,7 @@ import moment from "moment/moment";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-
+import { get } from "lodash";
 const AddNewClient = (props) => {
   const {
     control,
@@ -162,7 +162,20 @@ const AddNewClient = (props) => {
   const items = JSON.parse(localStorage.getItem("app_meta"));
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  const selectedCountry =
+    locations.length &&
+    locations.filter((loc) => {
+      if (loc.id === defaultLocation.locationId) return loc;
+    });
 
+  useEffect(() => {
+    const obj = {
+      target: {
+        value: selectedCountry.length > 0 && get(selectedCountry[0], countryId)
+      }
+    };
+    handleCountryChange(obj);
+  }, []);
   const onSubmit = (data) => {
     setaddClicked(true);
     setLoading(true);
@@ -395,6 +408,8 @@ const AddNewClient = (props) => {
                             id="outlined-select-currency"
                             sx={ClientStyles().dropdownInputStyle}
                             select
+                            value={selectedCountry[0].countryId}
+                            disabled={selectedCountry.length > 0}
                             onChange={(value) => {
                               handleCountryChange(value);
                             }}
