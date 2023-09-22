@@ -13,7 +13,7 @@ import {
   CircularProgress
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, genders } from "@config/app-config";
+import { REGEX, clientGenders } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
@@ -324,8 +324,8 @@ const AddNewClient = (props) => {
                             helperText={errors.Gender ? errors.Gender.message : null}
                             SelectProps={ClientStyles().dropdownBackground}
                           >
-                            {genders &&
-                              genders.map((option) => (
+                            {clientGenders &&
+                              clientGenders.map((option) => (
                                 <MenuItem
                                   key={option.key}
                                   value={option.value}
