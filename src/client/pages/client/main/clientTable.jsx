@@ -206,7 +206,7 @@ const ClientTable = (props) => {
   };
 
   const handleRowClick = (row) => {
-    navigate(`/client/details/${row.row.externalId}`);
+    navigate(`/client/details/${row?.row?.externalId}`);
   };
 
   const navigate = useNavigate();
