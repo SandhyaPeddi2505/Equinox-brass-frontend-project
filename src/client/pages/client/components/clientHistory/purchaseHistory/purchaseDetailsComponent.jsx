@@ -194,20 +194,20 @@ const PurchaseDetailsComponent = (props) => {
                   <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>${mainData?.paymentDetails?.netPrice}</Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={9} md={9}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>
                       {locales[language].EXTRA_DISCOUNT}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>
                       ${mainData?.paymentDetails?.extraDiscount || 0}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={9} md={9}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>${mainData?.paymentDetails?.tax}</Typography>
                   </Grid>
                   <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
@@ -293,20 +293,20 @@ const PurchaseDetailsComponent = (props) => {
                   <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>${mainData?.paymentDetails?.netPrice}</Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={9} md={9}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>
                       {locales[language].EXTRA_DISCOUNT}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>
                       ${mainData?.paymentDetails?.extraDiscount || 0}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={9} md={9}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>${mainData?.paymentDetails?.tax}</Typography>
                   </Grid>
                   <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
