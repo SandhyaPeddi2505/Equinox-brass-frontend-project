@@ -885,6 +885,7 @@ const CalenderView = ({
         endOfWeek={endOfWeek}
         weekStartDate={weekStartDate}
         calendarView={calendarView}
+        showMyCalendar={showMyCalendar}
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
