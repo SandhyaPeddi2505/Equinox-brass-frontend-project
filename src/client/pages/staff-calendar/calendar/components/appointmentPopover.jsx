@@ -100,7 +100,10 @@ export default function AppointmentPopover({
     // Fetching Time Slot Start
     const selectedService = selectedEvent?.services ?? [];
     if (selectedService.length) {
-      const eventTypeId = _first(selectedService)?.id;
+      const eventTypeId = selectedEvent?.services?.find(
+        (item) => item.eventInstanceId === selectedEvent?.eventInstanceId
+      )?.id;
+
       const addons = _first(selectedService)?.addOn?.map((addon) => addon.id);
       const resourceId = selectedEvent?.resourceId;
       const apiPayload = {
