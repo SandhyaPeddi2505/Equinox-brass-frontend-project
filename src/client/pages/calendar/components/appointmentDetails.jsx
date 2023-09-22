@@ -178,7 +178,7 @@ const AppointmentDetails = () => {
     setIsOpenAppointmentDialog(false);
   };
   const handleBackButton = () => {
-    const selectedDate = getYearMonthDateFormat(selectedEvent?.start);
+    const selectedDate = selectedEvent?.start;
     navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar, calendarView } });
   };
 
