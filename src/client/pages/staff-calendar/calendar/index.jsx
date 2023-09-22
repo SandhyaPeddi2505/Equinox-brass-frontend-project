@@ -176,7 +176,7 @@ const CalenderView = ({
                 resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap);
               }
             });
-            if ((selectedLocation?.locationId === resource?.locationId || showMyCalendar)) {
+            if (selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
               if (
                 resource.eventInstanceId !== 0 &&
                 (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
@@ -420,7 +420,9 @@ const CalenderView = ({
   const handleCancelAppointment = (employeeId, resource) => {
     const filteredCancelEvent = cancelledEvents?.filter((item) => item.employeeId === employeeId);
     if (filteredCancelEvent.length === 1) {
-      navigate("/appointment-details", { state: { selectedEvent: filteredCancelEvent[0], showMyCalendar } });
+      navigate("/appointment-details", {
+        state: { selectedEvent: filteredCancelEvent[0], showMyCalendar, calendarView }
+      });
     } else {
       setCancelEventDialogData(filteredCancelEvent);
       setShowCancelEventPopup(true);
@@ -883,6 +885,7 @@ const CalenderView = ({
         endOfWeek={endOfWeek}
         weekStartDate={weekStartDate}
         calendarView={calendarView}
+        showMyCalendar={showMyCalendar}
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>

@@ -33,7 +33,8 @@ export default function ClientCancelAppointment(props) {
     practitionerDetails,
     endOfWeek,
     weekStartDate,
-    calendarView
+    calendarView,
+    showMyCalendar
   } = props;
 
   const handleClose = () => {
@@ -43,7 +44,7 @@ export default function ClientCancelAppointment(props) {
     item.practitionerDetails = practitionerDetails;
     item.start = selectedDate;
     closeDialog();
-    navigate("/appointment-details", { state: { selectedEvent: item } });
+    navigate("/appointment-details", { state: { selectedEvent: item, showMyCalendar, calendarView } });
   };
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -90,8 +91,8 @@ export default function ClientCancelAppointment(props) {
                     {item && item?.services && item?.services?.length && (
                       <>
                         <Typography sx={DialogStyles().cancelServiceName}>
-                          {item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.parentServiceName ||
-                            item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.name}
+                          {item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.parentServiceName}{" "}
+                          {item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.name}
                         </Typography>
                         <Typography sx={DialogStyles().cancelServiceName}>
                           {item.services
