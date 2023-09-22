@@ -1,6 +1,7 @@
 import {
   Box,
   Button,
+  CircularProgress,
   Dialog,
   DialogContent,
   DialogContentText,
@@ -9,8 +10,7 @@ import {
   Grid,
   MenuItem,
   TextField,
-  Typography,
-  CircularProgress
+  Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, clientGenders } from "@config/app-config";
@@ -26,12 +26,13 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { closeSnackBar } from "@redux/slices/global";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { get } from "lodash";
 import { locales } from "@translations";
 import moment from "moment/moment";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { get } from "lodash";
+
 const AddNewClient = (props) => {
   const {
     control,
@@ -102,7 +103,6 @@ const AddNewClient = (props) => {
     reset();
     setLocation("");
     setcitiesId("");
-    setCountryId("");
     setStateId("");
     setaddClicked(false);
     dialogHandleClose();
@@ -171,7 +171,7 @@ const AddNewClient = (props) => {
   useEffect(() => {
     const obj = {
       target: {
-        value: selectedCountry.length > 0 && get(selectedCountry[0], countryId)
+        value: selectedCountry.length > 0 && selectedCountry[0]?.countryId
       }
     };
     handleCountryChange(obj);
