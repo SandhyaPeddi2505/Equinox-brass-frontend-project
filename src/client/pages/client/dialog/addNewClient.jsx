@@ -193,6 +193,7 @@ const AddNewClient = (props) => {
       addressLine1: data.Address,
       city: data.city,
       countryId,
+      countryCode: items.countries[countryId]?.code,
       stateId,
       zip: data.Zip,
       createdBy,
