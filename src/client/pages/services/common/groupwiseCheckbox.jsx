@@ -306,7 +306,6 @@ const GroupwiseCheckbox = ({
                       <TreeItem
                         sx={{
                           ".MuiTreeItem-content": {
-                            padding: "10px 8px",
                             "&:hover": {
                               backgroundColor: "transparent !important"
                             },
@@ -341,7 +340,6 @@ const GroupwiseCheckbox = ({
                         label={displayName}
                         sx={{
                           ".MuiTreeItem-content": {
-                            padding: "10px 8px",
                             "&:hover": {
                               backgroundColor: "transparent !important"
                             },
@@ -350,7 +348,6 @@ const GroupwiseCheckbox = ({
                             }
                           },
                           "&.treeSubGroup > .MuiTreeItem-content": {
-                            padding: "10px 8px",
                             "&:hover": {
                               backgroundColor: "transparent !important"
                             }
@@ -363,7 +360,6 @@ const GroupwiseCheckbox = ({
                               <TreeItem
                                 sx={{
                                   ".MuiTreeItem-content": {
-                                    padding: "10px 8px",
                                     "&:hover": {
                                       backgroundColor: "transparent !important"
                                     },
@@ -404,7 +400,6 @@ const GroupwiseCheckbox = ({
                   nodeId={serviceId}
                   sx={{
                     ".MuiTreeItem-content": {
-                      padding: "10px 8px",
                       "&:hover": {
                         backgroundColor: "transparent !important"
                       },

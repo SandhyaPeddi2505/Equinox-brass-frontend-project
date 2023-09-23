@@ -288,12 +288,13 @@ const CalendarStyles = () => {
     fontSize: "12px",
     color: "#000",
     fontWeight: "400",
-    paddingTop: "4px"
+    paddingTop: "4px",
+    lineHeight: "12px"
   };
   const eventDurationText = {
     fontWeight: "400",
     fontSize: "12px",
-    lineHeight: "18px",
+    lineHeight: "10px",
     textIndent: 0, // Adjust this value based on the desired leading
     color: "#44455D",
     marginTop: "5px"
@@ -481,7 +482,6 @@ const CalendarStyles = () => {
     fontSize: "10px",
     fontWeight: "600",
     lineHeight: "12px",
-    textTransform: "capitalize",
     marginTop: "3px",
     marginRight: "0px",
     marginLeft: "0px"
@@ -1231,7 +1231,7 @@ const CalendarStyles = () => {
     overflowY: "auto",
     border: 1,
     borderColor: (theme) => theme.palette.secondary.lightGrey,
-    borderRadius: "8px",
+    borderRadius: "8px"
   };
   const paymentCardBox = {
     display: "flex",
@@ -1259,10 +1259,22 @@ const CalendarStyles = () => {
   };
 
   const paymentCardContainer = {
-    margin: "0px 10px",
+    margin: "0px 10px"
   };
 
+  const notesTitle = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: (theme) => theme.palette.dark.main,
+    marginBottom: "10px"
+  };
+  const notesDescription = {
+    marginTop: "5px",
+    marginBottom: "10px"
+  };
   return {
+    notesDescription,
+    notesTitle,
     cancelBarBox,
     cancelCount,
     cancelCountText,

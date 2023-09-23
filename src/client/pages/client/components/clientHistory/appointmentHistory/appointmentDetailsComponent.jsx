@@ -148,7 +148,7 @@ const AppointmentDetailsComponent = (props) => {
                   <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
                     {countryCurrancy} {totalAmount.toFixed(2)}
                   </Typography>
-                  <Button sx={ClientStyles().reorderButton}>{locales[language].REBOOK_BUTTON}</Button>
+                  {/* <Button sx={ClientStyles().reorderButton}>{locales[language].REBOOK_BUTTON}</Button> */}
                 </Grid>
               </Grid>
             </Grid>

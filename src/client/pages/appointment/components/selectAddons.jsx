@@ -8,17 +8,23 @@ import {
   IconButton,
   Typography
 } from "@mui/material";
-import React, { useEffect, useState, useRef } from "react";
-import CloseIcon from "@mui/icons-material/Close";
-import SearchInput from "@pages/appointment/components/searchInput";
-import YourAddOnSelection from "@pages/appointment/components/yourAddonSelections";
-import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
-import { locales } from "@translations";
+import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
-import { showSnackBar } from "@redux/slices/global";
+
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import Backdrop from "@components/loader";
+import CloseIcon from "@mui/icons-material/Close";
+import CustomTooltip from "./tootlTip";
+import { SERVICE_TYPES } from "@config/app-config";
+import SearchInput from "@pages/appointment/components/searchInput";
+import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+import YourAddOnSelection from "@pages/appointment/components/yourAddonSelections";
+import { first as _first } from "lodash";
+import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { getFullServiceName } from "../../../utils/appointment";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+
 function SelectAddons({
   selectedServicesList,
   serviceAddOns,
@@ -34,7 +40,12 @@ function SelectAddons({
   const [isLoading, setIsLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const servicePackagesData = useSelector((state) => state?.servicePackage?.data?.data);
   const dispatch = useDispatch();
+
+  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
+  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+  const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
 
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
@@ -86,6 +97,25 @@ function SelectAddons({
     return hasAddOnsForSelectedServices;
   };
 
+  const isAddOnAvailableInPackages = (eventCode) => {
+    let addOnData;
+    if (servicePackagesData?.length) {
+      servicePackagesData.forEach((element) => {
+        if ((element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase()) && element.services?.length) {
+            element.services.forEach((item) => {
+            if (
+              item.eventServiceType === SERVICE_TYPES.ADDONS &&
+              (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
+            ) {
+              addOnData = { ...item, quantity: element.quantity, packageId: element.id };
+              return "";
+            }
+          });
+        }
+      });
+    }
+    return addOnData;
+  };
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
@@ -131,6 +161,7 @@ function SelectAddons({
 
                           {service.addons.map((item) => {
                             if (item.name.toLowerCase().includes(searchParam)) {
+                              const addOnPackage = isAddOnAvailableInPackages(item.eventCode);
                               return (
                                 <Grid item lg={12} md={12} key={item.id}>
                                   <FormControlLabel
@@ -150,12 +181,25 @@ function SelectAddons({
                                     onChange={() =>
                                       handleAddOnChange({
                                         ...item,
+                                        isPackageAddon: Boolean(addOnPackage),
+                                        quantity: addOnPackage ? addOnPackage.quantity : 0,
                                         serviceName: service.serviceName,
                                         parentServiceName: serviceDetails?.parentServiceName,
                                         serviceId: service.serviceId
                                       })
                                     }
                                   />
+                                  {Boolean(addOnPackage) && (
+                                    <CustomTooltip
+                                      title={locales[language].PART_OF_PACKAGE}
+                                      placement="right"
+                                      size="lg"
+                                      variant="outline"
+                                      color=""
+                                    >
+                                      <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                                    </CustomTooltip>
+                                  )}
                                 </Grid>
                               );
                             }

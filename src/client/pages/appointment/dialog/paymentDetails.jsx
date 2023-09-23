@@ -52,7 +52,7 @@ function PaymentDetails({
   };
 
   const getAddCardTokenDetails = () => {
-    const custData = customerDetails || customerListData;
+    const custData = customerListData || customerDetails;
     const { state } = getCountryStateNameByIds(custData?.countryId, custData?.stateId);
     const payload = {
       memberId: custData?.externalId,
@@ -160,7 +160,7 @@ function PaymentDetails({
   };
 
   const updateClientCardsList = (clientUpdateInterval) => {
-    const custData = customerDetails || customerListData;
+    const custData = customerListData || customerDetails;
     dispatch(getClientDetails(custData?.externalId))
       .unwrap()
       .then((resp) => {

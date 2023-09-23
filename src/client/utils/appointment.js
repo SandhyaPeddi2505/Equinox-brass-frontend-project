@@ -1,6 +1,6 @@
+import { ANY_PRACTITIONER_IDS, DATE_CONFIG, GRATUITY, GRATUITY_TYPE, OTHER_MEETINGS } from "@config/app-config";
 import { find as _find, isEmpty } from "lodash";
 
-import { ANY_PRACTITIONER_IDS, GRATUITY_TYPE, OTHER_MEETINGS, DATE_CONFIG, GRATUITY } from "@config/app-config";
 import Icons from "@assets/images/icons";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { locales } from "@translations";
@@ -136,6 +136,8 @@ export const getTrainerPrefColors = (genderPreference, otherAppointmentTypeId) =
     case "non binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "non-binary":
+      return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
+    case "non_binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "any":
       return { primaryColor: "#E4FAF4", secondaryColor: "#56D8B7" };
@@ -328,7 +330,9 @@ export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ig
                   rate: item.rate,
                   tax: item.taxdetails,
                   cleanupTime: item.cleanupTime,
-                  duration: item.duration
+                  duration: item.duration,
+                  isPackageAddon: item.isPackageAddon,
+                  quantity: item.quantity
                 };
               });
             }
@@ -414,8 +418,8 @@ export const getAllParentServiceNames = (services, parentServiceIdList, list = [
   if (services?.length) {
     services.forEach((item) => {
       if (parentServiceIdList.includes(item.id) || parentServiceIdList.includes(item.serviceId)) {
-        if (item.name) {
-          list.push(item.name);
+        if (item.displayName || item.name) {
+          list.push(item.displayName || item.name);
         } else if (item.serviceName) {
           list.push(item.serviceName);
         }
@@ -516,6 +520,10 @@ export const isPastDate = (dateString) => {
     defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
   const targetDate = moment.tz(dateString, DATE_CONFIG.DATETIME_FORMAT, defaultLocation?.timezone);
-  const currentDate = moment().tz(defaultLocation?.timezone).startOf('day');
+  const currentDate = moment().tz(defaultLocation?.timezone).startOf("day");
   return targetDate.isBefore(currentDate);
+};
+
+export const getCountryIdByCountryCode = (countries, code) => {
+  return Number(Object.keys(countries).find((x) => countries[x]?.code?.toLowerCase() === code?.toLowerCase()));
 };

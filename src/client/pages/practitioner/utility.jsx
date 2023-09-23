@@ -27,7 +27,7 @@ export const filterTechnicianList = (event, setsearchedValue, setFilteredList, t
     return;
   }
   const filterBySearch = technicianList.filter((item) => {
-    if (item.firstName.toLowerCase().includes(searchVal.toLowerCase())) {
+    if (`${item.firstName} ${item.lastName}`.toLowerCase().includes(searchVal.toLowerCase())) {
       return item;
     } else if (String(item.employeeId).includes(searchVal)) {
       return item;

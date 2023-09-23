@@ -1,7 +1,8 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { apiCall } from "@config/http-config";
-import { REDUX_KEYS } from "@config/app-config";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+
 import { APPOINTMENTS } from "@config/api-config";
+import { REDUX_KEYS } from "@config/app-config";
+import { apiCall } from "@config/http-config";
 
 const initialState = {
   loading: false,
@@ -227,9 +228,12 @@ export const updateAppointment = createAsyncThunk("updateAppointment", (data) =>
 });
 export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (data) => {
   return apiCall({
-    url: APPOINTMENTS.fetchAddonsByServices(data.locationId),
+    url: APPOINTMENTS.fetchAddonsByServices(),
     method: "POST",
-    data: data.serviceIdsList
+    data: {
+      eventTypeIds : data.serviceIdsList,
+      locationId : data.locationId
+    }
   }).then((response) => response);
 });
 export const fetcCheckAvailiblityServices = createAsyncThunk("fetcCheckAvailiblityServices", (data) => {

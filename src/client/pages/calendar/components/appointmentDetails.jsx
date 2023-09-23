@@ -106,9 +106,7 @@ const AppointmentDetails = () => {
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
           setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
-          setIsPastAppointment(
-            isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start)
-          );
+          setIsPastAppointment(isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
         }
         setLoading(false);
       })
@@ -180,7 +178,7 @@ const AppointmentDetails = () => {
     setIsOpenAppointmentDialog(false);
   };
   const handleBackButton = () => {
-    const selectedDate = getYearMonthDateFormat(selectedEvent?.start);
+    const selectedDate = selectedEvent?.start;
     navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar, calendarView } });
   };
 
@@ -306,7 +304,7 @@ const AppointmentDetails = () => {
                   <ProfileDetails profileDetails={customerData?.profileDetails} />
                 </TabPanel>
                 <TabPanel value="3">
-                  <Notes notes={customerData?.appointmentNotes} />
+                  <Notes notes={customerData?.appointmentNotes} clientNotes={customerData?.clientNotes} />
                 </TabPanel>
               </TabContext>
             </Box>

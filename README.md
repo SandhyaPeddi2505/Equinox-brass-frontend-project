@@ -90,3 +90,4 @@ The consts are exported from the file individually so you can access `PORT` & `H
    npm run cypress open (Cypress test runner window will be opened. There select spec.js file to run tests)
 3. Check Coverage Report in Project Directory:
    coverage/lcov-report/index.html
+

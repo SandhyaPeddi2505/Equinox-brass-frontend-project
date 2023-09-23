@@ -321,6 +321,9 @@
   "NOTE_DATA": "Note data is not available",
   "SOAP": "SAVON",
   "GENERAL": "GÉNÉRAL",
+  "SOAP_NOTE": "Remarque sur le savon",
+  "GENERAL_NOTE": "Note générale",
+  "APPOINTMENT_NOTE": "Note de rendez-vous",
   "NOTE_ADDED_SUCCESS": "Notes ajoutées avec succès",
   "NOTE_TITLE": "Le titre de la remarque est obligatoire",
   "NOTE_ENTER": "Veuillez entrer le titre de la note",
@@ -447,6 +450,7 @@
   "SEARCH_CUSTOMERS": "Rechercher des clients",
   "SEARCH_CUSTOMERS_CAPTION": "Veuillez sélectionner le client par nom, identifiant de membre, e-mail",
   "DATE_CAPTION": "Veuillez sélectionner la date pour filtrer le planificateur",
+  "SELECT_JOINING_DATE": "Veuillez sélectionner la date d'adhésion",
   "GENDER_CAPTION": "Veuillez sélectionner le sexe pour filtrer le planificateur",
   "PROVIDER": "Fournisseuse",
   "MALE_PROVIDER": "Prestataire masculin",
@@ -499,7 +503,7 @@
   "ADD_CARD_FAILED_MSG": "Votre carte a été ajoutée avec succès. S'il n'apparaît pas, veuillez cliquer sur le bouton Actualiser",
   "REFRESH": "Actualiser",
   "ADD_CARD_SUCCESS_MSG": "Votre carte a été ajoutée avec succès.",
-  "CANCELLED": "Annulé",
+  "CANCELLED": "Annulé tardivement",
   "ADD_ON_DURATIONS": "Ajouter de la durée",
   "CREATED_SUCCESSFULLY": "Autre rendez-vous créé avec succès.",
   "SERVICE_PACKAGE_NOTE_1": "sélectionné parmi les packages ",
@@ -507,5 +511,7 @@
   "SERVICE_PACKAGE_NOTE_3": "sélectionné parmi les réguliers, le paiement sera donc effectué pour les réguliers uniquement.",
   "IS": "est",
   "ARE": "sont",
-  "ADD_CUSTOM_AVAILABILITY": "Ajouter une disponibilité cliente pour remplacer la disponibilité standard"
+  "AND": "et",
+  "ADD_CUSTOM_AVAILABILITY": "Ajouter une disponibilité cliente pour remplacer la disponibilité standard",
+  "NO_TIMESLOTS_ERRO_MSG": "Cette date et cette heure ne sont pas disponibles"
 }
