@@ -93,7 +93,7 @@ export default function PaymentDetails({
   const [gratuity, setGratuity] = useState(
     gratuityAmount
       ? getPriceFormat(getPercentage(gratuityAmount, subTotal))
-      : servicePaymentDetails?.gratuity?.paymentType === GRATUITY.CASH
+      : servicePaymentDetails?.gratuity?.paymentType?.toUpperCase() === GRATUITY.CASH
       ? GRATUITY.CASH
       : 15
   );
