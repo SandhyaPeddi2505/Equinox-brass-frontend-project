@@ -9,7 +9,7 @@ import {
   Paper,
   Typography
 } from "@mui/material";
-import { DATE_CONFIG, TIME_FORMAT, CALENDER_VIEWS } from "@config/app-config";
+import { CALENDER_VIEWS, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import { HeaderDateDayView, HeaderDateWeekView } from "../../../staff-calendar/calendar/components/customPickersDay";
 import React, { useEffect } from "react";
 
@@ -133,7 +133,7 @@ export default function ClientCancelAppointment(props) {
             })}
 
           <DialogActions sx={DialogStyles().cancelActionBtn}>
-            <Button onClick={handleClose} type="submit" autoFocus sx={DialogStyles().cancelOkBtn}>
+            <Button onClick={handleClose} type="submit" sx={DialogStyles().cancelOkBtn}>
               Okay
             </Button>
           </DialogActions>
