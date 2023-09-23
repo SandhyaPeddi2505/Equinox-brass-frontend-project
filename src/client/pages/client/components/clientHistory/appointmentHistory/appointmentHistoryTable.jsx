@@ -32,7 +32,7 @@ function Row(props) {
   const [open, setOpen] = React.useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const timezone = _first(locations?.filter((location) => location.id === locationId))?.timezone;
+  const timezone = _first(locations?.filter((location) => location.id === row.locationId))?.timezone;
 
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
 
@@ -116,6 +116,7 @@ export default function AppointmentHistoryTable(props) {
   const { cell, appointmentHistoryData } = props;
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
+  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -146,7 +147,7 @@ export default function AppointmentHistoryTable(props) {
           </TableHead>
           <TableBody>
             {appointmentHistoryData?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => (
-              row.cancelledReason !== "Rescheduled" && <Row key={index} row={row} />
+              row.cancelledReason !== "Rescheduled" && <Row key={index} row={row} locations={locations} />
             ))}
           </TableBody>
         </Table>

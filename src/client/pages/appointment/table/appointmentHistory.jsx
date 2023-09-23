@@ -26,7 +26,7 @@ function Row(props) {
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode)
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const timezone = _first(locations?.filter((location) => location.id === locationId))?.timezone;
+  const timezone = _first(locations?.filter((location) => location.id === row.locationId))?.timezone;
   let addOnAmount = 0;
   row?.serviceDetails?.map((service) =>
     service.addons?.map((addon) => {
@@ -93,7 +93,6 @@ Row.propTypes = {
 
 export default function AppointmentHistoryTable(props) {
   const { cell, appointmentHistoryData } = props;
-  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
 
   return (
@@ -113,7 +112,7 @@ export default function AppointmentHistoryTable(props) {
           </TableHead>
           <TableBody>
             {appointmentHistoryData?.length
-              ? appointmentHistoryData.map((row, index) => row.cancelledReason !== "Rescheduled" && <Row key={index} row={row} />)
+              ? appointmentHistoryData.map((row, index) => row.cancelledReason !== "Rescheduled" && <Row key={index} row={row} locations={locations} />)
               : ""}
           </TableBody>
         </Table>
