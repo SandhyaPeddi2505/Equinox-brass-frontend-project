@@ -16,7 +16,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PurchaseDetailsComponent from "@pages/client/components/clientHistory/purchaseHistory/purchaseDetailsComponent.jsx";
 import moment from "moment";
-import { DATE_CONFIG, CLIENT_HISTORY, TIME_FORMAT, CALCULATION_UNITS } from "@config/app-config";
+import { DATE_CONFIG, CLIENT_HISTORY, TIME_FORMAT } from "@config/app-config";
 import TablePagination from "@mui/material/TablePagination";
 import { getCurrencyByCountryCode } from "@utils/common.js";
 
