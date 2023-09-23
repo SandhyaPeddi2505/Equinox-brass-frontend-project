@@ -1,4 +1,3 @@
-import React, { useEffect } from "react";
 import {
   Box,
   Button,
@@ -10,16 +9,18 @@ import {
   Paper,
   Typography
 } from "@mui/material";
-import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
-import { useNavigate } from "react-router-dom";
-import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
-import { useSelector } from "react-redux";
-import rightArrowBlue from "@assets/images/svg/right-arrow-blue.svg";
+import { HeaderDateDayView, HeaderDateWeekView } from "../../../staff-calendar/calendar/components/customPickersDay";
+import React, { useEffect } from "react";
+
 import CloseIcon from "@mui/icons-material/Close";
-import { locales } from "@translations";
+import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import { get as _get } from "lodash";
-import { HeaderDateWeekView, HeaderDateDayView } from "../../../staff-calendar/calendar/components/customPickersDay";
+import { locales } from "@translations";
+import moment from "moment";
+import rightArrowBlue from "@assets/images/svg/right-arrow-blue.svg";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 export default function ClientCancelAppointment(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -33,8 +34,15 @@ export default function ClientCancelAppointment(props) {
     practitionerDetails,
     endOfWeek,
     weekStartDate,
-    calendarView
+    calendarView,
+    showMyCalendar
   } = props;
+
+  cancelEventDialogData?.sort((a, b) => {
+    const dateA = new Date(a.startTime);
+    const dateB = new Date(b.startTime);
+    return dateA - dateB;
+  });
 
   const handleClose = () => {
     closeDialog();
@@ -43,7 +51,7 @@ export default function ClientCancelAppointment(props) {
     item.practitionerDetails = practitionerDetails;
     item.start = selectedDate;
     closeDialog();
-    navigate("/appointment-details", { state: { selectedEvent: item } });
+    navigate("/appointment-details", { state: { selectedEvent: item, showMyCalendar, calendarView } });
   };
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -90,8 +98,8 @@ export default function ClientCancelAppointment(props) {
                     {item && item?.services && item?.services?.length && (
                       <>
                         <Typography sx={DialogStyles().cancelServiceName}>
-                          {item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.parentServiceName ||
-                            item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.name}
+                          {item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.parentServiceName}{" "}
+                          {item.services.find((x) => x.eventInstanceId === item.eventInstanceId)?.name}
                         </Typography>
                         <Typography sx={DialogStyles().cancelServiceName}>
                           {item.services

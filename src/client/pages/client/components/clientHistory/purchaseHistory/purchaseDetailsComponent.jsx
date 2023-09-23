@@ -10,11 +10,14 @@ import { locales } from "@translations";
 import moment from "moment";
 import { useSelector } from "react-redux";
 import { calculateNetPrice } from "@utils/client";
+import { getCurrencyByCountryCode } from "@utils/common.js";
 
 const PurchaseDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { mainData } = props;
+
+  const countryCurrancy = getCurrencyByCountryCode(mainData?.paymentDetails?.countryCode || "US");
 
   const typeDetail = (mainData) => {
     if (mainData?.type?.toUpperCase() === CLIENT_HISTORY.PRODUCT?.toUpperCase()) {
@@ -83,21 +86,21 @@ const PurchaseDetailsComponent = (props) => {
                       {calculateNetPrice(mainData?.paymentDetails?.unitPrice, mainData?.paymentDetails?.quantity)}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={9} md={9}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>
                       {locales[language].EXTRA_DISCOUNT}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>
                       {CALCULATION_UNITS.DOLLAR}
                       {mainData?.paymentDetails?.extraDiscount || 0}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={9} md={9}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>
                       {CALCULATION_UNITS.DOLLAR}
                       {mainData?.paymentDetails?.tax}
@@ -183,34 +186,33 @@ const PurchaseDetailsComponent = (props) => {
                   </Grid>
                   <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>
-                      {CALCULATION_UNITS.DOLLAR}
+                      {countryCurrancy}
                       {mainData?.paymentDetails?.unitPrice}
                     </Typography>
                   </Grid>
                   <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>
-                      {CALCULATION_UNITS.DOLLAR}
+                      {countryCurrancy}
                       {calculateNetPrice(mainData?.paymentDetails?.unitPrice, mainData?.paymentDetails?.quantity)}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={9} md={9}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>
                       {locales[language].EXTRA_DISCOUNT}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>
-                      {CALCULATION_UNITS.DOLLAR}
+                      {countryCurrancy} 
                       {mainData?.paymentDetails?.extraDiscount || 0}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={9} md={9}>
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
                   </Grid>
-                  <Grid item lg={6} md={6}>
+                  <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>
-                      {CALCULATION_UNITS.DOLLAR}
-                      {mainData?.paymentDetails?.tax}
+                      {`${countryCurrancy}${mainData?.paymentDetails?.tax}`}
                     </Typography>
                   </Grid>
                   <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
@@ -223,8 +225,7 @@ const PurchaseDetailsComponent = (props) => {
                   </Grid>
                   <Grid item lg={6} md={6} sx={{ textAlign: "end" }}>
                     <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
-                      {CALCULATION_UNITS.DOLLAR}
-                      {mainData?.paymentDetails?.grandTotal}
+                      {`${countryCurrancy}${mainData?.paymentDetails?.grandTotal}`}
                     </Typography>
                     {/* <Button sx={ClientStyles().reorderButton}>{locales[language].REORDER_BUTTON}</Button> */}
                   </Grid>
