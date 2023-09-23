@@ -22,7 +22,7 @@ const PurchaseDetailsComponent = (props) => {
         <Box sx={{ backgroundColor: "#F5F9FF", minWidth: 1000 }}>
           <Box sx={{ ml: 3 }}>
             <Grid container>
-              <Grid item lg={8} md={8} sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}>
+              <Grid item lg={7} md={7} sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}>
                 <Grid container spacing={2} sx={{ mt: 1 }}>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].INVOICE_ID}</Typography>
@@ -46,7 +46,7 @@ const PurchaseDetailsComponent = (props) => {
                   </Grid>
                 </Grid>
               </Grid>
-              <Grid item lg={4} md={4} sx={{ paddingLeft: "36px", paddingRight: "36px" }}>
+              <Grid item lg={5} md={5} sx={{ paddingLeft: "36px", paddingRight: "36px" }}>
                 <Grid item lg={12} md={12} sx={{ mt: 2, mb: 2 }}>
                   <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PAYMENT_DETAILS}</Typography>
                 </Grid>
@@ -129,7 +129,7 @@ const PurchaseDetailsComponent = (props) => {
         <Box sx={{ backgroundColor: "#F5F9FF", minWidth: 1000 }}>
           <Box sx={{ ml: 3 }}>
             <Grid container>
-              <Grid item lg={8} md={8} sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}>
+              <Grid item lg={7} md={7} sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}>
                 <Grid container spacing={2} sx={{ mt: 1 }}>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].INVOICE_ID}</Typography>
@@ -156,7 +156,7 @@ const PurchaseDetailsComponent = (props) => {
                   </Grid> */}
                 </Grid>
               </Grid>
-              <Grid item lg={4} md={4} sx={{ paddingLeft: "36px", paddingRight: "36px" }}>
+              <Grid item lg={5} md={5} sx={{ paddingLeft: "36px", paddingRight: "36px" }}>
                 <Grid item lg={12} md={12} sx={{ mt: 2, mb: 2 }}>
                   <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PAYMENT_DETAILS}</Typography>
                 </Grid>
