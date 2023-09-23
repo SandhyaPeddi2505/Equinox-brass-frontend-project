@@ -523,6 +523,7 @@ const CalenderView = ({
                   lineHeight: "18px",
                   paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
+                  width: "50%",
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >
@@ -530,7 +531,7 @@ const CalenderView = ({
               </Typography>
               {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                  {event?.trainerPref.replace(/_/g, " ")}
+                  {event?.trainerPref.replace(/_/g, " ").toLowerCase().toUpperCase()}
                 </Typography>
               ) : (
                 ""
