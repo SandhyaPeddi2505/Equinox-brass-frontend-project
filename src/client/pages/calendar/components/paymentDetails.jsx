@@ -22,7 +22,6 @@ import { useDispatch, useSelector } from "react-redux";
 import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -37,22 +36,24 @@ import { useForm } from "react-hook-form";
 import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { first as _first, get as _get } from "lodash";
+import CommonStyleConstants from "@components/CommonStyleConstants";
+import AppointmentCardOnFile from "../components/collapse/appointmentCardOnFile";
 
 export default function PaymentDetails({
+  appointmentDetails,
   servicePaymentDetails,
   serviceDetails,
   customerDetails,
   selectedEvent,
   setIsPaid,
   serviceName,
-  currencyCode,
-  appointmentDetails
+  currencyCode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [isMarkPopUpOpen, setIsMarkUpOpen] = useState(false);
   const [isUpdateForm, setIsUpdateForm] = useState(false);
-  const [isServicePaymentExpanded, setIsServicePaymentExpanded] = useState(false);
+  const [isServicePaymentExpanded, setIsServicePaymentExpanded] = useState(true);
   const [updatedBy, setUpdatedBy] = useState("");
   const [invoiceId, setInvoiceId] = useState("");
   const [customGratuityValue, setCustomGratuityValue] = useState("");
@@ -68,6 +69,8 @@ export default function PaymentDetails({
     { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
     _get(CUSTOM_GRATUITY, `[1]`)
   ];
+  const [isCardOnFileEdit, setIsCardOnFileEdit] = useState(false);
+
   /* This is for temporary purpose, once we are good with the data then we are going to change */
   const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   const navigations = useSelector((state) => state.navigationMenus);
@@ -118,9 +121,6 @@ export default function PaymentDetails({
   const handleGratuityEdit = () => {
     setIsEdit(!isEdit);
     setIsSaveEnable(false);
-  };
-  const handleGratuityDelete = () => {
-    setGratuityAmount(0);
   };
   const isAdmin = isAdminTrue();
   const handleMarkAsDone = () => {
@@ -656,6 +656,22 @@ export default function PaymentDetails({
             <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
               <Divider sx={CalendarStyles().grandTotalDivider}></Divider>
             </Grid>
+            <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
+              <Typography sx={CalendarStyles().gratuityText}>{locales[language].CARD_ON_FILE}</Typography>
+            </Grid>
+            <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
+              <img
+                src={EditIconBlue}
+                onClick={() => setIsCardOnFileEdit(!isCardOnFileEdit)}
+                style={CalendarStyles().editIcon}
+              />
+            </Grid>
+            <Grid item lg={12} md={12} sx={CalendarStyles().gridAlignStart}>
+              <Collapse in={isCardOnFileEdit} timeout="auto" unmountOnExit>
+                <AppointmentCardOnFile appointmentDetails={appointmentDetails} />
+              </Collapse>
+            </Grid>
+
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>{locales[language].GRAND_TOTAL}</Typography>
             </Grid>
