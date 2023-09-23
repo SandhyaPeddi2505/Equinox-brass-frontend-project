@@ -140,7 +140,7 @@ function BookingSummaryRightPanel({
                     item?.trainerPref
                   ) {
                     const appointmentsCount = getAppointmentCount(item?.id) || 1;
-                    const selectedItemCount = appointmentsCount > item.quantity ? item?.quantity : appointmentsCount;
+                    const selectedItemCount = appointmentsCount > item?.quantity ? item?.quantity : appointmentsCount;
                     const isShowPricing = item?.isPackage ? appointmentsCount > item?.quantity : true;
                     return (
                       <>
