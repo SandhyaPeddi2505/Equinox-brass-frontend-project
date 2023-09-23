@@ -358,7 +358,6 @@ const CalendarStyles = () => {
     fontSize: "10px",
     fontWeight: "600",
     lineHeight: "12px",
-    textTransform: "capitalize",
     marginTop: "3px",
     marginRight: "0px",
     marginLeft: "0px"
