@@ -112,7 +112,7 @@ module.exports = {
   clientGenders: [
     { key: "1", value: "male", label: "Male" },
     { key: "2", value: "female", label: "Female" },
-    { key: "3", value: "non binary", label: "Other" }
+    { key: "3", value: "non binary", label: "Non Binary" }
   ],
   FilterAllTypes: [
     { id: 0, name: "All Notes" },
@@ -453,7 +453,8 @@ module.exports = {
     COMPLETED: "Completed",
     NO_SHOW: "No Show",
     SCHEDULED: "Scheduled",
-    CANCELED: "Canceled"
+    CANCELED: "Canceled",
+    CHECKEDIN: "CheckedIn"
   },
   USER_APPROACH: {
     NEW: "NEW",

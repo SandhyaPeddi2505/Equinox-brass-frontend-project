@@ -236,7 +236,7 @@ const AppointmentDetails = () => {
         calendarView={calendarView}
       />
       <Grid container spacing={4}>
-        <Grid item lg={8} md={8}>
+        <Grid item lg={8} md={12}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
             <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -310,8 +310,9 @@ const AppointmentDetails = () => {
             </Box>
           </Paper>
         </Grid>
-        <Grid item lg={4} md={4}>
+        <Grid item lg={4} md={12}>
           <PaymentDetails
+            appointmentDetails={appointmentDetails}
             customerDetails={customerData}
             serviceDetails={customerData?.serviceDetail}
             servicePaymentDetails={customerData?.servicePaymentDetails}

@@ -1,7 +1,7 @@
 import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
-import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, clientGenders, successMessage } from "@config/app-config";
+import { CONSTANTS, DATE_CONFIG, REGEX, clientGenders, errorMessage, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
-import React, { lazy, useEffect, useState, useRef } from "react";
+import React, { lazy, useEffect, useRef, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -424,13 +424,21 @@ export default function profile() {
                     select
                     error={!!errors.gender}
                     label={locales[language].GENDER}
-                    value={String(field?.value?.toLowerCase())}
+                    value={clientGenders.find(item => item.value.replaceAll(" ", "") === field?.value?.toLowerCase())?.value}
                     helperText={errors.gender ? errors.gender.message : null}
                     SelectProps={ClientStyles().dropdownBackground}
                   >
                     {clientGenders &&
                       clientGenders.map((option) => (
-                        <MenuItem key={option.key} value={option.value} sx={CommonStyleConstants().selectListItem}>
+                        <MenuItem
+                          key={option.key}
+                          value={option.value}
+                          selected={
+                            personalDetails?.gender?.replaceAll(" ", "").toLowerCase() ===
+                            option.value.replaceAll(" ", "").toLowerCase()
+                          }
+                          sx={CommonStyleConstants().selectListItem}
+                        >
                           {option.label}
                         </MenuItem>
                       ))}
