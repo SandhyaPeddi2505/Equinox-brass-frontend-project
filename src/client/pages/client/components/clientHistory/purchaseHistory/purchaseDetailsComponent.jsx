@@ -153,10 +153,6 @@ const PurchaseDetailsComponent = (props) => {
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].LOCATION_ADDRESS}</Typography>
                     <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.location}</Typography>
                   </Grid>
-                  {/* <Grid item lg={4} md={4}>
-                    <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PAYMENT}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.service?.payment}</Typography>
-                  </Grid> */}
                 </Grid>
               </Grid>
               <Grid item lg={5} md={5} sx={{ paddingLeft: "36px", paddingRight: "36px" }}>
@@ -203,7 +199,7 @@ const PurchaseDetailsComponent = (props) => {
                   </Grid>
                   <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>
-                      {countryCurrancy} 
+                      {countryCurrancy}
                       {mainData?.paymentDetails?.extraDiscount || 0}
                     </Typography>
                   </Grid>
