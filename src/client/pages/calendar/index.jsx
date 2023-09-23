@@ -418,7 +418,7 @@ const CalenderView = ({
                   fontSize: "13px",
                   lineHeight: "18px",
                   paddingTop: "5px",
-                  width: "50%",
+                  width: "52%",
                   textIndent: 0, // Adjust this value based on the desired leading
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
