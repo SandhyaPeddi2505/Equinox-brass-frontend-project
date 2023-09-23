@@ -1,17 +1,17 @@
 import * as React from "react";
 
+import { APPOINTMENT_STATUS, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+
 import AppointmentDetailsComponent from "@pages/client/components/clientHistory/appointmentHistory/appointmentDetailsComponent.jsx";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
 import ClientStyles from "../../../ClientStyleConstants";
 import Collapse from "@mui/material/Collapse";
-import { DATE_CONFIG } from "@config/app-config";
 import IconButton from "@mui/material/IconButton";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
 import ServiceStyles from "@pages/client/ClientStyleConstants.js";
-import { TIME_FORMAT } from "@config/app-config";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -19,12 +19,20 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TablePagination from "@mui/material/TablePagination";
 import TableRow from "@mui/material/TableRow";
+import { first as _first } from "lodash";
 import { getCurrencyByCountryCode } from "@utils/common.js";
+import { locales } from "@translations";
 import moment from "moment";
+import { useSelector } from "react-redux";
+
+require("moment-timezone");
 
 function Row(props) {
-  const { row } = props;
+  const { row, locations } = props;
   const [open, setOpen] = React.useState(false);
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const timezone = _first(locations?.filter((location) => location.id === locationId))?.timezone;
 
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
 
@@ -34,7 +42,9 @@ function Row(props) {
       addOnAmount = addOnAmount + (addon?.rate || 0) + (addon?.taxAmount || 0);
     })
   );
-
+  const isApptCompleted = moment.tz(row.dateAndTime, timezone).isBefore(moment.tz(new Date(), timezone));
+  const apptDate = moment.tz(row.dateAndTime, timezone).format(DATE_CONFIG.DATE_FORMAT);
+  const apptTime = moment.tz(row.dateAndTime, timezone).format(TIME_FORMAT.TIME);
   const totalAmount = parseFloat((row?.paymentDetails?.grandTotal + addOnAmount).toFixed(2));
 
   return (
@@ -46,8 +56,7 @@ function Row(props) {
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.dateAndTime ? (
             <>
-              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
+              {`${apptDate} | ${apptTime}`}
             </>
           ) : (
             "--"
@@ -60,12 +69,12 @@ function Row(props) {
           {countryCurrancy} {totalAmount.toFixed(2)}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.status === "Scheduled" && moment(new Date(row?.dateAndTime)).isBefore(moment(new Date())) ? (
-            <Chip label="COMPLETED" sx={ClientStyles().memberChip}></Chip>
-          ) : row.status === "Scheduled" ? (
-            <Chip label="SCHEDULED" sx={ClientStyles().nonMemberChip}></Chip>
+          {(row.status === APPOINTMENT_STATUS.SCHEDULED || row.status === APPOINTMENT_STATUS.CHECKEDIN || row.status === APPOINTMENT_STATUS.COMPLETED) && isApptCompleted ? (
+            <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
+          ) : (row.status === APPOINTMENT_STATUS.SCHEDULED) ? (
+            <Chip label={locales[language].SCHEDULED} sx={ClientStyles().nonMemberChip}></Chip>
           ) : (
-            <Chip label="CANCELED" sx={ClientStyles().expiredChip}></Chip>
+            <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
           )}
         </TableCell>
         <TableCell>
@@ -137,7 +146,7 @@ export default function AppointmentHistoryTable(props) {
           </TableHead>
           <TableBody>
             {appointmentHistoryData?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => (
-              <Row key={index} row={row} />
+              row.cancelledReason !== "Rescheduled" && <Row key={index} row={row} />
             ))}
           </TableBody>
         </Table>
@@ -145,7 +154,7 @@ export default function AppointmentHistoryTable(props) {
       <TablePagination
         rowsPerPageOptions={[5, 10, 25, 50, 75, 100]}
         component="div"
-        count={appointmentHistoryData?.length}
+        count={appointmentHistoryData?.filter(item => item.cancelledReason !== "Rescheduled").length}
         rowsPerPage={rowsPerPage}
         page={page}
         onPageChange={handleChangePage}
