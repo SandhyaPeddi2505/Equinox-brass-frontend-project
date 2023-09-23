@@ -9,7 +9,7 @@ import {
   Paper,
   Typography
 } from "@mui/material";
-import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT, CALENDER_VIEWS } from "@config/app-config";
 import { HeaderDateDayView, HeaderDateWeekView } from "../../../staff-calendar/calendar/components/customPickersDay";
 import React, { useEffect } from "react";
 
@@ -50,6 +50,9 @@ export default function ClientCancelAppointment(props) {
   const navigateToViewDetails = (item, key) => {
     item.practitionerDetails = practitionerDetails;
     item.start = selectedDate;
+    if (calendarView === CALENDER_VIEWS.WEEK) {
+      item.start = weekStartDate;
+    }
     closeDialog();
     navigate("/appointment-details", { state: { selectedEvent: item, showMyCalendar, calendarView } });
   };
