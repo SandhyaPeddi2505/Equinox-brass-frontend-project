@@ -43,3 +43,7 @@ export const modifyNotesList = (notesList) => {
   }
   return [];
 };
+
+export const calculateNetPrice = (unitPrice, quantity) => {
+  return unitPrice * (quantity || 0);
+};

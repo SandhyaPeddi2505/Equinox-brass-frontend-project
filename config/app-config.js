@@ -426,7 +426,7 @@ module.exports = {
     CODE_500: 500
   },
   CLIENT_HISTORY: {
-    SERVICE_PACKAGES: "Service packages",
+    SERVICE_PACKAGES: "Service package",
     SERVICE: "Sevice",
     PRODUCT: "Product"
   },
