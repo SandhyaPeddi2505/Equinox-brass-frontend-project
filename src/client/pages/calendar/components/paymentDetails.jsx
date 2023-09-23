@@ -47,8 +47,7 @@ export default function PaymentDetails({
   selectedEvent,
   setIsPaid,
   serviceName,
-  currencyCode,
-  appointmentDetails
+  currencyCode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -122,9 +121,6 @@ export default function PaymentDetails({
   const handleGratuityEdit = () => {
     setIsEdit(!isEdit);
     setIsSaveEnable(false);
-  };
-  const handleGratuityDelete = () => {
-    setGratuityAmount(0);
   };
   const isAdmin = isAdminTrue();
   const handleMarkAsDone = () => {

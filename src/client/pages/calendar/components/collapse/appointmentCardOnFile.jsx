@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { Box, Typography, Grid, Divider, Button, Paper, RadioGroup } from "@mui/material";
+import { Box, Paper, RadioGroup } from "@mui/material";
 import CalendarStyles from "../../calendarStyleConstants";
 import Backdrop from "@components/loader";
 import CardFile from "@pages/client/components/profileComponent/cardFile";
@@ -32,7 +32,7 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
     const payload = {
       facilityId: appointmentDetails?.locationId, // -- -> Location Id
       memberId: appointmentDetails?.customer?.externalId, // ---> Member Id / external Id
-      paySourceId: _first(clientCardsList?.filter((x) => x.cardNumber === selectedCardNumber))?.paySourceId
+      paySourceId: _first(clientCardsList?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId
     };
     setIsLoading(true);
     dispatch(zeroDollarTransaction(payload))
@@ -63,6 +63,7 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
         }
       })
       .catch((err) => {
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -118,6 +119,16 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
     secure: true
   };
 
+  const handleAddCard = async () => {
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    const productToken = await getAddCardTokenDetails();
+    setCookie(COOKIE.PAYMENT_ADD_CARD.SOURCE.KEY, COOKIE.PAYMENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
+    setCookie(COOKIE.PAYMENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
+    setCookie(COOKIE.PAYMENT_ADD_CARD.REFERRER.KEY, COOKIE.PAYMENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
+
+    window.open(redirectURL);
+    handleReferesh();
+  };
   const getAddCardTokenDetails = () => {
     const custData = clientDetails;
     const { state } = getCountryStateNameByIds(custData?.countryId, custData?.stateId);
@@ -131,17 +142,6 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
       email: custData?.email
     };
     return postAxiosCall(payload);
-  };
-
-  const handleAddCard = async () => {
-    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
-    const productToken = await getAddCardTokenDetails();
-    setCookie(COOKIE.PAYMENT_ADD_CARD.SOURCE.KEY, COOKIE.PAYMENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
-    setCookie(COOKIE.PAYMENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
-    setCookie(COOKIE.PAYMENT_ADD_CARD.REFERRER.KEY, COOKIE.PAYMENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
-
-    window.open(redirectURL);
-    handleReferesh();
   };
 
   const handleReferesh = () => {
@@ -162,6 +162,50 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
         setIsLoading(false);
       }
     }, delayTime);
+  };
+
+  const handleRefereshButton = () => {
+    setIsLoading(true);
+    if (
+      getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY) &&
+      getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY).toLowerCase() !== STATUS_CHECKS.SUCCESS
+    ) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY),
+          type: STATUS_CHECKS.ERROR
+        })
+      );
+    }
+    updateClientCardsList();
+  };
+
+  const checkIsClientUpdated = () => {
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    const clientUpdateInterval = setInterval(() => {
+      updateClientCardsList(clientUpdateInterval);
+      if (timeLapsCount.current === 2) {
+        stopInterval(clientUpdateInterval);
+        showRetryMessage();
+      }
+    }, 4000);
+    setTimeout(() => {
+      stopInterval(clientUpdateInterval);
+    }, 12000);
+  };
+
+  const showRetryMessage = () => {
+    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
+    setIsLoading(false);
+    setShowRefreshButton(true);
+    dispatch(
+      showSnackBar({
+        open: true,
+        message: locales[language].ADD_CARD_FAILED_MSG,
+        type: STATUS_CHECKS.WARNING
+      })
+    );
   };
 
   const checkAddCardConfirmCookie = (intervalId) => {
@@ -189,24 +233,13 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
     }
   };
 
-  const checkIsClientUpdated = () => {
-    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
-    const clientUpdateInterval = setInterval(() => {
-      updateClientCardsList(clientUpdateInterval);
-      if (timeLapsCount.current === 2) {
-        stopInterval(clientUpdateInterval);
-        showRetryMessage();
-      }
-    }, 4000);
-  };
-
   const updateClientCardsList = (clientUpdateInterval) => {
     const custData = clientDetails;
     dispatch(getClientDetails(custData?.externalId))
       .unwrap()
       .then((resp) => {
         if (!showRefreshButton) {
-          if (resp?.data?.cardOnFile?.length <= cardsCount.current) {
+          if ((resp?.data?.cardOnFile?.length || 0) <= cardsCount.current) {
             timeLapsCount.current = timeLapsCount.current + 1;
           } else {
             stopInterval(clientUpdateInterval);
@@ -214,7 +247,7 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
           }
           setClientCardsList(resp?.data?.cardOnFile);
         } else {
-          if (resp?.data?.cardOnFile?.length > cardsCount.current) {
+          if ((resp?.data?.cardOnFile?.length || 0) > cardsCount.current) {
             setShowRefreshButton(false);
             dispatch(
               showSnackBar({
@@ -242,36 +275,6 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
     clearInterval(intervalId);
   };
 
-  const showRetryMessage = () => {
-    clearCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY);
-    setIsLoading(false);
-    setShowRefreshButton(true);
-    dispatch(
-      showSnackBar({
-        open: true,
-        message: locales[language].ADD_CARD_FAILED_MSG,
-        type: STATUS_CHECKS.WARNING
-      })
-    );
-  };
-
-  const handleRefereshButton = () => {
-    setIsLoading(true);
-    if (
-      getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY) &&
-      getCookie(COOKIE.PAYMENT_ADD_CARD.CONFIRM_MSG.KEY).toLowerCase() !== STATUS_CHECKS.SUCCESS
-    ) {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: getCookie(COOKIE.CLIENT_ADD_CARD.CONFIRM_MSG.KEY),
-          type: STATUS_CHECKS.ERROR
-        })
-      );
-    }
-    updateClientCardsList();
-  };
-
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
@@ -296,6 +299,7 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
         </RadioGroup>
         {showRefreshButton && (
           <Box
+            disabled={!showRefreshButton}
             onClick={() => {
               handleRefereshButton();
             }}
@@ -306,14 +310,13 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
           </Box>
         )}
         <Box
-          // disabled={!showRefreshIcon}
           onClick={() => {
             handleAddCard();
           }}
           sx={CalendarStyles().addNewGiftCard}
         >
           {locales[language].ADD_NEW_CARD}{" "}
-        </Box> 
+        </Box>
       </Box>
     </Paper>
   );
