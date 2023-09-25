@@ -69,13 +69,13 @@ const CalenderView = ({
   const [isPopOver, setIsPopOver] = useState(null);
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
-  const staffCalenderState = location?.state?.showMyCalendar;
+  const staffCalenderState = location?.state ? location?.state?.showMyCalendar : true;
   const staffCalendarView = location?.state?.calendarView;
   const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
   const dispatch = useDispatch();
   const [isRescheduled, setIsRescheduled] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [showMyCalendar, setShowMyCalendar] = useState(staffCalenderState || true);
+  const [showMyCalendar, setShowMyCalendar] = useState(staffCalenderState);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
   const [calendarView, setView] = useState(staffCalendarView || CALENDER_VIEWS.DAY);
@@ -141,8 +141,8 @@ const CalenderView = ({
 
     return isLocationMatch && isEventScheduled ? employeeCount + 1 : employeeCount;
   };
-  const isFromSelectedLocation = (locationId) => {
-    return showMyCalendar || Number(selectedLocation?.locationId) === Number(locationId);
+  const isFromSelectedLocation = (resource, selectedLocation) => {
+    return showMyCalendar || Number(selectedLocation?.locationId) === Number(resource.locationId);
   };
   const fetchDayEvents = (date) => {
     setIsLoading(true);
@@ -197,7 +197,7 @@ const CalenderView = ({
                 };
 
                 // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
-                if (isFromSelectedLocation(resource.locationId)) {
+                if (isFromSelectedLocation(resource, selectedLocation)) {
                   if (resource?.clients) {
                     resource?.clients?.map((client) => {
                       tempResourceObj.resourceId = client?.employeeId;
@@ -224,7 +224,7 @@ const CalenderView = ({
                   otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
                   otherAppointmentName: resource.otherAppointmentName
                 };
-                if (isFromSelectedLocation(resource.locationId)) {
+                if (isFromSelectedLocation(resource, selectedLocation)) {
                   if (resource?.clients) {
                     resource?.clients?.map((client) => {
                       tempResourceObj.resourceId = client?.employeeId;
