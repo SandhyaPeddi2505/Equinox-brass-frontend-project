@@ -1,7 +1,7 @@
 import { Box, Button, Grid, IconButton, TextField, Typography } from "@mui/material";
+import { DATE_CONFIG, clientGenders } from "@config/app-config";
 
 import ClientStyles from "../../ClientStyleConstants";
-import { DATE_CONFIG } from "@config/app-config";
 import MenuItem from "@mui/material/MenuItem";
 import React from "react";
 import { locales } from "@translations";
@@ -12,6 +12,8 @@ function personalDetails(props) {
   const { personalDetails, enableEdit } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  console.log(personalDetails)
 
   return (
     <>
@@ -82,7 +84,7 @@ function personalDetails(props) {
               {locales[language].GENDER}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {personalDetails?.gender}
+              {clientGenders.find(item => item.value.replaceAll(" ", "").toLowerCase() === personalDetails?.gender?.toLowerCase())?.label}
             </Typography>
           </Box>
         </Grid>

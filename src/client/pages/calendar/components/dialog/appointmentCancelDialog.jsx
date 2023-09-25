@@ -88,7 +88,9 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
   };
 
   useEffect(() => {
-    if (!isEmpty(formData.notes) && !isEmpty(formData.reason)) {
+    if (!isLessThan24 && !isEmpty(formData.reason)) {
+      setDisableSubmit(false);
+    } else if (!isEmpty(formData.notes) && !isEmpty(formData.reason)) {
       setDisableSubmit(false);
     } else {
       setDisableSubmit(true);
@@ -137,11 +139,11 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                     })}
                   </Typography>
                   <Typography sx={DialogStyles().appointmentDataboxTypography}>
-                    {customerData?.serviceDetail?.addons &&
-                      customerData?.serviceDetail?.addons?.length &&
-                      locales[language].ADDONS.toUpperCase() +
+                    {customerData?.serviceDetail?.addons && customerData?.serviceDetail?.addons?.length > 0
+                      ? locales[language].ADDONS.toUpperCase() +
                         ":" +
-                        customerData?.serviceDetail?.addons?.map((item) => item.name)}
+                        customerData?.serviceDetail?.addons?.map((item) => item.name)
+                      : ""}
                   </Typography>
                 </Box>
                 <Divider></Divider>
@@ -198,7 +200,7 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                           <FormControl fullWidth>
                             <InputLabel id="demo-simple-select-label">{locales[language].CANCEL_REASON}</InputLabel>
                             <Select
-                              label="{locales[language].CANCEL_REASON}"
+                              label={locales[language].CANCEL_REASON}
                               fullWidth
                               {...field}
                               error={error}
@@ -233,10 +235,16 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                   <Controller
                     name="notes"
                     control={control}
-                    rules={{
-                      required: errorMessage.Required,
-                      maxLength: { value: 500, message: errorMessage.maxLength }
-                    }}
+                    rules={
+                      isLessThan24
+                        ? {
+                            required: errorMessage.Required,
+                            maxLength: { value: 500, message: errorMessage.maxLength }
+                          }
+                        : {
+                            maxLength: { value: 500, message: errorMessage.maxLength }
+                          }
+                    }
                     render={({ field, fieldState: { error } }) => (
                       <>
                         <TextField

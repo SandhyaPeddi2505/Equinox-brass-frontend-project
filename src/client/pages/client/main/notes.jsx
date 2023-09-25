@@ -133,9 +133,16 @@ const Notes = (props) => {
     }
   }, [clientId]);
 
+  function removeHtmlTagsAndCountCharacters(input) {
+    const plainText = input.replace(/<[^>]*>/g, "");
+    const normalizedText = plainText.replace(/&nbsp;/g, " ");
+    const characterCount = normalizedText.length;
+    return characterCount;
+  }
+
   const onEditorChange = (e) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
-    const contentLength = cleanedContent.length;
+    const contentLength = removeHtmlTagsAndCountCharacters(e);
     setCharacterCount(contentLength);
     if (contentLength > maxCharacters) {
       setDisplayCountError(true);
@@ -147,7 +154,7 @@ const Notes = (props) => {
   const onEditorDiscriptionChange = (e) => {
     setAddDescreption(e);
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
-    const contentLength = cleanedContent.length;
+    const contentLength = removeHtmlTagsAndCountCharacters(e);
 
     if (contentLength > maxCharacters) {
       setDisplayCountError(true);
@@ -591,15 +598,15 @@ const Notes = (props) => {
                               )}
                             </Typography>
                             <Typography sx={ClientStyles().notesTimeDate}>
-                              {data?.modifiedBy ? (
+                              {data?.modifiedByName ? (
                                 <>
                                   {locales[language].MODIFIED_BY}
-                                  <span style={ClientStyles().notesTypoLabel}>{data?.modifiedBy}</span>
+                                  <span style={ClientStyles().notesTypoLabel}>{data?.modifiedByName}</span>
                                 </>
                               ) : (
                                 <>
                                   {locales[language].CREATED_BY}{" "}
-                                  <span style={ClientStyles().notesTypoLabel}>{data?.createdBy}</span>
+                                  <span style={ClientStyles().notesTypoLabel}>{data?.createdByName}</span>
                                 </>
                               )}
                             </Typography>
@@ -809,7 +816,7 @@ const Notes = (props) => {
                         <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
                         <Box sx={{ display: "flex" }}>
                           <Box sx={ClientStyles().defaultContent}>
-                            {selectedList?.modifiedBy ? selectedList?.modifiedBy : selectedList?.createdBy}
+                            {selectedList?.modifiedByName ? selectedList?.modifiedByName : selectedList?.createdByName}
                           </Box>
                           <FiberManualRecordRoundedIcon
                             fontSize="1px"

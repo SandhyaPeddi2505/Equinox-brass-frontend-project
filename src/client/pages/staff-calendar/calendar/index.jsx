@@ -176,7 +176,7 @@ const CalenderView = ({
                 resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap);
               }
             });
-            if ((selectedLocation?.locationId === resource?.locationId || showMyCalendar)) {
+            if (selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
               if (
                 resource.eventInstanceId !== 0 &&
                 (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
@@ -336,6 +336,9 @@ const CalenderView = ({
           });
           setOnlyMyAppointments(flatten(tempEvents));
           setCancelledEvents(flatten(tempCancelledEvents));
+        } else {
+          setCancelledEvents([]);
+          setOnlyMyAppointments([]);
         }
         setIsLoading(false);
       })
@@ -417,7 +420,9 @@ const CalenderView = ({
   const handleCancelAppointment = (employeeId, resource) => {
     const filteredCancelEvent = cancelledEvents?.filter((item) => item.employeeId === employeeId);
     if (filteredCancelEvent.length === 1) {
-      navigate("/appointment-details", { state: { selectedEvent: filteredCancelEvent[0], showMyCalendar } });
+      navigate("/appointment-details", {
+        state: { selectedEvent: filteredCancelEvent[0], showMyCalendar, calendarView }
+      });
     } else {
       setCancelEventDialogData(filteredCancelEvent);
       setShowCancelEventPopup(true);
@@ -518,6 +523,7 @@ const CalenderView = ({
                   lineHeight: "18px",
                   paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
+                  width: "52%",
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >
@@ -525,7 +531,7 @@ const CalenderView = ({
               </Typography>
               {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                  {event?.trainerPref.replace(/_/g, " ")}
+                  {event?.trainerPref.replace(/_/g, " ").toLowerCase().toUpperCase()}
                 </Typography>
               ) : (
                 ""
@@ -877,6 +883,10 @@ const CalenderView = ({
         cancelEventDialogData={cancelEventDialogData}
         selectedDate={defaultDate}
         practitionerDetails={practitionerSelected}
+        endOfWeek={endOfWeek}
+        weekStartDate={weekStartDate}
+        calendarView={calendarView}
+        showMyCalendar={showMyCalendar}
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
@@ -895,8 +905,8 @@ const CalenderView = ({
           />
           <Box onClick={(e) => handleClick(e)}>
             {showMyCalendar && calendarView === CALENDER_VIEWS.WEEK
-              ? HeaderDateWeekView(weekStartDate, endOfWeek)
-              : HeaderDateDayView(defaultDate)}
+              ? HeaderDateWeekView(weekStartDate, endOfWeek, false)
+              : HeaderDateDayView(defaultDate, false)}
           </Box>
           <img
             src={rightArrowPurple}
@@ -1092,7 +1102,9 @@ const CalenderView = ({
               onClick={() => handleCancelAppointment(currentUserId, cancelledEvents)}
             >
               <Typography component="div" sx={(CalendarStyles().resourceTitle, CalendarStyles().cancelCount)}>
-                {cancelledEvents?.filter((item) => item.employeeId === currentUserId)?.length + " Cancelled "}
+                {`${cancelledEvents?.filter((item) => item.employeeId === currentUserId)?.length} ${
+                  locales[language].CANCELLED
+                }`}
               </Typography>
             </Box>
           )}
