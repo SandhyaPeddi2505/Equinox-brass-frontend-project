@@ -56,7 +56,7 @@ const Client = (props) => {
     role.accessDetails?.some((access) => access.accessName === Permission?.ViewNotes)
   );
   let notesListData = notesList?.filter((note) => note.type === 2);
-  if ((hasManageSOAPNotes || hasViewSOAPnotes)) {
+  if (hasManageSOAPNotes || hasViewSOAPnotes) {
     notesListData = notesList;
   }
 
@@ -109,7 +109,7 @@ const Client = (props) => {
         sharingOptions={sharingOptions}
         noteTypes={noteTypes}
         notesList={notesListData}
-        hidefilter={(hasManageSOAPNotes || hasViewSOAPnotes)}
+        hidefilter={hasManageSOAPNotes || hasViewSOAPnotes}
         viewOnlyGeneralNotes={!(hasManageSOAPNotes || hasViewSOAPnotes)}
         manageSoapNotes={hasManageSOAPNotes}
         viewSoapNotes={hasViewSOAPnotes}
@@ -148,7 +148,7 @@ const Client = (props) => {
               <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
                 <Box sx={ClientStyles().userHeaderBoxContent}>
                   <img src={personalDetails?.profileImage} alt="logo-icon" style={ClientStyles().profileImageStyle} />
-                  <Typography sx={ClientStyles().profileTypography}>
+                  <Box sx={ClientStyles().profileTypography}>
                     {`${personalDetails?.firstName} ${personalDetails?.lastName}`}
                     <br />
                     <Box sx={{ display: "flex", mt: 1 }}>
@@ -163,7 +163,7 @@ const Client = (props) => {
                         {renderMemberStatus(personalDetails?.membershipStatus)}
                       </Typography>
                     </Box>
-                  </Typography>
+                  </Box>
                 </Box>
                 <TabContext value={activeTab}>
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
