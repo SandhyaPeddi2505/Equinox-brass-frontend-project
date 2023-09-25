@@ -83,7 +83,6 @@ function BookingSummaryRightPanel({
 
   const handleCustomGratuityChange = (event) => {
     const inputValue = event.target.value;
-    console.log(inputValue, inputValue);
     // Validate the input using a regular expression
     const isValidInput = REGEX.CUSTOM_GRATUITY.test(inputValue);
     if (isValidInput) {
