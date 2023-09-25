@@ -263,11 +263,7 @@ function BookingSummaryRightPanel({
                 })
               : ""}
           </Box>
-<<<<<<< HEAD
-          {servicePackages >= 0 && getAddonCount >= 0 && (
-=======
           {(servicePackages > 0 || getAddonCount > 0) && (
->>>>>>> 78b27d57e030d314d6fede7db8e4c78b60affc18
             <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
               <img src={InfoIcon} />
               <Typography sx={{ fontSize: "12px", paddingTop: "5px" }}>
