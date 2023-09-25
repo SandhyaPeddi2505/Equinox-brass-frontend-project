@@ -120,7 +120,7 @@ const NewAppointmentDialog = ({
       setIsClientDetails(false);
     }
   }, [detailsData]);
-  console.log({ practitionerDetails, serviceSelectionGrouped, allTabsPayload });
+
   useEffect(() => {
     setAllTabsPayload(serviceSelectionGrouped);
   }, [serviceSelectionGrouped]);
