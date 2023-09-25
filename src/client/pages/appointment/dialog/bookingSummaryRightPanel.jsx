@@ -251,7 +251,7 @@ function BookingSummaryRightPanel({
                 })
               : ""}
           </Box>
-          {(servicePackages >=0 && getAddonCount >=0) && (
+          {(servicePackages > 0 || getAddonCount > 0) && (
             <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
               <img src={InfoIcon} />
               <Typography sx={{ fontSize: "12px", paddingTop: "5px" }}>
