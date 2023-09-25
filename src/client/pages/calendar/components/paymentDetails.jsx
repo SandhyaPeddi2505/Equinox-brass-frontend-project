@@ -245,7 +245,7 @@ export default function PaymentDetails({
         modifiedBy: Number(currentUserId),
         clientId: selectedEvent?.clientId?.toString(),
         payment: {
-          paySourceId: appointmentDetails?.paysourceId?.toString(),
+          paySourceId: null,
           gratuity: getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount)
         }
       },
@@ -668,7 +668,11 @@ export default function PaymentDetails({
             </Grid>
             <Grid item lg={12} md={12} sx={CalendarStyles().gridAlignStart}>
               <Collapse in={isCardOnFileEdit} timeout="auto" unmountOnExit>
-                <AppointmentCardOnFile appointmentDetails={appointmentDetails} />
+                <AppointmentCardOnFile
+                  appointmentDetails={appointmentDetails}
+                  selectedEvent={selectedEvent}
+                  currentUserId={currentUserId}
+                />
               </Collapse>
             </Grid>
 
