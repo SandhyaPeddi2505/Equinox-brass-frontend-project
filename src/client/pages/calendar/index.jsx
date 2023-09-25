@@ -545,8 +545,7 @@ const CalenderView = ({
         customerId: request?.customerId?.externalId,
         gender: request.gender,
         practitionerIds: request.practitionerIds,
-        serviceIds: [...new Set(request.service)],
-        isMostPreferred: selectedSortId && selectedSortId === 2 ? true : false
+        service: [...new Set(request.service)]
       }
     };
     setIsLoading(true);
