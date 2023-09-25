@@ -375,7 +375,19 @@ const CommonStyleConstants = () => {
       marginTop
     };
   };
+
+  const confirmSaveButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    padding: "5px 32px",
+    textTransform: "capitalize"
+  };
+
   return {
+    confirmSaveButton,
     gridContainer,
     checkBoxGroupName,
     saveChangesButtonDiv,

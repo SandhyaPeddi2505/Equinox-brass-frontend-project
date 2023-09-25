@@ -1258,6 +1258,27 @@ const CalendarStyles = () => {
     justifyContent: "center"
   };
 
+  const addNewCard = {
+    border: "1px solid rgba(235, 235, 237, 1)",
+    borderRadius: "4px",
+    padding: 1,
+    marginTop: "24px",
+    marginBottom: "10px",
+    fontWeight: "400",
+    fontSize: "12px",
+    textAlign: "center",
+    cursor: "pointer",
+    color: "#84858F",
+    display: "flex",
+    justifyContent: "center"
+  };
+
+  const saveCardButton = {
+    display: "flex",
+    justifyContent: "flex-end",
+    padding: "10px"
+  };
+
   const paymentCardContainer = {
     margin: "0px 10px"
   };
@@ -1492,6 +1513,8 @@ const CalendarStyles = () => {
     paymentCardBox,
     paymentCardPaper,
     addNewGiftCard,
+    addNewCard,
+    saveCardButton,
     paymentCardContainer
   };
 };
