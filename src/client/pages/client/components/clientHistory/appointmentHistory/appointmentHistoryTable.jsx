@@ -54,13 +54,7 @@ function Row(props) {
           {row.serviceName}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.dateAndTime ? (
-            <>
-              {`${apptDate} | ${apptTime}`}
-            </>
-          ) : (
-            "--"
-          )}
+          {row.dateAndTime ? <>{`${apptDate} | ${apptTime}`}</> : "--"}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.location}
@@ -69,9 +63,12 @@ function Row(props) {
           {countryCurrancy} {totalAmount.toFixed(2)}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {(row.status === APPOINTMENT_STATUS.SCHEDULED || row.status === APPOINTMENT_STATUS.CHECKEDIN || row.status === APPOINTMENT_STATUS.COMPLETED) && isApptCompleted ? (
+          {(row.status === APPOINTMENT_STATUS.SCHEDULED ||
+            row.status === APPOINTMENT_STATUS.CHECKEDIN ||
+            row.status === APPOINTMENT_STATUS.COMPLETED) &&
+          isApptCompleted ? (
             <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
-          ) : (row.status === APPOINTMENT_STATUS.SCHEDULED) ? (
+          ) : row.status === APPOINTMENT_STATUS.SCHEDULED ? (
             <Chip label={locales[language].SCHEDULED} sx={ClientStyles().nonMemberChip}></Chip>
           ) : (
             <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
@@ -126,7 +123,9 @@ export default function AppointmentHistoryTable(props) {
     setRowsPerPage(+event.target.value);
     setPage(0);
   };
-
+  const filteredData = appointmentHistoryData?.length
+    ? appointmentHistoryData?.filter((item) => item.cancelledReason !== "Rescheduled")
+    : [];
   return (
     <Box>
       <TableContainer>
@@ -146,16 +145,20 @@ export default function AppointmentHistoryTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {appointmentHistoryData?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => (
-              row.cancelledReason !== "Rescheduled" && <Row key={index} row={row} locations={locations} />
-            ))}
+            {filteredData?.length > 0 ? (
+              filteredData
+                ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                ?.map((row, index) => <Row key={index} row={row} locations={locations} />)
+            ) : (
+              <></>
+            )}
           </TableBody>
         </Table>
       </TableContainer>
       <TablePagination
         rowsPerPageOptions={[5, 10, 25, 50, 75, 100]}
         component="div"
-        count={appointmentHistoryData?.filter(item => item.cancelledReason !== "Rescheduled").length}
+        count={filteredData?.length}
         rowsPerPage={rowsPerPage}
         page={page}
         onPageChange={handleChangePage}

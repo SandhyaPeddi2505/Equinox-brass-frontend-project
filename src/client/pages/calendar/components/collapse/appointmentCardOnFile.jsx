@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { Box, Paper, RadioGroup } from "@mui/material";
+import { Box, Paper, RadioGroup, Button } from "@mui/material";
 import CalendarStyles from "../../calendarStyleConstants";
 import Backdrop from "@components/loader";
 import CardFile from "@pages/client/components/profileComponent/cardFile";
@@ -12,8 +12,9 @@ import { COOKIE, DELAY, STATUS_CHECKS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import { first as _first } from "lodash";
 import { clearCookie, getCookie, getCountryStateNameByIds, postAxiosCall, setCookie } from "@utils/common";
-
-export default function AppointmentCardOnFile({ appointmentDetails }) {
+import CommonStyleConstants from "@components/CommonStyleConstants";
+import { updateGratuity } from "@redux/slices/universalCalendar.slice";
+export default function AppointmentCardOnFile({ appointmentDetails, selectedEvent, currentUserId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const { language } = globalReducer;
@@ -21,6 +22,8 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
   const [clientCardsList, setClientCardsList] = useState([]);
   const [clientDetails, setClientDetails] = useState([]);
   const [cardSelected, setCardSelected] = useState(null);
+  const [selectedCardPaySourceId, setSelectedCardPaySourceId] = useState(appointmentDetails?.paysourceId || null);
+  const [isSaveEnable, setIsSaveEnable] = useState(false);
   const cardsCount = useRef(0);
   const handleCardChange = (event) => {
     if (event?.target?.value) {
@@ -50,6 +53,8 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
             })
           );
           //   handleIsCardAdded(true);
+          setIsSaveEnable(true);
+          setSelectedCardPaySourceId(payload.paySourceId);
         } else {
           dispatch(
             showSnackBar({
@@ -60,6 +65,7 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
           );
           //   handleIsCardAdded(false);
           setCardSelected(null);
+          setIsSaveEnable(false);
         }
       })
       .catch((err) => {
@@ -73,9 +79,48 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
         );
         // handleIsCardAdded(false);
         setCardSelected(null);
+        setIsSaveEnable(false);
       });
   };
-
+  const updateCardAPI = () => {
+    setIsLoading(true);
+    const payload = {
+      body: {
+        modifiedBy: Number(currentUserId),
+        clientId: selectedEvent?.clientId?.toString(),
+        payment: {
+          paySourceId: String(selectedCardPaySourceId),
+          gratuity: null
+        }
+      },
+      params: {
+        eventInstanceId: selectedEvent?.eventInstanceId
+      }
+    };
+    dispatch(updateGratuity(payload))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].CARD_UPDATED_SUCCESSFULLY,
+            type: "success"
+          })
+        );
+        setIsLoading(false);
+        setIsSaveEnable(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
+  };
   const isSkipRun = useRef(true);
   useEffect(() => {
     if (isSkipRun.current) {
@@ -105,7 +150,6 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
         );
       });
   }, []);
-
   // Add Card Functionality
   const redirectURL = process.env.PAYMENT_APP_HOST;
   const timeLapsCount = useRef(0);
@@ -289,9 +333,17 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
         >
           {clientCardsList?.length
             ? clientCardsList.map((item) => {
+                const isChecked = Number(item.paySourceId) === Number(selectedCardPaySourceId);
                 return (
                   <Box key={item} sx={CalendarStyles().paymentCardBox}>
-                    <CardFile key={item.cardNumber} isEdit={true} card={item} />
+                    <CardFile
+                      key={item.cardNumber}
+                      isEdit={true}
+                      card={{
+                        ...item,
+                        isChecked
+                      }}
+                    />
                   </Box>
                 );
               })
@@ -313,9 +365,22 @@ export default function AppointmentCardOnFile({ appointmentDetails }) {
           onClick={() => {
             handleAddCard();
           }}
-          sx={CalendarStyles().addNewGiftCard}
+          sx={CalendarStyles().addNewCard}
         >
           {locales[language].ADD_NEW_CARD}{" "}
+        </Box>
+
+        <Box sx={CalendarStyles().saveCardButton}>
+          <Button
+            disabled={!isSaveEnable}
+            type="button"
+            onClick={() => {
+              updateCardAPI();
+            }}
+            sx={CommonStyleConstants().confirmSaveButton}
+          >
+            <Box>{locales[language].SAVE}</Box>
+          </Button>
         </Box>
       </Box>
     </Paper>
