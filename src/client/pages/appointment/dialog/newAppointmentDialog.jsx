@@ -10,7 +10,8 @@ import {
   getLocationName,
   getPractionerNames,
   getServicesNames,
-  hasPractitionerData
+  hasPractitionerData,
+  isServiceSelected
 } from "@utils/appointmentTabs";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -31,7 +32,6 @@ import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import get from "lodash.get";
 import { locales } from "@translations";
 import { useForm } from "react-hook-form";
-import { isServiceSelected } from "../../../utils/appointmentTabs";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -120,7 +120,7 @@ const NewAppointmentDialog = ({
       setIsClientDetails(false);
     }
   }, [detailsData]);
-
+  console.log({ practitionerDetails, serviceSelectionGrouped, allTabsPayload });
   useEffect(() => {
     setAllTabsPayload(serviceSelectionGrouped);
   }, [serviceSelectionGrouped]);
