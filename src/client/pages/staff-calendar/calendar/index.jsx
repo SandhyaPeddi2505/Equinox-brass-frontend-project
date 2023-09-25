@@ -759,7 +759,6 @@ const CalenderView = ({
     const reqParam = {
       date: moment(request.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       locationId: request.locationId,
-      employeeId: currentUserId,
       payload: {
         customerId: request?.customerId?.externalId,
         gender: request.gender,
