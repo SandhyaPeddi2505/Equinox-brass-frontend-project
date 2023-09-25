@@ -141,9 +141,7 @@ const CalenderView = ({
 
     return isLocationMatch && isEventScheduled ? employeeCount + 1 : employeeCount;
   };
-  const isFromSelectedLocation = (locationId) => {
-    return showMyCalendar || Number(selectedLocation?.locationId) === Number(locationId);
-  };
+
   const fetchDayEvents = (date) => {
     setIsLoading(true);
     const tempEvents = [];
@@ -197,18 +195,16 @@ const CalenderView = ({
                 };
 
                 // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
-                if (isFromSelectedLocation(resource.locationId)) {
-                  if (resource?.clients) {
-                    resource?.clients?.map((client) => {
-                      tempResourceObj.resourceId = client?.employeeId;
-                      delete tempResourceObj.employeeId;
-                      tempCancelledEvents.push(Object.assign(client, tempResourceObj));
-                    });
-                  } else {
-                    tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                if (resource?.clients) {
+                  resource?.clients?.map((client) => {
+                    tempResourceObj.resourceId = client?.employeeId;
                     delete tempResourceObj.employeeId;
-                    tempCancelledEvents.push(tempResourceObj);
-                  }
+                    tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+                  });
+                } else {
+                  tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempCancelledEvents.push(tempResourceObj);
                 }
               }
               if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
@@ -224,18 +220,16 @@ const CalenderView = ({
                   otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
                   otherAppointmentName: resource.otherAppointmentName
                 };
-                if (isFromSelectedLocation(resource.locationId)) {
-                  if (resource?.clients) {
-                    resource?.clients?.map((client) => {
-                      tempResourceObj.resourceId = client?.employeeId;
-                      delete tempResourceObj.employeeId;
-                      tempEvents.push(Object.assign(client, tempResourceObj));
-                    });
-                  } else {
-                    tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                if (resource?.clients) {
+                  resource?.clients?.map((client) => {
+                    tempResourceObj.resourceId = client?.employeeId;
                     delete tempResourceObj.employeeId;
-                    tempEvents.push(tempResourceObj);
-                  }
+                    tempEvents.push(Object.assign(client, tempResourceObj));
+                  });
+                } else {
+                  tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempEvents.push(tempResourceObj);
                 }
               }
             }
