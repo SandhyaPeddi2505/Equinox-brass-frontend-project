@@ -545,7 +545,8 @@ const CalenderView = ({
         customerId: request?.customerId?.externalId,
         gender: request.gender,
         practitionerIds: request.practitionerIds,
-        service: [...new Set(request.service)]
+        serviceIds: [...new Set(request.service)],
+        isMostPreferred: selectedSortId && selectedSortId === 2 ? true : false
       }
     };
     setIsLoading(true);
