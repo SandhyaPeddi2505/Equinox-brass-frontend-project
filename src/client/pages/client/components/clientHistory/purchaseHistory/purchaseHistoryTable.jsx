@@ -54,7 +54,7 @@ function Row(props) {
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row?.type?.toUpperCase() === CLIENT_HISTORY.SERVICE_PACKAGES?.toUpperCase() ? (
             <Chip label="SERVICE PACKAGE" sx={ClientStyles().purchaseServicePackage}></Chip>
-          ) : row.type.toUpperCase() === CLIENT_HISTORY.PRODUCT?.toUpperCase() ? (
+          ) : row?.type?.toUpperCase() === CLIENT_HISTORY.PRODUCT?.toUpperCase() ? (
             <Chip label="PRODUCT" sx={ClientStyles().purchaseProduct}></Chip>
           ) : (
             <Chip label="SERVICE" sx={ClientStyles().purchaseService}></Chip>

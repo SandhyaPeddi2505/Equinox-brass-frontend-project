@@ -101,8 +101,11 @@ function SelectAddons({
     let addOnData;
     if (servicePackagesData?.length) {
       servicePackagesData.forEach((element) => {
-        if ((element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase()) && element.services?.length) {
-            element.services.forEach((item) => {
+        if (
+          element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase() &&
+          element.services?.length
+        ) {
+          element.services.forEach((item) => {
             if (
               item.eventServiceType === SERVICE_TYPES.ADDONS &&
               (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
@@ -163,7 +166,7 @@ function SelectAddons({
                             if (item.name.toLowerCase().includes(searchParam)) {
                               const addOnPackage = isAddOnAvailableInPackages(item.eventCode);
                               return (
-                                <Grid item lg={12} md={12} key={item.id}>
+                                <Grid item lg={12} md={12} key={item.id} sx={{ display: "flex" }}>
                                   <FormControlLabel
                                     key={item.id}
                                     disabled={isFormEditMode}
