@@ -513,5 +513,6 @@
   "ARE": "sont",
   "AND": "et",
   "ADD_CUSTOM_AVAILABILITY": "Ajouter une disponibilité cliente pour remplacer la disponibilité standard",
-  "NO_TIMESLOTS_ERRO_MSG": "Cette date et cette heure ne sont pas disponibles"
+  "NO_TIMESLOTS_ERRO_MSG": "Cette date et cette heure ne sont pas disponibles",
+  "CARD_UPDATED_SUCCESSFULLY":"Carte mise à jour avec succès"
 }
