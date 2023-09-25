@@ -95,7 +95,6 @@ function BookingSummaryRightPanel({
       setCustomGratuityValue(inputValue);
     }
   };
-  console.log(gratuityType, "gratuityType");
 
   const servicesText = locales[language].SERVICES;
   const serviceText = locales[language].SERVICE;
