@@ -11,6 +11,7 @@ import _, { first as _first, isEmpty } from "lodash";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 import { showSnackBar } from "@redux/slices/global";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
+import Backdrop from "@components/loader";
 
 export default function ServiceDetails({ service, cancelledReason, locationId, clientId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -18,12 +19,15 @@ export default function ServiceDetails({ service, cancelledReason, locationId, c
   const dispatch = useDispatch();
   const isSkipCancelFirstRun = useRef(true);
   const [selectedPackageData, setSelectedPackageData] = useState({});
+  const [isLoading, setLoading] = useState(false);
+
   useEffect(() => {
     if (isSkipCancelFirstRun.current) {
       isSkipCancelFirstRun.current = false;
       return;
     }
     if (locationId && clientId) {
+      setLoading(true);
       dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }))
         .unwrap()
         .then((res) => {
@@ -32,9 +36,11 @@ export default function ServiceDetails({ service, cancelledReason, locationId, c
               res.data.filter((servicePackage) => _first(servicePackage?.services).eventCode === service?.eventCode)
             );
             setSelectedPackageData(selectedPackageData);
+            setLoading(false);
           }
         })
         .catch((err) => {
+          setLoading(false);
           dispatch(
             showSnackBar({
               open: true,
@@ -46,7 +52,7 @@ export default function ServiceDetails({ service, cancelledReason, locationId, c
     }
   }, []);
 
-  return (
+  return !isLoading ? (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
         <Grid item lg={4} md={4}>
@@ -119,17 +125,19 @@ export default function ServiceDetails({ service, cancelledReason, locationId, c
             </Typography>
           </Box>
         </Grid>
-        <Grid item lg={12} md={12}>
-          <Box sx={CalendarStyles().emailDataContainer}>
-            <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
-              <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
-              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                {`${selectedPackageData?.quantity} [${selectedPackageData?.servicePackageName}] 
-                ${locales[language].INVENTORY_COUTN_MSG}`}
-              </Typography>
+        {selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
+          <Grid item lg={12} md={12}>
+            <Box sx={CalendarStyles().emailDataContainer}>
+              <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
+                <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
+                <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                  {`${selectedPackageData?.quantity} [${selectedPackageData?.servicePackageName}] 
+                  ${locales[language].INVENTORY_COUTN_MSG}`}
+                </Typography>
+              </Box>
             </Box>
-          </Box>
-        </Grid>
+          </Grid>
+        )}
         {!isEmpty(cancelledReason) && (
           <Grid item lg={4} md={4}>
             <Box sx={CalendarStyles().emailDataContainer}>
@@ -146,5 +154,7 @@ export default function ServiceDetails({ service, cancelledReason, locationId, c
         )}
       </Grid>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 }
