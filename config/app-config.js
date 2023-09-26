@@ -453,7 +453,8 @@ module.exports = {
     COMPLETED: "Completed",
     NO_SHOW: "No Show",
     SCHEDULED: "Scheduled",
-    CANCELED: "Canceled"
+    CANCELED: "Canceled",
+    CHECKEDIN: "CheckedIn"
   },
   USER_APPROACH: {
     NEW: "NEW",

@@ -338,25 +338,29 @@ const GroupwiseCheckbox = ({
                             }
                           }}
                         >
-                          {services.map(({ serviceId, serviceName, displayName }) => (
-                            <TreeItem
-                              key={serviceId}
-                              nodeId={serviceId}
-                              label={
-                                <FormControlLabel
-                                  sx={{ checkBoxLabel }}
-                                  control={
-                                    <Checkbox
-                                      sx={CommonStyleConstants().groupwiseCheckboxTreeView}
-                                      onChange={() => handleFilterItemChecked(serviceId)}
-                                      checked={checkedItems.includes(serviceId)}
+                          {services.map(({ serviceId, serviceName, displayName, eventServiceType }) => {
+                            if (eventServiceType === SERVICE_TYPES.ADDONS) {
+                              return (
+                                <TreeItem
+                                  key={serviceId}
+                                  nodeId={serviceId}
+                                  label={
+                                    <FormControlLabel
+                                      sx={{ checkBoxLabel }}
+                                      control={
+                                        <Checkbox
+                                          sx={CommonStyleConstants().groupwiseCheckboxTreeView}
+                                          onChange={() => handleFilterItemChecked(serviceId)}
+                                          checked={checkedItems.includes(serviceId)}
+                                        />
+                                      }
+                                      label={`${displayName}`}
                                     />
                                   }
-                                  label={`${displayName}`}
                                 />
-                              }
-                            />
-                          ))}
+                              );
+                            }
+                          })}
                         </TreeItem>
                       ))}
                     </TreeItem>

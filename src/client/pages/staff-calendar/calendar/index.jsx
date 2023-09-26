@@ -69,13 +69,13 @@ const CalenderView = ({
   const [isPopOver, setIsPopOver] = useState(null);
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
-  const staffCalenderState = location?.state?.showMyCalendar;
+  const staffCalenderState = location?.state ? location?.state?.showMyCalendar : true;
   const staffCalendarView = location?.state?.calendarView;
   const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
   const dispatch = useDispatch();
   const [isRescheduled, setIsRescheduled] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [showMyCalendar, setShowMyCalendar] = useState(staffCalenderState || true);
+  const [showMyCalendar, setShowMyCalendar] = useState(staffCalenderState);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
   const [calendarView, setView] = useState(staffCalendarView || CALENDER_VIEWS.DAY);
@@ -141,7 +141,9 @@ const CalenderView = ({
 
     return isLocationMatch && isEventScheduled ? employeeCount + 1 : employeeCount;
   };
-
+  const isFromSelectedLocation = (resource, selectedLocation) => {
+    return showMyCalendar || Number(selectedLocation?.locationId) === Number(resource.locationId);
+  };
   const fetchDayEvents = (date) => {
     setIsLoading(true);
     const tempEvents = [];
@@ -195,16 +197,18 @@ const CalenderView = ({
                 };
 
                 // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
-                if (resource?.clients) {
-                  resource?.clients?.map((client) => {
-                    tempResourceObj.resourceId = client?.employeeId;
+                if (isFromSelectedLocation(resource, selectedLocation)) {
+                  if (resource?.clients) {
+                    resource?.clients?.map((client) => {
+                      tempResourceObj.resourceId = client?.employeeId;
+                      delete tempResourceObj.employeeId;
+                      tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+                    });
+                  } else {
+                    tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
                     delete tempResourceObj.employeeId;
-                    tempCancelledEvents.push(Object.assign(client, tempResourceObj));
-                  });
-                } else {
-                  tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
-                  delete tempResourceObj.employeeId;
-                  tempCancelledEvents.push(tempResourceObj);
+                    tempCancelledEvents.push(tempResourceObj);
+                  }
                 }
               }
               if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
@@ -220,16 +224,18 @@ const CalenderView = ({
                   otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
                   otherAppointmentName: resource.otherAppointmentName
                 };
-                if (resource?.clients) {
-                  resource?.clients?.map((client) => {
-                    tempResourceObj.resourceId = client?.employeeId;
+                if (isFromSelectedLocation(resource, selectedLocation)) {
+                  if (resource?.clients) {
+                    resource?.clients?.map((client) => {
+                      tempResourceObj.resourceId = client?.employeeId;
+                      delete tempResourceObj.employeeId;
+                      tempEvents.push(Object.assign(client, tempResourceObj));
+                    });
+                  } else {
+                    tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
                     delete tempResourceObj.employeeId;
-                    tempEvents.push(Object.assign(client, tempResourceObj));
-                  });
-                } else {
-                  tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
-                  delete tempResourceObj.employeeId;
-                  tempEvents.push(tempResourceObj);
+                    tempEvents.push(tempResourceObj);
+                  }
                 }
               }
             }
@@ -753,7 +759,6 @@ const CalenderView = ({
     const reqParam = {
       date: moment(request.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       locationId: request.locationId,
-      employeeId: currentUserId,
       payload: {
         customerId: request?.customerId?.externalId,
         gender: request.gender,

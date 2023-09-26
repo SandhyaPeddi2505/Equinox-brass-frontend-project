@@ -109,6 +109,17 @@ function BookingSummaryRightPanel({
   const renderAndText = servicePackages >= 0 && getAddonCount > 0 ? andText : "";
   const renderAddOnsWithText = getAddonCount ? getAddonCount + " " + addOnsText : " ";
   const renderAddOnWithText = getAddonCount ? getAddonCount + " " + addOnText : " ";
+
+  const getDefaultSelection = (gratuity) => {
+    switch (gratuity) {
+      case GRATUITY.DOLLAR:
+        return GRATUITY.CUSTOM_DOLLAR;
+      case GRATUITY.PERCENT:
+        return GRATUITY.CUSTOM_PERCENTAGE;
+      case GRATUITY.CASH:
+        return GRATUITY.CUSTOM_PERCENTAGE;
+    }
+  };
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
@@ -251,7 +262,7 @@ function BookingSummaryRightPanel({
                 })
               : ""}
           </Box>
-          {(servicePackages >=0 && getAddonCount >=0) && (
+          {(servicePackages > 0 || getAddonCount > 0) && (
             <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
               <img src={InfoIcon} />
               <Typography sx={{ fontSize: "12px", paddingTop: "5px" }}>
@@ -478,6 +489,16 @@ function BookingSummaryRightPanel({
                   type="number"
                   placeholder={locales[language].CUSTOM}
                   onChange={handleCustomGratuityChange}
+                  onFocus={() => {
+                    switch (gratuityType) {
+                      case GRATUITY.DOLLAR:
+                        return setGratuityType(GRATUITY.DOLLAR);
+                      case GRATUITY.PERCENT:
+                        return setGratuityType(GRATUITY.PERCENT);
+                      case GRATUITY.CASH:
+                        return setGratuityType(GRATUITY.PERCENT);
+                    }
+                  }}
                   InputProps={{
                     sx: { padding: "0px", height: "33px", maxWidth: "180px" },
                     min: "0",
@@ -487,7 +508,7 @@ function BookingSummaryRightPanel({
                         <FormControl>
                           <Select
                             labelId="select-label"
-                            defaultValue={GRATUITY.CUSTOM_PERCENTAGE}
+                            value={getDefaultSelection(gratuityType)}
                             onChange={(e) => {
                               if (e.target.value) {
                                 setCustomGratuityValue(10);
