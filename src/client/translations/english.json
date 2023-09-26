@@ -543,5 +543,6 @@
   "ADD_CUSTOM_AVAILABILITY": "Add a customer availability to override on standard avaliability",
   "NO_TIMESLOTS_ERRO_MSG": "This date and time is not available.",
   "CARD_UPDATED_SUCCESSFULLY":"Card updated successfully",
-  "USER_ERROR_MESSAGE": "Error something went wrong"
+  "USER_ERROR_MESSAGE": "Error something went wrong",
+  "INVENTORY_COUTN_MSG": "sessions available in client’s inventory"
 }
