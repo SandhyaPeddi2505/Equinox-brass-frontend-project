@@ -61,6 +61,14 @@ const AppointmentDetailsComponent = (props) => {
                           <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.cancelledReason}</Typography>
                         </Grid>
                       )}
+                      {!isEmpty(mainData?.cancellationRemarks) && (
+                        <Grid item lg={4} md={4}>
+                          <Typography sx={ClientStyles().collapseTableBody}>{locales[language].CANCEL_NOTE}</Typography>
+                          <Typography sx={ClientStyles().collapseTableBodyData}>
+                            {mainData?.cancellationRemarks}
+                          </Typography>
+                        </Grid>
+                      )}
                     </Grid>
                     <Divider
                       sx={{
