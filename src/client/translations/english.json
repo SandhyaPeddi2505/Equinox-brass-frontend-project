@@ -540,8 +540,10 @@
   "IS": "is",
   "ARE": "are",
   "AND": "and",
-  "ADD_CUSTOM_AVAILABILITY": "Add a customer availability to override on standard avaliability",
+  "ADD_CUSTOM_AVAILABILITY": "Add a customer availability to override on standard availability",
   "NO_TIMESLOTS_ERRO_MSG": "This date and time is not available.",
+  "CARD_UPDATED_SUCCESSFULLY":"Card updated successfully",
+  "USER_ERROR_MESSAGE": "Something went wrong",
   "INVENTORY_COUTN_MSG": "sessions available in client’s inventory",
-  "CARD_UPDATED_SUCCESSFULLY":"Card updated successfully"
+  "HASH_ERROR": "Invalid Character : Please remove the '#' symbol and try again."
 }
