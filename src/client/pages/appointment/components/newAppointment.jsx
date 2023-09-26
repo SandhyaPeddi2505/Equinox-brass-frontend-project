@@ -74,7 +74,7 @@ const NewAppointment = ({
           dispatch(
             showSnackBar({
               open: true,
-              message: locales[language].USER_ERROR_MESSAGE,
+              message: word?.includes("#") ? locales[language].HASH_ERROR : locales[language].USER_ERROR_MESSAGE,
               type: "error"
             })
           );
