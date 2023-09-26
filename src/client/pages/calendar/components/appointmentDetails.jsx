@@ -297,6 +297,8 @@ const AppointmentDetails = () => {
                   <ServiceDetails
                     service={customerData?.serviceDetail}
                     cancelledReason={appointmentDetails?.cancelledReason}
+                    locationId={appointmentDetails?.locationId}
+                    clientId={customerData?.externalId}
                   />
                 </TabPanel>
                 <TabPanel value="2">
