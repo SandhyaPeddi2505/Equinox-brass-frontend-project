@@ -894,6 +894,9 @@ const AppointmentStyles = () => {
     mt: 2,
     pr: 1
   };
+  const addonToolTipIcon = {
+    width: "25px"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -1054,7 +1057,8 @@ const AppointmentStyles = () => {
     otherAppointmentSubmitButton,
     cardOptionDropdownStyle,
     cardMenuLabelStyle,
-    paymentCardBox
+    paymentCardBox,
+    addonToolTipIcon
   };
 };
 export default AppointmentStyles;

@@ -35,7 +35,8 @@ const SelectDateTime = ({
   setSelectedDate,
   servicesWithPractitioners,
   setServicesWithPractitioners,
-  serviceAddOns
+  serviceAddOns,
+  defaultCriteria
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -46,6 +47,12 @@ const SelectDateTime = ({
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState(null);
   const locationId = selectedStates?.location?.id;
   const timeZone = selectedStates?.location?.timeZone;
+  useEffect(() => {
+    if (defaultCriteria) {
+      setSelectedCriteria(defaultCriteria);
+    }
+  }, [defaultCriteria]);
+
   // selecting only services which are having practitioners
   useEffect(() => {
     const serviceGroups = [];
@@ -87,13 +94,17 @@ const SelectDateTime = ({
             serviceId: _first(serviceGrp.services)?.id,
             groupId: serviceGrp.serviceGroupId
           };
-          setSelectedCriteria((prev) => (prev && JSON.stringify(prev) !== JSON.stringify(criteria) ? criteria : prev));
+          if (!defaultCriteria) {
+            setSelectedCriteria((prev) =>
+              prev && JSON.stringify(prev) !== JSON.stringify(criteria) ? criteria : prev
+            );
+          }
         }
       }
     } else {
       setSelectedCriteria({});
     }
-  }, [servicesWithPractitioners]);
+  }, [servicesWithPractitioners, defaultCriteria]);
 
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
