@@ -177,7 +177,7 @@ const ClientTable = (props) => {
         dispatch(
           closeSnackBar({
             open: true,
-            message: err?.message,
+            message: locales[language].USER_ERROR_MESSAGE,
             type: "error"
           })
         );
