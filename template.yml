@@ -49,7 +49,7 @@ Mappings:
       Cpu: 2048
       Memory: 4096
       NodeEnv: production
-      DomainName: 'brass.spa.equinox.com'
+      DomainName: 'spa.equinox.com'
       Scheme: internet-facing
 Conditions: 
   IsPublic: !Equals [ !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'Scheme' ], internet-facing ]    
