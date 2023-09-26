@@ -17,7 +17,7 @@
   "REGISTER": "Enregistrer",
   "CANCEL": "Annuler",
   "FILTER": "Filters",
-   "PENALTY_CANCEL_TEXT":"Annulation avec pénalité",
+  "PENALTY_CANCEL_TEXT": "Annulation avec pénalité",
   "CREATED": "Créé",
   "ADDED": "Ajoutée",
   "UPDATED": "Mis à jour",
@@ -514,5 +514,6 @@
   "AND": "et",
   "ADD_CUSTOM_AVAILABILITY": "Ajouter une disponibilité cliente pour remplacer la disponibilité standard",
   "NO_TIMESLOTS_ERRO_MSG": "Cette date et cette heure ne sont pas disponibles",
-  "CARD_UPDATED_SUCCESSFULLY":"Carte mise à jour avec succès"
+  "CARD_UPDATED_SUCCESSFULLY": "Carte mise à jour avec succès",
+  "PART_OF_PACKAGE_ADDON": "Cette marque signifie que l’addon fait partie de l’un de vos paquets! "
 }
