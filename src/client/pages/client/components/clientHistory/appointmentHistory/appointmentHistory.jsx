@@ -50,7 +50,7 @@ export default function AppointmentHistory(props) {
       const servicePackage = `${item.serviceName}`.toLowerCase();
       const location = `${item.location}`.toLowerCase();
 
-      return servicePackage.includes(searchVal) || location.includes(searchVal);
+      return servicePackage.includes(searchVal.toLowerCase()) || location.includes(searchVal.toLowerCase());
     });
     setFilteredList(filterBySearch);
   };
