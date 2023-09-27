@@ -74,9 +74,9 @@ function ServicesList({
       if (parentServiceIdsList?.length) {
         const getParentServices = (data, idList, newData) => {
           data.forEach((element) => {
-            if (idList.includes(element.serviceId)) {
+            if (idList.includes(element?.serviceId)) {
               newData.push(element);
-              if (element.services?.length) {
+              if (element?.services?.length) {
                 getParentServices(element.services, idList, newData);
               }
             }
@@ -86,7 +86,7 @@ function ServicesList({
         getParentServices(servicesListData, parentServiceIdsList, newData);
         filteredServices.push(...newData);
       }
-      filteredServices = _uniq(filteredServices.filter((item) => !item.parentServiceId));
+      filteredServices = _uniq(filteredServices.filter((item) => !item?.parentServiceId));
     }
 
     setServiceAutoCompleteList(filteredServices || servicesListData);

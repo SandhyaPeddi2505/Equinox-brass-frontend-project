@@ -38,7 +38,7 @@ export const GetChildren = (props) => {
       <Collapse in={isOpen || isChildSelected} timeout="auto" unmountOnExit>
         <List component="div" disablePadding sx={{ backgroundColor: "#F4F7FC", padding: "12px", margin: "12px 28px" }}>
           {subServices?.map((ss) => {
-            if (searchParam ? isSearched(service) || isSearched(ss.serviceName) : true) {
+            if (searchParam ? isSearched(service) || isSearched(ss?.serviceName) : true) {
               return (
                 <ListItemButton
                   key={ss.serviceId}
@@ -47,7 +47,7 @@ export const GetChildren = (props) => {
                   onClick={() => setSelectedService(ss)}
                   sx={ServiceStyles().listItemButtonChildrenCollapse}
                 >
-                  {ss.displayName}
+                  {ss?.displayName}
                 </ListItemButton>
               );
             }
@@ -135,7 +135,7 @@ const CollapsibleListItem = (props) => {
                     }}
                     sx={ServiceStyles().listItemButtonCollapseSub}
                   >
-                    {ss.displayName}
+                    {ss?.displayName}
                   </ListItemButton>
                 )}
               {ss?.services?.length > 0 && (
