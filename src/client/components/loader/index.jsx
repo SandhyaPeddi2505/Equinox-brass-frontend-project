@@ -18,7 +18,7 @@ const BackDropLoader = ({ open }) => {
       }}
       open={open}
     >
-      <img src={loaderIcon} alt="loading..." style={{ width: "200px", height: "200px" }} />
+      <img src={loaderIcon} alt="loading..." style={{ width: "100px", height: "100px" }} />
     </Backdrop>
   );
 };
