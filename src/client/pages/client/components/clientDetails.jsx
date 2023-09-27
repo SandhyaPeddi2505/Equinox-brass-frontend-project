@@ -74,12 +74,7 @@ const Client = (props) => {
 
     emitter.setHeaderButtonAttr(btnAttr);
   }, []);
-  const isSkipRun = useRef(true);
   useEffect(() => {
-    if (isSkipRun.current) {
-      isSkipRun.current = false;
-      return;
-    }
     setIsLoading(true);
     dispatch(getClientDetails(clientId))
       .then(() => {

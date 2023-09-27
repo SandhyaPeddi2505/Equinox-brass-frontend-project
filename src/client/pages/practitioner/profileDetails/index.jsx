@@ -15,9 +15,11 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import React, { lazy, useEffect, useState, useRef } from "react";
+import React, { lazy, useEffect, useRef, useState } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
+import { getServicesByLocationId, getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import AttachMoneyIcon from "@mui/icons-material/Search";
@@ -29,14 +31,12 @@ import PropTypes from "prop-types";
 import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 import { emitter } from "@utils/emitter";
-import { getTechnicianDetails, getServicesByLocationId } from "@redux/slices/technicianSlice";
 import { getServicesData } from "@redux/slices/services.slice";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
+import { practitioner } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
-import { useNavigate, useParams } from "react-router-dom";
-import { practitioner } from "@config/app-config";
 
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
