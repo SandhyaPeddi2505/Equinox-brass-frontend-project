@@ -35,7 +35,7 @@ import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "@pages/practitioner/practitionerStyles";
-
+import IntakeForm from "./intakeForm";
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -308,7 +308,10 @@ const AppointmentDetails = () => {
                   <Notes notes={customerData?.appointmentNotes} clientNotes={customerData?.clientNotes} />
                 </TabPanel>
                 <TabPanel value="4">
-                  <div>intakeForm</div>
+                  <div>
+                    intakeFormSS
+                    <IntakeForm customerData={customerData}></IntakeForm>
+                  </div>
                 </TabPanel>
               </TabContext>
             </Box>

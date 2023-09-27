@@ -1,11 +1,16 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Button, Paper, Tab, Tabs, Typography } from "@mui/material";
 import cookies from "browser-cookies";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { fetchAccessToken } from "@config/msal-auth";
 import { COUNTRY_CODES } from "@config/app-config";
+import { getClientDetails } from "@redux/slices/client/details.slice";
+import Backdrop from "@components/loader";
+import greenTick from "@assets/images/svg/green-tick-icon.svg";
 // import greenTickIcon from "@mui/icons-material/Print";
-const intakeForm = () => {
+const IntakeForm = ({ customerData }) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useDispatch();
   const eraseCookies = () => {
     // cookies.erase("memberId", { domain: ".equinox.com" });
     // cookies.erase("TrainerDetails", { domain: ".equinox.com" });
@@ -17,17 +22,25 @@ const intakeForm = () => {
     cookies.erase("mosoId");
   };
   useEffect(() => {
+    setIsLoading(true);
+    dispatch(getClientDetails(customerData?.externalId))
+      .then(() => {
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
     eraseCookies();
-  });
+  }, []);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const navigations = useSelector((state) => state.navigationMenus);
   const trainerDetails = { trainerId: navigations?.data?.id };
-  const mosoIdEncrypted = btoa(detailsData.externalId);
+  const mosoIdEncrypted = btoa(detailsData?.externalId);
   // const countryCode = detailsData.countryCode && COUNTRY_CODES[detailsData.countryCode.toUpperCase()];
   const memberData = {
     memberEmail: detailsData?.email,
     memberName: `${detailsData?.firstName} ${detailsData?.lastName}`,
-    memberId: detailsData.externalId,
+    memberId: detailsData?.externalId,
     memberCountryCode: 1,
     userId: 290753
   };
@@ -45,49 +58,53 @@ const intakeForm = () => {
   };
   return (
     <>
-      <>
-        <Typography sx={{ color: "#2C2E48", fontSize: "14px", fontWeight: "700", marginBottom: "18px" }}>
-          {/* <img src={greenTickIcon} style={{ marginRight: "8px", marginBottom: "-3px" }} /> Intake form submitted */}
-          successfully!
-        </Typography>
-        <Typography
-          sx={{
-            color: "#84858F",
+      {!isLoading ? (
+        <>
+          <Typography sx={{ color: "#2C2E48", fontSize: "14px", fontWeight: "700", marginBottom: "18px" }}>
+            <img src={greenTick} style={{ marginRight: "8px", marginBottom: "-3px" }} />
+            Intake form submitted successfully!
+          </Typography>
+          <Typography
+            sx={{
+              color: "#84858F",
 
-            fontSize: "14px",
+              fontSize: "14px",
 
-            fontWeight: "600",
+              fontWeight: "600",
 
-            marginBottom: "24px"
-          }}
-        >
-          Submitted on
-          <span style={{ marginLeft: "12px", color: "#232429", fontSize: "14px", fontWeight: "600" }}>5/04/2023</span>
-        </Typography>
-        <Button
-          onClick={openAssessmentApp}
-          sx={{
-            padding: "12px 26px",
+              marginBottom: "24px"
+            }}
+          >
+            Submitted on
+            <span style={{ marginLeft: "12px", color: "#232429", fontSize: "14px", fontWeight: "600" }}>5/04/2023</span>
+          </Typography>
+          <Button
+            onClick={openAssessmentApp}
+            sx={{
+              padding: "12px 26px",
 
-            color: "#8C71DF",
+              color: "#8C71DF",
 
-            fontSize: "14px",
+              fontSize: "14px",
 
-            fontWeight: "500",
+              fontWeight: "500",
 
-            border: "1px #8C71DF solid",
+              border: "1px #8C71DF solid",
 
-            borderRadius: "4px",
+              borderRadius: "4px",
 
-            textTransform: "capitalize"
-          }}
-        >
-          Show intake form
-        </Button>
-        Collapse
-      </>
+              textTransform: "capitalize"
+            }}
+          >
+            Show intake form
+          </Button>
+          Collapse
+        </>
+      ) : (
+        <Backdrop open={isLoading} />
+      )}
     </>
   );
 };
 
-export default intakeForm;
+export default IntakeForm;

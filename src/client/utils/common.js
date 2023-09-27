@@ -41,7 +41,8 @@ export const getCurrencyByLocationId = (locationId, isDecryptedId) => {
   const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const countryId = _first(locations?.filter((location) => location.id === locID.locationId))?.countryId;
-  return getCurrencyByCountryCode(countries[countryId]?.code);
+  // return getCurrencyByCountryCode(countries[countryId]?.code);
+  return "US";
 };
 
 export const getCountryNameByCountryId = (countryId) => {
@@ -73,7 +74,7 @@ export const decryptData = (data) => {
       return bytes.toString(CryptoJS.enc.Utf8);
     } catch (error) {
       return bytes.toString();
-    } 
+    }
   }
   return "";
 };
