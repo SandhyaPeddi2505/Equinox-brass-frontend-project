@@ -418,7 +418,41 @@ const CalenderView = ({
                   fontSize: "13px",
                   lineHeight: "18px",
                   paddingTop: "5px",
-                  width: "52%",
+                  width: {
+                    doublelg:
+                      event?.trainerPref === "any" || event?.trainerPref === "male"
+                        ? "59%"
+                        : event?.trainerPref === "request"
+                        ? "43%"
+                        : event?.trainerPref === "female"
+                        ? "49%"
+                        : "33%",
+                    lg:
+                      event?.trainerPref === "any" || event?.trainerPref === "male"
+                        ? "56%"
+                        : event?.trainerPref === "request"
+                        ? "38%"
+                        : event?.trainerPref === "female"
+                        ? "44%"
+                        : "24%",
+                    tripplelg:
+                      event?.trainerPref === "any" || event?.trainerPref === "male"
+                        ? "63%"
+                        : event?.trainerPref === "request"
+                        ? "47%"
+                        : event?.trainerPref === "female"
+                        ? "53%"
+                        : "36%",
+                    xxxl: "74%",
+                    xxl:
+                      event?.trainerPref === "any" || event?.trainerPref === "male"
+                        ? "73%"
+                        : event?.trainerPref === "request"
+                        ? "62%"
+                        : event?.trainerPref === "female"
+                        ? "66%"
+                        : "54%"
+                  },
                   textIndent: 0, // Adjust this value based on the desired leading
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
