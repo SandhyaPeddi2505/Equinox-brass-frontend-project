@@ -19,7 +19,8 @@ module.exports = {
     ONETOTHIRTYONE: /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/,
     ONETONINTYNINE: /^(?:[1-9]|[1-9][0-9])$/,
     ONETOSIX: /^[1-6]$/,
-    ONLY_ALPHABET: /^[A-Za-z]+$/
+    ONLY_ALPHABET: /^[A-Za-z]+$/,
+    ONLY_NUMBER: /^[0-9]+$/
   },
   dayOfWeek: {
     MONDAY: "Monday",

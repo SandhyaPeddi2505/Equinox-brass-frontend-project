@@ -512,6 +512,7 @@
   "COMMENTS": "Comments",
   "STAFF_NAME": "Staff Name",
   "CANCEL_REASON": "Cancellation Reason",
+  "CANCEL_NOTE": "Cancellation Note",
   "RESCHEDULE_APPOINTMENT": "Reschedule Appointment",
   "LAST_PRACTITIONER": "Last practitioner",
   "SELECT_REASON": "Select Reason",
