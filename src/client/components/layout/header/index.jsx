@@ -211,7 +211,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           >
             <img src={toolbarMenuIcon}></img>
           </IconButton>
-          <Box sx={{ margin: "12px 26px 0 24px" }}>
+          <Box sx={{ margin: "24px 26px 0 24px" }}>
             <img src={dtResponsiveLogo} />
           </Box>
 
