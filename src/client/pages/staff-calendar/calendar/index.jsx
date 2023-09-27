@@ -896,7 +896,7 @@ const CalenderView = ({
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {filterApplied && filterData?.length}
+          {filterApplied && filteredData?.length}
           {!filterApplied && (!showMyCalendar ? myEvents?.length : onlyMyAppointments.length)}{" "}
           {locales[language].APPOINTMENTS_TODAY}
         </Typography>
