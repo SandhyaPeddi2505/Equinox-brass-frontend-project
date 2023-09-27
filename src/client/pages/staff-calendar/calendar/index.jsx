@@ -9,7 +9,12 @@ import CustomPickersDay, {
   HeaderDateWeekView
 } from "./components/customPickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
-import { getEventServicesFormatted, getServiceByEventInstanceId, getTimeDurationFormatted } from "@utils/calender";
+import {
+  getEventServicesFormatted,
+  getServiceByEventInstanceId,
+  getTimeDurationFormatted,
+  calculateTypographyWidth
+} from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { getMomentDate, getTimeZoneAbbreviation } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
@@ -491,6 +496,8 @@ const CalenderView = ({
   const CustomEvent = ({ event }) => {
     const service = getServiceByEventInstanceId(event.services, event.eventInstanceId);
     const otherServiceName = !isEmpty(event?.otherAppointmentName) ? event?.otherAppointmentName : "-";
+    const widths = calculateTypographyWidth(event.trainerPref);
+
     return (
       <>
         <Box
@@ -529,7 +536,14 @@ const CalenderView = ({
                   lineHeight: "18px",
                   paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
-                  width: "52%",
+
+                  width: {
+                    doublelg: widths.doublelg,
+                    lg: widths.lg,
+                    tripplelg: widths.tripplelg,
+                    xxl: widths.xxl,
+                    xxxl: widths.xxxl
+                  },
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >

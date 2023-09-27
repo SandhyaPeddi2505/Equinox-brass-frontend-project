@@ -1,67 +1,65 @@
-import React, { useState } from "react";
-import {
-  Box,
-  Button,
-  InputAdornment,
-  List,
-  ListItem,
-  ListItemButton,
-  Paper,
-  TextField,
-  Typography,
-  Collapse,
-  ListItemText
-} from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { List, ListItemButton, Collapse } from "@mui/material";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import ServiceStyles from "./ServicesStyleConstants";
+
 export const GetChildren = (props) => {
   const [isOpen, setOpen] = useState(false);
-  const {
-    subServices,
-    service,
-    click,
-    setSelectedService,
-    newlyAddedServiceId,
-    serviceId,
-    selectedService,
-    isSelected
-  } = props;
+  const { subServices, service, click, setSelectedService, selectedService, isSelected, searchParam, isChildSelected } =
+    props;
   const handleClick = () => {
     click();
     setOpen(!isOpen);
   };
+  const isSearched = (service) => searchParam && service?.toLowerCase().includes(searchParam?.toLowerCase());
+
+  useEffect(() => {
+    if (searchParam) {
+      if (isSearched(service) && isChildSelected) {
+        setOpen(true);
+      } else {
+        setOpen(false);
+      }
+    }
+  }, [searchParam, service]);
+
   return (
     <>
       <ListItemButton
         disableRipple
-        disableElevation
         selected={isSelected}
         sx={ServiceStyles().listItemButtonCollapseSubGroup}
         onClick={handleClick}
       >
         {service}
-        {isOpen ? <ExpandLess /> : <ExpandMore />}
+        {isOpen || isChildSelected ? <ExpandLess /> : <ExpandMore />}
       </ListItemButton>
-      <Collapse in={isOpen} timeout="auto" unmountOnExit>
+      <Collapse in={isOpen || isChildSelected} timeout="auto" unmountOnExit>
         <List component="div" disablePadding sx={{ backgroundColor: "#F4F7FC", padding: "12px", margin: "12px 28px" }}>
-          {subServices?.map((ss) => (
-            <ListItemButton
-              disableRipple
-              selected={selectedService?.serviceId === ss.serviceId}
-              onClick={() => setSelectedService(ss)}
-              sx={ServiceStyles().listItemButtonChildrenCollapse}
-            >
-              {ss.displayName}
-            </ListItemButton>
-          ))}
+          {subServices?.map((ss) => {
+            if (searchParam ? isSearched(service) || isSearched(ss?.serviceName) : true) {
+              return (
+                <ListItemButton
+                  key={ss.serviceId}
+                  disableRipple
+                  selected={selectedService?.serviceId === ss.serviceId}
+                  onClick={() => setSelectedService(ss)}
+                  sx={ServiceStyles().listItemButtonChildrenCollapse}
+                >
+                  {ss?.displayName}
+                </ListItemButton>
+              );
+            }
+            return <></>;
+          })}
         </List>
       </Collapse>
     </>
   );
 };
 
-const collapsibleListItem = (props) => {
+const CollapsibleListItem = (props) => {
   const {
     subServices,
     service,
@@ -69,24 +67,51 @@ const collapsibleListItem = (props) => {
     setSelectedService,
     newlyAddedServiceId,
     selectedService,
-    serviceId,
     isSelected,
     isChildSelected,
-    setDisableGroupFields
+    setDisableGroupFields,
+    searchParam,
+    isChildSelectedFunc
   } = props;
   const [open, setOpen] = useState(false);
+  const isSearched = (service) => searchParam && service?.toLowerCase().includes(searchParam?.toLowerCase());
+
   const handleClick = () => {
     click();
     setOpen(!open);
     setDisableGroupFields(true);
   };
+  const isSubServicesSearched = (service) => {
+    const isChildSel =
+      service?.services?.length > 0 &&
+      service?.services?.filter((s) => {
+        if (searchParam && s.serviceName.toLowerCase().includes(searchParam?.toLowerCase())) {
+          return s;
+        }
+        if (s.services?.length) {
+          return isSubServicesSearched(s);
+        }
+      });
+    return isChildSel?.length > 0;
+  };
+  const isChildServiceSelected = isChildSelected || isSubServicesSearched({ services: subServices });
+  const isOpenCollapse = open || isChildServiceSelected;
+  useEffect(() => {
+    if (searchParam) {
+      if (isSearched(service) && isChildServiceSelected) {
+        setOpen(true);
+      } else {
+        setOpen(false);
+      }
+    }
+  }, [searchParam, service, isChildServiceSelected]);
   return (
     <>
       <ListItemButton selected={isSelected} sx={ServiceStyles().listItemButtonCollapse} onClick={handleClick}>
         {service}
-        {open || isChildSelected ? <ExpandLess /> : <ExpandMore />}
+        {isOpenCollapse ? <ExpandLess /> : <ExpandMore />}
       </ListItemButton>
-      <Collapse sx={{ marginLeft: "12px" }} in={open || isChildSelected} timeout="auto" unmountOnExit>
+      <Collapse sx={{ marginLeft: "12px" }} in={isOpenCollapse} timeout="auto" unmountOnExit>
         <List
           component="div"
           disablePadding
@@ -98,20 +123,21 @@ const collapsibleListItem = (props) => {
         >
           {subServices?.map((ss) => (
             <>
-              {ss?.services?.length === 0 && (
-                <ListItemButton
-                  disableRipple
-                  disableElevation
-                  selected={selectedService?.serviceId === ss?.serviceId}
-                  onClick={() => {
-                    setSelectedService(ss);
-                    setDisableGroupFields(false);
-                  }}
-                  sx={ServiceStyles().listItemButtonCollapseSub}
-                >
-                  {ss.displayName}
-                </ListItemButton>
-              )}
+              {ss?.services?.length === 0 &&
+                (searchParam ? isSearched(service) || isSearched(ss.serviceName) : true) && (
+                  <ListItemButton
+                    key={ss.serviceId}
+                    disableRipple
+                    selected={selectedService?.serviceId === ss?.serviceId}
+                    onClick={() => {
+                      setSelectedService(ss);
+                      setDisableGroupFields(false);
+                    }}
+                    sx={ServiceStyles().listItemButtonCollapseSub}
+                  >
+                    {ss?.displayName}
+                  </ListItemButton>
+                )}
               {ss?.services?.length > 0 && (
                 <GetChildren
                   service={ss?.serviceName}
@@ -125,6 +151,8 @@ const collapsibleListItem = (props) => {
                   serviceId={ss.serviceId}
                   selectedService={selectedService}
                   isSelected={selectedService?.serviceId === ss.serviceId}
+                  searchParam={searchParam}
+                  isChildSelected={isChildSelectedFunc(ss)}
                 />
               )}
             </>
@@ -135,4 +163,4 @@ const collapsibleListItem = (props) => {
   );
 };
 
-export default collapsibleListItem;
+export default CollapsibleListItem;
