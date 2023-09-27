@@ -9,7 +9,12 @@ import CustomPickersDay, {
   HeaderDateWeekView
 } from "./components/customPickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
-import { getEventServicesFormatted, getServiceByEventInstanceId, getTimeDurationFormatted } from "@utils/calender";
+import {
+  getEventServicesFormatted,
+  getServiceByEventInstanceId,
+  getTimeDurationFormatted,
+  calculateTypographyWidth
+} from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { getMomentDate, getTimeZoneAbbreviation } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
@@ -491,6 +496,8 @@ const CalenderView = ({
   const CustomEvent = ({ event }) => {
     const service = getServiceByEventInstanceId(event.services, event.eventInstanceId);
     const otherServiceName = !isEmpty(event?.otherAppointmentName) ? event?.otherAppointmentName : "-";
+    const widths = calculateTypographyWidth(event.trainerPref);
+
     return (
       <>
         <Box
@@ -529,40 +536,13 @@ const CalenderView = ({
                   lineHeight: "18px",
                   paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
+
                   width: {
-                    doublelg:
-                      event?.trainerPref === "any" || event?.trainerPref === "male"
-                        ? "59%"
-                        : event?.trainerPref === "request"
-                        ? "43%"
-                        : event?.trainerPref === "female"
-                        ? "49%"
-                        : "33%",
-                    lg:
-                      event?.trainerPref === "any" || event?.trainerPref === "male"
-                        ? "56%"
-                        : event?.trainerPref === "request"
-                        ? "38%"
-                        : event?.trainerPref === "female"
-                        ? "44%"
-                        : "24%",
-                    tripplelg:
-                      event?.trainerPref === "any" || event?.trainerPref === "male"
-                        ? "63%"
-                        : event?.trainerPref === "request"
-                        ? "47%"
-                        : event?.trainerPref === "female"
-                        ? "53%"
-                        : "36%",
-                    xxxl: "74%",
-                    xxl:
-                      event?.trainerPref === "any" || event?.trainerPref === "male"
-                        ? "73%"
-                        : event?.trainerPref === "request"
-                        ? "62%"
-                        : event?.trainerPref === "female"
-                        ? "66%"
-                        : "54%"
+                    doublelg: widths.doublelg,
+                    lg: widths.lg,
+                    tripplelg: widths.tripplelg,
+                    xxl: widths.xxl,
+                    xxxl: widths.xxxl
                   },
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
