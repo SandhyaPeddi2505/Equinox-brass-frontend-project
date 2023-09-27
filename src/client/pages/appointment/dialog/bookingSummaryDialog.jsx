@@ -1,6 +1,7 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
-import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS, GRATUITY_TYPE } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, GRATUITY_TYPE, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
+import { find as _find, first as _first } from "lodash";
 import {
   createAppointment,
   resetMultiRecurringPayload,
@@ -20,7 +21,6 @@ import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
 import Notes from "../components/notes";
 import PaymentDetails from "./paymentDetails";
-import { first as _first } from "lodash";
 import { convertDateToUTC } from "@utils/date";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -72,6 +72,13 @@ const BookingSummaryDialog = ({
 
   const handleIsCardAdded = (status) => {
     setIsCardAdded(status);
+  };
+
+  const getAppointmentCount = (id) => {
+    return (
+      servicesWithRecurring?.length > 0 &&
+      _find(servicesWithRecurring, (service) => service?.serviceId === id)?.appointmentCount
+    );
   };
 
   const getAuthZeroTransaction = (selectedCardNumber) => {
@@ -131,7 +138,15 @@ const BookingSummaryDialog = ({
     } else if (servicesTotalAmount > 0 && gratuityType === GRATUITY.PERCENT && gratuityPercent) {
       setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
     } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
-      setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
+      let totalAppointmentCount = 0;
+      services.map(service => {
+        if(recurringDetails?.length) {
+          totalAppointmentCount = totalAppointmentCount + (getAppointmentCount(service.id) || 1)
+        } else {
+          totalAppointmentCount++
+        }
+      })
+      setGratuityAmount(getPriceFormat(Number(customGratuityValue)) * totalAppointmentCount);
     } else {
       setGratuityAmount(0);
     }
@@ -172,20 +187,25 @@ const BookingSummaryDialog = ({
         const service = serviceSelection.find((e) => e.id === item.serviceId);
         if (service) {
           const totalAppointmentsForEachService = Number(getNumberOfAppointments(item.recurring));
-          const paymentApplicableAppointmentsCount =
-            (service.isPackage &&
-              (totalAppointmentsForEachService > service.quantity
-                ? totalAppointmentsForEachService - service.quantity
-                : 0)) ||
-            totalAppointmentsForEachService;
+          const paymentApplicableAppointmentsCount = service.isPackage
+            ? (totalAppointmentsForEachService > service?.quantity &&
+                totalAppointmentsForEachService - service?.quantity) ||
+              0
+            : totalAppointmentsForEachService;
+
           const addOns = services.length ? services.find((e) => e.id === item.serviceId)?.addOns : [];
           let addOnRecurringTotalAmount = 0;
           let addOnRecurringTotalTax = 0;
           addOns.forEach((eachAddon) => {
-            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentApplicableAppointmentsCount;
+            const paymentAppointmentsCountForAddons = eachAddon.isPackageAddon
+              ? (totalAppointmentsForEachService > eachAddon?.quantity &&
+                  totalAppointmentsForEachService - eachAddon?.quantity) ||
+                0
+              : totalAppointmentsForEachService;
+            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentAppointmentsCountForAddons;
             addOnRecurringTotalTax +=
               ((Number(eachAddon.rate || 0) * Number(eachAddon.tax?.tax || 0)) / 100) *
-              paymentApplicableAppointmentsCount;
+              paymentAppointmentsCountForAddons;
           });
           serviceAppointments.push({
             serviceId: item.serviceId,
@@ -214,11 +234,11 @@ const BookingSummaryDialog = ({
   };
   const getGratuityType = (type) => {
     switch (type) {
-      case GRATUITY.CASH:
+      case GRATUITY.CASH.toLowerCase():
         return GRATUITY_TYPE.CASH;
-      case GRATUITY.PERCENT:
+      case GRATUITY.PERCENT.toLowerCase():
         return GRATUITY_TYPE.PERCENT;
-      case GRATUITY.DOLLAR:
+      case GRATUITY.DOLLAR.toLowerCase():
         return GRATUITY_TYPE.DOLLAR;
     }
   };
@@ -247,7 +267,7 @@ const BookingSummaryDialog = ({
             employees: [service.selectedPractitioner?.id],
             clients: [
               {
-                clientId: customerDetails.clientId || 0,
+                clientId: customerDetails.clientId,
                 notes: "",
                 payment: {
                   paySourceId: clientDetailsData?.cardOnFile?.length
@@ -344,11 +364,10 @@ const BookingSummaryDialog = ({
     }
   };
 
-  return isLoading ? (
-    <Backdrop open={isLoading} />
-  ) : (
+  return (
     <Dialog disableEscapeKeyDown open={open} onClose={onClose} fullWidth maxWidth="xl">
       <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px" }}>
+        {isLoading && <Backdrop open={isLoading} />}
         <Box>
           <Grid container>
             <BookingSummaryLeftPanel
@@ -366,7 +385,7 @@ const BookingSummaryDialog = ({
                 </Button>
               </Box>
               <Grid container spacing={3}>
-                <Grid item lg={7} md={7}>
+                <Grid item lg={7} md={12}>
                   <BookingSummaryRightPanel
                     gratuityType={gratuityType}
                     setGratuityType={setGratuityType}
@@ -394,7 +413,7 @@ const BookingSummaryDialog = ({
                     currencyCode={currencyCode}
                   />
                 </Grid>
-                <Grid item lg={5} md={5}>
+                <Grid item lg={5} md={12}>
                   <PaymentDetails
                     currencyCode={currencyCode}
                     grandTotal={calculateGrandTotal()}

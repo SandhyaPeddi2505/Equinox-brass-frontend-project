@@ -3,14 +3,15 @@ import "../index.scss";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, STATUS_CHECKS, USER_APPROACH } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
-import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
+import { checkPractitionerData, getAllValidServices, getCountryIdByCountryCode } from "@utils/appointment";
 import {
   getAddonNames,
   getCustomerName,
   getLocationName,
   getPractionerNames,
   getServicesNames,
-  hasPractitionerData
+  hasPractitionerData,
+  isServiceSelected
 } from "@utils/appointmentTabs";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -31,7 +32,6 @@ import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import get from "lodash.get";
 import { locales } from "@translations";
 import { useForm } from "react-hook-form";
-import { isServiceSelected } from "../../../utils/appointmentTabs";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -97,7 +97,7 @@ const NewAppointmentDialog = ({
     (state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload
   )?.data;
   const hasError = multiRecurringWithStatusPayload.some((item) => item.recurring.type === STATUS_CHECKS.ERROR);
-
+  const countries = JSON.parse(localStorage.getItem("app_meta")).countries;
   const {
     register,
     handleSubmit,
@@ -466,7 +466,8 @@ const NewAppointmentDialog = ({
         createNewClient(
           {
             ...detailsData,
-            createdBy
+            createdBy,
+            countryId: getCountryIdByCountryCode(countries, detailsData?.countryCode)
           },
           proceed
         );

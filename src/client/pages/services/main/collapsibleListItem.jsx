@@ -98,11 +98,11 @@ const collapsibleListItem = (props) => {
         >
           {subServices?.map((ss) => (
             <>
-              {ss.services.length === 0 && (
+              {ss?.services?.length === 0 && (
                 <ListItemButton
                   disableRipple
                   disableElevation
-                  selected={selectedService?.serviceId === ss.serviceId}
+                  selected={selectedService?.serviceId === ss?.serviceId}
                   onClick={() => {
                     setSelectedService(ss);
                     setDisableGroupFields(false);
@@ -112,10 +112,10 @@ const collapsibleListItem = (props) => {
                   {ss.displayName}
                 </ListItemButton>
               )}
-              {ss.services.length > 0 && (
+              {ss?.services?.length > 0 && (
                 <GetChildren
-                  service={ss.serviceName}
-                  subServices={ss.services}
+                  service={ss?.serviceName}
+                  subServices={ss?.services}
                   setSelectedService={setSelectedService}
                   click={() => {
                     setSelectedService(ss);

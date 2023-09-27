@@ -22,6 +22,7 @@ function Notes({ onChange }) {
           placeholder={locales[language].NOTES_ENTER}
           style={AppointmentStyles().notesDescription}
           onChange={onChange}
+          maxLength={300}
         />
       </Box>
     </Paper>

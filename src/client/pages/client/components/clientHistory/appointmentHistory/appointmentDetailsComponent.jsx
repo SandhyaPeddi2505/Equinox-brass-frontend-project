@@ -61,6 +61,14 @@ const AppointmentDetailsComponent = (props) => {
                           <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.cancelledReason}</Typography>
                         </Grid>
                       )}
+                      {!isEmpty(mainData?.cancellationRemarks) && (
+                        <Grid item lg={4} md={4}>
+                          <Typography sx={ClientStyles().collapseTableBody}>{locales[language].CANCEL_NOTE}</Typography>
+                          <Typography sx={ClientStyles().collapseTableBodyData}>
+                            {mainData?.cancellationRemarks}
+                          </Typography>
+                        </Grid>
+                      )}
                     </Grid>
                     <Divider
                       sx={{
@@ -148,7 +156,7 @@ const AppointmentDetailsComponent = (props) => {
                   <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
                     {countryCurrancy} {totalAmount.toFixed(2)}
                   </Typography>
-                  <Button sx={ClientStyles().reorderButton}>{locales[language].REBOOK_BUTTON}</Button>
+                  {/* <Button sx={ClientStyles().reorderButton}>{locales[language].REBOOK_BUTTON}</Button> */}
                 </Grid>
               </Grid>
             </Grid>

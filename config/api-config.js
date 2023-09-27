@@ -442,7 +442,7 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/appointment_history/${data.clientId}?isFromAppointmentLine=${data.flag}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/appointment-history/${data.clientId}?isFromAppointmentLine=${data.flag}`;
   },
   purchaseHistoryList: (data) => {
     return `${API_BASE_ENDPOINT}client-manager-service/v1/client/purchase_history/${data}`;
@@ -464,8 +464,7 @@ export const CLIENT = {
       ? `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/${prefID}`
       : `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences`,
   addEditPreferences: (methodStr) => `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences`,
-  groupwisePractitioners: (data) =>
-    `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/serviceGroupsPractitioners/${data}`,
+  groupwisePractitioners: (data) => `${API_BASE_ENDPOINT}staff-manager-service/v1/location/${data}/practioners`,
   // NOTE: can remove this and use locations api directly later.
   prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
   getClientsData: (id) => {
@@ -515,8 +514,8 @@ export const APPOINTMENTS = {
   // createAppointment: () => {
   //   return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
   // },
-  fetchAddonsByServices: (locationId) => {
-    return `${API_BASE_ENDPOINT}event-service/v1/type/Add-on?locationId=${locationId}`;
+  fetchAddonsByServices: () => {
+    return `${API_BASE_ENDPOINT}event-service/v1/type/Add-on`;
   },
   fetchCheckAvailiblityServices: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events`;

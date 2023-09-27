@@ -39,7 +39,6 @@ function PractitionerGroupTabs({
   setSelectedPractitionerId,
   isLoading,
   practitionerValues,
-  practitionerId,
   setSelectedSlots,
   trainerId
 }) {
@@ -117,6 +116,7 @@ function PractitionerGroupTabs({
 
   const handleRadioChange = (pId) => {
     setSelectedGender(pId);
+    setSelectedSlots((prev) => (prev?.length ? prev.filter((e) => e.serviceId !== serviceId) : []));
     updatePractitionerId(serviceId, false, pId);
   };
 

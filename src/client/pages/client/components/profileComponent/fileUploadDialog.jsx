@@ -21,6 +21,8 @@ import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 export default function SampleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [imageUrl, setImageUrl] = React.useState(null);
+  const [dialogOpen, setDialogOpen] = React.useState(true);
+
   const { language } = globalReducer;
   const theme = useTheme();
   const { setProfileImage, setEditProfileImage, setDeleteProfileImage, type } = props;
@@ -49,8 +51,8 @@ export default function SampleDialog(props) {
     <div>
       <Dialog
         maxWidth="sm"
-        open={props.open}
-        onClose={handleClose}
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
         aria-labelledby="responsive-dialog-title"
         fullWidth
         sx={{ padding: "20px" }}
@@ -109,7 +111,7 @@ export default function SampleDialog(props) {
                 <Typography>{locales[language].PROFILE_DELETE_CONFIRMATION}</Typography>
 
                 <Button
-                  // onClick={() => setConfirmDeleteData(null)}
+                  onClick={() => setDialogOpen(false)}
                   sx={{
                     padding: "8px 28px",
                     textTransform: "capitalize",

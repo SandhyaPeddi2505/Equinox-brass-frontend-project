@@ -106,7 +106,7 @@ const RescheduleAppointment = ({
       setSelectedTimeSlot(null);
       const modifiedString = ANY_PRACTITIONER_IDS.find(
         (e) => Number(e.id) === Number(selectedPractitioner)
-      )?.name?.replace("-", " ");
+      )?.name;
       const apiPayload = {
         eventTypeId: serviceId,
         addons: addons?.length ? addons.map((item) => item.id) : [],

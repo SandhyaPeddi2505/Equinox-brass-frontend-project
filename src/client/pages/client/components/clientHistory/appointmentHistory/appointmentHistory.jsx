@@ -45,12 +45,12 @@ export default function AppointmentHistory(props) {
       setFilteredList(appointmentHistoryData.data);
       return;
     }
+
     const filterBySearch = appointmentHistoryData?.data?.filter((item) => {
-      if (item.servicePackage.toLowerCase().includes(searchVal.toLowerCase())) {
-        return item;
-      } else if (item.location.toLowerCase().includes(searchVal.toLowerCase())) {
-        return item;
-      }
+      const servicePackage = `${item.serviceName}`.toLowerCase();
+      const location = `${item.location}`.toLowerCase();
+
+      return servicePackage.includes(searchVal.toLowerCase()) || location.includes(searchVal.toLowerCase());
     });
     setFilteredList(filterBySearch);
   };

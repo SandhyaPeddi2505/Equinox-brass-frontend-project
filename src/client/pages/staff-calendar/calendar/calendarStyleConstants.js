@@ -173,12 +173,13 @@ const CalendarStyles = () => {
     fontSize: "12px",
     color: "#000",
     fontWeight: "400",
-    paddingTop: "4px"
+    paddingTop: "4px",
+    lineHeight: "12px"
   };
   const eventDurationText = {
     fontWeight: "400",
     fontSize: "12px",
-    lineHeight: "18px",
+    lineHeight: "10px",
     textIndent: 0, // Adjust this value based on the desired leading
     color: "#44455D",
     marginTop: "8px"
@@ -357,7 +358,6 @@ const CalendarStyles = () => {
     fontSize: "10px",
     fontWeight: "600",
     lineHeight: "12px",
-    textTransform: "capitalize",
     marginTop: "3px",
     marginRight: "0px",
     marginLeft: "0px"

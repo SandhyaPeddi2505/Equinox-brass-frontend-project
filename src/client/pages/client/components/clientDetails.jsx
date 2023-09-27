@@ -1,27 +1,28 @@
-import { Box, Paper, Tab, Typography, Tabs, Button } from "@mui/material";
-import React, { useEffect, useState, useRef } from "react";
+import { Box, Button, Paper, Tab, Tabs, Typography } from "@mui/material";
+import { Permission, REDUX_KEYS, constants } from "@config/app-config";
+import React, { useEffect, useRef, useState } from "react";
+import { fetchAllnotes, fetchGetNoteType, fetchSharingOptionsListing } from "@redux/slices/notesSlice";
 import { useDispatch, useSelector } from "react-redux";
-import ClientHistory from "@pages/client/main/history";
-import ServicePackage from "@pages/client/main/servicePackage";
-import Notes from "@pages/client/main/notes";
-import ClientStyles from "@pages/client/ClientStyleConstants";
-import Profile from "./profileComponent/index";
-import { REDUX_KEYS, Permission, constants } from "@config/app-config";
-import TabContext from "@mui/lab/TabContext";
-import { locales } from "@translations";
-import TabPanel from "@mui/lab/TabPanel";
-import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes } from "@redux/slices/notesSlice";
-import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
-import ClientPreferences from "@pages/client/preferences";
-import { getClientDetails } from "@redux/slices/client/details.slice";
 import { useNavigate, useParams } from "react-router-dom";
-import { emitter } from "@utils/emitter";
+
 import Backdrop from "@components/loader";
-import SuccessPopUp from "@pages/appointment/dialog/successPopup";
-import QuickBookAppointment from "./quickBookAppointment";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { isEmpty } from "lodash";
 import { client as CLIENTPATH } from "@routes/routePaths";
+import ClientHistory from "@pages/client/main/history";
+import ClientPreferences from "@pages/client/preferences";
+import ClientStyles from "@pages/client/ClientStyleConstants";
+import Notes from "@pages/client/main/notes";
+import Profile from "./profileComponent/index";
+import QuickBookAppointment from "./quickBookAppointment";
+import ServicePackage from "@pages/client/main/servicePackage";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
+import TabContext from "@mui/lab/TabContext";
+import TabPanel from "@mui/lab/TabPanel";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { emitter } from "@utils/emitter";
+import { getClientDetails } from "@redux/slices/client/details.slice";
+import { isEmpty } from "lodash";
+import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
+import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
 
 const Client = (props) => {
@@ -55,7 +56,7 @@ const Client = (props) => {
     role.accessDetails?.some((access) => access.accessName === Permission?.ViewNotes)
   );
   let notesListData = notesList?.filter((note) => note.type === 2);
-  if (hasViewnotes && (hasManageSOAPNotes || hasViewSOAPnotes)) {
+  if (hasManageSOAPNotes || hasViewSOAPnotes) {
     notesListData = notesList;
   }
 
@@ -67,7 +68,7 @@ const Client = (props) => {
       pageHeader: "Client",
       title: locales[language].QUICK_BOOK,
       onClickMethod,
-      disabled: !detailsData,
+      disabled: isEmpty(detailsData),
       isVisible: true
     };
 
@@ -107,8 +108,8 @@ const Client = (props) => {
         clientId={clientId}
         sharingOptions={sharingOptions}
         noteTypes={noteTypes}
-        notesList={hasViewnotes && notesListData}
-        hidefilter={hasViewnotes && (hasManageSOAPNotes || hasViewSOAPnotes)}
+        notesList={notesListData}
+        hidefilter={hasManageSOAPNotes || hasViewSOAPnotes}
         viewOnlyGeneralNotes={!(hasManageSOAPNotes || hasViewSOAPnotes)}
         manageSoapNotes={hasManageSOAPNotes}
         viewSoapNotes={hasViewSOAPnotes}
@@ -126,7 +127,7 @@ const Client = (props) => {
               successData={successData}
             />
           )}
-          {isOpenAppointmentDialog && !isEmpty(detailsData) && (
+          {isOpenAppointmentDialog && (
             <QuickBookAppointment
               clientDetails={detailsData}
               isOpen={isOpenAppointmentDialog}
@@ -147,7 +148,7 @@ const Client = (props) => {
               <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
                 <Box sx={ClientStyles().userHeaderBoxContent}>
                   <img src={personalDetails?.profileImage} alt="logo-icon" style={ClientStyles().profileImageStyle} />
-                  <Typography sx={ClientStyles().profileTypography}>
+                  <Box sx={ClientStyles().profileTypography}>
                     {`${personalDetails?.firstName} ${personalDetails?.lastName}`}
                     <br />
                     <Box sx={{ display: "flex", mt: 1 }}>
@@ -162,7 +163,7 @@ const Client = (props) => {
                         {renderMemberStatus(personalDetails?.membershipStatus)}
                       </Typography>
                     </Box>
-                  </Typography>
+                  </Box>
                 </Box>
                 <TabContext value={activeTab}>
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>

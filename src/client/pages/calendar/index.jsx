@@ -1,19 +1,13 @@
 import "./react-big-calendar.scss";
 
-import { APPOINTMENT_SORTING, DATE_CONFIG } from "@config/app-config";
+import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS } from "@config/app-config";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
 import { getTimeZoneAbbreviation } from "@utils/date";
 import { getEventServicesFormatted, getTimeDurationFormatted, getServiceByEventInstanceId } from "@utils/calender";
-import {
-  getFullName,
-  getInitials,
-  getOtherAppointment,
-  getOtherAppointmentName,
-  getTrainerPrefColors
-} from "@utils/appointment";
+import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { isEmpty, orderBy } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -127,7 +121,11 @@ const CalenderView = ({
                     : resoMap[employee?.employeeId]?.count;
               }
             });
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
+            if (
+              resource.eventInstanceId !== 0 &&
+              (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
+                resource.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHOUTPENALTY)
+            ) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
@@ -211,6 +209,7 @@ const CalenderView = ({
 
   const isAppointmentUpdated = () => {
     setIsReschuduled(true);
+    fetchEventsList();
     handleClose();
   };
 
@@ -419,6 +418,7 @@ const CalenderView = ({
                   fontSize: "13px",
                   lineHeight: "18px",
                   paddingTop: "5px",
+                  width: "52%",
                   textIndent: 0, // Adjust this value based on the desired leading
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
@@ -427,7 +427,7 @@ const CalenderView = ({
               </Typography>
               {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                  {event?.trainerPref.replace(/_/g, " ")}
+                  {event?.trainerPref.replace(/_/g, " ").toLowerCase().toUpperCase()}
                 </Typography>
               ) : (
                 ""
@@ -579,7 +579,11 @@ const CalenderView = ({
                     : resoMap[employee?.employeeId]?.count;
               }
             });
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus?.includes("LateCancelled")) {
+            if (
+              resource.eventInstanceId !== 0 &&
+              (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
+                resource.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHOUTPENALTY)
+            ) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: new Date(resource.startTime),
