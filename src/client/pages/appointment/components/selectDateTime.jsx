@@ -177,12 +177,7 @@ const SelectDateTime = ({
       });
   };
 
-  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
     if (!isEmpty(availabilitiesPayload) && selectedDate) {
       fetchAvailabilities({ ...availabilitiesPayload, date: convertDateToUTC(selectedDate, true) });
     }

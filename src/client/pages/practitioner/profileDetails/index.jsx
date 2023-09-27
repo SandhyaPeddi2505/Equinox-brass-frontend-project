@@ -128,12 +128,8 @@ const PractitionerEdit = () => {
         );
       });
   };
-  const isFirstRun = useRef(true);
+
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
     getTechniciansData();
   }, []);
 
