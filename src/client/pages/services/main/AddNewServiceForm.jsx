@@ -11,7 +11,7 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-
+import { REGEX } from "@config/app-config";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import Checkbox from "@mui/material/Checkbox";
@@ -222,29 +222,49 @@ const AddNewServiceForm = ({
                   variant="outlined"
                   fullWidth
                   {...register("duration", { required: true, min: 0 })}
+                  onKeyDown={(event) => {
+                    const key = event.key;
+                    if (key === "Backspace" || key === "Delete") {
+                      return;
+                    }
+                    if (!REGEX.ONLY_NUMBER.test(key)) {
+                      event.preventDefault();
+                    }
+                  }}
                 />
                 {errors.duration && (
                   <Typography sx={ServiceStyles().errorMessage}>{locales[language].DURATION_REQUIRE}</Typography>
                 )}
               </Grid>
-              {!isAddOn && <Grid item lg={6} md={6} mb={2}>
-                <TextField
-                  label={locales[language].CLEANUP_TIME}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <AccessTimeIcon />
-                      </InputAdornment>
-                    )
-                  }}
-                  variant="outlined"
-                  fullWidth
-                  {...register("cleanUpTime", { required: false, min: 0 })}
-                />
-                {errors.cleanUpTime && (
-                  <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
-                )}
-              </Grid>}
+              {!isAddOn && (
+                <Grid item lg={6} md={6} mb={2}>
+                  <TextField
+                    label={locales[language].CLEANUP_TIME}
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <AccessTimeIcon />
+                        </InputAdornment>
+                      )
+                    }}
+                    variant="outlined"
+                    fullWidth
+                    {...register("cleanUpTime", { required: false, min: 0 })}
+                    onKeyDown={(event) => {
+                      const key = event.key;
+                      if (key === "Backspace" || key === "Delete") {
+                        return;
+                      }
+                      if (!REGEX.ONLY_NUMBER.test(key)) {
+                        event.preventDefault();
+                      }
+                    }}
+                  />
+                  {errors.cleanUpTime && (
+                    <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
+                  )}
+                </Grid>
+              )}
               <Grid item lg={12} md={12} mb={2}>
                 <TextField
                   label={locales[language].INSTRUCTIONS}
