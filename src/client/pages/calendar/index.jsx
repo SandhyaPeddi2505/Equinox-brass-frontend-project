@@ -6,7 +6,12 @@ import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
 import { getTimeZoneAbbreviation } from "@utils/date";
-import { getEventServicesFormatted, getTimeDurationFormatted, getServiceByEventInstanceId } from "@utils/calender";
+import {
+  getEventServicesFormatted,
+  getTimeDurationFormatted,
+  getServiceByEventInstanceId,
+  calculateTypographyWidth
+} from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { isEmpty, orderBy } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
@@ -381,6 +386,7 @@ const CalenderView = ({
   const CustomEvent = ({ event }) => {
     const service = getServiceByEventInstanceId(event.services, event.eventInstanceId);
     const otherServiceName = !isEmpty(event?.otherAppointmentName) ? event?.otherAppointmentName : "-";
+    const widths = calculateTypographyWidth(event.trainerPref);
     return (
       <>
         <Box
@@ -418,7 +424,13 @@ const CalenderView = ({
                   fontSize: "13px",
                   lineHeight: "18px",
                   paddingTop: "5px",
-                  width: "52%",
+                  width: {
+                    doublelg: widths.doublelg,
+                    lg: widths.lg,
+                    tripplelg: widths.tripplelg,
+                    xxl: widths.xxl,
+                    xxxl: widths.xxxl
+                  },
                   textIndent: 0, // Adjust this value based on the desired leading
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
@@ -433,7 +445,6 @@ const CalenderView = ({
                 ""
               )}
             </Box>
-
             {event?.otherAppointmentTypeId === 0 && (
               <>
                 <Typography component="span" sx={CalendarStyles().clientTypeText}>
