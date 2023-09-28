@@ -531,7 +531,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}/reschedule`;
   },
   getIntakeFormStatus: (userId) => {
-    return `https://stag-hypergate-services-2.equinoxfitness.com/global-assessments/v2/assessments/user/${userId}/summary?source=Spa`;
+    return `${API_BASE_ENDPOINT}global-assessments/v2/assessments/user/${userId}/summary`;
   }
   // updateAppointment: () => {
   //   return `${API_BASE_ENDPOINT}event-manager-service/events/rescheduleEvent`;
