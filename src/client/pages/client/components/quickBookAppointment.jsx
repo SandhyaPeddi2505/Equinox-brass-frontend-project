@@ -72,6 +72,7 @@ const QuickBookAppointment = ({
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
   const [selectedDate, setSelectedDate] = useState(new Date());
+  const [defaultCriteria, setDefaultCriteria] = useState(null);
 
   const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
   const [practitionerDetails, setPractitionerDetails] = useState([]);
@@ -143,11 +144,27 @@ const QuickBookAppointment = ({
     handleLocationChange();
     reset();
   };
-  const handleAddOnChange = (addon) => {
-    if (serviceAddOns?.length && serviceAddOns.find((e) => e.id === addon.id)) {
-      setServiceAddOns((prev) => prev.filter((node) => ![addon.id].includes(node.id)));
+  const handleAddOnChange = (addon, isFromBookingSummary) => {
+    let criteria;
+    const index = serviceAddOns.findIndex((item) => item.id === addon.id && item.serviceId === addon.serviceId);
+    if (serviceAddOns?.length && index !== -1) {
+      serviceAddOns.splice(index, 1);
+      setServiceAddOns([...serviceAddOns]);
     } else {
       setServiceAddOns((prev) => [...prev].concat(addon));
+    }
+    if (selectedSlots?.length) {
+      const serviceId = addon.serviceId || serviceAddOns.find((item) => item.id === addon.id)?.serviceId;
+      if (isFromBookingSummary) {
+        const groupId = selectedSlots.find((e) => e.serviceId === serviceId)?.groupId;
+        criteria = { serviceId, groupId };
+      }
+      setSelectedSlots((prev) => prev.filter((node) => node.serviceId !== serviceId));
+    }
+    if (isFromBookingSummary) {
+      setCurrentStep(5);
+      setDefaultCriteria(criteria);
+      setIsShowBookingSummary(false);
     }
   };
   const handleRemoveService = (service) => {
@@ -354,6 +371,7 @@ const QuickBookAppointment = ({
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
           serviceAddOns={serviceAddOns}
+          defaultCriteria={defaultCriteria}
         />
       )
     }
@@ -483,6 +501,7 @@ const QuickBookAppointment = ({
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
           appointmentDetails={clientDetails}
           handleCloseDialog={handleCloseDialog}
+          setDefaultCriteria={setDefaultCriteria}
         />
       ) : (
         <Dialog

@@ -128,6 +128,7 @@ const PractitionerEdit = () => {
         );
       });
   };
+
   useEffect(() => {
     getTechniciansData();
   }, []);

@@ -166,11 +166,11 @@ function SelectAddons({
                             if (item.name.toLowerCase().includes(searchParam)) {
                               const addOnPackage = isAddOnAvailableInPackages(item.eventCode);
                               return (
-                                <Grid item lg={12} md={12} key={item.id} sx={{ display: "flex" }}>
+                                <Grid item lg={12} md={12} key={item.id} sx={{ display: "flex", paddingRight: "10px" }}>
                                   <FormControlLabel
                                     key={item.id}
                                     disabled={isFormEditMode}
-                                    sx={AppointmentStyles().anyPractitioner}
+                                    sx={{ ...AppointmentStyles().anyPractitioner, marginRight: "5px" }}
                                     control={
                                       <Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />
                                     }
@@ -194,13 +194,13 @@ function SelectAddons({
                                   />
                                   {Boolean(addOnPackage) && (
                                     <CustomTooltip
-                                      title={locales[language].PART_OF_PACKAGE}
+                                      title={locales[language].PART_OF_PACKAGE_ADDON}
                                       placement="right"
                                       size="lg"
                                       variant="outline"
                                       color=""
                                     >
-                                      <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                                      <img src={ServiceToolTipIcon} style={AppointmentStyles().addonToolTipIcon} />
                                     </CustomTooltip>
                                   )}
                                 </Grid>

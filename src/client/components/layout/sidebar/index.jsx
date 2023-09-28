@@ -349,7 +349,7 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         </List>
         <List onClick={() => logout()}>
           <ListItem sx={{ justifyContent: "center", cursor: "pointer" }}>
-            <img src={sidebarProfilePic} />
+            {/* <img src={sidebarProfilePic} /> */}
           </ListItem>
           <ListItem
             sx={{

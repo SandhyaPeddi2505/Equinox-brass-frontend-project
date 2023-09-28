@@ -248,7 +248,7 @@ function BookingSummaryRightPanel({
                                     {!isUpdateAppointment && (
                                       <Close
                                         sx={AppointmentStyles().rateCloseButton}
-                                        onClick={() => handleAddOnChange(eachAddOn)}
+                                        onClick={() => handleAddOnChange({ ...eachAddOn, serviceId: item.id }, true)}
                                       />
                                     )}
                                   </Box>

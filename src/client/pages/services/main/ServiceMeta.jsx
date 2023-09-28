@@ -66,12 +66,7 @@ const ServiceMeta = ({
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
 
-  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
     if (selectedService?.serviceId) {
       dispatch(fetchLocationDetails(selectedService?.serviceId));
       dispatch(getServiceDetailsById(selectedService?.serviceId)).then((resp) => {
