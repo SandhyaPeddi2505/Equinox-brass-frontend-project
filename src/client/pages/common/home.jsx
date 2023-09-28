@@ -502,7 +502,7 @@ const Home = () => {
             textAlign: "center"
           }}
         >
-          Welcome to The Spa.
+          Welcome to the Spa.
         </Typography>
       </Grid>
     </>
