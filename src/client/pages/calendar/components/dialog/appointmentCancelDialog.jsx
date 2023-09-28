@@ -96,6 +96,14 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
       setDisableSubmit(true);
     }
   }, [formData]);
+
+  const mapDataWithOtherAtEnd = (data) => {
+    const otherItems = data.filter((item) => item.reasonDescription === "Other");
+    const nonOtherItems = data.filter((item) => item.reasonDescription !== "Other");
+    const combineData = [...nonOtherItems, ...otherItems];
+    return combineData;
+  };
+
   return (
     <>
       {isLoading ? (
@@ -212,14 +220,14 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                             >
                               <MenuItem>{locales[language].SELECT_REASON}</MenuItem>
                               {isLessThan24
-                                ? lessThan24Reasons?.map((option, key) => {
+                                ? mapDataWithOtherAtEnd(lessThan24Reasons)?.map((option, key) => {
                                     return (
                                       <MenuItem key={key} value={option}>
                                         {option?.reasonDescription}
                                       </MenuItem>
                                     );
                                   })
-                                : greaterThan24Reasons?.map((option, key) => {
+                                : mapDataWithOtherAtEnd(greaterThan24Reasons)?.map((option, key) => {
                                     return (
                                       <MenuItem key={key} value={option}>
                                         {option?.reasonDescription}
