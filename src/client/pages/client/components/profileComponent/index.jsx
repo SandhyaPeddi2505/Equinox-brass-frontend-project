@@ -421,7 +421,7 @@ export default function profile() {
                     error={!!errors.gender}
                     label={locales[language].GENDER}
                     value={
-                      clientGenders.find((item) => item.value.replaceAll(" ", "") === field?.value?.toLowerCase())
+                      clientGenders.find((item) => item?.value?.replaceAll(" ", "") === field?.value?.toLowerCase())
                         ?.value
                     }
                     helperText={errors.gender ? errors.gender.message : null}

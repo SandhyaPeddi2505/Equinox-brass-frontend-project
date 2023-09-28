@@ -83,7 +83,7 @@ function personalDetails(props) {
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
               {
                 clientGenders.find(
-                  (item) => item.value.replaceAll(" ", "").toLowerCase() === personalDetails?.gender?.toLowerCase()
+                  (item) => item?.value?.replaceAll(" ", "").toLowerCase() === personalDetails?.gender?.toLowerCase()
                 )?.label
               }
             </Typography>
