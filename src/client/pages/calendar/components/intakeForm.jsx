@@ -5,6 +5,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { fetchAccessToken } from "@config/msal-auth";
 import { COUNTRY_CODES } from "@config/app-config";
 import { getClientDetails } from "@redux/slices/client/details.slice";
+import { getIntakeFormStatus } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
 import greenTick from "@assets/images/svg/green-tick-icon.svg";
 // import greenTickIcon from "@mui/icons-material/Print";
@@ -25,7 +26,9 @@ const IntakeForm = ({ customerData }) => {
     setIsLoading(true);
     dispatch(getClientDetails(customerData?.externalId))
       .then(() => {
-        setIsLoading(false);
+        dispatch(getIntakeFormStatus(290753)).then(() => {
+          setIsLoading(false);
+        });
       })
       .catch(() => {
         setIsLoading(false);
