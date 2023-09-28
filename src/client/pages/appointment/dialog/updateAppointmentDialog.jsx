@@ -466,12 +466,7 @@ const UpdateAppointmentDialog = ({
         return true;
     }
   };
-  const isSkipServices = useRef(true);
   useEffect(() => {
-    if (isSkipServices.current) {
-      isSkipServices.current = false;
-      return;
-    }
     if (serviceSelection?.length || servicePackageSelection?.length) {
       const allServices = serviceSelection.concat(servicePackageSelection);
       const grouped_data = _.groupBy(allServices, APPOINTMENT_CONSTANSTS.SERVICEGROUP_NAME);

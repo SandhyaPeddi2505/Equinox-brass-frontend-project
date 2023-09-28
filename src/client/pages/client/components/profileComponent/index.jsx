@@ -50,12 +50,7 @@ export default function profile() {
   const cardOnFileData = detailsData?.cardOnFile || [];
   const [dataZip, setData] = useState("");
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
         .unwrap()

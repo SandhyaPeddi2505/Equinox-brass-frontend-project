@@ -80,12 +80,7 @@ const SelectDateTime = ({
   }, [serviceSelectionGrouped]);
 
   // for default selection of tabs while naviagting
-  const isSkipRun = useRef(true);
   useEffect(() => {
-    if (isSkipRun.current) {
-      isSkipRun.current = false;
-      return;
-    }
     if (servicesWithPractitioners?.length) {
       const serviceGrp = _first(servicesWithPractitioners);
       if (serviceGrp.serviceGroupId) {
@@ -106,12 +101,7 @@ const SelectDateTime = ({
     }
   }, [servicesWithPractitioners, defaultCriteria]);
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (locationId && !isEmpty(selectedCriteria) && servicesWithPractitioners?.length) {
       let apiPayload;
       servicesWithPractitioners.forEach((serviceGrp) => {
