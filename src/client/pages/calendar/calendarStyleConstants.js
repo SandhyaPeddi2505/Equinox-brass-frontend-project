@@ -596,7 +596,7 @@ const CalendarStyles = () => {
     position: "absolute",
     left: "0px",
     top: "14px",
-    zIndex: "9999"
+    zIndex: "1200"
   };
 
   const rightScrollButton = {
