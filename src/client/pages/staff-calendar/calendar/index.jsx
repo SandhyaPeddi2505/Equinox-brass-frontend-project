@@ -857,6 +857,8 @@ const CalenderView = ({
           });
           setCancelledEvents(flatten(tempCancelledEvents));
           setOnlyMyFilteredEvents(onlyMyAppointments);
+        } else {
+          setFilteredResources([]);
         }
         setOpenFilter(false);
         setFilteredData(flatten(tempEvents));
