@@ -7,7 +7,6 @@ import PermissionProvider from "../context/navigationMenus";
 import { useSelector } from "react-redux";
 // import route paths
 import { rootPath } from "./routePaths";
-// import { getCookie } from "../utils/common"; //staged changes
 
 // component
 const ProtectedRoute = (props) => {
@@ -20,21 +19,11 @@ const ProtectedRoute = (props) => {
   });
   useEffect(() => {
     if (inProgress === InteractionStatus.None && !isAuthenticated) {
-      // const token = getCookie("access_token");
-      // console.log("cookie token PR ", token);
-      // if (token !== null || token !== undefined || token !== "") {
-      //   setTimeout(() => {
-      //     if (accounts.length === 0) {
-      //       return navigate("/home", { replace: true });
-      //     }
-      //   }, 500);
-      // } else { //staged changes
       setTimeout(() => {
         if (accounts.length === 0) {
           return navigate(rootPath, { replace: true });
         }
       }, 500);
-      // } //staged changes
     } else if (navigations.length > 0 && !hasPermission) {
       setTimeout(() => {
         return navigate("/home", { replace: true });
