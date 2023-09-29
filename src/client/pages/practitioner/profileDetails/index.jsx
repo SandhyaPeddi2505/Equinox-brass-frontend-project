@@ -37,6 +37,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
 import { useNavigate, useParams } from "react-router-dom";
 import { practitioner } from "@config/app-config";
+import { first as _first} from "lodash";
 
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
@@ -105,7 +106,7 @@ const PractitionerEdit = () => {
       .unwrap()
       .then((response) => {
         setTechnicianDetails(response.data);
-        setSelectedLocation(selectedLocation || response?.data?.locations[0]?.id);
+        setSelectedLocation(selectedLocation || _first(response?.data?.locations)?.id);
         setSelectedLocationTZ(response?.data?.locations[0]?.timezone);
         dispatch(getServicesByLocationId(response?.data?.locations[0]?.id))
           .unwrap()
