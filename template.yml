@@ -275,7 +275,7 @@ Resources:
     Type: AWS::ElasticLoadBalancingV2::Listener
     Properties:
       Certificates:
-        - CertificateArn: !Ref spaAcmCertificateArn
+        - CertificateArn: !FindInMap [ !Ref spaAcmCertificateArn, !ImportValue spaAcmCertificateArn ]
       DefaultActions:
         - Type: fixed-response
           FixedResponseConfig:
