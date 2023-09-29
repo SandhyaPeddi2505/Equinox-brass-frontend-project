@@ -105,7 +105,7 @@ const PractitionerEdit = () => {
       .unwrap()
       .then((response) => {
         setTechnicianDetails(response.data);
-        setSelectedLocation(response?.data?.locations[0]?.id);
+        setSelectedLocation(selectedLocation || response?.data?.locations[0]?.id);
         setSelectedLocationTZ(response?.data?.locations[0]?.timezone);
         dispatch(getServicesByLocationId(response?.data?.locations[0]?.id))
           .unwrap()
@@ -400,6 +400,7 @@ const PractitionerEdit = () => {
                       sx={{ padding: "0" }}
                       technicianDetails={technicianDetails}
                       selectedLocation={selectedLocation}
+                      setSelectedLocation= {setSelectedLocation}
                       getTechniciansData={getTechniciansData}
                       isLoading={isLoading}
                       setIsLoading={setIsLoading}
