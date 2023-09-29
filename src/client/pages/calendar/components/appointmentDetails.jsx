@@ -78,12 +78,7 @@ const AppointmentDetails = () => {
   }
 
   // Get Cancellation Reasons
-  const isSkipCancelFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipCancelFirstRun.current) {
-      isSkipCancelFirstRun.current = false;
-      return;
-    }
     dispatch(getCancelReasons())
       .unwrap()
       .then((res) => {
@@ -122,21 +117,11 @@ const AppointmentDetails = () => {
       });
   };
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     fetchEventDetails();
   }, []);
 
-  const isSkipSecondRun = useRef(true);
   useEffect(() => {
-    if (isSkipSecondRun.current) {
-      isSkipSecondRun.current = false;
-      return;
-    }
     if (isCheckIn) {
       fetchEventDetails();
     }

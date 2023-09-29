@@ -63,12 +63,7 @@ const FilterDialogTabs = ({
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     dispatch(getServiceGroups()).then((resp) => {
       if (resp?.payload?.data?.length) {
         setServiceGroups(resp?.payload?.data);

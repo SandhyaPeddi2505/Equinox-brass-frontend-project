@@ -436,12 +436,7 @@ const QuickBookAppointment = ({
         return true;
     }
   };
-  const isSkipServices = useRef(true);
   useEffect(() => {
-    if (isSkipServices.current) {
-      isSkipServices.current = false;
-      return;
-    }
     if (serviceSelection?.length) {
       const allServices = serviceSelection;
       const grouped_data = _.groupBy(allServices, APPOINTMENT_CONSTANSTS.SERVICEGROUP_NAME);

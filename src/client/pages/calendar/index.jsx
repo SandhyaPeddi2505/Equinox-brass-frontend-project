@@ -195,13 +195,8 @@ const CalenderView = ({
         setIsLoading(false);
       });
   };
-  const isSkip = useRef(true);
-  useEffect(() => {
-    if (isSkip.current) {
-      isSkip.current = false;
-      return;
-    }
 
+  useEffect(() => {
     if (defaultDate || isReschuduled) {
       fetchEventsList();
     }

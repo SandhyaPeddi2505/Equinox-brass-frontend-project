@@ -47,12 +47,7 @@ function SelectAddons({
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     const serviceIdsList = selectedServicesList?.length ? selectedServicesList.map((item) => item.id) : [];
     if (serviceIdsList?.length) {
       const payload = {
