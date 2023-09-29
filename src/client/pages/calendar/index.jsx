@@ -689,6 +689,7 @@ const CalenderView = ({
         filters={filters}
         fetchEventsList={fetchEventsList}
         setFilters={setFilters}
+        defaultDate={defaultDate}
       />
       <ClientCancelAppointment
         open={showCancelEventPopup}
