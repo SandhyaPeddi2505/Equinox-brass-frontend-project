@@ -1,4 +1,5 @@
 import { EventType, PublicClientApplication } from "@azure/msal-browser";
+// import { setCookie } from "../src/client/utils/common"; //staged changes
 
 export const graphConfig = {
   graphMeEndpoint: "https://graph.microsoft.com/v1.0/me"
@@ -11,7 +12,7 @@ export const msalConfig = {
     redirectUri: "/"
   },
   cache: {
-    // cacheLocation: "localStorage", // This configures where your cache will be stored
+    // cacheLocation: "localStorage", // This configures where your cache will be stored //staged changes
     storeAuthStateInCookie: true // Set this to "true" if you are having issues on IE11 or Edge
   }
 };
@@ -35,6 +36,7 @@ export const loginRequest = {
 };
 
 export async function callMsGraph(accessToken) {
+  // setCookie("access_token", accessToken); //staged changes
   const headers = new Headers();
   const bearer = `Bearer ${accessToken}`;
   headers.append("authorizationtoken", bearer);
@@ -85,6 +87,7 @@ export const fetchAccessToken = async () => {
     return await instance
       .acquireTokenSilent({ ...loginRequest, account })
       .then(async (response) => {
+        // setCookie("access_token", response?.accessToken); //staged changes
         return response.accessToken;
       })
       .catch((err) => {

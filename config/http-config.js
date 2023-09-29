@@ -2,6 +2,7 @@ import { ERROR_STATUS_CODE } from "@config/app-config";
 import axios from "axios";
 import { fetchAccessToken } from "./msal-auth";
 import { get } from "lodash";
+import { getCookie } from "../src/client/utils/common";
 
 const client = axios.create({
   // timeout: 1000,
@@ -19,7 +20,12 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
   client.interceptors.request.use(
     async (config) => {
       // add token  ----> getAppToken();
-      const token = await fetchAccessToken();
+      // staged changes
+      let token = getCookie("access_token");
+      if (token === null || token === undefined || token === "") {
+        token = await fetchAccessToken();
+      }
+      // staged changes
       if (token) config.headers.authorizationtoken = `${token}`;
       return config;
     },
