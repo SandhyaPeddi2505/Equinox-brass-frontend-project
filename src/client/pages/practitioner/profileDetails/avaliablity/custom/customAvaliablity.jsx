@@ -58,12 +58,8 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
         setLoading(false);
       });
   };
-  const isFirstRun = useRef(true);
+
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
     if (locationId && employeeId) {
       getCustomAvaiablityList(locationId, employeeId);
     }

@@ -146,12 +146,7 @@ const ClientTable = (props) => {
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(props.isLoading); // loading of data
   const dispatch = useDispatch();
-  const isSkip = useRef(true);
   useEffect(() => {
-    if (isSkip.current) {
-      isSkip.current = false;
-      return;
-    }
     if (searchedValue) {
       fetchData();
     }

@@ -49,12 +49,7 @@ const SelectPractitioner = ({
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (serviceId && locationId) {
       setIsLoading(true);
       dispatch(getPractitionerByServiceId({ locationId, serviceId }))

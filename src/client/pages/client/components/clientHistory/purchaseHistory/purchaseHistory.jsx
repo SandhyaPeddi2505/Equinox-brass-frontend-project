@@ -30,12 +30,7 @@ export default function PurchaseHistory(props) {
   const [filteredList, setFilteredList] = useState(servicePackage);
   const [searchedValue, setsearchedValue] = useState("");
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     dispatch(purchaseHistoryList(clientId));
   }, []);
 
