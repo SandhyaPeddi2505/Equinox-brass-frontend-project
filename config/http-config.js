@@ -18,7 +18,6 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
   // AXIOS REQUEST
   client.interceptors.request.use(
     async (config) => {
-      // add token  ----> getAppToken();
       const token = await fetchAccessToken();
       if (token) config.headers.authorizationtoken = `${token}`;
       return config;

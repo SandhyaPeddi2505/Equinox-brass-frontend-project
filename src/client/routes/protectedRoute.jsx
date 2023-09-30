@@ -32,7 +32,6 @@ const ProtectedRoute = (props) => {
   }, [isAuthenticated, navigate, inProgress, accounts, navigations]);
 
   return <PermissionProvider>{navigations.length > 0 && hasPermission && <Outlet />}</PermissionProvider>;
-
 };
 
 export default ProtectedRoute;
