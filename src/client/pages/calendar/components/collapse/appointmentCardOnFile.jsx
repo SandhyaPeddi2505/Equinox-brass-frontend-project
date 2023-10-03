@@ -121,12 +121,7 @@ export default function AppointmentCardOnFile({ appointmentDetails, selectedEven
         setIsLoading(false);
       });
   };
-  const isSkipRun = useRef(true);
   useEffect(() => {
-    if (isSkipRun.current) {
-      isSkipRun.current = false;
-      return;
-    }
     setIsLoading(true);
     dispatch(getClientDetails(appointmentDetails?.customer?.externalId))
       .unwrap()

@@ -76,12 +76,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
     }
   }, [employeeId]);
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (employeeId > 0 && appointmentDate) {
       dispatch(
         calanderNotesList({

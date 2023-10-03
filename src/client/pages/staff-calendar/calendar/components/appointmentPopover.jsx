@@ -136,12 +136,7 @@ export default function AppointmentPopover({
     }
     // Fetching Time Slot End
   };
-  const isSkip = useRef(true);
   useEffect(() => {
-    if (isSkip.current) {
-      isSkip.current = false;
-      return;
-    }
     fetchTimeSlots(selectedDate);
   }, [selectedDate]);
 

@@ -57,23 +57,13 @@ const SelectServices = ({
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
   const [searchParam, setSearchParam] = useState(null);
 
-  const isFetchingServicePackages = useRef(true);
   useEffect(() => {
-    if (isFetchingServicePackages.current) {
-      isFetchingServicePackages.current = false;
-      return;
-    }
     if (clientId) {
       dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }));
     }
   }, [clientId, locationId]);
 
-  const isFetchingServices = useRef(true);
   useEffect(() => {
-    if (isFetchingServices.current) {
-      isFetchingServices.current = false;
-      return;
-    }
     if (locationId) {
       if (trainerId) {
         const payload = { locationId, trainerId };

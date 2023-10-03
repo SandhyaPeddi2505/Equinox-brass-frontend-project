@@ -24,3 +24,5 @@ coverage
 test
 test-report
 *.lock
+
+template.yml

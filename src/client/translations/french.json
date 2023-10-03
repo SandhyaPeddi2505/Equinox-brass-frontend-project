@@ -17,7 +17,7 @@
   "REGISTER": "Enregistrer",
   "CANCEL": "Annuler",
   "FILTER": "Filters",
-   "PENALTY_CANCEL_TEXT":"Annulation avec pénalité",
+  "PENALTY_CANCEL_TEXT": "Annulation avec pénalité",
   "CREATED": "Créé",
   "ADDED": "Ajoutée",
   "UPDATED": "Mis à jour",
@@ -518,5 +518,6 @@
   "CARD_UPDATED_SUCCESSFULLY":"Carte mise à jour avec succès",
   "USER_ERROR_MESSAGE": "Quelque chose s'est mal passé.",
   "INVENTORY_COUTN_MSG": "sessions disponibles dans l’inventaire du client",
-  "HASH_ERROR": "Caractère invalide : veuillez supprimer le symbole # et réessayer."
+  "HASH_ERROR": "Caractère invalide : veuillez supprimer le symbole # et réessayer.",
+  "PART_OF_PACKAGE_ADDON": "Cette marque signifie que l’addon fait partie de l’un de vos paquets! "
 }

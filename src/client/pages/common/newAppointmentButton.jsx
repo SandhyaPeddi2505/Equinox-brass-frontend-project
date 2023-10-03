@@ -61,12 +61,7 @@ function NewAppointmentButton({
     });
   }, [language, serviceGroups, open, anchorEl]);
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     setLoading(true);
     dispatch(getAllServiceGroups())
       .unwrap()

@@ -28,12 +28,7 @@ export default function AppointmentHistory(props) {
 
   const [filteredList, setFilteredList] = useState(appointmentHistoryData);
   const [searchedValue, setsearchedValue] = useState("");
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     dispatch(appointmentHistoryList({ clientId, flag: false }));
   }, []);
 

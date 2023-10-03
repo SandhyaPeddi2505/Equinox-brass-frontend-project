@@ -71,12 +71,8 @@ export default function AddOtherDialog(props) {
       setEndTime(end);
     }
   };
-  const isSkipFirstRun = useRef(true);
+
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     getAppointmentOptions();
   }, []);
 
