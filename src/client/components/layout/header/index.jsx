@@ -20,7 +20,8 @@ import CommonStyleConstants from "../../CommonStyleConstants";
 import HeaderStyleConstants from "./headerStyleConstant";
 import LocationPin from "@assets/images/svg/location-pin.svg";
 import TranslateIcon from "@mui/icons-material/Translate";
-import dtResponsiveLogo from "@assets/images/equinoxlogo.svg";
+// TODO
+import dtResponsiveLogo from "@assets/images/DT-Logo.png";
 import { emitter } from "@utils/emitter";
 import { getGroupIconURL } from "@utils/appointment";
 import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";

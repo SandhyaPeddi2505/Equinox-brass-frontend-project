@@ -13,7 +13,8 @@ import servicesIconHover from "@assets/images/svg/services-hover-icon.svg";
 import adminIconHover from "@assets/images/svg/admin-hover-icon.svg";
 import sidebarProfilePic from "@assets/images/svg/sidebar-profile-pic.svg";
 import downArrow from "@assets/images/svg/down-arrow.svg";
-import dtLogo from "@assets/images/equinoxlogo.svg";
+// TODO
+import dtLogo from "@assets/images/DT-Logo.png";
 import { triggerLogout } from "@config/msal-auth";
 
 // import css
