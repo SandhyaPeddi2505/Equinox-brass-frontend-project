@@ -184,6 +184,8 @@ const AppointmentDetails = () => {
           onClose={() => setIsOpenSuccessPopup(false)}
           successData={successData}
           isRescheduling={true}
+          showMyCalendar={showMyCalendar}
+          calendarView={calendarView}
         />
       )}
       {isOpenAppointmentDialog && (
