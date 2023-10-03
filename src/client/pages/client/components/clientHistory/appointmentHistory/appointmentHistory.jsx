@@ -11,7 +11,6 @@ import { locales } from "@translations";
 import { useParams } from "react-router-dom";
 
 export default function AppointmentHistory(props) {
-  const { setIsLoading } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { clientId } = useParams();
