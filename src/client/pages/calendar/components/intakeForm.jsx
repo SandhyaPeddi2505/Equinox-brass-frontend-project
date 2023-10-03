@@ -8,9 +8,10 @@ import { getClientDetails } from "@redux/slices/client/details.slice";
 import { getIntakeFormStatus } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
 import greenTick from "@assets/images/svg/green-tick-icon.svg";
-// import greenTickIcon from "@mui/icons-material/Print";
+import exclaimationMark from "@assets/images/svg/exclaimation-icon-small.svg";
 const IntakeForm = ({ customerData }) => {
   const [isLoading, setIsLoading] = useState(false);
+  const [formDetails, setDetails] = useState(null);
   const dispatch = useDispatch();
   const eraseCookies = () => {
     // cookies.erase("memberId", { domain: ".equinox.com" });
@@ -25,8 +26,9 @@ const IntakeForm = ({ customerData }) => {
   useEffect(() => {
     setIsLoading(true);
     dispatch(getClientDetails(customerData?.externalId))
-      .then(() => {
-        dispatch(getIntakeFormStatus(290753)).then(() => {
+      .then((data) => {
+        dispatch(getIntakeFormStatus(data?.payload?.data?.userId)).then((resp) => {
+          setDetails(resp?.payload);
           setIsLoading(false);
         });
       })
@@ -37,7 +39,7 @@ const IntakeForm = ({ customerData }) => {
   }, []);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const navigations = useSelector((state) => state.navigationMenus);
-  const trainerDetails = { trainerId: navigations?.data?.id };
+  const trainerDetails = { trainerId: formDetails?.trainerId };
   const mosoIdEncrypted = btoa(detailsData?.externalId);
   // const countryCode = detailsData.countryCode && COUNTRY_CODES[detailsData.countryCode.toUpperCase()];
   const memberData = {
@@ -45,7 +47,7 @@ const IntakeForm = ({ customerData }) => {
     memberName: `${detailsData?.firstName} ${detailsData?.lastName}`,
     memberId: detailsData?.externalId,
     memberCountryCode: 1,
-    userId: 290753
+    userId: detailsData?.userId
   };
   const openAssessmentApp = async () => {
     const token = await fetchAccessToken();
@@ -59,6 +61,7 @@ const IntakeForm = ({ customerData }) => {
     cookies.set(mosoIdEncrypted, JSON.stringify(memberData));
     window.open(assessmentAppLink);
   };
+  console.log(formDetails);
   return (
     <>
       {!isLoading ? (
@@ -101,7 +104,24 @@ const IntakeForm = ({ customerData }) => {
           >
             Show intake form
           </Button>
-          Collapse
+
+          <Typography sx={{ color: "#2C2E48", fontSize: "14px", fontWeight: "700", marginBottom: "24px" }}>
+            <img src={exclaimationMark} style={{ marginRight: "8px", marginBottom: "-3px" }} /> Intake form not
+            submitted!
+          </Typography>
+          <Button
+            sx={{
+              padding: "12px 26px",
+              color: "#8C71DF",
+              fontSize: "14px",
+              fontWeight: "500",
+              border: "1px #8C71DF solid",
+              borderRadius: "4px",
+              textTransform: "capitalize"
+            }}
+          >
+            Fill intake form
+          </Button>
         </>
       ) : (
         <Backdrop open={isLoading} />

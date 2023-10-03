@@ -272,10 +272,28 @@ export const fetchServicesByLocationIdAndTrainer = createAsyncThunk("fetchAddons
 });
 
 export const getIntakeFormStatus = createAsyncThunk("intakeFormStatus", (userId) => {
-  return apiCall({
-    url: APPOINTMENTS.getIntakeFormStatus(userId),
-    method: "GET"
-  }).then((response) => response);
+  // return apiCall({
+  //   url: APPOINTMENTS.getIntakeFormStatus(userId),
+  //   method: "GET"
+  // }).then((response) => response);
+  return {
+    summaryUrl: null,
+    hasGender: false,
+    trainerId: "35547E75-143B-48D9-AA67-38C208D03262",
+    facilityId: "999",
+    appointmentDate: null,
+    createdDate: "2023-07-28T11:16:28",
+    submittedDate: null,
+    modifiedDate: "2023-09-21T09:51:38",
+    cancelledDate: null,
+    trainerFacilityId: null,
+    status: "inprogress",
+    source: "Spa",
+    isActive: true,
+    isSigned: false,
+    isPreEquifit: false,
+    isSubmitted: false
+  };
 });
 
 export const {
