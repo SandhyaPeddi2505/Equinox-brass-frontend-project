@@ -9,7 +9,12 @@ import CustomPickersDay, {
   HeaderDateWeekView
 } from "./components/customPickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
-import { getEventServicesFormatted, getServiceByEventInstanceId, getTimeDurationFormatted } from "@utils/calender";
+import {
+  getEventServicesFormatted,
+  getServiceByEventInstanceId,
+  getTimeDurationFormatted,
+  calculateTypographyWidth
+} from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { getMomentDate, getTimeZoneAbbreviation } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
@@ -491,6 +496,8 @@ const CalenderView = ({
   const CustomEvent = ({ event }) => {
     const service = getServiceByEventInstanceId(event.services, event.eventInstanceId);
     const otherServiceName = !isEmpty(event?.otherAppointmentName) ? event?.otherAppointmentName : "-";
+    const widths = calculateTypographyWidth(event.trainerPref);
+
     return (
       <>
         <Box
@@ -529,7 +536,14 @@ const CalenderView = ({
                   lineHeight: "18px",
                   paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
-                  width: "52%",
+
+                  width: {
+                    doublelg: widths.doublelg,
+                    lg: widths.lg,
+                    tripplelg: widths.tripplelg,
+                    xxl: widths.xxl,
+                    xxxl: widths.xxxl
+                  },
                   color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >
@@ -763,7 +777,8 @@ const CalenderView = ({
         customerId: request?.customerId?.externalId,
         gender: request.gender,
         practitionerIds: request.practitionerIds,
-        service: [...new Set(request.service)]
+        serviceIds: [...new Set(request.service)],
+        isMostPreferred: false
       }
     };
     setIsLoading(true);
@@ -856,6 +871,8 @@ const CalenderView = ({
           });
           setCancelledEvents(flatten(tempCancelledEvents));
           setOnlyMyFilteredEvents(onlyMyAppointments);
+        } else {
+          setFilteredResources([]);
         }
         setOpenFilter(false);
         setFilteredData(flatten(tempEvents));
@@ -881,6 +898,7 @@ const CalenderView = ({
         filters={filters}
         fetchEventsList={calendarView === CALENDER_VIEWS.WEEK ? fetchWeekEvents : fetchDayEvents}
         setFilters={setFilters}
+        defaultDate={defaultDate}
       />
       <ClientCancelAppointment
         open={showCancelEventPopup}
@@ -895,7 +913,7 @@ const CalenderView = ({
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {filterApplied && filterData?.length}
+          {filterApplied && filteredData?.length}
           {!filterApplied && (!showMyCalendar ? myEvents?.length : onlyMyAppointments.length)}{" "}
           {locales[language].APPOINTMENTS_TODAY}
         </Typography>

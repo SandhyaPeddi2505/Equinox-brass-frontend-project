@@ -184,6 +184,8 @@ const AppointmentDetails = () => {
           onClose={() => setIsOpenSuccessPopup(false)}
           successData={successData}
           isRescheduling={true}
+          showMyCalendar={showMyCalendar}
+          calendarView={calendarView}
         />
       )}
       {isOpenAppointmentDialog && (
@@ -282,6 +284,9 @@ const AppointmentDetails = () => {
                   <ServiceDetails
                     service={customerData?.serviceDetail}
                     cancelledReason={appointmentDetails?.cancelledReason}
+                    cancellationRemark={appointmentDetails?.cancellationRemark}
+                    locationId={appointmentDetails?.locationId}
+                    clientId={customerData?.externalId}
                   />
                 </TabPanel>
                 <TabPanel value="2">

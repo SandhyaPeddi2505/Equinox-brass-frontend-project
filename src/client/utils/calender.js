@@ -66,3 +66,44 @@ export const renderMemberStatus = (status) => {
     return <Chip label={_toUpper(MEMBERSHIP_TYPE.nonMember)} sx={AppointmentStyles().nonMemberChip}></Chip>;
   else return <Chip label={_toUpper(MEMBERSHIP_TYPE.expired)} sx={AppointmentStyles().expiredChip}></Chip>;
 };
+export const calculateTypographyWidth = (trainerPref) => {
+  const widths = {
+    any: {
+      doublelg: "59%",
+      lg: "56%",
+      tripplelg: "63%",
+      xxl: "73%",
+      xxxl: "74%"
+    },
+    male: {
+      doublelg: "59%",
+      lg: "56%",
+      tripplelg: "63%",
+      xxl: "73%",
+      xxxl: "74%"
+    },
+    request: {
+      doublelg: "43%",
+      lg: "38%",
+      tripplelg: "47%",
+      xxl: "62%",
+      xxxl: "74%"
+    },
+    female: {
+      doublelg: "49%",
+      lg: "44%",
+      tripplelg: "53%",
+      xxl: "66%",
+      xxxl: "74%"
+    }
+  };
+  return (
+    widths[trainerPref] || {
+      doublelg: "33%",
+      lg: "24%",
+      tripplelg: "36%",
+      xxl: "54%",
+      xxxl: "74%"
+    }
+  );
+};

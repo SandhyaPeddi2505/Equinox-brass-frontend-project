@@ -264,7 +264,7 @@ const ServiceProfile = ({
       <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
         {EditModeAttr.state ? (
           <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
-            <Grid md={4} p={0} sx={{ padding: 0 }}>
+            <Grid item md={4} p={0} sx={{ padding: 0 }}>
               <Item sx={{ padding: "16px" }}>
                 <TextFieldInput
                   isRequired
@@ -277,7 +277,7 @@ const ServiceProfile = ({
                 />
               </Item>
             </Grid>
-            <Grid md={8} p={0} sx={{ padding: 0 }}>
+            <Grid item md={8} p={0} sx={{ padding: 0 }}>
               <Item sx={{ padding: "16px" }}>
                 <TextFieldInput
                   id="description"
@@ -289,7 +289,7 @@ const ServiceProfile = ({
                 />
               </Item>
             </Grid>
-            <Grid xs={2} sm={4} md={4} p={0} sx={{ padding: 0 }}>
+            <Grid item xs={2} sm={4} md={4} p={0} sx={{ padding: 0 }}>
               <Item sx={{ padding: "16px" }}>
                 <Controller
                   name="serviceGroupId"
@@ -325,7 +325,7 @@ const ServiceProfile = ({
               ""
             ) : (
               <>
-                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>{serviceDropdown()}</Item>
                 </Grid>
                 {/* for the future scope we will kept this code commented */}
@@ -343,7 +343,7 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid> */}
-                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
@@ -360,7 +360,7 @@ const ServiceProfile = ({
                 {/* <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>   
                   <Item sx={{ padding: "16px" }}>{priceByLocDropdown()}</Item>
                 </Grid> */}
-                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
@@ -386,20 +386,22 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid> */}
-                {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
-                  <Item sx={{ padding: "16px" }}>
-                    <TextFieldInput
-                      isRequired
-                      id="cleanupTime"
-                      label={locales[language].CLEANUP_TIME}
-                      variant="outlined"
-                      fullWidth
-                      sx={{ mb: 2 }}
-                      control={control}
-                    />
-                  </Item>
-                </Grid>}
-                <Grid xs={12} sm={12} md={12} sx={{ padding: 0 }}>
+                {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && (
+                  <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                    <Item sx={{ padding: "16px" }}>
+                      <TextFieldInput
+                        isRequired
+                        id="cleanupTime"
+                        label={locales[language].CLEANUP_TIME}
+                        variant="outlined"
+                        fullWidth
+                        sx={{ mb: 2 }}
+                        control={control}
+                      />
+                    </Item>
+                  </Grid>
+                )}
+                <Grid item xs={12} sm={12} md={12} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextField
                       {...register("instructions")}
@@ -416,13 +418,13 @@ const ServiceProfile = ({
         ) : (
           <>
             <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
-              <Grid xs={2} sm={4} md={4} p={0}>
+              <Grid item xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].SERVICE_GROUP_NAME}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>{selectedGroupName || "NA"}</Typography>
                 </Item>
               </Grid>
-              <Grid xs={2} sm={4} md={4} p={0}>
+              <Grid item xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].SERVICE_TYPE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
@@ -441,7 +443,7 @@ const ServiceProfile = ({
                   </Typography>
                 </Item>
               </Grid> */}
-              <Grid xs={2} sm={4} md={4} p={0}>
+              <Grid item xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>
                     {locales[language].SERVICE_CODE} ({locales[language].SKU})
@@ -458,13 +460,13 @@ const ServiceProfile = ({
                   </Typography>
                 </Item>
               </Grid> */}
-              <Grid xs={2} sm={4} md={4} p={0}>
+              <Grid item xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].DURATION}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.duration || "NA"}</Typography>
                 </Item>
               </Grid>
-              <Grid xs={2} sm={4} md={4} p={0}>
+              <Grid item xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].MASTER_SERVICE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
@@ -481,13 +483,15 @@ const ServiceProfile = ({
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.prepTime || "NA"}</Typography>
                 </Item>
               </Grid> */}
-              {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && <Grid xs={2} sm={4} md={4} p={0}>
-                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
-                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME}</Typography>
-                  <Typography sx={ServiceStyles().profileContent}>{Profile?.cleanupTime || "NA"}</Typography>
-                </Item>
-              </Grid>}
-              <Grid xs={2} sm={4} md={4} p={0}>
+              {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && (
+                <Grid item xs={2} sm={4} md={4} p={0}>
+                  <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                    <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME}</Typography>
+                    <Typography sx={ServiceStyles().profileContent}>{Profile?.cleanupTime || "NA"}</Typography>
+                  </Item>
+                </Grid>
+              )}
+              <Grid item xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].INSTRUCTIONS}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.instructions}</Typography>

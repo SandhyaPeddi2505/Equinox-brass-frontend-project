@@ -1,4 +1,10 @@
-import { ANY_PRACTITIONER_IDS, PRACTITIONER_TYPES, PREFERENCES, RECURRING_TYPES_V2, RECURRING_TYPES_V2_ENUM } from "@config/app-config";
+import {
+  ANY_PRACTITIONER_IDS,
+  PRACTITIONER_TYPES,
+  PREFERENCES,
+  RECURRING_TYPES_V2,
+  RECURRING_TYPES_V2_ENUM
+} from "@config/app-config";
 import { Box, Button, Dialog, Grid, IconButton, Typography } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
@@ -9,7 +15,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Availabilities from "./availabilities";
 import Backdrop from "@components/loader";
 import CloseIcon from "@mui/icons-material/Close";
-import { DATE_CONFIG } from "@config/app-config";
+
 import Notes from "@pages/appointment/components/notes";
 import Practitioner from "./practitioner";
 import ReccuringComponent from "./recurring";
@@ -104,9 +110,7 @@ const RescheduleAppointment = ({
     ) {
       setAvailabilities({});
       setSelectedTimeSlot(null);
-      const modifiedString = ANY_PRACTITIONER_IDS.find(
-        (e) => Number(e.id) === Number(selectedPractitioner)
-      )?.name;
+      const modifiedString = ANY_PRACTITIONER_IDS.find((e) => Number(e.id) === Number(selectedPractitioner))?.name;
       const apiPayload = {
         eventTypeId: serviceId,
         addons: addons?.length ? addons.map((item) => item.id) : [],
@@ -300,6 +304,7 @@ const RescheduleAppointment = ({
                     setPractitionerData={setPractitionerData}
                     practitionerData={practitionerData}
                     initialPractitioner={initialPractitioner}
+                    clientId={appointmentDetails?.customer?.externalId}
                   />
                 )}
               </Grid>

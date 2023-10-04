@@ -1,18 +1,58 @@
-import { Box, Divider, Grid, Typography } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
+import { Box, Grid, Typography } from "@mui/material";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 
 import CalendarStyles from "../../calendarStyleConstants";
-import React from "react";
 import { getSumOfDuration } from "@utils/appointment";
 import { locales } from "@translations";
 import moment from "moment";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import _, { first as _first, isEmpty } from "lodash";
+import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
+import { showSnackBar } from "@redux/slices/global";
+import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
+import Backdrop from "@components/loader";
 
-export default function ServiceDetails({ service, cancelledReason }) {
+export default function ServiceDetails({ service, cancelledReason, cancellationRemark, locationId, clientId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  return (
+  const dispatch = useDispatch();
+  const isSkipCancelFirstRun = useRef(true);
+  const [selectedPackageData, setSelectedPackageData] = useState({});
+  const [isLoading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (isSkipCancelFirstRun.current) {
+      isSkipCancelFirstRun.current = false;
+      return;
+    }
+    if (locationId && clientId) {
+      setLoading(true);
+      dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }))
+        .unwrap()
+        .then((res) => {
+          if (res?.data?.length > 0) {
+            const selectedPackageData = _first(
+              res.data.filter((servicePackage) => _first(servicePackage?.services).eventCode === service?.eventCode)
+            );
+            setSelectedPackageData(selectedPackageData);
+          }
+          setLoading(false);
+        })
+        .catch((err) => {
+          setLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    }
+  }, []);
+
+  return !isLoading ? (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
         <Grid item lg={4} md={4}>
@@ -85,6 +125,19 @@ export default function ServiceDetails({ service, cancelledReason }) {
             </Typography>
           </Box>
         </Grid>
+        {selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
+          <Grid item lg={12} md={12}>
+            <Box sx={CalendarStyles().emailDataContainer}>
+              <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
+                <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
+                <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                  {`${selectedPackageData?.quantity} [${selectedPackageData?.servicePackageName}] 
+                  ${locales[language].INVENTORY_COUTN_MSG}`}
+                </Typography>
+              </Box>
+            </Box>
+          </Grid>
+        )}
         {!isEmpty(cancelledReason) && (
           <Grid item lg={4} md={4}>
             <Box sx={CalendarStyles().emailDataContainer}>
@@ -99,7 +152,23 @@ export default function ServiceDetails({ service, cancelledReason }) {
             </Box>
           </Grid>
         )}
+        {!isEmpty(cancellationRemark) && (
+          <Grid item lg={4} md={4}>
+            <Box sx={CalendarStyles().emailDataContainer}>
+              <Box sx={CalendarStyles().dateAndTimeText}>
+                <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
+                  {locales[language].CANCEL_NOTE}
+                </Typography>
+              </Box>
+              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                {cancellationRemark}
+              </Typography>
+            </Box>
+          </Grid>
+        )}
       </Grid>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 }

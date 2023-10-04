@@ -137,7 +137,7 @@ export default function AppointmentHistoryTable(props) {
             <TableRow>
               {cell.map((cellName) => {
                 return (
-                  <TableCell align="left" sx={ServiceStyles().tableHead}>
+                  <TableCell key={cellName} align="left" sx={ServiceStyles().tableHead}>
                     {cellName}
                   </TableCell>
                 );
@@ -148,7 +148,7 @@ export default function AppointmentHistoryTable(props) {
             {filteredData?.length > 0 ? (
               filteredData
                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                ?.map((row, index) => <Row key={index} row={row} locations={locations} />)
+                ?.map((row, index) => <Row key={row.eventInstanceId} row={row} locations={locations} />)
             ) : (
               <></>
             )}
