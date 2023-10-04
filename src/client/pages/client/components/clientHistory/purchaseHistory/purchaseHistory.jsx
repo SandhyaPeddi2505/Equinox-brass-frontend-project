@@ -9,9 +9,9 @@ import { purchaseHistoryList } from "@redux/slices/client/clientHistory.slice";
 import { REDUX_KEYS } from "@config/app-config";
 import { locales } from "@translations";
 import { useParams } from "react-router-dom";
+import Backdrop from "@components/loader";
 
 export default function PurchaseHistory(props) {
-  const { setIsLoading } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const cell = [
@@ -26,7 +26,7 @@ export default function PurchaseHistory(props) {
 
   const dispatch = useDispatch();
   const servicePackage = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data;
-
+  const servicePackageLoading = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).loading;
   const [filteredList, setFilteredList] = useState(servicePackage);
   const [searchedValue, setsearchedValue] = useState("");
 
@@ -73,6 +73,8 @@ export default function PurchaseHistory(props) {
           )
         }}
       />
+      <Backdrop open={servicePackageLoading} />
+
       <PurchaseHistoryTable cell={cell} purchaseHistoryData={purchaseTableList()} />
     </Box>
   );

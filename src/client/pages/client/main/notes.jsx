@@ -555,7 +555,7 @@ const Notes = (props) => {
                             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                               <Typography
                                 sx={ClientStyles().notesListTitle}
-                                dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
+                                dangerouslySetInnerHTML={{ __html: data?.note?.replace(/<\/?[^>]+(>|$)/g, "") }}
                               />
                               {data.type == "1" ? (
                                 <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>

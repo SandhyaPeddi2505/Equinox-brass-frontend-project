@@ -28,8 +28,7 @@ const AppointmentDetailsComponent = (props) => {
           <Grid container spacing={2}>
             <Grid item lg={8} md={8} sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}>
               {mainData?.serviceDetails?.map((data, index) => {
-                const card = getPaymentCard(12331644);
-                // const card = getPaymentCard(mainData?.paymentDetails?.paySourceId);
+                const card = getPaymentCard(Number(mainData?.paySourceId));
                 return (
                   <Box key={data.serviceId}>
                     <Box sx={{ display: "flex", justifyContent: "space-between", mt: 3 }}>

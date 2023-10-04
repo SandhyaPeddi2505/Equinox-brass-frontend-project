@@ -538,7 +538,8 @@ const CalenderView = ({
         customerId: request?.customerId?.externalId,
         gender: request.gender,
         practitionerIds: request.practitionerIds,
-        service: [...new Set(request.service)]
+        serviceIds: [...new Set(request.service)],
+        isMostPreferred: selectedSortId && selectedSortId == 2 ? true : false
       }
     };
     setIsLoading(true);
@@ -631,7 +632,7 @@ const CalenderView = ({
           // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setFilteredResources(reso);
         } else {
-          setFilteredResources(resp);
+          setFilteredResources([]);
         }
         setOpenFilter(false);
         setFilteredData(flatten(tempEvents));
@@ -681,6 +682,7 @@ const CalenderView = ({
         filters={filters}
         fetchEventsList={fetchEventsList}
         setFilters={setFilters}
+        defaultDate={defaultDate}
       />
       <ClientCancelAppointment
         open={showCancelEventPopup}

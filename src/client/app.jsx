@@ -18,12 +18,13 @@ import SnackBarAlerts from "@components/snackBarAlerts";
 
 // import routes
 import BrassRoutes from "./routes";
+import Backdrop from "@components/loader";
 
 const App = () => {
   const dispatch = useDispatch();
 
   const globalReducer = useSelector((state) => state.globalReducer);
-  const { darkMode, snackBar, language } = globalReducer;
+  const { darkMode, snackBar, language, isLoading } = globalReducer;
 
   const themeWithMode = responsiveFontSizes(
     useMemo(() => createTheme(darkMode, locales[language]), [darkMode, language])
@@ -41,6 +42,7 @@ const App = () => {
         <CssBaseline />
         <BrassRoutes />
         <SnackBarAlerts open={snackBar.open} message={snackBar.message} type={snackBar.type} />
+        <Backdrop open={isLoading === true} />
       </LocalizationProvider>
     </ThemeProvider>
   );

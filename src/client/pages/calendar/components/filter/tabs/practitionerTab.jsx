@@ -22,12 +22,13 @@ const PractitionerTab = (props) => {
   const nonBinary = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
 
   const handleCheckboxChange = (event, id) => {
+    const numValue = Number(id);
     const isChecked = event.target.checked;
     setPractitionerId((prevSelectedIds) => {
       if (isChecked) {
-        return [...prevSelectedIds, id];
+        return [...prevSelectedIds, numValue];
       } else {
-        return prevSelectedIds.filter((pId) => pId !== id);
+        return prevSelectedIds.filter((pId) => pId !== numValue);
       }
     });
   };
@@ -59,7 +60,7 @@ const PractitionerTab = (props) => {
                       disableRipple
                       disableElevation
                       sx={FilterStyles().checkBoxStyle}
-                      checked={practitionerId.includes(item.employeeId)}
+                      checked={practitionerId.includes(Number(item.employeeId))}
                       onChange={(event) => handleCheckboxChange(event, item.employeeId)}
                     />
                   }
