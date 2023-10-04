@@ -309,7 +309,6 @@ const AppointmentDetails = () => {
                 </TabPanel>
                 <TabPanel value="4">
                   <div>
-                    intakeFormSS
                     <IntakeForm customerData={customerData}></IntakeForm>
                   </div>
                 </TabPanel>

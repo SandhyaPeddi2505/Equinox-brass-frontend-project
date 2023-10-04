@@ -1,11 +1,18 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Button, Paper, Tab, Tabs, Typography } from "@mui/material";
 import cookies from "browser-cookies";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { fetchAccessToken } from "@config/msal-auth";
+import { getIntakeFormStatus } from "@redux/slices/appointmentSlice";
 import { COUNTRY_CODES } from "@config/app-config";
+import Backdrop from "@components/loader";
+import greenTick from "@assets/images/svg/green-tick-icon.svg";
+import exclaimationMark from "@assets/images/svg/exclaimation-icon-small.svg";
 // import greenTickIcon from "@mui/icons-material/Print";
 const intakeForm = () => {
+  const [formDetails, setDetails] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useDispatch();
   const eraseCookies = () => {
     // cookies.erase("memberId", { domain: ".equinox.com" });
     // cookies.erase("TrainerDetails", { domain: ".equinox.com" });
@@ -17,8 +24,17 @@ const intakeForm = () => {
     cookies.erase("mosoId");
   };
   useEffect(() => {
+    setIsLoading(true);
+    if (detailsData?.userId) {
+      dispatch(getIntakeFormStatus(detailsData?.userId)).then((resp) => {
+        setDetails(resp?.payload);
+        setIsLoading(false);
+      });
+    } else {
+      setIsLoading(false);
+    }
     eraseCookies();
-  });
+  }, []);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const navigations = useSelector((state) => state.navigationMenus);
   const trainerDetails = { trainerId: navigations?.data?.id };
@@ -43,49 +59,71 @@ const intakeForm = () => {
     cookies.set(mosoIdEncrypted, JSON.stringify(memberData));
     window.open(assessmentAppLink);
   };
+  console.log(formDetails);
   return (
     <>
-      <>
-        <Typography sx={{ color: "#2C2E48", fontSize: "14px", fontWeight: "700", marginBottom: "18px" }}>
-          {/* <img src={greenTickIcon} style={{ marginRight: "8px", marginBottom: "-3px" }} /> Intake form submitted */}
-          successfully!
-        </Typography>
-        <Typography
-          sx={{
-            color: "#84858F",
-
-            fontSize: "14px",
-
-            fontWeight: "600",
-
-            marginBottom: "24px"
-          }}
-        >
-          Submitted on
-          <span style={{ marginLeft: "12px", color: "#232429", fontSize: "14px", fontWeight: "600" }}>5/04/2023</span>
-        </Typography>
-        <Button
-        onClick={openAssessmentApp}
-          sx={{
-            padding: "12px 26px",
-
-            color: "#8C71DF",
-
-            fontSize: "14px",
-
-            fontWeight: "500",
-
-            border: "1px #8C71DF solid",
-
-            borderRadius: "4px",
-
-            textTransform: "capitalize"
-          }}
-        >
-          Show intake form
-        </Button>
-        Collapse
-      </>
+      {!isLoading && (
+        <>
+          {formDetails?.submittedDate && (
+            <>
+              <Typography sx={{ color: "#2C2E48", fontSize: "14px", fontWeight: "700", marginBottom: "18px" }}>
+                <img src={greenTick} style={{ marginRight: "8px", marginBottom: "-3px" }} />
+                Intake form submitted successfully!
+              </Typography>
+              <Typography
+                sx={{
+                  color: "#84858F",
+                  fontSize: "14px",
+                  fontWeight: "600",
+                  marginBottom: "24px"
+                }}
+              >
+                Submitted on
+                <span style={{ marginLeft: "12px", color: "#232429", fontSize: "14px", fontWeight: "600" }}>
+                  {formDetails?.submittedDate}
+                </span>
+              </Typography>
+              <Button
+                onClick={openAssessmentApp}
+                sx={{
+                  padding: "12px 26px",
+                  color: "#8C71DF",
+                  fontSize: "14px",
+                  fontWeight: "500",
+                  border: "1px #8C71DF solid",
+                  borderRadius: "4px",
+                  textTransform: "capitalize"
+                }}
+              >
+                Show intake form
+              </Button>
+            </>
+          )}
+          {!formDetails?.submittedDate && (
+            <>
+              <Typography sx={{ color: "#2C2E48", fontSize: "14px", fontWeight: "700", marginBottom: "24px" }}>
+                <img src={exclaimationMark} style={{ marginRight: "8px", marginBottom: "-3px" }} /> Intake form not
+                submitted!
+              </Typography>
+              <Button
+                onClick={openAssessmentApp}
+                sx={{
+                  padding: "12px 26px",
+                  color: "#8C71DF",
+                  fontSize: "14px",
+                  fontWeight: "500",
+                  border: "1px #8C71DF solid",
+                  borderRadius: "4px",
+                  textTransform: "capitalize"
+                }}
+              >
+                Fill intake form
+              </Button>
+            </>
+          )}
+        </>
+      )}
+      {isLoading && <Backdrop open={isLoading} />}
     </>
   );
 };
