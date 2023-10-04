@@ -36,7 +36,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import filterIcon from "@assets/images/svg/filter-icon.svg";
 import flatten from "lodash.flatten";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
-import { isEmpty } from "lodash";
+import { isEmpty, first as _first } from "lodash";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import { locales } from "@translations";
@@ -47,6 +47,8 @@ import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { eventStyleGetter, findUnoverlappedSlot, getUnavailableSlots, isTimeInSlots } from "../../../utils/calender";
+import { element } from "prop-types";
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -69,7 +71,6 @@ const CalenderView = ({
   const currentUserId = navigations?.data?.practitionerId;
   const loggedinUserId = navigations?.data?.userId;
   const [myEvents, setMyEvents] = useState([]);
-  const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
   const location = useLocation();
@@ -90,11 +91,116 @@ const CalenderView = ({
   const [showCancelEventPopup, setShowCancelEventPopup] = useState(false);
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
-  const navigate = useNavigate();
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = selectedDate || new Date();
     return moment(initialState).startOf("week").format();
   });
+  const availabilityDataForEmployees = [
+    {
+      firstName: "SPA",
+      lastName: "Trainer",
+      gender: "Male",
+      employeeId: "19",
+      availability: [
+        {
+          date: "2023-10-04",
+          slots: [
+            {
+              startTime: "08:00",
+              endTime: "12:00"
+            },
+            {
+              startTime: "14:00",
+              endTime: "17:00"
+            }
+          ]
+        },
+        {
+          date: "2023-10-07",
+          slots: [
+            {
+              startTime: "13:00",
+              endTime: "14:00"
+            },
+            {
+              startTime: "16:00",
+              endTime: "17:00"
+            }
+          ]
+        }
+        // Add more availability objects for different dates if needed
+      ]
+    },
+    {
+      firstName: "SPA",
+      lastName: "Trainer",
+      gender: "Male",
+      employeeId: "64",
+      availability: [
+        {
+          date: "2023-10-04",
+          slots: [
+            {
+              startTime: "07:00",
+              endTime: "11:00"
+            },
+            {
+              startTime: "18:00",
+              endTime: "20:00"
+            }
+          ]
+        }
+        // Add more availability objects for different dates if needed
+      ]
+    }
+  ];
+  const [unAvailableDummyEvents, setUnAvailableDummyEvents] = useState([]);
+  const [availabilityData, setAvailabilityData] = useState({});
+  useEffect(() => {
+    if (currentUserId && showMyCalendar) {
+      setAvailabilityData(availabilityDataForEmployees.find((e) => Number(e.employeeId) === Number(currentUserId)));
+    }
+  }, [currentUserId, showMyCalendar]);
+  useEffect(() => {
+    let unavailableTimeSlots = [];
+    if (calendarView === CALENDER_VIEWS.WEEK && availabilityData && weekStartDate) {
+      function get7DaysFromDate(startDate) {
+        const dates = [];
+        const currentDate = moment(startDate);
+
+        for (let i = 0; i < 7; i++) {
+          dates.push(currentDate.format("YYYY-MM-DD"));
+          currentDate.add(1, "days");
+        }
+
+        return dates;
+      }
+      const sevenDays = get7DaysFromDate(weekStartDate);
+      console.log(sevenDays);
+      sevenDays.forEach((element) => {
+        unavailableTimeSlots.push(...getUnavailableSlots(availabilityData, element));
+      });
+    } else if (calendarView === CALENDER_VIEWS.DAY && defaultDate && availabilityData) {
+      unavailableTimeSlots = getUnavailableSlots(availabilityData, defaultDate);
+    }
+    if (unavailableTimeSlots?.length) {
+      let dummyEvents = [];
+      unavailableTimeSlots.forEach((item) => {
+        dummyEvents.push({
+          resourceId: availabilityData.employeeId?.toString(),
+          employeeId: availabilityData.employeeId?.toString(),
+          dummyEvent: true,
+          start: moment(`${item.date} ${item.startTime}`, "YYYY-MM-DD HH:mm").toDate(),
+          end: moment(`${item.date} ${item.endTime}`, "YYYY-MM-DD HH:mm").toDate()
+        });
+      });
+      setUnAvailableDummyEvents(dummyEvents);
+    } else {
+      setUnAvailableDummyEvents([]);
+    }
+  }, [defaultDate, weekStartDate, calendarView, availabilityData]);
+
+  const navigate = useNavigate();
   let selectedLocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
@@ -217,11 +323,18 @@ const CalenderView = ({
                 }
               }
               if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+                console.log(
+                  resource.startTime,
+                  "sdfsdf",
+                  moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                  "tcbvfgfg"
+                );
+
                 const tempResourceObj = {
                   startTime: resource.startTime,
-                  start: new Date(resource.startTime),
+                  start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                  end: moment(resource.endTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
                   endTime: resource.endTime,
-                  end: new Date(resource.endTime),
                   eventInstanceId: resource.eventInstanceId,
                   locationId: resource.locationId,
                   locationName: resource.locationName,
@@ -291,11 +404,14 @@ const CalenderView = ({
           setScrollWidth(resp?.payload?.result?.length > 5 ? 1 : 0);
           resp?.payload?.result?.forEach((resource) => {
             if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+              console.log(resource.startTime, moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(), "1222");
+
               const tempResourceObj = {
                 startTime: resource.startTime,
-                start: new Date(resource.startTime),
+
+                start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
                 endTime: resource.endTime,
-                end: new Date(resource.endTime),
+                end: moment(resource.endTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
                 eventInstanceId: resource.eventInstanceId,
                 locationId: resource.locationId,
                 locationName: resource.locationName,
@@ -320,11 +436,12 @@ const CalenderView = ({
               (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
                 resource.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHOUTPENALTY)
             ) {
+              console.log(resource.startTime, moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate());
               const tempResourceObj = {
                 startTime: resource.startTime,
-                start: new Date(resource.startTime),
+                start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
                 endTime: resource.endTime,
-                end: new Date(resource.endTime),
+                end: moment(resource.endTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
                 eventInstanceId: resource.eventInstanceId,
                 locationId: resource.locationId,
                 locationName: resource.locationName,
@@ -365,20 +482,6 @@ const CalenderView = ({
       });
   };
 
-  const eventStyleGetter = (event, start, end, isSelected) => {
-    const style = {
-      background: getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).primaryColor,
-      borderRadius: "4px",
-      border: "none",
-      margin: "3px",
-      padding: "0px 6px 4px 0px",
-      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).secondaryColor}`
-    };
-
-    return {
-      style
-    };
-  };
   // this event we will be used for drag and drop
   // const moveEvent = useCallback(
   //   ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {
@@ -395,7 +498,6 @@ const CalenderView = ({
   //   },
   //   [setMyEvents, copyEvent]
   // );
-
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
       setMyEvents((prev) => {
@@ -509,80 +611,87 @@ const CalenderView = ({
             // }}
           */
         >
-          <Box
-            component="div"
-            sx={
-              event?.isPaid && event?.otherAppointmentTypeId === 0
-                ? CalendarStyles().paidClientDetailsBox
-                : CalendarStyles().clientDetailsBox
-            }
-          >
-            {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
-              <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
-            )}
-            {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
-              <Box sx={CalendarStyles().redFlag}>
-                <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
-              </Box>
-            ) : (
-              ""
-            )}
-            <Box sx={CalendarStyles().clientNameText}>
-              <Typography
-                component="span"
-                sx={{
-                  fontWeight: "600",
-                  fontSize: "13px",
-                  lineHeight: "18px",
-                  paddingTop: "5px",
-                  textIndent: 0, // Adjust this value based on the desired leading
-
-                  width: {
-                    doublelg: widths.doublelg,
-                    lg: widths.lg,
-                    tripplelg: widths.tripplelg,
-                    xxl: widths.xxl,
-                    xxxl: widths.xxxl
-                  },
-                  color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
-                }}
+          {!event.dummyEvent && (
+            <>
+              <Box
+                component="div"
+                sx={
+                  event?.isPaid && event?.otherAppointmentTypeId === 0
+                    ? CalendarStyles().paidClientDetailsBox
+                    : CalendarStyles().clientDetailsBox
+                }
               >
-                {!event?.otherAppointmentTypeId ? getFullName(event?.firstName, event?.lastName) : otherServiceName}
-              </Typography>
-              {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
-                <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                  {event?.trainerPref.replace(/_/g, " ").toLowerCase().toUpperCase()}
-                </Typography>
-              ) : (
-                ""
-              )}
-            </Box>
-            {event?.otherAppointmentTypeId === 0 && (
-              <>
-                <Typography component="span" sx={CalendarStyles().clientTypeText}>
-                  {event?.clientType}
+                {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
+                  <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
+                )}
+                {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
+                  <Box sx={CalendarStyles().redFlag}>
+                    <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
+                  </Box>
+                ) : (
+                  ""
+                )}
+                <Box sx={CalendarStyles().clientNameText}>
+                  <Typography
+                    component="span"
+                    sx={{
+                      fontWeight: "600",
+                      fontSize: "13px",
+                      lineHeight: "18px",
+                      paddingTop: "5px",
+                      textIndent: 0,
+
+                      width: {
+                        doublelg: widths.doublelg,
+                        lg: widths.lg,
+                        tripplelg: widths.tripplelg,
+                        xxl: widths.xxl,
+                        xxxl: widths.xxxl
+                      },
+                      color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
+                    }}
+                  >
+                    {!event?.otherAppointmentTypeId ? getFullName(event?.firstName, event?.lastName) : otherServiceName}
+                  </Typography>
+                  {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
+                    <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                      {event?.trainerPref.replace(/_/g, " ").toLowerCase().toUpperCase()}
+                    </Typography>
+                  ) : (
+                    ""
+                  )}
+                </Box>
+                {event?.otherAppointmentTypeId === 0 && (
+                  <>
+                    <Typography component="span" sx={CalendarStyles().clientTypeText}>
+                      {event?.clientType}
+                    </Typography>
+                    <Typography sx={CalendarStyles().eventServiceText}>
+                      {getEventServicesFormatted(
+                        event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId),
+                        language,
+                        event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId)[0]
+                          ?.parentServiceName
+                      )}
+                    </Typography>
+                    <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
+                  </>
+                )}
+                <Typography sx={CalendarStyles().eventDurationText}>
+                  {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
                 </Typography>
                 <Typography sx={CalendarStyles().eventServiceText}>
-                  {getEventServicesFormatted(
-                    event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId),
-                    language,
-                    event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId)[0]?.parentServiceName
-                  )}
+                  {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
                 </Typography>
-                <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
+              </Box>
+              <>
+                {event?.isRecurring && event?.otherAppointmentTypeId === 0 && (
+                  <Box sx={CalendarStyles().shuffelIcon}>
+                    <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
+                  </Box>
+                )}
               </>
-            )}
-            <Typography sx={CalendarStyles().eventDurationText}>
-              {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
-            </Typography>
-            <Typography sx={CalendarStyles().eventServiceText}>
-              {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
-            </Typography>
-          </Box>
-          {event?.isRecurring && event?.otherAppointmentTypeId === 0 && (
-            <Box sx={CalendarStyles().shuffelIcon}>
-              <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
-            </Box>
+            </>
           )}
         </Box>
       </>
@@ -721,15 +830,23 @@ const CalenderView = ({
   const [slotAnchorEl, setSlotAnchorEl] = useState(null);
   const openSlotPopover = Boolean(slotAnchorEl);
   const idSlotPopover = openSlotPopover ? "simple-popover-slot" : undefined;
+
   const handleSelectSlot = (event, e) => {
-    setSlotAnchorEl(event.currentTarget);
-    setSelectedEmptySlot(event);
-    setShowAddEvent(true);
-    const position = {
-      x: event?.box?.x,
-      y: event?.box?.y
-    };
-    setPopOverPosition(position);
+    const startTime = moment(event.start).format(DATE_CONFIG.HOUR_MINUTE);
+    const endTime = moment(event.end).format(DATE_CONFIG.HOUR_MINUTE);
+    if (
+      isTimeInSlots(startTime, availabilityData.availability[0].slots) &&
+      isTimeInSlots(endTime, availabilityData.availability[0].slots)
+    ) {
+      setSlotAnchorEl(event.currentTarget);
+      setSelectedEmptySlot(event);
+      setShowAddEvent(true);
+      const position = {
+        x: event?.box?.x,
+        y: event?.box?.y
+      };
+      setPopOverPosition(position);
+    }
   };
 
   const handleCloseShowAddEvent = () => {
@@ -812,9 +929,9 @@ const CalenderView = ({
               ) {
                 const tempResourceObj = {
                   startTime: resource.startTime,
-                  start: new Date(resource.startTime),
+                  start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
                   endTime: resource.endTime,
-                  end: new Date(resource.endTime),
+                  end: moment(resource.endTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
                   eventInstanceId: resource.eventInstanceId,
                   locationId: resource.locationId,
                   locationName: resource.locationName,
@@ -835,11 +952,17 @@ const CalenderView = ({
                 }
               }
               if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+                console.log(
+                  resource.startTime,
+                  moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                  "qwrtrreee"
+                );
+
                 const tempResourceObj = {
                   startTime: resource.startTime,
-                  start: new Date(resource.startTime),
+                  start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
                   endTime: resource.endTime,
-                  end: new Date(resource.endTime),
+                  end: moment(resource.endTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
                   eventInstanceId: resource.eventInstanceId,
                   locationId: resource.locationId,
                   locationName: resource.locationName,
@@ -882,6 +1005,59 @@ const CalenderView = ({
         setOpenFilter(false);
         setIsLoading(false);
       });
+  };
+  const getEventsBasedOnCalenderType = (unAvailableDummyEvents) => {
+    let events = [];
+    if (!showMyCalendar) {
+      if (filterApplied) {
+        events = filteredData;
+      } else {
+        events = myEvents;
+      }
+    } else if (filterApplied) {
+      events = onlyMyFilterdEvents;
+    } else {
+      events = onlyMyAppointments;
+    }
+    let newEvents = [];
+    if (events?.length && unAvailableDummyEvents?.length) {
+      unAvailableDummyEvents.forEach((e) => {
+        function isOverlap(obj1, obj2) {
+          const start1 = obj1.start.getTime();
+          const end1 = obj1.end.getTime();
+          const start2 = obj2.start.getTime();
+          const end2 = obj2.end.getTime();
+
+          // Check if there is an overlap
+          return start1 < end2 && end1 > start2;
+        }
+
+        const isOverlapResult = events.some((item) => isOverlap(item, e));
+        events.forEach((item) => {
+          if (isOverlap(item, e)) {
+            const unOverlappedTimeSlots = findUnoverlappedSlot(item, e);
+            if (unOverlappedTimeSlots?.length) {
+              unOverlappedTimeSlots.forEach((element) => {
+                console.log(element, "element");
+                newEvents.push({
+                  resourceId: e.employeeId?.toString(),
+                  employeeId: e.employeeId?.toString(),
+                  dummyEvent: true,
+                  start: element.start,
+                  end: element.end
+                });
+              });
+            }
+          }
+        });
+
+        if (!isOverlapResult) {
+          newEvents.push(e);
+        }
+      });
+    }
+    console.log({ newEvents });
+    return newEvents;
   };
   return !isLoading ? (
     <>
@@ -1162,7 +1338,11 @@ const CalenderView = ({
               // onEventDrop={moveEvent} // this event we will be used for drag and drop
               onEventResize={resizeEvent}
               views={views}
-              events={filterApplied ? filteredData : myEvents}
+              events={
+                filterApplied
+                  ? [...filteredData, ...getEventsBasedOnCalenderType(unAvailableDummyEvents)]
+                  : [...myEvents, ...getEventsBasedOnCalenderType(unAvailableDummyEvents)]
+              }
               localizer={localizer}
               resourceIdAccessor={"employeeId"}
               resources={filterApplied ? filteredResources : resourceMap}
@@ -1182,7 +1362,7 @@ const CalenderView = ({
               step={30}
               eventPropGetter={eventStyleGetter}
               min={new Date(0, 0, 0, 7, 0, 0)}
-              max={new Date(0, 0, 0, 22, 5, 0)}
+              max={new Date(0, 0, 0, 23, 0, 0)}
             />
           </div>
         )}
@@ -1196,7 +1376,11 @@ const CalenderView = ({
               // onEventDrop={moveEvent} // this event we will be used for drag and drop
               onEventResize={resizeEvent}
               views={views}
-              events={filterApplied ? onlyMyFilterdEvents : onlyMyAppointments}
+              events={
+                filterApplied
+                  ? [...onlyMyFilterdEvents, ...getEventsBasedOnCalenderType(unAvailableDummyEvents)]
+                  : [...onlyMyAppointments, ...getEventsBasedOnCalenderType(unAvailableDummyEvents)]
+              }
               localizer={localizer}
               startAccessor="start"
               endAccessor="end"
@@ -1217,7 +1401,7 @@ const CalenderView = ({
               step={30}
               eventPropGetter={eventStyleGetter}
               min={new Date(0, 0, 0, 7, 0, 0)}
-              max={new Date(0, 0, 0, 22, 5, 0)}
+              max={new Date(0, 0, 0, 23, 0, 0)}
             />
           </div>
         )}

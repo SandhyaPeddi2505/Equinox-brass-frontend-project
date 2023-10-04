@@ -237,20 +237,7 @@ const CalenderView = ({
     setShowAddEvent(false);
     setSlotAnchorEl(null);
   };
-  const eventStyleGetter = (event, start, end, isSelected) => {
-    const style = {
-      background: getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).primaryColor,
-      borderRadius: "4px",
-      border: "none",
-      margin: "3px",
-      padding: "0px 6px 4px 0px",
-      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).secondaryColor}`
-    };
 
-    return {
-      style
-    };
-  };
   // this event we will be used for drag and drop
   // const moveEvent = useCallback(
   //   ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {

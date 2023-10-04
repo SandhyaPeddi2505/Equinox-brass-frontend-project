@@ -4,7 +4,7 @@ import { find as _find, toLower as _toLower, toUpper as _toUpper, trim as _trim 
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Chip } from "@mui/material";
 import React from "react";
-import { getFullServiceName } from "./appointment";
+import { getFullServiceName, getTrainerPrefColors } from "./appointment";
 import { locales } from "@translations";
 import moment from "moment";
 
@@ -107,3 +107,125 @@ export const calculateTypographyWidth = (trainerPref) => {
     }
   );
 };
+// Function to return unavailable slots for a given date
+export function getUnavailableSlots(inputData, selectedDate) {
+  const date = moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+  const availabilityForDate = inputData?.availability?.find((item) => item.date === date);
+
+  if (!availabilityForDate) {
+    // No availability data for the given date, so all slots are unavailable
+    return [];
+  }
+
+  const availableSlots = availabilityForDate.slots;
+  const allSlots = [];
+  // Create an array of all possible slots for the given date
+  for (let hour = 7; hour < 23; hour++) {
+    for (let minute = 0; minute < 60; minute += 30) {
+      const startTime = `${hour.toString().padStart(2, "0")}:${minute.toString().padStart(2, "0")}`;
+      const minutes = minute + 30;
+      const endTime = `${(minutes === 60 ? hour + 1 : hour).toString().padStart(2, "0")}:${(minutes === 60
+        ? "00"
+        : minutes
+      )
+        .toString()
+        .padStart(2, "0")}`;
+      allSlots.push({ startTime, endTime, date });
+    }
+  }
+
+  // Filter out the unavailable slots by comparing with available slots
+  const unavailableSlots = allSlots.filter(
+    (slot) =>
+      !availableSlots.some(
+        (availableSlot) => slot.startTime >= availableSlot.startTime && slot.endTime <= availableSlot.endTime
+      )
+  );
+
+  return unavailableSlots;
+}
+
+export const eventStyleGetter = (event) => {
+  let style = {};
+  if (event.dummyEvent) {
+    style = {
+      backgroundColor: "rgba(0, 0, 0, 0.38)",
+      cursor: "not-allowed",
+      pointerEvents: "none",
+      maxWidth: "100% !important",
+      border: "none",
+      borderRadius: "inherit",
+      opacity: 0.5,
+      left: "-0.1%",
+      top: "0%",
+      padding: 0,
+      margin: "0px !important"
+    };
+  } else {
+    style = {
+      background: getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).primaryColor,
+      borderRadius: "4px",
+      border: "none",
+      // margin: "3px",
+      padding: "0px 6px 4px 0px",
+      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).secondaryColor}`
+    };
+  }
+  return {
+    style
+  };
+};
+export function isTimeInSlots(givenTime, slots) {
+  const givenMoment = moment(givenTime, "HH:mm");
+
+  for (const slot of slots) {
+    const startMoment = moment(slot.startTime, "HH:mm");
+    const endMoment = moment(slot.endTime, "HH:mm");
+
+    if (
+      givenMoment.isBetween(startMoment, endMoment) ||
+      givenMoment.isSame(startMoment) ||
+      givenMoment.isSame(endMoment)
+    ) {
+      return true; // The given time falls within one of the slots
+    }
+  }
+
+  return false; // The given time does not fall within any of the slots
+}
+export function findUnoverlappedSlot(newObj1, newObj2) {
+  const start1 = moment(newObj1.start);
+  const end1 = moment(newObj1.end);
+  const start2 = moment(newObj2.start);
+  const end2 = moment(newObj2.end);
+
+  // Check for overlap
+  if (start1.isBefore(end2) && start2.isBefore(end1)) {
+    // There is an overlap, calculate unoverlapped slots in newObj2
+    const overlappedStart = start1.isBefore(start2) ? start2 : start1;
+    const overlappedEnd = end1.isBefore(end2) ? end1 : end2;
+
+    const unoverlappedSlots = [];
+
+    // Add the unoverlapped slot before the overlap in newObj2
+    if (start2.isBefore(overlappedStart)) {
+      unoverlappedSlots.push({
+        start: newObj2.start,
+        end: overlappedStart?.toDate()
+      });
+    }
+
+    // Add the unoverlapped slot after the overlap in newObj2
+    if (end2.isAfter(overlappedEnd)) {
+      unoverlappedSlots.push({
+        start: overlappedEnd?.toDate(),
+        end: newObj2.end
+      });
+    }
+
+    return unoverlappedSlots;
+  } else {
+    // There is no overlap, return newObj2 as is
+    return [newObj2];
+  }
+}
