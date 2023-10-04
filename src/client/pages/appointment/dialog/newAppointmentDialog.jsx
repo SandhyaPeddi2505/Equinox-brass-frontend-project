@@ -139,7 +139,7 @@ const NewAppointmentDialog = ({
         location: selectedStates?.location,
         customerDetails:
           selectUserApproach === USER_APPROACH.NEW
-            ? { ...data, externalId: externalId, clientId: customerId }
+            ? { ...data, externalId, clientId: customerId }
             : { ...selectedCustomer, clientId: customerId },
         appointmentDate: selectedDate,
         clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
@@ -393,6 +393,7 @@ const NewAppointmentDialog = ({
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
           trainerId={trainerId}
+          clientId={externalId}
         />
       )
     },
@@ -468,7 +469,7 @@ const NewAppointmentDialog = ({
         membershipStatus,
         defaultLocation: defaultLocation?.locationName,
         countryCode: countries[countryId]?.code,
-        countryId: countryId
+        countryId
       };
 
       createNewClient(payload, proceed);

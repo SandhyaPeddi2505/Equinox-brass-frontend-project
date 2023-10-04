@@ -34,7 +34,8 @@ const SelectPractitioner = ({
   locationId,
   setSelectedSlots,
   defaultService,
-  trainerId
+  trainerId,
+  clientId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -52,7 +53,7 @@ const SelectPractitioner = ({
   useEffect(() => {
     if (serviceId && locationId) {
       setIsLoading(true);
-      dispatch(getPractitionerByServiceId({ locationId, serviceId }))
+      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId }))
         .unwrap()
         .then((resp) => {
           setIsLoading(false);

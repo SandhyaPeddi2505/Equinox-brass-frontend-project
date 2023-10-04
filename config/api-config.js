@@ -433,7 +433,9 @@ export const TECHNICIANS = {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee/service-profile/${id}`;
   },
   getPractitionerByServiceId: (data) => {
-    return `${API_BASE_ENDPOINT}staff-manager-service/v1/practioner/${data.locationId}/${data.serviceId}`;
+    let url = `${API_BASE_ENDPOINT}staff-manager-service/v1/practioner/${data.locationId}/${data.serviceId}`;
+    if (data.clientId) url += `?clientId=${data.clientId}`;
+    return url;
   },
   getServicesByLocation: (locatinId) => {
     return `${API_BASE_ENDPOINT}event-service/v1/type/servicesByLocation/${locatinId}`;
