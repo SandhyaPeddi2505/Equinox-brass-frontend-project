@@ -118,7 +118,7 @@ const Home = () => {
           setSuccessData={setSuccessData}
         />
         {/* TODO */}
-        <Grid item lg={12} md={12} sm={12} disablePadding>
+        {/* <Grid item lg={12} md={12} sm={12} disablePadding>
           <Typography sx={{ color: "#151734", fontSize: "12px", fontWeight: "400" }}>
             Timeframe{" "}
             <Link href="#" sx={{ color: (theme) => theme.palette.button.main, textDecoration: "none" }}>
@@ -489,8 +489,8 @@ const Home = () => {
               <Typography sx={{ color: "rgba(116,116,116,0.70)", fontSize: "12px", fontWeight: "400" }}>4</Typography>
             </Box>
           </Paper>
-        </Grid>
-        {/* <Typography
+        </Grid> */}
+        <Typography
           sx={{
             lineHeight: "1.5",
             letterSpacing: "0.00938em",
@@ -504,7 +504,7 @@ const Home = () => {
           }}
         >
           Welcome to the Spa.
-        </Typography> */}
+        </Typography>
       </Grid>
     </>
   );
