@@ -103,6 +103,45 @@ const CalenderView = ({
       employeeId: "19",
       availability: [
         {
+          date: "2023-10-01",
+          slots: []
+        },
+        {
+          date: "2023-10-02",
+          slots: []
+        },
+        {
+          date: "2023-10-03",
+          slots: [
+            {
+              startTime: "18:00",
+              endTime: "22:00"
+            }
+          ]
+        },
+        {
+          date: "2023-10-05",
+          slots: [
+            {
+              startTime: "12:00",
+              endTime: "13:00"
+            },
+            {
+              startTime: "14:00",
+              endTime: "17:00"
+            }
+          ]
+        },
+        {
+          date: "2023-10-06",
+          slots: [
+            {
+              startTime: "13:00",
+              endTime: "20:00"
+            }
+          ]
+        },
+        {
           date: "2023-10-04",
           slots: [
             {
@@ -176,7 +215,6 @@ const CalenderView = ({
         return dates;
       }
       const sevenDays = get7DaysFromDate(weekStartDate);
-      console.log(sevenDays);
       sevenDays.forEach((element) => {
         unavailableTimeSlots.push(...getUnavailableSlots(availabilityData, element));
       });
@@ -831,13 +869,11 @@ const CalenderView = ({
   const openSlotPopover = Boolean(slotAnchorEl);
   const idSlotPopover = openSlotPopover ? "simple-popover-slot" : undefined;
 
-  const handleSelectSlot = (event, e) => {
+  const handleSelectSlot = (event) => {
+    const slotData = availabilityData?.availability?.find((e) => moment(e.date).isSame(moment(event.start), "day"));
     const startTime = moment(event.start).format(DATE_CONFIG.HOUR_MINUTE);
     const endTime = moment(event.end).format(DATE_CONFIG.HOUR_MINUTE);
-    if (
-      isTimeInSlots(startTime, availabilityData.availability[0].slots) &&
-      isTimeInSlots(endTime, availabilityData.availability[0].slots)
-    ) {
+    if (isTimeInSlots(startTime, slotData?.slots) && isTimeInSlots(endTime, slotData?.slots)) {
       setSlotAnchorEl(event.currentTarget);
       setSelectedEmptySlot(event);
       setShowAddEvent(true);
@@ -1035,31 +1071,25 @@ const CalenderView = ({
           return start1 < end2 && end1 > start2;
         }
 
-        const isOverlapResult = events.some((item) => isOverlap(item, e));
-        events.forEach((item) => {
-          if (isOverlap(item, e)) {
-            const unOverlappedTimeSlots = findUnoverlappedSlot(item, e);
-            if (unOverlappedTimeSlots?.length) {
-              unOverlappedTimeSlots.forEach((element) => {
-                console.log(element, "element");
-                newEvents.push({
-                  resourceId: e.employeeId?.toString(),
-                  employeeId: e.employeeId?.toString(),
-                  dummyEvent: true,
-                  start: element.start,
-                  end: element.end
-                });
+        const isOverlapResult = events.find((item) => isOverlap(item, e));
+        if (isOverlapResult) {
+          const unOverlappedTimeSlots = findUnoverlappedSlot(isOverlapResult, e);
+          if (unOverlappedTimeSlots?.length) {
+            unOverlappedTimeSlots.forEach((element) => {
+              newEvents.push({
+                resourceId: e.employeeId?.toString(),
+                employeeId: e.employeeId?.toString(),
+                dummyEvent: true,
+                start: element.start,
+                end: element.end
               });
-            }
+            });
           }
-        });
-
-        if (!isOverlapResult) {
+        } else if (!isOverlapResult) {
           newEvents.push(e);
         }
       });
     }
-    console.log({ newEvents });
     return newEvents;
   };
   return !isLoading ? (

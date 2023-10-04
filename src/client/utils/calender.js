@@ -156,15 +156,17 @@ export const eventStyleGetter = (event) => {
       border: "none",
       borderRadius: "inherit",
       opacity: 0.5,
-      left: "-0.1%",
+      left: "0% !important",
       top: "0%",
       padding: 0,
-      margin: "0px !important"
+      margin: "0px !important",
+      zIndex: 1
     };
   } else {
     style = {
       background: getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).primaryColor,
       borderRadius: "4px",
+      zIndex: 2,
       border: "none",
       // margin: "3px",
       padding: "0px 6px 4px 0px",
@@ -177,17 +179,18 @@ export const eventStyleGetter = (event) => {
 };
 export function isTimeInSlots(givenTime, slots) {
   const givenMoment = moment(givenTime, "HH:mm");
+  if (slots?.length) {
+    for (const slot of slots) {
+      const startMoment = moment(slot.startTime, "HH:mm");
+      const endMoment = moment(slot.endTime, "HH:mm");
 
-  for (const slot of slots) {
-    const startMoment = moment(slot.startTime, "HH:mm");
-    const endMoment = moment(slot.endTime, "HH:mm");
-
-    if (
-      givenMoment.isBetween(startMoment, endMoment) ||
-      givenMoment.isSame(startMoment) ||
-      givenMoment.isSame(endMoment)
-    ) {
-      return true; // The given time falls within one of the slots
+      if (
+        givenMoment.isBetween(startMoment, endMoment) ||
+        givenMoment.isSame(startMoment) ||
+        givenMoment.isSame(endMoment)
+      ) {
+        return true; // The given time falls within one of the slots
+      }
     }
   }
 
@@ -224,8 +227,5 @@ export function findUnoverlappedSlot(newObj1, newObj2) {
     }
 
     return unoverlappedSlots;
-  } else {
-    // There is no overlap, return newObj2 as is
-    return [newObj2];
   }
 }
