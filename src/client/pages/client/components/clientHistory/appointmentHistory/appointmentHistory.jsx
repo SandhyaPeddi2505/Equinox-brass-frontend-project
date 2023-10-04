@@ -9,6 +9,7 @@ import { appointmentHistoryList } from "@redux/slices/client/clientHistory.slice
 import { REDUX_KEYS } from "@config/app-config";
 import { locales } from "@translations";
 import { useParams } from "react-router-dom";
+import Backdrop from "@components/loader";
 
 export default function AppointmentHistory(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -25,7 +26,7 @@ export default function AppointmentHistory(props) {
 
   const dispatch = useDispatch();
   const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data;
-
+  const appointmentHistoryDataLoading = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY])?.loading;
   const [filteredList, setFilteredList] = useState(appointmentHistoryData);
   const [searchedValue, setsearchedValue] = useState("");
   useEffect(() => {
@@ -72,6 +73,7 @@ export default function AppointmentHistory(props) {
           )
         }}
       />
+      <Backdrop open={appointmentHistoryDataLoading} />
       <AppointmentHistoryTable cell={cell} appointmentHistoryData={appointmentTableList()} />
     </Box>
   );
