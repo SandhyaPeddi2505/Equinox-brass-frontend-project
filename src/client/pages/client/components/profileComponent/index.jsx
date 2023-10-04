@@ -1,7 +1,7 @@
-import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
-import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import { Box, Button, Divider, Grid, TextField, Typography } from "@mui/material";
+import { CONSTANTS, DATE_CONFIG, REGEX, clientGenders, errorMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
-import React, { lazy, useEffect, useState, useRef } from "react";
+import React, { lazy, useEffect, useRef, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -9,14 +9,11 @@ import ClientStyles from "../../ClientStyleConstants";
 import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
-import EditAction from "@assets/images/svg/editAction.svg";
 import EditBlueAction from "@assets/images/svg/edit-icon-blue.svg";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ImageUploadDialog from "./fileUploadDialog";
 import MenuItem from "@mui/material/MenuItem";
 import SuccessDialog from "./successDialog";
 import dialogUserImg from "@assets/images/user-img.png";
-import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { masterList } from "@redux/slices/master.slice";
@@ -50,12 +47,7 @@ export default function profile() {
   const cardOnFileData = detailsData?.cardOnFile || [];
   const [dataZip, setData] = useState("");
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
         .unwrap()
@@ -192,7 +184,6 @@ export default function profile() {
         <>
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
             <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
-            <img src={EditAction} onClick={setEditOpen} style={{ cursor: "pointer" }} />
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
           <Divider></Divider>
@@ -424,13 +415,24 @@ export default function profile() {
                     select
                     error={!!errors.gender}
                     label={locales[language].GENDER}
-                    value={String(field?.value?.toLowerCase())}
+                    value={
+                      clientGenders.find((item) => item?.value?.replaceAll(" ", "") === field?.value?.toLowerCase())
+                        ?.value
+                    }
                     helperText={errors.gender ? errors.gender.message : null}
                     SelectProps={ClientStyles().dropdownBackground}
                   >
-                    {genders &&
-                      genders.map((option) => (
-                        <MenuItem key={option.key} value={option.value} sx={CommonStyleConstants().selectListItem}>
+                    {clientGenders &&
+                      clientGenders.map((option) => (
+                        <MenuItem
+                          key={option.key}
+                          value={option.value}
+                          selected={
+                            personalDetails?.gender?.replaceAll(" ", "").toLowerCase() ===
+                            option.value.replaceAll(" ", "").toLowerCase()
+                          }
+                          sx={CommonStyleConstants().selectListItem}
+                        >
                           {option.label}
                         </MenuItem>
                       ))}

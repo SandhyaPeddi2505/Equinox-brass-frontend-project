@@ -88,7 +88,6 @@ export const renderSlot = (slot) => {
 };
 
 export const convertTime12to24 = (time12h) => {
-  const dateTimeRegex = /^\w+\s\w+\s\d{2}\s\d{4}\s\d{2}:\d{2}:\d{2}\s\w+\+\d{4}\s\(.+\)$/; // Full Date Time format
   const timeRegex = /^(0?[1-9]|1[0-2]):[0-5][0-9]\s[APap][Mm]$/; // Time format
   let tempTime = time12h;
   if (!timeRegex.test(time12h)) {
@@ -103,7 +102,7 @@ export const convertTime12to24 = (time12h) => {
   if (modifier === "PM") {
     hours = parseInt(hours, 10) + 12;
   }
-  return `${hours}:${minutes}`;
+  return Number(hours) <= 9 && hours?.length < 2 ? `0${hours}:${minutes}` : `${hours}:${minutes}`;
 };
 
 export const getName = (userInfo) => {
@@ -136,6 +135,8 @@ export const getTrainerPrefColors = (genderPreference, otherAppointmentTypeId) =
     case "non binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "non-binary":
+      return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
+    case "non_binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "any":
       return { primaryColor: "#E4FAF4", secondaryColor: "#56D8B7" };

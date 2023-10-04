@@ -39,7 +39,6 @@ function PractitionerGroupTabs({
   setSelectedPractitionerId,
   isLoading,
   practitionerValues,
-  practitionerId,
   setSelectedSlots,
   trainerId
 }) {
@@ -95,12 +94,7 @@ function PractitionerGroupTabs({
     setPractitionerDetails(updatedServiceSelectionGrouped);
   };
   // to preselect practitioner for appointment from calender
-  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
     if (trainerId && practitionerData?.length && serviceSelectionGrouped?.length) {
       serviceSelectionGrouped.forEach((element) => {
         if (element?.services?.length) {
@@ -117,6 +111,7 @@ function PractitionerGroupTabs({
 
   const handleRadioChange = (pId) => {
     setSelectedGender(pId);
+    setSelectedSlots((prev) => (prev?.length ? prev.filter((e) => e.serviceId !== serviceId) : []));
     updatePractitionerId(serviceId, false, pId);
   };
 

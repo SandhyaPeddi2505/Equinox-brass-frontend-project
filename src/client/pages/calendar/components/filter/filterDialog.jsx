@@ -26,7 +26,8 @@ const FilterDialogTabs = ({
   setOpenFilter,
   filters,
   fetchEventsList,
-  setFilters
+  setFilters,
+  defaultDate
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -40,7 +41,7 @@ const FilterDialogTabs = ({
   // gender selection tab
   const [genderPref, setGenderPref] = useState(filters?.gender || []);
   // dateSelector tab
-  const [datePref, setDatePref] = useState(dayjs(filters?.date) || dayjs(new Date()));
+  const [datePref, setDatePref] = useState(filters?.date ? dayjs(filters?.date) : dayjs(new Date(defaultDate)));
   // practitioner tab
   const [practitionerId, setPractitionerId] = useState(filters?.practitionerIds || []);
   // customer tab
@@ -63,12 +64,7 @@ const FilterDialogTabs = ({
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     dispatch(getServiceGroups()).then((resp) => {
       if (resp?.payload?.data?.length) {
         setServiceGroups(resp?.payload?.data);

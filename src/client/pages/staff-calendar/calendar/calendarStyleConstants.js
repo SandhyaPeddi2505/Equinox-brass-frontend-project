@@ -341,10 +341,9 @@ const CalendarStyles = () => {
     color: "#A1A2AE"
   };
   const textAlignEnd = { textAlign: "end" };
-  const redFlag = { position: "absolute", right: "5px", top: "0px" };
+  const redFlag = { position: "absolute", right: "5px", top: "0px", zIndex: "400" };
   const clientNameText = {
     display: "flex",
-    justifyContent: "space-between",
     padding: "4px 0px 2px"
   };
   const calendarContainer = { width: "100%", backgroundColor: "#fff", position: "relative" };
@@ -358,10 +357,11 @@ const CalendarStyles = () => {
     fontSize: "10px",
     fontWeight: "600",
     lineHeight: "12px",
-    textTransform: "capitalize",
     marginTop: "3px",
     marginRight: "0px",
-    marginLeft: "0px"
+    marginLeft: "0px",
+    position: "absolute",
+    right: "5px"
   };
   const clientTypeText = {
     fontWeight: "400",
@@ -873,7 +873,7 @@ const CalendarStyles = () => {
     position: "absolute",
     left: "0px",
     top: "14px",
-    zIndex: "9999"
+    zIndex: "1200"
   };
 
   const rightScrollButton = {

@@ -51,12 +51,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
   const [slotDate, setSlotDate] = useState("");
   const [updateView, setUpdateView] = useState(false);
 
-  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
     setIsLoading(true);
     dispatch(standardAvailabilityList({ employeeId }))
       .unwrap()

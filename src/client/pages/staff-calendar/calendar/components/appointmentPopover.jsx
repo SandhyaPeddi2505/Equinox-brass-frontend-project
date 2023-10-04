@@ -14,14 +14,7 @@ import { Controller, useForm } from "react-hook-form";
 import { DATE_CONFIG, PREFERENCES, TIME_UNITS } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { cancelEvent, updateCheckIn } from "@redux/slices/universalCalendar.slice";
-import {
-  convertTime12to24,
-  getFullName,
-  getFullServiceName,
-  getInitials,
-  getOtherAppointment,
-  getSumOfDuration
-} from "@utils/appointment";
+import { convertTime12to24, getFullName, getFullServiceName, getInitials, getSumOfDuration } from "@utils/appointment";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -100,7 +93,10 @@ export default function AppointmentPopover({
     // Fetching Time Slot Start
     const selectedService = selectedEvent?.services ?? [];
     if (selectedService.length) {
-      const eventTypeId = _first(selectedService)?.id;
+      const eventTypeId = selectedEvent?.services?.find(
+        (item) => item.eventInstanceId === selectedEvent?.eventInstanceId
+      )?.id;
+
       const addons = _first(selectedService)?.addOn?.map((addon) => addon.id);
       const resourceId = selectedEvent?.resourceId;
       const apiPayload = {
@@ -140,12 +136,7 @@ export default function AppointmentPopover({
     }
     // Fetching Time Slot End
   };
-  const isSkip = useRef(true);
   useEffect(() => {
-    if (isSkip.current) {
-      isSkip.current = false;
-      return;
-    }
     fetchTimeSlots(selectedDate);
   }, [selectedDate]);
 
@@ -196,8 +187,14 @@ export default function AppointmentPopover({
     defaultValues: formValues,
     values: formValues
   });
-
-  const onSubmit = (data) => {
+  const isDisableReschedule = () => {
+    const currentDateTime = moment();
+    const date = moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    const startTime = timeSlot ? convertTime12to24(_first(timeSlot?.split("-"))?.trim()) : "";
+    const momentDate = timeSlot ? moment(`${date} ${startTime}:00`, "YYYY-MM-DD HH:mm:ss") : moment(date);
+    return momentDate.isBefore(currentDateTime) || isSaveDisabled;
+  };
+  const onSubmit = () => {
     const reschedulePayload = {
       appointmentId: selectedEvent?.eventInstanceId,
       payload: {
@@ -207,7 +204,7 @@ export default function AppointmentPopover({
         appointmentNotes: "Rescheduled",
         event: {
           startDate: moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-          startTime: timeSlot ? convertTime12to24(timeSlot?.split("-")[0]?.trim()) : ""
+          startTime: timeSlot ? convertTime12to24(_first(timeSlot?.split("-"))?.trim()) : ""
         }
       }
     };
@@ -572,10 +569,10 @@ export default function AppointmentPopover({
                   {locales[language].VIEW_DETAILS}
                 </Button>
                 <Button
-                  disabled={isSaveDisabled}
+                  disabled={isDisableReschedule()}
                   autoFocus
                   onClick={handleSubmit(onSubmit)}
-                  sx={isSaveDisabled ? CalendarStyles().disabledButton : CalendarStyles().saveButton}
+                  sx={isDisableReschedule() ? CalendarStyles().disabledButton : CalendarStyles().saveButton}
                 >
                   {locales[language].SAVE}
                 </Button>

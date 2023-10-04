@@ -19,7 +19,8 @@ module.exports = {
     ONETOTHIRTYONE: /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/,
     ONETONINTYNINE: /^(?:[1-9]|[1-9][0-9])$/,
     ONETOSIX: /^[1-6]$/,
-    ONLY_ALPHABET: /^[A-Za-z]+$/
+    ONLY_ALPHABET: /^[A-Za-z]+$/,
+    ONLY_NUMBER: /^[0-9]+$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -109,6 +110,11 @@ module.exports = {
     { key: "2", value: "female", label: "Female" },
     { key: "3", value: "other", label: "Other" }
   ],
+  clientGenders: [
+    { key: "1", value: "male", label: "Male" },
+    { key: "2", value: "female", label: "Female" },
+    { key: "3", value: "non binary", label: "Non Binary" }
+  ],
   FilterAllTypes: [
     { id: 0, name: "All Notes" },
     { id: 1, name: "SOAP Notes" },
@@ -186,7 +192,8 @@ module.exports = {
     HOUR_MINUTE: "HH:mm",
     HOUR_MINUTE_SECOND: "HH:mm:ss",
     ADD_MINUTES: "minutes",
-    DATETIME_FORMAT: "YYYY-MM-DD HH:mm:ss.S"
+    DATETIME_FORMAT: "YYYY-MM-DD HH:mm:ss.S",
+    INVALID_DATE: "Invalid date"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -420,7 +427,7 @@ module.exports = {
     CODE_500: 500
   },
   CLIENT_HISTORY: {
-    SERVICE_PACKAGES: "Service packages",
+    SERVICE_PACKAGES: "Service package",
     SERVICE: "Sevice",
     PRODUCT: "Product"
   },
@@ -447,7 +454,8 @@ module.exports = {
     COMPLETED: "Completed",
     NO_SHOW: "No Show",
     SCHEDULED: "Scheduled",
-    CANCELED: "Canceled"
+    CANCELED: "Canceled",
+    CHECKEDIN: "CheckedIn"
   },
   USER_APPROACH: {
     NEW: "NEW",

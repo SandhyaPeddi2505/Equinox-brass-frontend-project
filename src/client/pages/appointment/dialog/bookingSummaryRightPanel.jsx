@@ -94,6 +94,32 @@ function BookingSummaryRightPanel({
       setCustomGratuityValue(inputValue);
     }
   };
+
+  const servicesText = locales[language].SERVICES;
+  const serviceText = locales[language].SERVICE;
+  const andText = locales[language].AND;
+  const areText = locales[language].ARE;
+  const isText = locales[language].IS;
+  const addOnsText = locales[language].ADDONS;
+  const addOnText = locales[language].ADDON;
+  const getAddonCount = services.reduce((count, service) => {
+    const packageAddons = service.addOns.filter((addon) => addon?.isPackageAddon);
+    return count + packageAddons.length;
+  }, 0);
+  const renderAndText = servicePackages >= 0 && getAddonCount > 0 ? andText : "";
+  const renderAddOnsWithText = getAddonCount ? getAddonCount + " " + addOnsText : " ";
+  const renderAddOnWithText = getAddonCount ? getAddonCount + " " + addOnText : " ";
+
+  const getDefaultSelection = (gratuity) => {
+    switch (gratuity) {
+      case GRATUITY.DOLLAR:
+        return GRATUITY.CUSTOM_DOLLAR;
+      case GRATUITY.PERCENT:
+        return GRATUITY.CUSTOM_PERCENTAGE;
+      case GRATUITY.CASH:
+        return GRATUITY.CUSTOM_PERCENTAGE;
+    }
+  };
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
@@ -121,12 +147,12 @@ function BookingSummaryRightPanel({
                   if (
                     index < 6 &&
                     serviceSelection?.length &&
-                    serviceSelection.find((e) => e.id === item.id) &&
+                    serviceSelection.find((e) => e.id === item?.id) &&
                     item?.trainerPref
                   ) {
-                    const appointmentsCount = getAppointmentCount(item.id) || 1;
-                    const selectedItemCount = appointmentsCount > item.quantity ? item.quantity : appointmentsCount;
-                    const isShowPricing = item.isPackage ? appointmentsCount > item.quantity : true;
+                    const appointmentsCount = getAppointmentCount(item?.id) || 1;
+                    const selectedItemCount = appointmentsCount > item?.quantity ? item?.quantity : appointmentsCount;
+                    const isShowPricing = item?.isPackage ? appointmentsCount > item?.quantity : true;
                     return (
                       <>
                         {" "}
@@ -138,12 +164,12 @@ function BookingSummaryRightPanel({
                             <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                               <Typography sx={AppointmentStyles().descriptionTitle}>
                                 {getFullServiceName(item)}
-                                {item.isPackage && (
+                                {item?.isPackage && (
                                   <>
                                     {" "}
                                     <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
                                     <span style={{ marginLeft: "8px", fontSize: "12px" }}>
-                                      {`(${selectedItemCount}/${item.quantity})`}{" "}
+                                      {`(${selectedItemCount}/${item?.quantity})`}{" "}
                                     </span>
                                   </>
                                 )}
@@ -153,7 +179,7 @@ function BookingSummaryRightPanel({
                             <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                 {item.taxdetails?.tax && isShowPricing
-                                  ? `${getPriceFormat(item.taxdetails?.tax)} %`
+                                  ? `${getPriceFormat(item?.taxdetails?.tax)} %`
                                   : "0 %"}
                               </Typography>
                             </Grid>
@@ -179,8 +205,7 @@ function BookingSummaryRightPanel({
                                 ? appointmentsCount > eachAddOn?.quantity
                                 : true;
                               const selectedAddonCount =
-                                appointmentsCount > eachAddOn.quantity ? eachAddOn.quantity : appointmentsCount;
-
+                                appointmentsCount > eachAddOn.quantity ? eachAddOn?.quantity : appointmentsCount;
                               return (
                                 <Box
                                   sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
@@ -223,7 +248,7 @@ function BookingSummaryRightPanel({
                                     {!isUpdateAppointment && (
                                       <Close
                                         sx={AppointmentStyles().rateCloseButton}
-                                        onClick={() => handleAddOnChange(eachAddOn)}
+                                        onClick={() => handleAddOnChange({ ...eachAddOn, serviceId: item.id }, true)}
                                       />
                                     )}
                                   </Box>
@@ -237,15 +262,15 @@ function BookingSummaryRightPanel({
                 })
               : ""}
           </Box>
-          {servicePackages > 0 && (
+          {(servicePackages > 0 || getAddonCount > 0) && (
             <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
               <img src={InfoIcon} />
               <Typography sx={{ fontSize: "12px", paddingTop: "5px" }}>
                 {servicePackages}{" "}
-                {servicePackages > 1
-                  ? `${locales[language].SERVICES} ${locales[language].ARE} `
-                  : `${locales[language].SERVICE} ${locales[language].IS} `}{" "}
-                {locales[language].SERVICE_PACKAGE_NOTE_1}{" "}
+                {servicePackages > 1 || getAddonCount > 1
+                  ? `${servicesText} ${renderAndText} ${renderAddOnsWithText} ${areText}`
+                  : `${serviceText} ${renderAndText} ${renderAddOnWithText} ${isText}`}{" "}
+                {locales[language].SERVICE_PACKAGE_NOTE_1}
                 {serviceSelection.filter((e) => !e.isPackage)?.length
                   ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`
                   : ""}
@@ -297,7 +322,7 @@ function BookingSummaryRightPanel({
                 </Typography>
                 {recurringDetails.map((item, index) => {
                   const selections = item?.recurring?.recurring_type_selections;
-                  const service = _find(services, (service) => service?.id === item.serviceId);
+                  const service = _find(services, (service) => service?.id === item?.serviceId);
                   const appointmentsCount = getAppointmentCount(item.serviceId) || 0;
                   return (
                     <>
@@ -306,7 +331,7 @@ function BookingSummaryRightPanel({
                         {service?.addOns?.length
                           ? service?.addOns?.map((item) => {
                               return (
-                                <Typography key={item.id} sx={AppointmentStyles().addonTitle}>
+                                <Typography key={item?.id} sx={AppointmentStyles().addonTitle}>
                                   {item.name}
                                 </Typography>
                               );
@@ -317,8 +342,8 @@ function BookingSummaryRightPanel({
                             {locales[language].DURATION}
                           </Typography>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            {getDateTime(item.recurring.start, false)} {locales[language].TO}{" "}
-                            {getDateTime(item.recurring.end, false)}{" "}
+                            {getDateTime(item?.recurring?.start, false)} {locales[language].TO}{" "}
+                            {getDateTime(item?.recurring?.end, false)}{" "}
                           </Typography>
                         </Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
@@ -368,8 +393,8 @@ function BookingSummaryRightPanel({
                             {currencyCode}
                             {servicesWithRecurring?.length
                               ? getPriceFormat(
-                                  servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges +
-                                    servicesWithRecurring.find((e) => e.serviceId === item.serviceId)
+                                  servicesWithRecurring.find((e) => e.serviceId === item?.serviceId)?.recurringCharges +
+                                    servicesWithRecurring.find((e) => e.serviceId === item?.serviceId)
                                       ?.addOnRecurringTotalAmount
                                 )
                               : 0}
@@ -464,6 +489,16 @@ function BookingSummaryRightPanel({
                   type="number"
                   placeholder={locales[language].CUSTOM}
                   onChange={handleCustomGratuityChange}
+                  onFocus={() => {
+                    switch (gratuityType) {
+                      case GRATUITY.DOLLAR:
+                        return setGratuityType(GRATUITY.DOLLAR);
+                      case GRATUITY.PERCENT:
+                        return setGratuityType(GRATUITY.PERCENT);
+                      case GRATUITY.CASH:
+                        return setGratuityType(GRATUITY.PERCENT);
+                    }
+                  }}
                   InputProps={{
                     sx: { padding: "0px", height: "33px", maxWidth: "180px" },
                     min: "0",
@@ -473,7 +508,7 @@ function BookingSummaryRightPanel({
                         <FormControl>
                           <Select
                             labelId="select-label"
-                            defaultValue={GRATUITY.CUSTOM_PERCENTAGE}
+                            value={getDefaultSelection(gratuityType)}
                             onChange={(e) => {
                               if (e.target.value) {
                                 setCustomGratuityValue(10);

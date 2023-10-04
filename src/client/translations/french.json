@@ -17,7 +17,7 @@
   "REGISTER": "Enregistrer",
   "CANCEL": "Annuler",
   "FILTER": "Filters",
-   "PENALTY_CANCEL_TEXT":"Annulation avec pénalité",
+  "PENALTY_CANCEL_TEXT": "Annulation avec pénalité",
   "CREATED": "Créé",
   "ADDED": "Ajoutée",
   "UPDATED": "Mis à jour",
@@ -450,6 +450,7 @@
   "SEARCH_CUSTOMERS": "Rechercher des clients",
   "SEARCH_CUSTOMERS_CAPTION": "Veuillez sélectionner le client par nom, identifiant de membre, e-mail",
   "DATE_CAPTION": "Veuillez sélectionner la date pour filtrer le planificateur",
+  "SELECT_JOINING_DATE": "Veuillez sélectionner la date d'adhésion",
   "GENDER_CAPTION": "Veuillez sélectionner le sexe pour filtrer le planificateur",
   "PROVIDER": "Fournisseuse",
   "MALE_PROVIDER": "Prestataire masculin",
@@ -485,6 +486,7 @@
   "COMMENTS": "commentaires",
   "STAFF_NAME": "Nom du personnel",
   "CANCEL_REASON": "Motif d'annulation",
+  "CANCEL_NOTE": "Note d'annulation",
   "RESCHEDULE_APPOINTMENT": "Reporter un rendez-vous",
   "LAST_PRACTITIONER": "Dernier praticien",
   "SELECT_REASON": "Sélectionnez la raison",
@@ -510,6 +512,12 @@
   "SERVICE_PACKAGE_NOTE_3": "sélectionné parmi les réguliers, le paiement sera donc effectué pour les réguliers uniquement.",
   "IS": "est",
   "ARE": "sont",
+  "AND": "et",
   "ADD_CUSTOM_AVAILABILITY": "Ajouter une disponibilité cliente pour remplacer la disponibilité standard",
-  "NO_TIMESLOTS_ERRO_MSG": "Cette date et cette heure ne sont pas disponibles"
+  "NO_TIMESLOTS_ERRO_MSG": "Cette date et cette heure ne sont pas disponibles",
+  "CARD_UPDATED_SUCCESSFULLY":"Carte mise à jour avec succès",
+  "USER_ERROR_MESSAGE": "Quelque chose s'est mal passé.",
+  "INVENTORY_COUTN_MSG": "sessions disponibles dans l’inventaire du client",
+  "HASH_ERROR": "Caractère invalide : veuillez supprimer le symbole # et réessayer.",
+  "PART_OF_PACKAGE_ADDON": "Cette marque signifie que l’addon fait partie de l’un de vos paquets! "
 }

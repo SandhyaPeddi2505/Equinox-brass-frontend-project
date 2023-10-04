@@ -88,12 +88,22 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
   };
 
   useEffect(() => {
-    if (!isEmpty(formData.notes) && !isEmpty(formData.reason)) {
+    if (!isLessThan24 && !isEmpty(formData.reason)) {
+      setDisableSubmit(false);
+    } else if (!isEmpty(formData.notes) && !isEmpty(formData.reason)) {
       setDisableSubmit(false);
     } else {
       setDisableSubmit(true);
     }
   }, [formData]);
+
+  const mapDataWithOtherAtEnd = (data) => {
+    const otherItems = data.filter((item) => item.reasonDescription === "Other");
+    const nonOtherItems = data.filter((item) => item.reasonDescription !== "Other");
+    const combineData = [...nonOtherItems, ...otherItems];
+    return combineData;
+  };
+
   return (
     <>
       {isLoading ? (
@@ -198,7 +208,7 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                           <FormControl fullWidth>
                             <InputLabel id="demo-simple-select-label">{locales[language].CANCEL_REASON}</InputLabel>
                             <Select
-                              label="{locales[language].CANCEL_REASON}"
+                              label={locales[language].CANCEL_REASON}
                               fullWidth
                               {...field}
                               error={error}
@@ -210,14 +220,14 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                             >
                               <MenuItem>{locales[language].SELECT_REASON}</MenuItem>
                               {isLessThan24
-                                ? lessThan24Reasons?.map((option, key) => {
+                                ? mapDataWithOtherAtEnd(lessThan24Reasons)?.map((option, key) => {
                                     return (
                                       <MenuItem key={key} value={option}>
                                         {option?.reasonDescription}
                                       </MenuItem>
                                     );
                                   })
-                                : greaterThan24Reasons?.map((option, key) => {
+                                : mapDataWithOtherAtEnd(greaterThan24Reasons)?.map((option, key) => {
                                     return (
                                       <MenuItem key={key} value={option}>
                                         {option?.reasonDescription}
@@ -233,10 +243,16 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                   <Controller
                     name="notes"
                     control={control}
-                    rules={{
-                      required: errorMessage.Required,
-                      maxLength: { value: 500, message: errorMessage.maxLength }
-                    }}
+                    rules={
+                      isLessThan24
+                        ? {
+                            required: errorMessage.Required,
+                            maxLength: { value: 500, message: errorMessage.maxLength }
+                          }
+                        : {
+                            maxLength: { value: 500, message: errorMessage.maxLength }
+                          }
+                    }
                     render={({ field, fieldState: { error } }) => (
                       <>
                         <TextField

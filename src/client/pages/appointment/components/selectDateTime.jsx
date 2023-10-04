@@ -35,7 +35,8 @@ const SelectDateTime = ({
   setSelectedDate,
   servicesWithPractitioners,
   setServicesWithPractitioners,
-  serviceAddOns
+  serviceAddOns,
+  defaultCriteria
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -46,6 +47,12 @@ const SelectDateTime = ({
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState(null);
   const locationId = selectedStates?.location?.id;
   const timeZone = selectedStates?.location?.timeZone;
+  useEffect(() => {
+    if (defaultCriteria) {
+      setSelectedCriteria(defaultCriteria);
+    }
+  }, [defaultCriteria]);
+
   // selecting only services which are having practitioners
   useEffect(() => {
     const serviceGroups = [];
@@ -73,12 +80,7 @@ const SelectDateTime = ({
   }, [serviceSelectionGrouped]);
 
   // for default selection of tabs while naviagting
-  const isSkipRun = useRef(true);
   useEffect(() => {
-    if (isSkipRun.current) {
-      isSkipRun.current = false;
-      return;
-    }
     if (servicesWithPractitioners?.length) {
       const serviceGrp = _first(servicesWithPractitioners);
       if (serviceGrp.serviceGroupId) {
@@ -87,20 +89,19 @@ const SelectDateTime = ({
             serviceId: _first(serviceGrp.services)?.id,
             groupId: serviceGrp.serviceGroupId
           };
-          setSelectedCriteria((prev) => (prev && JSON.stringify(prev) !== JSON.stringify(criteria) ? criteria : prev));
+          if (!defaultCriteria) {
+            setSelectedCriteria((prev) =>
+              prev && JSON.stringify(prev) !== JSON.stringify(criteria) ? criteria : prev
+            );
+          }
         }
       }
     } else {
       setSelectedCriteria({});
     }
-  }, [servicesWithPractitioners]);
+  }, [servicesWithPractitioners, defaultCriteria]);
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (locationId && !isEmpty(selectedCriteria) && servicesWithPractitioners?.length) {
       let apiPayload;
       servicesWithPractitioners.forEach((serviceGrp) => {
@@ -166,12 +167,7 @@ const SelectDateTime = ({
       });
   };
 
-  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
     if (!isEmpty(availabilitiesPayload) && selectedDate) {
       fetchAvailabilities({ ...availabilitiesPayload, date: convertDateToUTC(selectedDate, true) });
     }

@@ -14,7 +14,7 @@ import {
   Toolbar,
   Typography
 } from "@mui/material";
-import { darkModeAction, languageAction, showSnackBar } from "@redux/slices/global";
+import { darkModeAction, languageAction, showSnackBar, setLoader } from "@redux/slices/global";
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 import CommonStyleConstants from "../../CommonStyleConstants";
 import HeaderStyleConstants from "./headerStyleConstant";
@@ -32,9 +32,10 @@ import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/commo
 import { getUserData } from "@redux/slices/navigationMenuSlice";
 import { isEmpty, first as _first } from "lodash";
 import { locales } from "@translations";
+
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
-  const { language } = globalReducer;
+  const { language, isLoading } = globalReducer;
   const theme = useTheme();
   const dispatch = useDispatch();
   const { name } = user;
@@ -53,6 +54,11 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     return username;
   };
   useEffect(() => {
+    dispatch(
+      setLoader({
+        isLoading: true
+      })
+    );
     if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
       selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
     } else {
@@ -79,6 +85,11 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
       .unwrap()
       .then((payload) => {
         setHeaderDisplayName(payload?.displayName || payload?.givenName || "");
+        dispatch(
+          setLoader({
+            isLoading: false
+          })
+        );
       })
       .catch((err) => {
         dispatch(
@@ -86,6 +97,11 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             open: true,
             message: err.message,
             type: "error"
+          })
+        );
+        dispatch(
+          setLoader({
+            isLoading: false
           })
         );
       });
@@ -200,6 +216,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
         paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "32px" }
       }}
     >
+
       <Toolbar disableGutters pr={0} sx={{ paddingRight: "0", justifyContent: "space-between" }}>
         <Box sx={{ display: { lg: "none", md: "flex", sm: "flex" } }}>
           <IconButton
@@ -211,7 +228,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           >
             <img src={toolbarMenuIcon}></img>
           </IconButton>
-          <Box sx={{ margin: "12px 26px 0 24px" }}>
+          <Box sx={{ margin: "24px 26px 0 24px" }}>
             <img src={dtResponsiveLogo} />
           </Box>
 

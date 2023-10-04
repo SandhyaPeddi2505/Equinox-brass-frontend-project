@@ -9,9 +9,9 @@ import { appointmentHistoryList } from "@redux/slices/client/clientHistory.slice
 import { REDUX_KEYS } from "@config/app-config";
 import { locales } from "@translations";
 import { useParams } from "react-router-dom";
+import Backdrop from "@components/loader";
 
 export default function AppointmentHistory(props) {
-  const { setIsLoading } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { clientId } = useParams();
@@ -26,15 +26,10 @@ export default function AppointmentHistory(props) {
 
   const dispatch = useDispatch();
   const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data;
-
+  const appointmentHistoryDataLoading = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY])?.loading;
   const [filteredList, setFilteredList] = useState(appointmentHistoryData);
   const [searchedValue, setsearchedValue] = useState("");
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     dispatch(appointmentHistoryList({ clientId, flag: false }));
   }, []);
 
@@ -45,12 +40,12 @@ export default function AppointmentHistory(props) {
       setFilteredList(appointmentHistoryData.data);
       return;
     }
+
     const filterBySearch = appointmentHistoryData?.data?.filter((item) => {
-      if (item.servicePackage.toLowerCase().includes(searchVal.toLowerCase())) {
-        return item;
-      } else if (item.location.toLowerCase().includes(searchVal.toLowerCase())) {
-        return item;
-      }
+      const servicePackage = `${item.serviceName}`.toLowerCase();
+      const location = `${item.location}`.toLowerCase();
+
+      return servicePackage.includes(searchVal.toLowerCase()) || location.includes(searchVal.toLowerCase());
     });
     setFilteredList(filterBySearch);
   };
@@ -78,6 +73,7 @@ export default function AppointmentHistory(props) {
           )
         }}
       />
+      <Backdrop open={appointmentHistoryDataLoading} />
       <AppointmentHistoryTable cell={cell} appointmentHistoryData={appointmentTableList()} />
     </Box>
   );

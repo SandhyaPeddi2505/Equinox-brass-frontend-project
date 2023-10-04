@@ -1,6 +1,7 @@
 import { Box, Button, Dialog, DialogContent, Grid, Typography } from "@mui/material";
-import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, REDUX_KEYS, STATUS_CHECKS, GRATUITY_TYPE } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, GRATUITY_TYPE, REDUX_KEYS, STATUS_CHECKS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
+import { find as _find, first as _first } from "lodash";
 import {
   createAppointment,
   resetMultiRecurringPayload,
@@ -20,7 +21,6 @@ import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
 import Notes from "../components/notes";
 import PaymentDetails from "./paymentDetails";
-import { first as _first } from "lodash";
 import { convertDateToUTC } from "@utils/date";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -37,7 +37,8 @@ const BookingSummaryDialog = ({
   handleAddOnChange,
   services,
   isUpdateAppointment,
-  handleCloseDialog
+  handleCloseDialog,
+  setDefaultCriteria
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -72,6 +73,13 @@ const BookingSummaryDialog = ({
 
   const handleIsCardAdded = (status) => {
     setIsCardAdded(status);
+  };
+
+  const getAppointmentCount = (id) => {
+    return (
+      servicesWithRecurring?.length > 0 &&
+      _find(servicesWithRecurring, (service) => service?.serviceId === id)?.appointmentCount
+    );
   };
 
   const getAuthZeroTransaction = (selectedCardNumber) => {
@@ -131,7 +139,15 @@ const BookingSummaryDialog = ({
     } else if (servicesTotalAmount > 0 && gratuityType === GRATUITY.PERCENT && gratuityPercent) {
       setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
     } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
-      setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
+      let totalAppointmentCount = 0;
+      services.map((service) => {
+        if (recurringDetails?.length) {
+          totalAppointmentCount = totalAppointmentCount + (getAppointmentCount(service.id) || 1);
+        } else {
+          totalAppointmentCount++;
+        }
+      });
+      setGratuityAmount(getPriceFormat(Number(customGratuityValue)) * totalAppointmentCount);
     } else {
       setGratuityAmount(0);
     }
@@ -370,7 +386,7 @@ const BookingSummaryDialog = ({
                 </Button>
               </Box>
               <Grid container spacing={3}>
-                <Grid item lg={7} md={7}>
+                <Grid item lg={7} md={12}>
                   <BookingSummaryRightPanel
                     gratuityType={gratuityType}
                     setGratuityType={setGratuityType}
@@ -398,7 +414,7 @@ const BookingSummaryDialog = ({
                     currencyCode={currencyCode}
                   />
                 </Grid>
-                <Grid item lg={5} md={5}>
+                <Grid item lg={5} md={12}>
                   <PaymentDetails
                     currencyCode={currencyCode}
                     grandTotal={calculateGrandTotal()}
@@ -419,6 +435,9 @@ const BookingSummaryDialog = ({
                   disabled={isLoading}
                   onClick={() => {
                     onClose();
+                    if (setDefaultCriteria) {
+                      setDefaultCriteria(null);
+                    }
                   }}
                 >
                   {" "}

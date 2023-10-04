@@ -16,6 +16,7 @@ import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDown
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { closeSnackBar } from "@redux/slices/global";
 import { useDispatch } from "react-redux";
+import Backdrop from "@components/loader";
 
 import NewAppointmentButton from "./newAppointmentButton";
 import "@assets/scss/index.scss";
@@ -58,7 +59,7 @@ const BorderLinearProgressPink = styled(LinearProgress)(({ theme }) => ({
 }));
 const Home = () => {
   const dispatch = useDispatch();
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(true);
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
@@ -95,10 +96,16 @@ const Home = () => {
           })
         );
       });
+      setLoading(false)
   }, []);
 
   return (
     <>
+    {isLoading ? (
+        <Backdrop open={isLoading} />
+      ) : (
+        <></>
+      )}
       <Grid container spacing={4}>
         <NewAppointmentButton
           isAppointmentOpen={isAppointmentOpen}
@@ -110,7 +117,8 @@ const Home = () => {
           successData={successData}
           setSuccessData={setSuccessData}
         />
-        <Grid item lg={12} md={12} sm={12} disablePadding>
+        {/* TODO */}
+        {/* <Grid item lg={12} md={12} sm={12} disablePadding>
           <Typography sx={{ color: "#151734", fontSize: "12px", fontWeight: "400" }}>
             Timeframe{" "}
             <Link href="#" sx={{ color: (theme) => theme.palette.button.main, textDecoration: "none" }}>
@@ -481,7 +489,22 @@ const Home = () => {
               <Typography sx={{ color: "rgba(116,116,116,0.70)", fontSize: "12px", fontWeight: "400" }}>4</Typography>
             </Box>
           </Paper>
-        </Grid>
+        </Grid> */}
+        <Typography
+          sx={{
+            lineHeight: "1.5",
+            letterSpacing: "0.00938em",
+            color: "#151734",
+            fontWeight: "700",
+            fontSize: "18px",
+            position: "absolute",
+            top: "50%",
+            left: "46%",
+            textAlign: "center"
+          }}
+        >
+          Welcome to the Spa.
+        </Typography>
       </Grid>
     </>
   );
