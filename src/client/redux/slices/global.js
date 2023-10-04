@@ -10,7 +10,8 @@ export const globalSlice = createSlice({
       message: "",
       type: "success"
     },
-    language: "enUS"
+    language: "enUS",
+    isLoading: false
   },
   reducers: {
     showSnackBar: (state, action) => {
@@ -24,10 +25,13 @@ export const globalSlice = createSlice({
     },
     languageAction: (state, action) => {
       state.language = action.payload;
+    },
+    setLoader: (state, action) => {
+      state.isLoading = action.payload;
     }
   }
 });
 
-export const { showSnackBar, closeSnackBar, darkModeAction, languageAction } = globalSlice.actions;
+export const { showSnackBar, closeSnackBar, darkModeAction, languageAction, setLoader } = globalSlice.actions;
 
 export default globalSlice.reducer;
