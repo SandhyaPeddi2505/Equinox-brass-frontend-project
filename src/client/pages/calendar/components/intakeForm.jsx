@@ -9,6 +9,7 @@ import { getIntakeFormStatus } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
 import greenTick from "@assets/images/svg/green-tick-icon.svg";
 import exclaimationMark from "@assets/images/svg/exclaimation-icon-small.svg";
+import refresh from "@assets/images/svg/refresh.svg";
 const IntakeForm = ({ customerData }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [formDetails, setDetails] = useState(null);
@@ -22,6 +23,17 @@ const IntakeForm = ({ customerData }) => {
     cookies.erase("TrainerDetails");
     cookies.erase("Application");
     cookies.erase("mosoId");
+  };
+  const getFormStatus = () => {
+    setIsLoading(true);
+    if (detailsData?.userId) {
+      dispatch(getIntakeFormStatus(detailsData?.userId)).then((resp) => {
+        setDetails(resp?.payload);
+        setIsLoading(false);
+      });
+    } else {
+      setIsLoading(false);
+    }
   };
   useEffect(() => {
     setIsLoading(true);
@@ -56,7 +68,7 @@ const IntakeForm = ({ customerData }) => {
   const openAssessmentApp = async () => {
     const token = await fetchAccessToken();
     const memberId = { userId: detailsData?.userId };
-    const assessmentAppLink = "http://localhost:8082/overview";
+    const assessmentAppLink = process.env.ASSESSMENT_APP;
     cookies.set("memberId", JSON.stringify(memberId));
     cookies.set("TrainerDetails", JSON.stringify(trainerDetails));
     cookies.set("Application", "SPA");
@@ -65,7 +77,6 @@ const IntakeForm = ({ customerData }) => {
     cookies.set(mosoIdEncrypted, JSON.stringify(memberData));
     window.open(assessmentAppLink);
   };
-  console.log(formDetails);
   return (
     <>
       {!isLoading ? (
@@ -103,6 +114,10 @@ const IntakeForm = ({ customerData }) => {
               >
                 Show intake form
               </Button>
+              <Button onClick={getFormStatus}>
+                {" "}
+                <img src={refresh} style={{ marginRight: "8px", marginBottom: "-3px" }} />
+              </Button>
             </>
           )}
           {!formDetails?.submittedDate && (
@@ -124,6 +139,10 @@ const IntakeForm = ({ customerData }) => {
                 }}
               >
                 Fill intake form
+              </Button>
+              <Button onClick={getFormStatus}>
+                {" "}
+                <img src={refresh} style={{ marginRight: "8px", marginBottom: "-3px" }} />
               </Button>
             </>
           )}

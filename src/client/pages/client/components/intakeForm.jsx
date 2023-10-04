@@ -8,6 +8,7 @@ import { COUNTRY_CODES } from "@config/app-config";
 import Backdrop from "@components/loader";
 import greenTick from "@assets/images/svg/green-tick-icon.svg";
 import exclaimationMark from "@assets/images/svg/exclaimation-icon-small.svg";
+import refresh from "@assets/images/svg/refresh.svg";
 // import greenTickIcon from "@mui/icons-material/Print";
 const intakeForm = () => {
   const [formDetails, setDetails] = useState(null);
@@ -22,6 +23,17 @@ const intakeForm = () => {
     cookies.erase("TrainerDetails");
     cookies.erase("Application");
     cookies.erase("mosoId");
+  };
+  const getFormStatus = () => {
+    setIsLoading(true);
+    if (detailsData?.userId) {
+      dispatch(getIntakeFormStatus(detailsData?.userId)).then((resp) => {
+        setDetails(resp?.payload);
+        setIsLoading(false);
+      });
+    } else {
+      setIsLoading(false);
+    }
   };
   useEffect(() => {
     setIsLoading(true);
@@ -39,18 +51,18 @@ const intakeForm = () => {
   const navigations = useSelector((state) => state.navigationMenus);
   const trainerDetails = { trainerId: navigations?.data?.id };
   const mosoIdEncrypted = btoa(detailsData.externalId);
-  const countryCode = COUNTRY_CODES[detailsData.countryCode.toUpperCase()];
+  const countryCode = detailsData?.countryCode && COUNTRY_CODES[detailsData?.countryCode.toUpperCase()];
   const memberData = {
     memberEmail: detailsData?.email,
     memberName: `${detailsData?.firstName} ${detailsData?.lastName}`,
     memberId: detailsData.externalId,
     memberCountryCode: countryCode,
-    userId: 290753
+    userId: detailsData?.userId
   };
   const openAssessmentApp = async () => {
     const token = await fetchAccessToken();
-    const memberId = { userId: 290753 };
-    const assessmentAppLink = "http://localhost:8082/overview";
+    const memberId = { userId: detailsData?.userId };
+    const assessmentAppLink = process.env.ASSESSMENT_APP;
     cookies.set("memberId", JSON.stringify(memberId));
     cookies.set("TrainerDetails", JSON.stringify(trainerDetails));
     cookies.set("Application", "SPA");
@@ -59,7 +71,6 @@ const intakeForm = () => {
     cookies.set(mosoIdEncrypted, JSON.stringify(memberData));
     window.open(assessmentAppLink);
   };
-  console.log(formDetails);
   return (
     <>
       {!isLoading && (
@@ -97,6 +108,9 @@ const intakeForm = () => {
               >
                 Show intake form
               </Button>
+              <Button onClick={getFormStatus}>
+                <img src={refresh} style={{ marginRight: "8px", marginBottom: "-3px" }} />
+              </Button>
             </>
           )}
           {!formDetails?.submittedDate && (
@@ -118,6 +132,9 @@ const intakeForm = () => {
                 }}
               >
                 Fill intake form
+              </Button>
+              <Button onClick={getFormStatus}>
+                <img src={refresh} style={{ marginRight: "8px", marginBottom: "-3px" }} />
               </Button>
             </>
           )}
