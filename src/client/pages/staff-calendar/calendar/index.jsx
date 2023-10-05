@@ -47,7 +47,13 @@ import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { eventStyleGetter, findUnoverlappedSlot, getUnavailableSlots, isTimeInSlots } from "../../../utils/calender";
+import {
+  eventStyleGetter,
+  findUnoverlappedSlot,
+  get7DaysFromDate,
+  getUnavailableSlots,
+  isTimeInSlots
+} from "../../../utils/calender";
 import { element } from "prop-types";
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
@@ -95,7 +101,7 @@ const CalenderView = ({
     const initialState = selectedDate || new Date();
     return moment(initialState).startOf("week").format();
   });
-  const availabilityDataForEmployees = [
+  const practitionerAvailabilities = [
     {
       firstName: "SPA",
       lastName: "Trainer",
@@ -197,46 +203,54 @@ const CalenderView = ({
   const [availabilityData, setAvailabilityData] = useState({});
   useEffect(() => {
     if (currentUserId && showMyCalendar) {
-      setAvailabilityData(availabilityDataForEmployees.find((e) => Number(e.employeeId) === Number(currentUserId)));
+      setAvailabilityData({
+        [currentUserId]: practitionerAvailabilities.find((e) => Number(e.employeeId) === Number(currentUserId))
+      });
+    } else {
+      const modifiedData = {};
+      practitionerAvailabilities.forEach((item) => {
+        modifiedData[item.employeeId] = item;
+      });
+      setAvailabilityData(modifiedData);
     }
   }, [currentUserId, showMyCalendar]);
+
   useEffect(() => {
     let unavailableTimeSlots = [];
-    if (calendarView === CALENDER_VIEWS.WEEK && availabilityData && weekStartDate) {
-      function get7DaysFromDate(startDate) {
-        const dates = [];
-        const currentDate = moment(startDate);
-
-        for (let i = 0; i < 7; i++) {
-          dates.push(currentDate.format("YYYY-MM-DD"));
-          currentDate.add(1, "days");
+    if (!isEmpty(availabilityData)) {
+      const employeeData = showMyCalendar ? availabilityData[currentUserId] : availabilityData;
+      if (showMyCalendar && calendarView === CALENDER_VIEWS.WEEK && weekStartDate) {
+        const sevenDays = get7DaysFromDate(weekStartDate);
+        sevenDays.forEach((element) => {
+          unavailableTimeSlots.push(...getUnavailableSlots(employeeData, element));
+        });
+      } else if (calendarView === CALENDER_VIEWS.DAY && defaultDate) {
+        if (!showMyCalendar) {
+          Object.keys(employeeData).forEach((element) => {
+            unavailableTimeSlots.push(...getUnavailableSlots(employeeData[element], defaultDate));
+          });
+        } else {
+          unavailableTimeSlots = getUnavailableSlots(employeeData, defaultDate, showMyCalendar);
         }
-
-        return dates;
       }
-      const sevenDays = get7DaysFromDate(weekStartDate);
-      sevenDays.forEach((element) => {
-        unavailableTimeSlots.push(...getUnavailableSlots(availabilityData, element));
-      });
-    } else if (calendarView === CALENDER_VIEWS.DAY && defaultDate && availabilityData) {
-      unavailableTimeSlots = getUnavailableSlots(availabilityData, defaultDate);
     }
     if (unavailableTimeSlots?.length) {
       let dummyEvents = [];
       unavailableTimeSlots.forEach((item) => {
         dummyEvents.push({
-          resourceId: availabilityData.employeeId?.toString(),
-          employeeId: availabilityData.employeeId?.toString(),
+          resourceId: item.employeeId?.toString(),
+          employeeId: item.employeeId?.toString(),
           dummyEvent: true,
           start: moment(`${item.date} ${item.startTime}`, "YYYY-MM-DD HH:mm").toDate(),
           end: moment(`${item.date} ${item.endTime}`, "YYYY-MM-DD HH:mm").toDate()
         });
       });
+      console.log(dummyEvents, "dummyEvents");
       setUnAvailableDummyEvents(dummyEvents);
     } else {
       setUnAvailableDummyEvents([]);
     }
-  }, [defaultDate, weekStartDate, calendarView, availabilityData]);
+  }, [defaultDate, showMyCalendar, weekStartDate, calendarView, availabilityData]);
 
   const navigate = useNavigate();
   let selectedLocation = {};
@@ -361,13 +375,6 @@ const CalenderView = ({
                 }
               }
               if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
-                console.log(
-                  resource.startTime,
-                  "sdfsdf",
-                  moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
-                  "tcbvfgfg"
-                );
-
                 const tempResourceObj = {
                   startTime: resource.startTime,
                   start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
@@ -442,8 +449,6 @@ const CalenderView = ({
           setScrollWidth(resp?.payload?.result?.length > 5 ? 1 : 0);
           resp?.payload?.result?.forEach((resource) => {
             if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
-              console.log(resource.startTime, moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(), "1222");
-
               const tempResourceObj = {
                 startTime: resource.startTime,
 
@@ -474,7 +479,6 @@ const CalenderView = ({
               (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
                 resource.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHOUTPENALTY)
             ) {
-              console.log(resource.startTime, moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate());
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
@@ -870,7 +874,8 @@ const CalenderView = ({
   const idSlotPopover = openSlotPopover ? "simple-popover-slot" : undefined;
 
   const handleSelectSlot = (event) => {
-    const slotData = availabilityData?.availability?.find((e) => moment(e.date).isSame(moment(event.start), "day"));
+    const employeeData = !event?.resourceId ? availabilityData[currentUserId] : availabilityData[event?.resourceId];
+    const slotData = employeeData?.availability?.find((e) => moment(e.date).isSame(moment(event.start), "day"));
     const startTime = moment(event.start).format(DATE_CONFIG.HOUR_MINUTE);
     const endTime = moment(event.end).format(DATE_CONFIG.HOUR_MINUTE);
     if (isTimeInSlots(startTime, slotData?.slots) && isTimeInSlots(endTime, slotData?.slots)) {
@@ -989,12 +994,6 @@ const CalenderView = ({
                 }
               }
               if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
-                console.log(
-                  resource.startTime,
-                  moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
-                  "qwrtrreee"
-                );
-
                 const tempResourceObj = {
                   startTime: resource.startTime,
                   start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),

@@ -130,7 +130,7 @@ export function getUnavailableSlots(inputData, selectedDate) {
       )
         .toString()
         .padStart(2, "0")}`;
-      allSlots.push({ startTime, endTime, date });
+      allSlots.push({ startTime, endTime, date, employeeId: inputData?.employeeId });
     }
   }
 
@@ -228,4 +228,15 @@ export function findUnoverlappedSlot(newObj1, newObj2) {
 
     return unoverlappedSlots;
   }
+}
+export function get7DaysFromDate(startDate) {
+  const dates = [];
+  const currentDate = moment(startDate);
+
+  for (let i = 0; i < 7; i++) {
+    dates.push(currentDate.format("YYYY-MM-DD"));
+    currentDate.add(1, "days");
+  }
+
+  return dates;
 }
