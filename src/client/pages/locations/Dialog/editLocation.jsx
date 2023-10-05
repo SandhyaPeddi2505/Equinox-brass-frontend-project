@@ -88,7 +88,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
 
   const handleClose = () => {
     reset();
-    onClose();
+    onClose(false);
   };
 
   // EDIT LOCATION FORM
@@ -149,7 +149,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
         reset();
         setLoading(false);
         setSubmitInProgress(false);
-        onClose();
+        onClose(true);
         setIsLoading(false);
       })
       .catch((err) => {
@@ -164,7 +164,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
         reset();
         setLoading(false);
         setSubmitInProgress(false);
-        onClose();
+        onClose(false);
         setIsLoading(false);
       });
   };
