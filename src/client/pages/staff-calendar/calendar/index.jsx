@@ -13,7 +13,13 @@ import {
   getEventServicesFormatted,
   getServiceByEventInstanceId,
   getTimeDurationFormatted,
-  calculateTypographyWidth
+  calculateTypographyWidth,
+  eventStyleGetter,
+  findUnoverlappedSlot,
+  get7DaysFromDate,
+  getUnavailableSlots,
+  isDummySlotOverlapWithEventSlot,
+  isTimeInSlots
 } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { getMomentDate, getTimeZoneAbbreviation } from "@utils/date";
@@ -36,7 +42,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import filterIcon from "@assets/images/svg/filter-icon.svg";
 import flatten from "lodash.flatten";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
-import { isEmpty, first as _first } from "lodash";
+import { isEmpty } from "lodash";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import { locales } from "@translations";
@@ -47,14 +53,8 @@ import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import {
-  eventStyleGetter,
-  findUnoverlappedSlot,
-  get7DaysFromDate,
-  getUnavailableSlots,
-  isTimeInSlots
-} from "../../../utils/calender";
-import { element } from "prop-types";
+
+import { practitionerAvailabilities } from "../../../utils/mockcalender";
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -101,156 +101,9 @@ const CalenderView = ({
     const initialState = selectedDate || new Date();
     return moment(initialState).startOf("week").format();
   });
-  const practitionerAvailabilities = [
-    {
-      firstName: "SPA",
-      lastName: "Trainer",
-      gender: "Male",
-      employeeId: "19",
-      availability: [
-        {
-          date: "2023-10-01",
-          slots: []
-        },
-        {
-          date: "2023-10-02",
-          slots: []
-        },
-        {
-          date: "2023-10-03",
-          slots: [
-            {
-              startTime: "18:00",
-              endTime: "22:00"
-            }
-          ]
-        },
-        {
-          date: "2023-10-05",
-          slots: [
-            {
-              startTime: "12:00",
-              endTime: "13:00"
-            },
-            {
-              startTime: "14:00",
-              endTime: "17:00"
-            }
-          ]
-        },
-        {
-          date: "2023-10-06",
-          slots: [
-            {
-              startTime: "13:00",
-              endTime: "20:00"
-            }
-          ]
-        },
-        {
-          date: "2023-10-04",
-          slots: [
-            {
-              startTime: "08:00",
-              endTime: "12:00"
-            },
-            {
-              startTime: "14:00",
-              endTime: "17:00"
-            }
-          ]
-        },
-        {
-          date: "2023-10-07",
-          slots: [
-            {
-              startTime: "13:00",
-              endTime: "14:00"
-            },
-            {
-              startTime: "16:00",
-              endTime: "17:00"
-            }
-          ]
-        }
-        // Add more availability objects for different dates if needed
-      ]
-    },
-    {
-      firstName: "SPA",
-      lastName: "Trainer",
-      gender: "Male",
-      employeeId: "64",
-      availability: [
-        {
-          date: "2023-10-04",
-          slots: [
-            {
-              startTime: "07:00",
-              endTime: "11:00"
-            },
-            {
-              startTime: "18:00",
-              endTime: "20:00"
-            }
-          ]
-        }
-        // Add more availability objects for different dates if needed
-      ]
-    }
-  ];
+
   const [unAvailableDummyEvents, setUnAvailableDummyEvents] = useState([]);
   const [availabilityData, setAvailabilityData] = useState({});
-  useEffect(() => {
-    if (currentUserId && showMyCalendar) {
-      setAvailabilityData({
-        [currentUserId]: practitionerAvailabilities.find((e) => Number(e.employeeId) === Number(currentUserId))
-      });
-    } else {
-      const modifiedData = {};
-      practitionerAvailabilities.forEach((item) => {
-        modifiedData[item.employeeId] = item;
-      });
-      setAvailabilityData(modifiedData);
-    }
-  }, [currentUserId, showMyCalendar]);
-
-  useEffect(() => {
-    let unavailableTimeSlots = [];
-    if (!isEmpty(availabilityData)) {
-      const employeeData = showMyCalendar ? availabilityData[currentUserId] : availabilityData;
-      if (showMyCalendar && calendarView === CALENDER_VIEWS.WEEK && weekStartDate) {
-        const sevenDays = get7DaysFromDate(weekStartDate);
-        sevenDays.forEach((element) => {
-          unavailableTimeSlots.push(...getUnavailableSlots(employeeData, element));
-        });
-      } else if (calendarView === CALENDER_VIEWS.DAY && defaultDate) {
-        if (!showMyCalendar) {
-          Object.keys(employeeData).forEach((element) => {
-            unavailableTimeSlots.push(...getUnavailableSlots(employeeData[element], defaultDate));
-          });
-        } else {
-          unavailableTimeSlots = getUnavailableSlots(employeeData, defaultDate, showMyCalendar);
-        }
-      }
-    }
-    if (unavailableTimeSlots?.length) {
-      let dummyEvents = [];
-      unavailableTimeSlots.forEach((item) => {
-        dummyEvents.push({
-          resourceId: item.employeeId?.toString(),
-          employeeId: item.employeeId?.toString(),
-          dummyEvent: true,
-          start: moment(`${item.date} ${item.startTime}`, "YYYY-MM-DD HH:mm").toDate(),
-          end: moment(`${item.date} ${item.endTime}`, "YYYY-MM-DD HH:mm").toDate()
-        });
-      });
-      console.log(dummyEvents, "dummyEvents");
-      setUnAvailableDummyEvents(dummyEvents);
-    } else {
-      setUnAvailableDummyEvents([]);
-    }
-  }, [defaultDate, showMyCalendar, weekStartDate, calendarView, availabilityData]);
 
   const navigate = useNavigate();
   let selectedLocation = {};
@@ -349,9 +202,9 @@ const CalenderView = ({
               ) {
                 const tempResourceObj = {
                   startTime: resource.startTime,
-                  start: new Date(resource.startTime),
+                  start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                   endTime: resource.endTime,
-                  end: new Date(resource.endTime),
+                  end: moment(resource.endTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                   eventInstanceId: resource.eventInstanceId,
                   locationId: resource.locationId,
                   locationName: resource.locationName,
@@ -377,8 +230,8 @@ const CalenderView = ({
               if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
                 const tempResourceObj = {
                   startTime: resource.startTime,
-                  start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
-                  end: moment(resource.endTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                  start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
+                  end: moment(resource.endTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                   endTime: resource.endTime,
                   eventInstanceId: resource.eventInstanceId,
                   locationId: resource.locationId,
@@ -452,9 +305,9 @@ const CalenderView = ({
               const tempResourceObj = {
                 startTime: resource.startTime,
 
-                start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                 endTime: resource.endTime,
-                end: moment(resource.endTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                end: moment(resource.endTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                 eventInstanceId: resource.eventInstanceId,
                 locationId: resource.locationId,
                 locationName: resource.locationName,
@@ -481,9 +334,9 @@ const CalenderView = ({
             ) {
               const tempResourceObj = {
                 startTime: resource.startTime,
-                start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                 endTime: resource.endTime,
-                end: moment(resource.endTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                end: moment(resource.endTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                 eventInstanceId: resource.eventInstanceId,
                 locationId: resource.locationId,
                 locationName: resource.locationName,
@@ -787,6 +640,8 @@ const CalenderView = ({
 
   const showOnlyMyCalendar = () => {
     setShowMyCalendar(!showMyCalendar);
+    setAvailabilityData({});
+    setUnAvailableDummyEvents([]);
     if (calendarView === CALENDER_VIEWS.WEEK) {
       setView(CALENDER_VIEWS.DAY);
     }
@@ -971,9 +826,9 @@ const CalenderView = ({
               ) {
                 const tempResourceObj = {
                   startTime: resource.startTime,
-                  start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                  start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                   endTime: resource.endTime,
-                  end: moment(resource.endTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                  end: moment(resource.endTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                   eventInstanceId: resource.eventInstanceId,
                   locationId: resource.locationId,
                   locationName: resource.locationName,
@@ -996,9 +851,9 @@ const CalenderView = ({
               if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
                 const tempResourceObj = {
                   startTime: resource.startTime,
-                  start: moment(resource.startTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                  start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                   endTime: resource.endTime,
-                  end: moment(resource.endTime, "YYYY-MM-DD HH:mm:ss.S").toDate(),
+                  end: moment(resource.endTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
                   eventInstanceId: resource.eventInstanceId,
                   locationId: resource.locationId,
                   locationName: resource.locationName,
@@ -1044,51 +899,91 @@ const CalenderView = ({
         setIsLoading(false);
       });
   };
-  const getEventsBasedOnCalenderType = (unAvailableDummyEvents) => {
-    let events = [];
-    if (!showMyCalendar) {
-      if (filterApplied) {
-        events = filteredData;
+  useEffect(() => {
+    if (!isEmpty(practitionerAvailabilities)) {
+      if (currentUserId && showMyCalendar) {
+        setAvailabilityData({
+          [currentUserId]: practitionerAvailabilities.find((e) => Number(e.employeeId) === Number(currentUserId))
+        });
       } else {
-        events = myEvents;
-      }
-    } else if (filterApplied) {
-      events = onlyMyFilterdEvents;
-    } else {
-      events = onlyMyAppointments;
-    }
-    let newEvents = [];
-    if (events?.length && unAvailableDummyEvents?.length) {
-      unAvailableDummyEvents.forEach((e) => {
-        function isOverlap(obj1, obj2) {
-          const start1 = obj1.start.getTime();
-          const end1 = obj1.end.getTime();
-          const start2 = obj2.start.getTime();
-          const end2 = obj2.end.getTime();
-
-          // Check if there is an overlap
-          return start1 < end2 && end1 > start2;
+        const resources = filterApplied ? filteredResources : resourceMap;
+        if (!isEmpty(resources)) {
+          const modifiedData = {};
+          practitionerAvailabilities.forEach((item) => {
+            modifiedData[item.employeeId] = item;
+          });
+          setAvailabilityData(modifiedData);
+        } else {
+          setAvailabilityData({});
         }
+      }
+    }
+  }, [currentUserId, showMyCalendar, filterApplied, filteredResources, resourceMap]);
 
-        const isOverlapResult = events.find((item) => isOverlap(item, e));
-        if (isOverlapResult) {
-          const unOverlappedTimeSlots = findUnoverlappedSlot(isOverlapResult, e);
-          if (unOverlappedTimeSlots?.length) {
-            unOverlappedTimeSlots.forEach((element) => {
-              newEvents.push({
-                resourceId: e.employeeId?.toString(),
-                employeeId: e.employeeId?.toString(),
-                dummyEvent: true,
-                start: element.start,
-                end: element.end
+  useEffect(() => {
+    let unavailableTimeSlots = [];
+    if (!isEmpty(availabilityData)) {
+      const employeeData = showMyCalendar ? availabilityData[currentUserId] : availabilityData;
+      if (showMyCalendar && calendarView === CALENDER_VIEWS.WEEK && weekStartDate) {
+        const sevenDays = get7DaysFromDate(weekStartDate);
+        sevenDays.forEach((element) => {
+          unavailableTimeSlots.push(...getUnavailableSlots(employeeData, element));
+        });
+      } else if (calendarView === CALENDER_VIEWS.DAY && defaultDate) {
+        if (!showMyCalendar) {
+          Object.keys(employeeData).forEach((element) => {
+            unavailableTimeSlots.push(...getUnavailableSlots(employeeData[element], defaultDate));
+          });
+        } else {
+          unavailableTimeSlots = getUnavailableSlots(employeeData, defaultDate, showMyCalendar);
+        }
+      }
+    }
+    if (unavailableTimeSlots?.length) {
+      let dummyEvents = [];
+      unavailableTimeSlots.forEach((item) => {
+        dummyEvents.push({
+          resourceId: item.employeeId?.toString(),
+          employeeId: item.employeeId?.toString(),
+          dummyEvent: true,
+          start: moment(`${item.date} ${item.startTime}`, "YYYY-MM-DD HH:mm").toDate(),
+          end: moment(`${item.date} ${item.endTime}`, "YYYY-MM-DD HH:mm").toDate()
+        });
+      });
+      setUnAvailableDummyEvents(dummyEvents);
+    } else {
+      setUnAvailableDummyEvents([]);
+    }
+  }, [defaultDate, showMyCalendar, weekStartDate, calendarView, availabilityData]);
+
+  const getDummyEventsForUnavailableSlots = (events) => {
+    let newEvents = [];
+    if (unAvailableDummyEvents?.length) {
+      unAvailableDummyEvents.forEach((e) => {
+        if (events?.length) {
+          const isOverlapResult = events.find((item) => isDummySlotOverlapWithEventSlot(item, e));
+          if (isOverlapResult) {
+            const unOverlappedTimeSlots = findUnoverlappedSlot(isOverlapResult, e);
+            if (unOverlappedTimeSlots?.length) {
+              unOverlappedTimeSlots.forEach((element) => {
+                newEvents.push({
+                  resourceId: e.employeeId?.toString(),
+                  employeeId: e.employeeId?.toString(),
+                  dummyEvent: true,
+                  start: element.start,
+                  end: element.end
+                });
               });
-            });
+            }
+          } else if (!isOverlapResult) {
+            newEvents.push(e);
           }
-        } else if (!isOverlapResult) {
+        } else {
           newEvents.push(e);
         }
       });
     }
+    console.log(events, "events", newEvents, "newEvents");
     return newEvents;
   };
   return !isLoading ? (
@@ -1365,6 +1260,10 @@ const CalenderView = ({
                 </Button>
               )}
             </Box>
+            {console.log(
+              [...myEvents, ...getDummyEventsForUnavailableSlots(myEvents)],
+              "[...myEvents, ...getDummyEventsForUnavailableSlots(myEvents)]"
+            )}
             <DragAndDropCalendar
               defaultDate={defaultDate}
               defaultView={Views.DAY}
@@ -1373,8 +1272,8 @@ const CalenderView = ({
               views={views}
               events={
                 filterApplied
-                  ? [...filteredData, ...getEventsBasedOnCalenderType(unAvailableDummyEvents)]
-                  : [...myEvents, ...getEventsBasedOnCalenderType(unAvailableDummyEvents)]
+                  ? [...filteredData, ...getDummyEventsForUnavailableSlots(filteredData)]
+                  : [...myEvents, ...getDummyEventsForUnavailableSlots(myEvents)]
               }
               localizer={localizer}
               resourceIdAccessor={"employeeId"}
@@ -1387,7 +1286,7 @@ const CalenderView = ({
               scrollToTime={new Date()}
               selectable
               resizable
-              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+              onSelectSlot={(event, e) => handleSelectSlot(event)}
               onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
               components={{
                 event: CustomEvent // Override the default Event component
@@ -1411,8 +1310,8 @@ const CalenderView = ({
               views={views}
               events={
                 filterApplied
-                  ? [...onlyMyFilterdEvents, ...getEventsBasedOnCalenderType(unAvailableDummyEvents)]
-                  : [...onlyMyAppointments, ...getEventsBasedOnCalenderType(unAvailableDummyEvents)]
+                  ? [...onlyMyFilterdEvents, ...getDummyEventsForUnavailableSlots(onlyMyFilterdEvents)]
+                  : [...onlyMyAppointments, ...getDummyEventsForUnavailableSlots(onlyMyAppointments)]
               }
               localizer={localizer}
               startAccessor="start"
@@ -1422,7 +1321,7 @@ const CalenderView = ({
               scrollToTime={new Date()}
               selectable
               resizable
-              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+              onSelectSlot={(event, e) => handleSelectSlot(event)}
               onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
               components={{
                 event: CustomEvent, // Override the default Event component

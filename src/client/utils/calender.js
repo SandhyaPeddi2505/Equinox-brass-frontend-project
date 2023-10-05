@@ -240,3 +240,14 @@ export function get7DaysFromDate(startDate) {
 
   return dates;
 }
+export function isDummySlotOverlapWithEventSlot(obj1, obj2) {
+  //obj1 is event slot object
+  //obj2 is dummy slot object
+  const start1 = obj1.start.getTime();
+  const end1 = obj1.end.getTime();
+  const start2 = obj2.start.getTime();
+  const end2 = obj2.end.getTime();
+
+  // Check if there is an overlap
+  return obj1.employeeId === obj2.employeeId && start1 < end2 && end1 > start2;
+}
