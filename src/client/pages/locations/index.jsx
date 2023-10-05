@@ -70,9 +70,9 @@ const Locations = () => {
   const handleAlertDeleteOpen = () => {
     setDeleteOpen(!isDeleteOpen);
   };
-  const handleDialogEditOpen = () => {
+  const handleDialogEditOpen = (isUpdated) => {
     setEditOpen(!isEditOpen);
-    getLocationList();
+    if (isUpdated) getLocationList();
   };
   const handleDialogDetailOpen = () => {
     setDetailOpen(!isDetailOpen);
@@ -81,7 +81,7 @@ const Locations = () => {
     setLocationRowRecord(rowData);
     switch (option) {
       case ACTION_OPTIONS.EDIT:
-        handleDialogEditOpen();
+        handleDialogEditOpen(false);
         break;
       case ACTION_OPTIONS.DELETE:
         handleAlertDeleteOpen();
