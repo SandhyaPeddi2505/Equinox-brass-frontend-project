@@ -439,6 +439,14 @@ export const TECHNICIANS = {
   },
   getServicesByLocation: (locatinId) => {
     return `${API_BASE_ENDPOINT}event-service/v1/type/servicesByLocation/${locatinId}`;
+  },
+  fetchPractitionerSlots: (payload) => {
+    let url = `${API_BASE_ENDPOINT}staff-manager-service/v1/practitioners/availability/location/${payload.locationId}?startDate=${payload.startDate}`;
+
+    if (payload.endDate) {
+      url += `&endDate=${payload.endDate}`;
+    }
+    return url;
   }
 };
 
@@ -537,3 +545,13 @@ export const APPOINTMENTS = {
 };
 
 export const User = {};
+export const PRACTITIONER = {
+  fetch_practitioner_slots: (payload) => {
+    let url = `${API_BASE_ENDPOINT}staff-manager-service/v1/practitioners/availability/location/${payload.locationId}?startDate=${payload.startDate}`;
+
+    if (payload.endDate) {
+      url += `&endDate=${payload.endDate}`;
+    }
+    return url;
+  }
+};

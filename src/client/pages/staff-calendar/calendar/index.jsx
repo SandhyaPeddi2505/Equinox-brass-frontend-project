@@ -55,6 +55,7 @@ import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 
 import { practitionerAvailabilities } from "../../../utils/mockcalender";
+import { fetchPractitionersAvailability } from "../../../redux/slices/practitioner.slice";
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -104,12 +105,14 @@ const CalenderView = ({
 
   const [unAvailableDummyEvents, setUnAvailableDummyEvents] = useState([]);
   const [availabilityData, setAvailabilityData] = useState({});
+  const [practitionerAvailabilities2, setPractitionerAvailabilities] = useState(null);
 
   const navigate = useNavigate();
   let selectedLocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
+
   useEffect(() => {
     if (staffCalenderState !== undefined) {
       setShowMyCalendar(staffCalenderState);
@@ -159,6 +162,30 @@ const CalenderView = ({
   };
   const isFromSelectedLocation = (resource, selectedLocation) => {
     return showMyCalendar || Number(selectedLocation?.locationId) === Number(resource.locationId);
+  };
+  const fetchAvailableSlots = (date) => {
+    setIsLoading(true);
+    dispatch(
+      fetchPractitionersAvailability({
+        locationId: selectedLocation?.locationId,
+        startDate: moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+      })
+    )
+      .unwrap()
+      .then((resp) => {
+        console.log(resp, "resp");
+        setPractitionerAvailabilities(resp);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
   };
   const fetchDayEvents = (date) => {
     setIsLoading(true);
@@ -278,6 +305,7 @@ const CalenderView = ({
         );
         setIsLoading(false);
       });
+    fetchAvailableSlots(date);
   };
 
   const fetchWeekEvents = (weekStart) => {
@@ -375,6 +403,7 @@ const CalenderView = ({
         );
         setIsLoading(false);
       });
+    fetchAvailableSlots(data.startDate);
   };
 
   // this event we will be used for drag and drop

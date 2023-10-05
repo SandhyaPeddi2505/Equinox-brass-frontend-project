@@ -45,6 +45,7 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import { useLocation, useNavigate } from "react-router-dom";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { practitionerAvailabilities } from "../../utils/mockcalender";
+import { fetchPractitionersAvailability } from "../../redux/slices/practitioner.slice";
 
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
@@ -551,6 +552,7 @@ const CalenderView = ({
     setFilters(req);
     fetchFilteredEvents(req);
   };
+
   useEffect(() => {
     if (practitionerAvailabilities && (filteredResources?.length || resourceMap?.length)) {
       const resources = filterApplied ? filteredResources : resourceMap;
@@ -701,6 +703,35 @@ const CalenderView = ({
         setIsLoading(false);
       });
   };
+  const fetchAvailableSlots = (date) => {
+    setIsLoading(true);
+    dispatch(
+      fetchPractitionersAvailability({
+        locationId: selectedSPALocation?.locationId,
+        startDate: moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+      })
+    )
+      .unwrap()
+      .then((resp) => {
+        console.log(resp, "resp");
+        setPractitionerAvailabilities(resp);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
+  };
+  useEffect(() => {
+    if (defaultDate) {
+      fetchAvailableSlots(defaultDate);
+    }
+  }, [defaultDate]);
 
   const [selectedSortId, setSelectedSortId] = useState(null);
 
