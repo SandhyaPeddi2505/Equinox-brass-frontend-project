@@ -24,7 +24,7 @@ const Locations = () => {
   const { language } = globalReducer;
 
   const dispatch = useDispatch();
-  const listData = useSelector((store) => store[REDUX_KEYS.LOCATIONS]).data;
+  const [listData, setListData] = useState(useSelector((store) => store[REDUX_KEYS.LOCATIONS]).data);
 
   useEffect(() => {
     getLocationList();
@@ -35,6 +35,7 @@ const Locations = () => {
     dispatch(locationsList())
       .unwrap()
       .then((response) => {
+        setListData(response);
         setIsLoading(false);
       })
       .catch(() => {
@@ -70,9 +71,12 @@ const Locations = () => {
   const handleAlertDeleteOpen = () => {
     setDeleteOpen(!isDeleteOpen);
   };
-  const handleDialogEditOpen = () => {
+  const handleDialogEditOpen = (isUpdated) => {
     setEditOpen(!isEditOpen);
-    getLocationList();
+    if (isUpdated) {
+      getLocationList();
+      searchValue("");
+    }
   };
   const handleDialogDetailOpen = () => {
     setDetailOpen(!isDetailOpen);
@@ -81,7 +85,7 @@ const Locations = () => {
     setLocationRowRecord(rowData);
     switch (option) {
       case ACTION_OPTIONS.EDIT:
-        handleDialogEditOpen();
+        handleDialogEditOpen(false);
         break;
       case ACTION_OPTIONS.DELETE:
         handleAlertDeleteOpen();
@@ -95,9 +99,9 @@ const Locations = () => {
   };
   // SEARCH LOCATION
   const searchValue = (event) => {
-    const searchVal = event.target.value;
-    setsearchedValue(event.target.value);
-    if (searchVal === "") {
+    const searchVal = event?.target?.value;
+    setsearchedValue(event?.target?.value);
+    if (searchVal === "" || searchVal === undefined) {
       setFilteredList(listData);
       return;
     }
