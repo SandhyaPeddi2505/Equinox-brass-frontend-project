@@ -886,6 +886,7 @@ const CalenderView = ({
         setIsLoading(false);
       });
   };
+  const calendarEvents = filterApplied ? filteredResources : resourceMap;
   return !isLoading ? (
     <>
       <FilterDialogTabs
@@ -1160,34 +1161,62 @@ const CalenderView = ({
                 </Button>
               )}
             </Box>
-            <DragAndDropCalendar
-              defaultDate={defaultDate}
-              defaultView={Views.DAY}
-              // onEventDrop={moveEvent} // this event we will be used for drag and drop
-              onEventResize={resizeEvent}
-              views={views}
-              events={filterApplied ? filteredData : myEvents}
-              localizer={localizer}
-              resourceIdAccessor={"employeeId"}
-              resources={filterApplied ? filteredResources : resourceMap}
-              resourceTitleAccessor={resourceTitleAccessor}
-              startAccessor="start"
-              endAccessor="end"
-              toolbar={false}
-              formats={formats}
-              scrollToTime={new Date()}
-              selectable
-              resizable
-              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
-              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-              components={{
-                event: CustomEvent // Override the default Event component
-              }}
-              step={30}
-              eventPropGetter={eventStyleGetter}
-              min={new Date(0, 0, 0, 7, 0, 0)}
-              max={new Date(0, 0, 0, 22, 5, 0)}
-            />
+            {calendarEvents.length > 0 ? (
+              <DragAndDropCalendar
+                defaultDate={defaultDate}
+                defaultView={Views.DAY}
+                // onEventDrop={moveEvent} // this event we will be used for drag and drop
+                onEventResize={resizeEvent}
+                views={views}
+                events={calendarEvents}
+                localizer={localizer}
+                resourceIdAccessor={"employeeId"}
+                resources={filterApplied ? filteredResources : resourceMap}
+                resourceTitleAccessor={resourceTitleAccessor}
+                startAccessor="start"
+                endAccessor="end"
+                toolbar={false}
+                formats={formats}
+                scrollToTime={new Date()}
+                selectable
+                resizable
+                onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+                onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+                components={{
+                  event: CustomEvent // Override the default Event component
+                }}
+                step={30}
+                eventPropGetter={eventStyleGetter}
+                min={new Date(0, 0, 0, 7, 0, 0)}
+                max={new Date(0, 0, 0, 22, 5, 0)}
+              />
+            ) : (
+              <DragAndDropCalendar
+                defaultDate={defaultDate}
+                defaultView={Views.DAY}
+                // onEventDrop={moveEvent} // this event we will be used for drag and drop
+                onEventResize={resizeEvent}
+                views={views}
+                events={calendarEvents}
+                localizer={localizer}
+                startAccessor="start"
+                endAccessor="end"
+                toolbar={false}
+                formats={formats}
+                scrollToTime={new Date()}
+                selectable
+                resizable
+                onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+                onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+                components={{
+                  event: CustomEvent // Override the default Event component
+                }}
+                step={30}
+                eventPropGetter={eventStyleGetter}
+                min={new Date(0, 0, 0, 7, 0, 0)}
+                max={new Date(0, 0, 0, 22, 5, 0)}
+              />
+            )}
           </div>
         )}
         {showMyCalendar && (
