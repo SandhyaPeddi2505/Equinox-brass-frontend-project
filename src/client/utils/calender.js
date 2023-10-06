@@ -241,3 +241,32 @@ export function isDummySlotOverlapWithEventSlot(eventObj, dummyEventObj) {
   // Check if there is an overlap
   return Number(eventObj.employeeId) === Number(dummyEventObj.employeeId) && start1 < end2 && end1 > start2;
 }
+export const getAllEvents = (events, unAvailableDummyEvents) => {
+  let newEvents = events?.length ? [...events] : [];
+  if (unAvailableDummyEvents?.length) {
+    unAvailableDummyEvents.forEach((e) => {
+      if (events?.length) {
+        const isOverlapResult = events.find((item) => isDummySlotOverlapWithEventSlot(item, e));
+        if (isOverlapResult) {
+          const unOverlappedTimeSlots = findUnoverlappedSlot(isOverlapResult, e);
+          if (unOverlappedTimeSlots?.length) {
+            unOverlappedTimeSlots.forEach((element) => {
+              newEvents.push({
+                resourceId: e.employeeId?.toString(),
+                employeeId: e.employeeId?.toString(),
+                dummyEvent: true,
+                start: element.start,
+                end: element.end
+              });
+            });
+          }
+        } else if (!isOverlapResult) {
+          newEvents.push(e);
+        }
+      } else {
+        newEvents.push(e);
+      }
+    });
+  }
+  return newEvents;
+};

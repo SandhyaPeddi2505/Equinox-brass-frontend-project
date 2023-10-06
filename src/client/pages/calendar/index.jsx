@@ -45,7 +45,7 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import { useLocation, useNavigate } from "react-router-dom";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { fetchPractitionersAvailability } from "../../redux/slices/practitioner.slice";
-import { findUnoverlappedSlot } from "../../utils/calender";
+import { findUnoverlappedSlot, getAllEvents } from "../../utils/calender";
 
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
@@ -233,19 +233,27 @@ const CalenderView = ({
   const [practitionerAvailabilities, setPractitionerAvailabilities] = useState(null);
 
   const handleSelectSlot = (event) => {
-    const employeeData = availabilityData[event?.resourceId];
-    const slotData = employeeData?.availability?.find((e) => moment(e.date).isSame(moment(event.start), "day"));
-    const startTime = moment(event.start).format(DATE_CONFIG.HOUR_MINUTE);
-    const endTime = moment(event.end).format(DATE_CONFIG.HOUR_MINUTE);
-    if (isTimeInSlots(startTime, slotData?.slots) && isTimeInSlots(endTime, slotData?.slots)) {
-      setSlotAnchorEl(event.currentTarget);
-      setSelectedEmptySlot(event);
-      setShowAddEvent(true);
-      const position = {
-        x: event?.box?.x,
-        y: event?.box?.y
-      };
-      setPopOverPosition(position);
+    if (event) {
+      const employeeData = availabilityData[Number(event.resourceId)];
+      if (employeeData?.availability?.length) {
+        const slotData = employeeData.availability.find((e) =>
+          moment(e?.date).isSame(moment(event?.start), "day")
+        )?.slots;
+        if (slotData?.length) {
+          const startTime = moment(event.start).format(DATE_CONFIG.HOUR_MINUTE);
+          const endTime = moment(event.end).format(DATE_CONFIG.HOUR_MINUTE);
+          if (isTimeInSlots(startTime, slotData) && isTimeInSlots(endTime, slotData)) {
+            setSlotAnchorEl(event.currentTarget);
+            setShowAddEvent(true);
+            const position = {
+              x: event?.box?.x,
+              y: event?.box?.y
+            };
+            setPopOverPosition(position);
+            setSelectedEmptySlot(event);
+          }
+        }
+      }
     }
   };
   const handleCloseShowAddEvent = () => {
@@ -760,35 +768,7 @@ const CalenderView = ({
     }
     return dataSorted;
   };
-  const getDummyEventsForUnavailableSlots = (events) => {
-    let newEvents = [];
-    if (unAvailableDummyEvents?.length) {
-      unAvailableDummyEvents.forEach((e) => {
-        if (events?.length) {
-          const isOverlapResult = events.find((item) => isDummySlotOverlapWithEventSlot(item, e));
-          if (isOverlapResult) {
-            const unOverlappedTimeSlots = findUnoverlappedSlot(isOverlapResult, e);
-            if (unOverlappedTimeSlots?.length) {
-              unOverlappedTimeSlots.forEach((element) => {
-                newEvents.push({
-                  resourceId: e.employeeId?.toString(),
-                  employeeId: e.employeeId?.toString(),
-                  dummyEvent: true,
-                  start: element.start,
-                  end: element.end
-                });
-              });
-            }
-          } else if (!isOverlapResult) {
-            newEvents.push(e);
-          }
-        } else {
-          newEvents.push(e);
-        }
-      });
-    }
-    return newEvents;
-  };
+
   return !isLoading ? (
     <>
       <FilterDialogTabs
@@ -963,8 +943,8 @@ const CalenderView = ({
             views={views}
             events={
               filterApplied
-                ? [...filteredData, ...getDummyEventsForUnavailableSlots(filteredData)]
-                : [...pactitionerEvents, ...getDummyEventsForUnavailableSlots(pactitionerEvents)]
+                ? getAllEvents(filteredData, unAvailableDummyEvents)
+                : getAllEvents(pactitionerEvents, unAvailableDummyEvents)
             }
             localizer={localizer}
             resourceIdAccessor={"employeeId"}
