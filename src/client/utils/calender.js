@@ -188,33 +188,33 @@ export function isTimeInSlots(givenTime, slots) {
     })
   );
 }
-export function findUnoverlappedSlot(newObj1, newObj2) {
-  const start1 = moment(newObj1.start);
-  const end1 = moment(newObj1.end);
-  const start2 = moment(newObj2.start);
-  const end2 = moment(newObj2.end);
+export function findUnoverlappedSlot(eventObj, dummyEventObj) {
+  const start1 = moment(eventObj.start);
+  const end1 = moment(eventObj.end);
+  const start2 = moment(dummyEventObj.start);
+  const end2 = moment(dummyEventObj.end);
 
   // Check for overlap
   if (start1.isBefore(end2) && start2.isBefore(end1)) {
-    // There is an overlap, calculate unoverlapped slots in newObj2
+    // There is an overlap, calculate unoverlapped slots in dummyEventObj
     const overlappedStart = start1.isBefore(start2) ? start2 : start1;
     const overlappedEnd = end1.isBefore(end2) ? end1 : end2;
 
     const unoverlappedSlots = [];
 
-    // Add the unoverlapped slot before the overlap in newObj2
+    // Add the unoverlapped slot before the overlap in dummyEventObj
     if (start2.isBefore(overlappedStart)) {
       unoverlappedSlots.push({
-        start: newObj2.start,
+        start: dummyEventObj.start,
         end: overlappedStart?.toDate()
       });
     }
 
-    // Add the unoverlapped slot after the overlap in newObj2
+    // Add the unoverlapped slot after the overlap in dummyEventObj
     if (end2.isAfter(overlappedEnd)) {
       unoverlappedSlots.push({
         start: overlappedEnd?.toDate(),
-        end: newObj2.end
+        end: dummyEventObj.end
       });
     }
 
@@ -226,20 +226,18 @@ export function get7DaysFromDate(startDate) {
   const currentDate = moment(startDate);
 
   for (let i = 0; i < 7; i++) {
-    dates.push(currentDate.format("YYYY-MM-DD"));
+    dates.push(currentDate.format(DATE_CONFIG.YEAR_DATE_FORMAT));
     currentDate.add(1, "days");
   }
 
   return dates;
 }
-export function isDummySlotOverlapWithEventSlot(obj1, obj2) {
-  //obj1 is event slot object
-  //obj2 is dummy slot object
-  const start1 = obj1.start.getTime();
-  const end1 = obj1.end.getTime();
-  const start2 = obj2.start.getTime();
-  const end2 = obj2.end.getTime();
+export function isDummySlotOverlapWithEventSlot(eventObj, dummyEventObj) {
+  const start1 = eventObj.start.getTime();
+  const end1 = eventObj.end.getTime();
+  const start2 = dummyEventObj.start.getTime();
+  const end2 = dummyEventObj.end.getTime();
 
   // Check if there is an overlap
-  return Number(obj1.employeeId) === Number(obj2.employeeId) && start1 < end2 && end1 > start2;
+  return Number(eventObj.employeeId) === Number(dummyEventObj.employeeId) && start1 < end2 && end1 > start2;
 }
