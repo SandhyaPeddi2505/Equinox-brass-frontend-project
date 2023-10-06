@@ -23,7 +23,7 @@ require("moment-timezone");
 
 function Row(props) {
   const { row, locations } = props;
-  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode)
+  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const timezone = _first(locations?.filter((location) => location.id === row.locationId))?.timezone;
@@ -45,13 +45,7 @@ function Row(props) {
           {row.serviceName}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.dateAndTime ? (
-            <>
-              {`${apptDate} | ${apptTime}`}
-            </>
-          ) : (
-            "--"
-          )}
+          {row.dateAndTime ? <>{`${apptDate} | ${apptTime}`}</> : "--"}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.location}
@@ -60,12 +54,14 @@ function Row(props) {
           {countryCurrancy} {grandTotal}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {((row.status === APPOINTMENT_STATUS.SCHEDULED || row.status === APPOINTMENT_STATUS.CHECKEDIN || row.status === APPOINTMENT_STATUS.COMPLETED) && isApptCompleted) ? (
+          {((row.status === APPOINTMENT_STATUS.SCHEDULED || row.status === APPOINTMENT_STATUS.CHECKEDIN) &&
+            isApptCompleted) ||
+          row.status === APPOINTMENT_STATUS.COMPLETED ? (
             <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
-          ) : (row.status === APPOINTMENT_STATUS.SCHEDULED) ? (
+          ) : row.status === APPOINTMENT_STATUS.SCHEDULED ? (
             <Chip label={locales[language].SCHEDULED} sx={ClientStyles().nonMemberChip}></Chip>
           ) : (
-          <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
+            <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
           )}
         </TableCell>
       </TableRow>
@@ -112,7 +108,10 @@ export default function AppointmentHistoryTable(props) {
           </TableHead>
           <TableBody>
             {appointmentHistoryData?.length
-              ? appointmentHistoryData.map((row, index) => row.cancelledReason !== "Rescheduled" && <Row key={index} row={row} locations={locations} />)
+              ? appointmentHistoryData.map(
+                  (row, index) =>
+                    row.cancelledReason !== "Rescheduled" && <Row key={index} row={row} locations={locations} />
+                )
               : ""}
           </TableBody>
         </Table>

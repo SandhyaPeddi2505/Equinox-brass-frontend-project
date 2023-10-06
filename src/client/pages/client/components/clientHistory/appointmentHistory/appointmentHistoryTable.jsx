@@ -33,7 +33,6 @@ function Row(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const timezone = _first(locations?.filter((location) => location.id === row.locationId))?.timezone;
-
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
 
   let addOnAmount = 0;
@@ -63,10 +62,9 @@ function Row(props) {
           {countryCurrancy} {totalAmount.toFixed(2)}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {(row.status === APPOINTMENT_STATUS.SCHEDULED ||
-            row.status === APPOINTMENT_STATUS.CHECKEDIN ||
-            row.status === APPOINTMENT_STATUS.COMPLETED) &&
-          isApptCompleted ? (
+          {((row.status === APPOINTMENT_STATUS.SCHEDULED || row.status === APPOINTMENT_STATUS.CHECKEDIN) &&
+            isApptCompleted) ||
+          row.status === APPOINTMENT_STATUS.COMPLETED ? (
             <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
           ) : row.status === APPOINTMENT_STATUS.SCHEDULED ? (
             <Chip label={locales[language].SCHEDULED} sx={ClientStyles().nonMemberChip}></Chip>
