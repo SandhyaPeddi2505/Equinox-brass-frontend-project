@@ -768,7 +768,7 @@ const CalenderView = ({
     }
     return dataSorted;
   };
-
+  const calendarEvents = filterApplied ? filteredData : pactitionerEvents;
   return !isLoading ? (
     <>
       <FilterDialogTabs
@@ -935,38 +935,70 @@ const CalenderView = ({
           </Button>
         )}
         <div className="universalCalendar">
-          <DragAndDropCalendar
-            defaultDate={defaultDate}
-            defaultView={Views.DAY}
-            // onEventDrop={moveEvent} // this event we will be used for drag and drop
-            onEventResize={resizeEvent}
-            views={views}
-            events={
-              filterApplied
-                ? getAllEvents(filteredData, unAvailableDummyEvents)
-                : getAllEvents(pactitionerEvents, unAvailableDummyEvents)
-            }
-            localizer={localizer}
-            resourceIdAccessor={"employeeId"}
-            resources={getSortedData()}
-            resourceTitleAccessor={resourceTitleAccessor}
-            startAccessor="start"
-            endAccessor="end"
-            toolbar={false}
-            formats={formats}
-            scrollToTime={new Date()}
-            min={new Date(0, 0, 0, 7, 0, 0)}
-            max={new Date(0, 0, 0, 23, 0, 0)}
-            selectable
-            resizable
-            onSelectSlot={(event, e) => handleSelectSlot(event)}
-            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-            components={{
-              event: CustomEvent // Override the default Event component
-            }}
-            step={30}
-            eventPropGetter={eventStyleGetter}
-          />
+          {calendarEvents.length > 0 ? (
+            <DragAndDropCalendar
+              defaultDate={defaultDate}
+              defaultView={Views.DAY}
+              // onEventDrop={moveEvent} // this event we will be used for drag and drop
+              onEventResize={resizeEvent}
+              views={views}
+              events={
+                filterApplied
+                  ? getAllEvents(filteredData, unAvailableDummyEvents)
+                  : getAllEvents(pactitionerEvents, unAvailableDummyEvents)
+              }
+              localizer={localizer}
+              resourceIdAccessor={"employeeId"}
+              resources={getSortedData()}
+              resourceTitleAccessor={resourceTitleAccessor}
+              startAccessor="start"
+              endAccessor="end"
+              toolbar={false}
+              formats={formats}
+              scrollToTime={new Date()}
+              min={new Date(0, 0, 0, 7, 0, 0)}
+              max={new Date(0, 0, 0, 23, 0, 0)}
+              selectable
+              resizable
+              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+              components={{
+                event: CustomEvent // Override the default Event component
+              }}
+              step={30}
+              eventPropGetter={eventStyleGetter}
+            />
+          ) : (
+            <DragAndDropCalendar
+              defaultDate={defaultDate}
+              defaultView={Views.DAY}
+              // onEventDrop={moveEvent} // this event we will be used for drag and drop
+              onEventResize={resizeEvent}
+              views={views}
+              events={
+                filterApplied
+                  ? getAllEvents(filteredData, unAvailableDummyEvents)
+                  : getAllEvents(pactitionerEvents, unAvailableDummyEvents)
+              }
+              localizer={localizer}
+              startAccessor="start"
+              endAccessor="end"
+              toolbar={false}
+              formats={formats}
+              scrollToTime={new Date()}
+              min={new Date(0, 0, 0, 7, 0, 0)}
+              max={new Date(0, 0, 0, 23, 0, 0)}
+              selectable
+              resizable
+              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+              components={{
+                event: CustomEvent // Override the default Event component
+              }}
+              step={30}
+              eventPropGetter={eventStyleGetter}
+            />
+          )}
         </div>
         <Popover
           PaperProps={{
