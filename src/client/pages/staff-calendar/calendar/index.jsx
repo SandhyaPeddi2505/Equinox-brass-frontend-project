@@ -754,26 +754,28 @@ const CalenderView = ({
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const idSlotPopover = "simple-popover-slot";
 
-  const handleSelectSlot = (event, e) => {
-    const employeeData = !event?.resourceId
-      ? availabilityData[Number(currentUserId)]
-      : availabilityData[Number(event?.resourceId)];
-    if (event && employeeData?.availability?.length) {
-      const slotData = employeeData.availability.find((item) =>
-        moment(item?.date).isSame(moment(event?.start), "day")
-      )?.slots;
-      if (slotData?.length) {
-        const [startTime, endTime] = [event.start, event.end].map((time) =>
-          moment(time).format(DATE_CONFIG.HOUR_MINUTE)
-        );
-        if (isTimeInSlots(startTime, slotData) && isTimeInSlots(endTime, slotData)) {
-          setShowAddEvent(true);
-          const position = {
-            x: event?.box?.x,
-            y: event?.box?.y
-          };
-          setPopOverPosition(position);
-          setSelectedEmptySlot(event);
+  const handleSelectSlot = (event) => {
+    if (event) {
+      const employeeData = !event.resourceId
+        ? availabilityData[Number(currentUserId)]
+        : availabilityData[Number(event.resourceId)];
+      if (event && employeeData?.availability?.length) {
+        const slotData = employeeData.availability.find((item) =>
+          moment(item?.date).isSame(moment(event?.start), "day")
+        )?.slots;
+        if (slotData?.length) {
+          const [startTime, endTime] = [event.start, event.end].map((time) =>
+            moment(time).format(DATE_CONFIG.HOUR_MINUTE)
+          );
+          if (isTimeInSlots(startTime, slotData) && isTimeInSlots(endTime, slotData)) {
+            setShowAddEvent(true);
+            const position = {
+              x: event?.box?.x,
+              y: event?.box?.y
+            };
+            setPopOverPosition(position);
+            setSelectedEmptySlot(event);
+          }
         }
       }
     }
@@ -999,7 +1001,9 @@ const CalenderView = ({
     }
   }, [defaultDate, showMyCalendar, weekStartDate, calendarView, availabilityData]);
 
-  const calendarEvents = filterApplied ? filteredData : myEvents;
+  const calendarEvents = filterApplied
+    ? getAllEvents(filteredData, unAvailableDummyEvents)
+    : getAllEvents(myEvents, unAvailableDummyEvents);
 
   return !isLoading ? (
     <>
@@ -1298,7 +1302,7 @@ const CalenderView = ({
                 scrollToTime={new Date()}
                 selectable
                 resizable
-                onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+                onSelectSlot={(event) => handleSelectSlot(event)}
                 onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
                 components={{
                   event: CustomEvent // Override the default Event component
@@ -1328,7 +1332,7 @@ const CalenderView = ({
                 scrollToTime={new Date()}
                 selectable
                 resizable
-                onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+                onSelectSlot={(event) => handleSelectSlot(event)}
                 onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
                 components={{
                   event: CustomEvent // Override the default Event component
@@ -1364,7 +1368,7 @@ const CalenderView = ({
               scrollToTime={new Date()}
               selectable
               resizable
-              onSelectSlot={(event) => handleSelectSlot(event, e)}
+              onSelectSlot={(event) => handleSelectSlot(event)}
               onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
               components={{
                 event: CustomEvent, // Override the default Event component

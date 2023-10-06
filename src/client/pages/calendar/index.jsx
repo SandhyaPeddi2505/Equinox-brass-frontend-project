@@ -229,7 +229,7 @@ const CalenderView = ({
   const [availabilityData, setAvailabilityData] = useState({});
   const [practitionerAvailabilities, setPractitionerAvailabilities] = useState(null);
 
-  const handleSelectSlot = (event, e) => {
+  const handleSelectSlot = (event) => {
     if (event) {
       const employeeData = availabilityData[Number(event.resourceId)];
       if (employeeData?.availability?.length) {
@@ -955,7 +955,7 @@ const CalenderView = ({
               max={new Date(0, 0, 0, 23, 0, 0)}
               selectable
               resizable
-              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+              onSelectSlot={(event) => handleSelectSlot(event)}
               onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
               components={{
                 event: CustomEvent // Override the default Event component
@@ -985,7 +985,7 @@ const CalenderView = ({
               max={new Date(0, 0, 0, 23, 0, 0)}
               selectable
               resizable
-              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+              onSelectSlot={(event) => handleSelectSlot(event)}
               onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
               components={{
                 event: CustomEvent // Override the default Event component
@@ -1030,7 +1030,7 @@ const CalenderView = ({
         <Popover
           open={showAddEvent}
           id={idSlotPopover}
-          anchorEl={slotAnchorEl}
+          // anchorEl={slotAnchorEl}
           onClose={handleCloseShowAddEvent}
           anchorOrigin={{
             vertical: popOverPosition?.y,
