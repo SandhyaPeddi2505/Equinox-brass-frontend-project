@@ -224,25 +224,22 @@ const CalenderView = ({
   const [anchorElMenu, setAnchorElMenu] = useState(null);
   const [openFilter, setOpenFilter] = useState(false);
 
-  const [slotAnchorEl, setSlotAnchorEl] = useState(null);
-  const openSlotPopover = Boolean(slotAnchorEl);
-  const idSlotPopover = openSlotPopover ? "simple-popover-slot" : undefined;
+  const idSlotPopover = "simple-popover-slot";
   const [unAvailableDummyEvents, setUnAvailableDummyEvents] = useState([]);
   const [availabilityData, setAvailabilityData] = useState({});
   const [practitionerAvailabilities, setPractitionerAvailabilities] = useState(null);
 
-  const handleSelectSlot = (event) => {
+  const handleSelectSlot = (event, e) => {
     if (event) {
       const employeeData = availabilityData[Number(event.resourceId)];
       if (employeeData?.availability?.length) {
-        const slotData = employeeData.availability.find((e) =>
-          moment(e?.date).isSame(moment(event?.start), "day")
+        const slotData = employeeData.availability.find((item) =>
+          moment(item?.date).isSame(moment(event?.start), "day")
         )?.slots;
         if (slotData?.length) {
           const startTime = moment(event.start).format(DATE_CONFIG.HOUR_MINUTE);
           const endTime = moment(event.end).format(DATE_CONFIG.HOUR_MINUTE);
           if (isTimeInSlots(startTime, slotData) && isTimeInSlots(endTime, slotData)) {
-            setSlotAnchorEl(event.currentTarget);
             setShowAddEvent(true);
             const position = {
               x: event?.box?.x,
@@ -257,7 +254,6 @@ const CalenderView = ({
   };
   const handleCloseShowAddEvent = () => {
     setShowAddEvent(false);
-    setSlotAnchorEl(null);
   };
 
   // this event we will be used for drag and drop

@@ -752,24 +752,21 @@ const CalenderView = ({
   const [showAddEvent, setShowAddEvent] = useState(false);
   const [popOverPosition, setPopOverPosition] = useState({});
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
-  const [slotAnchorEl, setSlotAnchorEl] = useState(null);
-  const openSlotPopover = Boolean(slotAnchorEl);
-  const idSlotPopover = openSlotPopover ? "simple-popover-slot" : undefined;
+  const idSlotPopover = "simple-popover-slot";
 
-  const handleSelectSlot = (event) => {
+  const handleSelectSlot = (event, e) => {
     const employeeData = !event?.resourceId
       ? availabilityData[Number(currentUserId)]
       : availabilityData[Number(event?.resourceId)];
     if (event && employeeData?.availability?.length) {
-      const slotData = employeeData.availability.find((e) =>
-        moment(e?.date).isSame(moment(event?.start), "day")
+      const slotData = employeeData.availability.find((item) =>
+        moment(item?.date).isSame(moment(event?.start), "day")
       )?.slots;
       if (slotData?.length) {
         const [startTime, endTime] = [event.start, event.end].map((time) =>
           moment(time).format(DATE_CONFIG.HOUR_MINUTE)
         );
         if (isTimeInSlots(startTime, slotData) && isTimeInSlots(endTime, slotData)) {
-          setSlotAnchorEl(event.currentTarget);
           setShowAddEvent(true);
           const position = {
             x: event?.box?.x,
@@ -784,7 +781,6 @@ const CalenderView = ({
 
   const handleCloseShowAddEvent = () => {
     setShowAddEvent(false);
-    setSlotAnchorEl(null);
   };
 
   // Scrolling Functionality
@@ -1368,7 +1364,7 @@ const CalenderView = ({
               scrollToTime={new Date()}
               selectable
               resizable
-              onSelectSlot={(event) => handleSelectSlot(event)}
+              onSelectSlot={(event) => handleSelectSlot(event, e)}
               onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
               components={{
                 event: CustomEvent, // Override the default Event component
@@ -1425,7 +1421,7 @@ const CalenderView = ({
         <Popover
           open={showAddEvent}
           id={idSlotPopover}
-          anchorEl={slotAnchorEl}
+          // anchorEl={slotAnchorEl}
           onClose={handleCloseShowAddEvent}
           anchorOrigin={{
             vertical: popOverPosition?.y,
