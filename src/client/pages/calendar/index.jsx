@@ -3,7 +3,7 @@ import "./react-big-calendar.scss";
 import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS } from "@config/app-config";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
 import { getTimeZoneAbbreviation } from "@utils/date";
 import {
@@ -13,8 +13,8 @@ import {
   calculateTypographyWidth,
   eventStyleGetter,
   getUnavailableSlots,
-  isDummySlotOverlapWithEventSlot,
-  isTimeInSlots
+  isTimeInSlots,
+  getAllEvents
 } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { isEmpty, orderBy } from "lodash";
@@ -44,8 +44,7 @@ import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import { useLocation, useNavigate } from "react-router-dom";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { fetchPractitionersAvailability } from "../../redux/slices/practitioner.slice";
-import { findUnoverlappedSlot, getAllEvents } from "../../utils/calender";
+import { fetchPractitionersAvailability } from "@redux/slices/practitioner.slice";
 
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));

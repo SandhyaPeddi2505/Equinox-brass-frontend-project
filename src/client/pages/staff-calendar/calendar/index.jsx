@@ -15,11 +15,10 @@ import {
   getTimeDurationFormatted,
   calculateTypographyWidth,
   eventStyleGetter,
-  findUnoverlappedSlot,
   get7DaysFromDate,
   getUnavailableSlots,
-  isDummySlotOverlapWithEventSlot,
-  isTimeInSlots
+  isTimeInSlots,
+  getAllEvents
 } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { getMomentDate, getTimeZoneAbbreviation } from "@utils/date";
@@ -53,9 +52,7 @@ import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-
-import { fetchPractitionersAvailability } from "../../../redux/slices/practitioner.slice";
-import { getAllEvents } from "../../../utils/calender";
+import { fetchPractitionersAvailability } from "@redux/slices/practitioner.slice";
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
