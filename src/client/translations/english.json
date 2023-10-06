@@ -252,7 +252,7 @@
   "CLIENT_ID": "Client Id",
   "CLIENTS_LIST": "Clients List",
   "ADD_NEW_CLIENT": "Add New Client",
-  "PENALTY_CANCEL_TEXT":"Cancellation with penalty",
+  "PENALTY_CANCEL_TEXT": "Cancellation with penalty",
   "MEMBER": "MEMBER",
   "NON_MEMBER": "NON MEMBER",
   "EXPIRED": "EXPIRED",
@@ -546,5 +546,6 @@
   "CARD_UPDATED_SUCCESSFULLY":"Card updated successfully",
   "USER_ERROR_MESSAGE": "Something went wrong",
   "INVENTORY_COUTN_MSG": "sessions available in client’s inventory",
-  "HASH_ERROR": "Invalid Character : Please remove the '#' symbol and try again."
+  "HASH_ERROR": "Invalid Character : Please remove the '#' symbol and try again.",
+  "PART_OF_PACKAGE_ADDON": "This mark signifies that addon is part of one of your packages!"
 }

@@ -36,8 +36,8 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
               res.data.filter((servicePackage) => _first(servicePackage?.services).eventCode === service?.eventCode)
             );
             setSelectedPackageData(selectedPackageData);
-            setLoading(false);
           }
+          setLoading(false);
         })
         .catch((err) => {
           setLoading(false);

@@ -136,12 +136,7 @@ export default function AppointmentPopover({
     }
     // Fetching Time Slot End
   };
-  const isSkip = useRef(true);
   useEffect(() => {
-    if (isSkip.current) {
-      isSkip.current = false;
-      return;
-    }
     fetchTimeSlots(selectedDate);
   }, [selectedDate]);
 
@@ -206,7 +201,6 @@ export default function AppointmentPopover({
         applyToSeries: false,
         validationOnly: false,
         rescheduledBy: currentUserId,
-        appointmentNotes: "Rescheduled",
         event: {
           startDate: moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
           startTime: timeSlot ? convertTime12to24(_first(timeSlot?.split("-"))?.trim()) : ""

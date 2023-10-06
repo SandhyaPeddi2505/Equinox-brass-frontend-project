@@ -105,12 +105,7 @@ const Notes = (props) => {
   const maxCharacters = 300;
   const FilterDropDownData = FilterAllTypes;
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     dispatch(fetchSharingOptionsListing())
       .unwrap()
       .then((resp) => {
@@ -122,12 +117,7 @@ const Notes = (props) => {
     dispatch(fetchGetNoteType());
   }, []);
 
-  const isSkipRun = useRef(true);
   useEffect(() => {
-    if (isSkipRun.current) {
-      isSkipRun.current = false;
-      return;
-    }
     if (clientId) {
       dispatch(fetchAllnotes(clientId));
     }
@@ -565,7 +555,7 @@ const Notes = (props) => {
                             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                               <Typography
                                 sx={ClientStyles().notesListTitle}
-                                dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
+                                dangerouslySetInnerHTML={{ __html: data?.note?.replace(/<\/?[^>]+(>|$)/g, "") }}
                               />
                               {data.type == "1" ? (
                                 <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>

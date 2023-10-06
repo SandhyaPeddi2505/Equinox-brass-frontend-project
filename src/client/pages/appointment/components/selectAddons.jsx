@@ -47,12 +47,7 @@ function SelectAddons({
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     const serviceIdsList = selectedServicesList?.length ? selectedServicesList.map((item) => item.id) : [];
     if (serviceIdsList?.length) {
       const payload = {
@@ -166,11 +161,11 @@ function SelectAddons({
                             if (item.name.toLowerCase().includes(searchParam)) {
                               const addOnPackage = isAddOnAvailableInPackages(item.eventCode);
                               return (
-                                <Grid item lg={12} md={12} key={item.id} sx={{ display: "flex" }}>
+                                <Grid item lg={12} md={12} key={item.id} sx={{ display: "flex", paddingRight: "10px" }}>
                                   <FormControlLabel
                                     key={item.id}
                                     disabled={isFormEditMode}
-                                    sx={AppointmentStyles().anyPractitioner}
+                                    sx={{ ...AppointmentStyles().anyPractitioner, marginRight: "5px" }}
                                     control={
                                       <Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />
                                     }
@@ -194,13 +189,13 @@ function SelectAddons({
                                   />
                                   {Boolean(addOnPackage) && (
                                     <CustomTooltip
-                                      title={locales[language].PART_OF_PACKAGE}
+                                      title={locales[language].PART_OF_PACKAGE_ADDON}
                                       placement="right"
                                       size="lg"
                                       variant="outline"
                                       color=""
                                     >
-                                      <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                                      <img src={ServiceToolTipIcon} style={AppointmentStyles().addonToolTipIcon} />
                                     </CustomTooltip>
                                   )}
                                 </Grid>

@@ -200,13 +200,8 @@ const CalenderView = ({
         setIsLoading(false);
       });
   };
-  const isSkip = useRef(true);
-  useEffect(() => {
-    if (isSkip.current) {
-      isSkip.current = false;
-      return;
-    }
 
+  useEffect(() => {
     if (defaultDate || isReschuduled) {
       fetchEventsList();
     }
@@ -556,7 +551,8 @@ const CalenderView = ({
         customerId: request?.customerId?.externalId,
         gender: request.gender,
         practitionerIds: request.practitionerIds,
-        service: [...new Set(request.service)]
+        serviceIds: [...new Set(request.service)],
+        isMostPreferred: selectedSortId && selectedSortId == 2 ? true : false
       }
     };
     setIsLoading(true);
@@ -649,7 +645,7 @@ const CalenderView = ({
           // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setFilteredResources(reso);
         } else {
-          setFilteredResources(resp);
+          setFilteredResources([]);
         }
         setOpenFilter(false);
         setFilteredData(flatten(tempEvents));
@@ -687,6 +683,7 @@ const CalenderView = ({
     }
     return dataSorted;
   };
+  const calendarEvents = filterApplied ? filteredData : pactitionerEvents;
   return !isLoading ? (
     <>
       <FilterDialogTabs
@@ -699,6 +696,7 @@ const CalenderView = ({
         filters={filters}
         fetchEventsList={fetchEventsList}
         setFilters={setFilters}
+        defaultDate={defaultDate}
       />
       <ClientCancelAppointment
         open={showCancelEventPopup}
@@ -852,34 +850,62 @@ const CalenderView = ({
           </Button>
         )}
         <div className="universalCalendar">
-          <DragAndDropCalendar
-            defaultDate={defaultDate}
-            defaultView={Views.DAY}
-            // onEventDrop={moveEvent} // this event we will be used for drag and drop
-            onEventResize={resizeEvent}
-            views={views}
-            events={filterApplied ? filteredData : pactitionerEvents}
-            localizer={localizer}
-            resourceIdAccessor={"employeeId"}
-            resources={getSortedData()}
-            resourceTitleAccessor={resourceTitleAccessor}
-            startAccessor="start"
-            endAccessor="end"
-            toolbar={false}
-            formats={formats}
-            scrollToTime={new Date()}
-            min={new Date(0, 0, 0, 7, 0, 0)}
-            max={new Date(0, 0, 0, 22, 5, 0)}
-            selectable
-            resizable
-            onSelectSlot={(event, e) => handleSelectSlot(event, e)}
-            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-            components={{
-              event: CustomEvent // Override the default Event component
-            }}
-            step={30}
-            eventPropGetter={eventStyleGetter}
-          />
+          {calendarEvents.length > 0 ? (
+            <DragAndDropCalendar
+              defaultDate={defaultDate}
+              defaultView={Views.DAY}
+              // onEventDrop={moveEvent} // this event we will be used for drag and drop
+              onEventResize={resizeEvent}
+              views={views}
+              events={calendarEvents}
+              localizer={localizer}
+              resourceIdAccessor={"employeeId"}
+              resources={getSortedData()}
+              resourceTitleAccessor={resourceTitleAccessor}
+              startAccessor="start"
+              endAccessor="end"
+              toolbar={false}
+              formats={formats}
+              scrollToTime={new Date()}
+              min={new Date(0, 0, 0, 7, 0, 0)}
+              max={new Date(0, 0, 0, 22, 5, 0)}
+              selectable
+              resizable
+              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+              components={{
+                event: CustomEvent // Override the default Event component
+              }}
+              step={30}
+              eventPropGetter={eventStyleGetter}
+            />
+          ) : (
+            <DragAndDropCalendar
+              defaultDate={defaultDate}
+              defaultView={Views.DAY}
+              // onEventDrop={moveEvent} // this event we will be used for drag and drop
+              onEventResize={resizeEvent}
+              views={views}
+              events={calendarEvents}
+              localizer={localizer}
+              startAccessor="start"
+              endAccessor="end"
+              toolbar={false}
+              formats={formats}
+              scrollToTime={new Date()}
+              min={new Date(0, 0, 0, 7, 0, 0)}
+              max={new Date(0, 0, 0, 22, 5, 0)}
+              selectable
+              resizable
+              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+              components={{
+                event: CustomEvent // Override the default Event component
+              }}
+              step={30}
+              eventPropGetter={eventStyleGetter}
+            />
+          )}
         </div>
         <Popover
           PaperProps={{

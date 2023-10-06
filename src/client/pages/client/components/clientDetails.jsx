@@ -1,5 +1,5 @@
 import { Box, Button, Paper, Tab, Tabs, Typography } from "@mui/material";
-import { Permission, REDUX_KEYS, constants } from "@config/app-config";
+import { Permission, constants } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { fetchAllnotes, fetchGetNoteType, fetchSharingOptionsListing } from "@redux/slices/notesSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -25,7 +25,7 @@ import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
 
-const Client = (props) => {
+const Client = () => {
   const navigate = useNavigate();
   const { clientId } = useParams();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -35,7 +35,6 @@ const Client = (props) => {
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
 
   const dispatch = useDispatch();
-  const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const sharingOptions = useSelector((state) => state.notesReducer.SharingOptionsListing.data.data);
   const noteTypes = useSelector((state) => state.notesReducer.NoteTypeListing.data.data);
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
@@ -51,9 +50,6 @@ const Client = (props) => {
 
   const hasViewSOAPnotes = selectedSpaLocation?.roles.some((role) =>
     role.accessDetails?.some((access) => access.accessName === Permission?.ViewSOAPnotes)
-  );
-  const hasViewnotes = selectedSpaLocation?.roles.some((role) =>
-    role.accessDetails?.some((access) => access.accessName === Permission?.ViewNotes)
   );
   let notesListData = notesList?.filter((note) => note.type === 2);
   if (hasManageSOAPNotes || hasViewSOAPnotes) {
@@ -74,12 +70,7 @@ const Client = (props) => {
 
     emitter.setHeaderButtonAttr(btnAttr);
   }, []);
-  const isSkipRun = useRef(true);
   useEffect(() => {
-    if (isSkipRun.current) {
-      isSkipRun.current = false;
-      return;
-    }
     setIsLoading(true);
     dispatch(getClientDetails(clientId))
       .then(() => {

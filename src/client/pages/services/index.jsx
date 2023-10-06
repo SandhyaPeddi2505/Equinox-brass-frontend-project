@@ -75,12 +75,7 @@ const Services = (props) => {
     };
     emitter.setHeaderButtonAttr(btnAttr);
   }, []);
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     // Component Load fetch data
     setDataForGroupDetails();
   }, [refreshServiceGroup]);

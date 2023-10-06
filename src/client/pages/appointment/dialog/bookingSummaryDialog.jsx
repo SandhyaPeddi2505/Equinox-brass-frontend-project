@@ -37,7 +37,8 @@ const BookingSummaryDialog = ({
   handleAddOnChange,
   services,
   isUpdateAppointment,
-  handleCloseDialog
+  handleCloseDialog,
+  setDefaultCriteria
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -139,13 +140,13 @@ const BookingSummaryDialog = ({
       setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
     } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
       let totalAppointmentCount = 0;
-      services.map(service => {
-        if(recurringDetails?.length) {
-          totalAppointmentCount = totalAppointmentCount + (getAppointmentCount(service.id) || 1)
+      services.map((service) => {
+        if (recurringDetails?.length) {
+          totalAppointmentCount = totalAppointmentCount + (getAppointmentCount(service.id) || 1);
         } else {
-          totalAppointmentCount++
+          totalAppointmentCount++;
         }
-      })
+      });
       setGratuityAmount(getPriceFormat(Number(customGratuityValue)) * totalAppointmentCount);
     } else {
       setGratuityAmount(0);
@@ -434,6 +435,9 @@ const BookingSummaryDialog = ({
                   disabled={isLoading}
                   onClick={() => {
                     onClose();
+                    if (setDefaultCriteria) {
+                      setDefaultCriteria(null);
+                    }
                   }}
                 >
                   {" "}

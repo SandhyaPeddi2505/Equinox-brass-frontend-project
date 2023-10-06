@@ -10,11 +10,17 @@ import { locales } from "@translations";
 import moment from "moment";
 import { useSelector } from "react-redux";
 import { isEmpty } from "lodash";
+import { renderCardIcon } from "@utils/client";
 
 const AppointmentDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { mainData, countryCurrancy, totalAmount } = props;
+  const cardOnFileData = useSelector((state) => state.clientDetails?.data?.data)?.cardOnFile || [];
+  const getPaymentCard = (paySourceId) => {
+    return cardOnFileData?.length > 0 && cardOnFileData.find((e) => e.paySourceId === paySourceId);
+  };
+
   return (
     <>
       <Box sx={{ backgroundColor: "#F5F9FF", minWidth: 1000 }}>
@@ -22,9 +28,9 @@ const AppointmentDetailsComponent = (props) => {
           <Grid container spacing={2}>
             <Grid item lg={8} md={8} sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}>
               {mainData?.serviceDetails?.map((data, index) => {
+                const card = getPaymentCard(Number(mainData?.paySourceId));
                 return (
-                  // eslint-disable-next-line react/jsx-key
-                  <Box>
+                  <Box key={data.serviceId}>
                     <Box sx={{ display: "flex", justifyContent: "space-between", mt: 3 }}>
                       <Typography sx={ClientStyles().collapseTableTitle}>{data?.serviceName}</Typography>
                     </Box>
@@ -37,10 +43,15 @@ const AppointmentDetailsComponent = (props) => {
                         </Typography>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].ADDON}</Typography>
 
-                        {data?.addons === null
+                        {!data?.addons?.length
                           ? "--"
                           : data?.addons.map((obj) => {
-                              return <Typography sx={ClientStyles().collapseTableBodyData}> {obj.name} </Typography>;
+                              return (
+                                <Typography key={obj.id} sx={ClientStyles().collapseTableBodyData}>
+                                  {" "}
+                                  {obj.name}{" "}
+                                </Typography>
+                              );
                             })}
                       </Grid>
                       <Grid item lg={4} md={4}>
@@ -52,6 +63,22 @@ const AppointmentDetailsComponent = (props) => {
                         <Typography sx={ClientStyles().collapseTableBodyData}>
                           {data?.firstName} {data?.lastName}
                         </Typography>
+                      </Grid>
+                      <Grid item lg={4} md={4}>
+                        <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PAYMENT}</Typography>
+                        {(card && (
+                          <Typography sx={ClientStyles().collapseTableBodyData}>
+                            {card?.cardType} - {card?.cardNumber?.slice(-4)}{" "}
+                            {renderCardIcon(card?.cardType) ? (
+                              <img src={renderCardIcon(card?.cardType)} style={ClientStyles().cardTypeImg} />
+                            ) : (
+                              <Box sx={{ marginTop: "12px" }}>
+                                <CreditCardOutlinedIcon />
+                              </Box>
+                            )}{" "}
+                          </Typography>
+                        )) ||
+                          "-"}
                       </Grid>
                       {!isEmpty(mainData?.cancelledReason) && (
                         <Grid item lg={4} md={4}>
