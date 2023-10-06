@@ -22,7 +22,7 @@ import ReccuringComponent from "./recurring";
 import RescheduleStyles from "./RescheduleStyles";
 import SelectDateTime from "./dateTime";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
-import { encryptData } from "@utils/common";
+import { encryptData, decryptData } from "@utils/common";
 import { findClosestTimeSlot } from "@utils/countDownTimer";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -321,7 +321,10 @@ const RescheduleAppointment = ({
               )}
             </>
             <Grid item md={12} sx={{ paddingTop: "20px" }}>
-              <Notes onChange={(e) => setNotes(e.target.value)} />
+              <Notes
+                defaultNotes={decryptData(appointmentDetails?.customer?.appointmentNotes?.notes) || ""}
+                onChange={(e) => setNotes(e.target.value)}
+              />
             </Grid>
             <Box mt={3} sx={RescheduleStyles().btnWrapper}>
               {isShowSubmitButton() && (

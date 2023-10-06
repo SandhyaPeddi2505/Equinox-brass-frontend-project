@@ -5,7 +5,7 @@ import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
-function Notes({ onChange }) {
+function Notes({ onChange, defaultNotes }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -19,6 +19,7 @@ function Notes({ onChange }) {
           fullWidth
           name="notes"
           minRows={3}
+          defaultValue={defaultNotes || ""}
           placeholder={locales[language].NOTES_ENTER}
           style={AppointmentStyles().notesDescription}
           onChange={onChange}
