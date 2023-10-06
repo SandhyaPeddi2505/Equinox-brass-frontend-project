@@ -167,7 +167,6 @@ export const eventStyleGetter = (event) => {
       borderRadius: "4px",
       zIndex: 2,
       border: "none",
-      // margin: "3px",
       cursor: "pointer",
       padding: "0px 6px 4px 0px",
       borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).secondaryColor}`
@@ -242,7 +241,7 @@ export function isDummySlotOverlapWithEventSlot(eventObj, dummyEventObj) {
   return Number(eventObj.employeeId) === Number(dummyEventObj.employeeId) && start1 < end2 && end1 > start2;
 }
 export const getAllEvents = (events, unAvailableDummyEvents) => {
-  let newEvents = events?.length ? [...events] : [];
+  const newEvents = events?.length ? [...events] : [];
   if (unAvailableDummyEvents?.length) {
     unAvailableDummyEvents.forEach((e) => {
       if (events?.length) {
