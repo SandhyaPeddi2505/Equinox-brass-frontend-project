@@ -54,7 +54,6 @@ import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 
-import { practitionerAvailabilities } from "../../../utils/mockcalender";
 import { fetchPractitionersAvailability } from "../../../redux/slices/practitioner.slice";
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
@@ -105,7 +104,7 @@ const CalenderView = ({
 
   const [unAvailableDummyEvents, setUnAvailableDummyEvents] = useState([]);
   const [availabilityData, setAvailabilityData] = useState({});
-  const [practitionerAvailabilities2, setPractitionerAvailabilities] = useState(null);
+  const [practitionerAvailabilities, setPractitionerAvailabilities] = useState(null);
 
   const navigate = useNavigate();
   let selectedLocation = {};
@@ -163,18 +162,19 @@ const CalenderView = ({
   const isFromSelectedLocation = (resource, selectedLocation) => {
     return showMyCalendar || Number(selectedLocation?.locationId) === Number(resource.locationId);
   };
-  const fetchAvailableSlots = (date) => {
+  const fetchAvailableSlots = (startDate, endDate) => {
+    const payload = {
+      locationId: selectedLocation?.locationId,
+      startDate: moment(startDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+    };
+    if (endDate) {
+      payload.endDate = moment(endDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    }
     setIsLoading(true);
-    dispatch(
-      fetchPractitionersAvailability({
-        locationId: selectedLocation?.locationId,
-        startDate: moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-      })
-    )
+    dispatch(fetchPractitionersAvailability(payload))
       .unwrap()
       .then((resp) => {
-        console.log(resp, "resp");
-        setPractitionerAvailabilities(resp);
+        setPractitionerAvailabilities(resp?.result);
       })
       .catch((err) => {
         dispatch(
@@ -200,6 +200,7 @@ const CalenderView = ({
     dispatch(getResourcesListV2(params))
       .unwrap()
       .then((resp) => {
+        fetchAvailableSlots(date);
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           setScrollToLeft(0);
@@ -305,7 +306,6 @@ const CalenderView = ({
         );
         setIsLoading(false);
       });
-    fetchAvailableSlots(date);
   };
 
   const fetchWeekEvents = (weekStart) => {
@@ -326,6 +326,8 @@ const CalenderView = ({
     const tempCancelledEvents = [];
     dispatch(getResourcesListV2(data))
       .then((resp) => {
+        fetchAvailableSlots(data.startDate, data.endDate);
+
         if (resp?.payload?.result?.length) {
           setScrollWidth(resp?.payload?.result?.length > 5 ? 1 : 0);
           resp?.payload?.result?.forEach((resource) => {
@@ -403,7 +405,6 @@ const CalenderView = ({
         );
         setIsLoading(false);
       });
-    fetchAvailableSlots(data.startDate);
   };
 
   // this event we will be used for drag and drop
@@ -760,8 +761,7 @@ const CalenderView = ({
   const handleSelectSlot = (event) => {
     const employeeData = !event?.resourceId ? availabilityData[currentUserId] : availabilityData[event?.resourceId];
     const slotData = employeeData?.availability?.find((e) => moment(e.date).isSame(moment(event.start), "day"));
-    const startTime = moment(event.start).format(DATE_CONFIG.HOUR_MINUTE);
-    const endTime = moment(event.end).format(DATE_CONFIG.HOUR_MINUTE);
+    const [startTime, endTime] = [event.start, event.end].map((time) => moment(time).format(DATE_CONFIG.HOUR_MINUTE));
     if (isTimeInSlots(startTime, slotData?.slots) && isTimeInSlots(endTime, slotData?.slots)) {
       setSlotAnchorEl(event.currentTarget);
       setSelectedEmptySlot(event);
@@ -929,25 +929,35 @@ const CalenderView = ({
       });
   };
   useEffect(() => {
-    if (!isEmpty(practitionerAvailabilities)) {
-      if (currentUserId && showMyCalendar) {
-        setAvailabilityData({
-          [currentUserId]: practitionerAvailabilities.find((e) => Number(e.employeeId) === Number(currentUserId))
+    if (currentUserId && showMyCalendar) {
+      setAvailabilityData({
+        [currentUserId]:
+          practitionerAvailabilities?.length > 0
+            ? practitionerAvailabilities.find((e) => Number(e.employeeId) === Number(currentUserId))
+            : {
+                employeeId: Number(currentUserId),
+                availability: []
+              }
+      });
+    } else if (filteredResources?.length || resourceMap?.length) {
+      const resources = filterApplied ? filteredResources : resourceMap;
+      const modifiedData = {};
+      if (!isEmpty(resources)) {
+        resources.forEach((item) => {
+          const employeeId = Number(item.employeeId);
+          if (
+            !practitionerAvailabilities?.length ||
+            practitionerAvailabilities.findIndex((e) => e.employeeId === employeeId) === -1
+          ) {
+            modifiedData[employeeId] = { employeeId, availability: [] };
+          } else {
+            modifiedData[employeeId] = practitionerAvailabilities.find((e) => e.employeeId === employeeId);
+          }
         });
-      } else {
-        const resources = filterApplied ? filteredResources : resourceMap;
-        if (!isEmpty(resources)) {
-          const modifiedData = {};
-          practitionerAvailabilities.forEach((item) => {
-            modifiedData[item.employeeId] = item;
-          });
-          setAvailabilityData(modifiedData);
-        } else {
-          setAvailabilityData({});
-        }
       }
+      setAvailabilityData(modifiedData);
     }
-  }, [currentUserId, showMyCalendar, filterApplied, filteredResources, resourceMap]);
+  }, [currentUserId, showMyCalendar, filterApplied, filteredResources, resourceMap, practitionerAvailabilities]);
 
   useEffect(() => {
     let unavailableTimeSlots = [];
@@ -1012,7 +1022,6 @@ const CalenderView = ({
         }
       });
     }
-    console.log(events, "events", newEvents, "newEvents");
     return newEvents;
   };
   return !isLoading ? (
@@ -1289,10 +1298,6 @@ const CalenderView = ({
                 </Button>
               )}
             </Box>
-            {console.log(
-              [...myEvents, ...getDummyEventsForUnavailableSlots(myEvents)],
-              "[...myEvents, ...getDummyEventsForUnavailableSlots(myEvents)]"
-            )}
             <DragAndDropCalendar
               defaultDate={defaultDate}
               defaultView={Views.DAY}

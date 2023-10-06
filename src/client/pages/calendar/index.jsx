@@ -44,8 +44,8 @@ import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import { useLocation, useNavigate } from "react-router-dom";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { practitionerAvailabilities } from "../../utils/mockcalender";
 import { fetchPractitionersAvailability } from "../../redux/slices/practitioner.slice";
+import { findUnoverlappedSlot } from "../../utils/calender";
 
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
@@ -69,10 +69,8 @@ const CalenderView = ({
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
   const navigations = useSelector((state) => state.navigationMenus);
-  const currentUserId = navigations?.data?.practitionerId;
   const loggedinUserId = navigations?.data?.userId;
   const [pactitionerEvents, setPractitionerEvents] = useState([]);
-  const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
   const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
@@ -97,9 +95,9 @@ const CalenderView = ({
   const fetchEventsList = (date) => {
     setIsLoading(true);
     const tempEvents = [];
-    const dates = date || defaultDate;
+    const calenderDate = date || defaultDate;
     const params = {
-      date: moment(dates).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      date: moment(calenderDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesListV2(params))
@@ -190,6 +188,7 @@ const CalenderView = ({
           reso = resoIds.map((resoId) => resoMap[resoId]);
           // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setResourceMap(reso);
+          fetchAvailableSlots(calenderDate);
           setPractitionerEvents(flatten(tempEvents));
           setCancelledEvents(flatten(tempCancelledEvents));
         }
@@ -231,6 +230,7 @@ const CalenderView = ({
   const idSlotPopover = openSlotPopover ? "simple-popover-slot" : undefined;
   const [unAvailableDummyEvents, setUnAvailableDummyEvents] = useState([]);
   const [availabilityData, setAvailabilityData] = useState({});
+  const [practitionerAvailabilities, setPractitionerAvailabilities] = useState(null);
 
   const handleSelectSlot = (event) => {
     const employeeData = availabilityData[event?.resourceId];
@@ -554,15 +554,24 @@ const CalenderView = ({
   };
 
   useEffect(() => {
-    if (practitionerAvailabilities && (filteredResources?.length || resourceMap?.length)) {
+    if (filteredResources?.length || resourceMap?.length) {
       const resources = filterApplied ? filteredResources : resourceMap;
       const modifiedData = {};
-      practitionerAvailabilities.forEach((item) => {
-        if (resources.find((e) => e.employeeId === item.employeeId)) modifiedData[item.employeeId] = item;
+      resources.forEach((item) => {
+        const employeeId = Number(item.employeeId);
+        if (
+          !practitionerAvailabilities?.length ||
+          practitionerAvailabilities.findIndex((e) => e.employeeId === employeeId) === -1
+        ) {
+          modifiedData[employeeId] = { employeeId, availability: [] };
+        } else {
+          modifiedData[employeeId] = practitionerAvailabilities.find((e) => e.employeeId === employeeId);
+        }
       });
+
       setAvailabilityData(modifiedData);
     }
-  }, [filterApplied, resourceMap, filteredResources]);
+  }, [practitionerAvailabilities, filteredResources, resourceMap]);
 
   useEffect(() => {
     let unavailableTimeSlots = [];
@@ -713,8 +722,7 @@ const CalenderView = ({
     )
       .unwrap()
       .then((resp) => {
-        console.log(resp, "resp");
-        setPractitionerAvailabilities(resp);
+        setPractitionerAvailabilities(resp?.result);
       })
       .catch((err) => {
         dispatch(
@@ -727,11 +735,6 @@ const CalenderView = ({
         setIsLoading(false);
       });
   };
-  useEffect(() => {
-    if (defaultDate) {
-      fetchAvailableSlots(defaultDate);
-    }
-  }, [defaultDate]);
 
   const [selectedSortId, setSelectedSortId] = useState(null);
 

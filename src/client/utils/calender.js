@@ -112,12 +112,6 @@ export function getUnavailableSlots(inputData, selectedDate) {
   const date = moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
   const availabilityForDate = inputData?.availability?.find((item) => item.date === date);
 
-  if (!availabilityForDate) {
-    // No availability data for the given date, so all slots are unavailable
-    return [];
-  }
-
-  const availableSlots = availabilityForDate.slots;
   const allSlots = [];
   // Create an array of all possible slots for the given date
   for (let hour = 7; hour < 23; hour++) {
@@ -130,8 +124,13 @@ export function getUnavailableSlots(inputData, selectedDate) {
       )
         .toString()
         .padStart(2, "0")}`;
-      allSlots.push({ startTime, endTime, date, employeeId: inputData?.employeeId });
+      allSlots.push({ startTime, endTime, date, employeeId: inputData?.employeeId?.toString() });
     }
+  }
+  const availableSlots = availabilityForDate?.slots;
+  if (!availabilityForDate || !availableSlots?.length) {
+    // No availability data for the given date, so all slots are unavailable
+    return allSlots;
   }
 
   // Filter out the unavailable slots by comparing with available slots
@@ -169,6 +168,7 @@ export const eventStyleGetter = (event) => {
       zIndex: 2,
       border: "none",
       // margin: "3px",
+      cursor: "pointer",
       padding: "0px 6px 4px 0px",
       borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).secondaryColor}`
     };
@@ -178,23 +178,15 @@ export const eventStyleGetter = (event) => {
   };
 };
 export function isTimeInSlots(givenTime, slots) {
-  const givenMoment = moment(givenTime, "HH:mm");
-  if (slots?.length) {
-    for (const slot of slots) {
-      const startMoment = moment(slot.startTime, "HH:mm");
-      const endMoment = moment(slot.endTime, "HH:mm");
-
-      if (
-        givenMoment.isBetween(startMoment, endMoment) ||
-        givenMoment.isSame(startMoment) ||
-        givenMoment.isSame(endMoment)
-      ) {
-        return true; // The given time falls within one of the slots
-      }
-    }
-  }
-
-  return false; // The given time does not fall within any of the slots
+  const givenMoment = moment(givenTime, DATE_CONFIG.HOUR_MINUTE);
+  return (
+    slots?.length &&
+    slots.some((slot) => {
+      const startMoment = moment(slot.startTime, DATE_CONFIG.HOUR_MINUTE);
+      const endMoment = moment(slot.endTime, DATE_CONFIG.HOUR_MINUTE);
+      return givenMoment.isBetween(startMoment, endMoment, null, "[]");
+    })
+  );
 }
 export function findUnoverlappedSlot(newObj1, newObj2) {
   const start1 = moment(newObj1.start);
@@ -249,5 +241,5 @@ export function isDummySlotOverlapWithEventSlot(obj1, obj2) {
   const end2 = obj2.end.getTime();
 
   // Check if there is an overlap
-  return obj1.employeeId === obj2.employeeId && start1 < end2 && end1 > start2;
+  return Number(obj1.employeeId) === Number(obj2.employeeId) && start1 < end2 && end1 > start2;
 }
