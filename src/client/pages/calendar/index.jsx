@@ -763,7 +763,9 @@ const CalenderView = ({
     }
     return dataSorted;
   };
-  const calendarEvents = filterApplied ? filteredData : pactitionerEvents;
+  const calendarEvents = filterApplied
+    ? getAllEvents(filteredData, unAvailableDummyEvents)
+    : getAllEvents(pactitionerEvents, unAvailableDummyEvents);
   return !isLoading ? (
     <>
       <FilterDialogTabs
