@@ -209,7 +209,7 @@ function BookingSummaryRightPanel({
                               return (
                                 <Box
                                   sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
-                                  key={item.id}
+                                  key={eachAddOn.id}
                                 >
                                   <Grid container spacing={1}>
                                     <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
