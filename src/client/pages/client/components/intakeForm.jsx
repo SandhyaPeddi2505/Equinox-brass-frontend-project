@@ -59,10 +59,13 @@ const intakeForm = () => {
     memberCountryCode: countryCode,
     userId: detailsData?.userId
   };
+
   const openAssessmentApp = async () => {
+    setIsLoading(true);
     const token = await fetchAccessToken();
+    const assessmentAppLink = `${process.env.ASSESSMENT_APP}/overview`;
     const memberId = { userId: detailsData?.userId };
-    const assessmentAppLink = process.env.ASSESSMENT_APP;
+    // const assessmentAppLink = "http://localhost:8082/overview";
     // cookies.set("memberId", JSON.stringify(memberId));
     // cookies.set("TrainerDetails", JSON.stringify(trainerDetails));
     // cookies.set("Application", "SPA");
@@ -93,7 +96,18 @@ const intakeForm = () => {
       domain: ".equinox.com",
       secure: true
     });
-    window.open(assessmentAppLink);
+    setTimeout(() => {
+      if (
+        cookies.get("memberId") &&
+        cookies.get("mosoId") &&
+        cookies.get("TrainerDetails") &&
+        cookies.get(mosoIdEncrypted) &&
+        cookies.get("trainerapp-token")
+      ) {
+        setIsLoading(false);
+        window.open(assessmentAppLink);
+      }
+    }, 1000);
   };
   return (
     <>
