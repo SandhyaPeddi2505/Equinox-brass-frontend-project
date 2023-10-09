@@ -1,11 +1,9 @@
 import * as React from "react";
 
-import { APPOINTMENT_STATUS, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 
 import AppointmentDetailsComponent from "@pages/client/components/clientHistory/appointmentHistory/appointmentDetailsComponent.jsx";
 import Box from "@mui/material/Box";
-import Chip from "@mui/material/Chip";
-import ClientStyles from "../../../ClientStyleConstants";
 import Collapse from "@mui/material/Collapse";
 import IconButton from "@mui/material/IconButton";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -20,8 +18,7 @@ import TableHead from "@mui/material/TableHead";
 import TablePagination from "@mui/material/TablePagination";
 import TableRow from "@mui/material/TableRow";
 import { first as _first } from "lodash";
-import { getCurrencyByCountryCode } from "@utils/common.js";
-import { locales } from "@translations";
+import { getCurrencyByCountryCode, renderAppointmentStatus } from "@utils/common.js";
 import moment from "moment";
 import { useSelector } from "react-redux";
 
@@ -62,15 +59,7 @@ function Row(props) {
           {countryCurrancy} {totalAmount.toFixed(2)}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {((row.status === APPOINTMENT_STATUS.SCHEDULED || row.status === APPOINTMENT_STATUS.CHECKEDIN) &&
-            isApptCompleted) ||
-          row.status === APPOINTMENT_STATUS.COMPLETED ? (
-            <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
-          ) : row.status === APPOINTMENT_STATUS.SCHEDULED ? (
-            <Chip label={locales[language].SCHEDULED} sx={ClientStyles().nonMemberChip}></Chip>
-          ) : (
-            <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
-          )}
+          {renderAppointmentStatus(row.status, language, isApptCompleted)}
         </TableCell>
         <TableCell>
           <IconButton aria-label="expand row" size="small" onClick={() => setOpen(!open)}>
