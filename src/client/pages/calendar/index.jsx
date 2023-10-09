@@ -69,6 +69,7 @@ const CalenderView = ({
   const selectedDate = location?.state?.selectedDate;
   const navigations = useSelector((state) => state.navigationMenus);
   const loggedinUserId = navigations?.data?.userId;
+  const currentUserId = navigations?.data?.practitionerId;
   const [pactitionerEvents, setPractitionerEvents] = useState([]);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
@@ -187,10 +188,10 @@ const CalenderView = ({
           reso = resoIds.map((resoId) => resoMap[resoId]);
           // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setResourceMap(reso);
-          fetchAvailableSlots(calenderDate);
           setPractitionerEvents(flatten(tempEvents));
           setCancelledEvents(flatten(tempCancelledEvents));
         }
+        fetchAvailableSlots(calenderDate);
         setIsLoading(false);
       })
       .catch((err) => {
@@ -557,9 +558,9 @@ const CalenderView = ({
   };
 
   useEffect(() => {
+    const modifiedData = {};
     if (filteredResources?.length || resourceMap?.length) {
       const resources = filterApplied ? filteredResources : resourceMap;
-      const modifiedData = {};
       resources.forEach((item) => {
         const employeeId = Number(item.employeeId);
         if (
@@ -571,11 +572,21 @@ const CalenderView = ({
           modifiedData[employeeId] = practitionerAvailabilities.find((e) => e.employeeId === employeeId);
         }
       });
-
-      setAvailabilityData(modifiedData);
+    } else if (currentUserId) {
+      const currentUserPractitionerId = Number(currentUserId);
+      if (
+        !practitionerAvailabilities?.length ||
+        practitionerAvailabilities.findIndex((e) => e.employeeId === currentUserPractitionerId) === -1
+      ) {
+        modifiedData[currentUserPractitionerId] = { employeeId: currentUserPractitionerId, availability: [] };
+      } else if (practitionerAvailabilities?.length) {
+        modifiedData[currentUserPractitionerId] = practitionerAvailabilities.find(
+          (e) => e.employeeId === currentUserPractitionerId
+        );
+      }
     }
-  }, [practitionerAvailabilities, filteredResources, resourceMap]);
-
+    setAvailabilityData(modifiedData);
+  }, [practitionerAvailabilities, filteredResources, resourceMap, currentUserId]);
   useEffect(() => {
     let unavailableTimeSlots = [];
     if (!isEmpty(availabilityData)) {
