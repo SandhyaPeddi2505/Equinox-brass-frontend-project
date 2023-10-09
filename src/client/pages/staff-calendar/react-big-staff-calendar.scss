@@ -927,12 +927,8 @@ button.rbc-input::-moz-focus-inner {
 }
 
 .rbc-day-slot .rbc-event {
-	margin: 1px 2px !important;
-	width: 96% !important;
-}
-
-.rbc-day-slot .rbc-event:nth-child(even) {
-	margin-top: 4px !important;
+	width: 100% !important;
+	left:0% !important
 }
 
 .rbc-addons-dnd-resizable {
