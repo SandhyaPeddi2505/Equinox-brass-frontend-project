@@ -72,6 +72,7 @@ const CalenderView = ({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
+  const isPractitionerAvailabilitiesLoading = useSelector((state) => state.practitioner?.loading);
   const currentUserId = navigations?.data?.practitionerId;
   const loggedinUserId = navigations?.data?.userId;
   const [myEvents, setMyEvents] = useState([]);
@@ -1005,7 +1006,7 @@ const CalenderView = ({
     ? getAllEvents(filteredData, unAvailableDummyEvents)
     : getAllEvents(myEvents, unAvailableDummyEvents);
 
-  return !isLoading ? (
+  return (
     <>
       <FilterDialogTabs
         open={openFilter}
@@ -1019,6 +1020,8 @@ const CalenderView = ({
         setFilters={setFilters}
         defaultDate={defaultDate}
       />
+      <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
+
       <ClientCancelAppointment
         open={showCancelEventPopup}
         closeDialog={() => setShowCancelEventPopup(false)}
@@ -1456,8 +1459,6 @@ const CalenderView = ({
         </Popover>
       </Box>
     </>
-  ) : (
-    <Backdrop open={isLoading} />
   );
 };
 

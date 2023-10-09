@@ -154,7 +154,7 @@ export const eventStyleGetter = (event) => {
       maxWidth: "100% !important",
       border: "none",
       borderRadius: "inherit",
-      opacity: 0.5,
+      opacity: 0.2,
       left: "0% !important",
       top: "0%",
       padding: 0,
