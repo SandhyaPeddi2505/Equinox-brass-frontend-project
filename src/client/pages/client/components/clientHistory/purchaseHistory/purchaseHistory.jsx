@@ -42,9 +42,10 @@ export default function PurchaseHistory(props) {
       return;
     }
     const filterBySearch = servicePackage?.data?.filter((item) => {
-      if (item.items.toLowerCase().includes(searchVal.toLowerCase())) {
-        return item;
-      } else if (item.location.toLowerCase().includes(searchVal.toLowerCase())) {
+      if (
+        item.items.toLowerCase().includes(searchVal.toLowerCase()) ||
+        item.location.toLowerCase().includes(searchVal.toLowerCase())
+      ) {
         return item;
       }
     });
