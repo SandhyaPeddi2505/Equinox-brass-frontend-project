@@ -188,11 +188,11 @@ export default function AppointmentPopover({
     values: formValues
   });
   const isDisableReschedule = () => {
-    const currentDateTime = moment();
+    const yesterdayDateTime = moment().subtract(1, "days");
     const date = moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const startTime = timeSlot ? convertTime12to24(_first(timeSlot?.split("-"))?.trim()) : "";
     const momentDate = timeSlot ? moment(`${date} ${startTime}:00`, "YYYY-MM-DD HH:mm:ss") : moment(date);
-    return momentDate.isBefore(currentDateTime) || isSaveDisabled;
+    return momentDate.isSameOrBefore(yesterdayDateTime) || isSaveDisabled;
   };
   const onSubmit = () => {
     const reschedulePayload = {

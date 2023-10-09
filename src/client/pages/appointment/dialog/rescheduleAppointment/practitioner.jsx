@@ -127,6 +127,8 @@ const Practitioner = ({
               >
                 {!isEmpty(data) &&
                   data.map((item) => {
+                    let label = item.firstName + " " + item.lastName;
+                    if (item.id === selectedPractitioner) label += " *";
                     return (
                       <>
                         <FormControlLabel
@@ -134,7 +136,7 @@ const Practitioner = ({
                           key={item.id}
                           value={item.id}
                           control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
-                          label={item.firstName + " " + item.lastName}
+                          label={label}
                         />
                       </>
                     );

@@ -886,7 +886,7 @@ const CalenderView = ({
         setIsLoading(false);
       });
   };
-  const calendarEvents = filterApplied ? filteredResources : myEvents;
+  const calendarEvents = filterApplied ? filteredData : myEvents;
   return !isLoading ? (
     <>
       <FilterDialogTabs
