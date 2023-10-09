@@ -15,14 +15,14 @@ const intakeForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const eraseCookies = () => {
-    // cookies.erase("memberId", { domain: ".equinox.com" });
-    // cookies.erase("TrainerDetails", { domain: ".equinox.com" });
-    // cookies.erase("Application", { domain: ".equinox.com" });
-    // cookies.erase("mosoId", { domain: ".equinox.com" });
-    cookies.erase("memberId");
-    cookies.erase("TrainerDetails");
-    cookies.erase("Application");
-    cookies.erase("mosoId");
+    cookies.erase("memberId", { domain: ".equinox.com" });
+    cookies.erase("TrainerDetails", { domain: ".equinox.com" });
+    cookies.erase("Application", { domain: ".equinox.com" });
+    cookies.erase("mosoId", { domain: ".equinox.com" });
+    // cookies.erase("memberId");
+    // cookies.erase("TrainerDetails");
+    // cookies.erase("Application");
+    // cookies.erase("mosoId");
   };
   const getFormStatus = () => {
     setIsLoading(true);
@@ -63,12 +63,36 @@ const intakeForm = () => {
     const token = await fetchAccessToken();
     const memberId = { userId: detailsData?.userId };
     const assessmentAppLink = process.env.ASSESSMENT_APP;
-    cookies.set("memberId", JSON.stringify(memberId));
-    cookies.set("TrainerDetails", JSON.stringify(trainerDetails));
-    cookies.set("Application", "SPA");
-    cookies.set("trainerapp-token", `${token}`);
-    cookies.set("mosoId", mosoIdEncrypted);
-    cookies.set(mosoIdEncrypted, JSON.stringify(memberData));
+    // cookies.set("memberId", JSON.stringify(memberId));
+    // cookies.set("TrainerDetails", JSON.stringify(trainerDetails));
+    // cookies.set("Application", "SPA");
+    // cookies.set("trainerapp-token", `${token}`);
+    // cookies.set("mosoId", mosoIdEncrypted);
+    // cookies.set(mosoIdEncrypted, JSON.stringify(memberData));
+    cookies.set("memberId", JSON.stringify(memberId), {
+      domain: ".equinox.com",
+      secure: true
+    });
+    cookies.set("TrainerDetails", JSON.stringify(trainerDetails), {
+      domain: ".equinox.com",
+      secure: true
+    });
+    cookies.set("Application", "SPA", {
+      domain: ".equinox.com",
+      secure: true
+    });
+    cookies.set("trainerapp-token", `${token}`, {
+      domain: ".equinox.com",
+      secure: true
+    });
+    cookies.set("mosoId", mosoIdEncrypted, {
+      domain: ".equinox.com",
+      secure: true
+    });
+    cookies.set(mosoIdEncrypted, JSON.stringify(memberData), {
+      domain: ".equinox.com",
+      secure: true
+    });
     window.open(assessmentAppLink);
   };
   return (
