@@ -561,7 +561,7 @@ module.exports = {
     DOLLAR: "$"
   },
 
-  COUNTRY_CODES: {
+  COUNTRY_CODES_FOR_CURRENCY: {
     UK: "GBP",
     IN: "INR",
     US: "USD",
@@ -651,5 +651,10 @@ module.exports = {
   CALENDER_VIEWS: {
     DAY: "day",
     WEEK: "week"
+  },
+  COUNTRY_CODES: {
+    US: 1,
+    UK: 5,
+    CA: 6
   }
 };

@@ -4,7 +4,7 @@ import { find as _find, toLower as _toLower, toUpper as _toUpper, trim as _trim 
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Chip } from "@mui/material";
 import React from "react";
-import { getFullServiceName } from "./appointment";
+import { getFullServiceName, getTrainerPrefColors } from "./appointment";
 import { locales } from "@translations";
 import moment from "moment";
 
@@ -106,4 +106,166 @@ export const calculateTypographyWidth = (trainerPref) => {
       xxxl: "74%"
     }
   );
+};
+// Function to return unavailable slots for a given date
+export function getUnavailableSlots(inputData, selectedDate) {
+  const date = moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+  const availabilityForDate = inputData?.availability?.find((item) => item.date === date);
+
+  const allSlots = [];
+  // Create an array of all possible slots for the given date
+  for (let hour = 7; hour < 23; hour++) {
+    for (let minute = 0; minute < 60; minute += 30) {
+      const startTime = `${hour.toString().padStart(2, "0")}:${minute.toString().padStart(2, "0")}`;
+      const minutes = minute + 30;
+      const endTime = `${(minutes === 60 ? hour + 1 : hour).toString().padStart(2, "0")}:${(minutes === 60
+        ? "00"
+        : minutes
+      )
+        .toString()
+        .padStart(2, "0")}`;
+      allSlots.push({ startTime, endTime, date, employeeId: inputData?.employeeId?.toString() });
+    }
+  }
+  const availableSlots = availabilityForDate?.slots;
+  if (!availabilityForDate || !availableSlots?.length) {
+    // No availability data for the given date, so all slots are unavailable
+    return allSlots;
+  }
+
+  // Filter out the unavailable slots by comparing with available slots
+  const unavailableSlots = allSlots.filter(
+    (slot) =>
+      !availableSlots.some(
+        (availableSlot) => slot.startTime >= availableSlot.startTime && slot.endTime <= availableSlot.endTime
+      )
+  );
+
+  return unavailableSlots;
+}
+
+export const eventStyleGetter = (event) => {
+  let style = {};
+  if (event.dummyEvent) {
+    style = {
+      backgroundColor: "rgba(0, 0, 0, 0.38)",
+      cursor: "not-allowed",
+      pointerEvents: "none",
+      maxWidth: "100% !important",
+      border: "none",
+      borderRadius: "inherit",
+      opacity: 0.2,
+      left: "0% !important",
+      top: "0%",
+      padding: 0,
+      margin: "0px !important",
+      zIndex: 1
+    };
+  } else {
+    style = {
+      background: getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).primaryColor,
+      borderRadius: "4px",
+      zIndex: 2,
+      border: "none",
+      cursor: "pointer",
+      padding: "0px 6px 4px 0px",
+      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).secondaryColor}`
+    };
+  }
+  return {
+    style
+  };
+};
+export function isTimeInSlots(givenTime, slots) {
+  const givenMoment = moment(givenTime, DATE_CONFIG.HOUR_MINUTE);
+  return (
+    slots?.length &&
+    slots.some((slot) => {
+      const startMoment = moment(slot.startTime, DATE_CONFIG.HOUR_MINUTE);
+      const endMoment = moment(slot.endTime, DATE_CONFIG.HOUR_MINUTE);
+      return givenMoment.isBetween(startMoment, endMoment, null, "[]");
+    })
+  );
+}
+export function findUnoverlappedSlot(eventObj, dummyEventObj) {
+  const start1 = moment(eventObj.start);
+  const end1 = moment(eventObj.end);
+  const start2 = moment(dummyEventObj.start);
+  const end2 = moment(dummyEventObj.end);
+
+  // Check for overlap
+  if (start1.isBefore(end2) && start2.isBefore(end1)) {
+    // There is an overlap, calculate unoverlapped slots in dummyEventObj
+    const overlappedStart = start1.isBefore(start2) ? start2 : start1;
+    const overlappedEnd = end1.isBefore(end2) ? end1 : end2;
+
+    const unoverlappedSlots = [];
+
+    // Add the unoverlapped slot before the overlap in dummyEventObj
+    if (start2.isBefore(overlappedStart)) {
+      unoverlappedSlots.push({
+        start: dummyEventObj.start,
+        end: overlappedStart?.toDate()
+      });
+    }
+
+    // Add the unoverlapped slot after the overlap in dummyEventObj
+    if (end2.isAfter(overlappedEnd)) {
+      unoverlappedSlots.push({
+        start: overlappedEnd?.toDate(),
+        end: dummyEventObj.end
+      });
+    }
+
+    return unoverlappedSlots;
+  }
+}
+export function get7DaysFromDate(startDate) {
+  const dates = [];
+  const currentDate = moment(startDate);
+
+  for (let i = 0; i < 7; i++) {
+    dates.push(currentDate.format(DATE_CONFIG.YEAR_DATE_FORMAT));
+    currentDate.add(1, "days");
+  }
+
+  return dates;
+}
+export function isDummySlotOverlapWithEventSlot(eventObj, dummyEventObj) {
+  const start1 = eventObj.start.getTime();
+  const end1 = eventObj.end.getTime();
+  const start2 = dummyEventObj.start.getTime();
+  const end2 = dummyEventObj.end.getTime();
+
+  // Check if there is an overlap
+  return Number(eventObj.employeeId) === Number(dummyEventObj.employeeId) && start1 < end2 && end1 > start2;
+}
+export const getAllEvents = (events, unAvailableDummyEvents) => {
+  const newEvents = events?.length ? [...events] : [];
+  if (unAvailableDummyEvents?.length) {
+    unAvailableDummyEvents.forEach((e) => {
+      if (events?.length) {
+        const isOverlapResult = events.find((item) => isDummySlotOverlapWithEventSlot(item, e));
+        if (isOverlapResult) {
+          const unOverlappedTimeSlots = findUnoverlappedSlot(isOverlapResult, e);
+          if (unOverlappedTimeSlots?.length) {
+            unOverlappedTimeSlots.forEach((element) => {
+              newEvents.push({
+                resourceId: e.employeeId?.toString(),
+                employeeId: e.employeeId?.toString(),
+                dummyEvent: true,
+                start: element.start,
+                end: element.end
+              });
+            });
+          }
+        } else if (!isOverlapResult) {
+          newEvents.push(e);
+        }
+      } else {
+        newEvents.push(e);
+      }
+    });
+  }
+  return newEvents;
 };

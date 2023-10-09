@@ -439,6 +439,14 @@ export const TECHNICIANS = {
   },
   getServicesByLocation: (locatinId) => {
     return `${API_BASE_ENDPOINT}event-service/v1/type/servicesByLocation/${locatinId}`;
+  },
+  fetchPractitionerSlots: (payload) => {
+    let url = `${API_BASE_ENDPOINT}staff-manager-service/v1/practitioners/availability/location/${payload.locationId}?startDate=${payload.startDate}`;
+
+    if (payload.endDate) {
+      url += `&endDate=${payload.endDate}`;
+    }
+    return url;
   }
 };
 
@@ -530,6 +538,9 @@ export const APPOINTMENTS = {
   },
   updateAppointment: (appointmentId) => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}/reschedule`;
+  },
+  getIntakeFormStatus: (userId) => {
+    return `${API_BASE_ENDPOINT}global-assessments/v2/assessments/user/${userId}/summary`;
   }
   // updateAppointment: () => {
   //   return `${API_BASE_ENDPOINT}event-manager-service/events/rescheduleEvent`;
@@ -537,3 +548,13 @@ export const APPOINTMENTS = {
 };
 
 export const User = {};
+export const PRACTITIONER = {
+  fetch_practitioner_slots: (payload) => {
+    let url = `${API_BASE_ENDPOINT}staff-manager-service/v1/practitioners/availability/location/${payload.locationId}?startDate=${payload.startDate}`;
+
+    if (payload.endDate) {
+      url += `&endDate=${payload.endDate}`;
+    }
+    return url;
+  }
+};

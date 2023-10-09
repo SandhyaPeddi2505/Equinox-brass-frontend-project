@@ -31,7 +31,6 @@ const NewAppointment = ({
   setSelectUserApproach,
   selectUserApproach,
   setIsShowBackButton,
-  isFormEditMode,
   isDisableFormValues,
   setSelectedStates,
   setPreferredLocationName,
@@ -69,7 +68,7 @@ const NewAppointment = ({
             setCustomers(modifiedData);
           }
         })
-        .catch((err) => {
+        .catch(() => {
           setLoading(false);
           dispatch(
             showSnackBar({

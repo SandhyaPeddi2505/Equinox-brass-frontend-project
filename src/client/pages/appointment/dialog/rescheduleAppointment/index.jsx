@@ -163,7 +163,7 @@ const RescheduleAppointment = ({
         applyToSeries: isRecurringReschedule,
         validationOnly: false,
         rescheduledBy: createdBy,
-        appointmentNotes: notes ? encryptData(notes) : "",
+        appointmentNotes: notes ? encryptData(notes) : appointmentDetails?.customer?.appointmentNotes?.notes,
         event: {
           startDate: convertDateToUTC(data.appointmentDate, true),
           startTime: selectedTimeSlot?.startTime,
