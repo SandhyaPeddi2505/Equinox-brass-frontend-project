@@ -73,7 +73,7 @@ export const decryptData = (data) => {
       return bytes.toString(CryptoJS.enc.Utf8);
     } catch (error) {
       return bytes.toString();
-    } 
+    }
   }
   return "";
 };
