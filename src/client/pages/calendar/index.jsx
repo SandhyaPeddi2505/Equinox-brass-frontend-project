@@ -614,8 +614,9 @@ const CalenderView = ({
   }, [defaultDate, availabilityData]);
 
   const fetchFilteredEvents = (request) => {
+    const calenderDate = moment(request.date).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const reqParam = {
-      date: moment(request.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      date: calenderDate,
       locationId: request.locationId,
       payload: {
         customerId: request?.customerId?.externalId,
@@ -631,6 +632,8 @@ const CalenderView = ({
     dispatch(getResourcesListV2(reqParam))
       .unwrap()
       .then((resp) => {
+        fetchAvailableSlots(calenderDate);
+
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           let reso = [];
