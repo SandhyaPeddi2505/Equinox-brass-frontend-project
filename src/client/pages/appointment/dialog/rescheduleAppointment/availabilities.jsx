@@ -50,7 +50,7 @@ function Availabilities({ availabilities, appointmentDate, appointmentSlot, setS
       setUniqueTimeSlots({
         selectedIdTimeSlots: _.groupBy(
           allSelectedSlots.length > 1
-            ? sortTimeSlots(getUniqueObjects(allSelectedSlots, ["startTime", "endTime"]))
+            ? sortTimeSlots(getUniqueObjects(allSelectedSlots, ["startTime", "endTime", "employeeId"]))
             : allSelectedSlots,
           APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         )

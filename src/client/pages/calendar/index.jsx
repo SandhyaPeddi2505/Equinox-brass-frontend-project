@@ -192,6 +192,10 @@ const CalenderView = ({
           setResourceMap(reso);
           setPractitionerEvents(flatten(tempEvents));
           setCancelledEvents(flatten(tempCancelledEvents));
+        } else {
+          setPractitionerEvents([]);
+          setCancelledEvents([]);
+          setResourceMap([]);
         }
         fetchAvailableSlots(calenderDate);
         setIsLoading(false);
