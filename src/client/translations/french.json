@@ -519,5 +519,9 @@
   "USER_ERROR_MESSAGE": "Quelque chose s'est mal passé.",
   "INVENTORY_COUTN_MSG": "sessions disponibles dans l’inventaire du client",
   "HASH_ERROR": "Caractère invalide : veuillez supprimer le symbole # et réessayer.",
-  "PART_OF_PACKAGE_ADDON": "Cette marque signifie que l’addon fait partie de l’un de vos paquets! "
+  "PART_OF_PACKAGE_ADDON": "Cette marque signifie que l’addon fait partie de l’un de vos paquets! ",
+  "SERVICES_AND": "services et",
+  "SERVICE_AND": "services et",
+  "SELECTED_ADDON":"les modules complémentaires sont sélectionnés dans le package",
+  "SELECTED_ADDONS":"les modules complémentaires sont sélectionnés dans le package"
 }
