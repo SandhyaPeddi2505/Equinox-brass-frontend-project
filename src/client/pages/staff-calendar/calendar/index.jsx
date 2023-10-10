@@ -1006,7 +1006,9 @@ const CalenderView = ({
     ? getAllEvents(filteredData, unAvailableDummyEvents)
     : getAllEvents(myEvents, unAvailableDummyEvents);
 
-  return (
+  return isLoading || isPractitionerAvailabilitiesLoading ? (
+    <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
+  ) : (
     <>
       <FilterDialogTabs
         open={openFilter}
@@ -1020,7 +1022,6 @@ const CalenderView = ({
         setFilters={setFilters}
         defaultDate={defaultDate}
       />
-      <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
 
       <ClientCancelAppointment
         open={showCancelEventPopup}
