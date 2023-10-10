@@ -974,6 +974,8 @@ const CalenderView = ({
           resources.push({
             ...item,
             count: 0,
+            employeeId: item.employeeId?.toString(),
+            resourceId: item.employeeId?.toString(),
             fName: item?.firstName.toLowerCase(),
             lName: item?.lastName.toLowerCase()
           });
@@ -1022,10 +1024,10 @@ const CalenderView = ({
   const calendarEvents = filterApplied
     ? getAllEvents(filteredData, unAvailableDummyEvents)
     : getAllEvents(myEvents, unAvailableDummyEvents);
-
   const resourcesData = filterApplied
     ? filteredResources
     : (resourceMap?.length && resourceMap) || availabilePractitioners;
+
   return isLoading || isPractitionerAvailabilitiesLoading ? (
     <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
   ) : (
