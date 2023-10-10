@@ -104,7 +104,7 @@ const CalenderView = ({
   const [unAvailableDummyEvents, setUnAvailableDummyEvents] = useState([]);
   const [availabilityData, setAvailabilityData] = useState({});
   const [practitionerAvailabilities, setPractitionerAvailabilities] = useState(null);
-
+  const [availabilePractitioners, setAvailablePractitioners] = useState([]);
   const navigate = useNavigate();
   let selectedLocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -202,11 +202,11 @@ const CalenderView = ({
         fetchAvailableSlots(date);
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
-          setScrollToLeft(0);
           let reso = [];
           const resoIds = [];
           const resoMap = {};
           const tempCancelledEvents = [];
+          setScrollToLeft(0);
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
               if (!resoMap[employee?.employeeId]) {
@@ -292,6 +292,11 @@ const CalenderView = ({
           });
           setCancelledEvents(flatten(tempCancelledEvents));
           setOnlyMyAppointments(onlyMyAppointments);
+        } else {
+          setCancelledEvents([]);
+          setOnlyMyAppointments([]);
+          setMyEvents([]);
+          setResourceMap([]);
         }
         setIsLoading(false);
       })
@@ -760,7 +765,7 @@ const CalenderView = ({
       const employeeData = !event.resourceId
         ? availabilityData[Number(currentUserId)]
         : availabilityData[Number(event.resourceId)];
-      if (event && employeeData?.availability?.length) {
+      if (employeeData?.availability?.length) {
         const slotData = employeeData.availability.find((item) =>
           moment(item?.date).isSame(moment(event?.start), "day")
         )?.slots;
@@ -946,7 +951,8 @@ const CalenderView = ({
                 availability: []
               }
       });
-    } else if (filteredResources?.length || resourceMap?.length) {
+      setAvailablePractitioners([]);
+    } else if (!showMyCalendar) {
       const resources = filterApplied ? filteredResources : resourceMap;
       const modifiedData = {};
       if (!isEmpty(resources)) {
@@ -961,11 +967,23 @@ const CalenderView = ({
             modifiedData[employeeId] = practitionerAvailabilities.find((e) => e.employeeId === employeeId);
           }
         });
+        setAvailablePractitioners([]);
+      } else if (practitionerAvailabilities?.length) {
+        let resources = [];
+        practitionerAvailabilities.forEach((item) => {
+          resources.push({
+            ...item,
+            count: 0,
+            fName: item?.firstName.toLowerCase(),
+            lName: item?.lastName.toLowerCase()
+          });
+          modifiedData[item.employeeId] = { employeeId: item.employeeId, availability: item.availability };
+          setAvailablePractitioners(resources);
+        });
       }
       setAvailabilityData(modifiedData);
     }
   }, [currentUserId, showMyCalendar, filterApplied, filteredResources, resourceMap, practitionerAvailabilities]);
-
   useEffect(() => {
     let unavailableTimeSlots = [];
     if (!isEmpty(availabilityData)) {
@@ -1001,11 +1019,13 @@ const CalenderView = ({
       setUnAvailableDummyEvents([]);
     }
   }, [defaultDate, showMyCalendar, weekStartDate, calendarView, availabilityData]);
-
   const calendarEvents = filterApplied
     ? getAllEvents(filteredData, unAvailableDummyEvents)
     : getAllEvents(myEvents, unAvailableDummyEvents);
 
+  const resourcesData = filterApplied
+    ? filteredResources
+    : (resourceMap?.length && resourceMap) || availabilePractitioners;
   return isLoading || isPractitionerAvailabilitiesLoading ? (
     <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
   ) : (
@@ -1013,7 +1033,7 @@ const CalenderView = ({
       <FilterDialogTabs
         open={openFilter}
         onClose={() => setOpenFilter(false)}
-        practitionersData={resourceMap}
+        practitionersData={resourceMap?.length ? resourceMap : availabilePractitioners}
         filterData={filterData}
         setOpenFilter={setOpenFilter}
         setFilterApplied={setFilterApplied}
@@ -1290,14 +1310,10 @@ const CalenderView = ({
                 // onEventDrop={moveEvent} // this event we will be used for drag and drop
                 onEventResize={resizeEvent}
                 views={views}
-                events={
-                  filterApplied
-                    ? getAllEvents(filteredData, unAvailableDummyEvents)
-                    : getAllEvents(myEvents, unAvailableDummyEvents)
-                }
+                events={calendarEvents}
                 localizer={localizer}
                 resourceIdAccessor={"employeeId"}
-                resources={filterApplied ? filteredResources : resourceMap}
+                resources={resourcesData}
                 resourceTitleAccessor={resourceTitleAccessor}
                 startAccessor="start"
                 endAccessor="end"
@@ -1323,11 +1339,7 @@ const CalenderView = ({
                 // onEventDrop={moveEvent} // this event we will be used for drag and drop
                 onEventResize={resizeEvent}
                 views={views}
-                events={
-                  filterApplied
-                    ? getAllEvents(filteredData, unAvailableDummyEvents)
-                    : getAllEvents(myEvents, unAvailableDummyEvents)
-                }
+                events={calendarEvents}
                 localizer={localizer}
                 startAccessor="start"
                 endAccessor="end"
