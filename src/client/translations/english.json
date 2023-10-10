@@ -547,5 +547,9 @@
   "USER_ERROR_MESSAGE": "Something went wrong",
   "INVENTORY_COUTN_MSG": "sessions available in client’s inventory",
   "HASH_ERROR": "Invalid Character : Please remove the '#' symbol and try again.",
-  "PART_OF_PACKAGE_ADDON": "This mark signifies that addon is part of one of your packages!"
+  "PART_OF_PACKAGE_ADDON": "This mark signifies that addon is part of one of your packages!",
+  "SERVICES_AND": "services and",
+  "SERVICE_AND": "service and",
+  "SELECTED_ADDON":"add on are selected from the package",
+  "SELECTED_ADDONS":"add ons are selected from the package"
 }

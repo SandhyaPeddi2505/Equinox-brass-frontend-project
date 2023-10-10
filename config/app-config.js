@@ -656,5 +656,9 @@ module.exports = {
     US: 1,
     UK: 5,
     CA: 6
+  },
+  APT_DETAILS: {
+    SERVICE: "service",
+    TOTAL_COUNT: "totalCount"
   }
 };

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Box, Grid, Typography } from "@mui/material";
-import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT, APT_DETAILS } from "@config/app-config";
 
 import CalendarStyles from "../../calendarStyleConstants";
 import { getSumOfDuration } from "@utils/appointment";
@@ -20,7 +20,7 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
   const isSkipCancelFirstRun = useRef(true);
   const [selectedPackageData, setSelectedPackageData] = useState({});
   const [isLoading, setLoading] = useState(false);
-
+  const [servicePackageData, setServicePackageData] = useState([]);
   useEffect(() => {
     if (isSkipCancelFirstRun.current) {
       isSkipCancelFirstRun.current = false;
@@ -35,6 +35,7 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
             const selectedPackageData = _first(
               res.data.filter((servicePackage) => _first(servicePackage?.services).eventCode === service?.eventCode)
             );
+            setServicePackageData(res?.data);
             setSelectedPackageData(selectedPackageData);
           }
           setLoading(false);
@@ -52,6 +53,43 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
     }
   }, []);
 
+  const countServicesByEventCode = (targetEventCode, type) => {
+    let serviceCount = 0;
+    let totalQuantity = 0;
+    for (const item of servicePackageData) {
+      for (const service of item.services) {
+        if (type === APT_DETAILS.SERVICE && service.eventCode === targetEventCode) {
+          serviceCount++;
+        }
+        if (type === APT_DETAILS.TOTAL_COUNT && service.eventCode === targetEventCode) {
+          totalQuantity += item.quantity;
+        }
+      }
+    }
+    return { serviceCount, totalQuantity };
+  };
+
+  const addOns = service?.addons?.map((item) => item.eventCode);
+
+  function countMatchingAddOnData() {
+    let count = 0;
+    for (const item of servicePackageData) {
+      if (item?.services?.some((service) => addOns?.includes(service?.eventCode))) {
+        count++;
+      }
+    }
+    return count;
+  }
+  const addOnsCount =
+    countMatchingAddOnData(addOns) > 1
+      ? countMatchingAddOnData(addOns) + " " + locales[language].SELECTED_ADDONS
+      : countMatchingAddOnData(addOns) + " " + locales[language].SELECTED_ADDON;
+
+  const serviceLength = countServicesByEventCode(service?.eventCode, APT_DETAILS.SERVICE)?.serviceCount;
+  const serviceCount =
+    serviceLength > 1
+      ? serviceLength + " " + locales[language].SERVICES_AND
+      : serviceLength + " " + locales[language].SERVICE_AND;
   return !isLoading ? (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
@@ -131,8 +169,7 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
               <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
                 <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
                 <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                  {`${selectedPackageData?.quantity} [${selectedPackageData?.servicePackageName}] 
-                  ${locales[language].INVENTORY_COUTN_MSG}`}
+                  {`${serviceCount} ${addOnsCount}`}
                 </Typography>
               </Box>
             </Box>
