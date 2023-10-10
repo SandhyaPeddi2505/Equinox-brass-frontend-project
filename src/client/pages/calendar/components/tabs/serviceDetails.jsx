@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Box, Grid, Typography } from "@mui/material";
-import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT, APT_DETAILS } from "@config/app-config";
 
 import CalendarStyles from "../../calendarStyleConstants";
 import { getSumOfDuration } from "@utils/appointment";
@@ -53,27 +53,15 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
     }
   }, []);
 
-  // const totalQuantityByEventCode = (targetEventCode) => {
-  //   let totalQuantity = 0;
-  //   for (const item of servicePackageData) {
-  //     for (const service of item.services) {
-  //       if (service.eventCode === targetEventCode) {
-  //         totalQuantity += item.quantity;
-  //       }
-  //     }
-  //   }
-  //   return totalQuantity;
-  // };
-
   const countServicesByEventCode = (targetEventCode, type) => {
     let serviceCount = 0;
     let totalQuantity = 0;
     for (const item of servicePackageData) {
       for (const service of item.services) {
-        if (type === "service" && service.eventCode === targetEventCode) {
+        if (type === APT_DETAILS.SERVICE && service.eventCode === targetEventCode) {
           serviceCount++;
         }
-        if (type === "totalCount" && service.eventCode === targetEventCode) {
+        if (type === APT_DETAILS.TOTAL_COUNT && service.eventCode === targetEventCode) {
           totalQuantity += item.quantity;
         }
       }
@@ -97,7 +85,7 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
       ? countMatchingAddOnData(addOns) + " " + locales[language].SELECTED_ADDONS
       : countMatchingAddOnData(addOns) + " " + locales[language].SELECTED_ADDON;
 
-  const serviceLength = countServicesByEventCode(service?.eventCode, "service")?.serviceCount;
+  const serviceLength = countServicesByEventCode(service?.eventCode, APT_DETAILS.SERVICE)?.serviceCount;
   const serviceCount =
     serviceLength > 1
       ? serviceLength + " " + locales[language].SERVICES_AND
