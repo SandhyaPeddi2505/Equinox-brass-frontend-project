@@ -244,7 +244,7 @@ function AvailabilityTimeSlots({
       }));
     }
   }, [selectedSlots, availabilities, selectedDate, selectedCriteria]);
-  console.log({ uniqueSlotsData });
+
   function handleSlotSelection(timeSlot, clickValue) {
     setTimeslotClicked(!clickValue);
     setIsRecurring(false);
