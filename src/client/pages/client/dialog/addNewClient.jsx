@@ -27,7 +27,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { closeSnackBar } from "@redux/slices/global";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { get as _get } from "lodash";
+import { get as _get, sortBy as _sortBy } from "lodash";
 import { locales } from "@translations";
 import moment from "moment/moment";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
@@ -113,7 +113,7 @@ const AddNewClient = (props) => {
     const selectedCountry = items.countries[event.target.value];
     if (selectedCountry) {
       const listStates = selectedCountry.states;
-      setListStates(listStates);
+      setListStates(_sortBy(listStates, ["name"], ["asc"]));
     }
   };
 
