@@ -169,9 +169,16 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
               <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
                 <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
                 <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                  {`${serviceCount} ${addOnsCount}`}
+                  {`1/${selectedPackageData?.quantity} [${selectedPackageData?.servicePackageName}] 
+                  ${locales[language].INVENTORY_COUTN_MSG}`}
                 </Typography>
               </Box>
+              {/* <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
+                <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
+                <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                  {`${serviceCount} ${addOnsCount}`}
+                </Typography>
+              </Box> */}
             </Box>
           </Grid>
         )}
