@@ -182,13 +182,13 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
         </Grid>
         {selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
           <Grid item lg={12} md={12}>
-            <Box>
+            <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex"})}>
+              <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
               <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
                 {locales[language].SERVICES}
               </Typography>
             </Box>
-            <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex", paddingLeft: "20px" })}>
-              <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
+            <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex", paddingLeft: "25px" })}>
               <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
                 {`1/${selectedPackageData?.quantity} [${selectedPackageData?.servicePackageName}] 
                 ${locales[language].INVENTORY_COUTN_MSG}`}
@@ -196,7 +196,8 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
             </Box>
             {addOnsPackageData && addOnsPackageData.length > 0 && (
               <>
-                <Box>
+                <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
+                  <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
                   <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
                     {locales[language].ADDONS}
                   </Typography>
@@ -205,8 +206,7 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
                   return (
                     item.addOnQuantity && (
                       <>
-                        <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex", paddingLeft: "20px" })}>
-                          <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
+                        <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex", paddingLeft: "25px" })}>
                           <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
                             {`1/${item?.addOnQuantity} [${item?.addOnName}]
                     ${locales[language].INVENTORY_COUTN_MSG}`}
