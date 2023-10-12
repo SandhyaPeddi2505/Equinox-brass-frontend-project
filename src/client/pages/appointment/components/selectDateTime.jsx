@@ -144,9 +144,9 @@ const SelectDateTime = ({
         const modifiedResponse = {
           any: Boolean(!preferenceValue),
           selectedIdTimeSlots: resp?.result?.filter((e) => [Number(e.employeeId), e.gender].includes(preferenceValue)),
-          unSelectedIdTimeSlots: resp?.result?.filter(
-            (e) => ![Number(e.employeeId), e.gender].includes(preferenceValue)
-          )
+          unSelectedIdTimeSlots: preferenceValue
+            ? []
+            : resp?.result?.filter((e) => ![Number(e.employeeId), e.gender].includes(preferenceValue))
         };
         setAvailabilities({
           ...modifiedResponse,
