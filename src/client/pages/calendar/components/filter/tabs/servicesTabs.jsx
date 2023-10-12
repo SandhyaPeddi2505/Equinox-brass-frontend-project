@@ -16,7 +16,9 @@ const ServicesTab = ({
   serviceGroupsData,
   selectedServiceGroupData,
   handleServiceGroup,
-  handleClose
+  handleClose,
+  setSelectedFilter,
+  selectedFilter
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [expanded, setExpanded] = useState([]);
@@ -64,6 +66,7 @@ const ServicesTab = ({
                       return (
                         <Tab
                           onClick={() => {
+                            console.log(serviceGrp.serviceGroupId);
                             setSelectedGroupId(serviceGrp.serviceGroupId);
                           }}
                           sx={
