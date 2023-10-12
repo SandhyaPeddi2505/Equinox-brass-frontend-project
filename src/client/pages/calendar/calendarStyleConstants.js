@@ -1294,6 +1294,8 @@ const CalendarStyles = () => {
     marginTop: "5px",
     marginBottom: "10px"
   };
+  const cardTypeImg = { height: "24px", width: "24px", alignSelf: "center" };
+
   return {
     notesDescription,
     notesTitle,
@@ -1516,7 +1518,8 @@ const CalendarStyles = () => {
     addNewGiftCard,
     addNewCard,
     saveCardButton,
-    paymentCardContainer
+    paymentCardContainer,
+    cardTypeImg
   };
 };
 

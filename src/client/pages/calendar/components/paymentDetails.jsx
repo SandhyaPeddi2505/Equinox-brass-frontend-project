@@ -1,3 +1,4 @@
+import React, { useEffect, useState, useRef } from "react";
 import {
   Box,
   Button,
@@ -14,8 +15,14 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import { GRATUITY, GRATUITY_PERCENTAGES, REGEX, successMessage, CUSTOM_GRATUITY } from "@config/app-config";
-import React, { useEffect, useState } from "react";
+import {
+  GRATUITY,
+  GRATUITY_PERCENTAGES,
+  REGEX,
+  successMessage,
+  CUSTOM_GRATUITY,
+  STATUS_CHECKS
+} from "@config/app-config";
 import { getPercentage, getPriceFormat, getGratuityType } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -38,6 +45,9 @@ import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { first as _first, get as _get } from "lodash";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentCardOnFile from "../components/collapse/appointmentCardOnFile";
+import { getClientDetails } from "@redux/slices/client/details.slice";
+import { renderCardIcon } from "@utils/client";
+import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 
 export default function PaymentDetails({
   appointmentDetails,
@@ -65,6 +75,8 @@ export default function PaymentDetails({
   const [isEdit, setIsEdit] = useState(false);
   const [isValidForm, setIsValidForm] = useState(true);
   const [isSaveEnable, setIsSaveEnable] = useState(false);
+  const [cardSelected, setCardSelected] = useState(null);
+  const [clientData, setClientData] = useState(null);
   const CUSTOM_GRATUITY_OPTIONS = [
     { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
     _get(CUSTOM_GRATUITY, `[1]`)
@@ -117,7 +129,29 @@ export default function PaymentDetails({
       }
     }
   }, [gratuity, customGratuityType, customGratuityValue]);
-
+  useEffect(() => {
+    if (!clientData && customerDetails && customerDetails?.externalId) {
+      setLoading(true);
+      dispatch(getClientDetails(customerDetails?.externalId))
+        .unwrap()
+        .then((resp) => {
+          setClientData(resp);
+          setCardSelected(
+            _first(resp?.data?.cardOnFile?.filter((x) => x.paySourceId === Number(appointmentDetails?.paysourceId)))
+          );
+          setLoading(false);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err?.message,
+              type: STATUS_CHECKS.ERROR
+            })
+          );
+        });
+    }
+  }, []);
   const handleGratuityEdit = () => {
     setIsEdit(!isEdit);
     setIsSaveEnable(false);
@@ -658,13 +692,28 @@ export default function PaymentDetails({
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].CARD_ON_FILE}</Typography>
-            </Grid>
-            <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
               <img
                 src={EditIconBlue}
                 onClick={() => setIsCardOnFileEdit(!isCardOnFileEdit)}
                 style={CalendarStyles().editIcon}
               />
+            </Grid>
+            <Grid
+              item
+              lg={6}
+              md={6}
+              sx={{ ...CalendarStyles().gridAlignEnd, display: "flex", justifyContent: "flex-end" }}
+            >
+              {renderCardIcon(cardSelected?.cardType) ? (
+                <img src={renderCardIcon(cardSelected?.cardType)} style={CalendarStyles().cardTypeImg} />
+              ) : (
+                <Box sx={{ marginTop: "12px" }}>
+                  <CreditCardOutlinedIcon />
+                </Box>
+              )}
+              <Typography sx={{ ...CalendarStyles().gratuityText, alignSelf: "center" }}>
+                {cardSelected && cardSelected.cardNumber?.substring(cardSelected.cardNumber?.length - 4)}
+              </Typography>
             </Grid>
             <Grid item lg={12} md={12} sx={CalendarStyles().gridAlignStart}>
               <Collapse in={isCardOnFileEdit} timeout="auto" unmountOnExit>
