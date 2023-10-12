@@ -35,19 +35,19 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
         .then((res) => {
           if (res?.data?.length > 0) {
             const selectedPackageData = _first(
-              res.data.filter((servicePackage) => _first(servicePackage?.services).eventCode === service?.eventCode)
+              res.data.filter((servicePackage) => _first(servicePackage?.services)?.eventCode === service?.eventCode)
             );
             setServicePackageData(res?.data);
             setSelectedPackageData(selectedPackageData);
-            if (service.addons && service.addons.length > 0) {
+            if (service?.addons && service?.addons?.length > 0) {
               const addonsData = [];
-              service.addons.map((item) => {
-                const addOnFilteredData = res.data.filter(
-                  (servicePackage) => _first(servicePackage?.services).eventCode === item?.eventCode
+              service?.addons?.map((item) => {
+                const addOnFilteredData = res?.data?.filter(
+                  (servicePackage) => _first(servicePackage?.services)?.eventCode === item?.eventCode
                 );
-                if (addOnFilteredData && addOnFilteredData.length > 0) {
+                if (addOnFilteredData && addOnFilteredData?.length > 0) {
                   addonsData.push({
-                    addOnQuantity: _first(addOnFilteredData).quantity,
+                    addOnQuantity: _first(addOnFilteredData)?.quantity,
                     addOnName: item?.name
                   });
                 }
