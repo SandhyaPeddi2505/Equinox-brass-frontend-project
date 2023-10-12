@@ -17,6 +17,7 @@ import { isEmpty, first as _first } from "lodash";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import SuspenseLoader from "@components/loaders/SuspenseLoader";
 import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
 const FilterDialogTabs = ({
   open,
   onClose,
@@ -287,7 +288,7 @@ const FilterDialogTabs = ({
                         {locales[language].DATE}
                       </Typography>
                       <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
-                        {selectedFilter?.date && moment(selectedFilter.date.$d).format("MM/DD/YYYY")}
+                        {selectedFilter?.date && moment(selectedFilter.date.$d).format(DATE_CONFIG.FULL_MONTH_FORMAT)}
                       </Typography>
                     </>
                   }

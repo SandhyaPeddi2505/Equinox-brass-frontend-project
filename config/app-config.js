@@ -193,7 +193,8 @@ module.exports = {
     HOUR_MINUTE_SECOND: "HH:mm:ss",
     ADD_MINUTES: "minutes",
     DATETIME_FORMAT: "YYYY-MM-DD HH:mm:ss.S",
-    INVALID_DATE: "Invalid date"
+    INVALID_DATE: "Invalid date",
+    FULL_MONTH_FORMAT: "DD MMMM YYYY"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",

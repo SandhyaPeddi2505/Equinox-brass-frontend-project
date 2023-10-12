@@ -66,7 +66,6 @@ const ServicesTab = ({
                       return (
                         <Tab
                           onClick={() => {
-                            console.log(serviceGrp.serviceGroupId);
                             setSelectedGroupId(serviceGrp.serviceGroupId);
                           }}
                           sx={

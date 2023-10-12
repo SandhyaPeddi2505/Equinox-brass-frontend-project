@@ -65,10 +65,10 @@ const PractitionerTab = (props) => {
                       disableElevation
                       sx={FilterStyles().checkBoxStyle}
                       checked={practitionerId.includes(Number(item.employeeId))}
-                      onChange={(event) => handleCheckboxChange(event, item.employeeId, item.fName)}
+                      onChange={(event) => handleCheckboxChange(event, item?.employeeId, item?.fName)}
                     />
                   }
-                  label={item.firstName + " " + item.lastName}
+                  label={item?.firstName + " " + item?.lastName}
                 />
               );
             }
