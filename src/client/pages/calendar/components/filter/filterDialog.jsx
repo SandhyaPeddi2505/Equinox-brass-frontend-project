@@ -57,17 +57,9 @@ const FilterDialogTabs = ({
   // service
   const [serviceGroups, setServiceGroups] = useState([]);
   const [selectedGroupId, setSelectedGroupId] = useState();
-  // const [serviceSelection, setServiceSelection] = useState([]);
   const [selectedServices, setSelectedServices] = useState(filters?.service); // selected serviceid
 
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
-  // const [selectedFilter, setSelectedFilter] = useState({
-  //   cust: null,
-  //   date: filters?.date ? dayjs(filters?.date) : dayjs(new Date(defaultDate)),
-  //   service: [],
-  //   genders: [],
-  //   practitioner: []
-  // });
   // default tab value
   const [value, setValue] = useState(1);
 
