@@ -17,11 +17,7 @@ import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 import { get, isEmpty } from "lodash";
-import {
-  isTimeGreaterThanOrEqual,
-  sortTimeSlots,
-  getUniqueSlotsWithOutOverlapping
-} from "@utils/breakTimingsIntoSlots";
+import { sortTimeSlots, getUniqueSlotsWithOutOverlapping } from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
 import {
   setEventRecurringState,
@@ -235,13 +231,13 @@ function AvailabilityTimeSlots({
         anyGenderSpecific: availabilities.anyGenderSpecific,
         selectedIdTimeSlots: _.groupBy(
           allSelectedSlots.length > 1
-            ? sortTimeSlots(getUniqueObjects(allSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA))
+            ? getUniqueObjects(allSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA)
             : allSelectedSlots,
           APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         ),
         unSelectedIdTimeSlots: _.groupBy(
           allUnSelectedSlots.length > 1
-            ? sortTimeSlots(getUniqueObjects(allUnSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA))
+            ? getUniqueObjects(allUnSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA)
             : allUnSelectedSlots,
           APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         )
