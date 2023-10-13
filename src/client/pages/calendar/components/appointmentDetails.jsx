@@ -290,6 +290,7 @@ const AppointmentDetails = () => {
                     cancellationRemark={appointmentDetails?.cancellationRemark}
                     locationId={appointmentDetails?.locationId}
                     clientId={customerData?.externalId}
+                    timeZone={selectedEvent?.timezone}
                   />
                 </TabPanel>
                 <TabPanel value="2">
