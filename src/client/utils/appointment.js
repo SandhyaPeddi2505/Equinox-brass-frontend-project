@@ -88,7 +88,6 @@ export const renderSlot = (slot) => {
 };
 
 export const convertTime12to24 = (time12h) => {
-  const dateTimeRegex = /^\w+\s\w+\s\d{2}\s\d{4}\s\d{2}:\d{2}:\d{2}\s\w+\+\d{4}\s\(.+\)$/; // Full Date Time format
   const timeRegex = /^(0?[1-9]|1[0-2]):[0-5][0-9]\s[APap][Mm]$/; // Time format
   let tempTime = time12h;
   if (!timeRegex.test(time12h)) {
@@ -103,7 +102,7 @@ export const convertTime12to24 = (time12h) => {
   if (modifier === "PM") {
     hours = parseInt(hours, 10) + 12;
   }
-  return `${hours}:${minutes}`;
+  return Number(hours) <= 9 && hours?.length < 2 ? `0${hours}:${minutes}` : `${hours}:${minutes}`;
 };
 
 export const getName = (userInfo) => {
@@ -136,6 +135,8 @@ export const getTrainerPrefColors = (genderPreference, otherAppointmentTypeId) =
     case "non binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "non-binary":
+      return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
+    case "non_binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "any":
       return { primaryColor: "#E4FAF4", secondaryColor: "#56D8B7" };
@@ -195,17 +196,17 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
         const addons = validServiceData?.addOns;
         if (recurringService) {
-          //recurring service price
-          total += recurringService.recurringCharges;
-          //recurring addons price
-          total += Number(recurringService.addOnRecurringTotalAmount);
-        } else if (!validServiceData?.isPackage) {
+          // total+ recurring service price + recurring addons price
+          total = total + recurringService.recurringCharges + Number(recurringService.addOnRecurringTotalAmount || 0);
+        } else {
           if (addons?.length) {
             // All addons price
-            total += addons?.reduce((acc, eachAddon) => acc + eachAddon.rate, 0);
+            total += addons?.reduce((acc, eachAddon) => !eachAddon.isPackageAddon && acc + eachAddon.rate, 0);
           }
-          // service price
-          total += Number(item.basePrice || 0);
+          if (!validServiceData?.isPackage) {
+            // service price
+            total += Number(item.basePrice || 0);
+          }
         }
       }
     });
@@ -223,15 +224,19 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
         if (recurringService) {
           //recurring service tax
           totalTax += Number(recurringService.recurringTax || 0);
-        } else if (!validServiceData?.isPackage) {
+        } else {
           // All addons tax
           if (addons?.length) {
             totalTax += addons.reduce((acc, eachAddon) => {
-              return acc + (Number(eachAddon.tax?.tax || 0) * Number(eachAddon.rate || 0)) / 100;
+              return acc + eachAddon.isPackageAddon
+                ? 0
+                : (Number(eachAddon.tax?.tax || 0) * Number(eachAddon.rate || 0)) / 100;
             }, 0);
           }
-          // Service tax
-          totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
+          if (!validServiceData?.isPackage) {
+            // Service tax
+            totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
+          }
         }
       }
     });
@@ -520,4 +525,8 @@ export const isPastDate = (dateString) => {
   const targetDate = moment.tz(dateString, DATE_CONFIG.DATETIME_FORMAT, defaultLocation?.timezone);
   const currentDate = moment().tz(defaultLocation?.timezone).startOf("day");
   return targetDate.isBefore(currentDate);
+};
+
+export const getCountryIdByCountryCode = (countries, code) => {
+  return Number(Object.keys(countries).find((x) => countries[x]?.code?.toLowerCase() === code?.toLowerCase()));
 };
