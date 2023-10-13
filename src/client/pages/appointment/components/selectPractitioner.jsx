@@ -59,8 +59,8 @@ const SelectPractitioner = ({
         .then((resp) => {
           setIsLoading(false);
           if (resp) {
-            // setTrainerPref(PRACTITIONER_TYPES.FEMALE);
-            setTrainerPref(resp.data?.preferenceType);
+            setTrainerPref(PRACTITIONER_TYPES.FEMALE);
+            // setTrainerPref(resp.data?.preferenceType);
             setPractitionersByServices(resp.data);
           }
         })
@@ -95,21 +95,22 @@ const SelectPractitioner = ({
         nonBinaryTrainers
       };
 
-      if ([PRACTITIONER_TYPES.MALE].includes(trainerPref)) {
+      if ([PRACTITIONER_TYPES.REQUEST, PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.MALE].includes(trainerPref)) {
         trainersToMap["maleTrainers"] = maleTrainers.map((item) => {
           return { ...item, isVisible: true };
         });
-      } else if ([PRACTITIONER_TYPES.FEMALE].includes(trainerPref)) {
+      } else if (
+        [PRACTITIONER_TYPES.REQUEST, PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.FEMALE].includes(trainerPref)
+      ) {
         trainersToMap["femaleTrainers"] = femaleTrainers.map((item) => {
           return { ...item, isVisible: true };
         });
-      } else if ([PRACTITIONER_TYPES.NA].includes(trainerPref)) {
+      } else if ([PRACTITIONER_TYPES.REQUEST, PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.NA].includes(trainerPref)) {
         trainersToMap["nonBinaryTrainers"] = nonBinaryTrainers.map((item) => {
           return { ...item, isVisible: true };
         });
       }
 
-      // Modify the trainers based on your requirements
       Object.keys(trainersToMap).forEach((key) => {
         if (trainersToMap[key]?.length) {
           trainersToMap[key] = trainersToMap[key].map((item) => ({

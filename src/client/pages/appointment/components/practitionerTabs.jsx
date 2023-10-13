@@ -165,8 +165,9 @@ function PractitionerGroupTabs({
               data.map((item) => {
                 if (
                   searchParam
-                    ? item.firstName.toLowerCase().includes(searchParam.toLowerCase()) ||
-                      item.lastName.toLowerCase().includes(searchParam.toLowerCase())
+                    ? item.isVisible &&
+                      (item.firstName.toLowerCase().includes(searchParam.toLowerCase()) ||
+                        item.lastName.toLowerCase().includes(searchParam.toLowerCase()))
                     : item.id < 0 || item.isVisible
                 ) {
                   return (
