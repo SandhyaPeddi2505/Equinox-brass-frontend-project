@@ -152,7 +152,11 @@ const CalenderView = ({
 
   const calculateCount = (selectedLocation, resource, employee, resoMap) => {
     const isLocationMatch = selectedLocation?.locationId === resource?.locationId || showMyCalendar;
-    const isEventScheduled = resource?.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled";
+    const isEventScheduled =
+      resource?.eventInstanceId !== 0 &&
+      resource?.eventInstanceStatus === "Scheduled" &&
+      resource?.otherAppointmentTypeId &&
+      resource.otherAppointmentTypeId === 0;
     const employeeId = employee?.employeeId;
     const employeeCount = resoMap[employeeId]?.count || 0;
 

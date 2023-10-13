@@ -118,7 +118,10 @@ const CalenderView = ({
                 resoMap[employee?.employeeId] = {
                   ...employee,
                   count:
-                    resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                    resource.eventInstanceId !== 0 &&
+                    resource?.eventInstanceStatus === "Scheduled" &&
+                    resource?.otherAppointmentTypeId &&
+                    resource.otherAppointmentTypeId === 0
                       ? (resoMap[employee?.employeeId]?.count || 0) + 1
                       : resoMap[employee?.employeeId]?.count,
                   fName: employee?.firstName.toLowerCase(),
@@ -127,7 +130,10 @@ const CalenderView = ({
                 resoIds.push(employee?.employeeId);
               } else {
                 resoMap[employee?.employeeId].count =
-                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                  resource.eventInstanceId !== 0 &&
+                  resource?.eventInstanceStatus === "Scheduled" &&
+                  resource?.otherAppointmentTypeId &&
+                  resource.otherAppointmentTypeId === 0
                     ? (resoMap[employee?.employeeId]?.count || 0) + 1
                     : resoMap[employee?.employeeId]?.count;
               }
@@ -649,7 +655,10 @@ const CalenderView = ({
                 resoMap[employee?.employeeId] = {
                   ...employee,
                   count:
-                    resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                    resource.eventInstanceId !== 0 &&
+                    resource?.eventInstanceStatus === "Scheduled" &&
+                    resource?.otherAppointmentTypeId &&
+                    resource.otherAppointmentTypeId === 0
                       ? (resoMap[employee?.employeeId]?.count || 0) + 1
                       : resoMap[employee?.employeeId]?.count,
                   fName: employee?.firstName.toLowerCase(),
@@ -658,7 +667,10 @@ const CalenderView = ({
                 resoIds.push(employee?.employeeId);
               } else {
                 resoMap[employee?.employeeId].count =
-                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                  resource.eventInstanceId !== 0 &&
+                  resource?.eventInstanceStatus === "Scheduled" &&
+                  resource?.otherAppointmentTypeId &&
+                  resource.otherAppointmentTypeId === 0
                     ? (resoMap[employee?.employeeId]?.count || 0) + 1
                     : resoMap[employee?.employeeId]?.count;
               }
