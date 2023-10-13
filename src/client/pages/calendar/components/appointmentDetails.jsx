@@ -60,6 +60,8 @@ const AppointmentDetails = () => {
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
   const [isLessThan24, setIsLessThan24] = useState(false);
   const [isPastAppointment, setIsPastAppointment] = useState(false);
+  const [cardSelectionUpdated, setCardSelectionUpdated] = useState(null);
+
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -118,8 +120,11 @@ const AppointmentDetails = () => {
   };
 
   useEffect(() => {
-    fetchEventDetails();
-  }, []);
+    if (!appointmentDetails || cardSelectionUpdated) {
+      fetchEventDetails();
+      setCardSelectionUpdated(null);
+    }
+  }, [cardSelectionUpdated]);
 
   useEffect(() => {
     if (isCheckIn) {
@@ -295,6 +300,7 @@ const AppointmentDetails = () => {
                     cancellationRemark={appointmentDetails?.cancellationRemark}
                     locationId={appointmentDetails?.locationId}
                     clientId={customerData?.externalId}
+                    timeZone={selectedEvent?.timezone}
                   />
                 </TabPanel>
                 <TabPanel value="2">
@@ -327,6 +333,7 @@ const AppointmentDetails = () => {
               name: customerData?.serviceDetail?.name
             })}
             currencyCode={currencyCode}
+            setCardSelectionUpdated={setCardSelectionUpdated}
           />
         </Grid>
       </Grid>
