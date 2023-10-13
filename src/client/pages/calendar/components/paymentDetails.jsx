@@ -711,7 +711,7 @@ export default function PaymentDetails({
                   <CreditCardOutlinedIcon />
                 </Box>
               )}
-              <Typography sx={{ ...CalendarStyles().gratuityText, alignSelf: "center" }}>
+              <Typography sx={{ ...CalendarStyles().selectedCardText }}>
                 {cardSelected && cardSelected.cardNumber?.substring(cardSelected.cardNumber?.length - 4)}
               </Typography>
             </Grid>

@@ -78,6 +78,15 @@ const CalendarStyles = () => {
     fontSize: "12px",
     display: "inline-block"
   };
+
+  const selectedCardText = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px",
+    display: "inline-block",
+    marginLeft: "5px",
+    alignSelf: "center"
+  };
   const editIcon = {
     padding: "0px 5px",
     width: "20px",
@@ -1467,6 +1476,7 @@ const CalendarStyles = () => {
     gridAlignEnd,
     editIcon,
     gratuityText,
+    selectedCardText,
     updateDialog,
     fullWidth,
     flexSpaceBetween,
