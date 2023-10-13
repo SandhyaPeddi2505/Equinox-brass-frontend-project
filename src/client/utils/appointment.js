@@ -224,15 +224,19 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
         if (recurringService) {
           //recurring service tax
           totalTax += Number(recurringService.recurringTax || 0);
-        } else if (!validServiceData?.isPackage) {
+        } else {
           // All addons tax
           if (addons?.length) {
             totalTax += addons.reduce((acc, eachAddon) => {
-              return acc + (Number(eachAddon.tax?.tax || 0) * Number(eachAddon.rate || 0)) / 100;
+              return acc + eachAddon.isPackageAddon
+                ? 0
+                : (Number(eachAddon.tax?.tax || 0) * Number(eachAddon.rate || 0)) / 100;
             }, 0);
           }
-          // Service tax
-          totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
+          if (!validServiceData?.isPackage) {
+            // Service tax
+            totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
+          }
         }
       }
     });
