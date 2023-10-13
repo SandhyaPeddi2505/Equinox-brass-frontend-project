@@ -57,7 +57,8 @@ export default function PaymentDetails({
   selectedEvent,
   setIsPaid,
   serviceName,
-  currencyCode
+  currencyCode,
+  setCardSelectionUpdated
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -721,6 +722,7 @@ export default function PaymentDetails({
                   appointmentDetails={appointmentDetails}
                   selectedEvent={selectedEvent}
                   currentUserId={currentUserId}
+                  setCardSelectionUpdated={setCardSelectionUpdated}
                 />
               </Collapse>
             </Grid>
