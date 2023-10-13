@@ -118,7 +118,9 @@ const AppointmentDetails = () => {
   };
 
   useEffect(() => {
-    fetchEventDetails();
+    if (!appointmentDetails) {
+      fetchEventDetails();
+    }
   }, []);
 
   useEffect(() => {
