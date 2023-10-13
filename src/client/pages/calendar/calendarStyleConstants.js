@@ -288,12 +288,13 @@ const CalendarStyles = () => {
     fontSize: "12px",
     color: "#000",
     fontWeight: "400",
-    paddingTop: "4px"
+    paddingTop: "4px",
+    lineHeight: "12px"
   };
   const eventDurationText = {
     fontWeight: "400",
     fontSize: "12px",
-    lineHeight: "18px",
+    lineHeight: "10px",
     textIndent: 0, // Adjust this value based on the desired leading
     color: "#44455D",
     marginTop: "5px"
@@ -464,10 +465,9 @@ const CalendarStyles = () => {
     color: "#A1A2AE"
   };
   const textAlignEnd = { textAlign: "end" };
-  const redFlag = { position: "absolute", right: "5px", top: "0px" };
+  const redFlag = { position: "absolute", right: "5px", top: "0px", zIndex: "400" };
   const clientNameText = {
     display: "flex",
-    justifyContent: "space-between",
     padding: "4px 0px 2px"
   };
   const calendarContainer = { width: "100%", backgroundColor: "#fff", position: "relative" };
@@ -481,10 +481,11 @@ const CalendarStyles = () => {
     fontSize: "10px",
     fontWeight: "600",
     lineHeight: "12px",
-    textTransform: "capitalize",
     marginTop: "3px",
     marginRight: "0px",
-    marginLeft: "0px"
+    marginLeft: "0px",
+    position: "absolute",
+    right: "5px"
   };
   const clientTypeText = {
     fontWeight: "400",
@@ -595,7 +596,7 @@ const CalendarStyles = () => {
     position: "absolute",
     left: "0px",
     top: "14px",
-    zIndex: "9999"
+    zIndex: "1200"
   };
 
   const rightScrollButton = {
@@ -1220,6 +1221,68 @@ const CalendarStyles = () => {
     color: "#fc7693"
   };
   const cancelCountText = { width: "100%", color: "#fc7693", fontWeight: "bold", cursor: "pointer" };
+  const cardOnFileContainer = {
+    // padding: "18px"
+    margin: "0px 10px"
+  };
+  const paymentCardPaper = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "260px",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    border: 1,
+    borderColor: (theme) => theme.palette.secondary.lightGrey,
+    borderRadius: "8px"
+  };
+  const paymentCardBox = {
+    display: "flex",
+    justifyContent: "space-between",
+    border: 1,
+    borderColor: "#EBEBED",
+    borderRadius: "4px",
+    mt: 2,
+    pr: 1
+  };
+
+  const addNewGiftCard = {
+    border: "1px solid rgba(235, 235, 237, 1)",
+    borderRadius: "4px",
+    padding: 1,
+    marginTop: "24px",
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "12px",
+    textAlign: "center",
+    cursor: "pointer",
+    color: "#84858F",
+    display: "flex",
+    justifyContent: "center"
+  };
+
+  const addNewCard = {
+    border: "1px solid rgba(235, 235, 237, 1)",
+    borderRadius: "4px",
+    padding: 1,
+    marginTop: "24px",
+    marginBottom: "10px",
+    fontWeight: "400",
+    fontSize: "12px",
+    textAlign: "center",
+    cursor: "pointer",
+    color: "#84858F",
+    display: "flex",
+    justifyContent: "center"
+  };
+
+  const saveCardButton = {
+    display: "flex",
+    justifyContent: "flex-end",
+    padding: "10px"
+  };
+
+  const paymentCardContainer = {
+    margin: "0px 10px"
+  };
 
   const notesTitle = {
     fontWeight: "600",
@@ -1446,7 +1509,14 @@ const CalendarStyles = () => {
     clientDetailsBox,
     paidClientDetailsBox,
     recurringIcon,
-    cancelledApptText
+    cancelledApptText,
+    cardOnFileContainer,
+    paymentCardBox,
+    paymentCardPaper,
+    addNewGiftCard,
+    addNewCard,
+    saveCardButton,
+    paymentCardContainer
   };
 };
 

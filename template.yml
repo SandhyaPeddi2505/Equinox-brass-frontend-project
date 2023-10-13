@@ -4,6 +4,9 @@ Description: brass-frontend
 # Should everything be spa or brass or daytune?  We should probably be consistent with naming conventions.
 # Should we make everything px-brass or px-spa or just brass- or spa- instead of px-core?
 Parameters:
+  spaAcmCertificateArn:
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /spa/spa-cretificate-arn
   ContainerImageParameter:
     Description: The container image to deploy
     Type: String
@@ -49,7 +52,7 @@ Mappings:
       Cpu: 2048
       Memory: 4096
       NodeEnv: production
-      DomainName: 'brass.spa.equinox.com'
+      DomainName: 'spa.equinox.com'
       Scheme: internet-facing
 Conditions: 
   IsPublic: !Equals [ !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'Scheme' ], internet-facing ]    
@@ -272,7 +275,7 @@ Resources:
     Type: AWS::ElasticLoadBalancingV2::Listener
     Properties:
       Certificates:
-        - CertificateArn: !ImportValue spaAcmCertificateArn
+        - CertificateArn: !Ref spaAcmCertificateArn
       DefaultActions:
         - Type: fixed-response
           FixedResponseConfig:

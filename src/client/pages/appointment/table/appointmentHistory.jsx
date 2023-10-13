@@ -1,10 +1,8 @@
 import * as React from "react";
 
-import { APPOINTMENT_STATUS, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 
 import Box from "@mui/material/Box";
-import Chip from "@mui/material/Chip";
-import ClientStyles from "../../client/ClientStyleConstants";
 import PropTypes from "prop-types";
 import ServiceStyles from "@pages/client/ClientStyleConstants.js";
 import Table from "@mui/material/Table";
@@ -13,22 +11,29 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import { getCurrencyByCountryCode } from "@utils/common.js";
-import { locales } from "@translations";
+import { first as _first } from "lodash";
+import { getCurrencyByCountryCode, renderAppointmentStatus } from "@utils/common.js";
 import moment from "moment";
 import { useSelector } from "react-redux";
 
+require("moment-timezone");
+
 function Row(props) {
-  const { row } = props;
-  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode)
+  const { row, locations } = props;
+  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const timezone = _first(locations?.filter((location) => location.id === row.locationId))?.timezone;
   let addOnAmount = 0;
   row?.serviceDetails?.map((service) =>
     service.addons?.map((addon) => {
       addOnAmount = addOnAmount + (addon?.rate || 0) + (addon?.taxAmount || 0);
     })
   );
+
+  const isApptCompleted = moment.tz(row.dateAndTime, timezone).isBefore(moment.tz(new Date(), timezone));
+  const apptDate = moment.tz(row.dateAndTime, timezone).format(DATE_CONFIG.DATE_FORMAT);
+  const apptTime = moment.tz(row.dateAndTime, timezone).format(TIME_FORMAT.TIME);
   const grandTotal = parseFloat((row?.paymentDetails?.grandTotal + addOnAmount).toFixed(2));
   return (
     <React.Fragment>
@@ -37,14 +42,7 @@ function Row(props) {
           {row.serviceName}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.dateAndTime ? (
-            <>
-              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
-            </>
-          ) : (
-            "--"
-          )}
+          {row.dateAndTime ? <>{`${apptDate} | ${apptTime}`}</> : "--"}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.location}
@@ -53,13 +51,7 @@ function Row(props) {
           {countryCurrancy} {grandTotal}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {(row.status === APPOINTMENT_STATUS.SCHEDULED && moment(new Date(row?.dateAndTime)).isBefore(moment(new Date()))) ? (
-            <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
-          ) : (row.status === APPOINTMENT_STATUS.SCHEDULED) ? (
-            <Chip label={locales[language].SCHEDULED} sx={ClientStyles().nonMemberChip}></Chip>
-          ) : (
-          <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
-          )}
+          {renderAppointmentStatus(row.status, language, isApptCompleted)}
         </TableCell>
       </TableRow>
     </React.Fragment>
@@ -86,7 +78,10 @@ Row.propTypes = {
 
 export default function AppointmentHistoryTable(props) {
   const { cell, appointmentHistoryData } = props;
-
+  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+  const filteredData = appointmentHistoryData?.length
+    ? appointmentHistoryData.filter((event) => event.cancelledReason !== "Rescheduled")
+    : [];
   return (
     <Box>
       <TableContainer>
@@ -95,7 +90,7 @@ export default function AppointmentHistoryTable(props) {
             <TableRow>
               {cell.map((cellName) => {
                 return (
-                  <TableCell align="left" sx={ServiceStyles().tableHead}>
+                  <TableCell key={cellName} align="left" sx={ServiceStyles().tableHead}>
                     {cellName}
                   </TableCell>
                 );
@@ -103,8 +98,8 @@ export default function AppointmentHistoryTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {appointmentHistoryData?.length
-              ? appointmentHistoryData.map((row, index) => <Row key={index} row={row} />)
+            {filteredData?.length
+              ? filteredData.map((row) => <Row key={row.eventInstanceId} row={row} locations={locations} />)
               : ""}
           </TableBody>
         </Table>

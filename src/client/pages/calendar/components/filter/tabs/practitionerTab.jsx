@@ -21,15 +21,20 @@ const PractitionerTab = (props) => {
   const female = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
   const nonBinary = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
 
-  const handleCheckboxChange = (event, id) => {
+  const handleCheckboxChange = (event, id, fname) => {
+    let filterVals = props.selectedFilter;
+    const numValue = Number(id);
     const isChecked = event.target.checked;
     setPractitionerId((prevSelectedIds) => {
       if (isChecked) {
-        return [...prevSelectedIds, id];
+        filterVals.practitioner = [...filterVals.practitioner, { id: numValue, name: fname }];
+        return [...prevSelectedIds, numValue];
       } else {
-        return prevSelectedIds.filter((pId) => pId !== id);
+        filterVals.practitioner = filterVals.practitioner.filter((pId) => pId.id !== numValue);
+        return prevSelectedIds.filter((pId) => pId !== numValue);
       }
     });
+    props.setSelectedFilter(filterVals);
   };
   const getRadioOptions = (data, label, field) => {
     return (
@@ -59,11 +64,11 @@ const PractitionerTab = (props) => {
                       disableRipple
                       disableElevation
                       sx={FilterStyles().checkBoxStyle}
-                      checked={practitionerId.includes(item.employeeId)}
-                      onChange={(event) => handleCheckboxChange(event, item.employeeId)}
+                      checked={practitionerId.includes(Number(item.employeeId))}
+                      onChange={(event) => handleCheckboxChange(event, item?.employeeId, item?.fName)}
                     />
                   }
-                  label={item.firstName + " " + item.lastName}
+                  label={item?.firstName + " " + item?.lastName}
                 />
               );
             }

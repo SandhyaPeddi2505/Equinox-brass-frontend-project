@@ -92,61 +92,7 @@ const Users = () => {
   const navigations = useSelector((state) => state.navigationMenus);
 
   const createdBy = navigations?.data?.userId;
-  const handleChange = (event) => {
-    setIsLoading(true);
-    const targetUser =
-      userList.length > 0 &&
-      userList.filter((user) => {
-        if (String(user.userId) === String(event.target.id)) {
-          return user;
-        }
-      });
-    const payload = {
-      validationOnly: true,
-      ignoreWarnings: true,
-      user: {
-        userId: targetUser[0]?.userId,
-        externalId: targetUser[0]?.externalId || "",
-        firstName: targetUser[0].firstName || "",
-        lastName: targetUser[0].lastName || "",
-        applicationId: 1,
-        phoneNumber: targetUser[0].phoneNumber || "",
-        email: targetUser[0]?.email || "",
-        accessLocked: !event?.target?.checked,
-        userLocationRoles: targetUser[0]?.userLocationRoles || null
-      },
-      modifiedBy: {
-        userId: createdBy,
-        role: "MEMBER"
-      },
-      asyncRequest: true
-    };
-    dispatch(updateUser(payload))
-      .unwrap()
-      .then((response) => {
-        getUsersList();
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: successMessage.userUpdated,
-            type: "success"
-          })
-        );
-      })
-      .catch((err) => {
-        getUsersList();
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
-  };
-
+ 
   const CustomTooltip = styled(({ className, ...props }) => <Tooltip {...props} classes={{ popper: className }} />)(
     ({ theme }) => ({
       [`& .${tooltipClasses.tooltip}`]: {
@@ -300,6 +246,8 @@ const Users = () => {
         );
         setDeleteOpen(!isDeleteOpen);
         setIsLoading(false);
+        setsearchedValue("");
+        setFilteredList([]);
         getUsersList();
       })
       .catch((err) => {
@@ -332,23 +280,22 @@ const Users = () => {
     setIsEdit(!isEdit);
   };
   const searchValue = (event) => {
-    const searchVal = event.target.value;
     setsearchedValue(event.target.value);
-    if (searchVal === "") {
+    if (searchedValue === "") {
       setFilteredList(userList);
       return;
     }
     const filterBySearch = userList.filter((item) => {
-      if (item.firstName.toLowerCase().includes(searchVal.toLowerCase())) {
+      if (item.firstName.toLowerCase().includes(searchedValue.toLowerCase())) {
         return item;
-      } else if (item.lastName.toLowerCase().includes(searchVal.toLowerCase())) {
+      } else if (item.lastName.toLowerCase().includes(searchedValue.toLowerCase())) {
         return item;
-      } else if (item.email.toLowerCase().includes(searchVal.toLowerCase())) {
+      } else if (item.email.toLowerCase().includes(searchedValue.toLowerCase())) {
         return item;
       } else if (item.userLocationRoles && item.userLocationRoles.length > 0) {
         let matchningItem = null;
         item.userLocationRoles.filter((loc) => {
-          if (loc.locationName.toLowerCase().includes(searchVal.toLowerCase())) {
+          if (loc.locationName.toLowerCase().includes(searchedValue.toLowerCase())) {
             matchningItem = item;
           }
         });
@@ -385,6 +332,8 @@ const Users = () => {
           size="small"
           sx={UserStyles().subHeaderTextField}
           label={locales[language].SEARCH_USERS}
+          value={searchedValue}
+          defaultValue={""}
           onChange={searchValue}
           InputProps={{
             endAdornment: (

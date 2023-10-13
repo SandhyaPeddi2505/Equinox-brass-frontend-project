@@ -2,7 +2,6 @@ import {
   ACTUAL_WEEK_VALUES,
   RECURRENT_WEEK_VALUES,
   RECURRING_TYPES,
-  RECURRING_TYPES_V2,
   RECURRING_TYPES_V2_ENUM,
   constants,
   dayOfWeek,
@@ -122,19 +121,25 @@ export const renderRecurringText = (selections, recurringType, recurringFrequenc
       );
   }
 };
-export const getWeekdayOccurrences = (momentStartDate, momentEndDate, selectedWeekdays) => {
-  const weekdaysOccurrences = [0, 0, 0, 0, 0, 0, 0];
-  const modifiedWeekDays = selectedWeekdays.map((day) => (day === 7 ? 0 : day));
-  while (momentStartDate.isSameOrBefore(momentEndDate)) {
-    const weekday = getMomentDate(momentStartDate).getDay();
-    if (modifiedWeekDays.includes(weekday)) {
-      weekdaysOccurrences[weekday]++;
+export function getWeekdayOccurrences(startDate, endDate, selectedWeekdays, recurrenceFrequencyInWeeks) {
+  const appointmentDates = [];
+  let currentDate = moment(startDate);
+  const weekdays = selectedWeekdays.map((day) => (day === 7 ? 0 : day)); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+  while (currentDate.isSameOrBefore(endDate)) {
+    const currentDayOfWeek = currentDate.day();
+
+    if (weekdays.includes(currentDayOfWeek)) {
+      appointmentDates.push(currentDate.clone());
     }
-    momentStartDate = momentStartDate.add(1, "days");
+
+    currentDate.add(1, "day");
+    if (currentDayOfWeek === 6) {
+      currentDate.add(recurrenceFrequencyInWeeks - 1, "weeks");
+    }
   }
 
-  return weekdaysOccurrences;
-};
+  return appointmentDates;
+}
 
 // Helper function to get  number of appointments for a given date range and recurring data
 export const getNumberOfAppointments = (recurringData) => {
@@ -144,8 +149,9 @@ export const getNumberOfAppointments = (recurringData) => {
   const frequency = recurringData.recurring_frequency;
   if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
     const selectedWeekdays = recurringData?.recurring_type_selections?.week;
-    const occurrences = getWeekdayOccurrences(momentStartDate, momentEndDate, selectedWeekdays);
-    totalAppointments = occurrences.reduce((acc, count) => acc + count, 0);
+    const occurrences = getWeekdayOccurrences(momentStartDate, momentEndDate, selectedWeekdays, Number(frequency));
+
+    totalAppointments = occurrences?.length;
   } else if (recurringData.recurring_type === RECURRING_TYPES.DAY) {
     const daysInterval = Number(recurringData?.recurring_type_selections?.day);
     while (momentStartDate.isSameOrBefore(momentEndDate)) {
@@ -179,7 +185,11 @@ export const getNumberOfAppointments = (recurringData) => {
       }
     }
   }
-  if (recurringData.recurring_type !== RECURRING_TYPES.DAY && Number(frequency) > 1 && totalAppointments > 1) {
+  if (
+    [RECURRING_TYPES.MONTH].includes(recurringData.recurring_type) &&
+    Number(frequency) > 1 &&
+    totalAppointments > 1
+  ) {
     const appointmentsNumber = totalAppointments / Number(frequency);
     totalAppointments = appointmentsNumber % 1 === 0 ? appointmentsNumber : Math.ceil(appointmentsNumber);
   }

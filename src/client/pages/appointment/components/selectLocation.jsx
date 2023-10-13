@@ -51,12 +51,7 @@ const SelectLocation = ({
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
 
-  const isSkipRun = useRef(true);
   useEffect(() => {
-    if (isSkipRun.current) {
-      isSkipRun.current = false;
-      return;
-    }
     if (
       !isDisableFormValues &&
       !isEmpty(allMasterLocations) &&
@@ -72,12 +67,7 @@ const SelectLocation = ({
     }
   }, [isDisableFormValues, preferredLocationName, selectedSPALocation, allMasterLocations]);
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (clientID && !isFormEditMode) {
       setIsLoading(true);
       dispatch(masterLocationsById(clientID))
@@ -93,12 +83,7 @@ const SelectLocation = ({
     }
   }, [clientID, isFormEditMode]);
 
-  const isSkipSecondRun = useRef(true);
   useEffect(() => {
-    if (isSkipSecondRun.current) {
-      isSkipSecondRun.current = false;
-      return;
-    }
     if (locationData && !isEmpty(locationData) && !selectedStates?.location) {
       const data = locationData.find((item) => item.type === constants.locationType);
       const defaultLocation = data || null;
@@ -112,12 +97,7 @@ const SelectLocation = ({
     }
   }, [locationData, selectedStates]);
 
-  const isSkipDuplicateRun = useRef(true);
   useEffect(() => {
-    if (isSkipDuplicateRun.current) {
-      isSkipDuplicateRun.current = false;
-      return;
-    }
     dispatch(masterAllLocations()).then((resp) => {
       setAllMasterLocations(resp?.payload?.data);
     });

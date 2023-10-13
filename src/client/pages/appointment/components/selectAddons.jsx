@@ -8,20 +8,23 @@ import {
   IconButton,
   Typography
 } from "@mui/material";
-import React, { useEffect, useState, useRef } from "react";
-import CloseIcon from "@mui/icons-material/Close";
-import SearchInput from "@pages/appointment/components/searchInput";
-import YourAddOnSelection from "@pages/appointment/components/yourAddonSelections";
-import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
-import { locales } from "@translations";
+import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
-import { showSnackBar } from "@redux/slices/global";
+
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import Backdrop from "@components/loader";
-import { getFullServiceName } from "../../../utils/appointment";
+import CloseIcon from "@mui/icons-material/Close";
 import CustomTooltip from "./tootlTip";
-import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import { SERVICE_TYPES } from "@config/app-config";
+import SearchInput from "@pages/appointment/components/searchInput";
+import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+import YourAddOnSelection from "@pages/appointment/components/yourAddonSelections";
+import { first as _first } from "lodash";
+import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
+import { getFullServiceName } from "../../../utils/appointment";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+
 function SelectAddons({
   selectedServicesList,
   serviceAddOns,
@@ -40,12 +43,11 @@ function SelectAddons({
   const servicePackagesData = useSelector((state) => state?.servicePackage?.data?.data);
   const dispatch = useDispatch();
 
-  const isSkipFirstRun = useRef(true);
+  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
+  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+  const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
+
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     const serviceIdsList = selectedServicesList?.length ? selectedServicesList.map((item) => item.id) : [];
     if (serviceIdsList?.length) {
       const payload = {
@@ -94,7 +96,10 @@ function SelectAddons({
     let addOnData;
     if (servicePackagesData?.length) {
       servicePackagesData.forEach((element) => {
-        if (element.services?.length) {
+        if (
+          element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase() &&
+          element.services?.length
+        ) {
           element.services.forEach((item) => {
             if (
               item.eventServiceType === SERVICE_TYPES.ADDONS &&
@@ -156,11 +161,11 @@ function SelectAddons({
                             if (item.name.toLowerCase().includes(searchParam)) {
                               const addOnPackage = isAddOnAvailableInPackages(item.eventCode);
                               return (
-                                <Grid item lg={12} md={12} key={item.id}>
+                                <Grid item lg={12} md={12} key={item.id} sx={{ display: "flex", paddingRight: "10px" }}>
                                   <FormControlLabel
                                     key={item.id}
                                     disabled={isFormEditMode}
-                                    sx={AppointmentStyles().anyPractitioner}
+                                    sx={{ ...AppointmentStyles().anyPractitioner, marginRight: "5px" }}
                                     control={
                                       <Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />
                                     }
@@ -184,13 +189,13 @@ function SelectAddons({
                                   />
                                   {Boolean(addOnPackage) && (
                                     <CustomTooltip
-                                      title={locales[language].PART_OF_PACKAGE}
+                                      title={locales[language].PART_OF_PACKAGE_ADDON}
                                       placement="right"
                                       size="lg"
                                       variant="outline"
                                       color=""
                                     >
-                                      <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                                      <img src={ServiceToolTipIcon} style={AppointmentStyles().addonToolTipIcon} />
                                     </CustomTooltip>
                                   )}
                                 </Grid>

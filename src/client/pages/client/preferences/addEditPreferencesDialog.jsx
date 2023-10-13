@@ -119,8 +119,6 @@ const AddNewPreference = ({ open, handleClose, formEditMode, currentClientId, cl
     dispatch(formEditMode ? editPreference(postPayload) : addPreference(postPayload))
       .unwrap()
       .then((resp) => {
-        setRefreshList(true);
-        handleClose();
         handleSetOperationDialog();
         setLoading(false);
       })
@@ -198,7 +196,11 @@ const AddNewPreference = ({ open, handleClose, formEditMode, currentClientId, cl
 
             <Button
               autoFocus
-              onClick={() => setOperationDialog(!operationDialog)}
+              onClick={() => {
+                setOperationDialog(!operationDialog);
+                setRefreshList(true);
+                handleClose();
+              }}
               sx={ClientStyles().doneSuccessModuleButton}
             >
               {locales[language].DONE}

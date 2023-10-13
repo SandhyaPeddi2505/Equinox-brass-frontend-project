@@ -832,11 +832,7 @@ scrollbar-width: none;
   flex-direction: column
 }
 .rbc-day-slot .rbc-event {
-  margin: 1px 2px !important;
   width: 96% !important; 
-}
-.rbc-day-slot .rbc-event:nth-child(even) {
-  margin-top: 4px !important;
 }
 .rbc-addons-dnd-resizable {
   width: 100% !important

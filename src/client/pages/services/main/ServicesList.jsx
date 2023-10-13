@@ -16,6 +16,8 @@ import { Search } from "@mui/icons-material";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import { getAllFathers } from "@utils/appointment";
+import { first as _first, uniq as _uniq } from "lodash";
 
 function ServicesList({
   servicesListData,
@@ -40,12 +42,54 @@ function ServicesList({
     setServiceAutoCompleteList(servicesListData);
   }, [servicesListData, selectedGroupId]);
 
-  const handleChange = (prop) => (event) => {
+  const handleChange = (event) => {
     setSearchService(event?.target?.value);
-    const filteredServiceList = servicesListData?.filter(({ serviceName }) => {
-      return serviceName?.toLowerCase()?.includes(event?.target?.value?.toLowerCase());
-    });
-    setServiceAutoCompleteList(filteredServiceList || servicesListData);
+    let parentServiceIdsList = [];
+    const filterServices = (data, searchText) => {
+      if (searchText === "") {
+        return data;
+      }
+      const filtered = data.filter((service) => {
+        if (service?.serviceName) {
+          return service.serviceName.toLowerCase().includes(searchText.toLowerCase());
+        }
+        return false;
+      });
+      data.forEach((service) => {
+        if (service?.services?.length > 0) {
+          const childFiltered = filterServices(service.services, searchText);
+          filtered.push(...childFiltered);
+        }
+      });
+      return filtered;
+    };
+    let filteredServices = filterServices(servicesListData, event?.target?.value);
+    if (filteredServices?.length) {
+      filteredServices.forEach((service) => {
+        if (service?.parentServiceId) {
+          parentServiceIdsList.push(service?.parentServiceId);
+          getAllFathers(service.serviceId, servicesListData, parentServiceIdsList);
+        }
+      });
+      if (parentServiceIdsList?.length) {
+        const getParentServices = (data, idList, newData) => {
+          data.forEach((element) => {
+            if (idList.includes(element?.serviceId)) {
+              newData.push(element);
+              if (element?.services?.length) {
+                getParentServices(element.services, idList, newData);
+              }
+            }
+          });
+        };
+        let newData = [];
+        getParentServices(servicesListData, parentServiceIdsList, newData);
+        filteredServices.push(...newData);
+      }
+      filteredServices = _uniq(filteredServices.filter((item) => !item?.parentServiceId));
+    }
+
+    setServiceAutoCompleteList(filteredServices || servicesListData);
   };
 
   useEffect(() => {
@@ -59,16 +103,25 @@ function ServicesList({
   }, []);
   const isChildSelected = (service) => {
     const isChildSel =
-      service?.services.length > 0 &&
-      service?.services.filter((s) => {
-        if (s.serviceId === selectedService?.serviceId) return s;
+      service?.services?.length > 0 &&
+      service?.services?.filter((s) => {
+        if (
+          s.serviceId === selectedService?.serviceId ||
+          (searchService && s.serviceName.toLowerCase().includes(searchService?.toLowerCase()))
+        ) {
+          return s;
+        }
       });
     const isGrandChildSel =
-      isChildSel.length > 0 &&
-      isChildSel[0]?.services?.some((s) => {
-        if (s.serviceId === selectedService?.serviceId) return s;
+      isChildSel?.length > 0 &&
+      _first(isChildSel)?.services?.some((s) => {
+        if (
+          s.serviceId === selectedService?.serviceId ||
+          (searchService && s.serviceName.toLowerCase().includes(searchService?.toLowerCase()))
+        )
+          return s;
       });
-    return isChildSel.length > 0 || isGrandChildSel;
+    return isChildSel?.length > 0 || isGrandChildSel;
   };
   return (
     <Box sx={ServiceStyles().parentBoxList}>
@@ -89,7 +142,7 @@ function ServicesList({
                 variant="outlined"
                 fullWidth
                 value={searchService}
-                onChange={handleChange()}
+                onChange={(e) => handleChange(e)}
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
@@ -114,9 +167,7 @@ function ServicesList({
                       newlyAddedServiceId && setNewlyAddedServiceId(0);
                       setSelectedService(service);
                     }}
-                    disablePadding
                     disableRipple
-                    disableFocusRipple
                     sx={ServiceStyles().listItemButton}
                     selected={
                       newlyAddedServiceId > 0
@@ -158,6 +209,8 @@ function ServicesList({
                           )
                     }
                     isChildSelected={isChildSelected(service)}
+                    searchParam={searchService}
+                    isChildSelectedFunc={isChildSelected}
                   />
                 </ListItem>
               )

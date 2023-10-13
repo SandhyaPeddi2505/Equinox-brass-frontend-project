@@ -39,7 +39,6 @@ function PractitionerGroupTabs({
   setSelectedPractitionerId,
   isLoading,
   practitionerValues,
-  practitionerId,
   setSelectedSlots,
   trainerId
 }) {
@@ -95,12 +94,7 @@ function PractitionerGroupTabs({
     setPractitionerDetails(updatedServiceSelectionGrouped);
   };
   // to preselect practitioner for appointment from calender
-  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
     if (trainerId && practitionerData?.length && serviceSelectionGrouped?.length) {
       serviceSelectionGrouped.forEach((element) => {
         if (element?.services?.length) {
@@ -117,6 +111,7 @@ function PractitionerGroupTabs({
 
   const handleRadioChange = (pId) => {
     setSelectedGender(pId);
+    setSelectedSlots((prev) => (prev?.length ? prev.filter((e) => e.serviceId !== serviceId) : []));
     updatePractitionerId(serviceId, false, pId);
   };
 
@@ -218,30 +213,28 @@ function PractitionerGroupTabs({
             serviceSelectionGrouped?.map((serviceGrp) => {
               const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
               return (
-                <>
-                  <Tab
-                    onClick={() => {
-                      getGroupData(
-                        serviceGrp.serviceGroupId,
-                        serviceGrp.services?.length && _first(serviceGrp.services)?.id
-                      );
-                    }}
-                    sx={
-                      selectedCriteria.groupId === serviceGrp.serviceGroupId
-                        ? ServiceStyles().activeServiceGroupAppointment
-                        : ServiceStyles().deactiveServiceGroupAppointment
-                    }
-                    icon={
-                      <Box sx={AppointmentStyles().tabsButton}>
-                        {IconURL && <img src={IconURL} alt="no-icon" style={{ marginLeft: "15px" }} />}
-                        <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                          {serviceGrp.serviceGroupName}
-                        </Typography>
-                      </Box>
-                    }
-                    key={serviceGrp.serviceGroupId}
-                  ></Tab>
-                </>
+                <Tab
+                  onClick={() => {
+                    getGroupData(
+                      serviceGrp.serviceGroupId,
+                      serviceGrp.services?.length && _first(serviceGrp.services)?.id
+                    );
+                  }}
+                  sx={
+                    selectedCriteria.groupId === serviceGrp.serviceGroupId
+                      ? ServiceStyles().activeServiceGroupAppointment
+                      : ServiceStyles().deactiveServiceGroupAppointment
+                  }
+                  icon={
+                    <Box sx={AppointmentStyles().tabsButton}>
+                      {IconURL && <img src={IconURL} alt="no-icon" style={{ marginLeft: "15px" }} />}
+                      <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
+                        {serviceGrp.serviceGroupName}
+                      </Typography>
+                    </Box>
+                  }
+                  key={serviceGrp.serviceGroupId}
+                ></Tab>
               );
             })
           )}

@@ -18,7 +18,9 @@ const SuccessPopUp = ({
   successData,
   isRescheduling,
   fetchCalendarEvents,
-  addEventWithTooltip
+  addEventWithTooltip,
+  showMyCalendar,
+  calendarView
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -29,7 +31,7 @@ const SuccessPopUp = ({
     const selectedDate = moment(_first(successData.services)?.appointmentDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     if (isRescheduling && !isEmpty(successData)) {
       if (selectedDate) {
-        navigate(APPOINTMENT_PATH, { state: { selectedDate } });
+        navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar, calendarView } });
       }
     } else if (addEventWithTooltip) {
       fetchCalendarEvents(selectedDate);

@@ -1,6 +1,7 @@
 import {
   Box,
   Button,
+  CircularProgress,
   Dialog,
   DialogContent,
   DialogContentText,
@@ -9,11 +10,10 @@ import {
   Grid,
   MenuItem,
   TextField,
-  Typography,
-  CircularProgress
+  Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, genders } from "@config/app-config";
+import { REGEX, clientGenders } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
@@ -26,11 +26,12 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { closeSnackBar } from "@redux/slices/global";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { get as _get, sortBy as _sortBy } from "lodash";
 import { locales } from "@translations";
 import moment from "moment/moment";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 const AddNewClient = (props) => {
   const {
@@ -102,7 +103,6 @@ const AddNewClient = (props) => {
     reset();
     setLocation("");
     setcitiesId("");
-    setCountryId("");
     setStateId("");
     setaddClicked(false);
     dialogHandleClose();
@@ -113,7 +113,7 @@ const AddNewClient = (props) => {
     const selectedCountry = items.countries[event.target.value];
     if (selectedCountry) {
       const listStates = selectedCountry.states;
-      setListStates(listStates);
+      setListStates(_sortBy(listStates, ["name"], ["asc"]));
     }
   };
 
@@ -162,7 +162,20 @@ const AddNewClient = (props) => {
   const items = JSON.parse(localStorage.getItem("app_meta"));
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  const selectedCountry =
+    locations.length &&
+    locations.filter((loc) => {
+      if (loc.id === defaultLocation.locationId) return loc;
+    });
 
+  useEffect(() => {
+    const obj = {
+      target: {
+        value: selectedCountry.length > 0 && selectedCountry[0]?.countryId
+      }
+    };
+    handleCountryChange(obj);
+  }, []);
   const onSubmit = (data) => {
     setaddClicked(true);
     setLoading(true);
@@ -180,6 +193,7 @@ const AddNewClient = (props) => {
       addressLine1: data.Address,
       city: data.city,
       countryId,
+      countryCode: items.countries[countryId]?.code,
       stateId,
       zip: data.Zip,
       createdBy,
@@ -324,8 +338,8 @@ const AddNewClient = (props) => {
                             helperText={errors.Gender ? errors.Gender.message : null}
                             SelectProps={ClientStyles().dropdownBackground}
                           >
-                            {genders &&
-                              genders.map((option) => (
+                            {clientGenders &&
+                              clientGenders.map((option) => (
                                 <MenuItem
                                   key={option.key}
                                   value={option.value}
@@ -395,6 +409,8 @@ const AddNewClient = (props) => {
                             id="outlined-select-currency"
                             sx={ClientStyles().dropdownInputStyle}
                             select
+                            value={_get(selectedCountry[0], "countryId")}
+                            disabled={selectedCountry.length > 0}
                             onChange={(value) => {
                               handleCountryChange(value);
                             }}

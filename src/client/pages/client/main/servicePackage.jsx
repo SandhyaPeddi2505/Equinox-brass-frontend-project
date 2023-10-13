@@ -15,12 +15,7 @@ export default function ServicePackage(props) {
   const [isLoading, setIsLoading] = useState([]);
   const { clientId } = useParams();
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (clientId) {
       setIsLoading(true);
       dispatch(getServicePackageGroups(clientId))

@@ -39,12 +39,7 @@ const NewAppointmentDetails = ({ externalId, isQuickBook }) => {
     locales[language].STATUS
   ];
 
-  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
     if (externalId && !isQuickBook) {
       dispatch(getClientDetails(externalId));
     }
@@ -54,16 +49,6 @@ const NewAppointmentDetails = ({ externalId, isQuickBook }) => {
     }
   }, [externalId, isQuickBook]);
 
-  const getLastPractitioners = (appointmentHistoryData) => {
-    const practitionerName = appointmentHistoryData?.length
-      ? appointmentHistoryData.map((item) => {
-          if (item.serviceDetails?.length) {
-            return _first(item.serviceDetails)?.firstName;
-          }
-        })
-      : "";
-    return practitionerName && _first(practitionerName).toString();
-  };
   return (
     <>
       <>
@@ -73,9 +58,7 @@ const NewAppointmentDetails = ({ externalId, isQuickBook }) => {
           />
         ) : (
           <Box sx={AppointmentStyles().newAppointmentDetailsWrapper}>
-            <ClientDetails
-              detailsData={{ ...detailsData, lastPractitioner: getLastPractitioners(appointmentHistoryData) }}
-            />
+            <ClientDetails detailsData={detailsData} />
             <TabContext value={activeTab}>
               <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                 <Tabs value={activeTab} onChange={handleChange}>
