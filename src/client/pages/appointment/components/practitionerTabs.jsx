@@ -172,7 +172,7 @@ function PractitionerGroupTabs({
                   searchParam
                     ? item.firstName.toLowerCase().includes(searchParam.toLowerCase()) ||
                       item.lastName.toLowerCase().includes(searchParam.toLowerCase())
-                    : true
+                    : item.id < 0 || item.isVisible
                 ) {
                   return (
                     <>
