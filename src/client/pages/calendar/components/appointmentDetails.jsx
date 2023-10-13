@@ -46,7 +46,7 @@ const AppointmentDetails = () => {
   const selectedEvent = location?.state?.selectedEvent;
   const showMyCalendar = location?.state?.showMyCalendar;
   const calendarView = location?.state?.calendarView;
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(true);
   const [isCheckIn, setIsCheckIn] = useState(false);
   const [appointmentCancel, setAppointmentCancel] = useState(false);
   const [appointmentSuccess, setAppointmentSuccess] = useState(false);
@@ -176,6 +176,10 @@ const AppointmentDetails = () => {
     setIsOpenAppointmentDialog(true);
     setIsRecurringReschedule(value);
   };
+
+  const navigateToClient = (clientId) => {
+    navigate(`/client/details/${clientId}`);
+  };
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -229,7 +233,10 @@ const AppointmentDetails = () => {
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Box sx={CalendarStyles().userHeaderBoxContent}>
                   <img src={dialogUserImg} alt="logo-icon" style={CalendarStyles().profileImageStyle} />
-                  <Typography sx={CalendarStyles().profileTypography}>
+                  <Typography
+                    sx={{ ...CalendarStyles().profileTypography, cursor: "pointer" }}
+                    onClick={() => navigateToClient(customerData?.externalId)}
+                  >
                     {`${getCapitalizedText(customerData?.firstname)}
                       ${getCapitalizedText(customerData?.lastname)}`}
                     <br />
