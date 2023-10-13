@@ -25,22 +25,12 @@ function SearchField({
     debounce((e) => getSuggestions(e), 1000),
     []
   );
-  const [open, setOpen] = React.useState(false);
-  const [optionsData, setOptionsData] = React.useState([]);
 
   const filterOptions = createFilterOptions({
     matchFrom: "any",
     ignoreCase: true,
     stringify: ({ name, email }) => `${name} ${email}`
   });
-
-  useEffect(() => {
-    if (!open) {
-      setOptionsData([]);
-    } else if (options?.length) {
-      setOptionsData([...options]);
-    }
-  }, [open, options]);
 
   return (
     <Autocomplete
@@ -55,16 +45,9 @@ function SearchField({
           resetField();
         }
       }}
-      open={open}
-      onOpen={() => {
-        setOpen(true);
-      }}
-      onClose={() => {
-        setOpen(false);
-      }}
       onChange={(event, value) => onChange(event, value)}
       value={value}
-      options={optionsData || []}
+      options={options || []}
       filterOptions={filterOptions}
       ListboxProps={AppointmentStyles().dropdownItem}
       sx={{

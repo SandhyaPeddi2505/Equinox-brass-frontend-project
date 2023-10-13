@@ -1,6 +1,11 @@
 import { Box, Chip, Divider, Grid, IconButton, Paper, Typography } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
 import { find as _find, first as _first, isEmpty } from "lodash";
+import {
+  getPractitionersAvailabilities,
+  resetMultiRecurringPayload,
+  resetMultiRecurringstatusPayload
+} from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -11,11 +16,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import { DATE_CONFIG } from "@config/app-config";
 import DateCalendarNotes from "./dateCalendarNotes";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import {
-  getPractitionersAvailabilities,
-  resetMultiRecurringPayload,
-  resetMultiRecurringstatusPayload
-} from "@redux/slices/appointmentSlice";
 import { convertDateToUTC } from "@utils/date";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
@@ -35,7 +35,8 @@ const SelectDateTime = ({
   setSelectedDate,
   servicesWithPractitioners,
   setServicesWithPractitioners,
-  serviceAddOns
+  serviceAddOns,
+  defaultCriteria
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -46,6 +47,12 @@ const SelectDateTime = ({
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState(null);
   const locationId = selectedStates?.location?.id;
   const timeZone = selectedStates?.location?.timeZone;
+  useEffect(() => {
+    if (defaultCriteria) {
+      setSelectedCriteria(defaultCriteria);
+    }
+  }, [defaultCriteria]);
+
   // selecting only services which are having practitioners
   useEffect(() => {
     const serviceGroups = [];
@@ -73,12 +80,7 @@ const SelectDateTime = ({
   }, [serviceSelectionGrouped]);
 
   // for default selection of tabs while naviagting
-  const isSkipRun = useRef(true);
   useEffect(() => {
-    if (isSkipRun.current) {
-      isSkipRun.current = false;
-      return;
-    }
     if (servicesWithPractitioners?.length) {
       const serviceGrp = _first(servicesWithPractitioners);
       if (serviceGrp.serviceGroupId) {
@@ -87,20 +89,19 @@ const SelectDateTime = ({
             serviceId: _first(serviceGrp.services)?.id,
             groupId: serviceGrp.serviceGroupId
           };
-          setSelectedCriteria((prev) => (prev && JSON.stringify(prev) !== JSON.stringify(criteria) ? criteria : prev));
+          if (!defaultCriteria) {
+            setSelectedCriteria((prev) =>
+              prev && JSON.stringify(prev) !== JSON.stringify(criteria) ? criteria : prev
+            );
+          }
         }
       }
     } else {
       setSelectedCriteria({});
     }
-  }, [servicesWithPractitioners]);
+  }, [servicesWithPractitioners, defaultCriteria]);
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (locationId && !isEmpty(selectedCriteria) && servicesWithPractitioners?.length) {
       let apiPayload;
       servicesWithPractitioners.forEach((serviceGrp) => {
@@ -143,9 +144,9 @@ const SelectDateTime = ({
         const modifiedResponse = {
           any: Boolean(!preferenceValue),
           selectedIdTimeSlots: resp?.result?.filter((e) => [Number(e.employeeId), e.gender].includes(preferenceValue)),
-          unSelectedIdTimeSlots: resp?.result?.filter(
-            (e) => ![Number(e.employeeId), e.gender].includes(preferenceValue)
-          )
+          unSelectedIdTimeSlots: preferenceValue
+            ? []
+            : resp?.result?.filter((e) => ![Number(e.employeeId), e.gender].includes(preferenceValue))
         };
         setAvailabilities({
           ...modifiedResponse,
@@ -166,12 +167,7 @@ const SelectDateTime = ({
       });
   };
 
-  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
     if (!isEmpty(availabilitiesPayload) && selectedDate) {
       fetchAvailabilities({ ...availabilitiesPayload, date: convertDateToUTC(selectedDate, true) });
     }
@@ -185,11 +181,22 @@ const SelectDateTime = ({
     setSelectedSlots([]);
   };
   const handleDateChange = (isIncrement) => {
-    const date = new Date(selectedDate);
-    date.setDate(isIncrement ? date.getDate() + 1 : date.getDate() - 1);
-    setSelectedDate(date);
+    const date = moment(selectedDate);
+    const newDate = isIncrement ? date.add(1, "day") : date.subtract(1, "day");
+    setSelectedDate(newDate?.toDate());
     setSelectedSlots([]);
   };
+  const currentDate = moment();
+
+  function shouldDisableDate(date) {
+    // disabling date after 6 months from current date
+    const currentDate = moment();
+    const inputDate = moment(date);
+    const maxDate = currentDate.add(6, "months");
+    return inputDate.isSame(maxDate, "day");
+  }
+  const isDisableLeftArrow = moment(selectedDate).isSame(currentDate, "day");
+  const isDisableRightArrow = shouldDisableDate(selectedDate);
 
   return (
     <>
@@ -224,8 +231,14 @@ const SelectDateTime = ({
                   >
                     <img
                       src={leftArrowPurple}
-                      style={{ marginLeft: "8px", cursor: "pointer" }}
-                      onClick={() => handleDateChange(false)}
+                      style={{ marginLeft: "8px", cursor: isDisableLeftArrow ? "not-allowed" : "pointer" }}
+                      onClick={
+                        isDisableLeftArrow
+                          ? () => {
+                              return;
+                            }
+                          : () => handleDateChange(false)
+                      }
                     />
                     <span style={{ display: "flex" }}>
                       <img src={calendarIcon} style={{ marginRight: "8px" }} />
@@ -236,8 +249,14 @@ const SelectDateTime = ({
                     </span>
                     <img
                       src={rightArrowPurple}
-                      style={{ marginRight: "8px", cursor: "pointer" }}
-                      onClick={() => handleDateChange(true)}
+                      style={{ marginRight: "8px", cursor: isDisableRightArrow ? "not-allowed" : "pointer" }}
+                      onClick={
+                        isDisableRightArrow
+                          ? () => {
+                              return;
+                            }
+                          : () => handleDateChange(true)
+                      }
                     />
                   </span>
                 }

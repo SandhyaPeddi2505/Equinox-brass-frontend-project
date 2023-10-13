@@ -1,26 +1,27 @@
-import React, { useEffect, useState, useRef } from "react";
 import { Box, Button, Divider, Grid, IconButton, Typography } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import { locales } from "@translations";
-import { useDispatch, useSelector } from "react-redux";
-import ServiceGroupTabs from "@pages/appointment/components/serviceTabs";
-import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
-import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import YourServiceSelection from "@pages/appointment/components/yourServiceSelections";
-import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
-import ServicePackages from "@pages/appointment/table/servicePackages";
+import React, { useEffect, useRef, useState } from "react";
+import { SERVICE_TYPES, USER_APPROACH } from "@config/app-config";
+import { first as _first, uniq as _uniq, isEmpty } from "lodash";
 import {
   checkPractitionerData,
   findServiceElementId,
   getAllFathers,
   getAllParentServiceNames
 } from "@utils/appointment";
-import { USER_APPROACH, SERVICE_TYPES } from "@config/app-config";
-import SearchInput from "@pages/appointment/components/searchInput";
 import { fetchServicesByLocationId, fetchServicesByLocationIdAndTrainer } from "@redux/slices/appointmentSlice";
+import { useDispatch, useSelector } from "react-redux";
+
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import Backdrop from "@components/loader";
-import { first as _first, isEmpty, uniq as _uniq } from "lodash";
+import CloseIcon from "@mui/icons-material/Close";
+import SearchInput from "@pages/appointment/components/searchInput";
+import ServiceGroupTabs from "@pages/appointment/components/serviceTabs";
+import ServicePackages from "@pages/appointment/table/servicePackages";
+import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
+import YourServiceSelection from "@pages/appointment/components/yourServiceSelections";
+import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 import { isServiceSelected } from "../../../utils/appointmentTabs";
+import { locales } from "@translations";
 
 const SelectServices = ({
   clientId,
@@ -47,29 +48,22 @@ const SelectServices = ({
   const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
   const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
+  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
+  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+  const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
 
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
   const [searchParam, setSearchParam] = useState(null);
 
-  const isFetchingServicePackages = useRef(true);
   useEffect(() => {
-    if (isFetchingServicePackages.current) {
-      isFetchingServicePackages.current = false;
-      return;
-    }
     if (clientId) {
       dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }));
     }
   }, [clientId, locationId]);
 
-  const isFetchingServices = useRef(true);
   useEffect(() => {
-    if (isFetchingServices.current) {
-      isFetchingServices.current = false;
-      return;
-    }
     if (locationId) {
       if (trainerId) {
         const payload = { locationId, trainerId };
@@ -193,7 +187,7 @@ const SelectServices = ({
     if (isPackages) {
       if (servicePackagesData?.length) {
         servicePackagesData.forEach((element) => {
-          if (element.services?.length) {
+          if ((element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase()) && element.services?.length) {
             element.services.forEach((item) => {
               if (
                 item.eventServiceType === SERVICE_TYPES.REGULAR &&

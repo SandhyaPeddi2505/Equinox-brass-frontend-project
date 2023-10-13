@@ -35,7 +35,7 @@ import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "@pages/practitioner/practitionerStyles";
-
+import IntakeForm from "./intakeForm";
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -78,12 +78,7 @@ const AppointmentDetails = () => {
   }
 
   // Get Cancellation Reasons
-  const isSkipCancelFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipCancelFirstRun.current) {
-      isSkipCancelFirstRun.current = false;
-      return;
-    }
     dispatch(getCancelReasons())
       .unwrap()
       .then((res) => {
@@ -122,21 +117,11 @@ const AppointmentDetails = () => {
       });
   };
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     fetchEventDetails();
   }, []);
 
-  const isSkipSecondRun = useRef(true);
   useEffect(() => {
-    if (isSkipSecondRun.current) {
-      isSkipSecondRun.current = false;
-      return;
-    }
     if (isCheckIn) {
       fetchEventDetails();
     }
@@ -178,7 +163,7 @@ const AppointmentDetails = () => {
     setIsOpenAppointmentDialog(false);
   };
   const handleBackButton = () => {
-    const selectedDate = getYearMonthDateFormat(selectedEvent?.start);
+    const selectedDate = selectedEvent?.start;
     navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar, calendarView } });
   };
 
@@ -199,6 +184,8 @@ const AppointmentDetails = () => {
           onClose={() => setIsOpenSuccessPopup(false)}
           successData={successData}
           isRescheduling={true}
+          showMyCalendar={showMyCalendar}
+          calendarView={calendarView}
         />
       )}
       {isOpenAppointmentDialog && (
@@ -236,7 +223,7 @@ const AppointmentDetails = () => {
         calendarView={calendarView}
       />
       <Grid container spacing={4}>
-        <Grid item lg={8} md={8}>
+        <Grid item lg={8} md={12}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
             <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -285,6 +272,7 @@ const AppointmentDetails = () => {
                     <Tab label={locales[language].SERVICE_DETAILS} value="1" />
                     <Tab label={locales[language].PROFILE_DETAILS} value="2" />
                     <Tab label={locales[language].NOTES} value="3" />
+                    <Tab label={locales[language].INTAKE_FORM} value="4" />
                   </Tabs>
                 </Box>
                 <TabPanel value="1">
@@ -297,6 +285,9 @@ const AppointmentDetails = () => {
                   <ServiceDetails
                     service={customerData?.serviceDetail}
                     cancelledReason={appointmentDetails?.cancelledReason}
+                    cancellationRemark={appointmentDetails?.cancellationRemark}
+                    locationId={appointmentDetails?.locationId}
+                    clientId={customerData?.externalId}
                   />
                 </TabPanel>
                 <TabPanel value="2">
@@ -306,17 +297,22 @@ const AppointmentDetails = () => {
                 <TabPanel value="3">
                   <Notes notes={customerData?.appointmentNotes} clientNotes={customerData?.clientNotes} />
                 </TabPanel>
+                <TabPanel value="4">
+                  <div>
+                    <IntakeForm customerData={customerData}></IntakeForm>
+                  </div>
+                </TabPanel>
               </TabContext>
             </Box>
           </Paper>
         </Grid>
-        <Grid item lg={4} md={4}>
+        <Grid item lg={4} md={12}>
           <PaymentDetails
+            appointmentDetails={appointmentDetails}
             customerDetails={customerData}
             serviceDetails={customerData?.serviceDetail}
             servicePaymentDetails={customerData?.servicePaymentDetails}
             productPaymentDetails={customerData?.productPaymentDetails}
-            appointmentDetails={appointmentDetails}
             selectedEvent={selectedEvent}
             setIsPaid={setIsPaid}
             serviceName={getFullServiceName({

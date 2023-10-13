@@ -33,29 +33,30 @@ export const customFilterForPractitioners = (practitioners, isSelectedAny) => {
       startTime: _first(practitioners[eachMember])?.startTime
     });
   });
-  if (isSelectedAny && Object.keys(practitioners)?.length > 1) {
-    const isAllPractitionersTimeslotCountEqual = isValueSameInAllObjects(practitionersList, "timeslotsCount");
-    const isAllPractitionersStartTimeEqual = isValueSameInAllObjects(practitionersList, "startTime");
+  //keeping this code for some days until we are fine with BE filtering for practitioners
+  // if (isSelectedAny && Object.keys(practitioners)?.length > 1) {
+  //   const isAllPractitionersTimeslotCountEqual = isValueSameInAllObjects(practitionersList, "timeslotsCount");
+  //   const isAllPractitionersStartTimeEqual = isValueSameInAllObjects(practitionersList, "startTime");
 
-    //sorting practitioners based on timeslot count
-    if (!isAllPractitionersTimeslotCountEqual) {
-      practitionersList.sort((a, b) => {
-        // Sort based on timeslot count in descending order
-        if (a.timeslotsCount !== b.timeslotsCount) {
-          return b.timeslotsCount - a.timeslotsCount;
-        }
-        // If timeslot count is the same, sort based on startTime in descending order
-        const timeA = a.timeSlots?.length > 0 ? new Date(`${DUMMY_DATE}T${a.timeSlots[0]}`) : null;
-        const timeB = b.timeSlots.length > 0 ? new Date(`${DUMMY_DATE}T${b.timeSlots[0]}`) : null;
-        return timeA - timeB;
-      });
-    } else if (!isAllPractitionersStartTimeEqual) {
-      //sorting practitioners based on startTime
-      sortPractitionersByStartTime(practitionersList);
-    } else if (isAllPractitionersStartTimeEqual && isAllPractitionersTimeslotCountEqual) {
-      //sort practitioners by name
-      practitionersList.sort((a, b) => a.name.localeCompare(b.name));
-    }
-  }
+  //   //sorting practitioners based on timeslot count
+  //   if (!isAllPractitionersTimeslotCountEqual) {
+  //     practitionersList.sort((a, b) => {
+  //       // Sort based on timeslot count in descending order
+  //       if (a.timeslotsCount !== b.timeslotsCount) {
+  //         return b.timeslotsCount - a.timeslotsCount;
+  //       }
+  //       // If timeslot count is the same, sort based on startTime in descending order
+  //       const timeA = a.timeSlots?.length > 0 ? new Date(`${DUMMY_DATE}T${a.timeSlots[0]}`) : null;
+  //       const timeB = b.timeSlots.length > 0 ? new Date(`${DUMMY_DATE}T${b.timeSlots[0]}`) : null;
+  //       return timeA - timeB;
+  //     });
+  //   } else if (!isAllPractitionersStartTimeEqual) {
+  //     //sorting practitioners based on startTime
+  //     sortPractitionersByStartTime(practitionersList);
+  //   } else if (isAllPractitionersStartTimeEqual && isAllPractitionersTimeslotCountEqual) {
+  //     //sort practitioners by name
+  //     practitionersList.sort((a, b) => a.name.localeCompare(b.name));
+  //   }
+  // }
   return practitionersList;
 };

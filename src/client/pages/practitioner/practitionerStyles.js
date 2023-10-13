@@ -90,6 +90,7 @@ export const styleData = {
     color: (theme) => theme.palette.dark.main,
     overflowWrap: "break-word"
   },
+  noDataText: { fontWeight: "bold", ml: "15px", p: 2 },
   dataGridHeightWidth: { height: "80%", width: "100%" },
   checkBoxLabel: {
     fontWeight: "400",
@@ -145,7 +146,7 @@ export const styleData = {
     width: {
       xxxl: "284px",
       xxl: "196px",
-      xl: "",
+      xl: "175px",
       tripplelg: "166px",
       doublelg: "150px",
       lg: "144px",
@@ -158,7 +159,7 @@ export const styleData = {
     width: {
       xxxl: "284px",
       xxl: "196px",
-      xl: "",
+      xl: "175px",
       tripplelg: "166px",
       doublelg: "150px",
       lg: "144px",
@@ -190,13 +191,32 @@ export const styleData = {
     borderRadius: "10px",
     width: "100%"
   },
+
   datepickerStyle: {
-    width: { xxxl: "284px", xxl: "196px", xl: "", lg: "189px", md: "144px", sm: "130px" },
+    width: {
+      xxxl: "284px",
+      xxl: "196px",
+      xl: "175px",
+      tripplelg: "166px",
+      doublelg: "150px",
+      lg: "144px",
+      md: "130px",
+      sm: "120px"
+    },
     marginRight: "10px",
     svg: { color: "#8C71DF" }
   },
   datepickerStyle2: {
-    width: { xxxl: "284px", xxl: "196px", xl: "", lg: "189px", md: "144px", sm: "130px" },
+    width: {
+      xxxl: "284px",
+      xxl: "196px",
+      xl: "175px",
+      tripplelg: "166px",
+      doublelg: "150px",
+      lg: "144px",
+      md: "130px",
+      sm: "120px"
+    },
     svg: { color: "#8C71DF" }
   },
   switchStyle: {

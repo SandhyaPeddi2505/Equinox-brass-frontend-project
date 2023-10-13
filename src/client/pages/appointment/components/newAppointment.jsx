@@ -31,7 +31,6 @@ const NewAppointment = ({
   setSelectUserApproach,
   selectUserApproach,
   setIsShowBackButton,
-  isFormEditMode,
   isDisableFormValues,
   setSelectedStates,
   setPreferredLocationName,
@@ -69,12 +68,12 @@ const NewAppointment = ({
             setCustomers(modifiedData);
           }
         })
-        .catch((err) => {
+        .catch(() => {
           setLoading(false);
           dispatch(
             showSnackBar({
               open: true,
-              message: err?.message,
+              message: word?.includes("#") ? locales[language].HASH_ERROR : locales[language].USER_ERROR_MESSAGE,
               type: "error"
             })
           );

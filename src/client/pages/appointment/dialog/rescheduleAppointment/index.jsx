@@ -1,4 +1,10 @@
-import { ANY_PRACTITIONER_IDS, PRACTITIONER_TYPES, PREFERENCES, RECURRING_TYPES_V2, RECURRING_TYPES_V2_ENUM } from "@config/app-config";
+import {
+  ANY_PRACTITIONER_IDS,
+  PRACTITIONER_TYPES,
+  PREFERENCES,
+  RECURRING_TYPES_V2,
+  RECURRING_TYPES_V2_ENUM
+} from "@config/app-config";
 import { Box, Button, Dialog, Grid, IconButton, Typography } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
@@ -9,14 +15,14 @@ import { useDispatch, useSelector } from "react-redux";
 import Availabilities from "./availabilities";
 import Backdrop from "@components/loader";
 import CloseIcon from "@mui/icons-material/Close";
-import { DATE_CONFIG } from "@config/app-config";
+
 import Notes from "@pages/appointment/components/notes";
 import Practitioner from "./practitioner";
 import ReccuringComponent from "./recurring";
 import RescheduleStyles from "./RescheduleStyles";
 import SelectDateTime from "./dateTime";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
-import { encryptData } from "@utils/common";
+import { encryptData, decryptData } from "@utils/common";
 import { findClosestTimeSlot } from "@utils/countDownTimer";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -104,9 +110,7 @@ const RescheduleAppointment = ({
     ) {
       setAvailabilities({});
       setSelectedTimeSlot(null);
-      const modifiedString = ANY_PRACTITIONER_IDS.find(
-        (e) => Number(e.id) === Number(selectedPractitioner)
-      )?.name?.replace("-", " ");
+      const modifiedString = ANY_PRACTITIONER_IDS.find((e) => Number(e.id) === Number(selectedPractitioner))?.name;
       const apiPayload = {
         eventTypeId: serviceId,
         addons: addons?.length ? addons.map((item) => item.id) : [],
@@ -159,7 +163,7 @@ const RescheduleAppointment = ({
         applyToSeries: isRecurringReschedule,
         validationOnly: false,
         rescheduledBy: createdBy,
-        appointmentNotes: notes ? encryptData(notes) : "",
+        appointmentNotes: notes ? encryptData(notes) : appointmentDetails?.customer?.appointmentNotes?.notes,
         event: {
           startDate: convertDateToUTC(data.appointmentDate, true),
           startTime: selectedTimeSlot?.startTime,
@@ -300,6 +304,7 @@ const RescheduleAppointment = ({
                     setPractitionerData={setPractitionerData}
                     practitionerData={practitionerData}
                     initialPractitioner={initialPractitioner}
+                    clientId={appointmentDetails?.customer?.externalId}
                   />
                 )}
               </Grid>
@@ -316,7 +321,10 @@ const RescheduleAppointment = ({
               )}
             </>
             <Grid item md={12} sx={{ paddingTop: "20px" }}>
-              <Notes onChange={(e) => setNotes(e.target.value)} />
+              <Notes
+                defaultNotes={decryptData(appointmentDetails?.customer?.appointmentNotes?.notes) || ""}
+                onChange={(e) => setNotes(e.target.value)}
+              />
             </Grid>
             <Box mt={3} sx={RescheduleStyles().btnWrapper}>
               {isShowSubmitButton() && (

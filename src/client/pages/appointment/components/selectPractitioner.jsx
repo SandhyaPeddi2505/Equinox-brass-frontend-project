@@ -34,7 +34,8 @@ const SelectPractitioner = ({
   locationId,
   setSelectedSlots,
   defaultService,
-  trainerId
+  trainerId,
+  clientId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -49,15 +50,10 @@ const SelectPractitioner = ({
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (serviceId && locationId) {
       setIsLoading(true);
-      dispatch(getPractitionerByServiceId({ locationId, serviceId }))
+      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId }))
         .unwrap()
         .then((resp) => {
           setIsLoading(false);

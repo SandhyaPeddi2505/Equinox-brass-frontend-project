@@ -3,14 +3,15 @@ import "../index.scss";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, STATUS_CHECKS, USER_APPROACH } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
-import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
+import { checkPractitionerData, getAllValidServices, getCountryIdByCountryCode } from "@utils/appointment";
 import {
   getAddonNames,
   getCustomerName,
   getLocationName,
   getPractionerNames,
   getServicesNames,
-  hasPractitionerData
+  hasPractitionerData,
+  isServiceSelected
 } from "@utils/appointmentTabs";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -31,7 +32,6 @@ import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import get from "lodash.get";
 import { locales } from "@translations";
 import { useForm } from "react-hook-form";
-import { isServiceSelected } from "../../../utils/appointmentTabs";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -61,6 +61,7 @@ const NewAppointmentDialog = ({
   const [isClientDetails, setIsClientDetails] = useState(null);
   const [externalId, setExternalId] = useState(null);
   const [savedClientData, setSavedClientData] = useState(null);
+  const [defaultCriteria, setDefaultCriteria] = useState(null);
   let defaultLocation = null;
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
@@ -97,7 +98,7 @@ const NewAppointmentDialog = ({
     (state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload
   )?.data;
   const hasError = multiRecurringWithStatusPayload.some((item) => item.recurring.type === STATUS_CHECKS.ERROR);
-
+  const countries = JSON.parse(localStorage.getItem("app_meta")).countries;
   const {
     register,
     handleSubmit,
@@ -138,7 +139,7 @@ const NewAppointmentDialog = ({
         location: selectedStates?.location,
         customerDetails:
           selectUserApproach === USER_APPROACH.NEW
-            ? { ...data, externalId: externalId, clientId: customerId }
+            ? { ...data, externalId, clientId: customerId }
             : { ...selectedCustomer, clientId: customerId },
         appointmentDate: selectedDate,
         clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
@@ -169,13 +170,27 @@ const NewAppointmentDialog = ({
     setSavedClientData(null);
     reset();
   };
-  const handleAddOnChange = (addon) => {
+  const handleAddOnChange = (addon, isFromBookingSummary) => {
+    let criteria;
     const index = serviceAddOns.findIndex((item) => item.id === addon.id && item.serviceId === addon.serviceId);
     if (serviceAddOns?.length && index !== -1) {
       serviceAddOns.splice(index, 1);
       setServiceAddOns([...serviceAddOns]);
     } else {
       setServiceAddOns((prev) => [...prev].concat(addon));
+    }
+    if (selectedSlots?.length) {
+      const serviceId = addon.serviceId || serviceAddOns.find((item) => item.id === addon.id)?.serviceId;
+      if (isFromBookingSummary) {
+        const groupId = selectedSlots.find((e) => e.serviceId === serviceId)?.groupId;
+        criteria = { serviceId, groupId };
+      }
+      setSelectedSlots((prev) => prev.filter((node) => node.serviceId !== serviceId));
+    }
+    if (isFromBookingSummary) {
+      setCurrentStep(5);
+      setDefaultCriteria(criteria);
+      setIsShowBookingSummary(false);
     }
   };
   const handleRemoveService = (service) => {
@@ -378,6 +393,7 @@ const NewAppointmentDialog = ({
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
           trainerId={trainerId}
+          clientId={externalId}
         />
       )
     },
@@ -399,6 +415,7 @@ const NewAppointmentDialog = ({
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
           serviceAddOns={serviceAddOns}
+          defaultCriteria={defaultCriteria}
         />
       )
     }
@@ -452,7 +469,7 @@ const NewAppointmentDialog = ({
         membershipStatus,
         defaultLocation: defaultLocation?.locationName,
         countryCode: countries[countryId]?.code,
-        countryId: countryId
+        countryId
       };
 
       createNewClient(payload, proceed);
@@ -466,7 +483,8 @@ const NewAppointmentDialog = ({
         createNewClient(
           {
             ...detailsData,
-            createdBy
+            createdBy,
+            countryId: getCountryIdByCountryCode(countries, detailsData?.countryCode)
           },
           proceed
         );
@@ -506,12 +524,8 @@ const NewAppointmentDialog = ({
         return true;
     }
   };
-  const isSkipServices = useRef(true);
+
   useEffect(() => {
-    if (isSkipServices.current) {
-      isSkipServices.current = false;
-      return;
-    }
     if (serviceSelection?.length) {
       const allServices = serviceSelection;
       const grouped_data = _.groupBy(allServices, APPOINTMENT_CONSTANSTS.SERVICEGROUP_NAME);
@@ -547,6 +561,7 @@ const NewAppointmentDialog = ({
           setSuccessData={setSuccessData}
           handleAddOnChange={handleAddOnChange}
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
+          setDefaultCriteria={setDefaultCriteria}
         />
       ) : (
         <Dialog maxWidth={dialogStyle().dialogBoxMaxWidth} fullWidth open={isOpen}>

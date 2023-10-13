@@ -27,7 +27,6 @@ export default function ShowAddEventPopover({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [showOtherAppointment, setShowOther] = useState(false);
-  const handleAddAppointment = () => {};
   const handleOther = () => {
     setShowOther(true);
   };

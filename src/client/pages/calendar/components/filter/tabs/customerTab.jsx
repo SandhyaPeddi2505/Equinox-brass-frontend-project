@@ -28,7 +28,8 @@ const CustomerTab = (props) => {
     const paginationData = {
       searchData: word || "*",
       page: 0,
-      pageSize: 0
+      pageSize: 0,
+      isClientSearch: true
     };
     if (word && typeof word === "string") {
       setLoading(true);
@@ -60,6 +61,12 @@ const CustomerTab = (props) => {
     }
   };
 
+  const setCustName = (value) => {
+    const filter = props.selectedFilter;
+    filter.cust = `${value.firstName} ${value.lastName}`;
+    props.setSelectedFilter(filter);
+  };
+
   return (
     <>
       <Grid container spacing={4}>
@@ -89,6 +96,7 @@ const CustomerTab = (props) => {
                 loading={loading}
                 onChange={(event, value) => {
                   if (event.target) {
+                    setCustName(value);
                     setSelectedCustomer(value);
                     setCustomerId(value);
                   }

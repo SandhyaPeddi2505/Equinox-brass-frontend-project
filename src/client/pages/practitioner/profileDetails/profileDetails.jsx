@@ -24,7 +24,7 @@ const ProfileDetails = (props) => {
     });
   }, [language]);
 
-  const { technicianDetails, getData } = props;
+  const { technicianDetails, getData, timezone } = props;
   const [payload, setPayload] = useState(technicianDetails);
   const [isEditOpen, setEditOpen] = useState(false);
   const profileData = useSelector((state) => state.techniciansSliceReducer.technicianData.data);
@@ -106,7 +106,13 @@ const ProfileDetails = (props) => {
           </Grid>
         )}
         {isEditOpen && (
-          <EditForm technicianDetails={technicianDetails} payload={payload} handleEdit={handleEdit} getData={getData} />
+          <EditForm
+            technicianDetails={technicianDetails}
+            payload={payload}
+            handleEdit={handleEdit}
+            getData={getData}
+            timezone={timezone}
+          />
         )}
       </Paper>
     </>

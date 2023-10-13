@@ -12,10 +12,10 @@ import { useSelector } from "react-redux";
 export default function Notes({ notes, clientNotes }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const generalNotes = clientNotes.filter((note) => {
+  const generalNotes = clientNotes?.filter((note) => {
     return note.noteType === NOTE_TYPES.GENERAL;
   });
-  const soapNotes = clientNotes.filter((note) => {
+  const soapNotes = clientNotes?.filter((note) => {
     return note.noteType === NOTE_TYPES.SOAP;
   });
   const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation));
@@ -46,14 +46,14 @@ export default function Notes({ notes, clientNotes }) {
         </>
       )}
 
-      {generalNotes.length > 0 && (
+      {generalNotes && generalNotes?.length > 0 && (
         <>
           <Typography sx={CalendarStyles().notesTitle}>General Notes</Typography>
-          {generalNotes.map((generalNote, index) => (
+          {generalNotes?.map((generalNote, index) => (
             <>
               <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
                 {generalNote?.date && moment(generalNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)} |{" "}
-                {generalNote.noteTile}
+                {generalNote?.noteTile}
               </Typography>
               <Typography
                 key={index}
@@ -63,21 +63,21 @@ export default function Notes({ notes, clientNotes }) {
                   ...CalendarStyles().smallFont,
                   ...CalendarStyles().notesDescription
                 }}
-                dangerouslySetInnerHTML={{ __html: decryptData(generalNote.notes) }}
+                dangerouslySetInnerHTML={{ __html: decryptData(generalNote?.notes) }}
               ></Typography>
             </>
           ))}
           <br />
         </>
       )}
-      {hasViewSOAPnotes && soapNotes.length > 0 && (
+      {hasViewSOAPnotes && soapNotes?.length > 0 && (
         <>
           <Typography sx={CalendarStyles().notesTitle}>SOAP Notes</Typography>
-          {soapNotes.map((soapNote, index) => (
+          {soapNotes?.map((soapNote, index) => (
             <>
               <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
                 {soapNote?.date && moment(soapNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)} |{" "}
-                {soapNote.noteTile}
+                {soapNote?.noteTile}
               </Typography>
               <Typography
                 key={index}
@@ -87,7 +87,7 @@ export default function Notes({ notes, clientNotes }) {
                   ...CalendarStyles().smallFont,
                   ...CalendarStyles().notesDescription
                 }}
-                dangerouslySetInnerHTML={{ __html: decryptData(soapNote.notes) }}
+                dangerouslySetInnerHTML={{ __html: decryptData(soapNote?.notes) }}
               ></Typography>
             </>
           ))}

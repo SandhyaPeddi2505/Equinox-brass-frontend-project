@@ -21,7 +21,8 @@ const Practitioner = ({
   setIsAny,
   practitionerData,
   setPractitionerData,
-  initialPractitioner
+  initialPractitioner,
+  clientId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -29,15 +30,10 @@ const Practitioner = ({
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
   const [isLoading, setIsLoading] = useState(false);
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (serviceId && locationId) {
       setIsLoading(true);
-      dispatch(getPractitionerByServiceId({ locationId, serviceId })) // 3339, 309 locationId, serviceId
+      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId })) // 3339, 309 locationId, serviceId
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
@@ -131,6 +127,8 @@ const Practitioner = ({
               >
                 {!isEmpty(data) &&
                   data.map((item) => {
+                    let label = item.firstName + " " + item.lastName;
+                    if (item.id === selectedPractitioner) label += " *";
                     return (
                       <>
                         <FormControlLabel
@@ -138,7 +136,7 @@ const Practitioner = ({
                           key={item.id}
                           value={item.id}
                           control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
-                          label={item.firstName + " " + item.lastName}
+                          label={label}
                         />
                       </>
                     );
