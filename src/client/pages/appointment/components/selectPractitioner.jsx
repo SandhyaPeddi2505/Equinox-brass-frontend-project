@@ -59,8 +59,6 @@ const SelectPractitioner = ({
         .then((resp) => {
           setIsLoading(false);
           if (resp) {
-            setTrainerPref(PRACTITIONER_TYPES.FEMALE);
-            // setTrainerPref(resp.data?.preferenceType);
             setPractitionersByServices(resp.data);
           }
         })
@@ -80,6 +78,7 @@ const SelectPractitioner = ({
   useEffect(() => {
     if (practitionersByServices?.length !== 0) {
       const data = practitionersByServices?.find((val) => val.id === serviceId);
+      setTrainerPref(data?.preferenceType);
       setAllPractitioners(data?.practitioners || []);
     }
   }, [serviceId, practitionersByServices]);
@@ -99,13 +98,13 @@ const SelectPractitioner = ({
         trainersToMap["maleTrainers"] = maleTrainers.map((item) => {
           return { ...item, isVisible: true };
         });
-      } else if (
-        [PRACTITIONER_TYPES.REQUEST, PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.FEMALE].includes(trainerPref)
-      ) {
+      }
+      if ([PRACTITIONER_TYPES.REQUEST, PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.FEMALE].includes(trainerPref)) {
         trainersToMap["femaleTrainers"] = femaleTrainers.map((item) => {
           return { ...item, isVisible: true };
         });
-      } else if ([PRACTITIONER_TYPES.REQUEST, PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.NA].includes(trainerPref)) {
+      }
+      if ([PRACTITIONER_TYPES.REQUEST, PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.NA].includes(trainerPref)) {
         trainersToMap["nonBinaryTrainers"] = nonBinaryTrainers.map((item) => {
           return { ...item, isVisible: true };
         });
@@ -119,15 +118,9 @@ const SelectPractitioner = ({
           }));
         }
       });
-      if (femaleTrainers.length > 0) {
-        trainersToMap["femaleTrainers"].unshift(anyFemalePractitioner);
-      }
-      if (maleTrainers.length > 0) {
-        trainersToMap["maleTrainers"].unshift(anyMalePractitioner);
-      }
-      if (nonBinaryTrainers.length > 0) {
-        trainersToMap["nonBinaryTrainers"].unshift(anyNonBinaryPractitioner);
-      }
+      trainersToMap["femaleTrainers"].unshift(anyFemalePractitioner);
+      trainersToMap["maleTrainers"].unshift(anyMalePractitioner);
+      trainersToMap["nonBinaryTrainers"].unshift(anyNonBinaryPractitioner);
 
       setPractitionerValues({
         male: trainersToMap["maleTrainers"],
