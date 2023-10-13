@@ -189,9 +189,9 @@ const CalenderView = ({
   const fetchDayEvents = (date) => {
     setIsLoading(true);
     const tempEvents = [];
-    const dates = date || defaultDate;
+    const calenderDate = date || defaultDate;
     const params = {
-      date: moment(dates).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      date: moment(calenderDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       employeeId: currentUserId,
       locationId: selectedLocation?.locationId,
       payload: {}
@@ -199,7 +199,7 @@ const CalenderView = ({
     dispatch(getResourcesListV2(params))
       .unwrap()
       .then((resp) => {
-        fetchAvailableSlots(date);
+        fetchAvailableSlots(calenderDate);
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           let reso = [];

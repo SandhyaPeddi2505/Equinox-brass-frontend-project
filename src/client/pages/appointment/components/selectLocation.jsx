@@ -159,6 +159,7 @@ const SelectLocation = ({
                   {option?.name}
                 </ListItem>
               )}
+              freeSolo
               renderInput={(params) => <TextField {...params} size="small" label={locales[language].SEARCH_LOCATION} />}
             />
           )}
