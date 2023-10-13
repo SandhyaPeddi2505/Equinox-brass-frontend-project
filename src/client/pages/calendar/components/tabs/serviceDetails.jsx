@@ -21,6 +21,8 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
   const [selectedPackageData, setSelectedPackageData] = useState({});
   const [isLoading, setLoading] = useState(false);
   const [servicePackageData, setServicePackageData] = useState([]);
+  const [addOnsPackageData, setAddOnsPackageData] = useState([]);
+
   useEffect(() => {
     if (isSkipCancelFirstRun.current) {
       isSkipCancelFirstRun.current = false;
@@ -33,10 +35,25 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
         .then((res) => {
           if (res?.data?.length > 0) {
             const selectedPackageData = _first(
-              res.data.filter((servicePackage) => _first(servicePackage?.services).eventCode === service?.eventCode)
+              res.data.filter((servicePackage) => _first(servicePackage?.services)?.eventCode === service?.eventCode)
             );
             setServicePackageData(res?.data);
             setSelectedPackageData(selectedPackageData);
+            if (service?.addons && service?.addons?.length > 0) {
+              const addonsData = [];
+              service?.addons?.map((item) => {
+                const addOnFilteredData = res?.data?.filter(
+                  (servicePackage) => _first(servicePackage?.services)?.eventCode === item?.eventCode
+                );
+                if (addOnFilteredData && addOnFilteredData?.length > 0) {
+                  addonsData.push({
+                    addOnQuantity: _first(addOnFilteredData)?.quantity,
+                    addOnName: item?.name
+                  });
+                }
+              });
+              setAddOnsPackageData(addonsData);
+            }
           }
           setLoading(false);
         })
@@ -175,15 +192,42 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
         </Grid>
         {selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
           <Grid item lg={12} md={12}>
-            <Box sx={CalendarStyles().emailDataContainer}>
-              <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
-                <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
-                <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                  {`1/${selectedPackageData?.quantity} [${selectedPackageData?.servicePackageName}] 
-                  ${locales[language].INVENTORY_COUTN_MSG}`}
-                </Typography>
-              </Box>
+            <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex"})}>
+              <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
+              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                {locales[language].SERVICES}
+              </Typography>
             </Box>
+            <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex", paddingLeft: "25px" })}>
+              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                {`1/${selectedPackageData?.quantity} [${selectedPackageData?.servicePackageName}] 
+                ${locales[language].INVENTORY_COUTN_MSG}`}
+              </Typography>
+            </Box>
+            {addOnsPackageData && addOnsPackageData.length > 0 && (
+              <>
+                <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
+                  <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
+                  <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                    {locales[language].ADDONS}
+                  </Typography>
+                </Box>
+                {addOnsPackageData.map((item) => {
+                  return (
+                    item.addOnQuantity && (
+                      <>
+                        <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex", paddingLeft: "25px" })}>
+                          <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                            {`1/${item?.addOnQuantity} [${item?.addOnName}]
+                    ${locales[language].INVENTORY_COUTN_MSG}`}
+                          </Typography>
+                        </Box>
+                      </>
+                    )
+                  );
+                })}
+              </>
+            )}
           </Grid>
         )}
         {!isEmpty(cancelledReason) && (
