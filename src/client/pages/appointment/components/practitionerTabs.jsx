@@ -163,12 +163,13 @@ function PractitionerGroupTabs({
           >
             {!isEmpty(data) &&
               data.map((item) => {
+                const isVisible = item.id < 0 || item.isVisible;
                 if (
                   searchParam
-                    ? item.isVisible &&
+                    ? isVisible &&
                       (item.firstName.toLowerCase().includes(searchParam.toLowerCase()) ||
                         item.lastName.toLowerCase().includes(searchParam.toLowerCase()))
-                    : item.id < 0 || item.isVisible
+                    : isVisible
                 ) {
                   return (
                     <>
