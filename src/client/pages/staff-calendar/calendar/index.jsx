@@ -155,7 +155,6 @@ const CalenderView = ({
     const isEventScheduled =
       resource?.eventInstanceId !== 0 &&
       resource?.eventInstanceStatus === "Scheduled" &&
-      resource?.otherAppointmentTypeId &&
       resource?.otherAppointmentTypeId === 0;
     const employeeId = employee?.employeeId;
     const employeeCount = resoMap[employeeId]?.count || 0;
