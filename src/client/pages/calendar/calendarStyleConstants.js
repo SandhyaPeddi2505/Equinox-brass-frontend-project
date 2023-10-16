@@ -78,6 +78,15 @@ const CalendarStyles = () => {
     fontSize: "12px",
     display: "inline-block"
   };
+
+  const selectedCardText = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px",
+    display: "inline-block",
+    marginLeft: "5px",
+    alignSelf: "center"
+  };
   const editIcon = {
     padding: "0px 5px",
     width: "20px",
@@ -1294,6 +1303,8 @@ const CalendarStyles = () => {
     marginTop: "5px",
     marginBottom: "10px"
   };
+  const cardTypeImg = { height: "24px", width: "24px", alignSelf: "center" };
+
   return {
     notesDescription,
     notesTitle,
@@ -1465,6 +1476,7 @@ const CalendarStyles = () => {
     gridAlignEnd,
     editIcon,
     gratuityText,
+    selectedCardText,
     updateDialog,
     fullWidth,
     flexSpaceBetween,
@@ -1516,7 +1528,8 @@ const CalendarStyles = () => {
     addNewGiftCard,
     addNewCard,
     saveCardButton,
-    paymentCardContainer
+    paymentCardContainer,
+    cardTypeImg
   };
 };
 

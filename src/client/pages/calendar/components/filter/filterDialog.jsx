@@ -265,7 +265,7 @@ const FilterDialogTabs = ({
                         {locales[language].SEARCH_CUSTOMERS}
                       </Typography>
                       <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
-                        {selectedFilter.cust && selectedFilter.cust}
+                        {selectedFilter?.cust}
                       </Typography>
                     </>
                   }
