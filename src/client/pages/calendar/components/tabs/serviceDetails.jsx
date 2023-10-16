@@ -13,7 +13,14 @@ import { showSnackBar } from "@redux/slices/global";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import Backdrop from "@components/loader";
 
-export default function ServiceDetails({ service, cancelledReason, cancellationRemark, locationId, clientId }) {
+export default function ServiceDetails({
+  service,
+  cancelledReason,
+  cancellationRemark,
+  locationId,
+  clientId,
+  timeZone
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -187,6 +194,9 @@ export default function ServiceDetails({ service, cancelledReason, cancellationR
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
               {moment(_first(service?.practitioner?.timeSlots)?.start).format(TIME_FORMAT.TIME) + " - "}
               {moment(_first(service?.practitioner?.timeSlots)?.end).format(TIME_FORMAT.TIME)}
+            </Typography>
+            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+              {timeZone || ""}
             </Typography>
           </Box>
         </Grid>
