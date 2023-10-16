@@ -37,6 +37,7 @@ import { locales } from "@translations";
 import { practitioner } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
+import { first as _first } from "lodash";
 
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
@@ -105,7 +106,7 @@ const PractitionerEdit = () => {
       .unwrap()
       .then((response) => {
         setTechnicianDetails(response.data);
-        setSelectedLocation(response?.data?.locations[0]?.id);
+        setSelectedLocation(selectedLocation || _first(response?.data?.locations)?.id);
         setSelectedLocationTZ(response?.data?.locations[0]?.timezone);
         dispatch(getServicesByLocationId(response?.data?.locations[0]?.id))
           .unwrap()
@@ -396,6 +397,7 @@ const PractitionerEdit = () => {
                       sx={{ padding: "0" }}
                       technicianDetails={technicianDetails}
                       selectedLocation={selectedLocation}
+                      setSelectedLocation={setSelectedLocation}
                       getTechniciansData={getTechniciansData}
                       isLoading={isLoading}
                       setIsLoading={setIsLoading}

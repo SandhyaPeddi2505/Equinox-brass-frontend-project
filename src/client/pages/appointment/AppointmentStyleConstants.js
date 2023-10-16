@@ -508,7 +508,7 @@ const AppointmentStyles = () => {
     marginRight: "8px",
     verticalAlign: "sub"
   };
-  const newAppointmentBox = { margin: { lg: "60px", md: "6px" }, marginTop: "28px" };
+  const newAppointmentBox = { margin: { lg: "60px", md: "22px" }, marginTop: "28px" };
   const dividerStyle = { margin: "18px 0" };
   const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
   const widthFull = { width: "100%" };

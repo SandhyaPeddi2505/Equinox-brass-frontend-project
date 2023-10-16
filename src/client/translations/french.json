@@ -486,6 +486,7 @@
   "COMMENTS": "commentaires",
   "STAFF_NAME": "Nom du personnel",
   "CANCEL_REASON": "Motif d'annulation",
+  "CANCEL_NOTE": "Note d'annulation",
   "RESCHEDULE_APPOINTMENT": "Reporter un rendez-vous",
   "LAST_PRACTITIONER": "Dernier praticien",
   "SELECT_REASON": "Sélectionnez la raison",
@@ -514,6 +515,13 @@
   "AND": "et",
   "ADD_CUSTOM_AVAILABILITY": "Ajouter une disponibilité cliente pour remplacer la disponibilité standard",
   "NO_TIMESLOTS_ERRO_MSG": "Cette date et cette heure ne sont pas disponibles",
-  "CARD_UPDATED_SUCCESSFULLY": "Carte mise à jour avec succès",
-  "PART_OF_PACKAGE_ADDON": "Cette marque signifie que l’addon fait partie de l’un de vos paquets! "
+  "CARD_UPDATED_SUCCESSFULLY":"Carte mise à jour avec succès",
+  "USER_ERROR_MESSAGE": "Quelque chose s'est mal passé.",
+  "INVENTORY_COUTN_MSG": "sessions disponibles dans l’inventaire du client",
+  "HASH_ERROR": "Caractère invalide : veuillez supprimer le symbole # et réessayer.",
+  "PART_OF_PACKAGE_ADDON": "Cette marque signifie que l’addon fait partie de l’un de vos paquets! ",
+  "SERVICES_AND": "services et",
+  "SERVICE_AND": "services et",
+  "SELECTED_ADDON":"les modules complémentaires sont sélectionnés dans le package",
+  "SELECTED_ADDONS":"les modules complémentaires sont sélectionnés dans le package"
 }

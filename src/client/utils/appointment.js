@@ -196,17 +196,17 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
         const addons = validServiceData?.addOns;
         if (recurringService) {
-          //recurring service price
-          total += recurringService.recurringCharges;
-          //recurring addons price
-          total += Number(recurringService.addOnRecurringTotalAmount);
-        } else if (!validServiceData?.isPackage) {
+          // total+ recurring service price + recurring addons price
+          total = total + recurringService.recurringCharges + Number(recurringService.addOnRecurringTotalAmount || 0);
+        } else {
           if (addons?.length) {
             // All addons price
-            total += addons?.reduce((acc, eachAddon) => acc + eachAddon.rate, 0);
+            total += addons?.reduce((acc, eachAddon) => !eachAddon.isPackageAddon && acc + eachAddon.rate, 0);
           }
-          // service price
-          total += Number(item.basePrice || 0);
+          if (!validServiceData?.isPackage) {
+            // service price
+            total += Number(item.basePrice || 0);
+          }
         }
       }
     });
@@ -224,15 +224,20 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
         if (recurringService) {
           //recurring service tax
           totalTax += Number(recurringService.recurringTax || 0);
-        } else if (!validServiceData?.isPackage) {
+        } else {
           // All addons tax
           if (addons?.length) {
-            totalTax += addons.reduce((acc, eachAddon) => {
-              return acc + (Number(eachAddon.tax?.tax || 0) * Number(eachAddon.rate || 0)) / 100;
-            }, 0);
+            totalTax += addons.reduce(
+              (acc, eachAddon) =>
+                !eachAddon.isPackageAddon &&
+                acc + (Number(eachAddon.tax?.tax || 0) * Number(eachAddon.rate || 0)) / 100,
+              0
+            );
           }
-          // Service tax
-          totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
+          if (!validServiceData?.isPackage) {
+            // Service tax
+            totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
+          }
         }
       }
     });

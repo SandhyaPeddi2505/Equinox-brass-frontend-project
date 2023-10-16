@@ -350,6 +350,7 @@ const QuickBookAppointment = ({
           currentStep={currentStep}
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
+          clientId={externalId}
         />
       )
     },

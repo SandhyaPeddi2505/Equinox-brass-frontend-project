@@ -19,7 +19,8 @@ module.exports = {
     ONETOTHIRTYONE: /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/,
     ONETONINTYNINE: /^(?:[1-9]|[1-9][0-9])$/,
     ONETOSIX: /^[1-6]$/,
-    ONLY_ALPHABET: /^[A-Za-z]+$/
+    ONLY_ALPHABET: /^[A-Za-z]+$/,
+    ONLY_NUMBER: /^[0-9]+$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -192,7 +193,8 @@ module.exports = {
     HOUR_MINUTE_SECOND: "HH:mm:ss",
     ADD_MINUTES: "minutes",
     DATETIME_FORMAT: "YYYY-MM-DD HH:mm:ss.S",
-    INVALID_DATE: "Invalid date"
+    INVALID_DATE: "Invalid date",
+    FULL_MONTH_FORMAT: "DD MMMM YYYY"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -560,7 +562,7 @@ module.exports = {
     DOLLAR: "$"
   },
 
-  COUNTRY_CODES: {
+  COUNTRY_CODES_FOR_CURRENCY: {
     UK: "GBP",
     IN: "INR",
     US: "USD",
@@ -650,5 +652,14 @@ module.exports = {
   CALENDER_VIEWS: {
     DAY: "day",
     WEEK: "week"
+  },
+  COUNTRY_CODES: {
+    US: 1,
+    UK: 5,
+    CA: 6
+  },
+  APT_DETAILS: {
+    SERVICE: "service",
+    TOTAL_COUNT: "totalCount"
   }
 };

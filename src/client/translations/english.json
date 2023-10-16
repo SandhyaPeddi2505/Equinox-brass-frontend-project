@@ -512,6 +512,7 @@
   "COMMENTS": "Comments",
   "STAFF_NAME": "Staff Name",
   "CANCEL_REASON": "Cancellation Reason",
+  "CANCEL_NOTE": "Cancellation Note",
   "RESCHEDULE_APPOINTMENT": "Reschedule Appointment",
   "LAST_PRACTITIONER": "Last practitioner",
   "SELECT_REASON": "Select Reason",
@@ -540,8 +541,15 @@
   "IS": "is",
   "ARE": "are",
   "AND": "and",
-  "ADD_CUSTOM_AVAILABILITY": "Add a customer availability to override on standard avaliability",
+  "ADD_CUSTOM_AVAILABILITY": "Add a customer availability to override on standard availability",
   "NO_TIMESLOTS_ERRO_MSG": "This date and time is not available.",
-  "CARD_UPDATED_SUCCESSFULLY": "Card updated successfully",
-  "PART_OF_PACKAGE_ADDON": "This mark signifies that addon is part of one of your packages!"
+  "CARD_UPDATED_SUCCESSFULLY":"Card updated successfully",
+  "USER_ERROR_MESSAGE": "Something went wrong",
+  "INVENTORY_COUTN_MSG": "sessions available in client’s inventory",
+  "HASH_ERROR": "Invalid Character : Please remove the '#' symbol and try again.",
+  "PART_OF_PACKAGE_ADDON": "This mark signifies that addon is part of one of your packages!",
+  "SERVICES_AND": "services and",
+  "SERVICE_AND": "service and",
+  "SELECTED_ADDON":"add on are selected from the package",
+  "SELECTED_ADDONS":"add ons are selected from the package"
 }

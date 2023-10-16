@@ -325,7 +325,6 @@ const ServiceMeta = ({
                           className="iconButton doneIcon"
                           aria-label="save"
                           disableRipple
-                          disableElevation
                           sx={ServiceStyles().transparentHover}
                         >
                           <DoneIcon />
@@ -337,7 +336,6 @@ const ServiceMeta = ({
                           className="iconButton cancelIcon"
                           aria-label="cancel"
                           disableRipple
-                          disableElevation
                           sx={ServiceStyles().transparentHover}
                         >
                           <CloseIcon />
@@ -351,7 +349,6 @@ const ServiceMeta = ({
                         className="iconButton"
                         aria-label="edit"
                         disableRipple
-                        disableElevation
                         sx={ServiceStyles().transparentHover}
                       >
                         <img src={EditAction} />
@@ -366,7 +363,6 @@ const ServiceMeta = ({
                       className="iconButton"
                       aria-label="delete"
                       disableRipple
-                      disableElevation
                       sx={ServiceStyles().transparentHover}
                     >
                       <img src={DeleteAction} />
@@ -453,7 +449,9 @@ const ServiceMeta = ({
                         type={SERVICE_TYPES.ADDONS}
                         currentDataID={selectedService?.serviceId}
                         selectedDataIDs={
-                          updatedAddOnServiceIds?.length > 0 ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
+                          updatedAddOnServiceIds?.length > 0
+                            ? updatedAddOnServiceIds
+                            : serviceDetails?.addOnEventTypeIds
                         }
                         alterSelectedTabIds={
                           updatedComplementryServiceIds?.length > 0
@@ -476,7 +474,9 @@ const ServiceMeta = ({
                             : serviceDetails?.complementoryEventTypeIds
                         }
                         alterSelectedTabIds={
-                          updatedAddOnServiceIds?.length > 0 ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
+                          updatedAddOnServiceIds?.length > 0
+                            ? updatedAddOnServiceIds
+                            : serviceDetails?.addOnEventTypeIds
                         }
                         editable={true}
                       />

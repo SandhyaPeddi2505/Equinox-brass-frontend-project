@@ -3,7 +3,7 @@ import { Navigate, useLocation } from "react-router-dom";
 // import packages
 import React, { useState } from "react";
 
-import BGIMG from "@assets/images/login-bg.png";
+import BGIMG from "@assets/images/login-bg.jpg";
 import BGIMG2 from "@assets/images/login-overlay.png";
 import Backdrop from "@components/loader";
 // import images

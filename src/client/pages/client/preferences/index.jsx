@@ -9,7 +9,7 @@ import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
 import HomeAction from "@assets/images/svg/homeIcon.svg";
-import { find as _find } from "lodash";
+import { find as _find, isEmpty } from "lodash";
 import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -112,12 +112,16 @@ export default function Preferences(props) {
   };
 
   const practitionerPrefBlock = (data) => {
+    let practitionerPref = data?.practitionerName;
+    if (isEmpty(data?.practitionerName)) {
+      practitionerPref = data?.anyPractioner;
+    }
     return (
       <Box sx={{ marginTop: "24px" }} key={data.id}>
         <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
           {data.serviceGroupName || "NA"}
         </Typography>
-        <Typography variant="subtitle2">{data.practitionerName ? data.practitionerName : "Any"}</Typography>
+        <Typography variant="subtitle2">{practitionerPref}</Typography>
       </Box>
     );
   };

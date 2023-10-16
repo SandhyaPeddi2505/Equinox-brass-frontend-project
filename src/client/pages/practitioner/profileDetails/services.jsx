@@ -52,7 +52,7 @@ const PractitionerServices = (props) => {
   const [expanded, setExpanded] = useState([]);
   const [searchParam, setSearchParam] = useState(null);
   const dispatch = useDispatch();
-  const { technicianDetails, selectedLocation, getTechniciansData, isLoading, setIsLoading, data } = props;
+  const { technicianDetails, selectedLocation, getTechniciansData, isLoading, setIsLoading, data , setSelectedLocation} = props;
   const [selectedIds, setSelectedIds] = useState(() => {
     const selected = getSelectedIds(technicianDetails, selectedLocation);
     return selected;
@@ -182,6 +182,7 @@ const PractitionerServices = (props) => {
       .then((response) => {
         getTechniciansData(true);
         setIsLoading(false);
+        setSelectedLocation(selectedLocation);
         dispatch(
           showSnackBar({
             open: true,
