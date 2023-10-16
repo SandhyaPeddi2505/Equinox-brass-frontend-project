@@ -120,7 +120,6 @@ const CalenderView = ({
                   count:
                     resource?.eventInstanceId !== 0 &&
                     resource?.eventInstanceStatus === "Scheduled" &&
-                    resource?.otherAppointmentTypeId &&
                     resource?.otherAppointmentTypeId === 0
                       ? (resoMap[employee?.employeeId]?.count || 0) + 1
                       : resoMap[employee?.employeeId]?.count,
@@ -132,7 +131,6 @@ const CalenderView = ({
                 resoMap[employee?.employeeId].count =
                   resource?.eventInstanceId !== 0 &&
                   resource?.eventInstanceStatus === "Scheduled" &&
-                  resource?.otherAppointmentTypeId &&
                   resource?.otherAppointmentTypeId === 0
                     ? (resoMap[employee?.employeeId]?.count || 0) + 1
                     : resoMap[employee?.employeeId]?.count;
@@ -657,7 +655,6 @@ const CalenderView = ({
                   count:
                     resource?.eventInstanceId !== 0 &&
                     resource?.eventInstanceStatus === "Scheduled" &&
-                    resource?.otherAppointmentTypeId &&
                     resource?.otherAppointmentTypeId === 0
                       ? (resoMap[employee?.employeeId]?.count || 0) + 1
                       : resoMap[employee?.employeeId]?.count,
@@ -669,7 +666,6 @@ const CalenderView = ({
                 resoMap[employee?.employeeId].count =
                   resource?.eventInstanceId !== 0 &&
                   resource?.eventInstanceStatus === "Scheduled" &&
-                  resource?.otherAppointmentTypeId &&
                   resource?.otherAppointmentTypeId === 0
                     ? (resoMap[employee?.employeeId]?.count || 0) + 1
                     : resoMap[employee?.employeeId]?.count;
