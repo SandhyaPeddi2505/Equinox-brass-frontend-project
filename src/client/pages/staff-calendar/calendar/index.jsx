@@ -817,6 +817,13 @@ const CalenderView = ({
   const [filteredResources, setFilteredResources] = useState([]);
   const [filterApplied, setFilterApplied] = useState(false);
   const [filters, setFilters] = useState({});
+  const [selectedFilter, setSelectedFilter] = useState({
+    cust: null,
+    date: filters?.date ? dayjs(filters?.date) : dayjs(new Date(defaultDate)),
+    service: [],
+    genders: [],
+    practitioner: []
+  });
   const [onlyMyFilterdEvents, setOnlyMyFilteredEvents] = useState([]);
   const filterData = (req) => {
     setDefaultDate(req.date.$d);
@@ -1024,6 +1031,7 @@ const CalenderView = ({
       setUnAvailableDummyEvents([]);
     }
   }, [defaultDate, showMyCalendar, weekStartDate, calendarView, availabilityData]);
+  const [serviceSelection, setServiceSelection] = useState([]);
   const calendarEvents = filterApplied
     ? getAllEvents(filteredData, unAvailableDummyEvents)
     : getAllEvents(myEvents, unAvailableDummyEvents);
@@ -1046,6 +1054,10 @@ const CalenderView = ({
         fetchEventsList={calendarView === CALENDER_VIEWS.WEEK ? fetchWeekEvents : fetchDayEvents}
         setFilters={setFilters}
         defaultDate={defaultDate}
+        setSelectedFilter={setSelectedFilter}
+        selectedFilter={selectedFilter}
+        serviceSelection={serviceSelection}
+        setServiceSelection={setServiceSelection}
       />
 
       <ClientCancelAppointment
