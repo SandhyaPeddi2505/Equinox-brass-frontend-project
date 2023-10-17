@@ -266,7 +266,6 @@ const NewAppointmentDialog = ({
       }
       return `${connector}${name}`;
     });
-
   const selectedPractitionerInTab = practitionerDetails?.length
     ? getPractionerNames(practitionerDetails)
     : locales[language].STEPPER_REQUIRED_TEXT;
@@ -309,7 +308,7 @@ const NewAppointmentDialog = ({
       subCaption: getLocationName(selectedStates) || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectLocation
-          selectedCustomer={selectedCustomer}
+          customerId={customerId}
           handleClose={handleCloseDialog}
           setSelectedStates={setSelectedStates}
           selectedStates={selectedStates}
