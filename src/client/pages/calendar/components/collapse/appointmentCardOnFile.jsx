@@ -14,7 +14,12 @@ import { first as _first } from "lodash";
 import { clearCookie, getCookie, getCountryStateNameByIds, postAxiosCall, setCookie } from "@utils/common";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import { updateGratuity } from "@redux/slices/universalCalendar.slice";
-export default function AppointmentCardOnFile({ appointmentDetails, selectedEvent, currentUserId }) {
+export default function AppointmentCardOnFile({
+  appointmentDetails,
+  selectedEvent,
+  currentUserId,
+  setCardSelectionUpdated
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const { language } = globalReducer;
@@ -109,6 +114,7 @@ export default function AppointmentCardOnFile({ appointmentDetails, selectedEven
         );
         setIsLoading(false);
         setIsSaveEnable(false);
+        setCardSelectionUpdated(true);
       })
       .catch((err) => {
         dispatch(
@@ -119,6 +125,7 @@ export default function AppointmentCardOnFile({ appointmentDetails, selectedEven
           })
         );
         setIsLoading(false);
+        setCardSelectionUpdated(null);
       });
   };
   useEffect(() => {

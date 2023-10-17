@@ -227,11 +227,12 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
         } else {
           // All addons tax
           if (addons?.length) {
-            totalTax += addons.reduce((acc, eachAddon) => {
-              return acc + eachAddon.isPackageAddon
-                ? 0
-                : (Number(eachAddon.tax?.tax || 0) * Number(eachAddon.rate || 0)) / 100;
-            }, 0);
+            totalTax += addons.reduce(
+              (acc, eachAddon) =>
+                !eachAddon?.isPackageAddon &&
+                acc + (Number(eachAddon?.tax?.tax || 0) * Number(eachAddon?.rate || 0)) / 100,
+              0
+            );
           }
           if (!validServiceData?.isPackage) {
             // Service tax

@@ -57,7 +57,8 @@ export default function PaymentDetails({
   selectedEvent,
   setIsPaid,
   serviceName,
-  currencyCode
+  currencyCode,
+  setCardSelectionUpdated
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -711,7 +712,7 @@ export default function PaymentDetails({
                   <CreditCardOutlinedIcon />
                 </Box>
               )}
-              <Typography sx={{ ...CalendarStyles().gratuityText, alignSelf: "center" }}>
+              <Typography sx={{ ...CalendarStyles().selectedCardText }}>
                 {cardSelected && cardSelected.cardNumber?.substring(cardSelected.cardNumber?.length - 4)}
               </Typography>
             </Grid>
@@ -721,6 +722,7 @@ export default function PaymentDetails({
                   appointmentDetails={appointmentDetails}
                   selectedEvent={selectedEvent}
                   currentUserId={currentUserId}
+                  setCardSelectionUpdated={setCardSelectionUpdated}
                 />
               </Collapse>
             </Grid>
