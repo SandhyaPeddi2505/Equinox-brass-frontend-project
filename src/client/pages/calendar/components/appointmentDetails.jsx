@@ -274,21 +274,24 @@ const AppointmentDetails = () => {
                   </>
                 ) : (
                   <>
-                    <Box sx={{ justifyContent: "center" }}>
+                    <Box sx={CalendarStyles().appointmentCancelledBox}>
                       <Typography sx={CalendarStyles().cancelledApptText}>
                         <CloseIcon />
-                        Appointment Cancelled
+                        {locales[language].APPOINTMENT_CANCELLED}
                       </Typography>
                       {appointmentDetails?.cancelledOn ? (
-                        <Typography>
-                          On - {moment(appointmentDetails?.cancelledOn).format(`${DATE_CONFIG.DATE_FORMAT}`)} |{" "}
+                        <Typography sx={CalendarStyles().appointmentCancelledText}>
+                          <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].ON} - </span>
+                          {moment(appointmentDetails?.cancelledOn).format(`${DATE_CONFIG.DATE_FORMAT}`)} |
                           {moment(appointmentDetails?.cancelledOn).format(`${TIME_FORMAT.TIME}`)}
                         </Typography>
                       ) : (
                         ""
                       )}
                       {appointmentDetails?.appointmentCancledBy ? (
-                        <Typography>By - {appointmentDetails?.appointmentCancledBy}</Typography>
+                        <Typography>
+                          {locales[language].BY} - {appointmentDetails?.appointmentCancledBy}
+                        </Typography>
                       ) : (
                         ""
                       )}
@@ -297,11 +300,14 @@ const AppointmentDetails = () => {
                 )}
               </Box>
               {appointmentDetails?.cancelledReason ? (
-                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                  <Box sx={CalendarStyles().userHeaderBoxContent}>
-                    Reason of Cancelation {appointmentDetails?.cancelledReason} <br />
+                <Box sx={CalendarStyles().appointmentReasonBox}>
+                  <Typography sx={CalendarStyles().appointmentReasonText}>
+                    Reason of Cancelation
+                    <span style={CalendarStyles().appointmentReasonSpan}>{appointmentDetails?.cancelledReason}</span>
+                  </Typography>
+                  <Typography sx={CalendarStyles().appointmentReasonText}>
                     {appointmentDetails?.cancellationRemark ? appointmentDetails?.cancellationRemark : ""}
-                  </Box>
+                  </Typography>
                 </Box>
               ) : (
                 ""
