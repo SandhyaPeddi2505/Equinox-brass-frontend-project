@@ -790,8 +790,6 @@ const CalenderView = ({
     let dataSorted = data;
     if (selectedSortId === 1) {
       dataSorted = orderBy(data, ["fName", "lName"], ["asc", "asc"]);
-    } else if (selectedSortId === 2) {
-      dataSorted = data;
     }
     if (selectedSortId === 3) {
       dataSorted = orderBy(data, ["count"], ["desc"]);
