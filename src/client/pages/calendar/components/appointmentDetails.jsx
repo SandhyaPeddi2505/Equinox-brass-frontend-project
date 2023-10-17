@@ -17,7 +17,7 @@ import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import Notes from "./tabs/notes";
-import { PERMISSIONS } from "@config/app-config";
+import { PERMISSIONS, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import PaymentDetails from "./paymentDetails";
 import ProfileDetails from "./tabs/profileDetails";
 import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
@@ -35,6 +35,7 @@ import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "@pages/practitioner/practitionerStyles";
+import moment from "moment";
 import IntakeForm from "./intakeForm";
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -272,12 +273,39 @@ const AppointmentDetails = () => {
                     )}
                   </>
                 ) : (
-                  <Typography sx={CalendarStyles().cancelledApptText}>
-                    <CloseIcon />
-                    Appointment Cancelled
-                  </Typography>
+                  <>
+                    <Box sx={{ justifyContent: "center" }}>
+                      <Typography sx={CalendarStyles().cancelledApptText}>
+                        <CloseIcon />
+                        Appointment Cancelled
+                      </Typography>
+                      {appointmentDetails?.cancelledOn ? (
+                        <Typography>
+                          On - {moment(appointmentDetails?.cancelledOn).format(`${DATE_CONFIG.DATE_FORMAT}`)} |{" "}
+                          {moment(appointmentDetails?.cancelledOn).format(`${TIME_FORMAT.TIME}`)}
+                        </Typography>
+                      ) : (
+                        ""
+                      )}
+                      {appointmentDetails?.appointmentCancledBy ? (
+                        <Typography>By - {appointmentDetails?.appointmentCancledBy}</Typography>
+                      ) : (
+                        ""
+                      )}
+                    </Box>
+                  </>
                 )}
               </Box>
+              {appointmentDetails?.cancelledReason ? (
+                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                  <Box sx={CalendarStyles().userHeaderBoxContent}>
+                    Reason of Cancelation {appointmentDetails?.cancelledReason} <br />
+                    {appointmentDetails?.cancellationRemark ? appointmentDetails?.cancellationRemark : ""}
+                  </Box>
+                </Box>
+              ) : (
+                ""
+              )}
               <TabContext value={activeTab}>
                 <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                   <Tabs value={activeTab} onChange={handleChange}>
@@ -296,8 +324,6 @@ const AppointmentDetails = () => {
                   </Typography>
                   <ServiceDetails
                     service={customerData?.serviceDetail}
-                    cancelledReason={appointmentDetails?.cancelledReason}
-                    cancellationRemark={appointmentDetails?.cancellationRemark}
                     locationId={appointmentDetails?.locationId}
                     clientId={customerData?.externalId}
                     timeZone={selectedEvent?.timezone}

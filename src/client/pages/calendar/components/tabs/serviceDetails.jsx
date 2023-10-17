@@ -13,14 +13,7 @@ import { showSnackBar } from "@redux/slices/global";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import Backdrop from "@components/loader";
 
-export default function ServiceDetails({
-  service,
-  cancelledReason,
-  cancellationRemark,
-  locationId,
-  clientId,
-  timeZone
-}) {
+export default function ServiceDetails({ service, locationId, clientId, timeZone }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -202,7 +195,7 @@ export default function ServiceDetails({
         </Grid>
         {selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
           <Grid item lg={12} md={12}>
-            <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex"})}>
+            <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
               <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
               <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
                 {locales[language].SERVICES}
@@ -238,34 +231,6 @@ export default function ServiceDetails({
                 })}
               </>
             )}
-          </Grid>
-        )}
-        {!isEmpty(cancelledReason) && (
-          <Grid item lg={4} md={4}>
-            <Box sx={CalendarStyles().emailDataContainer}>
-              <Box sx={CalendarStyles().dateAndTimeText}>
-                <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                  {locales[language].CANCEL_REASON}
-                </Typography>
-              </Box>
-              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                {cancelledReason}
-              </Typography>
-            </Box>
-          </Grid>
-        )}
-        {!isEmpty(cancellationRemark) && (
-          <Grid item lg={4} md={4}>
-            <Box sx={CalendarStyles().emailDataContainer}>
-              <Box sx={CalendarStyles().dateAndTimeText}>
-                <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                  {locales[language].CANCEL_NOTE}
-                </Typography>
-              </Box>
-              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                {cancellationRemark}
-              </Typography>
-            </Box>
           </Grid>
         )}
       </Grid>
