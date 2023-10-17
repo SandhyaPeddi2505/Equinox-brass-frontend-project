@@ -495,7 +495,6 @@ module.exports = {
   },
   APPOINTMENT_SORTING: [
     { id: 1, name: "Name" },
-    { id: 2, name: "Most Preferred" },
     { id: 3, name: "Most Active Appointments" }
   ],
   GENDERS: [
