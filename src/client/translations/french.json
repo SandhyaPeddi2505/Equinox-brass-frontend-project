@@ -524,5 +524,7 @@
   "SERVICE_AND": "services et",
   "SELECTED_ADDON": "les modules complémentaires sont sélectionnés dans le package",
   "SELECTED_ADDONS": "les modules complémentaires sont sélectionnés dans le package",
-  "LOADING": "Chargement..."
+  "LOADING": "Chargement...",
+  "EDIT_SERVICE_FOR": "Service d’édition pour",
+  "SERVICES_AVAILABLE": "Services disponibles pour les praticiens"
 }

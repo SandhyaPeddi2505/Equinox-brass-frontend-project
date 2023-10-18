@@ -58,7 +58,9 @@ export default function PaymentDetails({
   setIsPaid,
   serviceName,
   currencyCode,
-  setCardSelectionUpdated
+  setCardSelectionUpdated,
+  setIsEditServices,
+  setIsEditAddons
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -482,8 +484,9 @@ export default function PaymentDetails({
                 >
                   <Typography>{locales[language].SERVICE?.toUpperCase()}</Typography>
                 </Grid>
-                <Grid item lg={6} md={6} sx={CalendarStyles().paymentGridPadding}>
+                <Grid item lg={6} md={6} sx={{ ...CalendarStyles().paymentGridPadding, display: "flex" }}>
                   <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceName.toUpperCase()}</Typography>
+                  <img src={EditIconBlue} onClick={() => setIsEditServices(true)} style={CalendarStyles().editIcon} />
                 </Grid>
                 <Grid
                   item
@@ -503,13 +506,16 @@ export default function PaymentDetails({
                   item
                   lg={6}
                   md={6}
-                  sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
+                  sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding, display: "flex" }}
                 >
                   <Typography sx={{ ...CalendarStyles().collapseTableBody, ...CalendarStyles().textCaptilize }}>
                     {serviceDetails?.addons?.map((item, key) => {
                       return <div key={key}>{item?.name}</div>;
                     })}
                   </Typography>
+                  {serviceDetails?.addons?.length > 0 && (
+                    <img src={EditIconBlue} onClick={() => setIsEditAddons(true)} style={CalendarStyles().editIcon} />
+                  )}{" "}
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
                   <Typography sx={CalendarStyles().collapseTableBody}>

@@ -12,6 +12,7 @@ import { getServicePackagesByLocationAndClientIds } from "@redux/slices/serviceP
 import { showSnackBar } from "@redux/slices/global";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import Backdrop from "@components/loader";
+import { getDayDateFormat } from "../../../../utils/date";
 
 export default function ServiceDetails({
   service,
@@ -187,9 +188,7 @@ export default function ServiceDetails({
 
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
               {_first(service?.practitioner?.timeSlots)?.start &&
-                moment(_first(service?.practitioner?.timeSlots)?.start).format(
-                  `${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT}`
-                )}
+                getDayDateFormat(_first(service?.practitioner?.timeSlots)?.start)}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
               {moment(_first(service?.practitioner?.timeSlots)?.start).format(TIME_FORMAT.TIME) + " - "}
@@ -202,7 +201,7 @@ export default function ServiceDetails({
         </Grid>
         {selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
           <Grid item lg={12} md={12}>
-            <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex"})}>
+            <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
               <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
               <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
                 {locales[language].SERVICES}
