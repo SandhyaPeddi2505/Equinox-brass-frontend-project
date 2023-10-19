@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import CalendarStyles from "../calendarStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
@@ -10,43 +10,29 @@ export default function MarkAsPaidDetails() {
   return (
     <>
       <Box>
-        <Grid container spacing={2}>
-          <Grid item lg={6} md={6}>
-            <Typography sx={{ fontSize: "12px" }}>
+        <Box sx={CalendarStyles().markAsPaidBox}>
+          <Box sx={CalendarStyles().markAsColumn}>
+            <Typography sx={CalendarStyles().markAsPaidDetailLabel}>
               {locales[language].ORDER_ID}
-              <b>
-                <span>JK233333333</span>
-              </b>
+              <span style={CalendarStyles().markAsPaidDetails}>JK233333333</span>
             </Typography>
-          </Grid>
-          <Grid item lg={6} md={6}>
-            <Typography sx={{ fontSize: "12px" }}>
-              {locales[language].INVOICE_NO}
-              <b>
-                <span>JK233333333</span>
-              </b>
-            </Typography>
-          </Grid>
-        </Grid>
-        <br />
-        <Grid container spacing={2}>
-          <Grid item lg={6} md={6}>
-            <Typography sx={{ fontSize: "12px" }}>
+            <Typography sx={CalendarStyles().markAsPaidDetailLabel}>
               {locales[language].NAME}
-              <b>
-                <span>JK233333333</span>
-              </b>
+              <span style={CalendarStyles().markAsPaidDetails}>JK233333333</span>
             </Typography>
-          </Grid>
-          <Grid item lg={6} md={6}>
-            <Typography sx={{ fontSize: "12px" }}>
+          </Box>
+
+          <Box sx={CalendarStyles().markAsColumn}>
+            <Typography sx={CalendarStyles().markAsPaidDetailLabel}>
+              {locales[language].INVOICE_NO}
+              <span style={CalendarStyles().markAsPaidDetails}>JK233333333</span>
+            </Typography>
+            <Typography sx={CalendarStyles().markAsPaidDetailLabel}>
               {locales[language].TIME}
-              <b>
-                <span>09:00 AM</span>
-              </b>
+              <span style={CalendarStyles().markAsPaidDetails}>09:00 AM</span>
             </Typography>
-          </Grid>
-        </Grid>
+          </Box>
+        </Box>
       </Box>
     </>
   );

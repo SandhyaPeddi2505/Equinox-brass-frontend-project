@@ -373,8 +373,9 @@ const CalendarStyles = () => {
     background: "white",
     color: "#16d5a5",
     fontSize: "12px",
-    height: "24px",
-    width: "auto",
+    fontWeight: "700",
+    height: "20px",
+    padding: "6px 20px 5px 20px",
     textTransform: "uppercase",
     borderRadius: "10px",
     border: "1px solid #16d5a5",
@@ -1304,13 +1305,32 @@ const CalendarStyles = () => {
     marginBottom: "10px"
   };
   const cardTypeImg = { height: "24px", width: "24px", alignSelf: "center" };
+  const markAsPaidBox = { display: "flex", justifyContent: "space-between", paddingBottom: "8px" };
+  const markAsColumn = { display: "flex", flexDirection: "column", gap: "12px" };
+  const markAsPaidDetailLabel = {
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.titleColor,
+    fontWeight: "400",
+    textTransform: "capitalize"
+  };
+  const markAsPaidDetails = {
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "600",
+    textTransform: "capitalize",
+    marginLeft: "2.3px"
+  };
 
   return {
     notesDescription,
+    markAsPaidDetails,
     notesTitle,
     cancelBarBox,
     cancelCount,
     cancelCountText,
+    markAsPaidDetailLabel,
+    markAsColumn,
+    markAsPaidBox,
     changeTrainerCalendarViewText,
     changeTrainerCalendarViewSubText,
     popOverContainer,

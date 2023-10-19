@@ -486,9 +486,7 @@ export default function PaymentDetails({
             </Box>
           </>
         )}
-        <Box sx={{ padding: "5px" }}>
-          {isMarkAsPaid && <MarkAsPaidDetails appointmentDetails={appointmentDetails} />}
-        </Box>
+        <Box>{isMarkAsPaid && <MarkAsPaidDetails appointmentDetails={appointmentDetails} />}</Box>
 
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
           <Divider sx={CalendarStyles().divider}></Divider>
