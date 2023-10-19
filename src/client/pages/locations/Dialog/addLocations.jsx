@@ -141,8 +141,6 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
     data.createdBy = createdBy;
     data.basePrice = 1;
     data.isActive = true;
-    data.showInMemberApp = isShowInMemberApp;
-
     dispatch(createLocation(data))
       .unwrap()
       .then((resp) => {
@@ -198,36 +196,6 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography sx={styleData.dialogTitle}> {locales[language].ADD_LOCATION} </Typography>
                 <Box display="flex" justifyContent="flex-end">
-                  <FormGroup>
-                    <FormControlLabel
-                      control={
-                        <Switch
-                          sx={{
-                            width: 50,
-                            marginRight: "12px",
-                            ".Mui-checked": {
-                              ".MuiSwitch-thumb": {
-                                color: "#8C71DF"
-                              },
-                              ".MuiSwitch-track": {
-                                backgroundColor: "rgba(132, 133, 143, 0.8)"
-                              }
-                            }
-                          }}
-                          onChange={handleChangeValue}
-                          // defaultChecked={serviceDetails?.showInMemberApp}
-                        />
-                      }
-                      label={locales[language].SHOW_IN_MEMBER_APP}
-                      sx={{
-                        ".MuiFormControlLabel-label": {
-                          color: "#2C2E48",
-                          fontSize: 12,
-                          fontWeight: "400"
-                        }
-                      }}
-                    />
-                  </FormGroup>
                   <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
                     <CloseIcon />
                   </IconButton>

@@ -20,7 +20,7 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage } from "@config/app-config";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { locationsList, updateLocation } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -51,11 +51,11 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   const [city, setCity] = useState("");
   const [muiInput, setMUIInput] = useState("");
   const [isShowInMemberApp, setIsShowInMemberApp] = useState(false);
-
+  const [isClientVisibleUpdated, setIsClientVisibleUpdated] = useState(false);
   // TO EDIT COUNTRY,STATE AND CITY
   const items = JSON.parse(localStorage.getItem("app_meta"));
-
-  useEffect(() => {
+  const isFromToggel = useRef(false);
+  useEffect(() => { 
     handleCountryChange({ target: { value: data?.countryId } });
   }, [data]);
 
@@ -92,13 +92,66 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
 
   const handleClose = () => {
     reset();
-    onClose(false);
+    if (isClientVisibleUpdated) {
+      onClose(true);
+    } else {
+      onClose(false);
+    }
   };
 
   const handleChangeValue = (e) => {
     setIsShowInMemberApp(e.target.checked);
+    isFromToggel.current = true;
+    const payLoadData = {
+      isClientVisible: isShowInMemberApp,
+      modifiedBy: createdBy,
+      id: data.id
+    };
+    updateClientVisibility(payLoadData);
   };
 
+  const updateClientVisibility = (payLoadData) => {
+    dispatch(updateLocation(payLoadData))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].LOCATION_UPDATED,
+            type: "success"
+          })
+        );
+        if (isFromToggel.current) {
+          setIsClientVisibleUpdated(true);
+        } else {
+          dispatch(locationsList());
+          reset();
+          setLoading(false);
+          setSubmitInProgress(false);
+          onClose(true);
+          setIsLoading(false);
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+        if (isFromToggel.current) {
+          setIsClientVisibleUpdated(false);
+        } else {
+          dispatch(locationsList());
+          reset();
+          setLoading(false);
+          setSubmitInProgress(false);
+          onClose(false);
+          setIsLoading(false);
+        }
+      });
+  };
   // EDIT LOCATION FORM
   const {
     handleSubmit,
@@ -117,8 +170,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
       city: data.city,
       locationCode: data.code,
       zip: data.zip,
-      notes: data.notes,
-      showInMemberApp: data.showInMemberApp
+      notes: data.notes
     },
     values: {
       id: data.id,
@@ -143,40 +195,9 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
     data.basePrice = 1;
     data.modifiedBy = createdBy;
     data.isActive = true;
-    data.showInMemberApp = isShowInMemberApp;
+    isFromToggel.current = false;
 
-    dispatch(updateLocation(data))
-      .unwrap()
-      .then((resp) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: locales[language].LOCATION_UPDATED,
-            type: "success"
-          })
-        );
-        dispatch(locationsList());
-        reset();
-        setLoading(false);
-        setSubmitInProgress(false);
-        onClose(true);
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-        dispatch(locationsList());
-        reset();
-        setLoading(false);
-        setSubmitInProgress(false);
-        onClose(false);
-        setIsLoading(false);
-      });
+    updateClientVisibility(data);
   };
 
   // Rich Editor value
@@ -217,7 +238,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             }
                           }}
                           onChange={handleChangeValue}
-                          defaultChecked={data?.showInMemberApp}
+                          defaultChecked={data?.isClientVisible}
                         />
                       }
                       label={locales[language].SHOW_IN_MEMBER_APP}
@@ -230,7 +251,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       }}
                     />
                   </FormGroup>
-                  <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
+                  <IconButton sx={styleData.buttonClose} onClick={() => handleClose()}>
                     <CloseIcon />
                   </IconButton>
                 </Box>
