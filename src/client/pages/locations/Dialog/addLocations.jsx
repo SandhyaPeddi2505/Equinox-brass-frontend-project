@@ -15,7 +15,10 @@ import {
   Paper,
   Select,
   TextField,
-  Typography
+  Typography,
+  Switch,
+  FormGroup,
+  FormControlLabel
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage } from "@config/app-config";
@@ -72,6 +75,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
   const [city, setCity] = useState([]);
   const [muiInput, setMUIInput] = useState("");
   const [submitInProgress, setSubmitInProgress] = useState(false);
+  const [isShowInMemberApp, setIsShowInMemberApp] = useState(false);
 
   // TO SELECT COUNTRY, STATE AND CITY
   const handleCountryChange = (event) => {
@@ -98,6 +102,11 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
   const handleClose = () => {
     reset();
     onClose();
+    setIsShowInMemberApp(false);
+  };
+
+  const handleChangeValue = (e) => {
+    setIsShowInMemberApp(e.target.checked);
   };
 
   // ADD NEW LOCATION FORM
@@ -117,7 +126,8 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
       city: "",
       locationCode: "",
       zip: "",
-      notes: ""
+      notes: "",
+      showInMemberApp: false
     }
   });
 
@@ -131,6 +141,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
     data.createdBy = createdBy;
     data.basePrice = 1;
     data.isActive = true;
+    data.showInMemberApp = isShowInMemberApp;
 
     dispatch(createLocation(data))
       .unwrap()
@@ -187,6 +198,36 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography sx={styleData.dialogTitle}> {locales[language].ADD_LOCATION} </Typography>
                 <Box display="flex" justifyContent="flex-end">
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          sx={{
+                            width: 50,
+                            marginRight: "12px",
+                            ".Mui-checked": {
+                              ".MuiSwitch-thumb": {
+                                color: "#8C71DF"
+                              },
+                              ".MuiSwitch-track": {
+                                backgroundColor: "rgba(132, 133, 143, 0.8)"
+                              }
+                            }
+                          }}
+                          onChange={handleChangeValue}
+                          // defaultChecked={serviceDetails?.showInMemberApp}
+                        />
+                      }
+                      label={locales[language].SHOW_IN_MEMBER_APP}
+                      sx={{
+                        ".MuiFormControlLabel-label": {
+                          color: "#2C2E48",
+                          fontSize: 12,
+                          fontWeight: "400"
+                        }
+                      }}
+                    />
+                  </FormGroup>
                   <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
                     <CloseIcon />
                   </IconButton>

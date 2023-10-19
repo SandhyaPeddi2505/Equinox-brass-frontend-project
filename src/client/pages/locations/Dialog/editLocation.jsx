@@ -13,7 +13,10 @@ import {
   MenuItem,
   Paper,
   Select,
-  Typography
+  Typography,
+  Switch,
+  FormGroup,
+  FormControlLabel
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage } from "@config/app-config";
@@ -49,6 +52,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   const [muiInput, setMUIInput] = useState("");
   const [isShowInMemberApp, setIsShowInMemberApp] = useState(false);
   const [isClientVisibleUpdated, setIsClientVisibleUpdated] = useState(false);
+
   // TO EDIT COUNTRY,STATE AND CITY
   const items = JSON.parse(localStorage.getItem("app_meta"));
   const isFromToggel = useRef(false);
@@ -149,6 +153,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
         }
       });
   };
+
   // EDIT LOCATION FORM
   const {
     handleSubmit,
@@ -167,7 +172,8 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
       city: data.city,
       locationCode: data.code,
       zip: data.zip,
-      notes: data.notes
+      notes: data.notes,
+      showInMemberApp: data.showInMemberApp
     },
     values: {
       id: data.id,
@@ -193,6 +199,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
     data.modifiedBy = createdBy;
     data.isActive = true;
     isFromToggel.current = false;
+    data.showInMemberApp = isShowInMemberApp;
 
     updateClientVisibility(data);
   };
@@ -235,7 +242,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             }
                           }}
                           onChange={handleChangeValue}
-                          defaultChecked={data?.isClientVisible}
+                          defaultChecked={data?.showInMemberApp}
                         />
                       }
                       label={locales[language].SHOW_IN_MEMBER_APP}
@@ -248,7 +255,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       }}
                     />
                   </FormGroup>
-                  <IconButton sx={styleData.buttonClose} onClick={() => handleClose()}>
+                  <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
                     <CloseIcon />
                   </IconButton>
                 </Box>
