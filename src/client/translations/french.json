@@ -203,6 +203,7 @@
   "DURATION_TIME": "La durée doit être supérieure ou égale à 15 min",
   "PRACTITIONER": "Praticienne/Praticien",
   "INVOICE_ID": "Numéro de facture",
+  "INVOICE_NO": "Numéro de facture",
   "PURCHASED_ON": "Acheté le",
   "SKU": "ID de l'article",
   "LOCATION_ADDRESS": "Adresse de l'emplacement",
