@@ -186,9 +186,11 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
             <DialogTitle id="responsive-dialog-title" mt={1} sx={styleData.backgroundColor}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography sx={styleData.dialogTitle}> {locales[language].ADD_LOCATION} </Typography>
-                <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
-                  <CloseIcon />
-                </IconButton>
+                <Box display="flex" justifyContent="flex-end">
+                  <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
+                    <CloseIcon />
+                  </IconButton>
+                </Box>
               </Box>
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>
@@ -344,7 +346,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                         required: locales[language].CITYREQUIRED,
                         minLength: { value: 2, message: locales[language].MINCITYPATTERN },
                         maxLength: { value: 50, message: locales[language].MAXCITYPATTERN }
-                      }} 
+                      }}
                       defaultValue=""
                       render={({ field }) => (
                         <TextField
