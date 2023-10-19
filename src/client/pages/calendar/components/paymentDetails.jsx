@@ -58,7 +58,7 @@ export default function PaymentDetails({
   serviceName,
   currencyCode,
   setCardSelectionUpdated,
-  setIsEditServices
+  handleEditAppointment
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -476,7 +476,7 @@ export default function PaymentDetails({
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ ...CalendarStyles().paymentGridPadding, display: "flex" }}>
                   <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceName.toUpperCase()}</Typography>
-                  <img src={EditIconBlue} onClick={() => setIsEditServices(true)} style={CalendarStyles().editIcon} />
+                  <img src={EditIconBlue} onClick={() => handleEditAppointment()} style={CalendarStyles().editIcon} />
                 </Grid>
                 <Grid
                   item
@@ -503,6 +503,13 @@ export default function PaymentDetails({
                       return <div key={item?.id}>{item?.name}</div>;
                     })}
                   </Typography>
+                  {serviceDetails?.addons?.length > 0 && (
+                    <img
+                      src={EditIconBlue}
+                      onClick={() => handleEditAppointment(true)}
+                      style={CalendarStyles().editIcon}
+                    />
+                  )}{" "}
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
                   <Typography sx={CalendarStyles().collapseTableBody}>

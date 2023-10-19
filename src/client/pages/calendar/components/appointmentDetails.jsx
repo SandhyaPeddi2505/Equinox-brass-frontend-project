@@ -64,6 +64,7 @@ const AppointmentDetails = () => {
   const [isPastAppointment, setIsPastAppointment] = useState(false);
   const [cardSelectionUpdated, setCardSelectionUpdated] = useState(null);
   const [isEditServices, setIsEditServices] = useState(false);
+  const [currentStepInParent, setCurrentStepInParent] = useState(0);
 
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
@@ -188,6 +189,10 @@ const AppointmentDetails = () => {
   const navigateToClient = (clientId) => {
     navigate(`/client/details/${clientId}`);
   };
+  const handleEditAppointment = (isAddon) => {
+    setIsEditServices(true);
+    if (isAddon) setCurrentStepInParent(1);
+  };
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -201,7 +206,11 @@ const AppointmentDetails = () => {
         />
       )}
       {isEditServices && (
-        <EditExistingServices appointmentDetails={appointmentDetails} handleClose={() => setIsEditServices(false)} />
+        <EditExistingServices
+          appointmentDetails={appointmentDetails}
+          handleClose={() => setIsEditServices(false)}
+          currentStepInParent={currentStepInParent}
+        />
       )}
 
       {isOpenAppointmentDialog && (
@@ -341,7 +350,7 @@ const AppointmentDetails = () => {
             })}
             currencyCode={currencyCode}
             setCardSelectionUpdated={setCardSelectionUpdated}
-            setIsEditServices={setIsEditServices}
+            handleEditAppointment={handleEditAppointment}
           />
         </Grid>
       </Grid>

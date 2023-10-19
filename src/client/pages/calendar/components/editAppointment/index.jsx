@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
-import { Dialog, DialogContent, Divider } from "@mui/material";
+import { Dialog, DialogContent, Divider, Typography } from "@mui/material";
 import EditServices from "./editServices";
 import EditAddons from "./editAddons";
 import Title from "./Title";
@@ -10,8 +10,9 @@ import { useSelector } from "react-redux";
 import Stepper from "./stepper";
 import { isEmpty as _isEmpty } from "lodash";
 import { areArraysOfObjectsEqual } from "../../../../utils/calender";
+import RescheduleStyles from "@pages/appointment/dialog/rescheduleAppointment/RescheduleStyles";
 
-function EditExistingServices({ appointmentDetails, handleClose }) {
+function EditExistingServices({ appointmentDetails, handleClose, currentStepInParent }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -22,7 +23,7 @@ function EditExistingServices({ appointmentDetails, handleClose }) {
 
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [serviceAddOns, setServiceAddOns] = useState([]);
-  const [currentStep, setCurrentStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState(currentStepInParent);
   const [expanded, setExpanded] = useState([]);
   const formRef = useRef();
 
@@ -30,6 +31,10 @@ function EditExistingServices({ appointmentDetails, handleClose }) {
     if (!_isEmpty(appointmentDetails) && !_isEmpty(customerData)) {
       setValue("service", customerData?.serviceDetail?.id?.toString());
       setExpanded([appointmentDetails?.parentServiceId]);
+      setSelectedServiceData({
+        ...customerData?.serviceDetail,
+        parentServiceName: appointmentDetails?.parentServiceName
+      });
       if (customerData?.serviceDetail?.addons?.length)
         setServiceAddOns(
           customerData?.serviceDetail?.addons.map((item) => {
@@ -38,6 +43,7 @@ function EditExistingServices({ appointmentDetails, handleClose }) {
         );
     }
   }, [appointmentDetails, customerData]);
+
   const onSubmit = (data) => {
     console.log(data, serviceAddOns);
     handleClose();
@@ -53,7 +59,6 @@ function EditExistingServices({ appointmentDetails, handleClose }) {
       setServiceAddOns((prev) => [...prev].concat(addon));
     }
   };
-
   const stepDefinations = [
     {
       stepCount: 0,
@@ -75,12 +80,11 @@ function EditExistingServices({ appointmentDetails, handleClose }) {
       caption: locales[language].ADDONS,
       renderComponent: (
         <EditAddons
-          selectedServicesList={[{ id: selectedService }]}
+          selectedServiceData={selectedServiceData}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
-          serviceSelection={[{ ...selectedServiceData, parentServiceName: selectedServiceData?.masterServicesName }]}
+          serviceSelection={[{ ...selectedServiceData }]}
           locationId={appointmentDetails?.locationId}
-          hideSearch={true}
         />
       )
     }
@@ -124,6 +128,10 @@ function EditExistingServices({ appointmentDetails, handleClose }) {
       />
       <DialogContent sx={{ paddingTop: "0" }}>
         <Divider />
+        <Typography mb={1} sx={RescheduleStyles().appointmentsRemaining}>
+          {currentStep > 0 ? locales[language].ADDONS : locales[language].SERVICES} {locales[language].AVAILABLE_FOR} :{" "}
+          {practitionerData?.name}
+        </Typography>
         <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
           <Stepper
             stepDefinations={stepDefinations}

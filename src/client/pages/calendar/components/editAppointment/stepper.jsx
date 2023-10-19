@@ -20,53 +20,6 @@ function Stepper({ stepDefinations, submitButtonCallBack, isDisableSubmitButton,
 
   useEffect(() => {}, [completedStep, open]);
 
-  const stepManager = (completedStep, currentStep) => {
-    return stepDefinations.map((item, index) => {
-      return currentStep === item?.stepCount
-        ? stepCurrentVisual(item?.caption, item.subCaption, index)
-        : (item?.stepCount < currentStep && stepDoneVisual(item?.caption, item.subCaption, index)) ||
-            stepNotActive(item?.caption, item.subCaption, index);
-    });
-  };
-
-  const stepDoneVisual = (caption, subCaption, index) => {
-    return (
-      <div className="stepDone" key={index}>
-        <div className="doneTitle">
-          {caption}
-          <br />
-          <p className="subCaption">{subCaption}</p>
-        </div>
-        <div className="circle">
-          <DoneIcon className="doneIcon" />
-        </div>
-      </div>
-    );
-  };
-
-  const stepNotActive = (caption, subCaption, index) => {
-    return (
-      <div className="stepUntouched" key={index}>
-        <div className="doneTitle">
-          {caption}
-          <br />
-          <p className="subCaption">{subCaption}</p>
-        </div>
-      </div>
-    );
-  };
-
-  const stepCurrentVisual = (caption, subCaption, index) => {
-    return (
-      <div className="speech-bubble" key={index}>
-        {/* <img src={profile_data}></img> */}
-        {caption}
-        <br />
-        <p className="subCaption">{subCaption}</p>
-      </div>
-    );
-  };
-
   const renderSelectedStepComponent = (currentStep) => {
     return stepDefinations.map((item, index) => {
       return index == currentStep ? item.renderComponent : undefined;
@@ -86,28 +39,23 @@ function Stepper({ stepDefinations, submitButtonCallBack, isDisableSubmitButton,
     <>
       <Box sx={{ ...stepperStyle().stepperBoxAppointment, minWidth: "unset" }}>
         <Grid container>
-          <Grid item md={3} sx={{ borderRight: "1px solid rgba(0, 0, 0, 0.04)", backgroundColor: "#fff !important" }}>
-            {stepManager(completedStep, currentStep)}
-          </Grid>
-          <Grid item md={9} sx={{ position: "relative" }}>
+          <Grid item md={12} sx={{ position: "relative" }}>
             <Box sx={stepperStyle().stepperStepsColumn}>
-              <Box marginX={2}>
-                {renderSelectedStepComponent(currentStep)}
-                <Box sx={stepperStyle().stepperButtonsRightAppointment}>
-                  {currentStep > 0 && (
-                    <Button sx={stepperStyle().backButtonsAppointment} onClick={back} disabled={currentStep <= 0}>
-                      {locales[language].BACK}
-                    </Button>
-                  )}
-
-                  <Button
-                    sx={stepperStyle().proceedButtonsAppointmentNew}
-                    onClick={() => submitButtonCallBack(proceed)} // proceed
-                    disabled={isDisableSubmitButton}
-                  >
-                    {currentStep === 0 ? locales[language].NEXT : locales[language].SAVE}
+              {renderSelectedStepComponent(currentStep)}
+              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", marginTop: "15px" }}>
+                {currentStep > 0 && (
+                  <Button sx={stepperStyle().backButtonsAppointment} onClick={back} disabled={currentStep <= 0}>
+                    {locales[language].BACK}
                   </Button>
-                </Box>
+                )}
+
+                <Button
+                  sx={stepperStyle().proceedButtonsAppointmentNew}
+                  onClick={() => submitButtonCallBack(proceed)} // proceed
+                  disabled={isDisableSubmitButton}
+                >
+                  {currentStep === 0 ? locales[language].SELECT : locales[language].UPDATE}
+                </Button>
               </Box>
             </Box>
           </Grid>

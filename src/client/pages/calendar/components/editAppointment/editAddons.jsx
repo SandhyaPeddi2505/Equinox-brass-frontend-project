@@ -6,19 +6,19 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 import { SERVICE_TYPES } from "@config/app-config";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
-import { first as _first } from "lodash";
+import { first as _first, isEmpty } from "lodash";
 import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
 function EditAddons({
-  selectedServicesList,
+  serviceSelection,
   serviceAddOns,
   handleAddOnChange,
   isFormEditMode,
-  serviceSelection,
-  locationId
+  locationId,
+  selectedServiceData
 }) {
   const [addonsByServices, setAddonsByServices] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -32,33 +32,42 @@ function EditAddons({
   const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
 
   useEffect(() => {
-    const serviceIdsList = selectedServicesList?.length ? selectedServicesList.map((item) => item.id) : [];
-    if (serviceIdsList?.length) {
-      const payload = {
-        serviceIdsList,
-        locationId
-      };
-      setIsLoading(true);
-      dispatch(fetchAddonsByServices(payload))
-        .unwrap()
-        .then((resp) => {
-          setIsLoading(false);
-          if (resp) {
-            setAddonsByServices(resp);
-          }
-        })
-        .catch((err) => {
-          setIsLoading(false);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
+    const serviceIdsList = [];
+    if (!isEmpty(selectedServiceData)) {
+      const servicesList = [{ ...selectedServiceData }];
+      servicesList.forEach((item) => {
+        if (item?.id) {
+          serviceIdsList.push(Number(item.id));
+        }
+      });
+
+      if (serviceIdsList?.length) {
+        const payload = {
+          serviceIdsList,
+          locationId
+        };
+        setIsLoading(true);
+        dispatch(fetchAddonsByServices(payload))
+          .unwrap()
+          .then((resp) => {
+            setIsLoading(false);
+            if (resp) {
+              setAddonsByServices(resp);
+            }
+          })
+          .catch((err) => {
+            setIsLoading(false);
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          });
+      }
     }
-  }, []);
+  }, [selectedServiceData]);
 
   const hasAddOns = (addOnsData) => {
     let hasAddOnsForSelectedServices = false;
@@ -110,7 +119,10 @@ function EditAddons({
                 return (
                   <Grid item lg={12} md={12} key={service.serviceId}>
                     <Typography sx={AppointmentStyles().dialogTitle} key={service.serviceId}>
-                      {getFullServiceName(serviceDetails)}{" "}
+                      {getFullServiceName({
+                        ...serviceDetails,
+                        parentServiceName: serviceDetails?.masterServicesName || serviceDetails?.parentServiceName
+                      })}{" "}
                     </Typography>
 
                     {service.addons.map((item) => {

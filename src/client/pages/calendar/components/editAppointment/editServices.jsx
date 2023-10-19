@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Box, Tabs, Tab, Typography } from "@mui/material";
 import { locales } from "@translations";
-import RescheduleStyles from "@pages/appointment/dialog/rescheduleAppointment/RescheduleStyles";
 import { useDispatch, useSelector } from "react-redux";
 import { first as _first, isEmpty as _isEmpty } from "lodash";
 import { fetchServicesByLocationIdAndTrainer } from "@redux/slices/appointmentSlice";
@@ -10,7 +9,6 @@ import { getGroupIconURL } from "@utils/appointment";
 import ServicesTreeView from "./servicesTreeView";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
-import { getServiceBasedOnId } from "../../../../utils/appointment";
 
 function EditServices({
   appointmentDetails,
@@ -52,11 +50,7 @@ function EditServices({
   useEffect(() => {
     if (selectedGroupId && servicesByLocation?.length) {
       const ServicesByServiceGroupId = servicesByLocation.find((e) => e.serviceGroupId === selectedGroupId);
-      if (!_isEmpty(appointmentDetails)) {
-        setSelectedServiceData(
-          getServiceBasedOnId(servicesByLocation, Number(appointmentDetails?.customer?.serviceDetail?.id))
-        );
-      }
+
       setSelectedServiceGroupData(ServicesByServiceGroupId);
     } else {
       setSelectedServiceGroupData(null);
@@ -76,9 +70,6 @@ function EditServices({
       ) : (
         (servicesByLocation?.length > 0 && (
           <>
-            <Typography mb={1} sx={RescheduleStyles().appointmentsRemaining}>
-              {locales[language].SERVICES_AVAILABLE} : {practitionerData?.name}
-            </Typography>
             <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>
               {servicesByLocation?.length &&
                 servicesByLocation?.map((serviceGrp) => {
