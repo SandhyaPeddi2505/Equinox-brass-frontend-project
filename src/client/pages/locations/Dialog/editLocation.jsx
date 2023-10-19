@@ -13,7 +13,10 @@ import {
   MenuItem,
   Paper,
   Select,
-  Typography
+  Typography,
+  Switch,
+  FormGroup,
+  FormControlLabel
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage } from "@config/app-config";
@@ -47,6 +50,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   const [listCities, setListCities] = useState([]);
   const [city, setCity] = useState("");
   const [muiInput, setMUIInput] = useState("");
+  const [isShowInMemberApp, setIsShowInMemberApp] = useState(false);
 
   // TO EDIT COUNTRY,STATE AND CITY
   const items = JSON.parse(localStorage.getItem("app_meta"));
@@ -91,6 +95,10 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
     onClose(false);
   };
 
+  const handleChangeValue = (e) => {
+    setIsShowInMemberApp(e.target.checked);
+  };
+
   // EDIT LOCATION FORM
   const {
     handleSubmit,
@@ -109,7 +117,8 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
       city: data.city,
       locationCode: data.code,
       zip: data.zip,
-      notes: data.notes
+      notes: data.notes,
+      showInMemberApp: data.showInMemberApp
     },
     values: {
       id: data.id,
@@ -134,6 +143,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
     data.basePrice = 1;
     data.modifiedBy = createdBy;
     data.isActive = true;
+    data.showInMemberApp = isShowInMemberApp;
 
     dispatch(updateLocation(data))
       .unwrap()
@@ -189,9 +199,41 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
             <DialogTitle id="responsive-dialog-title" mt={1} sx={styleData.backgroundColor}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography sx={styleData.dialogTitle}>{locales[language].EDIT_LOCATION}</Typography>
-                <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
-                  <CloseIcon />
-                </IconButton>
+                <Box display="flex" justifyContent="flex-end">
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          sx={{
+                            width: 50,
+                            marginRight: "12px",
+                            ".Mui-checked": {
+                              ".MuiSwitch-thumb": {
+                                color: "#8C71DF"
+                              },
+                              ".MuiSwitch-track": {
+                                backgroundColor: "rgba(132, 133, 143, 0.8)"
+                              }
+                            }
+                          }}
+                          onChange={handleChangeValue}
+                          defaultChecked={data?.showInMemberApp}
+                        />
+                      }
+                      label={locales[language].SHOW_IN_MEMBER_APP}
+                      sx={{
+                        ".MuiFormControlLabel-label": {
+                          color: "#2C2E48",
+                          fontSize: 12,
+                          fontWeight: "400"
+                        }
+                      }}
+                    />
+                  </FormGroup>
+                  <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
+                    <CloseIcon />
+                  </IconButton>
+                </Box>
               </Box>
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>
