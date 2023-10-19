@@ -113,6 +113,7 @@ const RescheduleAppointment = ({
       const modifiedString = ANY_PRACTITIONER_IDS.find((e) => Number(e.id) === Number(selectedPractitioner))?.name;
       const apiPayload = {
         eventTypeId: serviceId,
+        eventInstanceId: appointmentDetails?.appointmentId,
         addons: addons?.length ? addons.map((item) => item.id) : [],
         preference:
           (!isAny &&
