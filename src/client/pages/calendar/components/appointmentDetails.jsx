@@ -36,8 +36,7 @@ import { renderMemberStatus } from "@utils/calender";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "@pages/practitioner/practitionerStyles";
 import IntakeForm from "./intakeForm";
-import EditServices from "./editServices";
-import EditAddons from "./editAddons";
+import EditExistingServices from "./editAppointment";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -65,7 +64,6 @@ const AppointmentDetails = () => {
   const [isPastAppointment, setIsPastAppointment] = useState(false);
   const [cardSelectionUpdated, setCardSelectionUpdated] = useState(null);
   const [isEditServices, setIsEditServices] = useState(false);
-  const [isEditAddons, setIsEditAddons] = useState(false);
 
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
@@ -203,11 +201,9 @@ const AppointmentDetails = () => {
         />
       )}
       {isEditServices && (
-        <EditServices appointmentDetails={appointmentDetails} handleClose={() => setIsEditServices(false)} />
+        <EditExistingServices appointmentDetails={appointmentDetails} handleClose={() => setIsEditServices(false)} />
       )}
-      {isEditAddons && (
-        <EditAddons appointmentDetails={appointmentDetails} handleClose={() => setIsEditAddons(false)} />
-      )}
+
       {isOpenAppointmentDialog && (
         <RescheduleAppointment
           appointmentDetails={appointmentDetails}
@@ -346,7 +342,6 @@ const AppointmentDetails = () => {
             currencyCode={currencyCode}
             setCardSelectionUpdated={setCardSelectionUpdated}
             setIsEditServices={setIsEditServices}
-            setIsEditAddons={setIsEditAddons}
           />
         </Grid>
       </Grid>

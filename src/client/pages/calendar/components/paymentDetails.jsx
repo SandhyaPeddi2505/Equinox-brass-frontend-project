@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Button,
@@ -29,7 +29,6 @@ import { useDispatch, useSelector } from "react-redux";
 import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
-import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
@@ -59,8 +58,7 @@ export default function PaymentDetails({
   serviceName,
   currencyCode,
   setCardSelectionUpdated,
-  setIsEditServices,
-  setIsEditAddons
+  setIsEditServices
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -108,9 +106,7 @@ export default function PaymentDetails({
   const [gratuity, setGratuity] = useState(
     gratuityAmount
       ? getPercentage(gratuityAmount, subTotal)
-      : servicePaymentDetails?.gratuity?.paymentType?.toUpperCase() === GRATUITY.CASH
-      ? GRATUITY.CASH
-      : 15
+      : (servicePaymentDetails?.gratuity?.paymentType?.toUpperCase() === GRATUITY.CASH && GRATUITY.CASH) || 15
   );
   const isAdminTrue = () => {
     return selectedSPALocation?.roles?.find((role) => role?.roleName?.toLowerCase() === "admin");
@@ -163,15 +159,10 @@ export default function PaymentDetails({
   const handleMarkAsDone = () => {
     setIsMarkUpOpen(true);
   };
-  const { handleSubmit, control, reset } = useForm();
   const handleClickClose = () => {
     setIsMarkUpOpen(false);
   };
 
-  const validateUpdateForm = () => {
-    if (updatedBy && invoiceId) return true;
-    else return false;
-  };
   const handleUpdateClose = () => {
     setUpdatedBy("");
     setIsUpdateForm(false);
@@ -248,7 +239,6 @@ export default function PaymentDetails({
   };
   const options = ["Desk Staff", "Practitioner", "Others"];
   const handleSave = (e) => {
-    // setLoading(true);
     if (invoiceId && updatedBy) {
       setIsValidForm(true);
       const payload = {
@@ -409,7 +399,7 @@ export default function PaymentDetails({
                   >
                     {options?.map((option, key) => {
                       return (
-                        <MenuItem key={key} value={option}>
+                        <MenuItem key={option} value={option}>
                           {option}
                         </MenuItem>
                       );
@@ -510,17 +500,14 @@ export default function PaymentDetails({
                 >
                   <Typography sx={{ ...CalendarStyles().collapseTableBody, ...CalendarStyles().textCaptilize }}>
                     {serviceDetails?.addons?.map((item, key) => {
-                      return <div key={key}>{item?.name}</div>;
+                      return <div key={item?.id}>{item?.name}</div>;
                     })}
                   </Typography>
-                  {serviceDetails?.addons?.length > 0 && (
-                    <img src={EditIconBlue} onClick={() => setIsEditAddons(true)} style={CalendarStyles().editIcon} />
-                  )}{" "}
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
                   <Typography sx={CalendarStyles().collapseTableBody}>
                     {serviceDetails?.addons?.map((item, key) => {
-                      return <div key={key}>{`${currencyCode}${getPriceFormat(item?.rate)}`}</div>;
+                      return <div key={item?.id}>{`${currencyCode}${getPriceFormat(item?.rate)}`}</div>;
                     })}
                   </Typography>
                 </Grid>
@@ -719,7 +706,7 @@ export default function PaymentDetails({
                 </Box>
               )}
               <Typography sx={{ ...CalendarStyles().selectedCardText }}>
-                {cardSelected && cardSelected.cardNumber?.substring(cardSelected.cardNumber?.length - 4)}
+                {cardSelected?.cardNumber?.substring(cardSelected.cardNumber?.length - 4)}
               </Typography>
             </Grid>
             <Grid item lg={12} md={12} sx={CalendarStyles().gridAlignStart}>

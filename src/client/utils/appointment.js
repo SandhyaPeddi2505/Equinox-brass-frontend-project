@@ -402,17 +402,23 @@ export const removeItemFromArray = (items, timeSlot) => {
   }
   return items;
 };
-export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
+export const getServiceBasedOnId = (allServices, serviceId) => {
   let serviceData;
-  if (allTabsPayload?.length) {
-    allTabsPayload.forEach((group) => {
+  const getService = (group, serviceId) => {
+    group.services.forEach((item) => {
+      if (item.id === serviceId) {
+        serviceData = item;
+        return "";
+      }
+      if (item?.services?.length) {
+        getService(item, serviceId);
+      }
+    });
+  };
+  if (allServices?.length && serviceId) {
+    allServices.forEach((group) => {
       if (group.services?.length) {
-        group.services.forEach((item) => {
-          if (item.id === serviceId) {
-            serviceData = item;
-            return "";
-          }
-        });
+        getService(group, serviceId);
       }
     });
   }

@@ -21,7 +21,7 @@ import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import YourAddOnSelection from "@pages/appointment/components/yourAddonSelections";
 import { first as _first } from "lodash";
 import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
-import { getFullServiceName } from "../../../utils/appointment";
+import { getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 

@@ -1,0 +1,113 @@
+import "../../index.scss";
+
+import { Box, FormControl, FormControlLabel, Radio, RadioGroup } from "@mui/material";
+import { ChevronRight, ExpandMore } from "@mui/icons-material";
+import { TreeItem, TreeView } from "@mui/lab";
+
+import React from "react";
+import { SERVICE_TYPES } from "@config/app-config";
+import { getAllChild } from "@utils/appointment";
+import { useSelector } from "react-redux";
+import { Controller } from "react-hook-form";
+import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import { getServiceBasedOnId } from "../../../../utils/appointment";
+
+function ServicesTreeView({
+  expanded,
+  treeData,
+  setExpanded,
+  searchParam,
+  selectedGroupId,
+  isDisableFormValues,
+  control,
+  selectedService,
+  setSelectedServiceData,
+  servicesByLocation
+}) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
+  // searching if service is available in nested services or not
+  const isNodeAvailable = (searchParam, node) => {
+    if (node.eventServiceType === SERVICE_TYPES.REGULAR) {
+      if (searchParam) {
+        return node.name.includes(searchParam) || getAllChild([node], searchParam)?.length;
+      }
+      return !searchParam && node.eventGroupId === selectedGroupId;
+    }
+    return false;
+  };
+  const handleExpandClick = (serviceId) => {
+    if (expanded.includes(serviceId)) {
+      setExpanded((prevExpandedNodes) => prevExpandedNodes.filter((id) => ![serviceId].includes(id)));
+    } else {
+      setExpanded((prev) => [...prev].concat(serviceId));
+    }
+  };
+
+  const renderTree = (nodes) => {
+    const isDisabled = nodes.isServiceGroup || isDisableFormValues;
+    return (
+      <TreeItem
+        key={nodes.id}
+        nodeId={nodes.id}
+        onClick={() => handleExpandClick(nodes.id)}
+        label={
+          <Box sx={isDisabled ? { pointerEvents: "none" } : ""}>
+            <FormControl fullWidth>
+              <Controller
+                name="service"
+                control={control}
+                defaultValue=""
+                render={({ field }) => (
+                  <RadioGroup aria-labelledby="demo-radio-buttons-group-label" {...field}>
+                    {" "}
+                    <FormControlLabel
+                      sx={DialogStyles().radioLabel}
+                      control={
+                        <Radio
+                          onChange={(e) => {
+                            setSelectedServiceData(getServiceBasedOnId(servicesByLocation, Number(e?.target?.value)));
+                          }}
+                          checked={nodes.isServiceGroup || nodes.id === Number(selectedService)}
+                          sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : {}}
+                        />
+                      }
+                      label={nodes?.displayName || nodes?.name}
+                      value={nodes.id}
+                    />
+                  </RadioGroup>
+                )}
+              />
+            </FormControl>
+          </Box>
+        }
+      >
+        {Array.isArray(nodes.services)
+          ? nodes.services.map((node) => {
+              if (isNodeAvailable(searchParam, node)) {
+                return renderTree(node);
+              }
+            })
+          : null}
+      </TreeItem>
+    );
+  };
+  return (
+    <TreeView
+      defaultCollapseIcon={<ExpandMore />}
+      defaultExpandIcon={<ChevronRight />}
+      expanded={expanded}
+      sx={{ maxHeight: "270px", overflow: "auto" }}
+    >
+      {treeData.map((node) => {
+        if (isNodeAvailable(searchParam, node)) {
+          return renderTree(node);
+        }
+      })}
+    </TreeView>
+  );
+}
+
+export default ServicesTreeView;

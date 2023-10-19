@@ -269,3 +269,17 @@ export const getAllEvents = (events, unAvailableDummyEvents) => {
   }
   return newEvents;
 };
+
+export function areArraysOfObjectsEqual(arr1, arr2) {
+  if (arr1?.length !== arr2?.length) {
+    return false; // If the array lengths are different, the arrays are not equal.
+  }
+
+  const compareArrays = (a1, a2) => {
+    a1.sort((item1, item2) => item1?.id - item2?.id);
+    a2.sort((item1, item2) => item1?.id - item2?.id);
+    return JSON.stringify(a1) === JSON.stringify(a2);
+  };
+
+  return compareArrays(arr1, arr2);
+}

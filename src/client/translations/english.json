@@ -554,5 +554,7 @@
   "SELECTED_ADDONS": "add ons are selected from the package",
   "LOADING": "Loading...",
   "EDIT_SERVICE_FOR": "Edit Service for",
-  "SERVICES_AVAILABLE": "Services available for practitioner"
+  "SERVICES_AVAILABLE": "Services available for practitioner",
+  "EDIT_ADDONS_FOR": "Edit Add-Ons for",
+  "NEXT": "Next"
 }
