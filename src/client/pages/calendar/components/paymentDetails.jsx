@@ -48,6 +48,7 @@ import AppointmentCardOnFile from "../components/collapse/appointmentCardOnFile"
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { renderCardIcon } from "@utils/client";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
+import MarkAsPaidDetails from "./markAsPaidDetails";
 import { getSelectedServicePackage } from "../../../utils/appointment";
 
 export default function PaymentDetails({
@@ -462,33 +463,52 @@ export default function PaymentDetails({
         </Box>
       </Dialog>
       <Paper variant="outlined" sx={CalendarStyles().paymentPaper}>
-        <Box sx={CalendarStyles().paymentSummaryContainer}>
-          <Typography sx={CalendarStyles().paymentSummaryText}>{locales[language].PAYMENT_SUMMARY}</Typography>
-          <ExpandMoreIcon
-            onClick={handleExpand}
-            style={{
-              cursor: "pointer",
-              transform: isServicePaymentExpanded ? "rotate(-180deg)" : "rotate(0)",
-              transition: "0.2s"
-            }}
-          />
-        </Box>
-        <Box sx={CalendarStyles().dateTimeText}>
-          <Typography sx={CalendarStyles().collapseTableBody}>
-            {locales[language].ORDER_ID} <span>{servicePaymentDetails?.orderId}</span>
-          </Typography>
-          {isMarkAsPaid ? (
-            <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().paidButton}>
-              {locales[language].PAID}
-            </Button>
-          ) : !isPenaltyChecked ? (
-            ""
-          ) : (
-            <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
-              {locales[language].MARK_AS_PAID}
-            </Button>
-          )}
-        </Box>
+        {isMarkAsPaid ? (
+          <>
+            <Box sx={CalendarStyles().paymentSummaryContainer}>
+              <Typography sx={CalendarStyles().paymentSummaryText}>{locales[language].PAYMENT_SUMMARY}</Typography>
+              <Box sx={{ display: "flex" }}>
+                <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().paidButton}>
+                  {locales[language].PAID}
+                </Button>
+                <ExpandMoreIcon
+                  onClick={handleExpand}
+                  style={{
+                    cursor: "pointer",
+                    transform: isServicePaymentExpanded ? "rotate(-180deg)" : "rotate(0)",
+                    transition: "0.2s"
+                  }}
+                />
+              </Box>
+            </Box>
+          </>
+        ) : (
+          <>
+            <Box sx={CalendarStyles().paymentSummaryContainer}>
+              <Typography sx={CalendarStyles().paymentSummaryText}>{locales[language].PAYMENT_SUMMARY}</Typography>
+              <ExpandMoreIcon
+                onClick={handleExpand}
+                style={{
+                  cursor: "pointer",
+                  transform: isServicePaymentExpanded ? "rotate(-180deg)" : "rotate(0)",
+                  transition: "0.2s"
+                }}
+              />
+            </Box>
+            <Box sx={CalendarStyles().paymentSummaryContainer}>
+              <Typography sx={CalendarStyles().collapseTableBody}>
+                {locales[language].APPOINTMENT_ID}{" "}
+                <b>
+                  <span>{appointmentDetails?.appointmentId}</span>
+                </b>
+              </Typography>
+              <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
+                {locales[language].MARK_AS_PAID}
+              </Button>
+            </Box>
+          </>
+        )}
+        <Box>{isMarkAsPaid && <MarkAsPaidDetails appointmentDetails={appointmentDetails} />}</Box>
 
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
           <Divider sx={CalendarStyles().divider}></Divider>
