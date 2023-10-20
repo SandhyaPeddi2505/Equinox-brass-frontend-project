@@ -787,14 +787,22 @@ const CalenderView = ({
   };
   const getSortedData = () => {
     const data = filterApplied ? filteredResources : resourceMap;
+    const tempData = [];
+    data.map((dt) => {
+      const rec = dt;
+      if (!dt.count) {
+        rec.count = 0;
+      }
+      tempData.push(rec);
+    });
     let dataSorted = data;
     if (selectedSortId === 1) {
-      dataSorted = orderBy(data, ["fName", "lName"], ["asc", "asc"]);
+      dataSorted = orderBy(tempData, ["fName", "lName"], ["asc", "asc"]);
     } else if (selectedSortId === 2) {
       dataSorted = data;
     }
     if (selectedSortId === 3) {
-      dataSorted = orderBy(data, ["count"], ["desc"]);
+      dataSorted = orderBy(tempData, ["count"], ["desc"]);
     }
     return dataSorted;
   };
