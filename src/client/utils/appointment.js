@@ -534,7 +534,7 @@ export const getCountryIdByCountryCode = (countries, code) => {
 
 export const getSelectedServicePackage = (servicePackageData, service) => {
   const selectedPackageData = _first(
-    servicePackageData.filter((servicePackage) => _first(servicePackage?.services)?.eventCode === service?.eventCode)
+    servicePackageData?.filter((servicePackage) => _first(servicePackage?.services)?.eventCode === service?.eventCode)
   );
 
   return selectedPackageData;
