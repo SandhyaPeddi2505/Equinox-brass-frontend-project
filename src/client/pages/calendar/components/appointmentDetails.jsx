@@ -288,9 +288,10 @@ const AppointmentDetails = () => {
                       ) : (
                         ""
                       )}
-                      {appointmentDetails?.appointmentCancledBy ? (
-                        <Typography>
-                          {locales[language].BY} - {appointmentDetails?.appointmentCancledBy}
+                      {appointmentDetails?.appointmentCancelledBy ? (
+                        <Typography sx={CalendarStyles().appointmentCancelledText}>
+                          <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].BY} - </span>
+                          {appointmentDetails?.appointmentCancelledBy}
                         </Typography>
                       ) : (
                         ""
@@ -301,12 +302,26 @@ const AppointmentDetails = () => {
               </Box>
               {appointmentDetails?.cancelledReason ? (
                 <Box sx={CalendarStyles().appointmentReasonBox}>
+                  {appointmentDetails?.isPenaltyChecked && (
+                    <Typography sx={CalendarStyles().penaltyChargesText}>
+                      {locales[language].PENALTY_CHARGES_APPLIED}
+                    </Typography>
+                  )}
                   <Typography sx={CalendarStyles().appointmentReasonText}>
-                    Reason of Cancelation
+                    {locales[language].REASON_OF_CANCELATION}
                     <span style={CalendarStyles().appointmentReasonSpan}>{appointmentDetails?.cancelledReason}</span>
                   </Typography>
                   <Typography sx={CalendarStyles().appointmentReasonText}>
-                    {appointmentDetails?.cancellationRemark ? appointmentDetails?.cancellationRemark : ""}
+                    {appointmentDetails?.cancellationRemark ? (
+                      <>
+                        {locales[language].NOTES}
+                        <span style={CalendarStyles().appointmentReasonSpan}>
+                          {appointmentDetails?.cancellationRemark}{" "}
+                        </span>
+                      </>
+                    ) : (
+                      ""
+                    )}
                   </Typography>
                 </Box>
               ) : (
@@ -366,6 +381,7 @@ const AppointmentDetails = () => {
             })}
             currencyCode={currencyCode}
             setCardSelectionUpdated={setCardSelectionUpdated}
+            isPenaltyChecked={appointmentDetails?.isPenaltyChecked}
           />
         </Grid>
       </Grid>

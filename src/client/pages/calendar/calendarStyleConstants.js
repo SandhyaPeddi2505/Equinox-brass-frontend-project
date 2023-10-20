@@ -1317,17 +1317,28 @@ const CalendarStyles = () => {
     fontWeight: "400",
     color: "#84858F"
   };
-  const appointmentReasonBox = { display: "flex", flexDirection: "column", gap: "6px", marginTop: "28px" };
+  const appointmentReasonBox = {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    marginTop: "10px"
+  };
   const appointmentReasonSpan = { fontSize: "12px", fontWeight: "600", color: "#232429", marginLeft: "9px" };
   const appointmentReasonText = {
     fontSize: "12px",
     fontWeight: "400",
     color: (theme) => theme.palette.header.titleColor
   };
+  const penaltyChargesText = {
+    fontSize: "12px",
+    fontWeight: "400",
+    color: (theme) => "#DF4970"
+  };
   return {
     notesDescription,
     notesTitle,
     cancelBarBox,
+    penaltyChargesText,
     cancelCount,
     cancelCountText,
     changeTrainerCalendarViewText,

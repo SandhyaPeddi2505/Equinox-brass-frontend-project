@@ -555,5 +555,8 @@
   "SERVICE_AND": "service and",
   "SELECTED_ADDON": "add on are selected from the package",
   "SELECTED_ADDONS": "add ons are selected from the package",
-  "LOADING": "Loading..."
+  "LOADING": "Loading...",
+  "PENALTY_CHARGES_APPLIED": "Penalty Charges Applied",
+  "REASON_OF_CANCELATION":"Reason of Cancelation"
+
 }
