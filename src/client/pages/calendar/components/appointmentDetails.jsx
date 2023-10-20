@@ -17,7 +17,7 @@ import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import Notes from "./tabs/notes";
-import { PERMISSIONS } from "@config/app-config";
+import { PERMISSIONS, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import PaymentDetails from "./paymentDetails";
 import ProfileDetails from "./tabs/profileDetails";
 import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
@@ -28,14 +28,16 @@ import TabPanel from "@mui/lab/TabPanel";
 import dialogUserImg from "@assets/images/user-img.png";
 import { emitter } from "@utils/emitter";
 import { getCachedUser } from "@config/msal-auth";
-import { getYearMonthDateFormat } from "@utils/date";
 import { hasAccess } from "@utils/client";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "@pages/practitioner/practitionerStyles";
+import moment from "moment";
 import IntakeForm from "./intakeForm";
+import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
+
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -61,7 +63,7 @@ const AppointmentDetails = () => {
   const [isLessThan24, setIsLessThan24] = useState(false);
   const [isPastAppointment, setIsPastAppointment] = useState(false);
   const [cardSelectionUpdated, setCardSelectionUpdated] = useState(null);
-
+  const [servicePackageData, setServicePackageData] = useState(null);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -98,6 +100,7 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
+          getServicePackageDetails(resp.locationId, resp.customer.externalId);
           setAppointmentDetails(resp);
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
@@ -117,6 +120,31 @@ const AppointmentDetails = () => {
           })
         );
       });
+  };
+
+  const getServicePackageDetails = (locationId, clientId) => {
+    setLoading(true);
+    if (locationId && clientId) {
+      dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }))
+        .unwrap()
+        .then((res) => {
+          setLoading(false);
+          if (res?.data?.length > 0) {
+            setServicePackageData(res?.data);
+          }
+          setLoading(false);
+        })
+        .catch((err) => {
+          setLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    }
   };
 
   useEffect(() => {
@@ -272,12 +300,60 @@ const AppointmentDetails = () => {
                     )}
                   </>
                 ) : (
-                  <Typography sx={CalendarStyles().cancelledApptText}>
-                    <CloseIcon />
-                    Appointment Cancelled
-                  </Typography>
+                  <>
+                    <Box sx={CalendarStyles().appointmentCancelledBox}>
+                      <Typography sx={CalendarStyles().cancelledApptText}>
+                        <CloseIcon />
+                        {locales[language].APPOINTMENT_CANCELLED}
+                      </Typography>
+                      {appointmentDetails?.cancelledOn ? (
+                        <Typography sx={CalendarStyles().appointmentCancelledText}>
+                          <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].ON} - </span>
+                          {moment(appointmentDetails?.cancelledOn).format(`${DATE_CONFIG.DATE_FORMAT}`)} |
+                          {moment(appointmentDetails?.cancelledOn).format(`${TIME_FORMAT.TIME}`)}
+                        </Typography>
+                      ) : (
+                        ""
+                      )}
+                      {appointmentDetails?.appointmentCancelledBy ? (
+                        <Typography sx={CalendarStyles().appointmentCancelledText}>
+                          <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].BY} - </span>
+                          {appointmentDetails?.appointmentCancelledBy}
+                        </Typography>
+                      ) : (
+                        ""
+                      )}
+                    </Box>
+                  </>
                 )}
               </Box>
+              {appointmentDetails?.cancelledReason ? (
+                <Box sx={CalendarStyles().appointmentReasonBox}>
+                  {appointmentDetails?.isPenaltyChecked && (
+                    <Typography sx={CalendarStyles().penaltyChargesText}>
+                      {locales[language].PENALTY_CHARGES_APPLIED}
+                    </Typography>
+                  )}
+                  <Typography sx={CalendarStyles().appointmentReasonText}>
+                    {locales[language].REASON_OF_CANCELATION}
+                    <span style={CalendarStyles().appointmentReasonSpan}>{appointmentDetails?.cancelledReason}</span>
+                  </Typography>
+                  <Typography sx={CalendarStyles().appointmentReasonText}>
+                    {appointmentDetails?.cancellationRemark ? (
+                      <>
+                        {locales[language].NOTES}
+                        <span style={CalendarStyles().appointmentReasonSpan}>
+                          {appointmentDetails?.cancellationRemark}{" "}
+                        </span>
+                      </>
+                    ) : (
+                      ""
+                    )}
+                  </Typography>
+                </Box>
+              ) : (
+                ""
+              )}
               <TabContext value={activeTab}>
                 <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                   <Tabs value={activeTab} onChange={handleChange}>
@@ -296,11 +372,12 @@ const AppointmentDetails = () => {
                   </Typography>
                   <ServiceDetails
                     service={customerData?.serviceDetail}
-                    cancelledReason={appointmentDetails?.cancelledReason}
-                    cancellationRemark={appointmentDetails?.cancellationRemark}
                     locationId={appointmentDetails?.locationId}
                     clientId={customerData?.externalId}
+                    cancelledReason={appointmentDetails?.cancelledReason}
+                    cancellationRemark={appointmentDetails?.cancellationRemark}
                     timeZone={selectedEvent?.timezone}
+                    servicePackageData={servicePackageData}
                   />
                 </TabPanel>
                 <TabPanel value="2">
@@ -334,6 +411,8 @@ const AppointmentDetails = () => {
             })}
             currencyCode={currencyCode}
             setCardSelectionUpdated={setCardSelectionUpdated}
+            isPenaltyChecked={appointmentDetails?.isPenaltyChecked}
+            servicePackageData={servicePackageData}
           />
         </Grid>
       </Grid>
