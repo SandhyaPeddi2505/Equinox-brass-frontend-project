@@ -47,6 +47,7 @@ import AppointmentCardOnFile from "../components/collapse/appointmentCardOnFile"
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { renderCardIcon } from "@utils/client";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
+import { getSelectedServicePackage } from "../../../utils/appointment";
 
 export default function PaymentDetails({
   appointmentDetails,
@@ -58,7 +59,8 @@ export default function PaymentDetails({
   serviceName,
   currencyCode,
   setCardSelectionUpdated,
-  handleEditAppointment
+  handleEditAppointment,
+  servicePackageData
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -78,6 +80,20 @@ export default function PaymentDetails({
   const [isSaveEnable, setIsSaveEnable] = useState(false);
   const [cardSelected, setCardSelected] = useState(null);
   const [clientData, setClientData] = useState(null);
+  let selectedPackageData = null;
+  const getSelectedPackage = () => {
+    if (servicePackageData && serviceDetails) {
+      selectedPackageData = getSelectedServicePackage(servicePackageData, serviceDetails);
+      serviceDetails.addons?.map((item) => {
+        const addOnFilteredData = servicePackageData.find(
+          (servicePackage) => _first(servicePackage?.services)?.eventCode === item?.eventCode
+        );
+        if (addOnFilteredData) {
+          item.isFromServicePackage = true;
+        }
+      });
+    }
+  };
   const CUSTOM_GRATUITY_OPTIONS = [
     { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
     _get(CUSTOM_GRATUITY, `[1]`)
@@ -90,7 +106,7 @@ export default function PaymentDetails({
   const currentUserId = navigations?.data?.practitionerId;
   const getAddOnsRate = () => {
     if (serviceDetails?.addons) {
-      return serviceDetails?.addons?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
+      return serviceDetails?.addons?.reduce((sum, x) => sum + parseInt(x?.isFromServicePackage ? 0 : x?.rate || 0), 0);
     } else {
       return 0;
     }
@@ -99,9 +115,10 @@ export default function PaymentDetails({
   const calculateSubTotal = () => {
     const extraDiscount = servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0;
     const subTotal =
-      parseInt(serviceDetails?.rate ? serviceDetails.rate : 0) + getAddOnsRate() + parseInt(extraDiscount);
+      parseInt(selectedPackageData ? 0 : serviceDetails?.rate || 0) + getAddOnsRate() + parseInt(extraDiscount);
     return subTotal;
   };
+  getSelectedPackage();
   const subTotal = calculateSubTotal();
   const [gratuity, setGratuity] = useState(
     gratuityAmount
@@ -116,7 +133,7 @@ export default function PaymentDetails({
       if (GRATUITY.CASH === gratuity) {
         setGratuityAmount(0);
       } else {
-        setGratuityAmount(getPriceFormat(subTotal * (Number(gratuity) / 100)));
+        setGratuityAmount(selectedPackageData ? 0 : getPriceFormat(subTotal * (Number(gratuity) / 100)));
       }
       setCustomGratuityValue("");
     } else if (gratuity === GRATUITY.CUSTOM) {
@@ -195,6 +212,7 @@ export default function PaymentDetails({
   };
 
   const calculateGrandTotal = () => {
+    if (selectedPackageData) return 0;
     return getPriceFormat(
       subTotal +
         (parseFloat(servicePaymentDetails?.tax) ? parseFloat(servicePaymentDetails?.tax) : 0) +
@@ -484,9 +502,13 @@ export default function PaymentDetails({
                   md={6}
                   sx={{ ...CalendarStyles().paymentGridPadding, ...CalendarStyles().gridAlignEnd }}
                 >
-                  <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${getPriceFormat(
-                    serviceDetails?.rate
-                  )}`}</Typography>
+                  {selectedPackageData ? (
+                    `${currencyCode}0`
+                  ) : (
+                    <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${getPriceFormat(
+                      serviceDetails?.rate
+                    )}`}</Typography>
+                  )}
                 </Grid>
               </>
             )}
@@ -514,7 +536,13 @@ export default function PaymentDetails({
                 <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
                   <Typography sx={CalendarStyles().collapseTableBody}>
                     {serviceDetails?.addons?.map((item, key) => {
-                      return <div key={item?.id}>{`${currencyCode}${getPriceFormat(item?.rate)}`}</div>;
+                      // return <div key={item?.id}>{`${currencyCode}${getPriceFormat(item?.rate)}`}</div>;
+                      return (
+                        <div key={item?.id}>
+                          {`${currencyCode}`}
+                          {item?.isFromServicePackage ? 0 : getPriceFormat(item.rate)}
+                        </div>
+                      );
                     })}
                   </Typography>
                 </Grid>
@@ -562,9 +590,13 @@ export default function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${
-                servicePaymentDetails?.tax ? getPriceFormat(servicePaymentDetails?.tax) : getPriceFormat(0)
-              }`}</Typography>
+              {selectedPackageData ? (
+                <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}0`}</Typography>
+              ) : (
+                <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${
+                  servicePaymentDetails?.tax ? getPriceFormat(servicePaymentDetails?.tax) : getPriceFormat(0)
+                }`}</Typography>
+              )}
             </Grid>
             <Grid
               item
@@ -584,15 +616,26 @@ export default function PaymentDetails({
               </>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              {gratuity && (
+              {selectedPackageData ? (
                 <Typography sx={CalendarStyles().paymentValue}>
-                  {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
-                    ? (customGratuityType === currencyCode && " ") ||
-                      `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-                    : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
                   {currencyCode}
-                  {getPriceFormat(gratuityAmount)}
+                  {0}
                 </Typography>
+              ) : (
+                <>
+                  {gratuity && (
+                    <Typography sx={CalendarStyles().paymentValue}>
+                      {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
+                        ? (customGratuityType === currencyCode && " ") ||
+                          `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
+                        : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${
+                            GRATUITY.CUSTOM_PERCENTAGE
+                          })`}{" "}
+                      {currencyCode}
+                      {getPriceFormat(gratuityAmount)}
+                    </Typography>
+                  )}
+                </>
               )}
             </Grid>
             <Collapse in={isEdit} timeout="auto" unmountOnExit>

@@ -3,13 +3,11 @@ import { Box, Grid, Typography } from "@mui/material";
 import { DATE_CONFIG, TIME_FORMAT, APT_DETAILS } from "@config/app-config";
 
 import CalendarStyles from "../../calendarStyleConstants";
-import { getSumOfDuration } from "@utils/appointment";
+import { getSumOfDuration, getSelectedServicePackage, getAddOnsPackageData } from "@utils/appointment";
 import { locales } from "@translations";
 import moment from "moment";
 import { useSelector, useDispatch } from "react-redux";
 import _, { first as _first, isEmpty } from "lodash";
-import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
-import { showSnackBar } from "@redux/slices/global";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import Backdrop from "@components/loader";
 import { getDayDateFormat } from "../../../../utils/date";
@@ -20,7 +18,8 @@ export default function ServiceDetails({
   cancellationRemark,
   locationId,
   clientId,
-  timeZone
+  timeZone,
+  servicePackageData
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -28,93 +27,14 @@ export default function ServiceDetails({
   const isSkipCancelFirstRun = useRef(true);
   const [selectedPackageData, setSelectedPackageData] = useState({});
   const [isLoading, setLoading] = useState(false);
-  const [servicePackageData, setServicePackageData] = useState([]);
   const [addOnsPackageData, setAddOnsPackageData] = useState([]);
 
   useEffect(() => {
-    if (isSkipCancelFirstRun.current) {
-      isSkipCancelFirstRun.current = false;
-      return;
+    if (servicePackageData && servicePackageData.length > 0) {
+      setSelectedPackageData(getSelectedServicePackage(servicePackageData, service));
+      setAddOnsPackageData(getAddOnsPackageData(servicePackageData, service));
     }
-    if (locationId && clientId) {
-      setLoading(true);
-      dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }))
-        .unwrap()
-        .then((res) => {
-          if (res?.data?.length > 0) {
-            const selectedPackageData = _first(
-              res.data.filter((servicePackage) => _first(servicePackage?.services)?.eventCode === service?.eventCode)
-            );
-            setServicePackageData(res?.data);
-            setSelectedPackageData(selectedPackageData);
-            if (service?.addons && service?.addons?.length > 0) {
-              const addonsData = [];
-              service?.addons?.map((item) => {
-                const addOnFilteredData = res?.data?.filter(
-                  (servicePackage) => _first(servicePackage?.services)?.eventCode === item?.eventCode
-                );
-                if (addOnFilteredData && addOnFilteredData?.length > 0) {
-                  addonsData.push({
-                    addOnQuantity: _first(addOnFilteredData)?.quantity,
-                    addOnName: item?.name
-                  });
-                }
-              });
-              setAddOnsPackageData(addonsData);
-            }
-          }
-          setLoading(false);
-        })
-        .catch((err) => {
-          setLoading(false);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-    }
-  }, []);
-
-  const countServicesByEventCode = (targetEventCode, type) => {
-    let serviceCount = 0;
-    let totalQuantity = 0;
-    for (const item of servicePackageData) {
-      for (const service of item.services) {
-        if (type === APT_DETAILS.SERVICE && service.eventCode === targetEventCode) {
-          serviceCount++;
-        }
-        if (type === APT_DETAILS.TOTAL_COUNT && service.eventCode === targetEventCode) {
-          totalQuantity += item.quantity;
-        }
-      }
-    }
-    return { serviceCount, totalQuantity };
-  };
-
-  const addOns = service?.addons?.map((item) => item.eventCode);
-
-  function countMatchingAddOnData() {
-    let count = 0;
-    for (const item of servicePackageData) {
-      if (item?.services?.some((service) => addOns?.includes(service?.eventCode))) {
-        count++;
-      }
-    }
-    return count;
-  }
-  const addOnsCount =
-    countMatchingAddOnData(addOns) > 1
-      ? countMatchingAddOnData(addOns) + " " + locales[language].SELECTED_ADDONS
-      : countMatchingAddOnData(addOns) + " " + locales[language].SELECTED_ADDON;
-
-  const serviceLength = countServicesByEventCode(service?.eventCode, APT_DETAILS.SERVICE)?.serviceCount;
-  const serviceCount =
-    serviceLength > 1
-      ? serviceLength + " " + locales[language].SERVICES_AND
-      : serviceLength + " " + locales[language].SERVICE_AND;
+  }, [servicePackageData]);
   return !isLoading ? (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>

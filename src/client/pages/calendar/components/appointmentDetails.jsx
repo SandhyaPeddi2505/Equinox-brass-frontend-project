@@ -28,7 +28,6 @@ import TabPanel from "@mui/lab/TabPanel";
 import dialogUserImg from "@assets/images/user-img.png";
 import { emitter } from "@utils/emitter";
 import { getCachedUser } from "@config/msal-auth";
-import { getYearMonthDateFormat } from "@utils/date";
 import { hasAccess } from "@utils/client";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
@@ -37,6 +36,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "@pages/practitioner/practitionerStyles";
 import IntakeForm from "./intakeForm";
 import EditExistingServices from "./editAppointment";
+import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -66,6 +66,7 @@ const AppointmentDetails = () => {
   const [isEditServices, setIsEditServices] = useState(false);
   const [currentStepInParent, setCurrentStepInParent] = useState(0);
 
+  const [servicePackageData, setServicePackageData] = useState(null);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -102,6 +103,7 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
+          getServicePackageDetails(resp.locationId, resp.customer.externalId);
           setAppointmentDetails(resp);
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
@@ -121,6 +123,31 @@ const AppointmentDetails = () => {
           })
         );
       });
+  };
+
+  const getServicePackageDetails = (locationId, clientId) => {
+    setLoading(true);
+    if (locationId && clientId) {
+      dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }))
+        .unwrap()
+        .then((res) => {
+          setLoading(false);
+          if (res?.data?.length > 0) {
+            setServicePackageData(res?.data);
+          }
+          setLoading(false);
+        })
+        .catch((err) => {
+          setLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    }
   };
 
   useEffect(() => {
@@ -314,9 +341,8 @@ const AppointmentDetails = () => {
                     service={customerData?.serviceDetail}
                     cancelledReason={appointmentDetails?.cancelledReason}
                     cancellationRemark={appointmentDetails?.cancellationRemark}
-                    locationId={appointmentDetails?.locationId}
-                    clientId={customerData?.externalId}
                     timeZone={selectedEvent?.timezone}
+                    servicePackageData={servicePackageData}
                   />
                 </TabPanel>
                 <TabPanel value="2">
@@ -351,6 +377,7 @@ const AppointmentDetails = () => {
             currencyCode={currencyCode}
             setCardSelectionUpdated={setCardSelectionUpdated}
             handleEditAppointment={handleEditAppointment}
+            servicePackageData={servicePackageData}
           />
         </Grid>
       </Grid>
