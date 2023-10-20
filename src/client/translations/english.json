@@ -424,6 +424,7 @@
   "TOTAL_APPOINTMENTS": "Total number of appointments",
   "MARK_AS_PAID": "Mark as paid",
   "ORDER_ID": "Order ID",
+  "APPOINTMENT_ID": "Appointment Id",
   "PAID_CONFIRM_TEXT": "The whole payment was colleted in MoSo?",
   "UNPAID_CONFIRM_TEXT": "Do you want to mark this payment as unpaid?",
   "PAYMENT_SUMMARY": "Payment Summary",

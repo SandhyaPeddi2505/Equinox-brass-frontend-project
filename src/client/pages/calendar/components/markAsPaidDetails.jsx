@@ -16,10 +16,8 @@ export default function MarkAsPaidDetails({ appointmentDetails }) {
           <Box sx={CalendarStyles().markAsPaidBox}>
             <Box sx={CalendarStyles().markAsColumn}>
               <Typography sx={CalendarStyles().markAsPaidDetailLabel}>
-                {locales[language].ORDER_ID}
-                <span style={CalendarStyles().markAsPaidDetails}>
-                  {appointmentDetails?.customer?.servicePaymentDetails?.orderId}
-                </span>
+                {locales[language].APPOINTMENT_ID}
+                <span style={CalendarStyles().markAsPaidDetails}>{appointmentDetails?.appointmentId}</span>
               </Typography>
               <Typography sx={CalendarStyles().markAsPaidDetailLabel}>
                 {locales[language].NAME}

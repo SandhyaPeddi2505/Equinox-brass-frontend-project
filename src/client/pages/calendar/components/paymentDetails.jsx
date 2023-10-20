@@ -497,7 +497,10 @@ export default function PaymentDetails({
             </Box>
             <Box sx={CalendarStyles().paymentSummaryContainer}>
               <Typography sx={CalendarStyles().collapseTableBody}>
-                {locales[language].ORDER_ID} <span>{servicePaymentDetails?.orderId}</span>
+                {locales[language].APPOINTMENT_ID}{" "}
+                <b>
+                  <span>{appointmentDetails?.appointmentId}</span>
+                </b>
               </Typography>
               <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
                 {locales[language].MARK_AS_PAID}

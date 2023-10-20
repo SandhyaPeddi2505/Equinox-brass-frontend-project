@@ -155,10 +155,10 @@ const AppointmentDetails = () => {
   }, [cardSelectionUpdated]);
 
   useEffect(() => {
-    if (isCheckIn) {
+    if (isCheckIn || isPaid) {
       fetchEventDetails();
     }
-  }, [isCheckIn]);
+  }, [isCheckIn, isPaid]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);

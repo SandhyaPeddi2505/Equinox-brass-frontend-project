@@ -399,6 +399,7 @@
   "TOTAL_APPOINTMENTS": "Total number of appointments",
   "MARK_AS_PAID": "Marquer comme payé",
   "ORDER_ID": "numéro de commande",
+  "APPOINTMENT_ID": "Numéro de rendez-vous",
   "PAID_CONFIRM_TEXT": "La totalité du paiement a été collectée dans MoSo ?",
   "UNPAID_CONFIRM_TEXT": "Voulez-vous marquer ce paiement comme impayé ?",
   "PAYMENT_SUMMARY": "Résumé de paiement",
