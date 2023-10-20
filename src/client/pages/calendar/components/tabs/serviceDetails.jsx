@@ -160,34 +160,6 @@ export default function ServiceDetails({
             )}
           </Grid>
         )}
-        {!isEmpty(cancelledReason) && (
-          <Grid item lg={4} md={4}>
-            <Box sx={CalendarStyles().emailDataContainer}>
-              <Box sx={CalendarStyles().dateAndTimeText}>
-                <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                  {locales[language].CANCEL_REASON}
-                </Typography>
-              </Box>
-              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                {cancelledReason}
-              </Typography>
-            </Box>
-          </Grid>
-        )}
-        {!isEmpty(cancellationRemark) && (
-          <Grid item lg={4} md={4}>
-            <Box sx={CalendarStyles().emailDataContainer}>
-              <Box sx={CalendarStyles().dateAndTimeText}>
-                <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                  {locales[language].CANCEL_NOTE}
-                </Typography>
-              </Box>
-              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                {cancellationRemark}
-              </Typography>
-            </Box>
-          </Grid>
-        )}
       </Grid>
     </>
   ) : (

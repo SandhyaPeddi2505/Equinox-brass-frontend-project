@@ -60,6 +60,7 @@ export default function PaymentDetails({
   serviceName,
   currencyCode,
   setCardSelectionUpdated,
+  isPenaltyChecked,
   servicePackageData
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -480,6 +481,8 @@ export default function PaymentDetails({
             <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().paidButton}>
               {locales[language].PAID}
             </Button>
+          ) : !isPenaltyChecked ? (
+            ""
           ) : (
             <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
               {locales[language].MARK_AS_PAID}
