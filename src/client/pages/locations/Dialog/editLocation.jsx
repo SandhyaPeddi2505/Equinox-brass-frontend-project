@@ -104,7 +104,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
     setIsShowInMemberApp(e.target.checked);
     isFromToggel.current = true;
     const payLoadData = {
-      isClientVisible: isShowInMemberApp,
+      isClientVisible: e.target.checked,
       modifiedBy: createdBy,
       id: data.id
     };
