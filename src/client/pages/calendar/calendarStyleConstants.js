@@ -880,7 +880,8 @@ const CalendarStyles = () => {
   };
 
   const profileImageStyle = {
-    width: "65px",
+    width: "55px",
+    height: "55px",
     marginRight: "12px",
     borderRadius: "50%"
   };
@@ -914,7 +915,7 @@ const CalendarStyles = () => {
     mb: 1,
     fontWeight: "400"
   };
-  const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "12px" };
+  const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "9px" };
   const checkInText = {
     display: "flex",
     gap: "8px",
@@ -939,7 +940,7 @@ const CalendarStyles = () => {
     gap: "8px",
     fontWeight: "500",
     fontSize: "14px",
-    marginTop: "24px",
+    marginTop: "9px",
     color: "#E56D8D"
   };
   const checkInIcon = {
@@ -1321,19 +1322,55 @@ const CalendarStyles = () => {
     marginLeft: "2.3px"
   };
 
+  const appointmentCancelledBox = { display: "flex", flexDirection: "column", gap: "6px" };
+  const appointmentCancelledText = {
+    fontSize: "12px",
+    textAlign: "end",
+    fontWeight: "400",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const appointmentCancelledSpan = {
+    fontSize: "12px",
+    fontWeight: "400",
+    color: "#84858F"
+  };
+  const appointmentReasonBox = {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    marginTop: "10px"
+  };
+  const appointmentReasonSpan = { fontSize: "12px", fontWeight: "600", color: "#232429", marginLeft: "9px" };
+  const appointmentReasonText = {
+    fontSize: "12px",
+    fontWeight: "400",
+    color: (theme) => theme.palette.header.titleColor
+  };
+  const penaltyChargesText = {
+    fontSize: "12px",
+    fontWeight: "400",
+    color: (theme) => "#DF4970"
+  };
   return {
     notesDescription,
     markAsPaidDetails,
     notesTitle,
     cancelBarBox,
+    penaltyChargesText,
     cancelCount,
     cancelCountText,
     markAsPaidDetailLabel,
     markAsColumn,
     markAsPaidBox,
     changeTrainerCalendarViewText,
+    appointmentReasonSpan,
+    appointmentReasonText,
+    appointmentReasonBox,
     changeTrainerCalendarViewSubText,
+    appointmentCancelledSpan,
+    appointmentCancelledText,
     popOverContainer,
+    appointmentCancelledBox,
     popOverContent,
     popOverHeader,
     popOverInitials,

@@ -1,5 +1,5 @@
 import { ANY_PRACTITIONER_IDS, DATE_CONFIG, GRATUITY, GRATUITY_TYPE, OTHER_MEETINGS } from "@config/app-config";
-import { find as _find, isEmpty } from "lodash";
+import { find as _find, isEmpty, first as _first } from "lodash";
 
 import Icons from "@assets/images/icons";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
@@ -530,4 +530,30 @@ export const isPastDate = (dateString) => {
 
 export const getCountryIdByCountryCode = (countries, code) => {
   return Number(Object.keys(countries).find((x) => countries[x]?.code?.toLowerCase() === code?.toLowerCase()));
+};
+
+export const getSelectedServicePackage = (servicePackageData, service) => {
+  const selectedPackageData = _first(
+    servicePackageData?.filter((servicePackage) => _first(servicePackage?.services)?.eventCode === service?.eventCode)
+  );
+
+  return selectedPackageData;
+};
+
+export const getAddOnsPackageData = (servicePackageData, service) => {
+  if (service?.addons && service?.addons?.length > 0) {
+    const addonsData = [];
+    service?.addons?.map((item) => {
+      const addOnFilteredData = servicePackageData.filter(
+        (servicePackage) => _first(servicePackage?.services)?.eventCode === item?.eventCode
+      );
+      if (addOnFilteredData && addOnFilteredData?.length > 0) {
+        addonsData.push({
+          addOnQuantity: _first(addOnFilteredData)?.quantity,
+          addOnName: item?.name
+        });
+      }
+    });
+    return addonsData;
+  }
 };
