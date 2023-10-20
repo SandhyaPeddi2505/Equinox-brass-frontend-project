@@ -34,6 +34,9 @@ export default function ServiceDetails({
       setAddOnsPackageData(getAddOnsPackageData(servicePackageData, service));
     }
   }, [servicePackageData]);
+  const isAppointmentInPast =
+    _first(service?.practitioner?.timeSlots)?.start &&
+    moment(_first(service?.practitioner?.timeSlots)?.start).isBefore(moment());
   return !isLoading ? (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
@@ -120,7 +123,7 @@ export default function ServiceDetails({
             </Typography>
           </Box>
         </Grid>
-        {selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
+        {!isAppointmentInPast && selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
           <Grid item lg={12} md={12}>
             <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
               <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
@@ -134,7 +137,7 @@ export default function ServiceDetails({
                 ${locales[language].INVENTORY_COUTN_MSG}`}
               </Typography>
             </Box>
-            {addOnsPackageData && addOnsPackageData.length > 0 && (
+            {!isAppointmentInPast && addOnsPackageData && addOnsPackageData.length > 0 && (
               <>
                 <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
                   <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />

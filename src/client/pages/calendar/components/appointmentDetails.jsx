@@ -155,10 +155,10 @@ const AppointmentDetails = () => {
   }, [cardSelectionUpdated]);
 
   useEffect(() => {
-    if (isCheckIn) {
+    if (isCheckIn || isPaid) {
       fetchEventDetails();
     }
-  }, [isCheckIn]);
+  }, [isCheckIn, isPaid]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -260,7 +260,7 @@ const AppointmentDetails = () => {
         calendarView={calendarView}
       />
       <Grid container spacing={4}>
-        <Grid item lg={8} md={12}>
+        <Grid item lg={7} md={12}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
             <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -396,7 +396,7 @@ const AppointmentDetails = () => {
             </Box>
           </Paper>
         </Grid>
-        <Grid item lg={4} md={12}>
+        <Grid item lg={5} md={12}>
           <PaymentDetails
             appointmentDetails={appointmentDetails}
             customerDetails={customerData}
