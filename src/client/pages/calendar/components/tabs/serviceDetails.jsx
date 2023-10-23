@@ -10,7 +10,7 @@ import { useSelector, useDispatch } from "react-redux";
 import _, { first as _first, isEmpty } from "lodash";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import Backdrop from "@components/loader";
-import { getDayDateFormat } from "../../../../utils/date";
+import { getTimeZoneAbbreviation, getDayDateFormat } from "@utils/date";
 
 export default function ServiceDetails({
   service,
@@ -35,6 +35,9 @@ export default function ServiceDetails({
       setAddOnsPackageData(getAddOnsPackageData(servicePackageData, service));
     }
   }, [servicePackageData]);
+  const isAppointmentInPast =
+    _first(service?.practitioner?.timeSlots)?.start &&
+    moment(_first(service?.practitioner?.timeSlots)?.start).isBefore(moment());
   return !isLoading ? (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
@@ -115,11 +118,11 @@ export default function ServiceDetails({
               {moment(_first(service?.practitioner?.timeSlots)?.end).format(TIME_FORMAT.TIME)}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {timeZone || ""}
+              {getTimeZoneAbbreviation(timeZone) || ""}
             </Typography>
           </Box>
         </Grid>
-        {selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
+        {!isAppointmentInPast && selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
           <Grid item lg={12} md={12}>
             <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
               <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
@@ -133,7 +136,7 @@ export default function ServiceDetails({
                 ${locales[language].INVENTORY_COUTN_MSG}`}
               </Typography>
             </Box>
-            {addOnsPackageData && addOnsPackageData.length > 0 && (
+            {!isAppointmentInPast && addOnsPackageData && addOnsPackageData.length > 0 && (
               <>
                 <Box sx={({ ...CalendarStyles().dateAndTimeText }, { display: "flex" })}>
                   <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} />
@@ -157,34 +160,6 @@ export default function ServiceDetails({
                 })}
               </>
             )}
-          </Grid>
-        )}
-        {!isEmpty(cancelledReason) && (
-          <Grid item lg={4} md={4}>
-            <Box sx={CalendarStyles().emailDataContainer}>
-              <Box sx={CalendarStyles().dateAndTimeText}>
-                <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                  {locales[language].CANCEL_REASON}
-                </Typography>
-              </Box>
-              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                {cancelledReason}
-              </Typography>
-            </Box>
-          </Grid>
-        )}
-        {!isEmpty(cancellationRemark) && (
-          <Grid item lg={4} md={4}>
-            <Box sx={CalendarStyles().emailDataContainer}>
-              <Box sx={CalendarStyles().dateAndTimeText}>
-                <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                  {locales[language].CANCEL_NOTE}
-                </Typography>
-              </Box>
-              <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                {cancellationRemark}
-              </Typography>
-            </Box>
           </Grid>
         )}
       </Grid>
