@@ -10,6 +10,7 @@ import { useSelector, useDispatch } from "react-redux";
 import _, { first as _first, isEmpty } from "lodash";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import Backdrop from "@components/loader";
+import { getTimeZoneAbbreviation } from "@utils/date";
 
 export default function ServiceDetails({
   service,
@@ -119,7 +120,7 @@ export default function ServiceDetails({
               {moment(_first(service?.practitioner?.timeSlots)?.end).format(TIME_FORMAT.TIME)}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {timeZone || ""}
+              {getTimeZoneAbbreviation(timeZone) || ""}
             </Typography>
           </Box>
         </Grid>
