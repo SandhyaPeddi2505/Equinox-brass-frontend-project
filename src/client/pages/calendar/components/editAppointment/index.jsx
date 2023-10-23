@@ -11,6 +11,7 @@ import Stepper from "./stepper";
 import { isEmpty as _isEmpty } from "lodash";
 import { areArraysOfObjectsEqual } from "../../../../utils/calender";
 import RescheduleStyles from "@pages/appointment/dialog/rescheduleAppointment/RescheduleStyles";
+import EditBookingSummary from "./editBookingSummary";
 
 function EditExistingServices({ appointmentDetails, handleClose, currentStepInParent }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -87,6 +88,13 @@ function EditExistingServices({ appointmentDetails, handleClose, currentStepInPa
           locationId={appointmentDetails?.locationId}
         />
       )
+    },
+    {
+      stepCount: 2,
+      caption: locales[language].ADDONS,
+      renderComponent: (
+        <EditBookingSummary selectedServiceData={selectedServiceData} />
+      )
     }
   ];
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
@@ -129,8 +137,13 @@ function EditExistingServices({ appointmentDetails, handleClose, currentStepInPa
       <DialogContent sx={{ paddingTop: "0" }}>
         <Divider />
         <Typography mb={1} sx={RescheduleStyles().appointmentsRemaining}>
-          {currentStep > 0 ? locales[language].ADDONS : locales[language].SERVICES} {locales[language].AVAILABLE_FOR} :{" "}
-          {practitionerData?.name}
+          {currentStep > 1
+            ? locales[language].DESCRIPTION
+            : (currentStep > 0 ? locales[language].ADDONS : locales[language].SERVICES) +
+              " " +
+              locales[language].AVAILABLE_FOR +
+              ": " +
+              practitionerData?.name}
         </Typography>
         <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
           <Stepper
