@@ -193,7 +193,7 @@ const userLocations2 = (props) => {
   const selectCurrentLocation = (obj) => {
     const filteredManagerAdminData = allRoles?.filter(item => {
       const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
-      return upperCaseValue === "SPAMANAGER" || upperCaseValue === "ADMIN";
+      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
     });
     if(currentLocation?.id===AllLocations.ALLLOCATION_ID){
       setAllRoles(filteredManagerAdminData);
