@@ -260,6 +260,14 @@ module.exports = {
     WEEK: "Week",
     DAY: "Day"
   },
+  RoleDetails:{
+    SPAMANAGER:"SPAMANAGER",
+    ADMIN:"ADMIN"
+  },
+  AllLocations:{
+    ALLLOCATIONS:"All Locations",
+    ALLLOCATION_ID: -99
+  },
   Permission: {
     ViewSOAPnotes: "ViewSOAPNotes",
     ManageSOAPnotes: "ManageSOAPNotes",

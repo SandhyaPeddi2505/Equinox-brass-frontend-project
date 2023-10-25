@@ -1,6 +1,6 @@
 import { Box, Chip, Fade, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
-
+import { RoleDetails, AllLocations } from "@config/app-config";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CommonStyleConstants from "./CommonStyleConstants";
 import RemoveCircleIcon from "@mui/icons-material/RemoveCircle";
@@ -16,7 +16,8 @@ const SelectUnselectText = ({
   formChipsState,
   assignButtonText,
   showSave,
-  setShowSave
+  setShowSave,
+  currentLocation
 }) => {
   const [checked, setChecked] = useState();
   // ALREADY SELECTED CHIPS DATA
@@ -28,8 +29,17 @@ const SelectUnselectText = ({
   useEffect(() => {
     setChips(selectData);
     setChecked(false);
+    if(currentLocation?.id===AllLocations.ALLLOCATION_ID){
+      const filteredManagerAdminData = selectData?.filter(item => {
+        const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
+        return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+      });
+      setChips(filteredManagerAdminData);
+     }else{
+      setChips(selectData);
+     }
   }, [selectData]);
-
+  
   useEffect(() => {
     setSelChips(_uniqBy(assignedData, "key"));
   }, [assignedData]);
