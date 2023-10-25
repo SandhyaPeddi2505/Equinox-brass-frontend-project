@@ -49,7 +49,7 @@ import { modifyNotesList } from "@utils/client";
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
 const DeleteNotes = lazy(() => import("../dialog/deleteNote"));
-
+const AnatomicalNote = lazy(() => import("./anatomicalNote"));
 const Notes = (props) => {
   const {
     control,
@@ -269,6 +269,9 @@ const Notes = (props) => {
         createdOn,
         createdBy
       };
+      if (selectedTypeId === 1) {
+        addNotes.anatomicalNote = anatomicalNotes;
+      }
       setAddNoteObj(addNotes);
       setTypeId(selectedTypeId);
       cleanEditor ? setListenEditor(false) : setListenEditor(true);
@@ -330,6 +333,7 @@ const Notes = (props) => {
     setOptionSharingDialog(false);
   };
   const onAddCancleHandler = () => {
+    setSelectedType(null);
     setAddNoteTitle("");
     setAddDescreption("");
     setAddNewClientClick(false);
@@ -414,12 +418,14 @@ const Notes = (props) => {
     setAddNewClientClick(false);
   };
   const handleSelectedType = (data) => {
+    console.log(data.id, "type");
     setAddNewClientClick(true);
     setSelectedType(data.id);
     setNewAnchor(false);
   };
   const ChangeSelectedType = (data) => {
     setSelectedType(data.id);
+    console.log(data.id, "type1");
   };
 
   const showHideFilter = (e) => {
@@ -448,6 +454,21 @@ const Notes = (props) => {
         />
       );
     }
+  };
+  const [openAnatomicalNote, setOpenAnatomicalNote] = useState(false);
+  const [anatomicalNotes, setAnatomicalNotes] = useState({
+    topRight: "",
+    topFront: "",
+    topLeft: "",
+    topBack: "",
+    bottomRight: "",
+    bottomFront: "",
+    bottomLeft: "",
+    bottomBack: ""
+  });
+  console.log("anatomicalNote", anatomicalNotes)
+  const handleAnatomicalNote = () => {
+    setOpenAnatomicalNote(true);
   };
   return (
     <>
@@ -506,6 +527,7 @@ const Notes = (props) => {
                 aria-expanded={newFilterVisibleState ? "true" : undefined}
                 sx={CommonStyleConstants().saveChangesButton}
                 onClick={(e) => handleDialogOpen(e)}
+                disabled={selectedTypeId === 1 || selectedTypeId === 2}
               >
                 + {locales[language].ADDNOTES}
               </Button>
@@ -694,6 +716,11 @@ const Notes = (props) => {
                       )}
                     />
                     <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
+                      {selectedTypeId === 1 && (
+                        <Button sx={ClientStyles().canceNotesButton} onClick={handleAnatomicalNote}>
+                          + Add anatomical notes
+                        </Button>
+                      )}
                       <Button sx={ClientStyles().canceNotesButton} onClick={() => onAddCancleHandler()}>
                         Cancel
                       </Button>
@@ -847,6 +874,7 @@ const Notes = (props) => {
             action={action}
             typeId={typeId}
           />
+          <AnatomicalNote open={openAnatomicalNote} anatomicalNotes={anatomicalNotes} setAnatomicalNotes={setAnatomicalNotes}/>
         </>
       )}
     </>
