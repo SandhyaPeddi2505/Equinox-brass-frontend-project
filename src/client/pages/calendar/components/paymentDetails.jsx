@@ -82,7 +82,7 @@ export default function PaymentDetails({
   const [isSaveEnable, setIsSaveEnable] = useState(false);
   const [cardSelected, setCardSelected] = useState(null);
   const [clientData, setClientData] = useState(null);
-  const totalTaxAmount = useRef(null);
+  const totalTaxAmount = useRef(0);
   let selectedPackageData = null;
   const getSelectedPackage = () => {
     if (servicePackageData && serviceDetails) {
@@ -232,7 +232,7 @@ export default function PaymentDetails({
     }
   };
   const calculateGrandTotal = () => {
-    const serviceTax = selectedPackageData ? 0 : serviceDetails.taxAmount - getAddOnsTax();
+    const serviceTax = selectedPackageData ? 0 : serviceDetails?.taxAmount - getAddOnsTax();
     const taxAmount = serviceTax + getAddOnsTax();
     totalTaxAmount.current = taxAmount;
     return getPriceFormat(subTotal + totalTaxAmount.current + parseFloat(gratuityAmount));
