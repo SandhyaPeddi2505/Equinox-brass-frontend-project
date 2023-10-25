@@ -82,6 +82,7 @@ export default function PaymentDetails({
   const [isSaveEnable, setIsSaveEnable] = useState(false);
   const [cardSelected, setCardSelected] = useState(null);
   const [clientData, setClientData] = useState(null);
+  const totalTaxAmount = useRef(0);
   let selectedPackageData = null;
   const getSelectedPackage = () => {
     if (servicePackageData && serviceDetails) {
@@ -135,7 +136,7 @@ export default function PaymentDetails({
       if (GRATUITY.CASH === gratuity) {
         setGratuityAmount(0);
       } else {
-        setGratuityAmount(selectedPackageData ? 0 : getPriceFormat(subTotal * (Number(gratuity) / 100)));
+        setGratuityAmount(getPriceFormat(subTotal * (Number(gratuity) / 100)));
       }
       setCustomGratuityValue("");
     } else if (gratuity === GRATUITY.CUSTOM) {
@@ -146,7 +147,7 @@ export default function PaymentDetails({
         setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
       }
     }
-  }, [gratuity, customGratuityType, customGratuityValue]);
+  }, [gratuity, customGratuityType, customGratuityValue, subTotal]);
   useEffect(() => {
     if (!clientData && customerDetails && customerDetails?.externalId) {
       setLoading(true);
@@ -213,13 +214,21 @@ export default function PaymentDetails({
     return getCachedUser().username;
   };
 
+  const getAddOnsTax = () => {
+    if (serviceDetails?.addons) {
+      return serviceDetails?.addons?.reduce(
+        (sum, x) => sum + parseFloat(x?.isFromServicePackage ? 0 : x?.taxAmount || 0),
+        0
+      );
+    } else {
+      return 0;
+    }
+  };
   const calculateGrandTotal = () => {
-    if (selectedPackageData) return 0;
-    return getPriceFormat(
-      subTotal +
-        (parseFloat(servicePaymentDetails?.tax) ? parseFloat(servicePaymentDetails?.tax) : 0) +
-        parseFloat(gratuityAmount)
-    );
+    const serviceTax = selectedPackageData ? 0 : serviceDetails?.taxAmount - getAddOnsTax();
+    const taxAmount = serviceTax + getAddOnsTax();
+    totalTaxAmount.current = taxAmount;
+    return getPriceFormat(subTotal + totalTaxAmount.current + parseFloat(gratuityAmount));
   };
 
   const handleExpand = () => {
@@ -615,13 +624,9 @@ export default function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              {selectedPackageData ? (
-                <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}0`}</Typography>
-              ) : (
-                <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${
-                  servicePaymentDetails?.tax ? getPriceFormat(servicePaymentDetails?.tax) : getPriceFormat(0)
-                }`}</Typography>
-              )}
+              <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${getPriceFormat(
+                totalTaxAmount.current
+              )}`}</Typography>
             </Grid>
             <Grid
               item
@@ -641,27 +646,20 @@ export default function PaymentDetails({
               </>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              {selectedPackageData ? (
-                <Typography sx={CalendarStyles().paymentValue}>
-                  {currencyCode}
-                  {0}
-                </Typography>
-              ) : (
-                <>
-                  {gratuity && (
-                    <Typography sx={CalendarStyles().paymentValue}>
-                      {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
-                        ? (customGratuityType === currencyCode && " ") ||
-                          `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-                        : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${
-                            GRATUITY.CUSTOM_PERCENTAGE
-                          })`}{" "}
-                      {currencyCode}
-                      {getPriceFormat(gratuityAmount)}
-                    </Typography>
-                  )}
-                </>
-              )}
+              <>
+                {gratuity && (
+                  <Typography sx={CalendarStyles().paymentValue}>
+                    {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
+                      ? (customGratuityType === currencyCode && " ") ||
+                        `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
+                      : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${
+                          GRATUITY.CUSTOM_PERCENTAGE
+                        })`}{" "}
+                    {currencyCode}
+                    {getPriceFormat(gratuityAmount)}
+                  </Typography>
+                )}
+              </>
             </Grid>
             <Collapse in={isEdit} timeout="auto" unmountOnExit>
               <Grid item lg={12} md={12} sx={{ paddingTop: "10px" }}>
