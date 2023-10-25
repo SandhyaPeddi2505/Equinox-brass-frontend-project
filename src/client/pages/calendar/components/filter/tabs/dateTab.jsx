@@ -16,6 +16,9 @@ const DateTab = (props) => {
   const { language } = globalReducer;
 
   const handleDateClick = (newValue) => {
+    const filter = props.selectedFilter;
+    filter.date = newValue;
+    props.setSelectedFilter(filter);
     setDatePref(newValue);
   };
 

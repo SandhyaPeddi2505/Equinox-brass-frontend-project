@@ -17,7 +17,7 @@ import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import Notes from "./tabs/notes";
-import { PERMISSIONS } from "@config/app-config";
+import { PERMISSIONS, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import PaymentDetails from "./paymentDetails";
 import ProfileDetails from "./tabs/profileDetails";
 import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
@@ -28,13 +28,15 @@ import TabPanel from "@mui/lab/TabPanel";
 import dialogUserImg from "@assets/images/user-img.png";
 import { emitter } from "@utils/emitter";
 import { getCachedUser } from "@config/msal-auth";
-import { getYearMonthDateFormat } from "@utils/date";
 import { hasAccess } from "@utils/client";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "@pages/practitioner/practitionerStyles";
+import moment from "moment";
+import IntakeForm from "./intakeForm";
+import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -46,7 +48,7 @@ const AppointmentDetails = () => {
   const selectedEvent = location?.state?.selectedEvent;
   const showMyCalendar = location?.state?.showMyCalendar;
   const calendarView = location?.state?.calendarView;
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(true);
   const [isCheckIn, setIsCheckIn] = useState(false);
   const [appointmentCancel, setAppointmentCancel] = useState(false);
   const [appointmentSuccess, setAppointmentSuccess] = useState(false);
@@ -60,6 +62,8 @@ const AppointmentDetails = () => {
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
   const [isLessThan24, setIsLessThan24] = useState(false);
   const [isPastAppointment, setIsPastAppointment] = useState(false);
+  const [cardSelectionUpdated, setCardSelectionUpdated] = useState(null);
+  const [servicePackageData, setServicePackageData] = useState(null);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -96,6 +100,7 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
+          getServicePackageDetails(resp.locationId, resp.customer.externalId);
           setAppointmentDetails(resp);
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
@@ -117,15 +122,43 @@ const AppointmentDetails = () => {
       });
   };
 
-  useEffect(() => {
-    fetchEventDetails();
-  }, []);
+  const getServicePackageDetails = (locationId, clientId) => {
+    setLoading(true);
+    if (locationId && clientId) {
+      dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }))
+        .unwrap()
+        .then((res) => {
+          setLoading(false);
+          if (res?.data?.length > 0) {
+            setServicePackageData(res?.data);
+          }
+          setLoading(false);
+        })
+        .catch((err) => {
+          setLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    }
+  };
 
   useEffect(() => {
-    if (isCheckIn) {
+    if (!appointmentDetails || cardSelectionUpdated) {
+      fetchEventDetails();
+      setCardSelectionUpdated(null);
+    }
+  }, [cardSelectionUpdated]);
+
+  useEffect(() => {
+    if (isCheckIn || isPaid) {
       fetchEventDetails();
     }
-  }, [isCheckIn]);
+  }, [isCheckIn, isPaid]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -176,6 +209,10 @@ const AppointmentDetails = () => {
     setIsOpenAppointmentDialog(true);
     setIsRecurringReschedule(value);
   };
+
+  const navigateToClient = (clientId) => {
+    navigate(`/client/details/${clientId}`);
+  };
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -223,13 +260,16 @@ const AppointmentDetails = () => {
         calendarView={calendarView}
       />
       <Grid container spacing={4}>
-        <Grid item lg={8} md={12}>
+        <Grid item lg={7} md={12}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
             <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Box sx={CalendarStyles().userHeaderBoxContent}>
                   <img src={dialogUserImg} alt="logo-icon" style={CalendarStyles().profileImageStyle} />
-                  <Typography sx={CalendarStyles().profileTypography}>
+                  <Typography
+                    sx={{ ...CalendarStyles().profileTypography, cursor: "pointer" }}
+                    onClick={() => navigateToClient(customerData?.externalId)}
+                  >
                     {`${getCapitalizedText(customerData?.firstname)}
                       ${getCapitalizedText(customerData?.lastname)}`}
                     <br />
@@ -260,18 +300,67 @@ const AppointmentDetails = () => {
                     )}
                   </>
                 ) : (
-                  <Typography sx={CalendarStyles().cancelledApptText}>
-                    <CloseIcon />
-                    Appointment Cancelled
-                  </Typography>
+                  <>
+                    <Box sx={CalendarStyles().appointmentCancelledBox}>
+                      <Typography sx={CalendarStyles().cancelledApptText}>
+                        <CloseIcon />
+                        {locales[language].APPOINTMENT_CANCELLED}
+                      </Typography>
+                      {appointmentDetails?.cancelledOn ? (
+                        <Typography sx={CalendarStyles().appointmentCancelledText}>
+                          <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].ON} - </span>
+                          {moment(appointmentDetails?.cancelledOn).format(`${DATE_CONFIG.DATE_FORMAT}`)} |
+                          {moment(appointmentDetails?.cancelledOn).format(`${TIME_FORMAT.TIME}`)}
+                        </Typography>
+                      ) : (
+                        ""
+                      )}
+                      {appointmentDetails?.appointmentCancelledBy ? (
+                        <Typography sx={CalendarStyles().appointmentCancelledText}>
+                          <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].BY} - </span>
+                          {appointmentDetails?.appointmentCancelledBy}
+                        </Typography>
+                      ) : (
+                        ""
+                      )}
+                    </Box>
+                  </>
                 )}
               </Box>
+              {appointmentDetails?.cancelledReason ? (
+                <Box sx={CalendarStyles().appointmentReasonBox}>
+                  {appointmentDetails?.isPenaltyChecked && (
+                    <Typography sx={CalendarStyles().penaltyChargesText}>
+                      {locales[language].PENALTY_CHARGES_APPLIED}
+                    </Typography>
+                  )}
+                  <Typography sx={CalendarStyles().appointmentReasonText}>
+                    {locales[language].REASON_OF_CANCELATION}
+                    <span style={CalendarStyles().appointmentReasonSpan}>{appointmentDetails?.cancelledReason}</span>
+                  </Typography>
+                  <Typography sx={CalendarStyles().appointmentReasonText}>
+                    {appointmentDetails?.cancellationRemark ? (
+                      <>
+                        {locales[language].NOTES}
+                        <span style={CalendarStyles().appointmentReasonSpan}>
+                          {appointmentDetails?.cancellationRemark}{" "}
+                        </span>
+                      </>
+                    ) : (
+                      ""
+                    )}
+                  </Typography>
+                </Box>
+              ) : (
+                ""
+              )}
               <TabContext value={activeTab}>
                 <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                   <Tabs value={activeTab} onChange={handleChange}>
                     <Tab label={locales[language].SERVICE_DETAILS} value="1" />
                     <Tab label={locales[language].PROFILE_DETAILS} value="2" />
                     <Tab label={locales[language].NOTES} value="3" />
+                    <Tab label={locales[language].INTAKE_FORM} value="4" />
                   </Tabs>
                 </Box>
                 <TabPanel value="1">
@@ -283,10 +372,12 @@ const AppointmentDetails = () => {
                   </Typography>
                   <ServiceDetails
                     service={customerData?.serviceDetail}
-                    cancelledReason={appointmentDetails?.cancelledReason}
-                    cancellationRemark={appointmentDetails?.cancellationRemark}
                     locationId={appointmentDetails?.locationId}
                     clientId={customerData?.externalId}
+                    cancelledReason={appointmentDetails?.cancelledReason}
+                    cancellationRemark={appointmentDetails?.cancellationRemark}
+                    timeZone={selectedEvent?.timezone}
+                    servicePackageData={servicePackageData}
                   />
                 </TabPanel>
                 <TabPanel value="2">
@@ -296,11 +387,16 @@ const AppointmentDetails = () => {
                 <TabPanel value="3">
                   <Notes notes={customerData?.appointmentNotes} clientNotes={customerData?.clientNotes} />
                 </TabPanel>
+                <TabPanel value="4">
+                  <div>
+                    <IntakeForm customerData={customerData}></IntakeForm>
+                  </div>
+                </TabPanel>
               </TabContext>
             </Box>
           </Paper>
         </Grid>
-        <Grid item lg={4} md={12}>
+        <Grid item lg={5} md={12}>
           <PaymentDetails
             appointmentDetails={appointmentDetails}
             customerDetails={customerData}
@@ -314,6 +410,9 @@ const AppointmentDetails = () => {
               name: customerData?.serviceDetail?.name
             })}
             currencyCode={currencyCode}
+            setCardSelectionUpdated={setCardSelectionUpdated}
+            isPenaltyChecked={appointmentDetails?.isPenaltyChecked}
+            servicePackageData={servicePackageData}
           />
         </Grid>
       </Grid>

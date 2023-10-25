@@ -35,8 +35,7 @@ function Row(props) {
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.date ? (
             <>
-              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
+              {moment(row.date).format(DATE_CONFIG.DATE_FORMAT)} | {moment(row.date).format(TIME_FORMAT.TIME)}
             </>
           ) : (
             "--"

@@ -102,6 +102,7 @@ export default function AppointmentPopover({
       const apiPayload = {
         locationId: selectedEvent?.locationId,
         eventTypeId,
+        eventInstanceId: selectedEvent?.eventInstanceId,
         preference: {
           type: PREFERENCES.PRACTITIONER,
           value: resourceId
@@ -109,8 +110,7 @@ export default function AppointmentPopover({
         addons,
         date: moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)
       };
-      const timeSlotsData = dispatch(getPractitionersAvailabilities(apiPayload));
-      timeSlotsData.then((res) => {
+      dispatch(getPractitionersAvailabilities(apiPayload)).then((res) => {
         const practTimeSlots = res?.payload?.result?.filter((practitioner) => {
           return parseInt(practitioner?.employeeId) === parseInt(resourceId);
         });
@@ -124,7 +124,10 @@ export default function AppointmentPopover({
         _first(arrPractTimeSlots)?.timeSlots?.map((timeSlotObj) => {
           const st = convertDateToAMPM(timeSlotObj?.startTime);
           const et = convertDateToAMPM(timeSlotObj?.endTime);
-          timeSlotPrepData.push({ title: st + " - " + et });
+          const title = st + " - " + et;
+          if (timeSlotPrepData?.length && timeSlotPrepData.find((e) => e.title !== title)) {
+            timeSlotPrepData.push({ title });
+          }
         });
         setTimeRange(timeSlotPrepData ?? []);
         if (timeSlotPrepData?.length === 0) {
@@ -188,11 +191,11 @@ export default function AppointmentPopover({
     values: formValues
   });
   const isDisableReschedule = () => {
-    const currentDateTime = moment();
+    const yesterdayDateTime = moment().subtract(1, "days");
     const date = moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const startTime = timeSlot ? convertTime12to24(_first(timeSlot?.split("-"))?.trim()) : "";
     const momentDate = timeSlot ? moment(`${date} ${startTime}:00`, "YYYY-MM-DD HH:mm:ss") : moment(date);
-    return momentDate.isBefore(currentDateTime) || isSaveDisabled;
+    return momentDate.isSameOrBefore(yesterdayDateTime) || isSaveDisabled;
   };
   const onSubmit = () => {
     const reschedulePayload = {

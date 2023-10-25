@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Typography, Grid, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 
@@ -7,7 +7,7 @@ import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import PractitionerGroupTabs from "./practitionerTabs";
 import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
-import { PRACTITIONER_TYPES } from "@config/app-config";
+import { PRACTITIONER_TYPES, PREFERENCES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { showSnackBar } from "@redux/slices/global";
 import { first as _first } from "lodash";
@@ -44,11 +44,12 @@ const SelectPractitioner = ({
   const [serviceGroups, setServiceGroups] = useState([]);
   const [searchParam, setSearchParam] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [practitioner, setPractitioner] = useState([]);
-  const [practitionerData, setPractitionerData] = useState([]);
+  const [allPractitioners, setAllPractitioners] = useState([]);
+  const [practitionersByServices, setPractitionersByServices] = useState([]);
   const [serviceId, setServiceId] = useState(null);
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
+  const [trainerPref, setTrainerPref] = useState(null);
 
   useEffect(() => {
     if (serviceId && locationId) {
@@ -58,7 +59,7 @@ const SelectPractitioner = ({
         .then((resp) => {
           setIsLoading(false);
           if (resp) {
-            setPractitionerData(resp.data);
+            setPractitionersByServices(resp.data);
           }
         })
         .catch((err) => {
@@ -75,25 +76,56 @@ const SelectPractitioner = ({
   }, [serviceId, locationId]);
 
   useEffect(() => {
-    if (practitionerData?.length !== 0) {
-      const data = practitionerData?.find((val) => val.id === serviceId);
-      setPractitioner(data?.practitioners || []);
+    if (practitionersByServices?.length !== 0) {
+      const data = practitionersByServices?.find((val) => val.id === serviceId);
+      setTrainerPref(data?.preferenceType);
+      setAllPractitioners(data?.practitioners || []);
     }
-  }, [serviceId, practitionerData]);
+  }, [serviceId, practitionersByServices]);
 
   useEffect(() => {
-    if (practitioner.length) {
-      const male = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
-      const female = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
-      const nonBinary = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
-      female.length > 0 && female.unshift(anyFemalePractitioner);
-      male.length > 0 && male.unshift(anyMalePractitioner);
-      nonBinary.length > 0 && nonBinary.unshift(anyNonBinaryPractitioner);
+    if (allPractitioners.length && trainerPref) {
+      let maleTrainers = allPractitioners.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
+      let femaleTrainers = allPractitioners.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
+      let nonBinaryTrainers = allPractitioners.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
+      const trainersToMap = {
+        femaleTrainers,
+        maleTrainers,
+        nonBinaryTrainers
+      };
+
+      if ([PRACTITIONER_TYPES.REQUEST, PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.MALE].includes(trainerPref)) {
+        trainersToMap["maleTrainers"] = maleTrainers.map((item) => {
+          return { ...item, isVisible: true };
+        });
+      }
+      if ([PRACTITIONER_TYPES.REQUEST, PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.FEMALE].includes(trainerPref)) {
+        trainersToMap["femaleTrainers"] = femaleTrainers.map((item) => {
+          return { ...item, isVisible: true };
+        });
+      }
+      if ([PRACTITIONER_TYPES.REQUEST, PRACTITIONER_TYPES.ANY, PRACTITIONER_TYPES.NA].includes(trainerPref)) {
+        trainersToMap["nonBinaryTrainers"] = nonBinaryTrainers.map((item) => {
+          return { ...item, isVisible: true };
+        });
+      }
+
+      Object.keys(trainersToMap).forEach((key) => {
+        if (trainersToMap[key]?.length) {
+          trainersToMap[key] = trainersToMap[key].map((item) => ({
+            ...item,
+            isVisible: item.isVisible || false
+          }));
+        }
+      });
+      trainersToMap["femaleTrainers"].unshift(anyFemalePractitioner);
+      trainersToMap["maleTrainers"].unshift(anyMalePractitioner);
+      trainersToMap["nonBinaryTrainers"].unshift(anyNonBinaryPractitioner);
 
       setPractitionerValues({
-        male,
-        female,
-        nonBinary
+        male: trainersToMap["maleTrainers"],
+        female: trainersToMap["femaleTrainers"],
+        nonBinary: trainersToMap["nonBinaryTrainers"]
       });
     } else {
       setPractitionerValues({
@@ -102,7 +134,7 @@ const SelectPractitioner = ({
         nonBinary: []
       });
     }
-  }, [practitioner, currentStep]);
+  }, [allPractitioners, trainerPref, currentStep]);
 
   useEffect(() => {
     if (serviceSelectionGrouped?.length) {
@@ -188,7 +220,7 @@ const SelectPractitioner = ({
               selectedGender={selectedGender}
               serviceSelectionGrouped={serviceSelectionGrouped}
               setServiceSelectionGrouped={setServiceSelectionGrouped}
-              practitionerData={practitioner}
+              practitionerData={allPractitioners}
               serviceId={serviceId}
               setServiceId={setServiceId}
               practitionerDetails={practitionerDetails}
@@ -205,6 +237,7 @@ const SelectPractitioner = ({
               practitionerId={practitionerId}
               setSelectedSlots={setSelectedSlots}
               trainerId={trainerId}
+              trainerPref={trainerPref}
             />
           </Grid>
         </>

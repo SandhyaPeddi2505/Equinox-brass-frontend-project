@@ -144,9 +144,9 @@ const SelectDateTime = ({
         const modifiedResponse = {
           any: Boolean(!preferenceValue),
           selectedIdTimeSlots: resp?.result?.filter((e) => [Number(e.employeeId), e.gender].includes(preferenceValue)),
-          unSelectedIdTimeSlots: resp?.result?.filter(
-            (e) => ![Number(e.employeeId), e.gender].includes(preferenceValue)
-          )
+          unSelectedIdTimeSlots: preferenceValue
+            ? []
+            : resp?.result?.filter((e) => ![Number(e.employeeId), e.gender].includes(preferenceValue))
         };
         setAvailabilities({
           ...modifiedResponse,
@@ -181,11 +181,22 @@ const SelectDateTime = ({
     setSelectedSlots([]);
   };
   const handleDateChange = (isIncrement) => {
-    const date = new Date(selectedDate);
-    date.setDate(isIncrement ? date.getDate() + 1 : date.getDate() - 1);
-    setSelectedDate(date);
+    const date = moment(selectedDate);
+    const newDate = isIncrement ? date.add(1, "day") : date.subtract(1, "day");
+    setSelectedDate(newDate?.toDate());
     setSelectedSlots([]);
   };
+  const currentDate = moment();
+
+  function shouldDisableDate(date) {
+    // disabling date after 6 months from current date
+    const currentDate = moment();
+    const inputDate = moment(date);
+    const maxDate = currentDate.add(6, "months");
+    return inputDate.isSame(maxDate, "day");
+  }
+  const isDisableLeftArrow = moment(selectedDate).isSame(currentDate, "day");
+  const isDisableRightArrow = shouldDisableDate(selectedDate);
 
   return (
     <>
@@ -220,8 +231,14 @@ const SelectDateTime = ({
                   >
                     <img
                       src={leftArrowPurple}
-                      style={{ marginLeft: "8px", cursor: "pointer" }}
-                      onClick={() => handleDateChange(false)}
+                      style={{ marginLeft: "8px", cursor: isDisableLeftArrow ? "not-allowed" : "pointer" }}
+                      onClick={
+                        isDisableLeftArrow
+                          ? () => {
+                              return;
+                            }
+                          : () => handleDateChange(false)
+                      }
                     />
                     <span style={{ display: "flex" }}>
                       <img src={calendarIcon} style={{ marginRight: "8px" }} />
@@ -232,8 +249,14 @@ const SelectDateTime = ({
                     </span>
                     <img
                       src={rightArrowPurple}
-                      style={{ marginRight: "8px", cursor: "pointer" }}
-                      onClick={() => handleDateChange(true)}
+                      style={{ marginRight: "8px", cursor: isDisableRightArrow ? "not-allowed" : "pointer" }}
+                      onClick={
+                        isDisableRightArrow
+                          ? () => {
+                              return;
+                            }
+                          : () => handleDateChange(true)
+                      }
                     />
                   </span>
                 }

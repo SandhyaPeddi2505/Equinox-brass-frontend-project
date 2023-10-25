@@ -13,11 +13,14 @@ import {
   MenuItem,
   Paper,
   Select,
-  Typography
+  Typography,
+  Switch,
+  FormGroup,
+  FormControlLabel
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage } from "@config/app-config";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { locationsList, updateLocation } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -47,11 +50,12 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   const [listCities, setListCities] = useState([]);
   const [city, setCity] = useState("");
   const [muiInput, setMUIInput] = useState("");
-
+  const [isShowInMemberApp, setIsShowInMemberApp] = useState(false);
+  const [isClientVisibleUpdated, setIsClientVisibleUpdated] = useState(false);
   // TO EDIT COUNTRY,STATE AND CITY
   const items = JSON.parse(localStorage.getItem("app_meta"));
-
-  useEffect(() => {
+  const isFromToggel = useRef(false);
+  useEffect(() => { 
     handleCountryChange({ target: { value: data?.countryId } });
   }, [data]);
 
@@ -88,9 +92,66 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
 
   const handleClose = () => {
     reset();
-    onClose(false);
+    if (isClientVisibleUpdated) {
+      onClose(true);
+    } else {
+      onClose(false);
+    }
   };
 
+  const handleChangeValue = (e) => {
+    setIsShowInMemberApp(e.target.checked);
+    isFromToggel.current = true;
+    const payLoadData = {
+      isClientVisible: e.target.checked,
+      modifiedBy: createdBy,
+      id: data.id
+    };
+    updateClientVisibility(payLoadData);
+  };
+
+  const updateClientVisibility = (payLoadData) => {
+    dispatch(updateLocation(payLoadData))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].LOCATION_UPDATED,
+            type: "success"
+          })
+        );
+        if (isFromToggel.current) {
+          setIsClientVisibleUpdated(true);
+        } else {
+          dispatch(locationsList());
+          reset();
+          setLoading(false);
+          setSubmitInProgress(false);
+          onClose(true);
+          setIsLoading(false);
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+        if (isFromToggel.current) {
+          setIsClientVisibleUpdated(false);
+        } else {
+          dispatch(locationsList());
+          reset();
+          setLoading(false);
+          setSubmitInProgress(false);
+          onClose(false);
+          setIsLoading(false);
+        }
+      });
+  };
   // EDIT LOCATION FORM
   const {
     handleSubmit,
@@ -134,39 +195,9 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
     data.basePrice = 1;
     data.modifiedBy = createdBy;
     data.isActive = true;
+    isFromToggel.current = false;
 
-    dispatch(updateLocation(data))
-      .unwrap()
-      .then((resp) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: locales[language].LOCATION_UPDATED,
-            type: "success"
-          })
-        );
-        dispatch(locationsList());
-        reset();
-        setLoading(false);
-        setSubmitInProgress(false);
-        onClose(true);
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-        dispatch(locationsList());
-        reset();
-        setLoading(false);
-        setSubmitInProgress(false);
-        onClose(false);
-        setIsLoading(false);
-      });
+    updateClientVisibility(data);
   };
 
   // Rich Editor value
@@ -189,9 +220,41 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
             <DialogTitle id="responsive-dialog-title" mt={1} sx={styleData.backgroundColor}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography sx={styleData.dialogTitle}>{locales[language].EDIT_LOCATION}</Typography>
-                <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
-                  <CloseIcon />
-                </IconButton>
+                <Box display="flex" justifyContent="flex-end">
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          sx={{
+                            width: 50,
+                            marginRight: "12px",
+                            ".Mui-checked": {
+                              ".MuiSwitch-thumb": {
+                                color: "#8C71DF"
+                              },
+                              ".MuiSwitch-track": {
+                                backgroundColor: "rgba(132, 133, 143, 0.8)"
+                              }
+                            }
+                          }}
+                          onChange={handleChangeValue}
+                          defaultChecked={data?.isClientVisible}
+                        />
+                      }
+                      label={locales[language].SHOW_IN_MEMBER_APP}
+                      sx={{
+                        ".MuiFormControlLabel-label": {
+                          color: "#2C2E48",
+                          fontSize: 12,
+                          fontWeight: "400"
+                        }
+                      }}
+                    />
+                  </FormGroup>
+                  <IconButton sx={styleData.buttonClose} onClick={() => handleClose()}>
+                    <CloseIcon />
+                  </IconButton>
+                </Box>
               </Box>
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>

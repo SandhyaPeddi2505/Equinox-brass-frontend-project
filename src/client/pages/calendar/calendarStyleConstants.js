@@ -78,6 +78,15 @@ const CalendarStyles = () => {
     fontSize: "12px",
     display: "inline-block"
   };
+
+  const selectedCardText = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px",
+    display: "inline-block",
+    marginLeft: "5px",
+    alignSelf: "center"
+  };
   const editIcon = {
     padding: "0px 5px",
     width: "20px",
@@ -364,8 +373,9 @@ const CalendarStyles = () => {
     background: "white",
     color: "#16d5a5",
     fontSize: "12px",
-    height: "24px",
-    width: "auto",
+    fontWeight: "700",
+    height: "20px",
+    padding: "6px 20px 5px 20px",
     textTransform: "uppercase",
     borderRadius: "10px",
     border: "1px solid #16d5a5",
@@ -870,7 +880,8 @@ const CalendarStyles = () => {
   };
 
   const profileImageStyle = {
-    width: "65px",
+    width: "55px",
+    height: "55px",
     marginRight: "12px",
     borderRadius: "50%"
   };
@@ -904,7 +915,7 @@ const CalendarStyles = () => {
     mb: 1,
     fontWeight: "400"
   };
-  const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "12px" };
+  const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "9px" };
   const checkInText = {
     display: "flex",
     gap: "8px",
@@ -929,7 +940,7 @@ const CalendarStyles = () => {
     gap: "8px",
     fontWeight: "500",
     fontSize: "14px",
-    marginTop: "24px",
+    marginTop: "9px",
     color: "#E56D8D"
   };
   const checkInIcon = {
@@ -1294,15 +1305,72 @@ const CalendarStyles = () => {
     marginTop: "5px",
     marginBottom: "10px"
   };
+  const cardTypeImg = { height: "24px", width: "24px", alignSelf: "center" };
+  const markAsPaidBox = { display: "flex", justifyContent: "space-between", paddingBottom: "8px" };
+  const markAsColumn = { display: "flex", flexDirection: "column", gap: "12px" };
+  const markAsPaidDetailLabel = {
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.titleColor,
+    fontWeight: "400",
+    textTransform: "capitalize"
+  };
+  const markAsPaidDetails = {
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "600",
+    textTransform: "capitalize",
+    marginLeft: "2.3px"
+  };
+
+  const appointmentCancelledBox = { display: "flex", flexDirection: "column", gap: "6px" };
+  const appointmentCancelledText = {
+    fontSize: "12px",
+    textAlign: "end",
+    fontWeight: "400",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const appointmentCancelledSpan = {
+    fontSize: "12px",
+    fontWeight: "400",
+    color: "#84858F"
+  };
+  const appointmentReasonBox = {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    marginTop: "10px"
+  };
+  const appointmentReasonSpan = { fontSize: "12px", fontWeight: "600", color: "#232429", marginLeft: "9px" };
+  const appointmentReasonText = {
+    fontSize: "12px",
+    fontWeight: "400",
+    color: (theme) => theme.palette.header.titleColor
+  };
+  const penaltyChargesText = {
+    fontSize: "12px",
+    fontWeight: "400",
+    color: (theme) => "#DF4970"
+  };
   return {
     notesDescription,
+    markAsPaidDetails,
     notesTitle,
     cancelBarBox,
+    penaltyChargesText,
     cancelCount,
     cancelCountText,
+    markAsPaidDetailLabel,
+    markAsColumn,
+    markAsPaidBox,
     changeTrainerCalendarViewText,
+    appointmentReasonSpan,
+    appointmentReasonText,
+    appointmentReasonBox,
     changeTrainerCalendarViewSubText,
+    appointmentCancelledSpan,
+    appointmentCancelledText,
     popOverContainer,
+    appointmentCancelledBox,
     popOverContent,
     popOverHeader,
     popOverInitials,
@@ -1465,6 +1533,7 @@ const CalendarStyles = () => {
     gridAlignEnd,
     editIcon,
     gratuityText,
+    selectedCardText,
     updateDialog,
     fullWidth,
     flexSpaceBetween,
@@ -1516,7 +1585,8 @@ const CalendarStyles = () => {
     addNewGiftCard,
     addNewCard,
     saveCardButton,
-    paymentCardContainer
+    paymentCardContainer,
+    cardTypeImg
   };
 };
 

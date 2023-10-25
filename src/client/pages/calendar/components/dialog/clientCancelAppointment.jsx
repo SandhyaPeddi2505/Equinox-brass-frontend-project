@@ -114,6 +114,9 @@ export default function ClientCancelAppointment(props) {
                     )}
                     <Box sx={DialogStyles().cancelTime}>
                       <Typography sx={DialogStyles().cancelTimeContent}>
+                        {calendarView === "week"
+                          ? item?.start && moment(item?.start).format(DATE_CONFIG.DATE_MONTH_YEAR_FORMAT + " | ")
+                          : ""}
                         {item?.start && moment(item?.start).format(TIME_FORMAT.TIME)}
                         {"-"}
                         {item?.end && moment(item?.end).format(TIME_FORMAT.TIME)} {"|"}{" "}

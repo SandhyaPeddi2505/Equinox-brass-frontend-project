@@ -1,10 +1,8 @@
 import * as React from "react";
 
-import { APPOINTMENT_STATUS, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 
 import Box from "@mui/material/Box";
-import Chip from "@mui/material/Chip";
-import ClientStyles from "../../client/ClientStyleConstants";
 import PropTypes from "prop-types";
 import ServiceStyles from "@pages/client/ClientStyleConstants.js";
 import Table from "@mui/material/Table";
@@ -14,8 +12,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import { first as _first } from "lodash";
-import { getCurrencyByCountryCode } from "@utils/common.js";
-import { locales } from "@translations";
+import { getCurrencyByCountryCode, renderAppointmentStatus } from "@utils/common.js";
 import moment from "moment";
 import { useSelector } from "react-redux";
 
@@ -23,7 +20,7 @@ require("moment-timezone");
 
 function Row(props) {
   const { row, locations } = props;
-  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode)
+  const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const timezone = _first(locations?.filter((location) => location.id === row.locationId))?.timezone;
@@ -45,13 +42,7 @@ function Row(props) {
           {row.serviceName}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.dateAndTime ? (
-            <>
-              {`${apptDate} | ${apptTime}`}
-            </>
-          ) : (
-            "--"
-          )}
+          {row.dateAndTime ? <>{`${apptDate} | ${apptTime}`}</> : "--"}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.location}
@@ -60,13 +51,7 @@ function Row(props) {
           {countryCurrancy} {grandTotal}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {((row.status === APPOINTMENT_STATUS.SCHEDULED || row.status === APPOINTMENT_STATUS.CHECKEDIN || row.status === APPOINTMENT_STATUS.COMPLETED) && isApptCompleted) ? (
-            <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
-          ) : (row.status === APPOINTMENT_STATUS.SCHEDULED) ? (
-            <Chip label={locales[language].SCHEDULED} sx={ClientStyles().nonMemberChip}></Chip>
-          ) : (
-          <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
-          )}
+          {renderAppointmentStatus(row.status, language, isApptCompleted)}
         </TableCell>
       </TableRow>
     </React.Fragment>
@@ -94,7 +79,9 @@ Row.propTypes = {
 export default function AppointmentHistoryTable(props) {
   const { cell, appointmentHistoryData } = props;
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
-
+  const filteredData = appointmentHistoryData?.length
+    ? appointmentHistoryData.filter((event) => event.cancelledReason !== "Rescheduled")
+    : [];
   return (
     <Box>
       <TableContainer>
@@ -103,7 +90,7 @@ export default function AppointmentHistoryTable(props) {
             <TableRow>
               {cell.map((cellName) => {
                 return (
-                  <TableCell align="left" sx={ServiceStyles().tableHead}>
+                  <TableCell key={cellName} align="left" sx={ServiceStyles().tableHead}>
                     {cellName}
                   </TableCell>
                 );
@@ -111,8 +98,8 @@ export default function AppointmentHistoryTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {appointmentHistoryData?.length
-              ? appointmentHistoryData.map((row, index) => row.cancelledReason !== "Rescheduled" && <Row key={index} row={row} locations={locations} />)
+            {filteredData?.length
+              ? filteredData.map((row) => <Row key={row.eventInstanceId} row={row} locations={locations} />)
               : ""}
           </TableBody>
         </Table>

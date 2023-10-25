@@ -84,7 +84,7 @@ const ClientDetails = ({ detailsData }) => {
         <Grid item lg={2} md={2}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].LAST_PRACTITIONER} </Typography>
           <CustomTooltip title={detailsData?.lastPractitioner}>
-            <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.lastPractitioner}</Typography>
+            <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.lastPractitioner || ""}</Typography>
           </CustomTooltip>
         </Grid>
         <Grid item lg={4} md={4}>

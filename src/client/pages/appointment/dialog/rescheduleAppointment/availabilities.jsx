@@ -4,18 +4,25 @@ import { sortTimeSlots } from "@utils/breakTimingsIntoSlots";
 import { getUniqueObjects, getName, renderSlot } from "@utils/appointment";
 import AppointmentStyles from "../../AppointmentStyleConstants";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
-import { APPOINTMENT_CONSTANSTS } from "@config/app-config";
-import { isEmpty } from "lodash";
+import { APPOINTMENT_CONSTANSTS, DATE_CONFIG } from "@config/app-config";
+import { isEmpty, first as _first } from "lodash";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import RescheduleStyles from "./RescheduleStyles";
-import { isTimeGreaterThanOrEqual } from "@utils/breakTimingsIntoSlots";
+import moment from "moment";
 
-function Availabilities({ availabilities, appointmentDate, appointmentSlot, setSelectedTimeSlot, selectedTimeSlot }) {
+function Availabilities({
+  availabilities,
+  appointmentDate,
+  appointmentSlot,
+  setSelectedTimeSlot,
+  selectedTimeSlot,
+  serviceDetails
+}) {
   const [uniqueTimeSlots, setUniqueTimeSlots] = useState(null);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const scheduledSlot = _first(serviceDetails?.practitioner?.timeSlots);
   const isSlotSelected = (slot) => {
     return selectedTimeSlot?.startTime === slot.startTime && selectedTimeSlot?.endTime === slot.endTime;
   };
@@ -36,12 +43,20 @@ function Availabilities({ availabilities, appointmentDate, appointmentSlot, setS
       if (element?.values?.length) {
         element.values.forEach((availabilityData) => {
           sortTimeSlots(availabilityData.timeSlots).forEach((eachSlot) => {
-            element.newSlotsList.push({
-              ...eachSlot,
-              serviceId: availabilities.serviceId,
-              employeeName: getName(availabilityData),
-              employeeId: availabilityData.employeeId
-            });
+            const scheduledStartTime = `${moment(appointmentDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)} ${
+              eachSlot.startTime
+            }:00.0`;
+            const scheduledEndTime = `${moment(appointmentDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)} ${
+              eachSlot.endTime
+            }:00.0`;
+            if (scheduledSlot.start !== scheduledStartTime && scheduledSlot.end !== scheduledEndTime) {
+              element.newSlotsList.push({
+                ...eachSlot,
+                serviceId: availabilities.serviceId,
+                employeeName: getName(availabilityData),
+                employeeId: availabilityData.employeeId
+              });
+            }
           });
         });
       }
@@ -50,7 +65,7 @@ function Availabilities({ availabilities, appointmentDate, appointmentSlot, setS
       setUniqueTimeSlots({
         selectedIdTimeSlots: _.groupBy(
           allSelectedSlots.length > 1
-            ? sortTimeSlots(getUniqueObjects(allSelectedSlots, ["startTime", "endTime"]))
+            ? sortTimeSlots(getUniqueObjects(allSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA))
             : allSelectedSlots,
           APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         )
@@ -58,7 +73,7 @@ function Availabilities({ availabilities, appointmentDate, appointmentSlot, setS
     } else {
       setUniqueTimeSlots(null);
     }
-  }, [availabilities]);
+  }, [availabilities, appointmentDate, scheduledSlot]);
 
   const isTimeSlotIncluded = (slotSelected, timeSlots) => {
     const selectedIdTimeSlots = timeSlots.selectedIdTimeSlots;

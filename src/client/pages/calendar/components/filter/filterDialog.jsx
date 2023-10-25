@@ -16,7 +16,8 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty, first as _first } from "lodash";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import SuspenseLoader from "@components/loaders/SuspenseLoader";
-
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
 const FilterDialogTabs = ({
   open,
   onClose,
@@ -27,7 +28,11 @@ const FilterDialogTabs = ({
   filters,
   fetchEventsList,
   setFilters,
-  defaultDate
+  defaultDate,
+  setSelectedFilter,
+  selectedFilter,
+  serviceSelection,
+  setServiceSelection
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -53,11 +58,9 @@ const FilterDialogTabs = ({
   // service
   const [serviceGroups, setServiceGroups] = useState([]);
   const [selectedGroupId, setSelectedGroupId] = useState();
-  const [serviceSelection, setServiceSelection] = useState([]);
-  const [selectedServices, setSelectedServices] = useState([]); // selected serviceid
+  const [selectedServices, setSelectedServices] = useState(filters?.service); // selected serviceid
 
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
-
   // default tab value
   const [value, setValue] = useState(1);
 
@@ -112,11 +115,20 @@ const FilterDialogTabs = ({
 
   useEffect(() => {
     const ids = [];
+    const filterServices = [];
     if (serviceSelection) {
       serviceSelection.forEach((item) => {
-        ids.push(item.id);
+        const isAvailable = ids?.some((i) => {
+          if (ids.includes(item.id)) return i;
+        });
+        if (!isAvailable) {
+          ids.push(item.id);
+          filterServices.push(item.displayName);
+        }
       });
     }
+    selectedFilter.service = filterServices;
+    setSelectedFilter(selectedFilter);
     setSelectedServices(ids);
   }, [serviceSelection]);
 
@@ -134,6 +146,13 @@ const FilterDialogTabs = ({
     setOpenFilter(false);
     setFilters({});
     fetchEventsList(date);
+    setSelectedFilter({
+      cust: null,
+      date: dayjs(filters.date),
+      service: [],
+      genders: [],
+      practitioner: []
+    });
   };
 
   const reqBody = {
@@ -233,20 +252,136 @@ const FilterDialogTabs = ({
 
                 <Tab
                   disableRipple
-                  label={locales[language].SEARCH_CUSTOMERS}
+                  label={
+                    <>
+                      <Typography
+                        sx={{
+                          color: "#1A1A1A",
+                          fontSize: "14px",
+                          fontWeight: "600",
+                          textTransform: "capitalize"
+                        }}
+                      >
+                        {locales[language].SEARCH_CUSTOMERS}
+                      </Typography>
+                      <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                        {selectedFilter?.cust}
+                      </Typography>
+                    </>
+                  }
                   {...a11yProps(1)}
                   sx={FilterStyles().tabsTitle}
                 />
 
-                <Tab disableRipple label={locales[language].DATE} {...a11yProps(2)} sx={FilterStyles().tabsTitle} />
-
-                <Tab disableRipple label={locales[language].SERVICE} {...a11yProps(3)} sx={FilterStyles().tabsTitle} />
-
-                <Tab disableRipple label={locales[language].GENDER} {...a11yProps(4)} sx={FilterStyles().tabsTitle} />
+                <Tab
+                  disableRipple
+                  label={
+                    <>
+                      <Typography
+                        sx={{
+                          color: "#1A1A1A",
+                          fontSize: "14px",
+                          fontWeight: "600",
+                          textTransform: "capitalize"
+                        }}
+                      >
+                        {locales[language].DATE}
+                      </Typography>
+                      <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                        {selectedFilter?.date && moment(selectedFilter.date.$d).format(DATE_CONFIG.FULL_MONTH_FORMAT)}
+                      </Typography>
+                    </>
+                  }
+                  {...a11yProps(2)}
+                  sx={FilterStyles().tabsTitle}
+                />
 
                 <Tab
                   disableRipple
-                  label={locales[language].PRACTITIONER}
+                  label={
+                    <>
+                      <Typography
+                        sx={{
+                          color: "#1A1A1A",
+                          fontSize: "14px",
+                          fontWeight: "600",
+                          textTransform: "capitalize"
+                        }}
+                      >
+                        {locales[language].SERVICE}
+                      </Typography>
+
+                      {selectedFilter?.service.length > 0 &&
+                        selectedFilter?.service.map((ser, index) => (
+                          <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                            {ser}
+                            {index < selectedFilter?.service.length - 1 ? ", " : ""}
+                          </Typography>
+                        ))}
+                    </>
+                  }
+                  {...a11yProps(3)}
+                  sx={FilterStyles().tabsTitle}
+                />
+
+                <Tab
+                  disableRipple
+                  label={
+                    <>
+                      <Typography
+                        sx={{
+                          color: "#1A1A1A",
+                          fontSize: "14px",
+                          fontWeight: "600",
+                          textTransform: "capitalize"
+                        }}
+                      >
+                        {locales[language].GENDER}
+                      </Typography>
+                      <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                        {genderPref.length > 0 &&
+                          genderPref.map((gender, index) => {
+                            return (
+                              <>
+                                <span>{`${gender}${index < genderPref.length - 1 ? ", " : ""}`}</span>
+                              </>
+                            );
+                          })}
+                      </Typography>
+                    </>
+                  }
+                  {...a11yProps(4)}
+                  sx={FilterStyles().tabsTitle}
+                />
+
+                <Tab
+                  disableRipple
+                  label={
+                    <>
+                      <Typography
+                        sx={{
+                          color: "#1A1A1A",
+                          fontSize: "14px",
+                          fontWeight: "600",
+                          textTransform: "capitalize"
+                        }}
+                      >
+                        {locales[language].PRACTITIONER}
+                      </Typography>
+                      <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                        {selectedFilter?.practitioner.length > 0 &&
+                          selectedFilter?.practitioner.map((item, index) => {
+                            return (
+                              <>
+                                <span>{`${item.name}${
+                                  index < selectedFilter?.practitioner.length - 1 ? ", " : ""
+                                }`}</span>
+                              </>
+                            );
+                          })}
+                      </Typography>
+                    </>
+                  }
                   {...a11yProps(5)}
                   sx={FilterStyles().tabsTitle}
                 />
@@ -261,6 +396,8 @@ const FilterDialogTabs = ({
                   setCustomerId={setCustomerId}
                   selectedCustomer={selectedCustomer}
                   setSelectedCustomer={setSelectedCustomer}
+                  setSelectedFilter={setSelectedFilter}
+                  selectedFilter={selectedFilter}
                 />
                 <Box sx={FilterStyles().applyBtnWrapper}>
                   <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
@@ -269,7 +406,13 @@ const FilterDialogTabs = ({
                 </Box>
               </TabPanel>
               <TabPanel value={value} index={2}>
-                <DateTab datePref={datePref} setDatePref={setDatePref} handleClose={onClose} />
+                <DateTab
+                  datePref={datePref}
+                  setDatePref={setDatePref}
+                  handleClose={onClose}
+                  setSelectedFilter={setSelectedFilter}
+                  selectedFilter={selectedFilter}
+                />
                 <Box sx={FilterStyles().applyBtnWrapper}>
                   <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
                     {locales[language].APPLY}
@@ -287,6 +430,8 @@ const FilterDialogTabs = ({
                   selectedServiceGroupData={selectedServiceGroupData}
                   setSelectedServiceGroupData={setSelectedServiceGroupData}
                   handleServiceGroup={handleServiceGroup}
+                  setSelectedFilter={setSelectedFilter}
+                  selectedFilter={selectedFilter}
                 />
                 <Box sx={FilterStyles().applyBtnWrapper}>
                   <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
@@ -308,6 +453,8 @@ const FilterDialogTabs = ({
                   handleClose={onClose}
                   practitionerId={practitionerId}
                   setPractitionerId={setPractitionerId}
+                  setSelectedFilter={setSelectedFilter}
+                  selectedFilter={selectedFilter}
                 />
                 <Box sx={FilterStyles().applyBtnWrapper}>
                   <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>

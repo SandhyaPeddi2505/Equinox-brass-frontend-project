@@ -218,7 +218,7 @@ function PaymentDetails({
           {clientCardsList?.length
             ? clientCardsList.map((item) => {
                 return (
-                  <Box key={item} sx={AppointmentStyles().paymentCardBox}>
+                  <Box key={item.cardNumber} sx={AppointmentStyles().paymentCardBox}>
                     <CardFile key={item.cardNumber} isEdit={true} card={item} />
                   </Box>
                 );

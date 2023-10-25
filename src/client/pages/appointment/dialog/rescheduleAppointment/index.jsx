@@ -113,6 +113,7 @@ const RescheduleAppointment = ({
       const modifiedString = ANY_PRACTITIONER_IDS.find((e) => Number(e.id) === Number(selectedPractitioner))?.name;
       const apiPayload = {
         eventTypeId: serviceId,
+        eventInstanceId: appointmentDetails?.appointmentId,
         addons: addons?.length ? addons.map((item) => item.id) : [],
         preference:
           (!isAny &&
@@ -163,7 +164,7 @@ const RescheduleAppointment = ({
         applyToSeries: isRecurringReschedule,
         validationOnly: false,
         rescheduledBy: createdBy,
-        appointmentNotes: notes ? encryptData(notes) : "",
+        appointmentNotes: notes ? encryptData(notes) : appointmentDetails?.customer?.appointmentNotes?.notes,
         event: {
           startDate: convertDateToUTC(data.appointmentDate, true),
           startTime: selectedTimeSlot?.startTime,

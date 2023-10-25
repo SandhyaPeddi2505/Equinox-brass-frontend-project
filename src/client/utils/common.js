@@ -1,9 +1,13 @@
+import React from "react";
 import { APPOINTMENTS } from "@config/api-config";
-import { COUNTRY_CODES } from "@config/app-config";
+import { COUNTRY_CODES_FOR_CURRENCY, APPOINTMENT_STATUS } from "@config/app-config";
 import CryptoJS from "crypto-js";
 import { first as _first } from "lodash";
 import axios from "axios";
 import cookies from "browser-cookies";
+import { Chip } from "@mui/material";
+import ClientStyles from "@pages/client/ClientStyleConstants";
+import { locales } from "@translations";
 
 export const decryptBase64ToJSONArray = (base64EncodedString) => {
   // Decode the base64 encoded string.
@@ -28,7 +32,7 @@ export const encryptJSONArrayToBase64 = (jsonArray) => {
 
 export const getCurrencyByCountryCode = (countryCode) => {
   if (countryCode) {
-    const countryCodeMap = COUNTRY_CODES;
+    const countryCodeMap = COUNTRY_CODES_FOR_CURRENCY;
     const inputCountryCode = countryCode?.toUpperCase();
     const code = countryCodeMap[inputCountryCode];
     const currencySymbol = new Intl.NumberFormat("en", { style: "currency", currency: code }).formatToParts(1)[0].value;
@@ -73,7 +77,7 @@ export const decryptData = (data) => {
       return bytes.toString(CryptoJS.enc.Utf8);
     } catch (error) {
       return bytes.toString();
-    } 
+    }
   }
   return "";
 };
@@ -92,4 +96,19 @@ export const setCookie = (key, value, cookieOptions) => {
 
 export const getCookie = (key) => {
   return cookies.get(key);
+};
+export const renderAppointmentStatus = (status, language, isApptCompleted) => {
+  return (
+    <>
+      {" "}
+      {((status === APPOINTMENT_STATUS.SCHEDULED || status === APPOINTMENT_STATUS.CHECKEDIN) && isApptCompleted) ||
+      status === APPOINTMENT_STATUS.COMPLETED ? (
+        <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
+      ) : status === APPOINTMENT_STATUS.SCHEDULED ? (
+        <Chip label={locales[language].SCHEDULED} sx={ClientStyles().nonMemberChip}></Chip>
+      ) : (
+        <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
+      )}
+    </>
+  );
 };

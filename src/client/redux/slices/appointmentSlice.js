@@ -14,7 +14,8 @@ const initialState = {
   recurringCheckState: { state: "", data: false },
   recurringPayloadCheck: { state: "", data: {} },
   multiRecurringPayload: { state: "", data: [] },
-  multiRecurringWithStatusPayload: { state: "", data: [] }
+  multiRecurringWithStatusPayload: { state: "", data: [] },
+  intakeFormData: {}
 };
 
 export const appointmentSlice = createSlice({
@@ -43,7 +44,7 @@ export const appointmentSlice = createSlice({
     resetMultiRecurringPayload: (state) => {
       return {
         ...state,
-        multiRecurringPayload: { state: "", data: [] },
+        multiRecurringPayload: { state: "", data: [] }
       };
     },
     popMultiRecurringPayload: (state, action) => {
@@ -74,9 +75,9 @@ export const appointmentSlice = createSlice({
     resetMultiRecurringstatusPayload: (state) => {
       return {
         ...state,
-        multiRecurringWithStatusPayload: { state: "", data: [] },
+        multiRecurringWithStatusPayload: { state: "", data: [] }
       };
-    },
+    }
   },
   extraReducers: (builder) => {
     builder.addCase(getPractitionersAvailabilities.pending, (state) => {
@@ -203,6 +204,24 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(getIntakeFormStatus.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.intakeFormData = {};
+    });
+    builder.addCase(getIntakeFormStatus.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.intakeFormData = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getIntakeFormStatus.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.intakeFormData = {};
+    });
   }
 });
 
@@ -231,8 +250,8 @@ export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (
     url: APPOINTMENTS.fetchAddonsByServices(),
     method: "POST",
     data: {
-      eventTypeIds : data.serviceIdsList,
-      locationId : data.locationId
+      eventTypeIds: data.serviceIdsList,
+      locationId: data.locationId
     }
   }).then((response) => response);
 });
@@ -252,6 +271,30 @@ export const fetchServicesByLocationIdAndTrainer = createAsyncThunk("fetchAddons
   }).then((response) => response);
 });
 
+export const getIntakeFormStatus = createAsyncThunk("intakeFormStatus", (userId) => {
+  return apiCall({
+    url: APPOINTMENTS.getIntakeFormStatus(userId),
+    method: "GET"
+  }).then((response) => response);
+  // return {
+  //   summaryUrl: null,
+  //   hasGender: false,
+  //   trainerId: "35547E75-143B-48D9-AA67-38C208D03262",
+  //   facilityId: "999",
+  //   appointmentDate: null,
+  //   createdDate: "2023-07-28T11:16:28",
+  //   submittedDate: null,
+  //   modifiedDate: "2023-09-21T09:51:38",
+  //   cancelledDate: null,
+  //   trainerFacilityId: null,
+  //   status: "inprogress",
+  //   source: "Spa",
+  //   isActive: true,
+  //   isSigned: false,
+  //   isPreEquifit: false,
+  //   isSubmitted: false
+  // };
+});
 
 export const {
   setEventRecurringState,

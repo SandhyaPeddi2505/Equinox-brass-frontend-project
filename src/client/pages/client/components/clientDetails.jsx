@@ -24,6 +24,7 @@ import { isEmpty } from "lodash";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
+import IntakeForm from "./intakeForm";
 
 const Client = () => {
   const navigate = useNavigate();
@@ -130,7 +131,7 @@ const Client = () => {
               successData={successData}
             />
           )}
-          <Button onClick={() => navigate(CLIENTPATH)} disableRipple sx={ClientStyles().backButton}>
+          <Button onClick={() => navigate(-1)} disableRipple sx={ClientStyles().backButton}>
             <img src={leftBackArrow} style={{ marginRight: "8px" }} />
             {locales[language].BACK}
           </Button>
@@ -179,7 +180,9 @@ const Client = () => {
                   <TabPanel value="4">
                     <ServicePackage setIsLoading={setIsLoading} />
                   </TabPanel>
-                  <TabPanel value="5">Intake Form</TabPanel>
+                  <TabPanel value="5">
+                    <IntakeForm />
+                  </TabPanel>
                   <TabPanel value="6">{renderNotesAsPermission()}</TabPanel>
                 </TabContext>
               </Box>

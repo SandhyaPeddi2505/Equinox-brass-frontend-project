@@ -154,12 +154,9 @@ function BookingSummaryRightPanel({
                     const selectedItemCount = appointmentsCount > item?.quantity ? item?.quantity : appointmentsCount;
                     const isShowPricing = item?.isPackage ? appointmentsCount > item?.quantity : true;
                     return (
-                      <>
+                      <div key={item.id}>
                         {" "}
-                        <Box
-                          sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
-                          key={item.id}
-                        >
+                        <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
                           <Grid container spacing={1}>
                             <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                               <Typography sx={AppointmentStyles().descriptionTitle}>
@@ -209,7 +206,7 @@ function BookingSummaryRightPanel({
                               return (
                                 <Box
                                   sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
-                                  key={item.id}
+                                  key={eachAddOn.id}
                                 >
                                   <Grid container spacing={1}>
                                     <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
@@ -256,7 +253,7 @@ function BookingSummaryRightPanel({
                               );
                             })
                           : ""}
-                      </>
+                      </div>
                     );
                   }
                 })
@@ -446,7 +443,7 @@ function BookingSummaryRightPanel({
               <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].GRATUITY}</Typography>
               <Box sx={{ display: "flex", gap: "12px" }}>
                 <Typography>
-                  {gratuityAmount && GRATUITY_PERCENTAGES.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
+                  {GRATUITY_PERCENTAGES.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
                     ? `(${gratuityPercent}%)`
                     : ""}{" "}
                   {currencyCode}

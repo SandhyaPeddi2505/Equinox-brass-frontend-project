@@ -37,9 +37,9 @@ export default function Preferences(props) {
 
     const practitioners = clientPref?.preferences.map((item) => {
       return {
-        groupID: item.groupId,
-        practitionerID: item.pracitioner,
-        clientPreferenceId: item.clientPreferenceId
+        groupID: item?.groupId,
+        practitionerID: item?.pracitioner || item?.anyPractioner,
+        clientPreferenceId: item?.clientPreferenceId
       };
     });
 
