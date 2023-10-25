@@ -265,7 +265,8 @@ module.exports = {
     ADMIN:"ADMIN"
   },
   AllLocations:{
-    ALLLOCATIONS:"All Locations"
+    ALLLOCATIONS:"All Locations",
+    ALLLOCATION_ID: -99
   },
   Permission: {
     ViewSOAPnotes: "ViewSOAPNotes",

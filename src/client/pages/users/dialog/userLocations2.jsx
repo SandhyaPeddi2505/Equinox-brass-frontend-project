@@ -34,7 +34,7 @@ import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { successMessage, constants, RoleDetails } from "@config/app-config";
+import { successMessage, constants, RoleDetails, AllLocations } from "@config/app-config";
 import { triggerLogout, getCachedUser } from "@config/msal-auth";
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 
@@ -135,7 +135,7 @@ const userLocations2 = (props) => {
       const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
       return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
     });
-    if(newlySelctedLocation?.id===-99){
+    if(newlySelctedLocation?.id===AllLocations.ALLLOCATION_ID){
       setAllRoles(filteredManagerAdminData);
     }else{
       setAllRoles(allExistingRolls);
@@ -146,14 +146,14 @@ const userLocations2 = (props) => {
       .unwrap()
       .then((resp) => {
         const filteredLocationListData = resp?.data?.filter(location => {
-          return !assignedLoc.some(allocated => allocated.id === location.id);
+          return !assignedLoc.some(allocated => allocated?.id === location?.id);
         });
         const locationsArray = [];
         if (resp && resp?.data?.length > 0) {
           filteredLocationListData?.map((loc) => {
             const location = {};
-            location.id = loc.id;
-            location.name = loc.name;
+            location.id = loc?.id;
+            location.name = loc?.name;
             location.address = `${loc.addressLine1}${loc.addressLine2 ? `, ${loc.addressLine2}` : ""}`;
             location.isDefault = loc.isDefault;
             locationsArray.push(location);
@@ -161,8 +161,8 @@ const userLocations2 = (props) => {
         }
        
         locationsArray.unshift({
-          id: newLocation.id,
-          name: newLocation.label,
+          id: newLocation?.id,
+          name: newLocation?.label,
           address: 'All Locations', 
           isDefault: false 
         });
@@ -195,7 +195,7 @@ const userLocations2 = (props) => {
       const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
       return upperCaseValue === "SPAMANAGER" || upperCaseValue === "ADMIN";
     });
-    if(currentLocation?.id===-99){
+    if(currentLocation?.id===AllLocations.ALLLOCATION_ID){
       setAllRoles(filteredManagerAdminData);
     }else{
       setAllRoles(allExistingRolls);
@@ -299,10 +299,7 @@ const userLocations2 = (props) => {
         filteredList.push(loc);
       }
     });
-    // filteredList.unshift({
-    //   label: newLocation.label,
-    //   id: newLocation.id
-    // });
+
     setLocation(filteredList);
   };
   const navigations = useSelector((state) => state.navigationMenus);
@@ -331,7 +328,7 @@ const userLocations2 = (props) => {
     currentLoc.roles = selectedRoles;
     setCurrentLocation(currentLoc);
     filterLocations();
-    const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === payload.id);
+    const isAssignedLoc = assignedLoc.find((assLoc) => assLoc?.id === payload?.id);
 
     const allLocations = assignedLoc;
     if (isAssignedLoc) {
