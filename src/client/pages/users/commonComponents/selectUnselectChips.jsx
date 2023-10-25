@@ -1,6 +1,6 @@
 import { Box, Chip, Fade, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
-
+import { RoleDetails } from "@config/app-config";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CommonStyleConstants from "./CommonStyleConstants";
 import RemoveCircleIcon from "@mui/icons-material/RemoveCircle";
@@ -32,7 +32,7 @@ const SelectUnselectText = ({
     if(currentLocation?.id===-99){
       const filteredManagerAdminData = selectData?.filter(item => {
         const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
-        return upperCaseValue === "SPAMANAGER" || upperCaseValue === "ADMIN";
+        return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
       });
       setChips(filteredManagerAdminData);
      }else{

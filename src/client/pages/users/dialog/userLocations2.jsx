@@ -34,7 +34,7 @@ import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { successMessage, constants } from "@config/app-config";
+import { successMessage, constants, RoleDetails } from "@config/app-config";
 import { triggerLogout, getCachedUser } from "@config/msal-auth";
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 
@@ -133,7 +133,7 @@ const userLocations2 = (props) => {
   useEffect(() => {
     const filteredManagerAdminData = allRoles?.filter(item => {
       const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
-      return upperCaseValue === "SPAMANAGER" || upperCaseValue === "ADMIN";
+      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
     });
     if(newlySelctedLocation?.id===-99){
       setAllRoles(filteredManagerAdminData);
