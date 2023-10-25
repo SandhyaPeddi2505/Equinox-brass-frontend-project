@@ -66,7 +66,7 @@ export function getUniqueSlotsWithOutOverlapping(timeSlots, selectedSlots, emplo
           const existingStartTimeObj = new Date(`${TIMESLOT_DATE} ${existingStartTime}`);
           const existingEndTimeObj = new Date(`${TIMESLOT_DATE} ${existingEndTime}`);
           return (
-            employeeId === existingSlot.employeeId &&
+            employeeId === existingSlot?.employeeId &&
             checkOverlap(slotStartTime, slotEndTime, existingStartTimeObj, existingEndTimeObj)
           );
         });
