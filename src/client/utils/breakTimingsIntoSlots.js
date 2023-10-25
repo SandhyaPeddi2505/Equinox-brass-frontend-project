@@ -47,8 +47,8 @@ export function getUniqueSlotsWithOutOverlapping(timeSlots, selectedSlots, emplo
       const givenTimeSlots = selectedSlots?.length
         ? selectedSlots.map((item) => {
             return {
-              employeeId: item.employeeId,
-              timeSlot: `${renderSlot(item.timeData.start)} - ${renderSlot(item.timeData.end)}`
+              employeeId: item?.employeeId,
+              timeSlot: `${renderSlot(item?.timeData?.start)} - ${renderSlot(item?.timeData?.end)}`
             };
           })
         : [];
