@@ -418,14 +418,12 @@ const Notes = (props) => {
     setAddNewClientClick(false);
   };
   const handleSelectedType = (data) => {
-    console.log(data.id, "type");
     setAddNewClientClick(true);
     setSelectedType(data.id);
     setNewAnchor(false);
   };
   const ChangeSelectedType = (data) => {
     setSelectedType(data.id);
-    console.log(data.id, "type1");
   };
 
   const showHideFilter = (e) => {
@@ -466,10 +464,29 @@ const Notes = (props) => {
     bottomLeft: "",
     bottomBack: ""
   });
-  console.log("anatomicalNote", anatomicalNotes)
   const handleAnatomicalNote = () => {
     setOpenAnatomicalNote(true);
   };
+  const onClose = () => {
+    setOpenAnatomicalNote(false);
+  };
+  const deleteAnatomicalNotes = () => {
+    setAnatomicalNotes({
+      topRight: "",
+      topFront: "",
+      topLeft: "",
+      topBack: "",
+      bottomRight: "",
+      bottomFront: "",
+      bottomLeft: "",
+      bottomBack: ""
+    });
+  };
+  const isAnatomicalNotEmpty = Object.values(anatomicalNotes)?.some((item) => {
+    console.log(item);
+    return item !== "";
+  });
+  console.log(isAnatomicalNotEmpty, anatomicalNotes, "isAnatomicalNotEmpty");
   return (
     <>
       {showLoader ? (
@@ -517,21 +534,20 @@ const Notes = (props) => {
                 </Menu>
               </>
             )}
-
-            {notesList && (
-              <Button
-                id="add-notes-button"
-                autoFocus
-                aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
-                aria-haspopup="true"
-                aria-expanded={newFilterVisibleState ? "true" : undefined}
-                sx={CommonStyleConstants().saveChangesButton}
-                onClick={(e) => handleDialogOpen(e)}
-                disabled={selectedTypeId === 1 || selectedTypeId === 2}
-              >
-                + {locales[language].ADDNOTES}
-              </Button>
-            )}
+            {/* {notesList && ( */}
+            <Button
+              id="add-notes-button"
+              autoFocus
+              aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
+              aria-haspopup="true"
+              aria-expanded={newFilterVisibleState ? "true" : undefined}
+              sx={CommonStyleConstants().saveChangesButton}
+              onClick={(e) => handleDialogOpen(e)}
+              disabled={selectedTypeId === 1 || selectedTypeId === 2}
+            >
+              + {locales[language].ADDNOTES}
+            </Button>
+            {/* // )} */}
             <Menu
               id="add-notes-menu"
               anchorEl={newAnchor}
@@ -716,10 +732,20 @@ const Notes = (props) => {
                       )}
                     />
                     <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
-                      {selectedTypeId === 1 && (
+                      {selectedTypeId === 1 && !isAnatomicalNotEmpty && (
                         <Button sx={ClientStyles().canceNotesButton} onClick={handleAnatomicalNote}>
                           + Add anatomical notes
                         </Button>
+                      )}
+                      {selectedTypeId === 1 && isAnatomicalNotEmpty && (
+                        <>
+                          <Button sx={ClientStyles().canceNotesButton} onClick={handleAnatomicalNote}>
+                            edit anatomical notes
+                          </Button>
+                          <Button sx={ClientStyles().canceNotesButton} onClick={deleteAnatomicalNotes}>
+                            delete anatomical notes
+                          </Button>
+                        </>
                       )}
                       <Button sx={ClientStyles().canceNotesButton} onClick={() => onAddCancleHandler()}>
                         Cancel
@@ -874,7 +900,13 @@ const Notes = (props) => {
             action={action}
             typeId={typeId}
           />
-          <AnatomicalNote open={openAnatomicalNote} anatomicalNotes={anatomicalNotes} setAnatomicalNotes={setAnatomicalNotes}/>
+          <AnatomicalNote
+            open={openAnatomicalNote}
+            onClose={onClose}
+            anatomicalNotes={anatomicalNotes}
+            setAnatomicalNotes={setAnatomicalNotes}
+            deleteAnatomicalNotes={deleteAnatomicalNotes}
+          />
         </>
       )}
     </>

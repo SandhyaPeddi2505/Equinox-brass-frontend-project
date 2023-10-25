@@ -16,15 +16,34 @@ import {
   Typography,
   TextareaAutosize
 } from "@mui/material";
+import { showSnackBar } from "@redux/slices/global";
+import { useDispatch } from "react-redux";
 
 export default function AddOtherDialog(props) {
+  const dispatch = useDispatch();
   const anatomicalNote = props.anatomicalNotes;
   const onChange = (e) => {
-    console.log(e.target.value, e.target.name);
     anatomicalNote[e.target.name] = e.target.value;
   };
   const saveNotes = () => {
-    props.setAnatomicalNotes(anatomicalNote);
+    const isNotEmpty = Object.values(anatomicalNote)?.some((item) => item !== "");
+    if (isNotEmpty) {
+      props.setAnatomicalNotes(anatomicalNote);
+      props.onClose();
+    } else {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: "Add at least one note to save.",
+          type: "error"
+        })
+      );
+    }
+  };
+
+  const cancelAnatomicalNote = () => {
+    props.deleteAnatomicalNotes();
+    props.onClose();
   };
   return (
     <Dialog fullWidth maxWidth="sm" open={props.open} aria-labelledby="responsive-dialog-title">
@@ -40,7 +59,7 @@ export default function AddOtherDialog(props) {
                   fullWidth
                   name="topRight"
                   minRows={3}
-                  defaultValue={""}
+                  defaultValue={props?.anatomicalNotes?.topRight || ""}
                   onChange={onChange}
                   maxLength={300}
                 />
@@ -48,14 +67,14 @@ export default function AddOtherDialog(props) {
                   fullWidth
                   name="topFront"
                   minRows={3}
-                  defaultValue={""}
+                  defaultValue={props?.anatomicalNotes?.topFront || ""}
                   onChange={onChange}
                   maxLength={300}
                 />
               </Box>
             </DialogContent>
             <DialogActions sx={{ justifyContent: "right" }}>
-              <Button>{"Cancel"}</Button>
+              <Button onClick={cancelAnatomicalNote}>{"Cancel"}</Button>
               <Button onClick={saveNotes}>{"Save"}</Button>
             </DialogActions>
           </Box>
