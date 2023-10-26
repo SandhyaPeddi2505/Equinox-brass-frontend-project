@@ -896,7 +896,7 @@ const Notes = (props) => {
                             handleAnatomicalNote();
                           }}
                         >
-                          View Anatomical Notes
+                          {locales[language].VIEW_ANATOMICAL_NOTE}
                         </Button>
                       )}
                     </Paper>
