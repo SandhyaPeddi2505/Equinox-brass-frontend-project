@@ -563,5 +563,6 @@
   "DELETE_ANATOMICAL_NOTE": "You want to delete the Anatomical note?",
   "ADD_ANATOMICAL_NOTE":"Add Anatomical Note",
   "ADDED_ANATOMICAL_NOTE": "Anatomical Note Added",
-  "ANATOMICAL_NOTES":"Anatomical notes"
+  "ANATOMICAL_NOTES":"Anatomical notes",
+  "SERVICE_PRICE_SYNC_SUCCESS": "Services Price Synced Successfully"
 }
