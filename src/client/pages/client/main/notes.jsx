@@ -889,7 +889,7 @@ const Notes = (props) => {
                       </Box>
 
                       <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
-                      {selectedList.type === 1 && (
+                      {selectedList?.type === 1 && (
                         <Button
                           onClick={() => {
                             setOpenInReadMode(true);
