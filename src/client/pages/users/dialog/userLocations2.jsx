@@ -261,8 +261,8 @@ const userLocations2 = (props) => {
 
   const handleDeleteLocation = (id) => {
     setIsDelete(true);
-    const deletedObjects = assignedLoc.find((obj) => obj.id === id);
-    const defaultLocation = assignedLoc.find((obj) => obj.isDefault === true);
+    const deletedObjects = assignedLoc?.find((obj) => obj?.id === id);
+    const defaultLocation = assignedLoc?.find((obj) => obj?.isDefault === true);
     const deletedItems = [...deletedLoc];
     deletedItems.push(defaultLocation, { ...deletedObjects, isDelete: true });
     const uniqueValues = deletedItems && [...new Set(deletedItems)];
@@ -339,7 +339,7 @@ const userLocations2 = (props) => {
     currentLoc.roles = selectedRoles;
     setCurrentLocation(currentLoc);
     filterLocations();
-    const isAssignedLoc = assignedLoc.find((assLoc) => assLoc?.id === payload?.id);
+    const isAssignedLoc = assignedLoc?.find((assLoc) => assLoc?.id === payload?.id);
     if (isAssignedLoc) {
       isAssignedLoc.isUpdated = true;
     }
@@ -405,7 +405,7 @@ const userLocations2 = (props) => {
     const locationArrayValue = [...deletedLoc, ...assignedLoc]; // deleted location
     const uniqueData = [...new Set(locationArrayValue)];
 
-    uniqueData.map((loc) => {
+    uniqueData?.map((loc) => {
       const userLoc = {};
       userLoc.locationId = loc.id;
       userLoc.isDefault = loc.isDefault;
