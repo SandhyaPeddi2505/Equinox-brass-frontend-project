@@ -103,6 +103,8 @@ const userLocations2 = (props) => {
   const [deleteID, setDeleteID] = useState(false);
   const [showSaveCancel, setShowSaveCancel] = useState(false);
   const [showSave, setShowSave] = useState(false);
+  const [deletedLoc, setDeletedLoc] = useState([]);
+  const [isDelete, setIsDelete] = useState(false);
   const newLocation = {
     label: "AllLocations",
     id: -99
@@ -258,6 +260,14 @@ const userLocations2 = (props) => {
   };
 
   const handleDeleteLocation = (id) => {
+    setIsDelete(true);
+    const deletedObjects = assignedLoc.find((obj) => obj.id === id);
+    const defaultLocation = assignedLoc.find((obj) => obj.isDefault === true);
+    const deletedItems = [...deletedLoc];
+    deletedItems.push(defaultLocation, { ...deletedObjects, isDelete: true });
+    const uniqueValues = deletedItems && [...new Set(deletedItems)];
+    setDeletedLoc(uniqueValues);
+
     const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === id);
     if (isAssignedLoc) {
       const index = assignedLoc.indexOf(isAssignedLoc);
@@ -321,6 +331,7 @@ const userLocations2 = (props) => {
     payload.address = newlySelctedLocation?.address || currentLocation?.address;
     payload.name = newlySelctedLocation?.name || currentLocation?.name;
     payload.isDefault = newlySelctedLocation?.isDefault || false;
+    payload.isUpdated = true;
     if (currentLocation && !newlySelctedLocation) {
       payload.isDefault = currentLocation?.isDefault;
     }
@@ -329,7 +340,9 @@ const userLocations2 = (props) => {
     setCurrentLocation(currentLoc);
     filterLocations();
     const isAssignedLoc = assignedLoc.find((assLoc) => assLoc?.id === payload?.id);
-
+    if (isAssignedLoc) {
+      isAssignedLoc.isUpdated = true;
+    }
     const allLocations = assignedLoc;
     if (isAssignedLoc) {
       const index = assignedLoc.indexOf(isAssignedLoc);
@@ -361,6 +374,20 @@ const userLocations2 = (props) => {
         );
       });
   };
+
+  function processData(data) {
+    let temp = [];
+    data?.forEach((x) => {
+      if (x.isDelete) {
+        temp.push(x);
+        temp.push(data.find((item) => item.isDefault));
+      }
+      if (x.isUpdated) {
+        temp.push(x);
+      }
+    });
+    return temp;
+  }
   const saveUser = () => {
     const { userData, getUsersList, userVals } = props;
     const userRolesLocations = [];
@@ -374,11 +401,17 @@ const userLocations2 = (props) => {
       setIsLoading(false);
       return;
     }
-    assignedLoc.map((loc) => {
+
+    const locationArrayValue = [...deletedLoc, ...assignedLoc]; // deleted location
+    const uniqueData = [...new Set(locationArrayValue)];
+
+    uniqueData.map((loc) => {
       const userLoc = {};
       userLoc.locationId = loc.id;
       userLoc.isDefault = loc.isDefault;
       userLoc.address = loc.address;
+      userLoc.isDelete = loc?.isDelete || false;
+      userLoc.isUpdated = loc?.isUpdated || false;
       userLoc.locationName = loc.name;
       const userRoles = [];
       loc?.roles?.map((ro) => {
@@ -406,15 +439,15 @@ const userLocations2 = (props) => {
         applicationId: 1,
         email: props?.email ? props?.email : userData?.email || "",
         phoneNumber: props?.phoneNo ? props?.phoneNo : userData?.mobileNo,
-        userLocationRoles: userRolesLocations,
+        userLocationRoles: userRolesLocations?.length ? processData(userRolesLocations) : [],
         accessLocked: props?.activeSwitch || false
       },
       asyncRequest: true
     };
 
     let count = 0;
-    payload.user.userLocationRoles.map((obj) => {
-      if (obj.roles.length === 0) {
+    payload?.user?.userLocationRoles?.map((obj) => {
+      if (obj?.roles?.length === 0) {
         count = count + 1;
       }
     });
