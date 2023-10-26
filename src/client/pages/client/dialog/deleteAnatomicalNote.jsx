@@ -14,6 +14,7 @@ import {
   FormLabel,
   FormControlLabel
 } from "@mui/material";
+
 import React from "react";
 
 import ClientStyles from "../ClientStyleConstants";
@@ -24,6 +25,7 @@ import { Controller, useForm } from "react-hook-form";
 import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import moment from "moment";
+import CalendarStyles from "@pages/calendar/calendarStyleConstants";
 
 const DeleteNote = ({ open, selectedList, closeDeleteDialog, onYesClick }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -31,25 +33,25 @@ const DeleteNote = ({ open, selectedList, closeDeleteDialog, onYesClick }) => {
   const handleDelete = (data) => {};
   return (
     <>
-      <Dialog open={open} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
-            <img src={exclaimationIcon} height="70" style={{ marginTop: "20px" }} />
-            <Typography variant="h6" sx={ClientStyles().areYouSureText}>
-              {locales[language].ARE_YOU_SURE}
-            </Typography>
-            <Typography variant="h6" sx={ClientStyles().deleteAreYouSureMesg}>
-              {locales[language].DELETE_ANATOMICAL_NOTE}
-            </Typography>
-
-            <Button onClick={closeDeleteDialog} sx={ClientStyles().deleteOkayNo}>
-              {locales[language].NO}
-            </Button>
-            <Button autoFocus onClick={onYesClick} sx={ClientStyles().DeleteDialogYesClickBtn}>
-              {locales[language].YES}
-            </Button>
-          </DialogContentText>
-        </DialogContent>
+      <Dialog open={open} id="alert-dialog-description" sx={CalendarStyles().warningConfirmContainer}>
+        <Box sx={CalendarStyles().textAlignEnd}>
+          <Close onClick={closeDeleteDialog} sx={CalendarStyles().closeIcon} />
+        </Box>
+        <Box component="div" sx={CalendarStyles().confirmDialog}>
+          <img src={exclaimationIcon} />
+          <Box component="div" sx={CalendarStyles().warningTitle}>
+            {locales[language].ARE_YOU_SURE}
+          </Box>
+          <Typography sx={ClientStyles().deleteAnatomicalNote}>{locales[language].DELETE_ANATOMICAL_NOTE}</Typography>
+        </Box>
+        <Box sx={{ textAlign: "center", marginTop: "32px" }}>
+          <Button onClick={closeDeleteDialog} sx={CalendarStyles().noButton}>
+            {locales[language].NO}
+          </Button>
+          <Button onClick={onYesClick} sx={CalendarStyles().yesButton}>
+            {locales[language].YES}
+          </Button>
+        </Box>
       </Dialog>
     </>
   );

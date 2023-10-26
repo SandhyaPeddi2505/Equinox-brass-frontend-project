@@ -802,9 +802,34 @@ const ClientStyles = () => {
   const anatomicalGridBox = { display: "flex", flexDirection: "column", gap: "24px" };
   const anatomicalTextAreaWidth = { width: "79%" };
   const anatomicalImages = { height: "350px", marginRight: "60px" };
+  const deleteAnatomicalNote = {
+    color: (theme) => theme.palette.header.groupText,
+    textAlign: "center",
+    fontSize: "14px",
+    fontWeight: "600"
+  };
+  const anatomicalNotesButton = {
+    fontSize: "14px",
+    fontWeight: "500",
+    color: "#8C71DF",
+    paddingTop: "4px",
+    fontFamily: "Poppins"
+  };
+  const anatomicalHeader = {
+    color: (theme) => theme.palette.header.groupText,
+    fontSize: "19px",
+    fontWeight: "600",
+    lineHeight: "36px",
+    paddingTop: "24px",
+    paddingBottom: "1px"
+  };
+
   return {
     clientPaper,
     listItemParentBox,
+    anatomicalNotesButton,
+    anatomicalHeader,
+    deleteAnatomicalNote,
     anatomicalGridBox,
     listHeaderTypograph,
     deleteNoteSuccessDialog,

@@ -61,7 +61,7 @@ export default function AddOtherDialog(props) {
   const closeAddSuccessDialog = () => {
     setOpen(false);
   };
-  const action=props?.isAnatomicalNotEmpty ? locales[language].UPDATED : locales[language].ADDED
+  const action = props?.isAnatomicalNotEmpty ? locales[language].UPDATED : locales[language].ADDED;
   return (
     <>
       <Dialog fullWidth maxWidth="lg" open={props.open} aria-labelledby="responsive-dialog-title">
@@ -72,7 +72,10 @@ export default function AddOtherDialog(props) {
                 <Divider sx={{ ml: 2, mr: 2, mb: 1 }}></Divider>
               </Box>
               <DialogContent>
-                <Grid container spacing={2}>
+                <Grid container spacing={2} sx={{ paddingLeft: "47px" }}>
+                  <Grid item lg={12} sx={ClientStyles().anatomicalHeader}>
+                    {locales[language].ANATOMICAL_NOTES}
+                  </Grid>
                   <Grid item lg={3}>
                     <Box sx={ClientStyles().anatomicalGridBox}>
                       <TextField
@@ -173,7 +176,7 @@ export default function AddOtherDialog(props) {
                       />
                     </Box>
                   </Grid>
-                  <Grid item lg={12} textAlign={"end"} sx={{ paddingTop: "55px" }}>
+                  <Grid item lg={12} textAlign={"end"} sx={{ paddingTop: "24px !important" }}>
                     <Button onClick={cancelAnatomicalNote} sx={ClientStyles().canceNotesButton}>
                       {locales[language].CANCEL}
                     </Button>
@@ -187,7 +190,7 @@ export default function AddOtherDialog(props) {
           </form>
         </Paper>
       </Dialog>
-      <AddAnatomicalNote open={openAddSuccessDialog} closeAddSuccessDialog={closeAddSuccessDialog} action={action}/>
+      <AddAnatomicalNote open={openAddSuccessDialog} closeAddSuccessDialog={closeAddSuccessDialog} action={action} />
     </>
   );
 }
