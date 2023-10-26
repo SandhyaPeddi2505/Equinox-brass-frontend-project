@@ -86,7 +86,10 @@ export default function AddOtherDialog(props) {
                           inputProps={{ style: { height: "34px" }, maxLength: 250 }}
                         />
                       ) : (
-                        <Typography>{props?.anatomicalNotes?.topRight || "--"}</Typography>
+                        <Box sx={ClientStyles().viewAnatomicalTextBox}>
+                          <Typography sx={ClientStyles().viewAnatomicalLabel}>Top Right:</Typography>
+                          <Typography>{props?.anatomicalNotes?.topRight || "--"}</Typography>
+                        </Box>
                       )}
                       <img src={rightProfile} style={ClientStyles().anatomicalImages} />
                       {!props.openInReadMode ? (
@@ -101,7 +104,10 @@ export default function AddOtherDialog(props) {
                           inputProps={{ style: { height: "34px" }, maxLength: 250 }}
                         />
                       ) : (
-                        <Typography>{props?.anatomicalNotes?.bottomRight || "--"}</Typography>
+                        <Box sx={ClientStyles().viewAnatomicalTextBox}>
+                          <Typography sx={ClientStyles().viewAnatomicalLabel}>Bottom Right:</Typography>
+                          <Typography>{props?.anatomicalNotes?.bottomRight || "--"}</Typography>
+                        </Box>
                       )}
                     </Box>
                   </Grid>
@@ -119,7 +125,10 @@ export default function AddOtherDialog(props) {
                           inputProps={{ style: { height: "34px" }, maxLength: 250 }}
                         />
                       ) : (
-                        <Typography>{props?.anatomicalNotes?.topFront || "--"}</Typography>
+                        <Box sx={ClientStyles().viewAnatomicalTextBox}>
+                          <Typography sx={ClientStyles().viewAnatomicalLabel}>Top Front:</Typography>
+                          <Typography>{props?.anatomicalNotes?.topFront || "--"}</Typography>
+                        </Box>
                       )}
                       <img src={centerProfile} style={ClientStyles().anatomicalImages} />
                       {!props.openInReadMode ? (
@@ -134,7 +143,10 @@ export default function AddOtherDialog(props) {
                           inputProps={{ style: { height: "34px" }, maxLength: 250 }}
                         />
                       ) : (
-                        <Typography>{props?.anatomicalNotes?.bottomFront || "--"}</Typography>
+                        <Box sx={ClientStyles().viewAnatomicalTextBox}>
+                          <Typography sx={ClientStyles().viewAnatomicalLabel}>Bottom Front:</Typography>
+                          <Typography>{props?.anatomicalNotes?.bottomFront || "--"}</Typography>
+                        </Box>
                       )}
                     </Box>
                   </Grid>
@@ -152,7 +164,10 @@ export default function AddOtherDialog(props) {
                           inputProps={{ style: { height: "34px" }, maxLength: 250 }}
                         />
                       ) : (
-                        <Typography>{props?.anatomicalNotes?.topLeft || "--"}</Typography>
+                        <Box sx={ClientStyles().viewAnatomicalTextBox}>
+                          <Typography sx={ClientStyles().viewAnatomicalLabel}>Top Left:</Typography>
+                          <Typography>{props?.anatomicalNotes?.topLeft || "--"}</Typography>
+                        </Box>
                       )}
                       <img src={leftProfile} style={ClientStyles().anatomicalImages} />
                       {!props.openInReadMode ? (
@@ -167,7 +182,10 @@ export default function AddOtherDialog(props) {
                           inputProps={{ style: { height: "34px" }, maxLength: 250 }}
                         />
                       ) : (
-                        <Typography>{props?.anatomicalNotes?.bottomLeft || "--"}</Typography>
+                        <Box sx={ClientStyles().viewAnatomicalTextBox}>
+                          <Typography sx={ClientStyles().viewAnatomicalLabel}>Bottom Left:</Typography>
+                          <Typography>{props?.anatomicalNotes?.bottomLeft || "--"}</Typography>
+                        </Box>
                       )}
                     </Box>
                   </Grid>
@@ -185,7 +203,10 @@ export default function AddOtherDialog(props) {
                           inputProps={{ style: { height: "34px" }, maxLength: 250 }}
                         />
                       ) : (
-                        <Typography>{props?.anatomicalNotes?.topBack || "--"}</Typography>
+                        <Box sx={ClientStyles().viewAnatomicalTextBox}>
+                          <Typography sx={ClientStyles().viewAnatomicalLabel}>Top Back:</Typography>
+                          <Typography>{props?.anatomicalNotes?.topBack || "--"}</Typography>
+                        </Box>
                       )}
                       <img src={backProfile} style={ClientStyles().anatomicalImages} />
                       {!props.openInReadMode ? (
@@ -200,7 +221,10 @@ export default function AddOtherDialog(props) {
                           inputProps={{ style: { height: "34px" }, maxLength: 250 }}
                         />
                       ) : (
-                        <Typography>{props?.anatomicalNotes?.bottomBack || "--"}</Typography>
+                        <Box sx={ClientStyles().viewAnatomicalTextBox}>
+                          <Typography sx={ClientStyles().viewAnatomicalLabel}>Bottom Back:</Typography>
+                          <Typography>{props?.anatomicalNotes?.bottomBack || "--"}</Typography>
+                        </Box>
                       )}
                     </Box>
                   </Grid>

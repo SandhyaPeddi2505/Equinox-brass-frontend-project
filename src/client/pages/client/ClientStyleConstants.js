@@ -823,11 +823,14 @@ const ClientStyles = () => {
     paddingTop: "24px",
     paddingBottom: "1px"
   };
-
+  const viewAnatomicalTextBox = { display: "flex", flexDirection: "column", gap: "5px" };
+  const viewAnatomicalLabel = { fontWeight: "600" };
   return {
     clientPaper,
     listItemParentBox,
+    viewAnatomicalLabel,
     anatomicalNotesButton,
+    viewAnatomicalTextBox,
     anatomicalHeader,
     deleteAnatomicalNote,
     anatomicalGridBox,

@@ -890,14 +890,15 @@ const Notes = (props) => {
 
                       <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
                       {selectedList?.type === 1 && (
-                        <Button
+                        <Typography
                           onClick={() => {
                             setOpenInReadMode(true);
                             handleAnatomicalNote();
                           }}
+                          sx={{ ...ClientStyles().anatomicalNotesButton, marginTop: "20px" }}
                         >
                           {locales[language].VIEW_ANATOMICAL_NOTE}
-                        </Button>
+                        </Typography>
                       )}
                     </Paper>
                   ) : (
