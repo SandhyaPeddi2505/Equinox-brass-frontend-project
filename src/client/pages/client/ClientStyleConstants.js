@@ -799,14 +799,18 @@ const ClientStyles = () => {
   const cardTypeImg = { height: "24px", alignSelf: "center" };
 
   const deleteNoteSuccessDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px" } };
-
+  const anatomicalGridBox = { display: "flex", flexDirection: "column", gap: "24px" };
+  const anatomicalTextAreaWidth = { width: "79%" };
+  const anatomicalImages = { height: "350px", marginRight: "60px" };
   return {
     clientPaper,
     listItemParentBox,
-
+    anatomicalGridBox,
     listHeaderTypograph,
     deleteNoteSuccessDialog,
     serviceListHeaderCountBadge,
+    anatomicalTextAreaWidth,
+    anatomicalImages,
 
     serviceList,
     serviceAutoComplete,

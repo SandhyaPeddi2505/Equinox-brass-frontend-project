@@ -50,6 +50,7 @@ const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
 const DeleteNotes = lazy(() => import("../dialog/deleteNote"));
 const AnatomicalNote = lazy(() => import("./anatomicalNote"));
+const DeleteAnatomicalNote = lazy(() => import("../dialog/deleteAnatomicalNote"));
 const Notes = (props) => {
   const {
     control,
@@ -483,9 +484,9 @@ const Notes = (props) => {
     });
   };
   const isAnatomicalNotEmpty = Object.values(anatomicalNotes)?.some((item) => {
-    console.log(item);
     return item !== "";
   });
+  const [openDeleteAnatomicalDialog, setOpen] = useState(false);
   console.log(isAnatomicalNotEmpty, anatomicalNotes, "isAnatomicalNotEmpty");
   return (
     <>
@@ -534,20 +535,20 @@ const Notes = (props) => {
                 </Menu>
               </>
             )}
-            {/* {notesList && ( */}
-            <Button
-              id="add-notes-button"
-              autoFocus
-              aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
-              aria-haspopup="true"
-              aria-expanded={newFilterVisibleState ? "true" : undefined}
-              sx={CommonStyleConstants().saveChangesButton}
-              onClick={(e) => handleDialogOpen(e)}
-              disabled={selectedTypeId === 1 || selectedTypeId === 2}
-            >
-              + {locales[language].ADDNOTES}
-            </Button>
-            {/* // )} */}
+            {notesList && (
+              <Button
+                id="add-notes-button"
+                autoFocus
+                aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
+                aria-haspopup="true"
+                aria-expanded={newFilterVisibleState ? "true" : undefined}
+                sx={CommonStyleConstants().saveChangesButton}
+                onClick={(e) => handleDialogOpen(e)}
+                disabled={selectedTypeId === 1 || selectedTypeId === 2}
+              >
+                + {locales[language].ADDNOTES}
+              </Button>
+            )}
             <Menu
               id="add-notes-menu"
               anchorEl={newAnchor}
@@ -742,7 +743,7 @@ const Notes = (props) => {
                           <Button sx={ClientStyles().canceNotesButton} onClick={handleAnatomicalNote}>
                             edit anatomical notes
                           </Button>
-                          <Button sx={ClientStyles().canceNotesButton} onClick={deleteAnatomicalNotes}>
+                          <Button sx={ClientStyles().canceNotesButton} onClick={() => setOpen(true)}>
                             delete anatomical notes
                           </Button>
                         </>
@@ -906,6 +907,15 @@ const Notes = (props) => {
             anatomicalNotes={anatomicalNotes}
             setAnatomicalNotes={setAnatomicalNotes}
             deleteAnatomicalNotes={deleteAnatomicalNotes}
+            isAnatomicalNotEmpty={isAnatomicalNotEmpty}
+          />
+          <DeleteAnatomicalNote
+            open={openDeleteAnatomicalDialog}
+            closeDeleteDialog={() => setOpen(false)}
+            onYesClick={() => {
+              deleteAnatomicalNotes();
+              setOpen(false);
+            }}
           />
         </>
       )}

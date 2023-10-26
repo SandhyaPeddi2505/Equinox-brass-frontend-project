@@ -1,4 +1,4 @@
-import React, { lazy } from "react";
+import React, { useState } from "react";
 import {
   Box,
   Button,
@@ -14,12 +14,20 @@ import {
   Paper,
   Select,
   Typography,
-  TextareaAutosize
+  TextareaAutosize,
+  Grid,
+  TextField
 } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
 import { useDispatch } from "react-redux";
-
+import rightProfile from "@assets/images/svg/rightProfile.svg";
+import leftProfile from "@assets/images/svg/leftProfile.svg";
+import centerProfile from "@assets/images/svg/centerProfile.svg";
+import backProfile from "@assets/images/svg/backProfile.svg";
+import ClientStyles from "../ClientStyleConstants";
+import AddAnatomicalNote from "../dialog/anatomicalNoteAddSuccess";
 export default function AddOtherDialog(props) {
+  const [openAddSuccessDialog, setOpen] = useState(false);
   const dispatch = useDispatch();
   const anatomicalNote = props.anatomicalNotes;
   const onChange = (e) => {
@@ -29,6 +37,7 @@ export default function AddOtherDialog(props) {
     const isNotEmpty = Object.values(anatomicalNote)?.some((item) => item !== "");
     if (isNotEmpty) {
       props.setAnatomicalNotes(anatomicalNote);
+      setOpen(true);
       props.onClose();
     } else {
       dispatch(
@@ -45,41 +54,136 @@ export default function AddOtherDialog(props) {
     props.deleteAnatomicalNotes();
     props.onClose();
   };
+  const closeAddSuccessDialog = () => {
+    setOpen(false);
+  };
+  const action=props?.isAnatomicalNotEmpty ? "updated" : "added"
   return (
-    <Dialog fullWidth maxWidth="sm" open={props.open} aria-labelledby="responsive-dialog-title">
-      <Paper variant="outlined">
-        <form>
-          <Box>
-            <Box sx={{ marginLeft: "10px", marginRight: "10px" }}>
-              <Divider sx={{ ml: 2, mr: 2, mb: 1 }}></Divider>
-            </Box>
-            <DialogContent>
-              <Box>
-                <TextareaAutosize
-                  fullWidth
-                  name="topRight"
-                  minRows={3}
-                  defaultValue={props?.anatomicalNotes?.topRight || ""}
-                  onChange={onChange}
-                  maxLength={300}
-                />
-                <TextareaAutosize
-                  fullWidth
-                  name="topFront"
-                  minRows={3}
-                  defaultValue={props?.anatomicalNotes?.topFront || ""}
-                  onChange={onChange}
-                  maxLength={300}
-                />
+    <>
+      <Dialog fullWidth maxWidth="lg" open={props.open} aria-labelledby="responsive-dialog-title">
+        <Paper variant="outlined">
+          <form>
+            <Box sx={{ backgroundColor: "#fff" }}>
+              <Box sx={{ marginLeft: "10px", marginRight: "10px" }}>
+                <Divider sx={{ ml: 2, mr: 2, mb: 1 }}></Divider>
               </Box>
-            </DialogContent>
-            <DialogActions sx={{ justifyContent: "right" }}>
-              <Button onClick={cancelAnatomicalNote}>{"Cancel"}</Button>
-              <Button onClick={saveNotes}>{"Save"}</Button>
-            </DialogActions>
-          </Box>
-        </form>
-      </Paper>
-    </Dialog>
+              <DialogContent>
+                <Grid container spacing={2}>
+                  <Grid item lg={3}>
+                    <Box sx={ClientStyles().anatomicalGridBox}>
+                      <TextField
+                        id="outlined-basic"
+                        label="Top Right"
+                        name="topRight"
+                        variant="outlined"
+                        onChange={onChange}
+                        defaultValue={props?.anatomicalNotes?.topRight || ""}
+                        sx={ClientStyles().anatomicalTextAreaWidth}
+                        inputProps={{ style: { height: "34px" }, maxLength: 250 }}
+                      />
+                      <img src={rightProfile} style={ClientStyles().anatomicalImages} />
+                      <TextField
+                        id="outlined-basic"
+                        label="Bottom Right"
+                        name="bottomRight"
+                        variant="outlined"
+                        onChange={onChange}
+                        defaultValue={props?.anatomicalNotes?.bottomRight || ""}
+                        sx={ClientStyles().anatomicalTextAreaWidth}
+                        inputProps={{ style: { height: "34px" }, maxLength: 250 }}
+                      />
+                    </Box>
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Box sx={ClientStyles().anatomicalGridBox}>
+                      <TextField
+                        id="outlined-basic"
+                        label="Top Front"
+                        name="topFront"
+                        variant="outlined"
+                        onChange={onChange}
+                        defaultValue={props?.anatomicalNotes?.topFront || ""}
+                        sx={ClientStyles().anatomicalTextAreaWidth}
+                        inputProps={{ style: { height: "34px" }, maxLength: 250 }}
+                      />
+                      <img src={centerProfile} style={ClientStyles().anatomicalImages} />
+                      <TextField
+                        id="outlined-basic"
+                        label="Bottom Front"
+                        name="bottomFront"
+                        variant="outlined"
+                        onChange={onChange}
+                        defaultValue={props?.anatomicalNotes?.bottomFront || ""}
+                        sx={ClientStyles().anatomicalTextAreaWidth}
+                        inputProps={{ style: { height: "34px" }, maxLength: 250 }}
+                      />
+                    </Box>
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Box sx={ClientStyles().anatomicalGridBox}>
+                      <TextField
+                        id="outlined-basic"
+                        label="Top Left"
+                        name="topLeft"
+                        variant="outlined"
+                        onChange={onChange}
+                        defaultValue={props?.anatomicalNotes?.topLeft || ""}
+                        sx={ClientStyles().anatomicalTextAreaWidth}
+                        inputProps={{ style: { height: "34px" }, maxLength: 250 }}
+                      />
+                      <img src={leftProfile} style={ClientStyles().anatomicalImages} />
+                      <TextField
+                        id="outlined-basic"
+                        label="Bottom Left"
+                        name="bottomLeft"
+                        variant="outlined"
+                        onChange={onChange}
+                        defaultValue={props?.anatomicalNotes?.bottomLeft || ""}
+                        sx={ClientStyles().anatomicalTextAreaWidth}
+                        inputProps={{ style: { height: "34px" }, maxLength: 250 }}
+                      />
+                    </Box>
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Box sx={ClientStyles().anatomicalGridBox}>
+                      <TextField
+                        id="outlined-basic"
+                        label="Top Back"
+                        name="topBack"
+                        variant="outlined"
+                        onChange={onChange}
+                        defaultValue={props?.anatomicalNotes?.topBack || ""}
+                        sx={ClientStyles().anatomicalTextAreaWidth}
+                        inputProps={{ style: { height: "34px" }, maxLength: 250 }}
+                      />
+                      <img src={backProfile} style={ClientStyles().anatomicalImages} />
+                      <TextField
+                        id="outlined-basic"
+                        label="Bottom Back"
+                        name="bottomBack"
+                        variant="outlined"
+                        onChange={onChange}
+                        defaultValue={props?.anatomicalNotes?.bottomBack || ""}
+                        sx={ClientStyles().anatomicalTextAreaWidth}
+                        inputProps={{ style: { height: "34px" }, maxLength: 250 }}
+                      />
+                    </Box>
+                  </Grid>
+                  <Grid item lg={12} textAlign={"end"} sx={{ paddingTop: "55px" }}>
+                    <Button onClick={cancelAnatomicalNote} sx={ClientStyles().canceNotesButton}>
+                      {"Cancel"}
+                    </Button>
+                    <Button onClick={saveNotes} sx={ClientStyles().addNotesButton}>
+                      {props?.isAnatomicalNotEmpty ? "update" : "save"}
+                    </Button>
+                  </Grid>
+                </Grid>
+              </DialogContent>
+            </Box>
+          </form>
+        </Paper>
+      </Dialog>
+      <AddAnatomicalNote open={openAddSuccessDialog} closeAddSuccessDialog={closeAddSuccessDialog} action={action}/>
+    </>
   );
 }
