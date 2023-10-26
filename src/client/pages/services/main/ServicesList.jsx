@@ -21,6 +21,7 @@ import { first as _first, uniq as _uniq } from "lodash";
 import refresh from "@assets/images/svg/refresh.svg";
 import { showSnackBar } from "@redux/slices/global";
 import { refreshServiceCategoryById } from "@redux/slices/services.slice";
+import Backdrop from "@components/loader";
 
 function ServicesList({
   servicesListData,
@@ -39,6 +40,7 @@ function ServicesList({
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
   const [searchService, setSearchService] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -47,6 +49,7 @@ function ServicesList({
   }, [servicesListData, selectedGroupId]);
 
   const refreshServices = () => {
+    setIsLoading(true);
     dispatch(refreshServiceCategoryById(selectedGroupId))
       .unwrap()
       .then((resp) => {
@@ -57,6 +60,7 @@ function ServicesList({
             type: "success"
           })
         );
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -66,6 +70,7 @@ function ServicesList({
             type: "error"
           })
         );
+        setIsLoading(false);
       });
   };
 
@@ -152,6 +157,7 @@ function ServicesList({
   };
   return (
     <Box sx={ServiceStyles().parentBoxList}>
+      <Backdrop open={isLoading} />
       <Paper variant="outlined" sx={ServiceStyles().serviceListPaper}>
         <Box>
           <List>
