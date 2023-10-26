@@ -740,10 +740,10 @@ const Notes = (props) => {
                         <>
                           <Typography>{locales[language].ADDED_ANATOMICAL_NOTE}</Typography>
                           <Button sx={ClientStyles().canceNotesButton} onClick={handleAnatomicalNote}>
-                            edit
+                          {locales[language].EDIT}
                           </Button>
                           <Button sx={ClientStyles().canceNotesButton} onClick={() => setOpen(true)}>
-                            delete
+                            {locales[language].DELETE}
                           </Button>
                         </>
                       )}
