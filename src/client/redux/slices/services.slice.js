@@ -64,6 +64,24 @@ export const services = createSlice({
       state.addOnsData.error = "";
       state.addOnsData.data = [];
     });
+    builder.addCase(refreshServiceCategoryById.pending, (state) => {
+      state.addOnsData.loading = true;
+      state.addOnsData.error = "";
+      state.addOnsData.success = "";
+      state.addOnsData.data = [];
+    });
+    builder.addCase(refreshServiceCategoryById.fulfilled, (state, action) => {
+      state.addOnsData.loading = false;
+      state.addOnsData.success = "success";
+      state.addOnsData.data = action.payload;
+      state.addOnsData.error = "";
+    });
+    builder.addCase(refreshServiceCategoryById.rejected, (state, action) => {
+      state.addOnsData.loading = false;
+      state.addOnsData.success = { IsSuccess: true };
+      state.addOnsData.error = "";
+      state.addOnsData.data = [];
+    });
   }
 });
 
@@ -75,6 +93,12 @@ export const getServicesData = createAsyncThunk("getServicesData", (data) => {
 
 export const getServicesDetailsById = createAsyncThunk("getServicesDetailsById", (data) => {
   return apiCall({ url: SERVICEDETAILS.getServiceDetailsById(data), method: "GET", data }).then((response) => {
+    return response;
+  });
+});
+
+export const refreshServiceCategoryById = createAsyncThunk("refreshServiceCategoryById", (data) => {
+  return apiCall({ url: SERVICEDETAILS.refreshServiceCategoryById(data), method: "GET", data }).then((response) => {
     return response;
   });
 });
