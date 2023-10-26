@@ -15,9 +15,12 @@ import CollapsibleListItem from "./collapsibleListItem";
 import { Search } from "@mui/icons-material";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { getAllFathers } from "@utils/appointment";
 import { first as _first, uniq as _uniq } from "lodash";
+import refresh from "@assets/images/svg/refresh.svg";
+import { showSnackBar } from "@redux/slices/global";
+import { refreshServiceCategoryById } from "@redux/slices/services.slice";
 
 function ServicesList({
   servicesListData,
@@ -36,15 +39,39 @@ function ServicesList({
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
   const [searchService, setSearchService] = useState("");
+  const dispatch = useDispatch();
 
   useEffect(() => {
     setSearchService("");
     setServiceAutoCompleteList(servicesListData);
   }, [servicesListData, selectedGroupId]);
 
+  const refreshServices = () => {
+    dispatch(refreshServiceCategoryById(selectedGroupId))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].SERVICE_PRICE_SYNC_SUCCESS,
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
+
   const handleChange = (event) => {
     setSearchService(event?.target?.value);
-    let parentServiceIdsList = [];
+    const parentServiceIdsList = [];
     const filterServices = (data, searchText) => {
       if (searchText === "") {
         return data;
@@ -82,7 +109,7 @@ function ServicesList({
             }
           });
         };
-        let newData = [];
+        const newData = [];
         getParentServices(servicesListData, parentServiceIdsList, newData);
         filteredServices.push(...newData);
       }
@@ -129,7 +156,16 @@ function ServicesList({
         <Box>
           <List>
             <Box sx={ServiceStyles().listHeaderBox}>
-              <Typography sx={ServiceStyles().listHeaderTypograph}>{locales[language].SERVICES}</Typography>
+              <Typography sx={ServiceStyles().listHeaderTypograph}>
+                {locales[language].SERVICES}{" "}
+                <img
+                  src={refresh}
+                  style={{ height: "15px", cursor: "pointer", marginLeft: "5px" }}
+                  alt="Refresh Services Price"
+                  title="Refresh Services Price"
+                  onClick={refreshServices}
+                />
+              </Typography>
               <Typography sx={ServiceStyles().serviceListHeaderCountBadge}>
                 {(serviceAutoCompleteList || servicesListData)?.length || "0"}
               </Typography>
