@@ -535,20 +535,18 @@ const Notes = (props) => {
                 </Menu>
               </>
             )}
-            {notesList && (
-              <Button
-                id="add-notes-button"
-                autoFocus
-                aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
-                aria-haspopup="true"
-                aria-expanded={newFilterVisibleState ? "true" : undefined}
-                sx={CommonStyleConstants().saveChangesButton}
-                onClick={(e) => handleDialogOpen(e)}
-                disabled={selectedTypeId === 1 || selectedTypeId === 2}
-              >
-                + {locales[language].ADDNOTES}
-              </Button>
-            )}
+            <Button
+              id="add-notes-button"
+              autoFocus
+              aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
+              aria-haspopup="true"
+              aria-expanded={newFilterVisibleState ? "true" : undefined}
+              sx={CommonStyleConstants().saveChangesButton}
+              onClick={(e) => handleDialogOpen(e)}
+              disabled={selectedTypeId === 1 || selectedTypeId === 2}
+            >
+              + {locales[language].ADDNOTES}
+            </Button>
             <Menu
               id="add-notes-menu"
               anchorEl={newAnchor}
@@ -742,10 +740,10 @@ const Notes = (props) => {
                         <>
                           <Typography>{locales[language].ADDED_ANATOMICAL_NOTE}</Typography>
                           <Button sx={ClientStyles().canceNotesButton} onClick={handleAnatomicalNote}>
-                            edit 
+                            edit
                           </Button>
                           <Button sx={ClientStyles().canceNotesButton} onClick={() => setOpen(true)}>
-                            delete 
+                            delete
                           </Button>
                         </>
                       )}
