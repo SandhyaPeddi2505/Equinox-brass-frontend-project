@@ -27,6 +27,7 @@ import centerProfile from "@assets/images/svg/centerProfile.svg";
 import backProfile from "@assets/images/svg/backProfile.svg";
 import ClientStyles from "../ClientStyleConstants";
 import AddAnatomicalNote from "../dialog/anatomicalNoteAddSuccess";
+import { locales } from "@translations";
 export default function AddOtherDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
