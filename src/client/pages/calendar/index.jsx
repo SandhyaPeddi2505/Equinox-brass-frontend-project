@@ -839,7 +839,10 @@ const CalenderView = ({
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {filterApplied ? filteredData?.length : pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
+          {filterApplied
+            ? filteredData?.filter((item) => item?.otherAppointmentTypeId === 0)?.length
+            : pactitionerEvents?.filter((item) => item?.otherAppointmentTypeId === 0)?.length}{" "}
+          {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
           <img

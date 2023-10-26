@@ -22,7 +22,7 @@ import ClientStyles from "../ClientStyleConstants";
 import { Tune } from "@mui/icons-material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import moment from "moment";
-import { DATE_CONFIG, TIME_FORMAT, FilterAllTypes, REGEX } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT, FilterAllTypes, REGEX, ACTION_OPTIONS } from "@config/app-config";
 import { locales } from "@translations";
 import {
   fetchSharingOptionsListing,
@@ -49,7 +49,9 @@ import { modifyNotesList } from "@utils/client";
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
 const DeleteNotes = lazy(() => import("../dialog/deleteNote"));
-
+const AnatomicalNote = lazy(() => import("./anatomicalNote"));
+const DeleteAnatomicalNote = lazy(() => import("../dialog/deleteAnatomicalNote"));
+const ActionMenu = lazy(() => import("@components/actionMenu"));
 const Notes = (props) => {
   const {
     control,
@@ -269,6 +271,9 @@ const Notes = (props) => {
         createdOn,
         createdBy
       };
+      if (selectedTypeId === 1) {
+        addNotes.anatomicalNote = anatomicalNotes;
+      }
       setAddNoteObj(addNotes);
       setTypeId(selectedTypeId);
       cleanEditor ? setListenEditor(false) : setListenEditor(true);
@@ -330,6 +335,7 @@ const Notes = (props) => {
     setOptionSharingDialog(false);
   };
   const onAddCancleHandler = () => {
+    setSelectedType(null);
     setAddNoteTitle("");
     setAddDescreption("");
     setAddNewClientClick(false);
@@ -449,6 +455,40 @@ const Notes = (props) => {
       );
     }
   };
+  const [openAnatomicalNote, setOpenAnatomicalNote] = useState(false);
+  const [anatomicalNotes, setAnatomicalNotes] = useState({
+    topRight: "",
+    topFront: "",
+    topLeft: "",
+    topBack: "",
+    bottomRight: "",
+    bottomFront: "",
+    bottomLeft: "",
+    bottomBack: ""
+  });
+  const handleAnatomicalNote = () => {
+    setOpenAnatomicalNote(true);
+  };
+  const onClose = () => {
+    setOpenAnatomicalNote(false);
+  };
+  const deleteAnatomicalNotes = () => {
+    setAnatomicalNotes({
+      topRight: "",
+      topFront: "",
+      topLeft: "",
+      topBack: "",
+      bottomRight: "",
+      bottomFront: "",
+      bottomLeft: "",
+      bottomBack: ""
+    });
+  };
+  const isAnatomicalNotEmpty = Object.values(anatomicalNotes)?.some((item) => {
+    return item !== "";
+  });
+  const [openDeleteAnatomicalDialog, setOpen] = useState(false);
+  const [openAnatomicalDialogInReadMode, setOpenInReadMode] = useState(false);
   return (
     <>
       {showLoader ? (
@@ -496,20 +536,18 @@ const Notes = (props) => {
                 </Menu>
               </>
             )}
-
-            {notesList && (
-              <Button
-                id="add-notes-button"
-                autoFocus
-                aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
-                aria-haspopup="true"
-                aria-expanded={newFilterVisibleState ? "true" : undefined}
-                sx={CommonStyleConstants().saveChangesButton}
-                onClick={(e) => handleDialogOpen(e)}
-              >
-                + {locales[language].ADDNOTES}
-              </Button>
-            )}
+            <Button
+              id="add-notes-button"
+              autoFocus
+              aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
+              aria-haspopup="true"
+              aria-expanded={newFilterVisibleState ? "true" : undefined}
+              sx={CommonStyleConstants().saveChangesButton}
+              onClick={(e) => handleDialogOpen(e)}
+              disabled={selectedTypeId === 1 || selectedTypeId === 2}
+            >
+              + {locales[language].ADDNOTES}
+            </Button>
             <Menu
               id="add-notes-menu"
               anchorEl={newAnchor}
@@ -693,20 +731,46 @@ const Notes = (props) => {
                         </>
                       )}
                     />
-                    <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
-                      <Button sx={ClientStyles().canceNotesButton} onClick={() => onAddCancleHandler()}>
-                        Cancel
-                      </Button>
-                      <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onAddHandler()}>
-                        {loading ? (
-                          <>
-                            {locales[language].SAVE}{" "}
-                            <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
-                          </>
-                        ) : (
-                          locales[language].SAVE
+                    <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "16px" }}>
+                      <Box sx={{ display: "flex", gap: "10px", paddingTop: "5px" }}>
+                        {selectedTypeId === 1 && !isAnatomicalNotEmpty && (
+                          <Typography onClick={handleAnatomicalNote} sx={ClientStyles().anatomicalNotesButton}>
+                            + {locales[language].ADD_ANATOMICAL_NOTE}
+                          </Typography>
                         )}
-                      </Button>
+                        {selectedTypeId === 1 && isAnatomicalNotEmpty && (
+                          <>
+                            <Typography sx={ClientStyles().anatomicalNotesButton}>
+                              {locales[language].ADDED_ANATOMICAL_NOTE}
+                            </Typography>
+                            <ActionMenu
+                              options={[ACTION_OPTIONS.EDIT]}
+                              handleAction={handleAnatomicalNote}
+                              isIconMenu={true}
+                            />
+                            <ActionMenu
+                              options={[ACTION_OPTIONS.DELETE]}
+                              handleAction={() => setOpen(true)}
+                              isIconMenu={true}
+                            />
+                          </>
+                        )}
+                      </Box>
+                      <Box>
+                        <Button sx={ClientStyles().canceNotesButton} onClick={() => onAddCancleHandler()}>
+                          Cancel
+                        </Button>
+                        <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onAddHandler()}>
+                          {loading ? (
+                            <>
+                              {locales[language].SAVE}{" "}
+                              <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                            </>
+                          ) : (
+                            locales[language].SAVE
+                          )}
+                        </Button>
+                      </Box>
                     </Box>
                   </form>
                 </Box>
@@ -825,6 +889,17 @@ const Notes = (props) => {
                       </Box>
 
                       <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
+                      {selectedList?.type === 1 && (
+                        <Typography
+                          onClick={() => {
+                            setOpenInReadMode(true);
+                            handleAnatomicalNote();
+                          }}
+                          sx={{ ...ClientStyles().anatomicalNotesButton, marginTop: "20px" }}
+                        >
+                          {locales[language].VIEW_ANATOMICAL_NOTE}
+                        </Typography>
+                      )}
                     </Paper>
                   ) : (
                     locales[language].NOTE_DATA
@@ -846,6 +921,24 @@ const Notes = (props) => {
             closeDeleteSuccessDialog={closeDeleteSuccessDialog}
             action={action}
             typeId={typeId}
+          />
+          <AnatomicalNote
+            open={openAnatomicalNote}
+            onClose={onClose}
+            anatomicalNotes={openAnatomicalDialogInReadMode ? selectedList?.anatomicalNote : anatomicalNotes}
+            setAnatomicalNotes={setAnatomicalNotes}
+            deleteAnatomicalNotes={deleteAnatomicalNotes}
+            isAnatomicalNotEmpty={isAnatomicalNotEmpty}
+            openInReadMode={openAnatomicalDialogInReadMode}
+            setOpenInReadMode={setOpenInReadMode}
+          />
+          <DeleteAnatomicalNote
+            open={openDeleteAnatomicalDialog}
+            closeDeleteDialog={() => setOpen(false)}
+            onYesClick={() => {
+              deleteAnatomicalNotes();
+              setOpen(false);
+            }}
           />
         </>
       )}
