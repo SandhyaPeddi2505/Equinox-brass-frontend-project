@@ -1073,8 +1073,11 @@ const CalenderView = ({
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {filterApplied && filteredData?.length}
-          {!filterApplied && (!showMyCalendar ? myEvents?.length : onlyMyAppointments.length)}{" "}
+          {filterApplied && filteredData?.filter((item) => item?.otherAppointmentTypeId === 0)?.length}
+          {!filterApplied &&
+            (!showMyCalendar
+              ? myEvents?.filter((item) => item?.otherAppointmentTypeId === 0)?.length
+              : onlyMyAppointments?.filter((item) => item?.otherAppointmentTypeId === 0)?.length)}{" "}
           {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
