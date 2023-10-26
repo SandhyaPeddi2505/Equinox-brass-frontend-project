@@ -19,7 +19,8 @@ import {
   TextField
 } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { errorMessage } from "@config/app-config";
 import rightProfile from "@assets/images/svg/rightProfile.svg";
 import leftProfile from "@assets/images/svg/leftProfile.svg";
 import centerProfile from "@assets/images/svg/centerProfile.svg";
@@ -27,6 +28,8 @@ import backProfile from "@assets/images/svg/backProfile.svg";
 import ClientStyles from "../ClientStyleConstants";
 import AddAnatomicalNote from "../dialog/anatomicalNoteAddSuccess";
 export default function AddOtherDialog(props) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [openAddSuccessDialog, setOpen] = useState(false);
   const dispatch = useDispatch();
   const anatomicalNote = props.anatomicalNotes;
@@ -43,7 +46,7 @@ export default function AddOtherDialog(props) {
       dispatch(
         showSnackBar({
           open: true,
-          message: "Add at least one note to save.",
+          message: errorMessage.anatomicalNotes,
           type: "error"
         })
       );
@@ -57,7 +60,7 @@ export default function AddOtherDialog(props) {
   const closeAddSuccessDialog = () => {
     setOpen(false);
   };
-  const action=props?.isAnatomicalNotEmpty ? "updated" : "added"
+  const action=props?.isAnatomicalNotEmpty ? locales[language].UPDATED : locales[language].ADDED
   return (
     <>
       <Dialog fullWidth maxWidth="lg" open={props.open} aria-labelledby="responsive-dialog-title">
@@ -171,10 +174,10 @@ export default function AddOtherDialog(props) {
                   </Grid>
                   <Grid item lg={12} textAlign={"end"} sx={{ paddingTop: "55px" }}>
                     <Button onClick={cancelAnatomicalNote} sx={ClientStyles().canceNotesButton}>
-                      {"Cancel"}
+                      {locales[language].CANCEL}
                     </Button>
                     <Button onClick={saveNotes} sx={ClientStyles().addNotesButton}>
-                      {props?.isAnatomicalNotEmpty ? "update" : "save"}
+                      {props?.isAnatomicalNotEmpty ? "update" : locales[language].SAVE}
                     </Button>
                   </Grid>
                 </Grid>
