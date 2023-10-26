@@ -735,16 +735,17 @@ const Notes = (props) => {
                     <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
                       {selectedTypeId === 1 && !isAnatomicalNotEmpty && (
                         <Button sx={ClientStyles().canceNotesButton} onClick={handleAnatomicalNote}>
-                          + Add anatomical notes
+                          + {locales[language].ADD_ANATOMICAL_NOTE}
                         </Button>
                       )}
                       {selectedTypeId === 1 && isAnatomicalNotEmpty && (
                         <>
+                          <Typography>{locales[language].ADDED_ANATOMICAL_NOTE}</Typography>
                           <Button sx={ClientStyles().canceNotesButton} onClick={handleAnatomicalNote}>
-                            edit anatomical notes
+                            edit 
                           </Button>
                           <Button sx={ClientStyles().canceNotesButton} onClick={() => setOpen(true)}>
-                            delete anatomical notes
+                            delete 
                           </Button>
                         </>
                       )}

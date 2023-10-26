@@ -39,7 +39,7 @@ const DeleteNote = ({ open, selectedList, closeDeleteDialog, onYesClick }) => {
               {locales[language].ARE_YOU_SURE}
             </Typography>
             <Typography variant="h6" sx={ClientStyles().deleteAreYouSureMesg}>
-              {`You want to delete the Anatomical note`}
+              {locales[language].DELETE_ANATOMICAL_NOTE}
             </Typography>
 
             <Button onClick={closeDeleteDialog} sx={ClientStyles().deleteOkayNo}>
