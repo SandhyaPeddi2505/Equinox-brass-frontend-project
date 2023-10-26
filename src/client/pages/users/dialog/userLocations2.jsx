@@ -34,7 +34,7 @@ import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { successMessage, constants } from "@config/app-config";
+import { successMessage, constants, RoleDetails, AllLocations } from "@config/app-config";
 import { triggerLogout, getCachedUser } from "@config/msal-auth";
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 
@@ -89,10 +89,12 @@ const userLocations2 = (props) => {
     });
     return initialState;
   });
+
   const [locations, setLocation] = useState([]);
   const [isSetupNewLocation, setupNewLocation] = useState(false);
   const [currentLocation, setCurrentLocation] = useState(null);
   const [allRoles, setAllRoles] = useState([]);
+  const [allExistingRolls, setAllExisitingRoles] = useState([]);
   const [formChipsState, setFormChipsState] = useState(false);
   const [newlySelctedLocation, setNewLocation] = useState(null);
   const [selectedRoles, setSelectedRoles] = useState([]);
@@ -101,13 +103,15 @@ const userLocations2 = (props) => {
   const [deleteID, setDeleteID] = useState(false);
   const [showSaveCancel, setShowSaveCancel] = useState(false);
   const [showSave, setShowSave] = useState(false);
-
+  const newLocation = {
+    label: "AllLocations",
+    id: -99
+  };
   useEffect(() => {
     if (props?.userChange) {
       setShowSaveCancel(props?.userChange);
     }
   }, [props.userChange]);
-
   useEffect(() => {
     dispatch(getUserRolesData())
       .unwrap()
@@ -121,25 +125,47 @@ const userLocations2 = (props) => {
             rolesArray.push(role);
           });
         }
+        setAllExisitingRoles(rolesArray)
         setAllRoles(rolesArray);
       });
   }, []);
 
   useEffect(() => {
+    const filteredManagerAdminData = allRoles?.filter(item => {
+      const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
+      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+    });
+    if(newlySelctedLocation?.id===AllLocations.ALLLOCATION_ID){
+      setAllRoles(filteredManagerAdminData);
+    }else{
+      setAllRoles(allExistingRolls);
+    }
+  },[newlySelctedLocation])
+  useEffect(() => {   
     dispatch(locationsList())
       .unwrap()
       .then((resp) => {
+        const filteredLocationListData = resp?.data?.filter(location => {
+          return !assignedLoc.some(allocated => allocated?.id === location?.id);
+        });
         const locationsArray = [];
         if (resp && resp?.data?.length > 0) {
-          resp.data.map((loc) => {
+          filteredLocationListData?.map((loc) => {
             const location = {};
-            location.id = loc.id;
-            location.name = loc.name;
+            location.id = loc?.id;
+            location.name = loc?.name;
             location.address = `${loc.addressLine1}${loc.addressLine2 ? `, ${loc.addressLine2}` : ""}`;
             location.isDefault = loc.isDefault;
             locationsArray.push(location);
           });
         }
+       
+        locationsArray.unshift({
+          id: newLocation?.id,
+          name: newLocation?.label,
+          address: 'All Locations', 
+          isDefault: false 
+        });
         setLocation(locationsArray);
         const modifiedAssignedLoc = [];
         assignedLoc.length > 0 &&
@@ -165,6 +191,15 @@ const userLocations2 = (props) => {
       });
   }, []);
   const selectCurrentLocation = (obj) => {
+    const filteredManagerAdminData = allRoles?.filter(item => {
+      const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
+      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+    });
+    if(currentLocation?.id===AllLocations.ALLLOCATION_ID){
+      setAllRoles(filteredManagerAdminData);
+    }else{
+      setAllRoles(allExistingRolls);
+    }
     const rolesModified = [];
     obj?.roles?.map((r) => {
       const role = { key: r.id || r.key, value: r.name || r.value };
@@ -264,6 +299,7 @@ const userLocations2 = (props) => {
         filteredList.push(loc);
       }
     });
+
     setLocation(filteredList);
   };
   const navigations = useSelector((state) => state.navigationMenus);
@@ -292,7 +328,8 @@ const userLocations2 = (props) => {
     currentLoc.roles = selectedRoles;
     setCurrentLocation(currentLoc);
     filterLocations();
-    const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === payload.id);
+    const isAssignedLoc = assignedLoc.find((assLoc) => assLoc?.id === payload?.id);
+
     const allLocations = assignedLoc;
     if (isAssignedLoc) {
       const index = assignedLoc.indexOf(isAssignedLoc);
@@ -522,8 +559,8 @@ const userLocations2 = (props) => {
     });
     return locs;
   };
+  
   const locationsListData = getLocationsObj();
-
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={3}>
@@ -634,6 +671,7 @@ const userLocations2 = (props) => {
                     assignButtonText={locales[language].ASSIGN_ROLES}
                     showSave={showSave}
                     setShowSave={setShowSave}
+                    currentLocation={currentLocation}
                   />
                 </Box>
               </FormControl>
@@ -710,6 +748,7 @@ const userLocations2 = (props) => {
                       assignButtonText="Assign roles"
                       showSave={showSave}
                       setShowSave={setShowSave}
+                      currentLocation={currentLocation}
                     />
                   </>
                 )}

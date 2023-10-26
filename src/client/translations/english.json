@@ -128,7 +128,7 @@
   "ALL": "All",
   "RATE": "Rate",
   "COMPLIMENTARY": "Complimentary",
-  "APPOINTMENT_CANCELLED":"Appointment Cancelled",
+  "APPOINTMENT_CANCELLED": "Appointment Cancelled",
   "CREATE_SERVICE": "Create Service",
   "ADDON_SERVICES": "Add on services",
   "SERVICE_GROUP": "Service Group",
@@ -340,8 +340,8 @@
   "NO_SHOW": "NO SHOW",
   "CANECLED": "CANCELED",
   "SCHEDULED": "SCHEDULED",
-  "ON":"On",
-  "BY":"By",
+  "ON": "On",
+  "BY": "By",
   "MODIFIED_DATE": "Modified Date",
   "CREATED_DATE": "Created Date",
   "MODIFIED_BY": "modified By",
@@ -559,6 +559,11 @@
   "SELECTED_ADDONS": "add ons are selected from the package",
   "LOADING": "Loading...",
   "PENALTY_CHARGES_APPLIED": "Penalty Charges Applied",
-  "REASON_OF_CANCELATION":"Reason of Cancelation"
-
+  "REASON_OF_CANCELATION": "Reason of Cancelation",
+  "DELETE_ANATOMICAL_NOTE": "You want to delete the Anatomical note?",
+  "ADD_ANATOMICAL_NOTE":"Add Anatomical Note",
+  "ADDED_ANATOMICAL_NOTE": "Anatomical Note Added",
+  "ANATOMICAL_NOTES":"Anatomical notes",
+  "SERVICE_PRICE_SYNC_SUCCESS": "Services Price Synced Successfully",
+  "VIEW_ANATOMICAL_NOTE": "View Anatomical Note"
 }
