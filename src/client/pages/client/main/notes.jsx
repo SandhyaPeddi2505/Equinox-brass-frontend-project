@@ -49,7 +49,7 @@ import { modifyNotesList } from "@utils/client";
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
 const DeleteNotes = lazy(() => import("../dialog/deleteNote"));
-const AnatomicalNote = lazy(() => import("./anatomicalNote"));
+import AnatomicalNote from "./anatomicalNote";
 const DeleteAnatomicalNote = lazy(() => import("../dialog/deleteAnatomicalNote"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
 const Notes = (props) => {
@@ -487,6 +487,11 @@ const Notes = (props) => {
   const isAnatomicalNotEmpty = Object.values(anatomicalNotes)?.some((item) => {
     return item !== "";
   });
+  const isApiAnatomicalNotesEmpty =
+    selectedList.anatomicalNote &&
+    Object.values(selectedList.anatomicalNote)?.some((item) => {
+      return item && item !== "";
+    });
   const [openDeleteAnatomicalDialog, setOpen] = useState(false);
   const [openAnatomicalDialogInReadMode, setOpenInReadMode] = useState(false);
   return (
@@ -889,7 +894,7 @@ const Notes = (props) => {
                       </Box>
 
                       <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
-                      {selectedList?.type === 1 && (
+                      {selectedList?.type === 1 && isApiAnatomicalNotesEmpty && (
                         <Typography
                           onClick={() => {
                             setOpenInReadMode(true);
@@ -922,16 +927,18 @@ const Notes = (props) => {
             action={action}
             typeId={typeId}
           />
-          <AnatomicalNote
-            open={openAnatomicalNote}
-            onClose={onClose}
-            anatomicalNotes={openAnatomicalDialogInReadMode ? selectedList?.anatomicalNote : anatomicalNotes}
-            setAnatomicalNotes={setAnatomicalNotes}
-            deleteAnatomicalNotes={deleteAnatomicalNotes}
-            isAnatomicalNotEmpty={isAnatomicalNotEmpty}
-            openInReadMode={openAnatomicalDialogInReadMode}
-            setOpenInReadMode={setOpenInReadMode}
-          />
+          {openAnatomicalNote && (
+            <AnatomicalNote
+              open={openAnatomicalNote}
+              onClose={onClose}
+              anatomicalNotes={openAnatomicalDialogInReadMode ? selectedList?.anatomicalNote : anatomicalNotes}
+              setAnatomicalNotes={setAnatomicalNotes}
+              deleteAnatomicalNotes={deleteAnatomicalNotes}
+              isAnatomicalNotEmpty={isAnatomicalNotEmpty}
+              openInReadMode={openAnatomicalDialogInReadMode}
+              setOpenInReadMode={setOpenInReadMode}
+            />
+          )}
           <DeleteAnatomicalNote
             open={openDeleteAnatomicalDialog}
             closeDeleteDialog={() => setOpen(false)}
