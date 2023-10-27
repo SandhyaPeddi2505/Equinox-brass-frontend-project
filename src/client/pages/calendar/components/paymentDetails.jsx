@@ -758,11 +758,13 @@ export default function PaymentDetails({
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].CARD_ON_FILE}</Typography>
-              <img
-                src={EditIconBlue}
-                onClick={() => setIsCardOnFileEdit(!isCardOnFileEdit)}
-                style={CalendarStyles().editIcon}
-              />
+              {!isMarkAsPaid && (
+                <img
+                  src={EditIconBlue}
+                  onClick={() => setIsCardOnFileEdit(!isCardOnFileEdit)}
+                  style={CalendarStyles().editIcon}
+                />
+              )}
             </Grid>
             <Grid
               item
