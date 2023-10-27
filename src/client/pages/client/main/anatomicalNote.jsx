@@ -233,7 +233,7 @@ export default function AddOtherDialog(props) {
                       {locales[language].CANCEL}
                     </Button>
                     {!props.openInReadMode && (
-                      <Button onClick={saveNotes} sx={ClientStyles().addNotesButton}>
+                      <Button onClick={() => saveNotes()} sx={ClientStyles().addNotesButton}>
                         {props?.isAnatomicalNotEmpty ? "update" : locales[language].SAVE}
                       </Button>
                     )}
