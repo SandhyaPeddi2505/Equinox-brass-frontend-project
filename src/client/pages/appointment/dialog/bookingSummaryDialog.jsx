@@ -426,7 +426,7 @@ const BookingSummaryDialog = ({
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>
-                  <Notes onChange={(e) => setNotes(e.target.value)} />
+                  <Notes onChange={(e) => setNotes(e.target.value)} notesValue={notes} />
                 </Grid>
               </Grid>
               <Box sx={{ textAlign: "end", marginTop: "12px" }}>
