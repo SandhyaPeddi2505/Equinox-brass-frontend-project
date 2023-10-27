@@ -17,7 +17,8 @@ const SelectUnselectText = ({
   assignButtonText,
   showSave,
   setShowSave,
-  currentLocation
+  currentLocation,
+  selectedLocationId
 }) => {
   const [checked, setChecked] = useState();
   // ALREADY SELECTED CHIPS DATA
@@ -29,7 +30,7 @@ const SelectUnselectText = ({
   useEffect(() => {
     setChips(selectData);
     setChecked(false);
-    if(currentLocation?.id===AllLocations.ALLLOCATION_ID){
+    if((currentLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
       const filteredManagerAdminData = selectData?.filter(item => {
         const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
         return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
@@ -38,7 +39,7 @@ const SelectUnselectText = ({
      }else{
       setChips(selectData);
      }
-  }, [selectData]);
+  }, [selectData, currentLocation?.id, selectedLocationId]);
   
   useEffect(() => {
     setSelChips(_uniqBy(assignedData, "key"));
