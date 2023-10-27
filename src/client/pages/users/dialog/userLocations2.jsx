@@ -383,7 +383,6 @@ const userLocations2 = (props) => {
     data?.forEach((x) => {
       if (x.isDelete) {
         temp.push(x);
-        temp.push(data.find((item) => item.isDefault));
       }
       if (x.isUpdated) {
         temp.push(x);
