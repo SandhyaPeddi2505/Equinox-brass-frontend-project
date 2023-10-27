@@ -642,7 +642,7 @@ export default function PaymentDetails({
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].GRATUITY}</Typography>
               {/* Keeping this commented code which has options for editing the deleting for gratuity */}
               <>
-                {!isMarkAsPaid && subTotal > 0 && (
+                {!isMarkAsPaid && (
                   <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
                 )}
                 {/* {!isMarkAsPaid && subTotal > 0 && (
@@ -657,9 +657,7 @@ export default function PaymentDetails({
                     {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
                       ? (customGratuityType === currencyCode && " ") ||
                         `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-                      : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${
-                          GRATUITY.CUSTOM_PERCENTAGE
-                        })`}{" "}
+                      : `(${gratuity} ${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
                     {currencyCode}
                     {getPriceFormat(gratuityAmount)}
                   </Typography>
