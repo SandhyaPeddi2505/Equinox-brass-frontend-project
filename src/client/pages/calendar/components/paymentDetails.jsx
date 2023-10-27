@@ -511,10 +511,16 @@ export default function PaymentDetails({
                   <span>{appointmentDetails?.appointmentId}</span>
                 </b>
               </Typography>
-              {isPenaltyChecked && (
+              {!appointmentDetails?.cancelledBy ? (
                 <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
                   {locales[language].MARK_AS_PAID}
                 </Button>
+              ) : (
+                isPenaltyChecked && (
+                  <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
+                    {locales[language].MARK_AS_PAID}
+                  </Button>
+                )
               )}
             </Box>
           </>
