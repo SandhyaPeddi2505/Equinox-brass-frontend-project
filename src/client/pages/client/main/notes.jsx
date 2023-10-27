@@ -289,6 +289,7 @@ const Notes = (props) => {
             setAddNewClientClick(false);
             setEditClick(false);
             setSelectedType();
+            deleteAnatomicalNotes();
             dispatch(fetchAllnotes(clientId))
               .unwrap()
               .then((resp) => {
@@ -487,9 +488,10 @@ const Notes = (props) => {
   const isAnatomicalNotEmpty = Object.values(anatomicalNotes)?.some((item) => {
     return item !== "";
   });
-  const isApiAnatomicalNotesEmpty =
-    selectedList.anatomicalNote &&
-    Object.values(selectedList.anatomicalNote)?.some((item) => {
+  const isAnatomicalNotesEmpty =
+    selectedList &&
+    selectedList?.anatomicalNote &&
+    Object.values(selectedList?.anatomicalNote)?.some((item) => {
       return item && item !== "";
     });
   const [openDeleteAnatomicalDialog, setOpen] = useState(false);
@@ -894,7 +896,7 @@ const Notes = (props) => {
                       </Box>
 
                       <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
-                      {selectedList?.type === 1 && isApiAnatomicalNotesEmpty && (
+                      {selectedList?.type === 1 && isAnatomicalNotesEmpty && (
                         <Typography
                           onClick={() => {
                             setOpenInReadMode(true);
