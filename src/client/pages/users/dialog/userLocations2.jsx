@@ -467,7 +467,7 @@ const userLocations2 = (props) => {
     setIsLoading(true);
     if (props.module === "editUser" || props.module === "details") {
       payload.user.userId = userVals.userId;
-      payload.user.accessLocked = props?.activeSwitch;
+      payload.user.accessLocked = props?.activeSwitch || false;
       payload.modifiedBy = {
         userId: createdBy,
         role: "MEMBER"
