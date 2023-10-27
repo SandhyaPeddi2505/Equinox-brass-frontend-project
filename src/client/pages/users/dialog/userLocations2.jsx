@@ -105,6 +105,7 @@ const userLocations2 = (props) => {
   const [showSave, setShowSave] = useState(false);
   const [deletedLoc, setDeletedLoc] = useState([]);
   const [isDelete, setIsDelete] = useState(false);
+  const [selectedLocationId, setSelectedLocationId] = useState(null);
   const newLocation = {
     label: "AllLocations",
     id: -99
@@ -137,12 +138,13 @@ const userLocations2 = (props) => {
       const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
       return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
     });
-    if(newlySelctedLocation?.id===AllLocations.ALLLOCATION_ID){
+    if((newlySelctedLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
       setAllRoles(filteredManagerAdminData);
     }else{
       setAllRoles(allExistingRolls);
     }
-  },[newlySelctedLocation])
+  },[allExistingRolls, allRoles, newlySelctedLocation, selectedLocationId])
+
   useEffect(() => {   
     dispatch(locationsList())
       .unwrap()
@@ -197,7 +199,7 @@ const userLocations2 = (props) => {
       const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
       return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
     });
-    if(currentLocation?.id===AllLocations.ALLLOCATION_ID){
+    if((currentLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
       setAllRoles(filteredManagerAdminData);
     }else{
       setAllRoles(allExistingRolls);
@@ -219,6 +221,7 @@ const userLocations2 = (props) => {
   };
 
   const handleLocationChange = (e, newValue) => {
+    setSelectedLocationId(newValue?.id)
     const selctedLoc =
       locations &&
       locations.filter((loc) => {
@@ -380,7 +383,6 @@ const userLocations2 = (props) => {
     data?.forEach((x) => {
       if (x.isDelete) {
         temp.push(x);
-        temp.push(data.find((item) => item.isDefault));
       }
       if (x.isUpdated) {
         temp.push(x);
@@ -465,7 +467,7 @@ const userLocations2 = (props) => {
     setIsLoading(true);
     if (props.module === "editUser" || props.module === "details") {
       payload.user.userId = userVals.userId;
-      payload.user.accessLocked = props?.activeSwitch;
+      payload.user.accessLocked = props?.activeSwitch || false;
       payload.modifiedBy = {
         userId: createdBy,
         role: "MEMBER"
@@ -705,6 +707,7 @@ const userLocations2 = (props) => {
                     showSave={showSave}
                     setShowSave={setShowSave}
                     currentLocation={currentLocation}
+                    selectedLocationId={selectedLocationId}
                   />
                 </Box>
               </FormControl>
