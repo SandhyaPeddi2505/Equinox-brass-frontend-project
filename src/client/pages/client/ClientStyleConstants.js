@@ -813,7 +813,8 @@ const ClientStyles = () => {
     fontWeight: "500",
     color: "#8C71DF",
     paddingTop: "4px",
-    fontFamily: "Poppins"
+    fontFamily: "Poppins",
+    cursor: "pointer"
   };
   const anatomicalHeader = {
     color: (theme) => theme.palette.header.groupText,
