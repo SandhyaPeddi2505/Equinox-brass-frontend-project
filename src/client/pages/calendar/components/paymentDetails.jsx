@@ -505,10 +505,16 @@ export default function PaymentDetails({
                   <span>{appointmentDetails?.appointmentId}</span>
                 </b>
               </Typography>
-              {isPenaltyChecked && (
+              {!appointmentDetails?.cancelledBy ? (
                 <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
                   {locales[language].MARK_AS_PAID}
                 </Button>
+              ) : (
+                isPenaltyChecked && (
+                  <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
+                    {locales[language].MARK_AS_PAID}
+                  </Button>
+                )
               )}
             </Box>
           </>
@@ -639,7 +645,7 @@ export default function PaymentDetails({
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].GRATUITY}</Typography>
               {/* Keeping this commented code which has options for editing the deleting for gratuity */}
               <>
-                {!isMarkAsPaid && subTotal > 0 && (
+                {!isMarkAsPaid && (
                   <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
                 )}
                 {/* {!isMarkAsPaid && subTotal > 0 && (
@@ -654,9 +660,7 @@ export default function PaymentDetails({
                     {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
                       ? (customGratuityType === currencyCode && " ") ||
                         `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-                      : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${
-                          GRATUITY.CUSTOM_PERCENTAGE
-                        })`}{" "}
+                      : `(${gratuity} ${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
                     {currencyCode}
                     {getPriceFormat(gratuityAmount)}
                   </Typography>
@@ -761,11 +765,13 @@ export default function PaymentDetails({
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].CARD_ON_FILE}</Typography>
-              <img
-                src={EditIconBlue}
-                onClick={() => setIsCardOnFileEdit(!isCardOnFileEdit)}
-                style={CalendarStyles().editIcon}
-              />
+              {!isMarkAsPaid && (
+                <img
+                  src={EditIconBlue}
+                  onClick={() => setIsCardOnFileEdit(!isCardOnFileEdit)}
+                  style={CalendarStyles().editIcon}
+                />
+              )}
             </Grid>
             <Grid
               item

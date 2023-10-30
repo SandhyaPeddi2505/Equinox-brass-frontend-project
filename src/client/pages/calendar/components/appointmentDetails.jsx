@@ -49,6 +49,8 @@ const AppointmentDetails = () => {
   const selectedEvent = location?.state?.selectedEvent;
   const showMyCalendar = location?.state?.showMyCalendar;
   const calendarView = location?.state?.calendarView;
+  const selectedFilter = location?.state?.selectedFilter;
+  const filters= location?.state?.filters;
   const [isLoading, setLoading] = useState(true);
   const [isCheckIn, setIsCheckIn] = useState(false);
   const [isGratuityUpdated, setIsGratuityUpdated] = useState(false);
@@ -203,7 +205,7 @@ const AppointmentDetails = () => {
   };
   const handleBackButton = () => {
     const selectedDate = selectedEvent?.start;
-    navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar, calendarView } });
+    navigate(APPOINTMENT_PATH, { state: { selectedDate, showMyCalendar, calendarView, filters, selectedFilter } });
   };
 
   // RESETTING UP HEADER BUTTON
