@@ -956,7 +956,6 @@ const CalenderView = ({
         setFilteredData(flatten(tempEvents));
         setFilterApplied(true);
         setIsLoading(false);
-        if (showMyCalendar) setShowMyCalendar(false);
         if (calendarView === CALENDER_VIEWS.WEEK) setView(CALENDER_VIEWS.DAY);
       })
       .catch((err) => {
@@ -1087,7 +1086,10 @@ const CalenderView = ({
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {filterApplied && filteredData?.filter((item) => item?.otherAppointmentTypeId === 0)?.length}
+          {filterApplied &&
+            (!showMyCalendar
+              ? filteredData?.filter((item) => item?.otherAppointmentTypeId === 0)?.length
+              : onlyMyFilterdEvents?.filter((item) => item?.otherAppointmentTypeId === 0)?.length)}
           {!filterApplied &&
             (!showMyCalendar
               ? myEvents?.filter((item) => item?.otherAppointmentTypeId === 0)?.length
