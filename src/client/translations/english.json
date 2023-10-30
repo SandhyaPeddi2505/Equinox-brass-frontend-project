@@ -565,5 +565,7 @@
   "ADDED_ANATOMICAL_NOTE": "Anatomical Note Added",
   "ANATOMICAL_NOTES":"Anatomical notes",
   "SERVICE_PRICE_SYNC_SUCCESS": "Services Price Synced Successfully",
-  "VIEW_ANATOMICAL_NOTE": "View Anatomical Note"
+  "VIEW_ANATOMICAL_NOTE": "View Anatomical Note",
+  "SHOW_MORE":"Show More",
+  "SHOW_LESS":"Show Less"
 }

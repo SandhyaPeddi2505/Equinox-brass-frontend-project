@@ -535,5 +535,7 @@
   "REASON_OF_CANCELATION":"Raison de l'annulation",
   "DELETE_ANATOMICAL_NOTE": "Vous souhaitez supprimer la note anatomique?",
   "SERVICE_PRICE_SYNC_SUCCESS":"Les prix des services ont été synchronisés avec succès.",
-  "VIEW_ANATOMICAL_NOTE": "Voir la note anatomique"
+  "VIEW_ANATOMICAL_NOTE": "Voir la note anatomique",
+  "SHOW_MORE":"Montre plus",
+  "SHOW_LESS":"Montrer moins"
 }
