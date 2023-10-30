@@ -6,13 +6,17 @@ import EditServices from "./editServices";
 import EditAddons from "./editAddons";
 import Title from "./Title";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Stepper from "./stepper";
 import { isEmpty as _isEmpty, first as _first } from "lodash";
-import { areArraysOfObjectsEqual } from "../../../../utils/calender";
+import { areArraysOfObjectsEqual } from "@utils/calender";
 import RescheduleStyles from "@pages/appointment/dialog/rescheduleAppointment/RescheduleStyles";
 import EditBookingSummary from "./editBookingSummary";
 import { SERVICE_TYPES } from "@config/app-config";
+import Backdrop from "@components/loader";
+import { showSnackBar } from "@redux/slices/global";
+import { getGratuityType } from "@utils/appointment";
+import { editAppointmentServices } from "@redux/slices/appointmentSlice";
 
 function EditExistingServices({
   appointmentDetails,
@@ -20,16 +24,20 @@ function EditExistingServices({
   currentStepInParent,
   servicePackageData,
   currencyCode,
-  gratuityData
+  gratuityData,
+  fetchEventDetails
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useDispatch();
 
   const appointmentDate = appointmentDetails?.appointmentDate;
   const customerData = appointmentDetails?.customer;
   const practitionerData = appointmentDetails?.customer?.serviceDetail?.practitioner;
   const { control, handleSubmit, watch, setValue } = useForm({ mode: "onChange" });
-
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [serviceAddOns, setServiceAddOns] = useState([]);
   const [currentStep, setCurrentStep] = useState(currentStepInParent);
@@ -60,7 +68,40 @@ function EditExistingServices({
   }, [appointmentDetails, customerData]);
 
   const onSubmit = (data) => {
-    handleClose();
+    const payload = {
+      paySourceId: appointmentDetails?.paysourceId,
+      validationOnly: false,
+      events: {
+        eventId: Number(selectedService),
+        addOnIds: serviceAddOns?.length ? serviceAddOns.map((item) => Number(item.eventTypeId)) : null
+      },
+      gratuity: {
+        typeId: 1,
+        value: "50"
+      },
+      modifiedBy: createdBy,
+      appointmentId: appointmentDetails?.appointmentId
+    };
+    setIsLoading(true);
+    dispatch(editAppointmentServices(payload))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        if (resp) {
+          fetchEventDetails();
+          handleClose();
+        }
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
   };
   const selectedService = watch("service");
 
@@ -185,35 +226,41 @@ function EditExistingServices({
       maxWidth="sm"
       PaperProps={DialogStyles().dialogBoxPaperProps}
     >
-      <Title
-        customerData={customerData}
-        appointmentDate={appointmentDate}
-        practitionerData={practitionerData}
-        handleClose={handleClose}
-        currentStep={currentStep}
-        setCurrentStep={setCurrentStep}
-      />
-      <DialogContent sx={{ paddingTop: "0" }}>
-        <Divider />
-        <Typography mb={1} sx={RescheduleStyles().appointmentsRemaining}>
-          {currentStep > 1
-            ? locales[language].DESCRIPTION
-            : (currentStep > 0 ? locales[language].ADDONS : locales[language].SERVICES) +
-              " " +
-              locales[language].AVAILABLE_FOR +
-              ": " +
-              practitionerData?.name}
-        </Typography>
-        <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
-          <Stepper
-            stepDefinations={stepDefinations}
-            submitButtonCallBack={onSubmitCallBack}
-            setCurrentStep={setCurrentStep}
+      {isLoading ? (
+        <Backdrop open={isLoading} />
+      ) : (
+        <>
+          <Title
+            customerData={customerData}
+            appointmentDate={appointmentDate}
+            practitionerData={practitionerData}
+            handleClose={handleClose}
             currentStep={currentStep}
-            isDisableSubmitButton={isDisableSubmitButton()}
+            setCurrentStep={setCurrentStep}
           />
-        </form>
-      </DialogContent>
+          <DialogContent sx={{ paddingTop: "0" }}>
+            <Divider />
+            <Typography mb={1} sx={RescheduleStyles().appointmentsRemaining}>
+              {currentStep > 1
+                ? locales[language].DESCRIPTION
+                : (currentStep > 0 ? locales[language].ADDONS : locales[language].SERVICES) +
+                  " " +
+                  locales[language].AVAILABLE_FOR +
+                  ": " +
+                  practitionerData?.name}
+            </Typography>
+            <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
+              <Stepper
+                stepDefinations={stepDefinations}
+                submitButtonCallBack={onSubmitCallBack}
+                setCurrentStep={setCurrentStep}
+                currentStep={currentStep}
+                isDisableSubmitButton={isDisableSubmitButton()}
+              />
+            </form>
+          </DialogContent>
+        </>
+      )}
     </Dialog>
   );
 }

@@ -51,7 +51,7 @@ const AppointmentDetails = () => {
   const calendarView = location?.state?.calendarView;
   const [isLoading, setLoading] = useState(true);
   const [isCheckIn, setIsCheckIn] = useState(false);
-  const [isGratuityUpdated, setIsGratuityUpdated] = useState(false)
+  const [isGratuityUpdated, setIsGratuityUpdated] = useState(false);
   const [appointmentCancel, setAppointmentCancel] = useState(false);
   const [appointmentSuccess, setAppointmentSuccess] = useState(false);
   const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
@@ -237,6 +237,7 @@ const AppointmentDetails = () => {
       )}
       {isEditServices && (
         <EditExistingServices
+          fetchEventDetails={fetchEventDetails}
           appointmentDetails={appointmentDetails}
           handleClose={() => setIsEditServices(false)}
           currentStepInParent={currentStepInParent}

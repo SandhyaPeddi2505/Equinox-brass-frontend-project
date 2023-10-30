@@ -260,6 +260,24 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.intakeFormData = {};
     });
+    builder.addCase(editAppointmentServices.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.intakeFormData = {};
+    });
+    builder.addCase(editAppointmentServices.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.intakeFormData = action.payload;
+      state.error = "";
+    });
+    builder.addCase(editAppointmentServices.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.intakeFormData = {};
+    });
   }
 });
 
@@ -343,7 +361,15 @@ export const getIntakeFormStatus = createAsyncThunk("intakeFormStatus", (userId)
   //   isSubmitted: false
   // };
 });
-
+export const editAppointmentServices = createAsyncThunk("editAppointmentServices", (data) => {
+  const apiData = JSON.parse(JSON.stringify(data));
+  delete apiData.appointmentId;
+  return apiCall({
+    url: APPOINTMENTS.editAppointmentServicesOrAddons(data.appointmentId),
+    method: "PUT",
+    data: apiData
+  }).then((response) => response);
+});
 export const {
   setEventRecurringState,
   settRecurringPayload,

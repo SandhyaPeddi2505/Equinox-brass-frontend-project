@@ -16,8 +16,7 @@ export default function EditBookingSummary({
   serviceAddOns,
   setServiceAddOns,
   currencyCode,
-  gratuityData,
-  isServiceOrAddonAvailableInPackages
+  gratuityData
 }) {
   const [isGratuityOpen, setIsGratuityOpen] = useState(false);
   const [customGratuityType, setCustomGratuityType] = useState(currencyCode);
