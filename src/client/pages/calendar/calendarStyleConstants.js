@@ -1351,9 +1351,54 @@ const CalendarStyles = () => {
     fontWeight: "400",
     color: (theme) => "#DF4970"
   };
+  const editBookingGreyText = {
+    color: (theme) => theme.palette.secondary.grey,
+    fontSize: "12px",
+    fontWeight: "400"
+  };
+  const editBookingInfoText = {
+    color: (theme) => theme.palette.secondary.grey,
+    fontSize: "12px",
+    fontWeight: "400",
+    textAlign: "end"
+  };
+  const editBookingBoldText = {
+    color: (theme) => theme.palette.header.groupText,
+    fontSize: "12px",
+    fontWeight: "600"
+  };
+  const editBookingDigitStyle = {
+    color: (theme) => theme.palette.header.groupText,
+    fontSize: "12px",
+    fontWeight: "400",
+    textAlign: "end"
+  };
+  const editBookingDataLabel = {
+    color: (theme) => theme.palette.header.groupText,
+    fontSize: "12px",
+    fontWeight: "400"
+  };
+  const servicePackageIcon = { width: "12px", marginLeft: "12px" };
+  const editBookingInfoLine = { color: (theme) => theme.palette.header.groupText, fontSize: "10px", fontWeight: "400" };
+  const editBookingGrandTotalValue = {
+    color: (theme) => theme.palette.header.groupText,
+    fontSize: "12px",
+    fontWeight: "700",
+    textAlign: "end"
+  };
+  const editBookingTextEnd = { textAlign: "end" };
   return {
     notesDescription,
+    editBookingInfoText,
+    editBookingGrandTotalValue,
+    editBookingTextEnd,
+    servicePackageIcon,
+    editBookingInfoLine,
+    editBookingBoldText,
+    editBookingDataLabel,
+    editBookingDigitStyle,
     markAsPaidDetails,
+    editBookingGreyText,
     notesTitle,
     cancelBarBox,
     penaltyChargesText,
