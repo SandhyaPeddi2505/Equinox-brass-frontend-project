@@ -46,7 +46,7 @@ const PurchaseDetailsComponent = (props) => {
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].LOCATION_ADDRESS}</Typography>
                     <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.location}</Typography>
                   </Grid>
-                  {/* keeping this code till we got confirmation regarding payment card
+                  {/* keeping this code untill we got confirmation regarding payment card
                    <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PAYMENT}</Typography>
                     <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.payment}</Typography>
