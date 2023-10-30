@@ -334,7 +334,7 @@
   "NOTE_ENTER": "Veuillez entrer le titre de la note",
   "NOTE_DESC": "La description de la remarque est obligatoire",
   "NOTES_TITLE": "Le titre",
-  "MENDETORY_FIELDS": "Veuillez remplir les informations obligatoires pour ajouter un nouvel client",
+  "MENDETORY_FIELDS": "Veuillez remplir les informations obligatoires pour ajouter un nouveau client.",
   "ADD_TO_APPOINTMENTLINE": "Ajouter à la ligne de rendez-vous",
   "YOUR_SELECTION": "Votre sélection",
   "SELECT_TO_CONTINUE": "Veuillez sélectionner le service pour continuer.",
