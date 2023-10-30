@@ -7,7 +7,7 @@ import CalendarStyles from "@pages/calendar/calendarStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { CALCULATION_UNITS, GRATUITY, REGEX } from "@config/app-config";
-import { getPriceFormat } from "@utils/appointment";
+import { getPriceFormat, getGratuityType } from "@utils/appointment";
 import EditGratuity from "./editGratuity";
 import { getFullServiceName } from "../../../../utils/appointment";
 
@@ -16,7 +16,8 @@ export default function EditBookingSummary({
   serviceAddOns,
   setServiceAddOns,
   currencyCode,
-  gratuityData
+  gratuityData,
+  setGratuityDetails
 }) {
   const [isGratuityOpen, setIsGratuityOpen] = useState(false);
   const [customGratuityType, setCustomGratuityType] = useState(currencyCode);
@@ -88,6 +89,7 @@ export default function EditBookingSummary({
         setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
       }
     }
+    setGratuityDetails(getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount));
   }, [gratuity, customGratuityType, customGratuityValue, subTotal]);
 
   return (

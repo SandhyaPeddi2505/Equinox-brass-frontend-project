@@ -42,6 +42,7 @@ function EditExistingServices({
   const [serviceAddOns, setServiceAddOns] = useState([]);
   const [currentStep, setCurrentStep] = useState(currentStepInParent);
   const [expanded, setExpanded] = useState([]);
+  const [gratuityDetails, setGratuityDetails] = useState(null);
   const formRef = useRef();
 
   useEffect(() => {
@@ -76,8 +77,8 @@ function EditExistingServices({
         addOnIds: serviceAddOns?.length ? serviceAddOns.map((item) => Number(item.eventTypeId)) : null
       },
       gratuity: {
-        typeId: 1,
-        value: "50"
+        typeId: gratuityDetails?.typeId,
+        value: gratuityDetails?.value
       },
       modifiedBy: createdBy,
       appointmentId: appointmentDetails?.appointmentId
@@ -190,6 +191,7 @@ function EditExistingServices({
           currencyCode={currencyCode}
           gratuityData={gratuityData}
           isServiceOrAddonAvailableInPackages={isServiceOrAddonAvailableInPackages}
+          setGratuityDetails={setGratuityDetails}
         />
       )
     }
