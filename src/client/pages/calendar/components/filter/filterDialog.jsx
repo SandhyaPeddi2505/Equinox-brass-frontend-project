@@ -18,6 +18,8 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import SuspenseLoader from "@components/loaders/SuspenseLoader";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
+import { findServiceElementId, getAllFathers } from "@utils/appointment";
+
 const FilterDialogTabs = ({
   open,
   onClose,
@@ -59,8 +61,9 @@ const FilterDialogTabs = ({
   const [serviceGroups, setServiceGroups] = useState([]);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedServices, setSelectedServices] = useState(filters?.service); // selected serviceid
-
+  const [expanded, setExpanded] = useState([]);
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
+  const [loading, setLoading] = useState(false);
   // default tab value
   const [value, setValue] = useState(1);
 
@@ -68,7 +71,9 @@ const FilterDialogTabs = ({
     setValue(newValue);
   };
   useEffect(() => {
+    setLoading(true);
     dispatch(getServiceGroups()).then((resp) => {
+      setLoading(false);
       if (resp?.payload?.data?.length) {
         setServiceGroups(resp?.payload?.data);
         setSelectedGroupId(_first(resp?.payload?.data)?.serviceGroupId);
@@ -131,6 +136,20 @@ const FilterDialogTabs = ({
     setSelectedFilter(selectedFilter);
     setSelectedServices(ids);
   }, [serviceSelection]);
+
+  useEffect(() => {
+    if (selectedServiceGroupData && !isEmpty(selectedServiceGroupData) && serviceSelection?.length) {
+      let nodeIds = [];
+      const value = _first(serviceSelection)?.name?.substring(0, 2);
+      if (value && selectedServiceGroupData && !isEmpty(selectedServiceGroupData)) {
+        const listOfIds = findServiceElementId(value, selectedServiceGroupData?.services);
+        // Collecting all parent ID's to expand the tree
+        nodeIds = nodeIds?.concat(listOfIds?.map((item) => item?.parentServiceId));
+        getAllFathers(_first(nodeIds), selectedServiceGroupData?.services, nodeIds);
+      }
+      setExpanded(nodeIds);
+    }
+  }, [serviceSelection, selectedServiceGroupData]);
 
   const clearFilters = () => {
     const date = filters.date;
@@ -432,6 +451,9 @@ const FilterDialogTabs = ({
                   handleServiceGroup={handleServiceGroup}
                   setSelectedFilter={setSelectedFilter}
                   selectedFilter={selectedFilter}
+                  expanded={expanded}
+                  setExpanded={setExpanded}
+                  loading={loading}
                 />
                 <Box sx={FilterStyles().applyBtnWrapper}>
                   <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
