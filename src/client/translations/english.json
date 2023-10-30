@@ -564,5 +564,6 @@
   "UPDATE": "Update",
   "PENALTY_CHARGES_APPLIED": "Penalty Charges Applied",
   "REASON_OF_CANCELATION": "Reason of Cancelation",
-  "EDIT_APPOINTMENT_FOR": "Edit appointment for"
+  "EDIT_APPOINTMENT_FOR": "Edit appointment for",
+  "EDIT_SERVICE_PACKAGE_COUNT_MSG": "are selected from package from regular thus payment will be carried out for regular only."
 }
