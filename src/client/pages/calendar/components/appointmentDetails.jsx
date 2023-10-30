@@ -95,11 +95,11 @@ const AppointmentDetails = () => {
       })
       .catch(() => {});
   }, []);
-  const fetchEventDetails = () => {
+  const fetchEventDetails = (appointmentId) => {
     setIsGratuityUpdated(false);
     setLoading(true);
     const params = {
-      appointmentId: selectedEvent?.eventInstanceId,
+      appointmentId: appointmentId || selectedEvent?.eventInstanceId,
       clientId: selectedEvent?.clientId
     };
     dispatch(getEventDetails(params))
@@ -221,7 +221,11 @@ const AppointmentDetails = () => {
   };
   const handleEditAppointment = (isAddon) => {
     setIsEditServices(true);
-    if (isAddon) setCurrentStepInParent(1);
+    if (isAddon) {
+      setCurrentStepInParent(1);
+    } else {
+      setCurrentStepInParent(0);
+    }
   };
   return !isLoading ? (
     <>

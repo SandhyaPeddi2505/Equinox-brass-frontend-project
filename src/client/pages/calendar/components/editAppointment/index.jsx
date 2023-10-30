@@ -89,7 +89,10 @@ function EditExistingServices({
       .then((resp) => {
         setIsLoading(false);
         if (resp) {
-          fetchEventDetails();
+          console.log(resp);
+          if (resp?.eventInstanceId?.length) {
+            fetchEventDetails(resp?.eventInstanceId[0]);
+          }
           handleClose();
         }
       })
@@ -212,9 +215,11 @@ function EditExistingServices({
     const newAddons = serviceAddOns?.map((item) => {
       return { id: item.id };
     });
+
     return currentStep === 0
       ? !Number(selectedService)
       : currentStep === 2 &&
+          Number(selectedService) === customerData?.serviceDetail?.id &&
           customerData?.serviceDetail?.addons?.length > 0 &&
           areArraysOfObjectsEqual(existingAddons, newAddons);
   };
