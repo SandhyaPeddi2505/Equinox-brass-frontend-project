@@ -1,17 +1,18 @@
-import { Box, Checkbox, CircularProgress, FormControlLabel, Grid, Typography } from "@mui/material";
+import { Checkbox, FormControlLabel, Grid, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import Backdrop from "@components/loader";
-import { SERVICE_TYPES, DATE_CONFIG } from "@config/app-config";
-import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+import { SERVICE_TYPES } from "@config/app-config";
 import { first as _first, isEmpty } from "lodash";
-import { fetchAddonsByServices, getAddonsByService } from "@redux/slices/appointmentSlice";
+import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import moment from "moment";
+import CustomTooltip from "../../../appointment/components/tootlTip";
+import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+
 function EditAddons({
   serviceSelection,
   serviceAddOns,
@@ -19,8 +20,7 @@ function EditAddons({
   isFormEditMode,
   locationId,
   selectedServiceData,
-  appointmentDetails,
-  practitionerData
+  isServiceOrAddonAvailableInPackages
 }) {
   const [addonsByServices, setAddonsByServices] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -140,7 +140,7 @@ function EditAddons({
                     </Typography>
 
                     {service.addons.map((item) => {
-                      const addOnPackage = isAddOnAvailableInPackages(item.eventCode);
+                      const addOnPackage = isServiceOrAddonAvailableInPackages(item.eventCode, true);
                       return (
                         <Grid item lg={12} md={12} key={item.id} sx={{ display: "flex", paddingRight: "10px" }}>
                           <FormControlLabel
@@ -165,6 +165,17 @@ function EditAddons({
                               })
                             }
                           />
+                          {isServiceOrAddonAvailableInPackages(item.eventCode, true) && (
+                            <CustomTooltip
+                              title={locales[language].PART_OF_PACKAGE}
+                              placement="right"
+                              size="lg"
+                              variant="outline"
+                              color=""
+                            >
+                              <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                            </CustomTooltip>
+                          )}
                         </Grid>
                       );
                     })}

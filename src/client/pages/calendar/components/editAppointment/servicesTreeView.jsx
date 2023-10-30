@@ -11,7 +11,9 @@ import { useSelector } from "react-redux";
 import { Controller } from "react-hook-form";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
-import { getServiceBasedOnId } from "../../../../utils/appointment";
+import { getServiceBasedOnId } from "@utils/appointment";
+import CustomTooltip from "../../../appointment/components/tootlTip";
+import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 
 function ServicesTreeView({
   expanded,
@@ -23,7 +25,8 @@ function ServicesTreeView({
   control,
   selectedService,
   setSelectedServiceData,
-  servicesByLocation
+  servicesByLocation,
+  isServiceOrAddonAvailableInPackages
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -80,6 +83,17 @@ function ServicesTreeView({
                   </RadioGroup>
                 )}
               />
+              {isServiceOrAddonAvailableInPackages(nodes.eventCode) && (
+                <CustomTooltip
+                  title={locales[language].PART_OF_PACKAGE}
+                  placement="right"
+                  size="lg"
+                  variant="outline"
+                  color=""
+                >
+                  <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                </CustomTooltip>
+              )}
             </FormControl>
           </Box>
         }

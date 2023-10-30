@@ -8,10 +8,11 @@ import Title from "./Title";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import Stepper from "./stepper";
-import { isEmpty as _isEmpty } from "lodash";
+import { isEmpty as _isEmpty, first as _first } from "lodash";
 import { areArraysOfObjectsEqual } from "../../../../utils/calender";
 import RescheduleStyles from "@pages/appointment/dialog/rescheduleAppointment/RescheduleStyles";
 import EditBookingSummary from "./editBookingSummary";
+import { SERVICE_TYPES } from "@config/app-config";
 
 function EditExistingServices({
   appointmentDetails,
@@ -66,6 +67,30 @@ function EditExistingServices({
       setServiceAddOns((prev) => [...prev].concat(addon));
     }
   };
+  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
+  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+  const countryId = _first(locations?.filter((location) => location.id === appointmentDetails?.locationId))?.countryId;
+
+  const isServiceOrAddonAvailableInPackages = (eventCode, isAddon) => {
+    let serviceData;
+
+    servicePackageData.forEach((element) => {
+      if (element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase() && element.services?.length) {
+        element.services.forEach((item) => {
+          if (
+            isAddon
+              ? item.eventServiceType === SERVICE_TYPES.ADDONS
+              : item.eventServiceType === SERVICE_TYPES.REGULAR &&
+                (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
+          ) {
+            serviceData = { ...item, quantity: element.quantity, packageId: element.id };
+            return "";
+          }
+        });
+      }
+    });
+    return serviceData;
+  };
   const stepDefinations = [
     {
       stepCount: 0,
@@ -80,6 +105,7 @@ function EditExistingServices({
           setExpanded={setExpanded}
           expanded={expanded}
           servicePackageData={servicePackageData}
+          isServiceOrAddonAvailableInPackages={isServiceOrAddonAvailableInPackages}
         />
       )
     },
@@ -95,6 +121,7 @@ function EditExistingServices({
           locationId={appointmentDetails?.locationId}
           appointmentDetails={appointmentDetails}
           practitionerData={practitionerData}
+          isServiceOrAddonAvailableInPackages={isServiceOrAddonAvailableInPackages}
         />
       )
     },
@@ -108,6 +135,7 @@ function EditExistingServices({
           setServiceAddOns={setServiceAddOns}
           currencyCode={currencyCode}
           gratuityData={gratuityData}
+          isServiceOrAddonAvailableInPackages={isServiceOrAddonAvailableInPackages}
         />
       )
     }

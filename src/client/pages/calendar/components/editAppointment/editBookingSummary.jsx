@@ -7,7 +7,7 @@ import CalendarStyles from "@pages/calendar/calendarStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { CALCULATION_UNITS, GRATUITY, REGEX } from "@config/app-config";
-import { getPercentage, getPriceFormat } from "@utils/appointment";
+import { getPriceFormat } from "@utils/appointment";
 import EditGratuity from "./editGratuity";
 
 export default function EditBookingSummary({
@@ -15,11 +15,9 @@ export default function EditBookingSummary({
   serviceAddOns,
   setServiceAddOns,
   currencyCode,
-  gratuityData
+  gratuityData,
+  isServiceOrAddonAvailableInPackages
 }) {
-  console.log(selectedServiceData, "selectedServiceData");
-  console.log(serviceAddOns, "serviceAddOns");
-  // console.log(gratuityData, "gratuityData");
   const [isGratuityOpen, setIsGratuityOpen] = useState(false);
   const [customGratuityType, setCustomGratuityType] = useState(currencyCode);
   const [customGratuityValue, setCustomGratuityValue] = useState("");
@@ -27,7 +25,6 @@ export default function EditBookingSummary({
   const [subTotal, setSubTotal] = useState(0);
   const [grandTotal, setGrandTotal] = useState(0);
   const [totalTax, setTotalTax] = useState(0);
-
 
   // const subTotal = 190;
   const [gratuity, setGratuity] = useState(
@@ -51,8 +48,8 @@ export default function EditBookingSummary({
   };
 
   const calculateSubTotal = () => {
-    if (serviceAddOns?.length > 0) serviceAddOns[0].isFromAddOnPackage = true;
-    const serviceAddOnsTotal = serviceAddOns?.reduce((sum, x) => sum + Number(x?.isFromAddOnPackage ? 0 : x?.rate), 0);
+    if (serviceAddOns?.length > 0) serviceAddOns[0].isPackageAddon = true;
+    const serviceAddOnsTotal = serviceAddOns?.reduce((sum, x) => sum + Number(x?.isPackageAddon ? 0 : x?.rate), 0);
     console.log(serviceAddOnsTotal, "serviceAddOnsTotal");
     const total = selectedServiceData && selectedServiceData?.rate + serviceAddOnsTotal;
     console.log("Total", total);
@@ -62,10 +59,10 @@ export default function EditBookingSummary({
   const calculateGrandTotal = () => {
     console.log("SubTotal in grand----", subTotal);
     const addOnsTax = serviceAddOns?.reduce(
-      (sum, x) => sum + Number(x?.isFromAddOnPackage ? 0 : (x?.rate / 100) * Number(x?.taxPercentage || 0)),
+      (sum, x) => sum + Number(x?.isPackageAddon ? 0 : (x?.rate / 100) * Number(x?.taxPercentage || 0)),
       0
     );
-    console.log(addOnsTax , "addOnsTax")
+    console.log(addOnsTax, "addOnsTax");
     const serviceTax =
       selectedServiceData &&
       Number((selectedServiceData?.rate / 100) * Number(selectedServiceData?.taxPercentage || 0));
@@ -101,6 +98,7 @@ export default function EditBookingSummary({
       }
     }
   }, [gratuity, customGratuityType, customGratuityValue, subTotal]);
+
   return (
     <Box>
       <Grid container spacing={2}>
@@ -117,7 +115,9 @@ export default function EditBookingSummary({
         <Grid item lg={8}>
           <Box sx={{ display: "flex" }}>
             <Typography sx={CalendarStyles().editBookingBoldText}>{selectedServiceData?.parentServiceName}</Typography>
-            <img style={CalendarStyles().servicePackageIcon} src={ServicePackagesIcon} />
+            {isServiceOrAddonAvailableInPackages("5237") && (
+              <img style={CalendarStyles().servicePackageIcon} src={ServicePackagesIcon} />
+            )}{" "}
           </Box>
         </Grid>
         <Grid item lg={1.5} sx={CalendarStyles().editBookingDigitStyle}>
@@ -179,7 +179,8 @@ export default function EditBookingSummary({
           {locales[language].TAX}
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingDigitStyle}>
-          {currencyCode}{getPriceFormat(totalTax)}
+          {currencyCode}
+          {getPriceFormat(totalTax)}
         </Grid>
         <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}></Grid>
         <Grid item lg={12}>

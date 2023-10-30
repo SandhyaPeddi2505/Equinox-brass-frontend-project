@@ -34,7 +34,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { getCachedUser } from "@config/msal-auth";
 import { getDateTime } from "@utils/date.js";
-import { getFullName } from "@utils/appointment.js";
+import { getFullName, getSelectedServicePackage } from "@utils/appointment.js";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { updateMarkAsPaid, updateGratuity } from "@redux/slices/universalCalendar.slice";
@@ -48,7 +48,6 @@ import { getClientDetails } from "@redux/slices/client/details.slice";
 import { renderCardIcon } from "@utils/client";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import MarkAsPaidDetails from "./markAsPaidDetails";
-import { getSelectedServicePackage } from "../../../utils/appointment";
 
 export default function PaymentDetails({
   appointmentDetails,

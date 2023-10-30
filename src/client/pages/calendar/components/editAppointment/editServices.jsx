@@ -20,17 +20,12 @@ function EditServices({
   setSelectedServiceData,
   setExpanded,
   expanded,
-  servicePackageData
+  isServiceOrAddonAvailableInPackages
 }) {
-  console.log(servicePackageData, "servicePackageDatas");
-  console.log(appointmentDetails, "appointmentDetails");
-
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
-  console.log(servicesByLocation, "servicesByLocation");
-  console.log(useSelector((state) => state));
   const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
 
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState([]);
@@ -129,6 +124,7 @@ function EditServices({
                   selectedGroupId={selectedGroupId}
                   serviceGroupName={selectedServiceGroupData?.serviceGroupName}
                   setSelectedServiceData={setSelectedServiceData}
+                  isServiceOrAddonAvailableInPackages={isServiceOrAddonAvailableInPackages}
                 />
               </Box>
             )}

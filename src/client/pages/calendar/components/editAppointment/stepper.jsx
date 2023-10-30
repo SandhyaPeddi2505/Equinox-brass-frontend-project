@@ -5,7 +5,6 @@ import Button from "@mui/material/Button";
 import DoneIcon from "@mui/icons-material/Done";
 import Grid from "@mui/material/Grid";
 import { locales } from "@translations";
-import profile_data from "@assets/images/svg/profile_data.svg";
 import stepperStyle from "@components/CommonStyleConstants";
 import { useSelector } from "react-redux";
 
@@ -54,7 +53,7 @@ function Stepper({ stepDefinations, submitButtonCallBack, isDisableSubmitButton,
                   onClick={() => submitButtonCallBack(proceed)} // proceed
                   disabled={isDisableSubmitButton}
                 >
-                  {currentStep === 0 ? locales[language].SELECT : locales[language].UPDATE}
+                  {currentStep <= 1 ? locales[language].SELECT : locales[language].UPDATE}
                 </Button>
               </Box>
             </Box>
