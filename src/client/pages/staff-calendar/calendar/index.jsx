@@ -130,10 +130,14 @@ const CalenderView = ({
   }, [isRescheduled]);
 
   useEffect(() => {
-    if (staffCalendarView === CALENDER_VIEWS.WEEK) {
-      fetchWeekEvents();
+    if (filters) {
+      fetchFilteredEvents(filters);
     } else {
-      fetchDayEvents();
+      if (staffCalendarView === CALENDER_VIEWS.WEEK) {
+        fetchWeekEvents();
+      } else {
+        fetchDayEvents();
+      }
     }
   }, []);
 
@@ -654,6 +658,8 @@ const CalenderView = ({
   const handleBeforeDay = () => {
     const lastDate = getMomentDate(moment(defaultDate).add(-1, "days"));
     setDefaultDate(lastDate);
+    selectedFilter.date = dayjs(lastDate);
+    setSelectedFilter(selectedFilter);
     if (filterApplied) {
       const data = filters;
       data.date = moment(lastDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
@@ -666,6 +672,8 @@ const CalenderView = ({
   const handleNextDay = () => {
     const nextDate = getMomentDate(moment(defaultDate).add(1, "days"));
     setDefaultDate(nextDate);
+    selectedFilter.date = dayjs(nextDate);
+    setSelectedFilter(selectedFilter);
     if (filterApplied) {
       const data = filters;
       data.date = moment(nextDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
@@ -743,6 +751,8 @@ const CalenderView = ({
   const setValue = (val) => {
     const date = getMomentDate(val?.$d);
     setDefaultDate(date);
+    selectedFilter.date = dayjs(date);
+    setSelectedFilter(selectedFilter);
     setWeekStart(moment(date).startOf("week").format());
     if (filterApplied) {
       if (calendarView === CALENDER_VIEWS.WEEK) setView(CALENDER_VIEWS.DAY);
@@ -815,15 +825,19 @@ const CalenderView = ({
   const [openFilter, setOpenFilter] = useState(false);
   const [filteredData, setFilteredData] = useState([]);
   const [filteredResources, setFilteredResources] = useState([]);
-  const [filterApplied, setFilterApplied] = useState(false);
-  const [filters, setFilters] = useState({});
-  const [selectedFilter, setSelectedFilter] = useState({
-    cust: null,
-    date: filters?.date ? dayjs(filters?.date) : dayjs(new Date(defaultDate)),
-    service: [],
-    genders: [],
-    practitioner: []
-  });
+  const calendarFilter = location?.state?.filters;
+  const selectedFilterOptions = location?.state?.selectedFilter;
+  const [filters, setFilters] = useState(calendarFilter || null);
+  const [filterApplied, setFilterApplied] = useState(filters ? true : false);
+  const [selectedFilter, setSelectedFilter] = useState(
+    selectedFilterOptions || {
+      cust: null,
+      date: filters?.date ? dayjs(filters?.date) : dayjs(new Date(defaultDate)),
+      service: [],
+      genders: [],
+      practitioner: []
+    }
+  );
   const [onlyMyFilterdEvents, setOnlyMyFilteredEvents] = useState([]);
   const filterData = (req) => {
     setDefaultDate(req.date.$d);
@@ -1456,6 +1470,8 @@ const CalenderView = ({
             showMyCalendar={showMyCalendar}
             calendarView={calendarView}
             isAppointmentUpdated={isAppointmentUpdated}
+            filters={filters}
+            selectedFilter={selectedFilter}
           />
         </Popover>
         <Popover
