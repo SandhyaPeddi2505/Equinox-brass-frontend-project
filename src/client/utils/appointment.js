@@ -406,7 +406,7 @@ export const getServiceBasedOnId = (allServices, serviceId) => {
   let serviceData;
   const getService = (group, serviceId) => {
     group.services.forEach((item) => {
-      if (item.id === serviceId) {
+      if (item.eventTypeId === serviceId) {
         serviceData = item;
         return "";
       }

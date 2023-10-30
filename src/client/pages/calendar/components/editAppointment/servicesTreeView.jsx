@@ -14,6 +14,8 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { getServiceBasedOnId } from "@utils/appointment";
 import CustomTooltip from "../../../appointment/components/tootlTip";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+import { locales } from "@translations";
+import { isEmpty as _isEmpty } from "lodash";
 
 function ServicesTreeView({
   expanded,
@@ -37,7 +39,7 @@ function ServicesTreeView({
       if (searchParam) {
         return node.name.includes(searchParam) || getAllChild([node], searchParam)?.length;
       }
-      return !searchParam && node.eventGroupId === selectedGroupId;
+      return !searchParam && node.serviceGroupId === selectedGroupId;
     }
     return false;
   };
@@ -53,12 +55,12 @@ function ServicesTreeView({
     const isDisabled = nodes.isServiceGroup || isDisableFormValues;
     return (
       <TreeItem
-        key={nodes.id}
-        nodeId={nodes.id}
-        onClick={() => handleExpandClick(nodes.id)}
+        key={nodes.eventTypeId}
+        nodeId={nodes.eventTypeId}
+        onClick={() => handleExpandClick(nodes.eventTypeId)}
         label={
-          <Box sx={isDisabled ? { pointerEvents: "none" } : ""}>
-            <FormControl fullWidth>
+          <Box sx={{ pointerEvents: isDisabled ? "none" : "", display: "flex" }}>
+            <FormControl>
               <Controller
                 name="service"
                 control={control}
@@ -71,30 +73,33 @@ function ServicesTreeView({
                       control={
                         <Radio
                           onChange={(e) => {
-                            setSelectedServiceData(getServiceBasedOnId(servicesByLocation, Number(e?.target?.value)));
+                            setSelectedServiceData({
+                              ...getServiceBasedOnId(servicesByLocation, Number(e?.target?.value)),
+                              isServicePackage: !_isEmpty(isServiceOrAddonAvailableInPackages(nodes.eventCode))
+                            });
                           }}
-                          checked={nodes.isServiceGroup || nodes.id === Number(selectedService)}
+                          checked={nodes.isServiceGroup || nodes.eventTypeId === Number(selectedService)}
                           sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : {}}
                         />
                       }
                       label={nodes?.displayName || nodes?.name}
-                      value={nodes.id}
+                      value={nodes.eventTypeId}
                     />
                   </RadioGroup>
                 )}
               />
-              {isServiceOrAddonAvailableInPackages(nodes.eventCode) && (
-                <CustomTooltip
-                  title={locales[language].PART_OF_PACKAGE}
-                  placement="right"
-                  size="lg"
-                  variant="outline"
-                  color=""
-                >
-                  <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
-                </CustomTooltip>
-              )}
             </FormControl>
+            {isServiceOrAddonAvailableInPackages(nodes.eventCode) && (
+              <CustomTooltip
+                title={locales[language].PART_OF_PACKAGE}
+                placement="right"
+                size="lg"
+                variant="outline"
+                color=""
+              >
+                <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+              </CustomTooltip>
+            )}
           </Box>
         }
       >

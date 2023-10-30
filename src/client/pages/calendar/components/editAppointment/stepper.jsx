@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import DoneIcon from "@mui/icons-material/Done";
 import Grid from "@mui/material/Grid";
 import { locales } from "@translations";
 import stepperStyle from "@components/CommonStyleConstants";
@@ -42,12 +41,6 @@ function Stepper({ stepDefinations, submitButtonCallBack, isDisableSubmitButton,
             <Box sx={stepperStyle().stepperStepsColumn}>
               {renderSelectedStepComponent(currentStep)}
               <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", marginTop: "15px" }}>
-                {/* {currentStep > 0 && (
-                  <Button sx={stepperStyle().backButtonsAppointment} onClick={back} disabled={currentStep <= 0}>
-                    {locales[language].BACK}
-                  </Button>
-                )} */}
-
                 <Button
                   sx={stepperStyle().proceedButtonsAppointmentNew}
                   onClick={() => submitButtonCallBack(proceed)} // proceed

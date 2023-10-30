@@ -17,8 +17,7 @@ const initialState = {
   multiRecurringWithStatusPayload: { state: "", data: [] },
   intakeFormData: {},
   practionerServices: { loading: false, data: [], error: "" },
-  getAddonsByService: { loading: false, data: [], error: "" },
-
+  getAddonsByService: { loading: false, data: [], error: "" }
 };
 
 export const appointmentSlice = createSlice({

@@ -4,15 +4,15 @@ import { useDispatch, useSelector } from "react-redux";
 
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import Backdrop from "@components/loader";
-import { SERVICE_TYPES } from "@config/app-config";
 import { first as _first, isEmpty } from "lodash";
-import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
+import { getAddonsByService } from "@redux/slices/appointmentSlice";
 import { getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import CustomTooltip from "../../../appointment/components/tootlTip";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
-
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
 function EditAddons({
   serviceSelection,
   serviceAddOns,
@@ -20,48 +20,42 @@ function EditAddons({
   isFormEditMode,
   locationId,
   selectedServiceData,
-  isServiceOrAddonAvailableInPackages
+  isServiceOrAddonAvailableInPackages,
+  appointmentDetails,
+  practitionerData
 }) {
   const [addonsByServices, setAddonsByServices] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const servicePackagesData = useSelector((state) => state?.servicePackage?.data?.data);
   const dispatch = useDispatch();
-
-  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
-  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
-  const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
 
   useEffect(() => {
     const serviceIdsList = [];
-    if (!isEmpty(selectedServiceData)) {
+    if (!isEmpty(selectedServiceData) && !isEmpty(practitionerData) && !isEmpty(appointmentDetails)) {
       const servicesList = [{ ...selectedServiceData }];
       servicesList.forEach((item) => {
-        if (item?.id) {
-          serviceIdsList.push(Number(item.id));
+        if (item?.eventTypeId) {
+          serviceIdsList.push(Number(item.eventTypeId));
         }
       });
 
       if (serviceIdsList?.length) {
-        // const payload = {
-        //   startDateTime:
-        //     appointmentDetails?.appointmentDate &&
-        //     moment(appointmentDetails?.appointmentDate).format(
-        //       DATE_CONFIG.YEAR_DATE_FORMAT + " " + DATE_CONFIG.HOUR_MINUTE
-        //     ),
-        //   employeeId: practitionerData?.id,
-        //   locationId,
-        //   eventInstanceId: appointmentDetails?.appointmentId, // appointment id
-        //   eventId: serviceIdsList[0], // service id
-        //   isAddon: true
-        // };
         const payload = {
-          serviceIdsList,
-          locationId
+          startDateTime:
+            appointmentDetails?.appointmentDate &&
+            moment(appointmentDetails?.appointmentDate).format(
+              DATE_CONFIG.YEAR_DATE_FORMAT + " " + DATE_CONFIG.HOUR_MINUTE
+            ),
+          employeeId: practitionerData?.id,
+          locationId,
+          eventInstanceId: appointmentDetails?.appointmentId, // appointment id
+          eventId: serviceIdsList[0], // service id
+          isAddon: true
         };
+
         setIsLoading(true);
-        dispatch(fetchAddonsByServices(payload))
+        dispatch(getAddonsByService(payload))
           .unwrap()
           .then((resp) => {
             setIsLoading(false);
@@ -81,7 +75,7 @@ function EditAddons({
           });
       }
     }
-  }, [selectedServiceData]);
+  }, [selectedServiceData, practitionerData, appointmentDetails]);
 
   const hasAddOns = (addOnsData) => {
     let hasAddOnsForSelectedServices = false;
@@ -96,28 +90,6 @@ function EditAddons({
     return hasAddOnsForSelectedServices;
   };
 
-  const isAddOnAvailableInPackages = (eventCode) => {
-    let addOnData;
-    if (servicePackagesData?.length) {
-      servicePackagesData.forEach((element) => {
-        if (
-          element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase() &&
-          element.services?.length
-        ) {
-          element.services.forEach((item) => {
-            if (
-              item.eventServiceType === SERVICE_TYPES.ADDONS &&
-              (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
-            ) {
-              addOnData = { ...item, quantity: element.quantity, packageId: element.id };
-              return "";
-            }
-          });
-        }
-      });
-    }
-    return addOnData;
-  };
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (

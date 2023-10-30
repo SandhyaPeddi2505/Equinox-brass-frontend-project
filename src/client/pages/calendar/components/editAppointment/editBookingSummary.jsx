@@ -9,6 +9,7 @@ import { useSelector } from "react-redux";
 import { CALCULATION_UNITS, GRATUITY, REGEX } from "@config/app-config";
 import { getPriceFormat } from "@utils/appointment";
 import EditGratuity from "./editGratuity";
+import { getFullServiceName } from "../../../../utils/appointment";
 
 export default function EditBookingSummary({
   selectedServiceData,
@@ -25,7 +26,7 @@ export default function EditBookingSummary({
   const [subTotal, setSubTotal] = useState(0);
   const [grandTotal, setGrandTotal] = useState(0);
   const [totalTax, setTotalTax] = useState(0);
-
+  console.log(selectedServiceData);
   // const subTotal = 190;
   const [gratuity, setGratuity] = useState(
     gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT
@@ -114,19 +115,25 @@ export default function EditBookingSummary({
         <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}></Grid>
         <Grid item lg={8}>
           <Box sx={{ display: "flex" }}>
-            <Typography sx={CalendarStyles().editBookingBoldText}>{selectedServiceData?.parentServiceName}</Typography>
-            {isServiceOrAddonAvailableInPackages("5237") && (
+            <Typography sx={CalendarStyles().editBookingBoldText}>
+              {getFullServiceName({
+                ...selectedServiceData,
+                name: selectedServiceData?.displayName,
+                parentServiceName: selectedServiceData?.masterServiceName
+              })}
+            </Typography>
+            {selectedServiceData?.isServicePackage && (
               <img style={CalendarStyles().servicePackageIcon} src={ServicePackagesIcon} />
             )}{" "}
           </Box>
         </Grid>
         <Grid item lg={1.5} sx={CalendarStyles().editBookingDigitStyle}>
-          {selectedServiceData?.taxPercentage}
+          {selectedServiceData?.isServicePackage ? 0 : selectedServiceData?.taxPercentage}
           {CALCULATION_UNITS.PERCENT}
         </Grid>
         <Grid item lg={1.5} sx={CalendarStyles().editBookingDigitStyle}>
           {currencyCode}
-          {selectedServiceData?.rate}
+          {selectedServiceData?.isServicePackage ? 0 : selectedServiceData?.rate}
         </Grid>
         {serviceAddOns &&
           serviceAddOns?.length > 0 &&
