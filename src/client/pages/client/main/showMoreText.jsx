@@ -22,7 +22,7 @@ const ShowMoreText = ({ text, maxWords }) => {
       {words.length > maxWords && (
         <span>
           <Button sx={ClientStyles().toggleShowText} onClick={toggleShowMore}>
-            {showMore ? locales[language].SHOW_MORE : locales[language].SHOW_LESS}
+            {showMore ? locales[language].SHOW_LESS : locales[language].SHOW_MORE}
           </Button>
         </span>
       )}
