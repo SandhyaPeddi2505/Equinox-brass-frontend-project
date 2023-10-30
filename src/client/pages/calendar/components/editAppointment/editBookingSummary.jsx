@@ -26,6 +26,7 @@ export default function EditBookingSummary({
   const [subTotal, setSubTotal] = useState(0);
   const [grandTotal, setGrandTotal] = useState(0);
   const [totalTax, setTotalTax] = useState(0);
+  const [packageMsg, setPackageMsg] = useState(null);
   const [gratuity, setGratuity] = useState(
     gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT
       ? gratuityData?.percentage
@@ -92,6 +93,31 @@ export default function EditBookingSummary({
     setGratuityDetails(getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount));
   }, [gratuity, customGratuityType, customGratuityValue, subTotal]);
 
+  const getPackageMsg = () => {
+    const serviceCount = selectedServiceData?.isServicePackage ? 1 : 0;
+    const addOnsCount =
+      serviceAddOns &&
+      serviceAddOns.length > 0 &&
+      serviceAddOns?.reduce((sum, x) => sum + (x?.isPackageAddon ? 1 : 0), 0);
+    if (serviceCount || addOnsCount) {
+      const serviceMsg = serviceCount
+        ? serviceCount + (serviceCount > 1 ? locales[language].SERVICES : locales[language].SERVICE)
+        : "";
+      const addOnMsg = addOnsCount
+        ? addOnsCount + (addOnsCount > 1 ? locales[language].ADD_ON : locales[language].ADD_ONS)
+        : " ";
+      setPackageMsg(serviceMsg + addOnMsg + locales[language].EDIT_SERVICE_PACKAGE_COUNT_MSG);
+    } else {
+      setPackageMsg(null);
+    }
+
+    return "";
+  };
+
+  useEffect(() => {
+    getPackageMsg();
+  }, [serviceAddOns, selectedServiceData]);
+
   return (
     <Box>
       <Grid container spacing={2}>
@@ -151,22 +177,12 @@ export default function EditBookingSummary({
           })}
 
         <Grid item lg={12}>
-          <Box sx={{ display: "flex" }}>
-            <img style={{ marginRight: "12px" }} src={InfoIcon} />
-            <Typography sx={CalendarStyles().editBookingInfoLine}>
-              {`${selectedServiceData?.isServicePackage ? 1 : 0}
-                ${locales[language].SERVICE} 
-                ${locales[language].AND}
-                ${
-                  serviceAddOns &&
-                  serviceAddOns.length > 0 &&
-                  serviceAddOns?.reduce((sum, x) => sum + (x?.isPackageAddon ? 1 : 0), 0)
-                }
-                ${
-                  locales[language].ADD_ONS
-                } are selected from package from regular thus payment will be carried out for regular only.`}
-            </Typography>
-          </Box>
+          {packageMsg && (
+            <Box sx={{ display: "flex" }}>
+              <img style={{ marginRight: "12px" }} src={InfoIcon} />
+              <Typography sx={CalendarStyles().editBookingInfoLine}>{packageMsg || " "}</Typography>
+            </Box>
+          )}
         </Grid>
         <Grid item lg={12}>
           <Grid item lg={12}>
@@ -198,24 +214,10 @@ export default function EditBookingSummary({
           <Divider></Divider>
         </Grid>
         <Grid item lg={8} sx={CalendarStyles().editBookingBoldText}>
-          Gratuity
+          {locales[language].GRATUITY}
         </Grid>
         <Grid item lg={3.0} sx={CalendarStyles().editBookingInfoText}>
-          {/* {`(${gratuity} ${customGratuityType})`}
-           */}
           {gratuity && (
-            // <Typography sx={CalendarStyles().paymentValue}>
-            //   {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
-            //     ? (customGratuityType === currencyCode && " ") ||
-            //       `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-            //     : `(${
-            //         gratuity === "dollar"
-            //           ? getPriceFormat(getPercentage(gratuityAmount, subTotal))
-            //           : getPriceFormat(gratuity)
-            //       }${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
-            //   {currencyCode}
-            //   {getPriceFormat(gratuityAmount)}
-            // </Typography>
             <Typography sx={CalendarStyles().paymentValue}>
               {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
                 ? (customGratuityType === currencyCode && " ") ||
