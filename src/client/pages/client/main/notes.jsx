@@ -341,6 +341,7 @@ const Notes = (props) => {
     setAddDescreption("");
     setAddNewClientClick(false);
     setEditClick(false);
+    deleteAnatomicalNotes();
   };
   const handleDialogOpen = (e) => {
     setNewAnchor(e.currentTarget);

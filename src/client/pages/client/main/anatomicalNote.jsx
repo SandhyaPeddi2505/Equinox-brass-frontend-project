@@ -56,7 +56,7 @@ export default function AddOtherDialog(props) {
     if (props.openInReadMode) {
       props.setOpenInReadMode(false);
     }
-    props.deleteAnatomicalNotes();
+    if (!props?.isAnatomicalNotEmpty) props.deleteAnatomicalNotes();
     props.onClose();
   };
   return (
