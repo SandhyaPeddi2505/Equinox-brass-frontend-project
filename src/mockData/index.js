@@ -29,7 +29,7 @@ const eventDetails = require("./eventDetails.json");
 const availableSlots = require("./availableSlots.json");
 const cancelReasons = require("./cancelReasons.json");
 const eventDetailsV2 = require("./eventDetailsV2.json");
-
+const getServices = require("./getServices.json");
 
 module.exports = () => ({
   serviceDetails,
@@ -62,5 +62,6 @@ module.exports = () => ({
   eventDetails,
   availableSlots,
   cancelReasons,
-  eventDetailsV2
+  eventDetailsV2,
+  getServices
 });

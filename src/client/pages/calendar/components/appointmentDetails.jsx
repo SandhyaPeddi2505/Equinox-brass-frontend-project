@@ -36,6 +36,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "@pages/practitioner/practitionerStyles";
 import moment from "moment";
 import IntakeForm from "./intakeForm";
+import EditExistingServices from "./editAppointment";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 
 const AppointmentDetails = () => {
@@ -52,6 +53,7 @@ const AppointmentDetails = () => {
   const filters= location?.state?.filters;
   const [isLoading, setLoading] = useState(true);
   const [isCheckIn, setIsCheckIn] = useState(false);
+  const [isGratuityUpdated, setIsGratuityUpdated] = useState(false);
   const [appointmentCancel, setAppointmentCancel] = useState(false);
   const [appointmentSuccess, setAppointmentSuccess] = useState(false);
   const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
@@ -65,6 +67,9 @@ const AppointmentDetails = () => {
   const [isLessThan24, setIsLessThan24] = useState(false);
   const [isPastAppointment, setIsPastAppointment] = useState(false);
   const [cardSelectionUpdated, setCardSelectionUpdated] = useState(null);
+  const [isEditServices, setIsEditServices] = useState(false);
+  const [currentStepInParent, setCurrentStepInParent] = useState(0);
+
   const [servicePackageData, setServicePackageData] = useState(null);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
@@ -92,10 +97,11 @@ const AppointmentDetails = () => {
       })
       .catch(() => {});
   }, []);
-  const fetchEventDetails = () => {
+  const fetchEventDetails = (appointmentId) => {
+    setIsGratuityUpdated(false);
     setLoading(true);
     const params = {
-      appointmentId: selectedEvent?.eventInstanceId,
+      appointmentId: appointmentId || selectedEvent?.eventInstanceId,
       clientId: selectedEvent?.clientId
     };
     dispatch(getEventDetails(params))
@@ -157,10 +163,10 @@ const AppointmentDetails = () => {
   }, [cardSelectionUpdated]);
 
   useEffect(() => {
-    if (isCheckIn || isPaid) {
+    if (isCheckIn || isPaid || isGratuityUpdated) {
       fetchEventDetails();
     }
-  }, [isCheckIn, isPaid]);
+  }, [isCheckIn, isPaid, isGratuityUpdated]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -215,6 +221,14 @@ const AppointmentDetails = () => {
   const navigateToClient = (clientId) => {
     navigate(`/client/details/${clientId}`);
   };
+  const handleEditAppointment = (isAddon) => {
+    setIsEditServices(true);
+    if (isAddon) {
+      setCurrentStepInParent(1);
+    } else {
+      setCurrentStepInParent(0);
+    }
+  };
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -227,6 +241,18 @@ const AppointmentDetails = () => {
           calendarView={calendarView}
         />
       )}
+      {isEditServices && (
+        <EditExistingServices
+          fetchEventDetails={fetchEventDetails}
+          appointmentDetails={appointmentDetails}
+          handleClose={() => setIsEditServices(false)}
+          currentStepInParent={currentStepInParent}
+          servicePackageData={servicePackageData}
+          currencyCode={currencyCode}
+          gratuityData={appointmentDetails?.customer?.servicePaymentDetails?.gratuity}
+        />
+      )}
+
       {isOpenAppointmentDialog && (
         <RescheduleAppointment
           appointmentDetails={appointmentDetails}
@@ -413,8 +439,10 @@ const AppointmentDetails = () => {
             })}
             currencyCode={currencyCode}
             setCardSelectionUpdated={setCardSelectionUpdated}
+            handleEditAppointment={handleEditAppointment}
             isPenaltyChecked={appointmentDetails?.isPenaltyChecked}
             servicePackageData={servicePackageData}
+            setIsGratuityUpdated={setIsGratuityUpdated}
           />
         </Grid>
       </Grid>

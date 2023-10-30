@@ -166,3 +166,6 @@ export const convertDateToAMPM = (date) => {
 export const getMomentDate = (date) => {
   return moment(date, DATE_CONFIG.DATETIME_FORMAT).toDate();
 };
+export const getDayDateFormat = (date) => {
+  return moment(date).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT}`);
+};
