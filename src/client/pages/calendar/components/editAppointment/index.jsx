@@ -59,7 +59,7 @@ function EditExistingServices({
   const selectedService = watch("service");
 
   const handleAddOnChange = (addon) => {
-    const index = serviceAddOns.findIndex((item) => item.id === addon.id && item.serviceId === addon.serviceId);
+    const index = serviceAddOns.findIndex((item) => item.eventTypeId === addon.eventTypeId);
     if (serviceAddOns?.length && index !== -1) {
       serviceAddOns.splice(index, 1);
       setServiceAddOns([...serviceAddOns]);

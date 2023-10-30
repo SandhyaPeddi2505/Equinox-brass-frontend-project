@@ -141,7 +141,7 @@ export default function EditBookingSummary({
             return (
               <>
                 <Grid item lg={8} sx={CalendarStyles().editBookingGreyText}>
-                  {item?.name}
+                  {item?.displayName}
                 </Grid>
                 <Grid item lg={1.5} sx={CalendarStyles().editBookingDigitStyle}>
                   {item?.taxPercentage || 0}%

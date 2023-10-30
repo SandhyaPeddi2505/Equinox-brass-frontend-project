@@ -14,10 +14,8 @@ import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
 function EditAddons({
-  serviceSelection,
   serviceAddOns,
   handleAddOnChange,
-  isFormEditMode,
   locationId,
   selectedServiceData,
   isServiceOrAddonAvailableInPackages,
@@ -60,7 +58,7 @@ function EditAddons({
           .then((resp) => {
             setIsLoading(false);
             if (resp) {
-              setAddonsByServices(resp);
+              setAddonsByServices(resp?.servicesResponse);
             }
           })
           .catch((err) => {
@@ -78,18 +76,9 @@ function EditAddons({
   }, [selectedServiceData, practitionerData, appointmentDetails]);
 
   const hasAddOns = (addOnsData) => {
-    let hasAddOnsForSelectedServices = false;
-    if (addOnsData?.length) {
-      addonsByServices.forEach((element) => {
-        if (element.addons?.length) {
-          hasAddOnsForSelectedServices = true;
-          return hasAddOnsForSelectedServices;
-        }
-      });
-    }
-    return hasAddOnsForSelectedServices;
+    return _first(addOnsData)?.services?.length > 0;
   };
-
+  console.log(hasAddOns(addonsByServices));
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
@@ -98,63 +87,54 @@ function EditAddons({
       {(hasAddOns(addonsByServices) && (
         <>
           <Grid container>
-            {addonsByServices.map((service) => {
-              const serviceDetails =
-                serviceSelection?.length > 0 && serviceSelection.find((e) => e?.id === service.serviceId);
-              if (service.addons?.length) {
-                return (
-                  <Grid item lg={12} md={12} key={service.serviceId}>
-                    <Typography sx={AppointmentStyles().dialogTitle} key={service.serviceId}>
-                      {getFullServiceName({
-                        ...serviceDetails,
-                        parentServiceName: serviceDetails?.masterServicesName || serviceDetails?.parentServiceName
-                      })}{" "}
-                    </Typography>
+            <Grid item lg={12} md={12}>
+              <Typography sx={AppointmentStyles().dialogTitle}>
+                {getFullServiceName({
+                  name: selectedServiceData?.displayName,
+                  parentServiceName: selectedServiceData?.masterServicesName
+                })}{" "}
+              </Typography>
 
-                    {service.addons.map((item) => {
-                      const addOnPackage = isServiceOrAddonAvailableInPackages(item.eventCode, true);
-                      return (
-                        <Grid item lg={12} md={12} key={item.id} sx={{ display: "flex", paddingRight: "10px" }}>
-                          <FormControlLabel
-                            key={item.id}
-                            disabled={isFormEditMode}
-                            sx={{ ...AppointmentStyles().anyPractitioner, marginRight: "5px" }}
-                            control={<Checkbox disableRipple sx={AppointmentStyles().checkBoxStyle} />}
-                            label={item.name}
-                            checked={
-                              serviceAddOns?.length &&
-                              serviceAddOns.findIndex((e) => e.id === item.id && e.serviceId === service.serviceId) !==
-                                -1
-                            }
-                            onChange={() =>
-                              handleAddOnChange({
-                                ...item,
-                                isPackageAddon: Boolean(addOnPackage),
-                                quantity: addOnPackage ? addOnPackage.quantity : 0,
-                                serviceName: service.serviceName,
-                                parentServiceName: serviceDetails?.parentServiceName,
-                                serviceId: service.serviceId
-                              })
-                            }
-                          />
-                          {isServiceOrAddonAvailableInPackages(item.eventCode, true) && (
-                            <CustomTooltip
-                              title={locales[language].PART_OF_PACKAGE}
-                              placement="right"
-                              size="lg"
-                              variant="outline"
-                              color=""
-                            >
-                              <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
-                            </CustomTooltip>
-                          )}
-                        </Grid>
-                      );
-                    })}
+              {_first(addonsByServices)?.services?.map((item) => {
+                const addOnPackage = isServiceOrAddonAvailableInPackages(item.eventCode, true);
+                return (
+                  <Grid item lg={12} md={12} key={item.eventTypeId} sx={{ display: "flex", paddingRight: "10px" }}>
+                    <FormControlLabel
+                      key={item.eventTypeId}
+                      sx={{ ...AppointmentStyles().anyPractitioner, marginRight: "5px" }}
+                      control={<Checkbox disableRipple sx={AppointmentStyles().checkBoxStyle} />}
+                      label={item.displayName}
+                      checked={
+                        serviceAddOns?.length &&
+                        serviceAddOns.findIndex((e) => e.eventTypeId === item.eventTypeId) !== -1
+                      }
+                      onChange={() =>
+                        handleAddOnChange({
+                          ...item,
+                          isPackageAddon: Boolean(addOnPackage),
+                          quantity: addOnPackage ? addOnPackage.quantity : 0,
+                          serviceName: selectedServiceData?.displayName,
+                          parentServiceName: selectedServiceData?.masterServicesName,
+                          serviceId: selectedServiceData?.eventTypeId,
+                          rate: item?.unitCostBeforeTax
+                        })
+                      }
+                    />
+                    {isServiceOrAddonAvailableInPackages(item.eventCode, true) && (
+                      <CustomTooltip
+                        title={locales[language].PART_OF_PACKAGE}
+                        placement="right"
+                        size="lg"
+                        variant="outline"
+                        color=""
+                      >
+                        <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                      </CustomTooltip>
+                    )}
                   </Grid>
                 );
-              }
-            })}
+              })}
+            </Grid>
           </Grid>
         </>
       )) || <Typography>{locales[language].NO_ADDONS_FOUND}</Typography>}
