@@ -35,11 +35,11 @@ function ServicesTreeView({
 
   // searching if service is available in nested services or not
   const isNodeAvailable = (searchParam, node) => {
-    if (node.isServiceGroup || node.eventServiceType === SERVICE_TYPES.REGULAR) {
+    if (node?.isServiceGroup || node?.eventServiceType === SERVICE_TYPES.REGULAR) {
       if (searchParam) {
-        return node.name.includes(searchParam) || getAllChild([node], searchParam)?.length;
+        return node?.name?.includes(searchParam) || getAllChild([node], searchParam)?.length;
       }
-      return !searchParam && node.serviceGroupId === selectedGroupId;
+      return !searchParam && node?.serviceGroupId === selectedGroupId;
     }
     return false;
   };
@@ -52,12 +52,12 @@ function ServicesTreeView({
   };
 
   const renderTree = (nodes) => {
-    const isDisabled = nodes.isServiceGroup || isDisableFormValues;
+    const isDisabled = nodes?.isServiceGroup || isDisableFormValues;
     return (
       <TreeItem
-        key={nodes.eventTypeId}
-        nodeId={nodes.eventTypeId}
-        onClick={() => handleExpandClick(nodes.eventTypeId)}
+        key={nodes?.eventTypeId}
+        nodeId={nodes?.eventTypeId}
+        onClick={() => handleExpandClick(nodes?.eventTypeId)}
         label={
           <Box sx={{ pointerEvents: isDisabled ? "none" : "", display: "flex" }}>
             <FormControl>
@@ -76,21 +76,21 @@ function ServicesTreeView({
                             setSelectedServiceData({
                               ...getServiceBasedOnId(servicesByLocation, Number(e?.target?.value)),
                               rate: nodes?.unitCostBeforeTax,
-                              isServicePackage: !_isEmpty(isServiceOrAddonAvailableInPackages(nodes.eventCode))
+                              isServicePackage: !_isEmpty(isServiceOrAddonAvailableInPackages(nodes?.eventCode))
                             });
                           }}
-                          checked={nodes.isServiceGroup || nodes.eventTypeId === Number(selectedService)}
-                          sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : {}}
+                          checked={nodes?.isServiceGroup || nodes?.eventTypeId === Number(selectedService)}
+                          sx={nodes?.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : {}}
                         />
                       }
                       label={nodes?.displayName || nodes?.name}
-                      value={nodes.eventTypeId}
+                      value={nodes?.eventTypeId}
                     />
                   </RadioGroup>
                 )}
               />
             </FormControl>
-            {isServiceOrAddonAvailableInPackages(nodes.eventCode) && (
+            {isServiceOrAddonAvailableInPackages(nodes?.eventCode) && (
               <CustomTooltip
                 title={locales[language].PART_OF_PACKAGE}
                 placement="right"
@@ -104,8 +104,8 @@ function ServicesTreeView({
           </Box>
         }
       >
-        {Array.isArray(nodes.services)
-          ? nodes.services.map((node) => {
+        {Array.isArray(nodes?.services)
+          ? nodes?.services?.map((node) => {
               if (isNodeAvailable(searchParam, node)) {
                 return renderTree(node);
               }
