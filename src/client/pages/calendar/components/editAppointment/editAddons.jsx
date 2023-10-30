@@ -20,13 +20,23 @@ function EditAddons({
   selectedServiceData,
   isServiceOrAddonAvailableInPackages,
   appointmentDetails,
-  practitionerData
+  practitionerData,
+  selectedService,
+  setValue
 }) {
   const [addonsByServices, setAddonsByServices] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (!isEmpty(appointmentDetails) && !selectedService) {
+      console.log("asdfdghdghfghf");
+
+      setValue("service", appointmentDetails?.customer?.serviceDetail?.id);
+    }
+  }, [selectedService, appointmentDetails]);
 
   useEffect(() => {
     const serviceIdsList = [];
@@ -78,7 +88,6 @@ function EditAddons({
   const hasAddOns = (addOnsData) => {
     return _first(addOnsData)?.services?.length > 0;
   };
-  console.log(hasAddOns(addonsByServices));
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
@@ -91,7 +100,7 @@ function EditAddons({
               <Typography sx={AppointmentStyles().dialogTitle}>
                 {getFullServiceName({
                   name: selectedServiceData?.displayName,
-                  parentServiceName: selectedServiceData?.masterServicesName
+                  parentServiceName: selectedServiceData?.masterServicesName || selectedServiceData?.parentServiceName
                 })}{" "}
               </Typography>
 
@@ -111,7 +120,7 @@ function EditAddons({
                       onChange={() =>
                         handleAddOnChange({
                           ...item,
-                          isPackageAddon: Boolean(addOnPackage),
+                          isPackageAddon: Boolean(!isEmpty(addOnPackage)),
                           quantity: addOnPackage ? addOnPackage.quantity : 0,
                           serviceName: selectedServiceData?.displayName,
                           parentServiceName: selectedServiceData?.masterServicesName,

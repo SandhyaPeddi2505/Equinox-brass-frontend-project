@@ -11,15 +11,7 @@ import { useSelector } from "react-redux";
 import stepperStyle from "@components/CommonStyleConstants";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 
-function EditTitle({
-  isServices,
-  customerData,
-  appointmentDate,
-  practitionerData,
-  handleClose,
-  setCurrentStep,
-  currentStep
-}) {
+function EditTitle({ customerData, appointmentDate, practitionerData, handleClose, setCurrentStep, currentStep }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const back = () => {
@@ -36,7 +28,9 @@ function EditTitle({
           </Typography>
         )}
         <Typography>
-          {isServices ? locales[language].EDIT_SERVICE_FOR : locales[language].EDIT_ADDONS_FOR}{" "}
+          {currentStep == 0
+            ? locales[language].EDIT_SERVICE_FOR
+            : (currentStep === 1 && locales[language].EDIT_ADDONS_FOR) || locales[language].EDIT_APPOINTMENT_FOR}{" "}
           <span style={{ fontWeight: "600" }}>
             {customerData?.firstname} {customerData?.lastname}
           </span>

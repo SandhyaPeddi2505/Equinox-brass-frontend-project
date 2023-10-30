@@ -11,6 +11,7 @@ import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
+import { getServiceBasedOnId } from "../../../../utils/appointment";
 
 function EditServices({
   appointmentDetails,
@@ -20,7 +21,8 @@ function EditServices({
   setSelectedServiceData,
   setExpanded,
   expanded,
-  isServiceOrAddonAvailableInPackages
+  isServiceOrAddonAvailableInPackages,
+  setValue
 }) {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -51,10 +53,19 @@ function EditServices({
   }, [appointmentDetails, practitionerData]);
 
   useEffect(() => {
+    if (!_isEmpty(appointmentDetails) && servicesByLocation?.length && !selectedService) {
+      setValue(
+        "service",
+        getServiceBasedOnId(servicesByLocation, Number(appointmentDetails?.customer?.serviceDetail?.id))?.eventTypeId
+      );
+    }
+  }, [selectedService, appointmentDetails, servicesByLocation]);
+  useEffect(() => {
     if (!_isEmpty(appointmentDetails) && servicesByLocation?.length) {
       const defaultGroup = servicesByLocation?.find(
         (e) => e.serviceGroupId === appointmentDetails?.customer?.serviceDetail?.serviceGroupId
       )?.serviceGroupId;
+
       setSelectedGroupId(defaultGroup || _first(servicesByLocation)?.serviceGroupId);
     } else {
       setSelectedGroupId(null);

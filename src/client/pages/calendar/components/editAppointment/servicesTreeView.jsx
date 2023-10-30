@@ -35,7 +35,7 @@ function ServicesTreeView({
 
   // searching if service is available in nested services or not
   const isNodeAvailable = (searchParam, node) => {
-    if (node.eventServiceType === SERVICE_TYPES.REGULAR) {
+    if (node.isServiceGroup || node.eventServiceType === SERVICE_TYPES.REGULAR) {
       if (searchParam) {
         return node.name.includes(searchParam) || getAllChild([node], searchParam)?.length;
       }

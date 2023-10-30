@@ -128,7 +128,7 @@
   "ALL": "All",
   "RATE": "Rate",
   "COMPLIMENTARY": "Complimentary",
-  "APPOINTMENT_CANCELLED":"Appointment Cancelled",
+  "APPOINTMENT_CANCELLED": "Appointment Cancelled",
   "CREATE_SERVICE": "Create Service",
   "ADDON_SERVICES": "Add on services",
   "SERVICE_GROUP": "Service Group",
@@ -340,8 +340,8 @@
   "NO_SHOW": "NO SHOW",
   "CANECLED": "CANCELED",
   "SCHEDULED": "SCHEDULED",
-  "ON":"On",
-  "BY":"By",
+  "ON": "On",
+  "BY": "By",
   "MODIFIED_DATE": "Modified Date",
   "CREATED_DATE": "Created Date",
   "MODIFIED_BY": "modified By",
@@ -563,6 +563,6 @@
   "EDIT_ADDONS_FOR": "Edit Add-Ons for",
   "UPDATE": "Update",
   "PENALTY_CHARGES_APPLIED": "Penalty Charges Applied",
-  "REASON_OF_CANCELATION":"Reason of Cancelation"
-
+  "REASON_OF_CANCELATION": "Reason of Cancelation",
+  "EDIT_APPOINTMENT_FOR": "Edit appointment for"
 }

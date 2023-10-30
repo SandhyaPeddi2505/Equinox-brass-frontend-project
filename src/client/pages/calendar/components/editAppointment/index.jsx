@@ -38,16 +38,22 @@ function EditExistingServices({
 
   useEffect(() => {
     if (!_isEmpty(appointmentDetails) && !_isEmpty(customerData)) {
-      setValue("service", customerData?.serviceDetail?.id?.toString());
       setExpanded([appointmentDetails?.parentServiceId]);
       setSelectedServiceData({
         ...customerData?.serviceDetail,
+        displayName: customerData?.serviceDetail?.name,
+        eventTypeId: customerData?.serviceDetail?.id,
         parentServiceName: appointmentDetails?.parentServiceName
       });
       if (customerData?.serviceDetail?.addons?.length)
         setServiceAddOns(
           customerData?.serviceDetail?.addons.map((item) => {
-            return { ...item, serviceId: customerData?.serviceDetail?.id };
+            return {
+              ...item,
+              displayName: item.name,
+              eventTypeId: item.id,
+              serviceId: customerData?.serviceDetail?.id
+            };
           })
         );
     }
@@ -73,23 +79,27 @@ function EditExistingServices({
 
   const isServiceOrAddonAvailableInPackages = (eventCode, isAddon) => {
     let serviceData;
-
-    servicePackageData.forEach((element) => {
-      if (element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase() && element.services?.length) {
-        element.services.forEach((item) => {
-          if (
-            isAddon
-              ? item.eventServiceType === SERVICE_TYPES.ADDONS
-              : item.eventServiceType === SERVICE_TYPES.REGULAR &&
-                (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
-          ) {
-            serviceData = { ...item, quantity: element.quantity, packageId: element.id };
-            return "";
-          }
-        });
-      }
-    });
-    return serviceData;
+    if (servicePackageData?.length) {
+      servicePackageData.forEach((element) => {
+        if (
+          element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase() &&
+          element.services?.length
+        ) {
+          element.services.forEach((item) => {
+            if (
+              isAddon
+                ? item.eventServiceType === SERVICE_TYPES.ADDONS
+                : item.eventServiceType === SERVICE_TYPES.REGULAR &&
+                  (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
+            ) {
+              serviceData = { ...item, quantity: element.quantity, packageId: element.id };
+              return "";
+            }
+          });
+        }
+      });
+      return serviceData;
+    }
   };
   const stepDefinations = [
     {
@@ -97,6 +107,7 @@ function EditExistingServices({
       caption: locales[language].SERVICES,
       renderComponent: (
         <EditServices
+          setValue={setValue}
           control={control}
           appointmentDetails={appointmentDetails}
           practitionerData={practitionerData}
@@ -114,6 +125,8 @@ function EditExistingServices({
       caption: locales[language].ADDONS,
       renderComponent: (
         <EditAddons
+          setValue={setValue}
+          selectedService={selectedService}
           selectedServiceData={selectedServiceData}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
@@ -158,7 +171,9 @@ function EditExistingServices({
     });
     return currentStep === 0
       ? !Number(selectedService)
-      : customerData?.serviceDetail?.addons?.length > 0 && areArraysOfObjectsEqual(existingAddons, newAddons);
+      : currentStep === 2 &&
+          customerData?.serviceDetail?.addons?.length > 0 &&
+          areArraysOfObjectsEqual(existingAddons, newAddons);
   };
 
   return (
@@ -171,7 +186,6 @@ function EditExistingServices({
       PaperProps={DialogStyles().dialogBoxPaperProps}
     >
       <Title
-        isServices={currentStep === 0}
         customerData={customerData}
         appointmentDate={appointmentDate}
         practitionerData={practitionerData}

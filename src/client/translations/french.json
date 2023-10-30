@@ -12,7 +12,7 @@
   "CITY": "Ville",
   "ADDRESS_LINE1": "Adresse Ligne 1",
   "ADDRESS_LINE2": "Adresse Ligne 2",
-  "APPOINTMENT_CANCELLED":"Rendez-vous annulé",
+  "APPOINTMENT_CANCELLED": "Rendez-vous annulé",
   "ZIP": "Zip",
   "REGISTER_EMPLOYEE": "Inscrire un employé",
   "REGISTER": "Enregistrer",
@@ -195,8 +195,8 @@
   "FEMALE": "Femelle",
   "VISA": "Visa",
   "DONE": "Fait",
-  "ON":"Sur",
-  "BY":"Par",
+  "ON": "Sur",
+  "BY": "Par",
   "CARD_ON_FILE": "Carte au dossier",
   "PROFILE_UPDATION": "Les détails du profil ont été mis à jour avec succès",
   "APPOINTMENT_HISTORY": "Historique des rendez-vous",
@@ -533,5 +533,6 @@
   "EDIT_SERVICE_FOR": "Service d’édition pour",
   "AVAILABLE_FOR": "disponibles pour les praticiens",
   "PENALTY_CHARGES_APPLIED": "Frais de pénalité appliqués",
-  "REASON_OF_CANCELATION":"Raison de l'annulation"
+  "REASON_OF_CANCELATION": "Raison de l'annulation",
+  "EDIT_APPOINTMENT_FOR": "Modifier le rendez-vous pour"
 }
