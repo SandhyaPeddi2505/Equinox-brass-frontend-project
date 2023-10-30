@@ -249,7 +249,7 @@ const AddNewClient = (props) => {
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Box sx={ClientStyles().dialogTitle}>
                   <DialogTitle id="customized-dialog-title" sx={ClientStyles().addNotesTitle}>
-                    Add New Client
+                    {locales[language].ADD_NEW_CLIENT}
                   </DialogTitle>
                   <Close sx={ClientStyles().addNewCloseButton} onClick={handleClose}></Close>
                 </Box>
