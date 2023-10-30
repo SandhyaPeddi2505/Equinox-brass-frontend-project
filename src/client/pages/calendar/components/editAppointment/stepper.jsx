@@ -43,11 +43,11 @@ function Stepper({ stepDefinations, submitButtonCallBack, isDisableSubmitButton,
             <Box sx={stepperStyle().stepperStepsColumn}>
               {renderSelectedStepComponent(currentStep)}
               <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", marginTop: "15px" }}>
-                {currentStep > 0 && (
+                {/* {currentStep > 0 && (
                   <Button sx={stepperStyle().backButtonsAppointment} onClick={back} disabled={currentStep <= 0}>
                     {locales[language].BACK}
                   </Button>
-                )}
+                )} */}
 
                 <Button
                   sx={stepperStyle().proceedButtonsAppointmentNew}

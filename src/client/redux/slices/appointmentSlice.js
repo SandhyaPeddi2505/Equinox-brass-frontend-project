@@ -15,7 +15,10 @@ const initialState = {
   recurringPayloadCheck: { state: "", data: {} },
   multiRecurringPayload: { state: "", data: [] },
   multiRecurringWithStatusPayload: { state: "", data: [] },
-  intakeFormData: {}
+  intakeFormData: {},
+  practionerServices: { loading: false, data: [], error: "" },
+  getAddonsByService: { loading: false, data: [], error: "" },
+
 };
 
 export const appointmentSlice = createSlice({
@@ -168,6 +171,24 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(getAddonsByService.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(getAddonsByService.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getAddonsByService.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
     builder.addCase(zeroDollarTransaction.pending, (state) => {
       state.loading = true;
       state.error = "";
@@ -181,6 +202,24 @@ export const appointmentSlice = createSlice({
       state.error = "";
     });
     builder.addCase(zeroDollarTransaction.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
+    builder.addCase(practionerServices.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(practionerServices.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(practionerServices.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true };
       state.error = ""; // action.error.message;
@@ -229,6 +268,9 @@ export const zeroDollarTransaction = createAsyncThunk("zeroDollarTransaction", (
   return apiCall({ url: APPOINTMENTS.zeroDollarTransaction(), method: "POST", data }).then((response) => response);
 });
 
+export const practionerServices = createAsyncThunk("practionerServices", (data) => {
+  return apiCall({ url: APPOINTMENTS.practionerServices(), method: "POST", data }).then((response) => response);
+});
 export const getAddCardToken = createAsyncThunk("getAddCardToken", (data) => {
   return apiCall({ url: APPOINTMENTS.getAddCardToken(), method: "POST", data }).then((response) => response);
 });
@@ -253,6 +295,13 @@ export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (
       eventTypeIds: data.serviceIdsList,
       locationId: data.locationId
     }
+  }).then((response) => response);
+});
+export const getAddonsByService = createAsyncThunk("getAddonsByService", (data) => {
+  return apiCall({
+    url: APPOINTMENTS.getAddonsByService(),
+    method: "POST",
+    data
   }).then((response) => response);
 });
 export const fetcCheckAvailiblityServices = createAsyncThunk("fetcCheckAvailiblityServices", (data) => {

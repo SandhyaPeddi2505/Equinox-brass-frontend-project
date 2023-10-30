@@ -64,7 +64,7 @@ function ServicesTreeView({
                   <RadioGroup aria-labelledby="demo-radio-buttons-group-label" {...field}>
                     {" "}
                     <FormControlLabel
-                      sx={DialogStyles().radioLabel}
+                      sx={{ ...DialogStyles().radioLabel, display: "flex" }}
                       control={
                         <Radio
                           onChange={(e) => {

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import {
   Box,
   Button,
@@ -62,7 +62,8 @@ export default function PaymentDetails({
   setCardSelectionUpdated,
   handleEditAppointment,
   isPenaltyChecked,
-  servicePackageData
+  servicePackageData,
+  setIsGratuityUpdated
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -325,6 +326,7 @@ export default function PaymentDetails({
         );
         setLoading(false);
         setIsEdit(false);
+        setIsGratuityUpdated(true);
       })
       .catch((err) => {
         dispatch(
@@ -335,6 +337,7 @@ export default function PaymentDetails({
           })
         );
         setLoading(false);
+        setIsGratuityUpdated(false);
       });
   };
 

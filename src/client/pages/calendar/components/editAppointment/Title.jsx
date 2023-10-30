@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, DialogTitle, Typography } from "@mui/material";
+import { Box, DialogTitle, Typography, Button } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import { locales } from "@translations";
@@ -8,15 +8,33 @@ import moment from "moment";
 import { first as _first, isEmpty as _isEmpty } from "lodash";
 import { TIME_FORMAT } from "@config/app-config";
 import { useSelector } from "react-redux";
+import stepperStyle from "@components/CommonStyleConstants";
+import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 
-function EditTitle({ isServices, customerData, appointmentDate, practitionerData, handleClose }) {
+function EditTitle({
+  isServices,
+  customerData,
+  appointmentDate,
+  practitionerData,
+  handleClose,
+  setCurrentStep,
+  currentStep
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const back = () => {
+    setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
+  };
   return (
     <Box sx={DialogStyles().appointmentDialogWrapper}>
       <DialogTitle sx={{ paddingBottom: "10px" }} id="customized-dialog-title">
         {" "}
+        {currentStep > 0 && (
+          <Typography sx={{ color: "gray", cursor: "pointer" }} onClick={back} disabled={currentStep <= 0}>
+            <img src={leftBackArrow} style={{ marginRight: "8px" }} />
+            {locales[language].BACK}
+          </Typography>
+        )}
         <Typography>
           {isServices ? locales[language].EDIT_SERVICE_FOR : locales[language].EDIT_ADDONS_FOR}{" "}
           <span style={{ fontWeight: "600" }}>

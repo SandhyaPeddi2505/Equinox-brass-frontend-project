@@ -3,12 +3,14 @@ import { Box, Tabs, Tab, Typography } from "@mui/material";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import { first as _first, isEmpty as _isEmpty } from "lodash";
-import { fetchServicesByLocationIdAndTrainer } from "@redux/slices/appointmentSlice";
+import { fetchServicesByLocationIdAndTrainer, practionerServices } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
 import { getGroupIconURL } from "@utils/appointment";
 import ServicesTreeView from "./servicesTreeView";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
 
 function EditServices({
   appointmentDetails,
@@ -17,12 +19,18 @@ function EditServices({
   selectedService,
   setSelectedServiceData,
   setExpanded,
-  expanded
+  expanded,
+  servicePackageData
 }) {
+  console.log(servicePackageData, "servicePackageDatas");
+  console.log(appointmentDetails, "appointmentDetails");
+
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
+  console.log(servicesByLocation, "servicesByLocation");
+  console.log(useSelector((state) => state));
   const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
 
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState([]);
@@ -31,7 +39,19 @@ function EditServices({
   useEffect(() => {
     if (!_isEmpty(appointmentDetails) && !_isEmpty(practitionerData)) {
       const payload = { locationId: appointmentDetails?.locationId, trainerId: practitionerData?.id };
-
+      // const payload = {
+      //   startDateTime:
+      //     appointmentDetails?.appointmentDate &&
+      //     moment(appointmentDetails?.appointmentDate).format(
+      //       DATE_CONFIG.YEAR_DATE_FORMAT + " " + DATE_CONFIG.HOUR_MINUTE
+      //     ),
+      //   employeeId: practitionerData?.id,
+      //   locationId: appointmentDetails?.locationId,
+      //   eventInstanceId: appointmentDetails?.appointmentId, // appointment id
+      //   eventId: "", // service id
+      //   isAddon: false
+      // };
+      // dispatch(practionerServices(payload));
       dispatch(fetchServicesByLocationIdAndTrainer(payload));
     }
   }, [appointmentDetails, practitionerData]);

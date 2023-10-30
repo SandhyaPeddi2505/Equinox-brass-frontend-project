@@ -541,10 +541,16 @@ export const APPOINTMENTS = {
   },
   getIntakeFormStatus: (userId) => {
     return `${API_BASE_ENDPOINT}global-assessments/v2/assessments/user/${userId}/summary`;
-  }
+  },
   // updateAppointment: () => {
   //   return `${API_BASE_ENDPOINT}event-manager-service/events/rescheduleEvent`;
   // }
+  practionerServices: () => {
+    return `${API_BASE_ENDPOINT}event-service/v1/type/practitioner/services`;
+  },
+  getAddonsByService: () => {
+    return `${API_BASE_ENDPOINT}event-service/v1/type/practitioner/services`;
+  }
 };
 
 export const User = {};

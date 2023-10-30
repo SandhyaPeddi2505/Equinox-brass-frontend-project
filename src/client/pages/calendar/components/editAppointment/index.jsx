@@ -13,7 +13,14 @@ import { areArraysOfObjectsEqual } from "../../../../utils/calender";
 import RescheduleStyles from "@pages/appointment/dialog/rescheduleAppointment/RescheduleStyles";
 import EditBookingSummary from "./editBookingSummary";
 
-function EditExistingServices({ appointmentDetails, handleClose, currentStepInParent }) {
+function EditExistingServices({
+  appointmentDetails,
+  handleClose,
+  currentStepInParent,
+  servicePackageData,
+  currencyCode,
+  gratuityData
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -46,7 +53,6 @@ function EditExistingServices({ appointmentDetails, handleClose, currentStepInPa
   }, [appointmentDetails, customerData]);
 
   const onSubmit = (data) => {
-    console.log(data, serviceAddOns);
     handleClose();
   };
   const selectedService = watch("service");
@@ -73,6 +79,7 @@ function EditExistingServices({ appointmentDetails, handleClose, currentStepInPa
           setSelectedServiceData={setSelectedServiceData}
           setExpanded={setExpanded}
           expanded={expanded}
+          servicePackageData={servicePackageData}
         />
       )
     },
@@ -86,6 +93,8 @@ function EditExistingServices({ appointmentDetails, handleClose, currentStepInPa
           handleAddOnChange={handleAddOnChange}
           serviceSelection={[{ ...selectedServiceData }]}
           locationId={appointmentDetails?.locationId}
+          appointmentDetails={appointmentDetails}
+          practitionerData={practitionerData}
         />
       )
     },
@@ -93,7 +102,13 @@ function EditExistingServices({ appointmentDetails, handleClose, currentStepInPa
       stepCount: 2,
       caption: locales[language].ADDONS,
       renderComponent: (
-        <EditBookingSummary selectedServiceData={selectedServiceData} />
+        <EditBookingSummary
+          selectedServiceData={selectedServiceData}
+          serviceAddOns={serviceAddOns}
+          setServiceAddOns={setServiceAddOns}
+          currencyCode={currencyCode}
+          gratuityData={gratuityData}
+        />
       )
     }
   ];
@@ -133,6 +148,8 @@ function EditExistingServices({ appointmentDetails, handleClose, currentStepInPa
         appointmentDate={appointmentDate}
         practitionerData={practitionerData}
         handleClose={handleClose}
+        currentStep={currentStep}
+        setCurrentStep={setCurrentStep}
       />
       <DialogContent sx={{ paddingTop: "0" }}>
         <Divider />

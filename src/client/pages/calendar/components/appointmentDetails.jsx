@@ -51,6 +51,7 @@ const AppointmentDetails = () => {
   const calendarView = location?.state?.calendarView;
   const [isLoading, setLoading] = useState(true);
   const [isCheckIn, setIsCheckIn] = useState(false);
+  const [isGratuityUpdated, setIsGratuityUpdated] = useState(false)
   const [appointmentCancel, setAppointmentCancel] = useState(false);
   const [appointmentSuccess, setAppointmentSuccess] = useState(false);
   const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
@@ -95,6 +96,7 @@ const AppointmentDetails = () => {
       .catch(() => {});
   }, []);
   const fetchEventDetails = () => {
+    setIsGratuityUpdated(false);
     setLoading(true);
     const params = {
       appointmentId: selectedEvent?.eventInstanceId,
@@ -159,10 +161,10 @@ const AppointmentDetails = () => {
   }, [cardSelectionUpdated]);
 
   useEffect(() => {
-    if (isCheckIn || isPaid) {
+    if (isCheckIn || isPaid || isGratuityUpdated) {
       fetchEventDetails();
     }
-  }, [isCheckIn, isPaid]);
+  }, [isCheckIn, isPaid, isGratuityUpdated]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -238,6 +240,9 @@ const AppointmentDetails = () => {
           appointmentDetails={appointmentDetails}
           handleClose={() => setIsEditServices(false)}
           currentStepInParent={currentStepInParent}
+          servicePackageData={servicePackageData}
+          currencyCode={currencyCode}
+          gratuityData={appointmentDetails?.customer?.servicePaymentDetails?.gratuity}
         />
       )}
 
@@ -430,6 +435,7 @@ const AppointmentDetails = () => {
             handleEditAppointment={handleEditAppointment}
             isPenaltyChecked={appointmentDetails?.isPenaltyChecked}
             servicePackageData={servicePackageData}
+            setIsGratuityUpdated={setIsGratuityUpdated}
           />
         </Grid>
       </Grid>

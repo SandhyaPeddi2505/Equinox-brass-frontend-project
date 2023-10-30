@@ -4,21 +4,23 @@ import { useDispatch, useSelector } from "react-redux";
 
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import Backdrop from "@components/loader";
-import { SERVICE_TYPES } from "@config/app-config";
+import { SERVICE_TYPES, DATE_CONFIG } from "@config/app-config";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import { first as _first, isEmpty } from "lodash";
-import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
+import { fetchAddonsByServices, getAddonsByService } from "@redux/slices/appointmentSlice";
 import { getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-
+import moment from "moment";
 function EditAddons({
   serviceSelection,
   serviceAddOns,
   handleAddOnChange,
   isFormEditMode,
   locationId,
-  selectedServiceData
+  selectedServiceData,
+  appointmentDetails,
+  practitionerData
 }) {
   const [addonsByServices, setAddonsByServices] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -42,6 +44,18 @@ function EditAddons({
       });
 
       if (serviceIdsList?.length) {
+        // const payload = {
+        //   startDateTime:
+        //     appointmentDetails?.appointmentDate &&
+        //     moment(appointmentDetails?.appointmentDate).format(
+        //       DATE_CONFIG.YEAR_DATE_FORMAT + " " + DATE_CONFIG.HOUR_MINUTE
+        //     ),
+        //   employeeId: practitionerData?.id,
+        //   locationId,
+        //   eventInstanceId: appointmentDetails?.appointmentId, // appointment id
+        //   eventId: serviceIdsList[0], // service id
+        //   isAddon: true
+        // };
         const payload = {
           serviceIdsList,
           locationId
