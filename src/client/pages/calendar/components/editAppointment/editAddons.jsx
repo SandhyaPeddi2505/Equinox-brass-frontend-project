@@ -32,8 +32,6 @@ function EditAddons({
 
   useEffect(() => {
     if (!isEmpty(appointmentDetails) && !selectedService) {
-      console.log("asdfdghdghfghf");
-
       setValue("service", appointmentDetails?.customer?.serviceDetail?.id);
     }
   }, [selectedService, appointmentDetails]);
