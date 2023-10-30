@@ -11,7 +11,8 @@ import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
-import { getServiceBasedOnId } from "../../../../utils/appointment";
+import { getServiceBasedOnId } from "@utils/appointment";
+import { showSnackBar } from "@redux/slices/global";
 
 function EditServices({
   appointmentDetails,
@@ -28,8 +29,7 @@ function EditServices({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const servicesByLocation = useSelector((state) => state.appointment.data?.servicesResponse);
-
-  const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState([]);
   const [selectedGroupId, setSelectedGroupId] = useState(null);
@@ -48,7 +48,22 @@ function EditServices({
         eventId: "", // service id
         isAddon: false
       };
-      dispatch(practionerServices(payload));
+      setIsLoading(true);
+      dispatch(practionerServices(payload))
+        .unwrap()
+        .then(() => {
+          setIsLoading(false);
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err?.message,
+              type: "error"
+            })
+          );
+        });
     }
   }, [appointmentDetails, practitionerData]);
 
@@ -60,6 +75,7 @@ function EditServices({
       );
     }
   }, [selectedService, appointmentDetails, servicesByLocation]);
+
   useEffect(() => {
     if (!_isEmpty(appointmentDetails) && servicesByLocation?.length) {
       const defaultGroup = servicesByLocation?.find(
@@ -90,8 +106,8 @@ function EditServices({
   };
   return (
     <>
-      {isServiceGroupsLoading ? (
-        <Backdrop open={isServiceGroupsLoading} />
+      {isLoading ? (
+        <Backdrop open={isLoading} />
       ) : (
         (servicesByLocation?.length > 0 && (
           <>

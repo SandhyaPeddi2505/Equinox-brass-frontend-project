@@ -89,7 +89,6 @@ function EditExistingServices({
       .then((resp) => {
         setIsLoading(false);
         if (resp) {
-          console.log(resp);
           if (resp?.eventInstanceId?.length) {
             fetchEventDetails(resp?.eventInstanceId[0]);
           }
