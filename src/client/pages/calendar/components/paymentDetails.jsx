@@ -123,20 +123,26 @@ export default function PaymentDetails({
   };
   getSelectedPackage();
   const subTotal = calculateSubTotal();
+  const gratuityData = servicePaymentDetails?.gratuity;
   const [gratuity, setGratuity] = useState(
-    gratuityAmount
-      ? getPercentage(gratuityAmount, subTotal)
-      : (servicePaymentDetails?.gratuity?.paymentType?.toUpperCase() === GRATUITY.CASH && GRATUITY.CASH) || 15
+    gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT
+      ? gratuityData?.percentage
+      : (gratuityData?.paymentType?.toUpperCase() === GRATUITY.CASH ? GRATUITY.CASH : GRATUITY.DOLLAR) || 15
   );
   const isAdminTrue = () => {
     return selectedSPALocation?.roles?.find((role) => role?.roleName?.toLowerCase() === "admin");
   };
+
   useEffect(() => {
     if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
       if (GRATUITY.CASH === gratuity) {
         setGratuityAmount(0);
       } else {
-        setGratuityAmount(getPriceFormat(subTotal * (Number(gratuity) / 100)));
+        setGratuityAmount(
+          typeof gratuity === "string" && gratuity?.toLowerCase() === GRATUITY.DOLLAR
+            ? getPriceFormat(gratuityData?.gratuityAmount)
+            : getPriceFormat(subTotal * (Number(gratuity) / 100))
+        );
       }
       setCustomGratuityValue("");
     } else if (gratuity === GRATUITY.CUSTOM) {
@@ -148,6 +154,7 @@ export default function PaymentDetails({
       }
     }
   }, [gratuity, customGratuityType, customGratuityValue, subTotal]);
+
   useEffect(() => {
     if (!clientData && customerDetails && customerDetails?.externalId) {
       setLoading(true);
@@ -660,7 +667,9 @@ export default function PaymentDetails({
                     {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
                       ? (customGratuityType === currencyCode && " ") ||
                         `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-                      : `(${gratuity} ${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
+                      : getPriceFormat(gratuity) > 0
+                      ? `(${getPriceFormat(gratuity)}${GRATUITY.CUSTOM_PERCENTAGE})`
+                      : ""}
                     {currencyCode}
                     {getPriceFormat(gratuityAmount)}
                   </Typography>
