@@ -124,11 +124,13 @@ const FilterDialogTabs = ({
     if (serviceSelection) {
       serviceSelection.forEach((item) => {
         const isAvailable = ids?.some((i) => {
-          if (ids.includes(item.id)) return i;
+          if (ids.includes(item?.id)) return i;
         });
         if (!isAvailable) {
-          ids.push(item.id);
-          `${!isEmpty(item.masterServicesName) ? item.masterServicesName : ""} ${item.displayName}`
+          ids.push(item?.id);
+          filterServices.push(
+            `${!isEmpty(item?.masterServicesName) ? item?.masterServicesName : ""} ${item?.displayName}`
+          );
         }
       });
     }
