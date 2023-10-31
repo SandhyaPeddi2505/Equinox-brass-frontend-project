@@ -28,13 +28,22 @@ function SearchField({
     debounce((e) => getSuggestions(e), 1000),
     []
   );
-
   const filterOptions = createFilterOptions({
     matchFrom: "any",
     ignoreCase: true,
     stringify: ({ name, email, externalId }) => `${name} ${email} ${externalId}`
   });
-
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      // Prevent the default Enter key behavior (selecting an option)
+      event.preventDefault();
+      if (event?.target?.value !== undefined) {
+        if (event?.target?.value?.length > 2) {
+          searchCustomer(event);
+        }
+      }
+    }
+  };
   return (
     <Autocomplete
       disableClearable
@@ -46,13 +55,16 @@ function SearchField({
           : isSuccess && inputValue && options?.length === 0 && locales[language].NOCOUSTOMER
       }
       disabled={disabled}
-      onInputChange={(e, value) => {
-        setInputValue(value);
-        setIsSuccess(false);
-        if (e?.target?.value) {
-          if (e?.target?.value?.length > 2) searchCustomer(e);
-        } else {
-          resetField();
+      onInputChange={(e, value, reason) => {
+        if (reason === "input") {
+          setInputValue(value);
+          setIsSuccess instanceof Function && setIsSuccess(false);
+
+          if (e?.target?.value) {
+            if (e?.target?.value?.length > 2) searchCustomer(e);
+          } else {
+            resetField();
+          }
         }
       }}
       onChange={(event, value) => onChange(event, value)}
@@ -64,7 +76,7 @@ function SearchField({
         width: 540,
         marginRight: "12px"
       }}
-      getOptionLabel={(option) => option?.[optionLabel]}
+      getOptionLabel={(option) => option?.[optionLabel] || inputValue}
       isOptionEqualToValue={isOptionEqualToValue}
       renderOption={(props, option) => (
         <ListItem
@@ -78,7 +90,13 @@ function SearchField({
         </ListItem>
       )}
       renderInput={(params) => (
-        <TextField {...params} size="small" name="customerName" label={locales[language].SEARCH_CUSTOMER} />
+        <TextField
+          {...params}
+          size="small"
+          name="customerName"
+          label={locales[language].SEARCH_CUSTOMER}
+          onKeyDown={handleKeyDown}
+        />
       )}
       freeSolo
       selectOnFocus

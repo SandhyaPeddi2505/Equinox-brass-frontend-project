@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Grid, Box, Typography, Button, IconButton } from "@mui/material";
+import { Grid, Box, Typography, IconButton } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import FilterStyles from "../filterStyleConstant";
 import { useSelector, useDispatch } from "react-redux";
-import AutoCompleteSearch from "../../../../appointment/components/autoCompleteSearch";
+import AutoCompleteSearch from "@pages/appointment/components/autoCompleteSearch";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
@@ -94,11 +94,13 @@ const CustomerTab = (props) => {
               <AutoCompleteSearch
                 id="disabled-options-demo"
                 loading={loading}
-                onChange={(event, value) => {
-                  if (event.target) {
-                    setCustName(value);
-                    setSelectedCustomer(value);
-                    setCustomerId(value);
+                onChange={(event, value, reason) => {
+                  if (reason === "input") {
+                    if (event.target) {
+                      setCustName(value);
+                      setSelectedCustomer(value);
+                      setCustomerId(value);
+                    }
                   }
                 }}
                 resetField={() => {
