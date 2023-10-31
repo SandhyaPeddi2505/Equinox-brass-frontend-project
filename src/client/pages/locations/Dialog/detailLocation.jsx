@@ -122,6 +122,12 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
                   </Typography>
                   <Typography sx={styleData.detailData}>{data?.zip ? data.zip : "--"}</Typography>
                 </Grid>
+                <Grid item lg={4} md={4}>
+                  <Typography sx={styleData.detailDataLable} name="zip">
+                    {locales[language].SHOW_IN_MEMBER_APP}
+                  </Typography>
+                  <Typography sx={styleData.detailData}>{data?.isClientVisible ? "Yes" : "No"}</Typography>
+                </Grid>
                 <Grid item lg={12} md={12}>
                   <Typography sx={styleData.detailDataLable} name="notes">
                     {locales[language].NOTES}
