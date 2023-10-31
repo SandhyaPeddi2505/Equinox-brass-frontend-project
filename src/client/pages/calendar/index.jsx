@@ -89,6 +89,7 @@ const CalenderView = ({
   const [showCancelEventPopup, setShowCancelEventPopup] = useState(false);
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
+  const [expanded, setExpanded] = useState([]);
 
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -824,6 +825,7 @@ const CalenderView = ({
   const calendarEvents = filterApplied
     ? getAllEvents(filteredData, unAvailableDummyEvents)
     : getAllEvents(pactitionerEvents, unAvailableDummyEvents);
+
   return isLoading || isPractitionerAvailabilitiesLoading ? (
     <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
   ) : (
@@ -843,6 +845,8 @@ const CalenderView = ({
         selectedFilter={selectedFilter}
         serviceSelection={serviceSelection}
         setServiceSelection={setServiceSelection}
+        expanded={expanded}
+        setExpanded={setExpanded}
       />
       <ClientCancelAppointment
         open={showCancelEventPopup}

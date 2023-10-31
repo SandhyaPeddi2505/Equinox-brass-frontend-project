@@ -110,6 +110,7 @@ const CalenderView = ({
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
+  const [expanded, setExpanded] = useState([]);
 
   useEffect(() => {
     if (staffCalenderState !== undefined) {
@@ -1071,6 +1072,8 @@ const CalenderView = ({
         selectedFilter={selectedFilter}
         serviceSelection={serviceSelection}
         setServiceSelection={setServiceSelection}
+        expanded={expanded}
+        setExpanded={setExpanded}
       />
 
       <ClientCancelAppointment

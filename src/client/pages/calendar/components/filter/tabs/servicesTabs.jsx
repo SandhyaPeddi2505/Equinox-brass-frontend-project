@@ -1,11 +1,11 @@
 import React from "react";
 import { Grid, Box, Typography, Tab, Tabs, IconButton } from "@mui/material";
 import FilterStyles from "../filterStyleConstant";
-import ServiceStyles from "../../../../services/ServicesStyleConstants";
+import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import { getGroupIconURL } from "@utils/appointment";
-import ServicesTreeView from "../../../../appointment/components/servicesTreeView";
+import ServicesTreeView from "@pages/appointment/components/servicesTreeView";
 import { Close } from "@mui/icons-material";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import Backdrop from "@components/loader";
@@ -18,8 +18,6 @@ const ServicesTab = ({
   selectedServiceGroupData,
   handleServiceGroup,
   handleClose,
-  setSelectedFilter,
-  selectedFilter,
   expanded,
   setExpanded,
   loading
