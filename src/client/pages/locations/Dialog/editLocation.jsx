@@ -173,7 +173,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
       locationCode: data.code,
       zip: data.zip,
       notes: data.notes,
-      showInMemberApp: data.showInMemberApp
+      isClientVisible: data.isClientVisible
     },
     values: {
       id: data.id,
@@ -199,7 +199,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
     data.modifiedBy = createdBy;
     data.isActive = true;
     isFromToggel.current = false;
-    data.showInMemberApp = isShowInMemberApp;
+    data.isClientVisible = isShowInMemberApp;
 
     updateClientVisibility(data);
   };
@@ -242,7 +242,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             }
                           }}
                           onChange={handleChangeValue}
-                          defaultChecked={data?.showInMemberApp}
+                          defaultChecked={data?.isClientVisible}
                         />
                       }
                       label={locales[language].SHOW_IN_MEMBER_APP}
