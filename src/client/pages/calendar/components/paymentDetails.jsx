@@ -41,7 +41,7 @@ import { updateMarkAsPaid, updateGratuity } from "@redux/slices/universalCalenda
 import { useForm } from "react-hook-form";
 import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
-import { first as _first, get as _get } from "lodash";
+import { first as _first, get as _get, isEmpty } from "lodash";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentCardOnFile from "../components/collapse/appointmentCardOnFile";
 import { getClientDetails } from "@redux/slices/client/details.slice";
@@ -82,6 +82,7 @@ export default function PaymentDetails({
   const [isSaveEnable, setIsSaveEnable] = useState(false);
   const [cardSelected, setCardSelected] = useState(null);
   const [clientData, setClientData] = useState(null);
+  const [isUpdatedError, setIsUpdatedError] = useState(false);
   const totalTaxAmount = useRef(0);
   let selectedPackageData = null;
   const getSelectedPackage = () => {
@@ -123,20 +124,26 @@ export default function PaymentDetails({
   };
   getSelectedPackage();
   const subTotal = calculateSubTotal();
+  const gratuityData = servicePaymentDetails?.gratuity;
   const [gratuity, setGratuity] = useState(
-    gratuityAmount
-      ? getPercentage(gratuityAmount, subTotal)
-      : (servicePaymentDetails?.gratuity?.paymentType?.toUpperCase() === GRATUITY.CASH && GRATUITY.CASH) || 15
+    gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT
+      ? gratuityData?.percentage
+      : (gratuityData?.paymentType?.toUpperCase() === GRATUITY.CASH ? GRATUITY.CASH : GRATUITY.DOLLAR) || 15
   );
   const isAdminTrue = () => {
     return selectedSPALocation?.roles?.find((role) => role?.roleName?.toLowerCase() === "admin");
   };
+
   useEffect(() => {
     if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
       if (GRATUITY.CASH === gratuity) {
         setGratuityAmount(0);
       } else {
-        setGratuityAmount(getPriceFormat(subTotal * (Number(gratuity) / 100)));
+        setGratuityAmount(
+          typeof gratuity === "string" && gratuity?.toLowerCase() === GRATUITY.DOLLAR
+            ? getPriceFormat(gratuityData?.gratuityAmount)
+            : getPriceFormat(subTotal * (Number(gratuity) / 100))
+        );
       }
       setCustomGratuityValue("");
     } else if (gratuity === GRATUITY.CUSTOM) {
@@ -148,6 +155,7 @@ export default function PaymentDetails({
       }
     }
   }, [gratuity, customGratuityType, customGratuityValue, subTotal]);
+
   useEffect(() => {
     if (!clientData && customerDetails && customerDetails?.externalId) {
       setLoading(true);
@@ -268,7 +276,7 @@ export default function PaymentDetails({
   };
   const options = ["Desk Staff", "Practitioner", "Others"];
   const handleSave = (e) => {
-    if (invoiceId && updatedBy) {
+    if (!isEmpty(invoiceId)) {
       setIsValidForm(true);
       const payload = {
         updatedByType: updatedBy,
@@ -281,6 +289,11 @@ export default function PaymentDetails({
       markAsPaid(payload);
     } else {
       setIsValidForm(false);
+    }
+    if (!isEmpty(updatedBy)) {
+      setIsUpdatedError(false);
+    } else {
+      setIsUpdatedError(true);
     }
     e.preventDefault();
   };
@@ -339,6 +352,18 @@ export default function PaymentDetails({
         setIsGratuityUpdated(false);
       });
   };
+  useEffect(() => {
+    if (!isEmpty(updatedBy)) {
+      setIsUpdatedError(false);
+    } else {
+      setIsUpdatedError(true);
+    }
+    if (!isEmpty(invoiceId)) {
+      setIsValidForm(true);
+    } else {
+      setIsValidForm(false);
+    }
+  }, [updatedBy, invoiceId]);
 
   return !isLoading ? (
     <>
@@ -437,6 +462,9 @@ export default function PaymentDetails({
                     })}
                   </Select>
                 </FormControl>
+                {isUpdatedError && (
+                  <Typography sx={CalendarStyles().validationText}>{locales[language].UPDATED_BY_VALIDATION_MESSAGE}</Typography>
+                )}
                 <br />
                 <br />
                 <FormControl fullWidth>
@@ -660,7 +688,9 @@ export default function PaymentDetails({
                     {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
                       ? (customGratuityType === currencyCode && " ") ||
                         `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-                      : `(${gratuity} ${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
+                      : getPriceFormat(gratuity) > 0
+                      ? `(${getPriceFormat(gratuity)}${GRATUITY.CUSTOM_PERCENTAGE})`
+                      : ""}
                     {currencyCode}
                     {getPriceFormat(gratuityAmount)}
                   </Typography>

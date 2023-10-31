@@ -224,7 +224,7 @@ export default function EditBookingSummary({
                   `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
                 : getPriceFormat(gratuity) > 0
                 ? `(${getPriceFormat(gratuity)}${GRATUITY.CUSTOM_PERCENTAGE})`
-                : ""}
+                : ""}{" "}
               {currencyCode}
               {getPriceFormat(gratuityAmount)}
             </Typography>
