@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef, Suspense } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import PropTypes from "prop-types";
-import { Box, Button, Dialog, DialogContent, Divider, Typography } from "@mui/material";
+import { Box, Button, Dialog, DialogContent, Typography } from "@mui/material";
 import { locales } from "@translations";
 import dayjs from "dayjs";
 import { useSelector, useDispatch } from "react-redux";
@@ -18,7 +18,6 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import SuspenseLoader from "@components/loaders/SuspenseLoader";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
-import { findServiceElementId, getAllFathers } from "@utils/appointment";
 
 const FilterDialogTabs = ({
   open,
@@ -34,7 +33,9 @@ const FilterDialogTabs = ({
   setSelectedFilter,
   selectedFilter,
   serviceSelection,
-  setServiceSelection
+  setServiceSelection,
+  expanded,
+  setExpanded
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -43,7 +44,7 @@ const FilterDialogTabs = ({
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     defaulLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
-
+  console.log({ expanded });
   const dispatch = useDispatch();
   // gender selection tab
   const [genderPref, setGenderPref] = useState(filters?.gender || []);
@@ -61,7 +62,6 @@ const FilterDialogTabs = ({
   const [serviceGroups, setServiceGroups] = useState([]);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedServices, setSelectedServices] = useState(filters?.service); // selected serviceid
-  const [expanded, setExpanded] = useState([]);
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
   const [loading, setLoading] = useState(false);
   // default tab value
@@ -138,20 +138,6 @@ const FilterDialogTabs = ({
     setSelectedFilter(selectedFilter);
     setSelectedServices(ids);
   }, [serviceSelection]);
-
-  useEffect(() => {
-    if (selectedServiceGroupData && !isEmpty(selectedServiceGroupData) && serviceSelection?.length) {
-      let nodeIds = [];
-      const value = _first(serviceSelection)?.name?.substring(0, 2);
-      if (value && selectedServiceGroupData && !isEmpty(selectedServiceGroupData)) {
-        const listOfIds = findServiceElementId(value, selectedServiceGroupData?.services);
-        // Collecting all parent ID's to expand the tree
-        nodeIds = nodeIds?.concat(listOfIds?.map((item) => item?.parentServiceId));
-        getAllFathers(_first(nodeIds), selectedServiceGroupData?.services, nodeIds);
-      }
-      setExpanded(nodeIds);
-    }
-  }, [serviceSelection, selectedServiceGroupData]);
 
   const clearFilters = () => {
     const date = filters.date;
