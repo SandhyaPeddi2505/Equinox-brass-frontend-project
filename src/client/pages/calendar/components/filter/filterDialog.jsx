@@ -44,7 +44,6 @@ const FilterDialogTabs = ({
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     defaulLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
-  console.log({ expanded });
   const dispatch = useDispatch();
   // gender selection tab
   const [genderPref, setGenderPref] = useState(filters?.gender || []);
