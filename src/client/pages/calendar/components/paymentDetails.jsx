@@ -208,6 +208,9 @@ export default function PaymentDetails({
 
   const onChageInvoice = (event) => {
     setInvoiceId(event.target.value);
+    if (event.target.value && updatedBy) {
+      setIsValidForm(true);
+    }
   };
 
   const getUserName = () => {
