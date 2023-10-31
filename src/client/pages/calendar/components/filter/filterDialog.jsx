@@ -128,7 +128,9 @@ const FilterDialogTabs = ({
         });
         if (!isAvailable) {
           ids.push(item.id);
-          `${!isEmpty(item.masterServicesName) ? item.masterServicesName : ""} ${item.displayName}`
+          filterServices.push(
+            `${!isEmpty(item.masterServicesName) ? item.masterServicesName : ""} ${item.displayName}`
+          );
         }
       });
     }
