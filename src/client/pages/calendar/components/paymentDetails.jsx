@@ -41,7 +41,7 @@ import { updateMarkAsPaid, updateGratuity } from "@redux/slices/universalCalenda
 import { useForm } from "react-hook-form";
 import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
-import { first as _first, get as _get } from "lodash";
+import { first as _first, get as _get, isEmpty } from "lodash";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentCardOnFile from "../components/collapse/appointmentCardOnFile";
 import { getClientDetails } from "@redux/slices/client/details.slice";
@@ -208,8 +208,10 @@ export default function PaymentDetails({
 
   const onChageInvoice = (event) => {
     setInvoiceId(event.target.value);
-    if (event.target.value && updatedBy) {
+    if (!isEmpty(event.target.value) && !isEmpty(updatedBy)) {
       setIsValidForm(true);
+    } else {
+      setIsValidForm(false);
     }
   };
 
