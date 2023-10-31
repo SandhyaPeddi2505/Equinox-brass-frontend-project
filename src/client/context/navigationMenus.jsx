@@ -1,12 +1,12 @@
 import { fetchNavigationMenu, getUserData } from "@redux/slices/navigationMenuSlice";
-import React, { createContext, useContext, useEffect } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { getCachedUser, triggerLogout } from "@config/msal-auth";
 import { connect, useDispatch, useSelector } from "react-redux";
-import { showSnackBar } from "@redux/slices/global";
+import { showSnackBar, setLoader } from "@redux/slices/global";
 
 import { API_RESPONSE_TYPE, successMessage, constants } from "@config/app-config";
 import { locales } from "@translations";
-
+import Backdrop from "@components/loader";
 import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
 const PermissionContext = createContext({});
 export const usePermissionContext = () => useContext(PermissionContext);
@@ -18,7 +18,7 @@ const PermissionProvider = (props) => {
   const navigations = useSelector((state) => state.navigationMenus);
   const { children, getPermissions, getMenu, getAllClubs, userDetails, permissions, accounts, ...rest } = props;
   const checkLocalData = localStorage.getItem(constants?.selectedSpaLocation);
-
+  const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     const selectedSpaLocation = checkLocalData && decryptBase64ToJSONArray(checkLocalData)?.locationId;
     if (!navigations?.data?.mail && navigations?.data?.mail !== getCachedUser()?.username) {
@@ -36,7 +36,9 @@ const PermissionProvider = (props) => {
             dispatch(showSnackBar({ open: true, message: locales[language].NO_USER_FOUND, type: "warning" }));
             triggerLogout();
           } else if (LocationMenuDataPass) {
+            setIsLoading(true);
             dispatch(fetchNavigationMenu(LocationMenuDataPass)).then((resp) => {
+              setIsLoading(false);
               if (
                 (resp?.payload && resp?.payload?.menu?.length === 0) ||
                 (resp && resp.type === API_RESPONSE_TYPE.NAVIGATIONS_REJECTED) ||
@@ -52,11 +54,15 @@ const PermissionProvider = (props) => {
           return payload;
         })
         .catch((err) => {
+          setIsLoading(false);
           dispatch(
             showSnackBar({
               open: true,
               message: err.message,
               type: "error"
+            }),
+            setLoader({
+              isLoading: false
             })
           );
           setTimeout(() => {
@@ -67,7 +73,12 @@ const PermissionProvider = (props) => {
   }, [fetchNavigationMenu, getUserData]);
 
   const contextValue = { ...rest, navigations };
-  return <PermissionContext.Provider value={contextValue}>{children}</PermissionContext.Provider>;
+  return (
+    <>
+      {isLoading ? <Backdrop open={isLoading} /> : <></>}
+      <PermissionContext.Provider value={contextValue}>{children}</PermissionContext.Provider>
+    </>
+  );
 };
 
 export default PermissionProvider;

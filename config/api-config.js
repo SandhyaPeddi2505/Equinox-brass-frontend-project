@@ -410,6 +410,9 @@ export const SERVICEDETAILS = {
 
   deleteServiceDetails: (id) => {
     return `${API_BASE_ENDPOINT}event-service/v1/type/${id}`;
+  },
+  refreshServiceCategoryById: (id) => {
+    return `${API_BASE_ENDPOINT}event-service/v1/type/sync/sku/facilities?eventGroupId=${id}`;
   }
 };
 

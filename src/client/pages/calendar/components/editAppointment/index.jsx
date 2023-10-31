@@ -59,8 +59,8 @@ function EditExistingServices({
           customerData?.serviceDetail?.addons.map((item) => {
             return {
               ...item,
-              displayName: item.name,
-              eventTypeId: item.id,
+              displayName: item?.name,
+              eventTypeId: item?.id,
               serviceId: customerData?.serviceDetail?.id
             };
           })
@@ -127,16 +127,16 @@ function EditExistingServices({
       servicePackageData.forEach((element) => {
         if (
           element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase() &&
-          element.services?.length
+          element?.services?.length
         ) {
           element.services.forEach((item) => {
             if (
               isAddon
-                ? item.eventServiceType === SERVICE_TYPES.ADDONS
-                : item.eventServiceType === SERVICE_TYPES.REGULAR &&
+                ? item?.eventServiceType === SERVICE_TYPES.ADDONS
+                : item?.eventServiceType === SERVICE_TYPES.REGULAR &&
                   (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
             ) {
-              serviceData = { ...item, quantity: element.quantity, packageId: element.id };
+              serviceData = { ...item, quantity: element?.quantity, packageId: element?.id };
               return "";
             }
           });

@@ -799,15 +799,57 @@ const ClientStyles = () => {
   const cardTypeImg = { height: "24px", alignSelf: "center" };
 
   const deleteNoteSuccessDialog = { ".MuiPaper-root": { borderRadius: "10px", maxWidth: "400px" } };
+  const anatomicalGridBox = { display: "flex", flexDirection: "column", gap: "24px" };
+  const anatomicalTextAreaWidth = { width: "79%" };
+  const anatomicalImages = { height: "350px", marginBottom: "55px" };
+  const deleteAnatomicalNote = {
+    color: (theme) => theme.palette.header.groupText,
+    textAlign: "center",
+    fontSize: "14px",
+    fontWeight: "600"
+  };
+  const toggleShowText = {
+    fontSize: "14px",
+    "&:hover": { backgroundColor: "transparent" },
+    textTransform: "capitalize",
+    padding: "0px 0px 0px 3px"
+  };
 
+  const anatomicalNotesButton = {
+    fontSize: "14px",
+    fontWeight: "500",
+    color: "#8C71DF",
+    paddingTop: "4px",
+    fontFamily: "Poppins",
+    cursor: "pointer"
+  };
+  const anatomicalHeader = {
+    color: (theme) => theme.palette.header.groupText,
+    fontSize: "19px",
+    fontWeight: "600",
+    lineHeight: "36px",
+    paddingTop: "24px",
+    paddingBottom: "1px"
+  };
+  const viewAnatomicalTextBox = { display: "flex", flexDirection: "column", gap: "5px" };
+  const viewAnatomicalLabel = { fontWeight: "600" };
+  const anatomicalReadNoteBox = { height: "100%", minHeight: { lg: "11.5vh", md: "14vh !important" } };
   return {
     clientPaper,
     listItemParentBox,
-
+    viewAnatomicalLabel,
+    anatomicalReadNoteBox,
+    anatomicalNotesButton,
+    viewAnatomicalTextBox,
+    anatomicalHeader,
+    deleteAnatomicalNote,
+    anatomicalGridBox,
     listHeaderTypograph,
     deleteNoteSuccessDialog,
     serviceListHeaderCountBadge,
-
+    anatomicalTextAreaWidth,
+    anatomicalImages,
+    toggleShowText,
     serviceList,
     serviceAutoComplete,
     collapseTableTitle,

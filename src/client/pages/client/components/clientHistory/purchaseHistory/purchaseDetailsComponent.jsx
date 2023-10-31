@@ -29,24 +29,28 @@ const PurchaseDetailsComponent = (props) => {
                 <Grid container spacing={2} sx={{ mt: 1 }}>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].INVOICE_ID}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.product?.invoiceId}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.invoiceId}</Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PURCHASED_ON}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.product?.purchasedOn}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>
+                      {moment(mainData?.date).format(DATE_CONFIG.DATE_FORMAT)} -
+                      {moment(mainData?.date).format(TIME_FORMAT.TIME)}
+                    </Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].SKU}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.product?.sku}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.itemId}</Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].LOCATION_ADDRESS}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.product?.address}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.location}</Typography>
                   </Grid>
-                  <Grid item lg={4} md={4}>
+                  {/* keeping this code untill we got confirmation regarding payment card
+                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PAYMENT}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.product?.payment}</Typography>
-                  </Grid>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.payment}</Typography>
+                  </Grid> */}
                 </Grid>
               </Grid>
               <Grid item lg={5} md={5} sx={{ paddingLeft: "36px", paddingRight: "36px" }}>
@@ -69,7 +73,7 @@ const PurchaseDetailsComponent = (props) => {
                     <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].NET_PRICE}</Typography>
                   </Grid>
                   <Grid item lg={3} md={3}>
-                    <Typography sx={ClientStyles().tableBody}>{mainData?.paymentDetails?.products}</Typography>
+                    <Typography sx={ClientStyles().tableBody}>{mainData?.items}</Typography>
                   </Grid>
                   <Grid item lg={3} md={3}>
                     <Typography sx={ClientStyles().tableBody}>{mainData?.paymentDetails?.quantity}</Typography>

@@ -40,7 +40,7 @@ function EditAddons({
     const serviceIdsList = [];
     if (!isEmpty(selectedServiceData) && !isEmpty(practitionerData) && !isEmpty(appointmentDetails)) {
       const servicesList = [{ ...selectedServiceData }];
-      servicesList.forEach((item) => {
+      servicesList?.forEach((item) => {
         if (item?.eventTypeId) {
           serviceIdsList.push(Number(item.eventTypeId));
         }
@@ -105,15 +105,15 @@ function EditAddons({
               {_first(addonsByServices)?.services?.map((item) => {
                 const addOnPackage = isServiceOrAddonAvailableInPackages(item.eventCode, true);
                 return (
-                  <Grid item lg={12} md={12} key={item.eventTypeId} sx={{ display: "flex", paddingRight: "10px" }}>
+                  <Grid item lg={12} md={12} key={item?.eventTypeId} sx={{ display: "flex", paddingRight: "10px" }}>
                     <FormControlLabel
-                      key={item.eventTypeId}
+                      key={item?.eventTypeId}
                       sx={{ ...AppointmentStyles().anyPractitioner, marginRight: "5px" }}
                       control={<Checkbox disableRipple sx={AppointmentStyles().checkBoxStyle} />}
-                      label={item.displayName}
+                      label={item?.displayName}
                       checked={
                         serviceAddOns?.length &&
-                        serviceAddOns.findIndex((e) => e.eventTypeId === item.eventTypeId) !== -1
+                        serviceAddOns.findIndex((e) => e.eventTypeId === item?.eventTypeId) !== -1
                       }
                       onChange={() =>
                         handleAddOnChange({

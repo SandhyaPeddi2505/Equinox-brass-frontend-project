@@ -90,7 +90,7 @@ function EditServices({
 
   useEffect(() => {
     if (selectedGroupId && servicesByLocation?.length) {
-      const ServicesByServiceGroupId = servicesByLocation.find((e) => e.serviceGroupId === selectedGroupId);
+      const ServicesByServiceGroupId = servicesByLocation.find((e) => e?.serviceGroupId === selectedGroupId);
 
       setSelectedServiceGroupData(ServicesByServiceGroupId);
     } else {
@@ -114,14 +114,14 @@ function EditServices({
             <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>
               {servicesByLocation?.length &&
                 servicesByLocation?.map((serviceGrp) => {
-                  const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
+                  const IconURL = getGroupIconURL(serviceGrp?.iconURL ? serviceGrp.iconURL : "");
                   return (
                     <Tab
                       onClick={() => {
-                        getGroupData(serviceGrp.serviceGroupId);
+                        getGroupData(serviceGrp?.serviceGroupId);
                       }}
                       sx={
-                        selectedGroupId === serviceGrp.serviceGroupId
+                        selectedGroupId === serviceGrp?.serviceGroupId
                           ? ServiceStyles().activeServiceGroupAppointment
                           : ServiceStyles().deactiveServiceGroupAppointment
                       }
@@ -129,11 +129,11 @@ function EditServices({
                         <Box sx={AppointmentStyles().tabsButton}>
                           {IconURL && <img src={IconURL} alt="no-icon" style={{ marginLeft: "15px" }} />}
                           <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                            {serviceGrp.serviceGroupName}
+                            {serviceGrp?.serviceGroupName}
                           </Typography>
                         </Box>
                       }
-                      key={serviceGrp.serviceGroupId}
+                      key={serviceGrp?.serviceGroupId}
                     ></Tab>
                   );
                 })}

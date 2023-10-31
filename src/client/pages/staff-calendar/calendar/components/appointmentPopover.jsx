@@ -44,7 +44,9 @@ export default function AppointmentPopover({
   fetchEvents,
   currentUserId,
   showMyCalendar,
-  calendarView
+  calendarView,
+  filters,
+  selectedFilter
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [timeSlot, setTimeSlot] = useState(
@@ -247,7 +249,7 @@ export default function AppointmentPopover({
       setOpenWarningDialog(true);
     } else {
       onClose();
-      navigate("/appointment-details", { state: { selectedEvent, showMyCalendar, calendarView } });
+      navigate("/appointment-details", { state: { selectedEvent, showMyCalendar, calendarView, filters, selectedFilter } });
     }
   };
 
@@ -256,7 +258,7 @@ export default function AppointmentPopover({
   };
 
   const handleYesButton = () => {
-    navigate("/appointment-details", { state: { selectedEvent, showMyCalendar, calendarView } });
+    navigate("/appointment-details", { state: { selectedEvent, showMyCalendar, calendarView, filters, selectedFilter } });
   };
 
   const cancelOtherEvent = () => {

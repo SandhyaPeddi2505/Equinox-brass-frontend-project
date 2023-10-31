@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Grid, Box, Typography, Tab, Tabs, IconButton } from "@mui/material";
 import FilterStyles from "../filterStyleConstant";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
@@ -8,6 +8,7 @@ import { getGroupIconURL } from "@utils/appointment";
 import ServicesTreeView from "@pages/appointment/components/servicesTreeView";
 import { Close } from "@mui/icons-material";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import Backdrop from "@components/loader";
 
 const ServicesTab = ({
   selectedGroupId,
@@ -17,14 +18,16 @@ const ServicesTab = ({
   selectedServiceGroupData,
   handleServiceGroup,
   handleClose,
+  expanded,
   setExpanded,
-  expanded
+  loading
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  console.log({ expanded });
+
   return (
     <>
+      {loading ? <Backdrop open={loading} /> : <></>}
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
           <Box sx={FilterStyles().boxContentStyle}>

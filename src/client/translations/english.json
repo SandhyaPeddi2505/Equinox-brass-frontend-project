@@ -346,7 +346,7 @@
   "CREATED_DATE": "Created Date",
   "MODIFIED_BY": "modified By",
   "CREATED_BY": "Created By",
-  "MENDETORY_FIELDS": "Please fill the mandatory details to Add New Client",
+  "MENDETORY_FIELDS": "Please fill the mandatory details to add new client.",
   "ADD_TO_APPOINTMENTLINE": "Add to appointment line",
   "NOTES_ENTER": "Enter Your Notes",
   "NOTES_DELETE": "Note had been",
@@ -504,7 +504,7 @@
   "FAILED_TO_CREATE_APPOINTMENT": "Failed to create appointment.",
   "FAILED_TO_UPDATE_APPOINTMENT": "Failed to update appointment.",
   "SKU_REQUIRE": "Item Id is required.",
-  "INVOICE_VALIDATION_MESSAGE": "Please Enter Invoice Id",
+  "INVOICE_VALIDATION_MESSAGE": "Please Enter Invoice ID",
   "STEPPER_REQUIRED_TEXT": "Enter the required information",
   "AMOUNT": "Amount",
   "QUICK_BOOK": "Quick Book",
@@ -565,5 +565,14 @@
   "PENALTY_CHARGES_APPLIED": "Penalty Charges Applied",
   "REASON_OF_CANCELATION": "Reason of Cancelation",
   "EDIT_APPOINTMENT_FOR": "Edit appointment for",
-  "EDIT_SERVICE_PACKAGE_COUNT_MSG": "are selected from package from regular thus payment will be carried out for regular only."
+  "EDIT_SERVICE_PACKAGE_COUNT_MSG": "are selected from package from regular thus payment will be carried out for regular only.",
+  "DELETE_ANATOMICAL_NOTE": "You want to delete the Anatomical note?",
+  "ADD_ANATOMICAL_NOTE":"Add Anatomical Note",
+  "ADDED_ANATOMICAL_NOTE": "Anatomical Note Added",
+  "ANATOMICAL_NOTES":"Anatomical notes",
+  "SERVICE_PRICE_SYNC_SUCCESS": "Services Price Synced Successfully",
+  "VIEW_ANATOMICAL_NOTE": "View Anatomical Note",
+  "SHOW_MORE":"Show More",
+  "SHOW_LESS":"Show Less",
+  "UPDATED_BY_VALIDATION_MESSAGE":"Please Select Updated By"
 }

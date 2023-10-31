@@ -34,7 +34,7 @@ import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { successMessage, constants } from "@config/app-config";
+import { successMessage, constants, RoleDetails, AllLocations } from "@config/app-config";
 import { triggerLogout, getCachedUser } from "@config/msal-auth";
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 
@@ -89,10 +89,12 @@ const userLocations2 = (props) => {
     });
     return initialState;
   });
+
   const [locations, setLocation] = useState([]);
   const [isSetupNewLocation, setupNewLocation] = useState(false);
   const [currentLocation, setCurrentLocation] = useState(null);
   const [allRoles, setAllRoles] = useState([]);
+  const [allExistingRolls, setAllExisitingRoles] = useState([]);
   const [formChipsState, setFormChipsState] = useState(false);
   const [newlySelctedLocation, setNewLocation] = useState(null);
   const [selectedRoles, setSelectedRoles] = useState([]);
@@ -101,13 +103,18 @@ const userLocations2 = (props) => {
   const [deleteID, setDeleteID] = useState(false);
   const [showSaveCancel, setShowSaveCancel] = useState(false);
   const [showSave, setShowSave] = useState(false);
-
+  const [deletedLoc, setDeletedLoc] = useState([]);
+  const [isDelete, setIsDelete] = useState(false);
+  const [selectedLocationId, setSelectedLocationId] = useState(null);
+  const newLocation = {
+    label: "AllLocations",
+    id: -99
+  };
   useEffect(() => {
     if (props?.userChange) {
       setShowSaveCancel(props?.userChange);
     }
   }, [props.userChange]);
-
   useEffect(() => {
     dispatch(getUserRolesData())
       .unwrap()
@@ -121,25 +128,48 @@ const userLocations2 = (props) => {
             rolesArray.push(role);
           });
         }
+        setAllExisitingRoles(rolesArray)
         setAllRoles(rolesArray);
       });
   }, []);
 
   useEffect(() => {
+    const filteredManagerAdminData = allRoles?.filter(item => {
+      const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
+      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+    });
+    if((newlySelctedLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
+      setAllRoles(filteredManagerAdminData);
+    }else{
+      setAllRoles(allExistingRolls);
+    }
+  },[allExistingRolls, allRoles, newlySelctedLocation, selectedLocationId])
+
+  useEffect(() => {   
     dispatch(locationsList())
       .unwrap()
       .then((resp) => {
+        const filteredLocationListData = resp?.data?.filter(location => {
+          return !assignedLoc.some(allocated => allocated?.id === location?.id);
+        });
         const locationsArray = [];
         if (resp && resp?.data?.length > 0) {
-          resp.data.map((loc) => {
+          filteredLocationListData?.map((loc) => {
             const location = {};
-            location.id = loc.id;
-            location.name = loc.name;
+            location.id = loc?.id;
+            location.name = loc?.name;
             location.address = `${loc.addressLine1}${loc.addressLine2 ? `, ${loc.addressLine2}` : ""}`;
             location.isDefault = loc.isDefault;
             locationsArray.push(location);
           });
         }
+       
+        locationsArray.unshift({
+          id: newLocation?.id,
+          name: newLocation?.label,
+          address: 'All Locations', 
+          isDefault: false 
+        });
         setLocation(locationsArray);
         const modifiedAssignedLoc = [];
         assignedLoc.length > 0 &&
@@ -165,6 +195,15 @@ const userLocations2 = (props) => {
       });
   }, []);
   const selectCurrentLocation = (obj) => {
+    const filteredManagerAdminData = allRoles?.filter(item => {
+      const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
+      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+    });
+    if((currentLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
+      setAllRoles(filteredManagerAdminData);
+    }else{
+      setAllRoles(allExistingRolls);
+    }
     const rolesModified = [];
     obj?.roles?.map((r) => {
       const role = { key: r.id || r.key, value: r.name || r.value };
@@ -182,6 +221,7 @@ const userLocations2 = (props) => {
   };
 
   const handleLocationChange = (e, newValue) => {
+    setSelectedLocationId(newValue?.id)
     const selctedLoc =
       locations &&
       locations.filter((loc) => {
@@ -223,6 +263,14 @@ const userLocations2 = (props) => {
   };
 
   const handleDeleteLocation = (id) => {
+    setIsDelete(true);
+    const deletedObjects = assignedLoc?.find((obj) => obj?.id === id);
+    const defaultLocation = assignedLoc?.find((obj) => obj?.isDefault === true);
+    const deletedItems = [...deletedLoc];
+    deletedItems.push(defaultLocation, { ...deletedObjects, isDelete: true });
+    const uniqueValues = deletedItems && [...new Set(deletedItems)];
+    setDeletedLoc(uniqueValues);
+
     const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === id);
     if (isAssignedLoc) {
       const index = assignedLoc.indexOf(isAssignedLoc);
@@ -264,6 +312,7 @@ const userLocations2 = (props) => {
         filteredList.push(loc);
       }
     });
+
     setLocation(filteredList);
   };
   const navigations = useSelector((state) => state.navigationMenus);
@@ -285,6 +334,7 @@ const userLocations2 = (props) => {
     payload.address = newlySelctedLocation?.address || currentLocation?.address;
     payload.name = newlySelctedLocation?.name || currentLocation?.name;
     payload.isDefault = newlySelctedLocation?.isDefault || false;
+    payload.isUpdated = true;
     if (currentLocation && !newlySelctedLocation) {
       payload.isDefault = currentLocation?.isDefault;
     }
@@ -292,7 +342,10 @@ const userLocations2 = (props) => {
     currentLoc.roles = selectedRoles;
     setCurrentLocation(currentLoc);
     filterLocations();
-    const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === payload.id);
+    const isAssignedLoc = assignedLoc?.find((assLoc) => assLoc?.id === payload?.id);
+    if (isAssignedLoc) {
+      isAssignedLoc.isUpdated = true;
+    }
     const allLocations = assignedLoc;
     if (isAssignedLoc) {
       const index = assignedLoc.indexOf(isAssignedLoc);
@@ -324,6 +377,19 @@ const userLocations2 = (props) => {
         );
       });
   };
+
+  function processData(data) {
+    let temp = [];
+    data?.forEach((x) => {
+      if (x.isDelete) {
+        temp.push(x);
+      }
+      if (x.isUpdated) {
+        temp.push(x);
+      }
+    });
+    return temp;
+  }
   const saveUser = () => {
     const { userData, getUsersList, userVals } = props;
     const userRolesLocations = [];
@@ -337,11 +403,17 @@ const userLocations2 = (props) => {
       setIsLoading(false);
       return;
     }
-    assignedLoc.map((loc) => {
+
+    const locationArrayValue = [...deletedLoc, ...assignedLoc]; // deleted location
+    const uniqueData = [...new Set(locationArrayValue)];
+
+    uniqueData?.map((loc) => {
       const userLoc = {};
       userLoc.locationId = loc.id;
       userLoc.isDefault = loc.isDefault;
       userLoc.address = loc.address;
+      userLoc.isDelete = loc?.isDelete || false;
+      userLoc.isUpdated = loc?.isUpdated || false;
       userLoc.locationName = loc.name;
       const userRoles = [];
       loc?.roles?.map((ro) => {
@@ -369,15 +441,15 @@ const userLocations2 = (props) => {
         applicationId: 1,
         email: props?.email ? props?.email : userData?.email || "",
         phoneNumber: props?.phoneNo ? props?.phoneNo : userData?.mobileNo,
-        userLocationRoles: userRolesLocations,
+        userLocationRoles: userRolesLocations?.length ? processData(userRolesLocations) : [],
         accessLocked: props?.activeSwitch || false
       },
       asyncRequest: true
     };
 
     let count = 0;
-    payload.user.userLocationRoles.map((obj) => {
-      if (obj.roles.length === 0) {
+    payload?.user?.userLocationRoles?.map((obj) => {
+      if (obj?.roles?.length === 0) {
         count = count + 1;
       }
     });
@@ -395,7 +467,7 @@ const userLocations2 = (props) => {
     setIsLoading(true);
     if (props.module === "editUser" || props.module === "details") {
       payload.user.userId = userVals.userId;
-      payload.user.accessLocked = props?.activeSwitch;
+      payload.user.accessLocked = props?.activeSwitch || false;
       payload.modifiedBy = {
         userId: createdBy,
         role: "MEMBER"
@@ -522,8 +594,8 @@ const userLocations2 = (props) => {
     });
     return locs;
   };
+  
   const locationsListData = getLocationsObj();
-
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={3}>
@@ -634,6 +706,8 @@ const userLocations2 = (props) => {
                     assignButtonText={locales[language].ASSIGN_ROLES}
                     showSave={showSave}
                     setShowSave={setShowSave}
+                    currentLocation={currentLocation}
+                    selectedLocationId={selectedLocationId}
                   />
                 </Box>
               </FormControl>
@@ -710,6 +784,7 @@ const userLocations2 = (props) => {
                       assignButtonText="Assign roles"
                       showSave={showSave}
                       setShowSave={setShowSave}
+                      currentLocation={currentLocation}
                     />
                   </>
                 )}
