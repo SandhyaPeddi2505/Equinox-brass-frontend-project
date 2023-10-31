@@ -504,7 +504,7 @@
   "FAILED_TO_CREATE_APPOINTMENT": "Failed to create appointment.",
   "FAILED_TO_UPDATE_APPOINTMENT": "Failed to update appointment.",
   "SKU_REQUIRE": "Item Id is required.",
-  "INVOICE_VALIDATION_MESSAGE": "Please Enter Invoice Id",
+  "INVOICE_VALIDATION_MESSAGE": "Please Enter Invoice ID",
   "STEPPER_REQUIRED_TEXT": "Enter the required information",
   "AMOUNT": "Amount",
   "QUICK_BOOK": "Quick Book",
@@ -573,5 +573,6 @@
   "SERVICE_PRICE_SYNC_SUCCESS": "Services Price Synced Successfully",
   "VIEW_ANATOMICAL_NOTE": "View Anatomical Note",
   "SHOW_MORE":"Show More",
-  "SHOW_LESS":"Show Less"
+  "SHOW_LESS":"Show Less",
+  "UPDATED_BY_VALIDATION_MESSAGE":"Please Select Updated By"
 }
