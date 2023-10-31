@@ -59,6 +59,7 @@ const FilterDialogTabs = ({
   const [serviceGroups, setServiceGroups] = useState([]);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedServices, setSelectedServices] = useState(filters?.service); // selected serviceid
+  const [expanded, setExpanded] = useState([]);
 
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
   // default tab value
@@ -432,6 +433,8 @@ const FilterDialogTabs = ({
                   handleServiceGroup={handleServiceGroup}
                   setSelectedFilter={setSelectedFilter}
                   selectedFilter={selectedFilter}
+                  setExpanded={setExpanded}
+                  expanded={expanded}
                 />
                 <Box sx={FilterStyles().applyBtnWrapper}>
                   <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>

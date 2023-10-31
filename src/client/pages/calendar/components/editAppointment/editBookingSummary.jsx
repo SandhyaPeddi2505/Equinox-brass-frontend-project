@@ -92,6 +92,10 @@ export default function EditBookingSummary({
     setGratuityDetails(getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount));
   }, [gratuity, customGratuityType, customGratuityValue, subTotal]);
 
+  const hasServicePackages =
+    selectedServiceData?.isServicePackage || serviceAddOns?.filter((e) => e.isPackageAddon)?.length > 0;
+  const hasDirectServices =
+    !selectedServiceData?.isServicePackage || serviceAddOns?.filter((e) => !e.isPackageAddon)?.length > 0;
   return (
     <Box>
       <Grid container spacing={2}>
@@ -150,24 +154,22 @@ export default function EditBookingSummary({
             );
           })}
 
-        <Grid item lg={12}>
-          <Box sx={{ display: "flex" }}>
-            <img style={{ marginRight: "12px" }} src={InfoIcon} />
-            <Typography sx={CalendarStyles().editBookingInfoLine}>
-              {`${selectedServiceData?.isServicePackage ? 1 : 0}
+        {hasServicePackages && (
+          <Grid item lg={12}>
+            <Box sx={{ display: "flex" }}>
+              <img style={{ marginRight: "12px" }} src={InfoIcon} />
+              <Typography sx={CalendarStyles().editBookingInfoLine}>
+                {`${selectedServiceData?.isServicePackage ? 1 : 0}
                 ${locales[language].SERVICE} 
                 ${locales[language].AND}
-                ${
-                  serviceAddOns &&
-                  serviceAddOns.length > 0 &&
-                  serviceAddOns?.reduce((sum, x) => sum + (x?.isPackageAddon ? 1 : 0), 0)
-                }
-                ${
-                  locales[language].ADD_ONS
-                } are selected from package from regular thus payment will be carried out for regular only.`}
-            </Typography>
-          </Box>
-        </Grid>
+                ${serviceAddOns?.length > 0 && serviceAddOns?.reduce((sum, x) => sum + (x?.isPackageAddon ? 1 : 0), 0)}
+                ${locales[language].ADD_ONS} are selected from package 
+                ${hasDirectServices ? `others from regular` : " "}
+                 thus payment will be carried out for regular only.`}
+              </Typography>
+            </Box>
+          </Grid>
+        )}
         <Grid item lg={12}>
           <Grid item lg={12}>
             <Divider></Divider>
@@ -222,7 +224,7 @@ export default function EditBookingSummary({
                   `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
                 : getPriceFormat(gratuity) > 0
                 ? `(${getPriceFormat(gratuity)}${GRATUITY.CUSTOM_PERCENTAGE})`
-                : ""}
+                : ""}{" "}
               {currencyCode}
               {getPriceFormat(gratuityAmount)}
             </Typography>

@@ -214,13 +214,13 @@ function EditExistingServices({
     const newAddons = serviceAddOns?.map((item) => {
       return { id: item.id };
     });
-
+    const isServiceSelected = Number(selectedService) === customerData?.serviceDetail?.id;
+    const hasAddons = customerData?.serviceDetail?.addons?.length > 0;
     return currentStep === 0
       ? !Number(selectedService)
-      : currentStep === 2 &&
-          Number(selectedService) === customerData?.serviceDetail?.id &&
-          customerData?.serviceDetail?.addons?.length > 0 &&
-          areArraysOfObjectsEqual(existingAddons, newAddons);
+      : currentStep === 2 && isServiceSelected && hasAddons
+      ? areArraysOfObjectsEqual(existingAddons, newAddons)
+      : false;
   };
 
   return (
