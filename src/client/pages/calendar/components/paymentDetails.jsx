@@ -41,7 +41,7 @@ import { updateMarkAsPaid, updateGratuity } from "@redux/slices/universalCalenda
 import { useForm } from "react-hook-form";
 import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
-import { first as _first, get as _get } from "lodash";
+import { first as _first, get as _get, isEmpty } from "lodash";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentCardOnFile from "../components/collapse/appointmentCardOnFile";
 import { getClientDetails } from "@redux/slices/client/details.slice";
@@ -82,6 +82,7 @@ export default function PaymentDetails({
   const [isSaveEnable, setIsSaveEnable] = useState(false);
   const [cardSelected, setCardSelected] = useState(null);
   const [clientData, setClientData] = useState(null);
+  const [isUpdatedError, setIsUpdatedError] = useState(false);
   const totalTaxAmount = useRef(0);
   let selectedPackageData = null;
   const getSelectedPackage = () => {
@@ -268,7 +269,7 @@ export default function PaymentDetails({
   };
   const options = ["Desk Staff", "Practitioner", "Others"];
   const handleSave = (e) => {
-    if (invoiceId && updatedBy) {
+    if (!isEmpty(invoiceId)) {
       setIsValidForm(true);
       const payload = {
         updatedByType: updatedBy,
@@ -281,6 +282,11 @@ export default function PaymentDetails({
       markAsPaid(payload);
     } else {
       setIsValidForm(false);
+    }
+    if (!isEmpty(updatedBy)) {
+      setIsUpdatedError(false);
+    } else {
+      setIsUpdatedError(true);
     }
     e.preventDefault();
   };
@@ -339,6 +345,18 @@ export default function PaymentDetails({
         setIsGratuityUpdated(false);
       });
   };
+  useEffect(() => {
+    if (!isEmpty(updatedBy)) {
+      setIsUpdatedError(false);
+    } else {
+      setIsUpdatedError(true);
+    }
+    if (!isEmpty(invoiceId)) {
+      setIsValidForm(true);
+    } else {
+      setIsValidForm(false);
+    }
+  }, [updatedBy, invoiceId]);
 
   return !isLoading ? (
     <>
@@ -437,6 +455,9 @@ export default function PaymentDetails({
                     })}
                   </Select>
                 </FormControl>
+                {isUpdatedError && (
+                  <Typography sx={CalendarStyles().validationText}>{locales[language].UPDATED_BY_VALIDATION_MESSAGE}</Typography>
+                )}
                 <br />
                 <br />
                 <FormControl fullWidth>
