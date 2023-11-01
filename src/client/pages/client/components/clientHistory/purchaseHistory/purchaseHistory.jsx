@@ -52,9 +52,9 @@ export default function PurchaseHistory(props) {
     setFilteredList(filterBySearch);
   };
   const purchaseTableList = () => {
-    if (filteredList.length > 0) {
+    if (filteredList?.length > 0) {
       return filteredList;
-    } else if (searchedValue !== "" && filteredList.length < 1) {
+    } else if (searchedValue !== "" && filteredList?.length < 1) {
       return [];
     }
     return servicePackage.data;

@@ -50,9 +50,9 @@ export default function AppointmentHistory(props) {
     setFilteredList(filterBySearch);
   };
   const appointmentTableList = () => {
-    if (filteredList.length > 0) {
+    if (filteredList?.length > 0) {
       return filteredList;
-    } else if (searchedValue !== "" && filteredList.length < 1) {
+    } else if (searchedValue !== "" && filteredList?.length < 1) {
       return [];
     }
     return appointmentHistoryData.data;
