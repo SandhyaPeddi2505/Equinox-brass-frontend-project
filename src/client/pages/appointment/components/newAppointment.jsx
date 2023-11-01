@@ -111,7 +111,7 @@ const NewAppointment = ({
             id="disabled-options-demo"
             loading={loading}
             disabled={isDisableFormValues}
-            onChange={(event, value, reason) => {
+            onChange={(event, value) => {
               if (event.target.value) {
                 setSelectUserApproach(USER_APPROACH.EXISTING);
                 setIsShowBackButton(true);
@@ -132,7 +132,6 @@ const NewAppointment = ({
             isSuccess={isSuccess}
             setIsSuccess={setIsSuccess}
             noOptionsText={locales[language].NOCOUSTOMER}
-            setSelectedCustomer={setSelectedCustomer}
           />
           {selectUserApproach === USER_APPROACH.EXISTING ? (
             <NewAppointmentDetails externalId={externalId} isQuickBook={isQuickBook} />

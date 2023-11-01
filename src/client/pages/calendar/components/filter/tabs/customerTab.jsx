@@ -95,7 +95,7 @@ const CustomerTab = (props) => {
               <AutoCompleteSearch
                 id="disabled-options-demo"
                 loading={loading}
-                onChange={(event, value, reason) => {
+                onChange={(event, value) => {
                   if (event.target) {
                     setCustName(value);
                     setSelectedCustomer(value);
