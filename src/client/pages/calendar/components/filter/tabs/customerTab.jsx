@@ -16,6 +16,7 @@ const CustomerTab = (props) => {
   const { language } = globalReducer;
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   useEffect(() => {
     if (clearCustomer) {
@@ -95,12 +96,10 @@ const CustomerTab = (props) => {
                 id="disabled-options-demo"
                 loading={loading}
                 onChange={(event, value, reason) => {
-                  if (reason === "input") {
-                    if (event.target) {
-                      setCustName(value);
-                      setSelectedCustomer(value);
-                      setCustomerId(value);
-                    }
+                  if (event.target) {
+                    setCustName(value);
+                    setSelectedCustomer(value);
+                    setCustomerId(value);
                   }
                 }}
                 resetField={() => {
@@ -113,6 +112,8 @@ const CustomerTab = (props) => {
                 optionLabel={"name"}
                 noOptionsText={locales[language].NOCOUSTOMER}
                 sx={FilterStyles().searchBar}
+                setIsSuccess={setIsSuccess}
+                isSuccess={isSuccess}
               />
             </Box>
           </Box>

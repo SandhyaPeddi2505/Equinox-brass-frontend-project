@@ -59,7 +59,6 @@ function SearchField({
         if (reason === "input") {
           setInputValue(value);
           setIsSuccess instanceof Function && setIsSuccess(false);
-
           if (e?.target?.value) {
             if (e?.target?.value?.length > 2) searchCustomer(e);
           } else {
@@ -67,7 +66,11 @@ function SearchField({
           }
         }
       }}
-      onChange={(event, value) => onChange(event, value)}
+      onChange={(event, value, reason) => {
+        if (reason !== "createOption") {
+          onChange(event, value);
+        }
+      }}
       value={value}
       options={options || []}
       filterOptions={filterOptions}

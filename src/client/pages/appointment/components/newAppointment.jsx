@@ -112,15 +112,13 @@ const NewAppointment = ({
             loading={loading}
             disabled={isDisableFormValues}
             onChange={(event, value, reason) => {
-              if (reason === "input") {
-                if (event.target.value) {
-                  setSelectUserApproach(USER_APPROACH.EXISTING);
-                  setIsShowBackButton(true);
-                  setSelectedCustomer(value);
-                  setExternalId(value.externalId);
-                  setSelectedStates({});
-                  setPreferredLocationName(null);
-                }
+              if (event.target.value) {
+                setSelectUserApproach(USER_APPROACH.EXISTING);
+                setIsShowBackButton(true);
+                setSelectedCustomer(value);
+                setExternalId(value.externalId);
+                setSelectedStates({});
+                setPreferredLocationName(null);
               }
             }}
             resetField={() => {
