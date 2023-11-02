@@ -1,7 +1,6 @@
-import { Accordion, AccordionDetails, AccordionSummary, Box, Grid, Typography } from "@mui/material";
+import { Accordion, AccordionDetails, AccordionSummary, Box, Divider, Grid, Typography } from "@mui/material";
 import { DATE_CONFIG, NOTE_TYPES, Permission, constants } from "@config/app-config";
 import { decryptBase64ToJSONArray, decryptData } from "@utils/common";
-import get from "lodash/get";
 
 import CalendarStyles from "../../calendarStyleConstants";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -17,6 +16,7 @@ export default function Notes({ notes, clientNotes }) {
   const { language } = globalReducer;
   const [showAnatomicalNoteView, setShowAnatomicalNoteView] = useState(false);
   const [openAnatomicalDialogInReadMode, setOpenInReadMode] = useState(true);
+  const [selectedSoapNoteIndex, setSelectedSoapNoteIndex] = useState(null);
 
   const generalNotes = clientNotes?.filter((note) => {
     return note.noteType === NOTE_TYPES.GENERAL;
@@ -32,17 +32,6 @@ export default function Notes({ notes, clientNotes }) {
     role.accessDetails?.some((access) => access.accessName === Permission?.ViewNotes)
   );
 
-  if (showAnatomicalNoteView && soapNotes?.length > 0) {
-    return (
-      <AnatomicalNote
-        open={true}
-        onClose={() => setShowAnatomicalNoteView(false)}
-        anatomicalNotes={openAnatomicalDialogInReadMode ? get(soapNotes[0], "anatomicalNote") : null}
-        openInReadMode={openAnatomicalDialogInReadMode}
-        setOpenInReadMode={setShowAnatomicalNoteView}
-      />
-    );
-  }
   return (
     <>
       {notes && (
@@ -108,25 +97,30 @@ export default function Notes({ notes, clientNotes }) {
                 dangerouslySetInnerHTML={{ __html: decryptData(soapNote?.notes) }}
               ></Typography>
               <Typography
-                onClick={() => setShowAnatomicalNoteView(true)}
-                sx={{ ...ClientStyles().anatomicalNotesButton, marginTop: "20px" }}
+                onClick={() => {
+                  setShowAnatomicalNoteView(true);
+                  setOpenInReadMode(true);
+                  setSelectedSoapNoteIndex(index);
+                }}
+                sx={{ ...ClientStyles().anatomicalNotesButton, marginBottom: "12px" }}
               >
                 {locales[language].VIEW_ANATOMICAL_NOTE}
               </Typography>
+              <Divider sx={{ marginBottom: "20px" }}></Divider>
             </>
           ))}
           <br />
         </>
       )}
-      {/* {showAnatomicalNoteView && (
+      {showAnatomicalNoteView && openAnatomicalDialogInReadMode && soapNotes?.length > 0 && (
         <AnatomicalNote
           open={true}
           onClose={() => setShowAnatomicalNoteView(false)}
-          anatomicalNotes={openAnatomicalDialogInReadMode ? soapNotes[0].anatomicalNote : null}
+          anatomicalNotes={selectedSoapNoteIndex !== null ? soapNotes[selectedSoapNoteIndex]?.anatomicalNote : null}
           openInReadMode={openAnatomicalDialogInReadMode}
           setOpenInReadMode={setShowAnatomicalNoteView}
         />
-      )} */}
+      )}
     </>
   );
 }
