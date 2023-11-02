@@ -4,14 +4,19 @@ import { decryptBase64ToJSONArray, decryptData } from "@utils/common";
 
 import CalendarStyles from "../../calendarStyleConstants";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import React from "react";
+import React, { useState } from "react";
 import { locales } from "@translations";
 import moment from "moment";
 import { useSelector } from "react-redux";
+import ClientStyles from "@pages/client/ClientStyleConstants";
+import AnatomicalNote from "@pages/client/main/anatomicalNote";
 
 export default function Notes({ notes, clientNotes }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const [showAnatomicalNoteView, setShowAnatomicalNoteView] = useState(false);
+  const [openAnatomicalDialogInReadMode, setOpenInReadMode] = useState(true);
+
   const generalNotes = clientNotes?.filter((note) => {
     return note.noteType === NOTE_TYPES.GENERAL;
   });
@@ -89,10 +94,25 @@ export default function Notes({ notes, clientNotes }) {
                 }}
                 dangerouslySetInnerHTML={{ __html: decryptData(soapNote?.notes) }}
               ></Typography>
+              <Typography
+                onClick={() => setShowAnatomicalNoteView(true)}
+                sx={{ ...ClientStyles().anatomicalNotesButton, marginTop: "20px" }}
+              >
+                {locales[language].VIEW_ANATOMICAL_NOTE}
+              </Typography>
             </>
           ))}
           <br />
         </>
+      )}
+      {showAnatomicalNoteView && (
+        <AnatomicalNote
+          open={true}
+          onClose={() => setShowAnatomicalNoteView(false)}
+          anatomicalNotes={openAnatomicalDialogInReadMode ? soapNotes[0].anatomicalNote : null}
+          openInReadMode={openAnatomicalDialogInReadMode}
+          setOpenInReadMode={setShowAnatomicalNoteView}
+        />
       )}
     </>
   );
