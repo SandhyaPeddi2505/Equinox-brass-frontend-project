@@ -107,7 +107,7 @@ const userLocations2 = (props) => {
   const [isDelete, setIsDelete] = useState(false);
   const [selectedLocationId, setSelectedLocationId] = useState(null);
   const newLocation = {
-    label: "AllLocations",
+    label: "All Locations",
     id: -99
   };
   useEffect(() => {
@@ -176,7 +176,7 @@ const userLocations2 = (props) => {
           assignedLoc.map((asLoc) => {
             const locDetails = locationsArray.find((loc) => loc.id === asLoc.id);
             asLoc.roles = asssignedRolesArray(asLoc);
-            asLoc.address = locDetails?.address;
+            asLoc.address = asLoc?.address;
             modifiedAssignedLoc.push(asLoc);
           });
         if (assignedLoc.length > 0) {
