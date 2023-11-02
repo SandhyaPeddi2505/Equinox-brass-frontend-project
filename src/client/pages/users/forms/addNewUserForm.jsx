@@ -126,7 +126,9 @@ const addNewUserForm = (props) => {
               name="ukgId"
               control={control}
               defaultValue=""
-              render={({ field }) => <TextField {...field} label="UKG ID" variant="outlined" fullWidth />}
+              render={({ field }) => (
+                <TextField {...field} label={locales[language].UKG_ID} variant="outlined" fullWidth />
+              )}
             />
           </Grid>
           <Grid item lg={6} md={6}>
@@ -134,7 +136,9 @@ const addNewUserForm = (props) => {
               name="employeeMosoId"
               control={control}
               defaultValue=""
-              render={({ field }) => <TextField {...field} label="Employee Moso ID" variant="outlined" fullWidth />}
+              render={({ field }) => (
+                <TextField {...field} label={locales[language].EMPOLYEE_MOSO_ID} variant="outlined" fullWidth />
+              )}
             />
           </Grid>
         </Grid>
