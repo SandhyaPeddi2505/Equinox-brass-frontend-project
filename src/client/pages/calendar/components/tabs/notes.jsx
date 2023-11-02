@@ -1,6 +1,7 @@
 import { Accordion, AccordionDetails, AccordionSummary, Box, Grid, Typography } from "@mui/material";
 import { DATE_CONFIG, NOTE_TYPES, Permission, constants } from "@config/app-config";
 import { decryptBase64ToJSONArray, decryptData } from "@utils/common";
+import get from "lodash/get";
 
 import CalendarStyles from "../../calendarStyleConstants";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -30,6 +31,18 @@ export default function Notes({ notes, clientNotes }) {
   const hasViewnotes = selectedSpaLocation?.roles.some((role) =>
     role.accessDetails?.some((access) => access.accessName === Permission?.ViewNotes)
   );
+
+  if (showAnatomicalNoteView && soapNotes?.length > 0) {
+    return (
+      <AnatomicalNote
+        open={true}
+        onClose={() => setShowAnatomicalNoteView(false)}
+        anatomicalNotes={openAnatomicalDialogInReadMode ? get(soapNotes[0], "anatomicalNote") : null}
+        openInReadMode={openAnatomicalDialogInReadMode}
+        setOpenInReadMode={setShowAnatomicalNoteView}
+      />
+    );
+  }
   return (
     <>
       {notes && (
@@ -105,7 +118,7 @@ export default function Notes({ notes, clientNotes }) {
           <br />
         </>
       )}
-      {showAnatomicalNoteView && (
+      {/* {showAnatomicalNoteView && (
         <AnatomicalNote
           open={true}
           onClose={() => setShowAnatomicalNoteView(false)}
@@ -113,7 +126,7 @@ export default function Notes({ notes, clientNotes }) {
           openInReadMode={openAnatomicalDialogInReadMode}
           setOpenInReadMode={setShowAnatomicalNoteView}
         />
-      )}
+      )} */}
     </>
   );
 }
