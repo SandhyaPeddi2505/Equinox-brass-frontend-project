@@ -19,7 +19,10 @@ function PaymentDetails({
   handleIsCardAdded,
   cardSelected,
   setClientCardsList,
-  currencyCode
+  currencyCode,
+  setIsCardAdded,
+  isSkipCard,
+  setIsSkipCard
 }) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
   const customerListData = useSelector((state) => state.addNewClientReducer?.addClientListing?.data?.data);
@@ -50,7 +53,10 @@ function PaymentDetails({
     window.open(redirectURL);
     handleReferesh();
   };
-
+  const handleSkipCard = () => {
+    setIsCardAdded(true);
+    setIsSkipCard(true);
+  };
   const getAddCardTokenDetails = () => {
     const custData = customerListData || customerDetails;
     const { state } = getCountryStateNameByIds(custData?.countryId, custData?.stateId);
@@ -219,7 +225,7 @@ function PaymentDetails({
             ? clientCardsList.map((item) => {
                 return (
                   <Box key={item.cardNumber} sx={AppointmentStyles().paymentCardBox}>
-                    <CardFile key={item.cardNumber} isEdit={true} card={item} />
+                    <CardFile disabled={isSkipCard} key={item.cardNumber} isEdit={true} card={item} />
                   </Box>
                 );
               })
@@ -238,13 +244,21 @@ function PaymentDetails({
           </Box>
         )}
         <Box
-          disabled={!showRefreshButton}
+          disabled={!showRefreshButton || isSkipCard}
           onClick={() => {
             handleAddCard();
           }}
           sx={AppointmentStyles().addNewGiftCard}
         >
           {locales[language].ADD_NEW_CARD}{" "}
+        </Box>
+        <Box
+          onClick={() => {
+            handleSkipCard();
+          }}
+          sx={AppointmentStyles().addNewGiftCard}
+        >
+          {locales[language].SKIP_CARD} {isSkipCard ? "*" : ""}
         </Box>
       </Box>
     </Paper>

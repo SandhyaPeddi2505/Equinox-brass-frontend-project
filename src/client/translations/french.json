@@ -541,5 +541,6 @@
   "VIEW_ANATOMICAL_NOTE": "Voir la note anatomique",
   "SHOW_MORE":"Montre plus",
   "SHOW_LESS":"Montrer moins",
-  "UPDATED_BY_VALIDATION_MESSAGE":"Veuillez sélectionner Mis à jour par"
+  "UPDATED_BY_VALIDATION_MESSAGE":"Veuillez sélectionner Mis à jour par",
+  "SKIP_CARD": "Ignorer la sélection de la carte"
 }

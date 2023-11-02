@@ -62,6 +62,7 @@ const BookingSummaryDialog = ({
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const [cardSelected, setCardSelected] = useState(null);
   const [isCardAdded, setIsCardAdded] = useState(false);
+  const [isSkipCard, setIsSkipCard] = useState(false);
   const [clientCardsListData, setClientCardsList] = useState(clientCardsList);
   const currencyCode = getCurrencyByLocationId(location?.id, true);
   const handleCardChange = (event) => {
@@ -271,7 +272,7 @@ const BookingSummaryDialog = ({
                 clientId: customerDetails.clientId,
                 notes: "",
                 payment: {
-                  paySourceId: clientDetailsData?.cardOnFile?.length
+                  paySourceId: isSkipCard ? null : clientDetailsData?.cardOnFile?.length
                     ? clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))
                         ?.paySourceId
                     : null,
@@ -423,6 +424,9 @@ const BookingSummaryDialog = ({
                     cardSelected={cardSelected}
                     handleIsCardAdded={handleIsCardAdded}
                     setClientCardsList={setClientCardsList}
+                    setIsCardAdded={setIsCardAdded}
+                    setIsSkipCard={setIsSkipCard}
+                    isSkipCard={isSkipCard}
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>

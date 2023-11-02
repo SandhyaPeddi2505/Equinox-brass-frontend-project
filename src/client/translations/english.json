@@ -574,5 +574,6 @@
   "VIEW_ANATOMICAL_NOTE": "View Anatomical Note",
   "SHOW_MORE":"Show More",
   "SHOW_LESS":"Show Less",
-  "UPDATED_BY_VALIDATION_MESSAGE":"Please Select Updated By"
+  "UPDATED_BY_VALIDATION_MESSAGE":"Please Select Updated By",
+  "SKIP_CARD": "Skip Card Select"
 }
