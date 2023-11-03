@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from "@mui/material";
-import Notes from "../../../appointment/components/notes";
+import Notes from "@pages/appointment/components/notes";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import { Close } from "@mui/icons-material";
-import { updateAppointmentNotes } from "../../../../redux/slices/notesSlice";
+import { updateAppointmentNotes } from "@redux/slices/notesSlice";
 import { showSnackBar } from "@redux/slices/global";
-import { encryptData } from "../../../../utils/common";
+import { encryptData } from "@utils/common";
 import Backdrop from "@components/loader";
 
 function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose, fetchEventDetails, isAdd }) {
