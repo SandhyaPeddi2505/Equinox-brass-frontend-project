@@ -47,6 +47,8 @@ export default function AddNewUserDialog(props) {
       lastName: data.lastName,
       mobileNo: data.mobileNo,
       gender: data.gender,
+      ukgId: data.ukgId,
+      employeeMosoId: data.employeeMosoId,
       locations: [] // Need data.location data here
     };
     payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
