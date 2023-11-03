@@ -63,6 +63,7 @@ const BookingSummaryDialog = ({
   const [cardSelected, setCardSelected] = useState(null);
   const [isCardAdded, setIsCardAdded] = useState(false);
   const [isSkipCard, setIsSkipCard] = useState(false);
+  const [isBtnEnable, setIsBtnEnable] = useState(false);
   const [clientCardsListData, setClientCardsList] = useState(clientCardsList);
   const currencyCode = getCurrencyByLocationId(location?.id, true);
   const handleCardChange = (event) => {
@@ -105,6 +106,7 @@ const BookingSummaryDialog = ({
             })
           );
           handleIsCardAdded(true);
+          setIsBtnEnable(true);
         } else {
           setIsLoading(false);
           dispatch(
@@ -116,6 +118,7 @@ const BookingSummaryDialog = ({
           );
           handleIsCardAdded(false);
           setCardSelected(null);
+          setIsBtnEnable(false);
         }
       })
       .catch((err) => {
@@ -129,6 +132,7 @@ const BookingSummaryDialog = ({
         );
         handleIsCardAdded(false);
         setCardSelected(null);
+        setIsBtnEnable(false);
       });
   };
 
@@ -427,6 +431,8 @@ const BookingSummaryDialog = ({
                     setIsCardAdded={setIsCardAdded}
                     setIsSkipCard={setIsSkipCard}
                     isSkipCard={isSkipCard}
+                    isCardAdded={isCardAdded}
+                    isBtnEnable={isBtnEnable}
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>
