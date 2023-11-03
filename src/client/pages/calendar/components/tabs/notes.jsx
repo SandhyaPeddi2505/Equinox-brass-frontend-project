@@ -7,8 +7,14 @@ import React, { useState } from "react";
 import moment from "moment";
 import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
 import EditAppointmentNotes from "./editNotes";
+import { Add } from "@mui/icons-material";
+import { useSelector } from "react-redux";
+import { locales } from "@translations";
 
 export default function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
   const [isEditNotes, setIsEditNotes] = useState(false);
   const [notesValue, setNotesValue] = useState(null);
   const generalNotes = clientNotes?.filter((note) => {
@@ -40,6 +46,7 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
           defaultNotes={notesValue}
           fetchEventDetails={fetchEventDetails}
           appointmentId={appointmentId}
+          isAdd={!notes?.notes}
         />
       )}
       {notes && (
@@ -58,17 +65,23 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
             >
               {notes?.notes && decryptData(notes?.notes)}
             </Typography>
-            <img
-              src={EditIconBlue}
-              alt="edit-notes"
-              onClick={() => handleEditNotes(decryptData(notes?.notes))}
-              style={{ marginLeft: "10px", cursor: "pointer" }}
-            />
+            {notes?.notes ? (
+              <img
+                src={EditIconBlue}
+                alt="edit-notes"
+                onClick={() => handleEditNotes(decryptData(notes?.notes))}
+                style={{ marginLeft: "10px", cursor: "pointer" }}
+              />
+            ) : (
+              <Box onClick={() => handleEditNotes("")} sx={{ display: "flex", color: "#8C71DF", cursor: "pointer" }}>
+                <Add title="Add Notes" sx={{ marginLeft: "3px" }} />
+                <Typography>{locales[language].ADD_NOTES}</Typography>
+              </Box>
+            )}
           </Box>
           <br />
         </>
       )}
-
       {generalNotes && generalNotes?.length > 0 && (
         <>
           <Typography sx={CalendarStyles().notesTitle}>General Notes</Typography>

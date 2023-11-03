@@ -10,7 +10,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { encryptData } from "../../../../utils/common";
 import Backdrop from "@components/loader";
 
-function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose, fetchEventDetails }) {
+function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose, fetchEventDetails, isAdd }) {
   const [notes, setNotes] = useState(defaultNotes);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -47,7 +47,7 @@ function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose
         <>
           <Box sx={DialogStyles().appointmentDialogWrapper}>
             <DialogTitle>
-              <Typography>{locales[language].EDIT_NOTES}</Typography>
+              <Typography>{isAdd ? locales[language].ADD_NOTES : locales[language].EDIT_NOTES}</Typography>
             </DialogTitle>
             <Close sx={DialogStyles().appointmentCloseBtn} onClick={handleClose}></Close>
           </Box>
@@ -55,7 +55,7 @@ function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose
             <Typography mb={2}>{locales[language].UPDATED_BY} - Member</Typography>
             <Notes notesValue={notes} onChange={(e) => setNotes(e.target.value)} defaultNotes={defaultNotes} />
           </DialogContent>
-          <DialogActions sx={{ justifyContent: "center", alignItems: "center" }}>
+          <DialogActions sx={{ justifyContent: "center", alignItems: "center", marginBottom: "10px" }}>
             <Button sx={DialogStyles().proceedButtons} onClick={() => updateNotes()}>
               {locales[language].UPDATE}
             </Button>
