@@ -9,7 +9,7 @@ import {
   updateAppointment,
   zeroDollarTransaction
 } from "@redux/slices/appointmentSlice";
-import { encryptData, getCurrencyByLocationId } from "@utils/common";
+import { encryptData, getCurrencyByLocationId, getCountryCodeByLocationId } from "@utils/common";
 import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
@@ -53,7 +53,8 @@ const BookingSummaryDialog = ({
   const [recurringCharges, setRecurringCharges] = useState(0);
   const [isShowRecurringCharges, setIsShowRecurringCharges] = useState(false);
   const [gratuityType, setGratuityType] = useState(GRATUITY.PERCENT);
-  const [gratuityPercent, setGratuityPercent] = useState(DEFAULT_GRATUITY_PERCENTAGE);
+  const countryCode = getCountryCodeByLocationId(location?.id);
+  const [gratuityPercent, setGratuityPercent] = useState(countryCode === "UK" ? 0 : DEFAULT_GRATUITY_PERCENTAGE);
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const [servicesTotalAmount, setServicesTotalAmount] = useState(0);
