@@ -421,12 +421,15 @@ const userLocations2 = (props) => {
           roleId: ro.key || ro.id,
           roleName: ro.value || ro.name,
           roleDescription: "string",
+          isDelete: ro.isDelete || false,
+          isUpdated: ro.isUpdated || false,
           accessDetails: [],
           applicationId: 1
         };
         userRoles.push(rolesPayload);
       });
-      userLoc.roles = userRoles;
+      userLoc.roles = (props.module === "editUser" || props.module === "details") ? processData(userRoles) : userRoles;
+      // userLoc.roles = userRoles;
       userRolesLocations.push(userLoc);
     });
 
@@ -708,6 +711,7 @@ const userLocations2 = (props) => {
                     setShowSave={setShowSave}
                     currentLocation={currentLocation}
                     selectedLocationId={selectedLocationId}
+                    onSave={saveChanges}
                   />
                 </Box>
               </FormControl>
