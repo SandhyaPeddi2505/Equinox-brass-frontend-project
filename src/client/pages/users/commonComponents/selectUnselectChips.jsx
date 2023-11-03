@@ -18,7 +18,8 @@ const SelectUnselectText = ({
   showSave,
   setShowSave,
   currentLocation,
-  selectedLocationId
+  selectedLocationId,
+  onSave
 }) => {
   const [checked, setChecked] = useState();
   // ALREADY SELECTED CHIPS DATA
@@ -26,6 +27,7 @@ const SelectUnselectText = ({
 
   const [chips, setChips] = useState(() => {});
   const [selected, setSelected] = useState([]);
+  const [deletedChips, setDeletedChips] = useState([]);
 
   useEffect(() => {
     setChips(selectData);
@@ -40,20 +42,21 @@ const SelectUnselectText = ({
       setChips(selectData);
      }
   }, [selectData, currentLocation?.id, selectedLocationId]);
-  
-  useEffect(() => {
-    setSelChips(_uniqBy(assignedData, "key"));
-  }, [assignedData]);
 
   const handleDelete = (newChip) => {
+    const deletedObjects = selChips?.find((obj) => obj?.key === newChip?.key);
+    const deletedItems = [...deletedChips];
+    deletedItems?.push({ ...deletedObjects, isDelete: true });
+    setDeletedChips(deletedItems);
     if (!showSave) setShowSave(true);
-    setSelChips((chips) => chips.filter((chip) => chip.key !== newChip.key));
-    const isSelected = selected.find((ch) => ch.key === newChip.key);
+    setSelChips((chips) => chips?.filter((chip) => chip.key !== newChip.key));
+    const isSelected = selected?.find((ch) => ch.key === newChip.key);
     const selectedChip = selected;
-    const index = selected.indexOf(isSelected);
+    const index = selected?.indexOf(isSelected);
     selected.splice(index, 1);
     setSelected([...selectedChip]);
     setSelectedData([...selectedChip]);
+    onSave();
   };
 
   useEffect(() => {
@@ -71,7 +74,7 @@ const SelectUnselectText = ({
 
   const handleAddChip = (newChip, idx) => {
     const updatedChipsData = chips.map((chip) =>
-      newChip.key === chip.key ? { ...chip, selected: !chip.selected } : chip
+      newChip?.key === chip?.key ? { ...chip, selected: !chip?.selected, isUpdated: true } : chip
     );
     setChips(updatedChipsData);
     const selectedChips = updatedChipsData
@@ -84,18 +87,31 @@ const SelectUnselectText = ({
       selected.splice(index, 1);
       setSelected([...selectedChip]);
     } else {
+      newChip.isUpdated = true;
       selectedChip.push(newChip);
       setSelected([...selectedChip]);
     }
-    setSelectedData([...selChips, ...selected]);
+     // adding deleted data in payload to pass.
+     setSelectedData([...selChips, ...selected, ...deletedChips]);
   };
+
+  useEffect(() => {
+    if (deletedChips.length > 0) {
+      setSelectedData([...selChips, ...deletedChips]);
+    }
+  }, [deletedChips]);
+
+  useEffect(() => {
+    setSelChips(_uniqBy(assignedData, "key"));
+  }, [assignedData]);
+
   return (
     <>
       {addForm && (
         <Box sx={{ mt: 2 }}>
           <Typography sx={CommonStyleConstants().assignedText}>{assignedText}</Typography>
           {selChips?.length > 0 &&
-            selChips?.map((chip) => {
+            selChips?.filter((chip) => !chip.isDelete).map((chip) => {
               return (
                 <Chip
                   key={chip.key}
