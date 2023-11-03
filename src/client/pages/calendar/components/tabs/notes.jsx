@@ -1,17 +1,16 @@
-import { Accordion, AccordionDetails, AccordionSummary, Box, Grid, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { DATE_CONFIG, NOTE_TYPES, Permission, constants } from "@config/app-config";
 import { decryptBase64ToJSONArray, decryptData } from "@utils/common";
 
 import CalendarStyles from "../../calendarStyleConstants";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import React from "react";
-import { locales } from "@translations";
+import React, { useState } from "react";
 import moment from "moment";
-import { useSelector } from "react-redux";
+import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
+import EditAppointmentNotes from "./editNotes";
 
-export default function Notes({ notes, clientNotes }) {
-  const globalReducer = useSelector((state) => state.globalReducer);
-  const { language } = globalReducer;
+export default function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
+  const [isEditNotes, setIsEditNotes] = useState(false);
+  const [notesValue, setNotesValue] = useState(null);
   const generalNotes = clientNotes?.filter((note) => {
     return note.noteType === NOTE_TYPES.GENERAL;
   });
@@ -25,23 +24,47 @@ export default function Notes({ notes, clientNotes }) {
   const hasViewnotes = selectedSpaLocation?.roles.some((role) =>
     role.accessDetails?.some((access) => access.accessName === Permission?.ViewNotes)
   );
+
+  const handleEditNotes = (notes) => {
+    setIsEditNotes(!isEditNotes);
+    if (notes) {
+      setNotesValue(notes);
+    }
+  };
   return (
     <>
+      {isEditNotes && (
+        <EditAppointmentNotes
+          isOpen={isEditNotes}
+          handleClose={handleEditNotes}
+          defaultNotes={notesValue}
+          fetchEventDetails={fetchEventDetails}
+          appointmentId={appointmentId}
+        />
+      )}
       {notes && (
         <>
           <Typography sx={CalendarStyles().notesTitle}>Appointment Note</Typography>
           <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
             {notes?.date && moment(notes?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)}
           </Typography>
-          <Typography
-            sx={{
-              ...CalendarStyles().profileData,
-              ...CalendarStyles().textCaptilize,
-              ...CalendarStyles().smallFont
-            }}
-          >
-            {notes?.notes && decryptData(notes?.notes)}
-          </Typography>
+          <Box sx={{ display: "flex" }}>
+            <Typography
+              sx={{
+                ...CalendarStyles().profileData,
+                ...CalendarStyles().textCaptilize,
+                ...CalendarStyles().smallFont
+              }}
+            >
+              {notes?.notes && decryptData(notes?.notes)}
+            </Typography>
+            <img
+              src={EditIconBlue}
+              alt="edit-notes"
+              onClick={() => handleEditNotes(decryptData(notes?.notes))}
+              style={{ marginLeft: "10px", cursor: "pointer" }}
+            />
+          </Box>
           <br />
         </>
       )}
