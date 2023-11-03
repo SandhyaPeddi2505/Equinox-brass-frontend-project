@@ -1,5 +1,12 @@
 import { DATE_CONFIG, MEMBERSHIP_TYPE } from "@config/app-config";
-import { find as _find, toLower as _toLower, toUpper as _toUpper, trim as _trim } from "lodash";
+import {
+  find as _find,
+  toLower as _toLower,
+  toUpper as _toUpper,
+  trim as _trim,
+  filter as _filter,
+  every as _every
+} from "lodash";
 
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Chip } from "@mui/material";
@@ -289,4 +296,12 @@ export function areArraysOfObjectsEqual(arr1, arr2) {
   };
 
   return compareArrays(arr1, arr2);
+}
+
+export function getByAvailableSlots(fields) {
+  return _filter(fields, (item) => {
+    if (!_every(item.availability, (availability) => availability.slots === null)) {
+      return item;
+    }
+  });
 }

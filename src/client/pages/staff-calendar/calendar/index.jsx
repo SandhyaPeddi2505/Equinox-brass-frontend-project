@@ -18,7 +18,8 @@ import {
   get7DaysFromDate,
   getUnavailableSlots,
   isTimeInSlots,
-  getAllEvents
+  getAllEvents,
+  getByAvailableSlots
 } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { getMomentDate, getTimeZoneAbbreviation } from "@utils/date";
@@ -96,6 +97,7 @@ const CalenderView = ({
   const [showCancelEventPopup, setShowCancelEventPopup] = useState(false);
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
+  const [isShowMyCalendarButton, setIsShowMyCalendarButton] = useState(false);
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = selectedDate || new Date();
     return moment(initialState).startOf("week").format();
@@ -169,7 +171,7 @@ const CalenderView = ({
   const isFromSelectedLocation = (resource, selectedLocation) => {
     return showMyCalendar || Number(selectedLocation?.locationId) === Number(resource.locationId);
   };
-  const fetchAvailableSlots = (startDate, endDate) => {
+  const fetchAvailableSlots = async (startDate, endDate) => {
     const payload = {
       locationId: selectedLocation?.locationId,
       startDate: moment(startDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)
@@ -178,10 +180,11 @@ const CalenderView = ({
       payload.endDate = moment(endDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     }
     setIsLoading(true);
-    dispatch(fetchPractitionersAvailability(payload))
+    const practitionerSlotAvailabilities = await dispatch(fetchPractitionersAvailability(payload))
       .unwrap()
       .then((resp) => {
         setPractitionerAvailabilities(resp?.result);
+        return resp?.result;
       })
       .catch((err) => {
         dispatch(
@@ -193,8 +196,10 @@ const CalenderView = ({
         );
         setIsLoading(false);
       });
+    return practitionerSlotAvailabilities;
   };
-  const fetchDayEvents = (date) => {
+  const fetchDayEvents = async (date) => {
+    setIsShowMyCalendarButton(false);
     setIsLoading(true);
     const tempEvents = [];
     const calenderDate = date || defaultDate;
@@ -204,109 +209,10 @@ const CalenderView = ({
       locationId: selectedLocation?.locationId,
       payload: {}
     };
-    dispatch(getResourcesListV2(params))
+    const resp = await dispatch(getResourcesListV2(params))
       .unwrap()
       .then((resp) => {
-        fetchAvailableSlots(calenderDate);
-        if (resp?.result?.length) {
-          setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
-          let reso = [];
-          const resoIds = [];
-          const resoMap = {};
-          const tempCancelledEvents = [];
-          setScrollToLeft(0);
-          resp?.result?.forEach((resource) => {
-            resource.employees.forEach((employee) => {
-              if (!resoMap[employee?.employeeId]) {
-                resoMap[employee?.employeeId] = {
-                  ...employee,
-                  count: calculateCount(selectedLocation, resource, employee, resoMap),
-                  fName: employee?.firstName.toLowerCase(),
-                  lName: employee?.lastName.toLowerCase()
-                };
-                resoIds.push(employee?.employeeId);
-              } else {
-                resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap);
-              }
-            });
-            if (selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
-              if (
-                resource.eventInstanceId !== 0 &&
-                (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
-                  resource.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHOUTPENALTY)
-              ) {
-                const tempResourceObj = {
-                  startTime: resource.startTime,
-                  start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
-                  endTime: resource.endTime,
-                  end: moment(resource.endTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
-                  eventInstanceId: resource.eventInstanceId,
-                  locationId: resource.locationId,
-                  locationName: resource.locationName,
-                  isRecurring: resource.isRecurring,
-                  otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
-                };
-
-                // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
-                if (isFromSelectedLocation(resource, selectedLocation)) {
-                  if (resource?.clients) {
-                    resource?.clients?.map((client) => {
-                      tempResourceObj.resourceId = client?.employeeId;
-                      delete tempResourceObj.employeeId;
-                      tempCancelledEvents.push(Object.assign(client, tempResourceObj));
-                    });
-                  } else {
-                    tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
-                    delete tempResourceObj.employeeId;
-                    tempCancelledEvents.push(tempResourceObj);
-                  }
-                }
-              }
-              if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
-                const tempResourceObj = {
-                  startTime: resource.startTime,
-                  start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
-                  end: moment(resource.endTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
-                  endTime: resource.endTime,
-                  eventInstanceId: resource.eventInstanceId,
-                  locationId: resource.locationId,
-                  locationName: resource.locationName,
-                  isRecurring: resource.isRecurring,
-                  otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                  otherAppointmentName: resource.otherAppointmentName
-                };
-                if (isFromSelectedLocation(resource, selectedLocation)) {
-                  if (resource?.clients) {
-                    resource?.clients?.map((client) => {
-                      tempResourceObj.resourceId = client?.employeeId;
-                      delete tempResourceObj.employeeId;
-                      tempEvents.push(Object.assign(client, tempResourceObj));
-                    });
-                  } else {
-                    tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
-                    delete tempResourceObj.employeeId;
-                    tempEvents.push(tempResourceObj);
-                  }
-                }
-              }
-            }
-          });
-          reso = resoIds.map((resoId) => resoMap[resoId]);
-          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
-          setResourceMap(reso);
-          setMyEvents(flatten(tempEvents));
-          const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
-            if (eve.resourceId === currentUserId) return eve;
-          });
-          setCancelledEvents(flatten(tempCancelledEvents));
-          setOnlyMyAppointments(onlyMyAppointments);
-        } else {
-          setCancelledEvents([]);
-          setOnlyMyAppointments([]);
-          setMyEvents([]);
-          setResourceMap([]);
-        }
-        setIsLoading(false);
+        return resp;
       })
       .catch((err) => {
         dispatch(
@@ -318,6 +224,118 @@ const CalenderView = ({
         );
         setIsLoading(false);
       });
+
+    const practitionerSlotAvailabilities = await fetchAvailableSlots(calenderDate);
+    if (resp?.result?.length) {
+      setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
+      let reso = [];
+      const resoIds = [];
+      const resoMap = {};
+      const tempCancelledEvents = [];
+      setScrollToLeft(0);
+      resp?.result?.forEach((resource) => {
+        resource.employees.forEach((employee) => {
+          if (!resoMap[employee?.employeeId]) {
+            resoMap[employee?.employeeId] = {
+              ...employee,
+              count: calculateCount(selectedLocation, resource, employee, resoMap),
+              fName: employee?.firstName.toLowerCase(),
+              lName: employee?.lastName.toLowerCase()
+            };
+            resoIds.push(employee?.employeeId);
+          } else {
+            resoMap[employee?.employeeId].count = calculateCount(selectedLocation, resource, employee, resoMap);
+          }
+        });
+        if (selectedLocation?.locationId === resource?.locationId || showMyCalendar) {
+          if (
+            resource.eventInstanceId !== 0 &&
+            (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHPENALTY ||
+              resource.eventInstanceStatus === EVENTINSTANCESTATUS.LATECANCELWITHOUTPENALTY)
+          ) {
+            const tempResourceObj = {
+              startTime: resource.startTime,
+              start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
+              endTime: resource.endTime,
+              end: moment(resource.endTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
+              eventInstanceId: resource.eventInstanceId,
+              locationId: resource.locationId,
+              locationName: resource.locationName,
+              isRecurring: resource.isRecurring,
+              otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+            };
+
+            // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
+            if (isFromSelectedLocation(resource, selectedLocation)) {
+              if (resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempCancelledEvents.push(Object.assign(client, tempResourceObj));
+                });
+              } else {
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
+                tempCancelledEvents.push(tempResourceObj);
+              }
+            }
+          }
+          if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+            const tempResourceObj = {
+              startTime: resource.startTime,
+              start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
+              end: moment(resource.endTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
+              endTime: resource.endTime,
+              eventInstanceId: resource.eventInstanceId,
+              locationId: resource.locationId,
+              locationName: resource.locationName,
+              isRecurring: resource.isRecurring,
+              otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+              otherAppointmentName: resource.otherAppointmentName
+            };
+            if (isFromSelectedLocation(resource, selectedLocation)) {
+              if (resource?.clients) {
+                resource?.clients?.map((client) => {
+                  tempResourceObj.resourceId = client?.employeeId;
+                  delete tempResourceObj.employeeId;
+                  tempEvents.push(Object.assign(client, tempResourceObj));
+                });
+              } else {
+                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                delete tempResourceObj.employeeId;
+                tempEvents.push(tempResourceObj);
+              }
+            }
+          }
+        }
+      });
+      reso = resoIds.map((resoId) => resoMap[resoId]);
+      // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+      const availableSlotEmployeeIds = Array.from(
+        new Set(getByAvailableSlots(practitionerSlotAvailabilities).map((item) => item.employeeId))
+      );
+      const resourceWithAvailability = reso.filter((itemA) =>
+        availableSlotEmployeeIds.includes(parseInt(itemA.employeeId))
+      );
+      setResourceMap(resourceWithAvailability);
+      setMyEvents(flatten(tempEvents));
+      const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
+        if (eve.resourceId === currentUserId) return eve;
+      });
+      setCancelledEvents(flatten(tempCancelledEvents));
+      setOnlyMyAppointments(onlyMyAppointments);
+      const isLoggedInUserHasAvailability = availableSlotEmployeeIds.includes(Number(currentUserId));
+      if (!isLoggedInUserHasAvailability) {
+        setShowMyCalendar(false);
+        setIsShowMyCalendarButton(true);
+      }
+    } else {
+      setCancelledEvents([]);
+      setOnlyMyAppointments([]);
+      setMyEvents([]);
+      setResourceMap([]);
+    }
+    setIsLoading(false);
   };
 
   const fetchWeekEvents = (weekStart) => {
@@ -1195,6 +1213,7 @@ const CalenderView = ({
                 ? CommonStyleConstants().onlyMyCalendarButton
                 : CalendarStyles().onlyMyCalendarButtonUnselected
             }
+            disabled={isShowMyCalendarButton}
             onClick={() => showOnlyMyCalendar()}
           >
             {locales[language].ONLY_MY_CALENDAR} <img src={calendarIconBlue} style={CalendarStyles().tuneIcon} />
