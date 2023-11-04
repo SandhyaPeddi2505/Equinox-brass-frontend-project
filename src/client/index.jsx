@@ -18,8 +18,8 @@ import { init as initApm } from "@elastic/apm-rum";
 
 initApm({
   serviceName: "brass-frontend",
-  secretToken: "secret",
-  serverUrl: "http://localhost",
+  secretToken: process.env.ELASTIC_LOG_SECRET,
+  serverUrl: process.env.ELASTIC_LOG_URL,
   environment: process.env.NODE_ENV // need to pass the environment
 });
 
