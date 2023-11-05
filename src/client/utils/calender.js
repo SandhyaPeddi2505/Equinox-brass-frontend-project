@@ -95,15 +95,22 @@ export const calculateTypographyWidth = (trainerPref) => {
       tripplelg: "53%",
       xxl: "66%",
       xxxl: "74%"
-    }
-  };
-  return (
-    widths[trainerPref] || {
+    },
+    non_binary: {
       doublelg: "33%",
       lg: "24%",
       tripplelg: "36%",
       xxl: "54%",
       xxxl: "74%"
+    }
+  };
+  return (
+    widths[trainerPref] || {
+      doublelg: "100%",
+      lg: "100%",
+      tripplelg: "100%",
+      xxl: "100%",
+      xxxl: "100%"
     }
   );
 };
