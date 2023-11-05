@@ -112,3 +112,7 @@ export const renderAppointmentStatus = (status, language, isApptCompleted) => {
     </>
   );
 };
+
+export const isLocalhost = () => {
+  return new URL(window.location.href).hostname === "localhost";
+};
