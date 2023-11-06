@@ -409,12 +409,12 @@ const userLocations2 = (props) => {
 
     uniqueData?.map((loc) => {
       const userLoc = {};
-      userLoc.locationId = loc.id;
-      userLoc.isDefault = loc.isDefault;
-      userLoc.address = loc.address;
+      userLoc.locationId = loc?.id;
+      userLoc.isDefault = loc?.isDefault;
+      userLoc.address = loc?.address;
       userLoc.isDelete = loc?.isDelete || false;
       userLoc.isUpdated = loc?.isUpdated || false;
-      userLoc.locationName = loc.name;
+      userLoc.locationName = loc?.name;
       const userRoles = [];
       loc?.roles?.map((ro) => {
         const rolesPayload = {
@@ -452,12 +452,12 @@ const userLocations2 = (props) => {
 
     let count = 0;
     payload?.user?.userLocationRoles?.map((obj) => {
-      if (obj?.roles?.length === 0) {
+      if (obj?.roles?.length === 0 && props.module === ("edit" || "details")) {
         count = count + 1;
       }
     });
 
-    if (count !== 0) {
+    if (count === 0) {
       dispatch(
         showSnackBar({
           open: true,
