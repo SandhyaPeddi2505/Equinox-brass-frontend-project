@@ -112,6 +112,11 @@ export const renderAppointmentStatus = (status, language, isApptCompleted) => {
     </>
   );
 };
+
+export const isLocalhost = () => {
+  return new URL(window.location.href).hostname === "localhost";
+};
+
 export const getCountryCodeByLocationId = (locationId) => {
   const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
