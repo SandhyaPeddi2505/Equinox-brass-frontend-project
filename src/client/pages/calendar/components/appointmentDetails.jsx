@@ -50,8 +50,8 @@ const AppointmentDetails = () => {
   const showMyCalendar = location?.state?.showMyCalendar;
   const calendarView = location?.state?.calendarView;
   const selectedFilter = location?.state?.selectedFilter;
-  const filters= location?.state?.filters;
-  const [isLoading, setLoading] = useState(true);
+  const filters = location?.state?.filters;
+  const [isLoading, setIsLoading] = useState(true);
   const [isCheckIn, setIsCheckIn] = useState(false);
   const [isGratuityUpdated, setIsGratuityUpdated] = useState(false);
   const [appointmentCancel, setAppointmentCancel] = useState(false);
@@ -99,7 +99,7 @@ const AppointmentDetails = () => {
   }, []);
   const fetchEventDetails = (appointmentId) => {
     setIsGratuityUpdated(false);
-    setLoading(true);
+    setIsLoading(true);
     const params = {
       appointmentId: appointmentId || selectedEvent?.eventInstanceId,
       clientId: selectedEvent?.clientId
@@ -108,18 +108,19 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
+          setCusomerData(resp.customer);
           getServicePackageDetails(resp.locationId, resp.customer.externalId);
           setAppointmentDetails(resp);
-          setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
           setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
           setIsPastAppointment(isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
+        } else {
+          setIsLoading(false);
         }
-        setLoading(false);
       })
       .catch((err) => {
-        setLoading(false);
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -131,19 +132,19 @@ const AppointmentDetails = () => {
   };
 
   const getServicePackageDetails = (locationId, clientId) => {
-    setLoading(true);
+    setIsLoading(true);
     if (locationId && clientId) {
       dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }))
         .unwrap()
         .then((res) => {
-          setLoading(false);
+          setIsLoading(false);
           if (res?.data?.length > 0) {
             setServicePackageData(res?.data);
           }
-          setLoading(false);
+          setIsLoading(false);
         })
         .catch((err) => {
-          setLoading(false);
+          setIsLoading(false);
           dispatch(
             showSnackBar({
               open: true,
