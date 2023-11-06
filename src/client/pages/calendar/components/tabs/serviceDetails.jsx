@@ -57,7 +57,9 @@ export default function ServiceDetails({
               {locales[language].DURATION}
             </Typography>
             <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
-              {`${service?.duration ? Number(service?.duration || 0) : 0} ${TIME_FORMAT.MIN}`}
+              {`${
+                service?.totalDuration ? Number(service?.totalDuration || 0) - Number(service?.cleanupTime || 0) : 0
+              } ${TIME_FORMAT.MIN}`}
             </Typography>
           </Box>
         </Grid>
