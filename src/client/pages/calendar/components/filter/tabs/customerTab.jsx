@@ -73,24 +73,6 @@ const CustomerTab = (props) => {
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
           <Box sx={FilterStyles().boxContentStyle}>
-            <Box sx={FilterStyles().boxContentChildStyle}>
-              <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
-                <Box>
-                  <Typography sx={FilterStyles().profileTypography}>{locales[language].SEARCH_CUSTOMERS}</Typography>
-                  <Typography variant="caption" sx={FilterStyles().profileDesc}>
-                    {locales[language].SEARCH_CUSTOMERS_CAPTION}
-                  </Typography>
-                </Box>
-                <IconButton
-                  aria-label="close"
-                  color="inherit"
-                  onClick={handleClose}
-                  sx={FilterStyles().customerIconClose}
-                >
-                  <Close sx={AppointmentStyles().appointmentClose} />
-                </IconButton>
-              </Box>
-            </Box>
             <Box>
               <AutoCompleteSearch
                 id="disabled-options-demo"

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Suspense } from "react";
 import PropTypes from "prop-types";
-import { Box, Button, Dialog, DialogContent, Typography } from "@mui/material";
+import { Box, Button, Dialog, DialogContent, DialogTitle, IconButton, Typography } from "@mui/material";
 import { locales } from "@translations";
 import dayjs from "dayjs";
 import { useSelector, useDispatch } from "react-redux";
@@ -18,6 +18,7 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import SuspenseLoader from "@components/loaders/SuspenseLoader";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
+import FilterTitle from "./tabs/filterTitle";
 
 const FilterDialogTabs = ({
   open,
@@ -199,9 +200,12 @@ const FilterDialogTabs = ({
         {...other}
       >
         {value === index && (
-          <Box sx={{ p: 3 }}>
-            <Typography>{children}</Typography>
-          </Box>
+          <>
+            <Box sx={{ p: 3 }}>
+              <FilterTitle activeTab={value} handleClose={onClose} />
+              <Typography>{children}</Typography>
+            </Box>
+          </>
         )}
       </div>
     );
@@ -316,14 +320,15 @@ const FilterDialogTabs = ({
                       >
                         {locales[language].SERVICE}
                       </Typography>
-
-                      {selectedFilter?.service.length > 0 &&
-                        selectedFilter?.service.map((ser, index) => (
-                          <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
-                            {ser}
-                            {index < selectedFilter?.service.length - 1 ? ", " : ""}
-                          </Typography>
-                        ))}
+                      <Box sx={{ textAlign: "start", overflowY: "auto" }}>
+                        {selectedFilter?.service.length > 0 &&
+                          selectedFilter?.service.map((ser, index) => (
+                            <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                              {ser}
+                              {index < selectedFilter?.service.length - 1 ? ", " : ""}
+                            </Typography>
+                          ))}
+                      </Box>
                     </>
                   }
                   {...a11yProps(3)}
@@ -374,7 +379,16 @@ const FilterDialogTabs = ({
                       >
                         {locales[language].PRACTITIONER}
                       </Typography>
-                      <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                      <Typography
+                        sx={{
+                          color: "#484848",
+                          fontSize: "12px",
+                          fontWeight: "400",
+                          width: "120px",
+                          overflowY: "auto",
+                          textAlign: "start"
+                        }}
+                      >
                         {selectedFilter?.practitioner.length > 0 &&
                           selectedFilter?.practitioner.map((item, index) => {
                             return (
@@ -392,6 +406,7 @@ const FilterDialogTabs = ({
                   sx={FilterStyles().tabsTitle}
                 />
               </Tabs>
+
               <TabPanel value={value} index={1}>
                 <CustomerTab
                   customers={customers}

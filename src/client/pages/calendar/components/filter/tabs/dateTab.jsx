@@ -27,19 +27,6 @@ const DateTab = (props) => {
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
           <Box sx={FilterStyles().boxContentStyle}>
-            <Box sx={FilterStyles().boxContentChildStyle}>
-              <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
-                <Box>
-                  <Typography sx={FilterStyles().profileTypography}>{locales[language].DATE}</Typography>
-                  <Typography variant="caption" sx={FilterStyles().profileDesc}>
-                    {locales[language].DATE_CAPTION}
-                  </Typography>
-                </Box>
-                <IconButton aria-label="close" color="inherit" onClick={handleClose} sx={FilterStyles().dateIconClose}>
-                  <Close sx={AppointmentStyles().appointmentClose} />
-                </IconButton>
-              </Box>
-            </Box>
             <Box sx={FilterStyles().customerIdContainer}>
               <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <DateCalendar
