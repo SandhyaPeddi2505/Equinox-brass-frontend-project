@@ -575,5 +575,7 @@
   "SHOW_MORE": "Show More",
   "SHOW_LESS": "Show Less",
   "UPDATED_BY_VALIDATION_MESSAGE": "Please Select Updated By",
-  "EDIT_NOTES": "Edit Notes"
+  "EDIT_NOTES": "Edit Notes",
+  "GENERAL_NOTES": "General Notes",
+  "SOAP_NOTES": "SOAP Notes"
 }

@@ -25,10 +25,7 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
   });
   const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation));
   const hasViewSOAPnotes = selectedSpaLocation?.roles.some((role) =>
-    role.accessDetails?.some((access) => access.accessName === Permission?.ViewSOAPnotes)
-  );
-  const hasViewnotes = selectedSpaLocation?.roles.some((role) =>
-    role.accessDetails?.some((access) => access.accessName === Permission?.ViewNotes)
+    role?.accessDetails?.some((access) => access?.accessName === Permission?.ViewSOAPnotes)
   );
 
   const handleEditNotes = (notes) => {
@@ -82,9 +79,9 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
           <br />
         </>
       )}
-      {generalNotes && generalNotes?.length > 0 && (
+      {generalNotes?.length > 0 && (
         <>
-          <Typography sx={CalendarStyles().notesTitle}>General Notes</Typography>
+          <Typography sx={CalendarStyles().notesTitle}>{locales[language].GENERAL_NOTES}</Typography>
           {generalNotes?.map((generalNote, index) => (
             <>
               <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
@@ -108,7 +105,7 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
       )}
       {hasViewSOAPnotes && soapNotes?.length > 0 && (
         <>
-          <Typography sx={CalendarStyles().notesTitle}>SOAP Notes</Typography>
+          <Typography sx={CalendarStyles().notesTitle}>{locales[language].SOAP_NOTES}</Typography>
           {soapNotes?.map((soapNote, index) => (
             <>
               <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
