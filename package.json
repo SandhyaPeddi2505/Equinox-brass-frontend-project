@@ -1,10 +1,8 @@
 {
-  "name": "brass-frontend",
+  "name": "brass-react-frontend",
   "version": "1.2.0",
   "private": true,
   "dependencies": {
-    "@elastic/apm-rum": "5.15.0",
-    "@elastic/apm-rum-react": "2.0.1",
     "@emotion/react": "11.10.6",
     "@emotion/styled": "11.10.6",
     "@fontsource/inter": "5.0.8",
