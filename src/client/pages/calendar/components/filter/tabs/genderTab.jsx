@@ -28,24 +28,6 @@ const GenderTab = (props) => {
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
           <Box sx={FilterStyles().boxContentStyle}>
-            <Box sx={FilterStyles().boxContentChildStyle}>
-              <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
-                <Box>
-                  <Typography sx={FilterStyles().profileTypography}>{locales[language].GENDER}</Typography>
-                  <Typography variant="caption" sx={FilterStyles().profileDesc}>
-                    {locales[language].GENDER_CAPTION}
-                  </Typography>
-                </Box>
-                <IconButton
-                  aria-label="close"
-                  color="inherit"
-                  onClick={handleClose}
-                  sx={FilterStyles().genderIconClose}
-                >
-                  <Close sx={AppointmentStyles().appointmentClose} />
-                </IconButton>
-              </Box>
-            </Box>
             <Box sx={FilterStyles().genderIconClose}>
               <FormGroup>
                 {GENDERS?.map(({ id, name }) => (

@@ -31,24 +31,6 @@ const ServicesTab = ({
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
           <Box sx={FilterStyles().boxContentStyle}>
-            <Box sx={FilterStyles().boxContentChildStyle}>
-              <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
-                <Box>
-                  <Typography sx={FilterStyles().profileTypography}>{locales[language].SERVICES}</Typography>
-                  <Typography variant="caption" sx={FilterStyles().profileDesc}>
-                    {locales[language].SERVICES_CAPTION}
-                  </Typography>
-                </Box>
-                <IconButton
-                  aria-label="close"
-                  color="inherit"
-                  onClick={handleClose}
-                  sx={FilterStyles().servicesIconClose}
-                >
-                  <Close sx={AppointmentStyles().appointmentClose} />
-                </IconButton>
-              </Box>
-            </Box>
             <Box sx={FilterStyles().customerIdContainer}>
               <Box sx={FilterStyles().practitionerTabsBox}>
                 <Tabs
