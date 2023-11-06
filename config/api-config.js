@@ -497,7 +497,9 @@ export const NOTES = {
   getNotesByClientId: (clientId) => `${API_BASE_ENDPOINT}client-manager-service/v1/notes/${clientId}`,
   createNote: () => `${API_BASE_ENDPOINT}client-manager-service/v1/notes`,
   updateNote: () => `${API_BASE_ENDPOINT}client-manager-service/v1/notes`,
-  deleteNote: (noteId) => `${API_BASE_ENDPOINT}client-manager-service/v1/notes/${noteId}`
+  deleteNote: (noteId) => `${API_BASE_ENDPOINT}client-manager-service/v1/notes/${noteId}`,
+  updateAppointmentNote: (eventInstanceId) =>
+    `${API_BASE_ENDPOINT}event-manager-service/v1/events/${eventInstanceId}/note`
 };
 export const NAVIGATIONS = {
   getNavigations: (id) => {

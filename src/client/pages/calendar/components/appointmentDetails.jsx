@@ -50,7 +50,7 @@ const AppointmentDetails = () => {
   const showMyCalendar = location?.state?.showMyCalendar;
   const calendarView = location?.state?.calendarView;
   const selectedFilter = location?.state?.selectedFilter;
-  const filters= location?.state?.filters;
+  const filters = location?.state?.filters;
   const [isLoading, setLoading] = useState(true);
   const [isCheckIn, setIsCheckIn] = useState(false);
   const [isGratuityUpdated, setIsGratuityUpdated] = useState(false);
@@ -113,8 +113,10 @@ const AppointmentDetails = () => {
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
-          setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
-          setIsPastAppointment(isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
+          if (resp?.customer) {
+            setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
+            setIsPastAppointment(isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
+          }
         }
         setLoading(false);
       })
@@ -413,7 +415,12 @@ const AppointmentDetails = () => {
                   <ProfileDetails profileDetails={customerData?.profileDetails} />
                 </TabPanel>
                 <TabPanel value="3">
-                  <Notes notes={customerData?.appointmentNotes} clientNotes={customerData?.clientNotes} />
+                  <Notes
+                    notes={customerData?.appointmentNotes}
+                    clientNotes={customerData?.clientNotes}
+                    fetchEventDetails={fetchEventDetails}
+                    appointmentId={appointmentDetails?.appointmentId}
+                  />
                 </TabPanel>
                 <TabPanel value="4">
                   <div>

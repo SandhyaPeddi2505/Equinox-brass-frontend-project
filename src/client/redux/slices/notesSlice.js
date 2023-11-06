@@ -9,6 +9,7 @@ const initialState = {
   CreateNoteListing: { loading: false, data: [], error: "" },
   UpdateNoteListing: { loading: false, data: [], error: "" },
   DeleteNoteListing: { loading: false, data: [], error: "" },
+  updateAppointmentNotes: { loading: false, data: [], error: "" }
 };
 
 export const fetchSharingOptionsListing = createAsyncThunk("notesSlice/fetchSharingOptionsListing", () => {
@@ -43,10 +44,18 @@ export const UpdateNote = createAsyncThunk("notesSlice/UpdateNote", (payload) =>
 export const DeleteNote = createAsyncThunk("notesSlice/DeleteNote", (note_id) => {
   return apiCall({ url: `${NOTES.deleteNote(note_id)}`, method: "DELETE", data: note_id }).then((response) => {
     return response;
-
   });
 });
 
+export const updateAppointmentNotes = createAsyncThunk("UpdateAppointmentNotes", (payload) => {
+  const apiPayload = JSON.parse(JSON.stringify(payload));
+  delete apiPayload.eventInstanceId;
+  return apiCall({ url: NOTES.updateAppointmentNote(payload.eventInstanceId), method: "PUT", data: apiPayload }).then(
+    (response) => {
+      return response;
+    }
+  );
+});
 export const notesSlice = createSlice({
   name: "notesSlice",
   initialState,
@@ -135,6 +144,20 @@ export const notesSlice = createSlice({
     builder.addCase(DeleteNote.rejected, (state, action) => {
       state.DeleteNoteListing.loading = false;
       state.DeleteNoteListing.error = action.error.message;
+    });
+    builder.addCase(updateAppointmentNotes.pending, (state) => {
+      state.updateAppointmentNotes.loading = true;
+      state.updateAppointmentNotes.data = [];
+      state.updateAppointmentNotes.error = "";
+    });
+    builder.addCase(updateAppointmentNotes.fulfilled, (state, action) => {
+      state.updateAppointmentNotes.loading = false;
+      state.updateAppointmentNotes.data = action.payload;
+      state.updateAppointmentNotes.error = "";
+    });
+    builder.addCase(updateAppointmentNotes.rejected, (state, action) => {
+      state.updateAppointmentNotes.loading = false;
+      state.updateAppointmentNotes.error = action.error.message;
     });
   }
 });
