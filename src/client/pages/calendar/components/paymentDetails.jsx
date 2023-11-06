@@ -83,6 +83,7 @@ export default function PaymentDetails({
   const [cardSelected, setCardSelected] = useState(null);
   const [clientData, setClientData] = useState(null);
   const [isUpdatedError, setIsUpdatedError] = useState(false);
+  const [isInvoiceEmptyError, setIsInvoiceEmptyError] = useState(false);
   const totalTaxAmount = useRef(0);
   let selectedPackageData = null;
   const getSelectedPackage = () => {
@@ -278,7 +279,17 @@ export default function PaymentDetails({
   };
   const options = ["Desk Staff", "Practitioner", "Others"];
   const handleSave = (e) => {
+    if (!isEmpty(updatedBy)) {
+      setIsUpdatedError(false);
+    } else {
+      setIsUpdatedError(true);
+    }
     if (!isEmpty(invoiceId)) {
+      setIsInvoiceEmptyError(false);
+    } else {
+      setIsInvoiceEmptyError(true);
+    }
+    if (!isEmpty(invoiceId) && !isEmpty(updatedBy)) {
       setIsValidForm(true);
       const payload = {
         updatedByType: updatedBy,
@@ -291,11 +302,6 @@ export default function PaymentDetails({
       markAsPaid(payload);
     } else {
       setIsValidForm(false);
-    }
-    if (!isEmpty(updatedBy)) {
-      setIsUpdatedError(false);
-    } else {
-      setIsUpdatedError(true);
     }
     e.preventDefault();
   };
@@ -362,9 +368,9 @@ export default function PaymentDetails({
       setIsUpdatedError(true);
     }
     if (!isEmpty(invoiceId)) {
-      setIsValidForm(true);
+      setIsInvoiceEmptyError(false);
     } else {
-      setIsValidForm(false);
+      setIsInvoiceEmptyError(true);
     }
   }, [updatedBy, invoiceId]);
 
@@ -485,7 +491,7 @@ export default function PaymentDetails({
               </Box>
             )}
           </Box>
-          {!isValidForm && (
+          {isInvoiceEmptyError && (
             <Typography sx={CalendarStyles().validationText}>{locales[language].INVOICE_VALIDATION_MESSAGE}</Typography>
           )}
         </form>
