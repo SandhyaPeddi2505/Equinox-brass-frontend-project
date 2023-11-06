@@ -259,7 +259,9 @@ export default function PaymentDetails({
             type: "success"
           })
         );
-        setLoading(false);
+        if (isMarkAsPaid) {
+          setLoading(false);
+        }
         handleUpdateClose();
       })
       .catch((err) => {
@@ -326,6 +328,7 @@ export default function PaymentDetails({
   };
 
   const updateGratuityAPI = (payload) => {
+    setLoading(true);
     dispatch(updateGratuity(payload))
       .unwrap()
       .then((resp) => {
@@ -463,7 +466,9 @@ export default function PaymentDetails({
                   </Select>
                 </FormControl>
                 {isUpdatedError && (
-                  <Typography sx={CalendarStyles().validationText}>{locales[language].UPDATED_BY_VALIDATION_MESSAGE}</Typography>
+                  <Typography sx={CalendarStyles().validationText}>
+                    {locales[language].UPDATED_BY_VALIDATION_MESSAGE}
+                  </Typography>
                 )}
                 <br />
                 <br />

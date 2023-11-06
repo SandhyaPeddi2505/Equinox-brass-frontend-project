@@ -54,10 +54,10 @@ export default function ServiceDetails({
         <Grid item lg={4} md={4}>
           <Box sx={CalendarStyles().profileDataContainer}>
             <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-              {locales[language].TOTAL_DURATION}
+              {locales[language].DURATION}
             </Typography>
             <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
-              {`${service?.totalDuration ? Number(service?.totalDuration || 0) : 0} ${TIME_FORMAT.MIN}`}
+              {`${service?.duration ? Number(service?.duration || 0) : 0} ${TIME_FORMAT.MIN}`}
             </Typography>
           </Box>
         </Grid>
