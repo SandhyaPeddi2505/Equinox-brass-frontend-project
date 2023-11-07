@@ -127,7 +127,7 @@ export default function AppointmentPopover({
           const st = convertDateToAMPM(timeSlotObj?.startTime);
           const et = convertDateToAMPM(timeSlotObj?.endTime);
           const title = st + " - " + et;
-          if (timeSlotPrepData?.length && timeSlotPrepData.find((e) => e.title !== title)) {
+          if (timeSlotPrepData?.length ? timeSlotPrepData.find((e) => e.title !== title) : true) {
             timeSlotPrepData.push({ title });
           }
         });
@@ -249,7 +249,9 @@ export default function AppointmentPopover({
       setOpenWarningDialog(true);
     } else {
       onClose();
-      navigate("/appointment-details", { state: { selectedEvent, showMyCalendar, calendarView, filters, selectedFilter } });
+      navigate("/appointment-details", {
+        state: { selectedEvent, showMyCalendar, calendarView, filters, selectedFilter }
+      });
     }
   };
 
@@ -258,7 +260,9 @@ export default function AppointmentPopover({
   };
 
   const handleYesButton = () => {
-    navigate("/appointment-details", { state: { selectedEvent, showMyCalendar, calendarView, filters, selectedFilter } });
+    navigate("/appointment-details", {
+      state: { selectedEvent, showMyCalendar, calendarView, filters, selectedFilter }
+    });
   };
 
   const cancelOtherEvent = () => {
