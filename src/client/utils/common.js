@@ -118,3 +118,7 @@ export const getCountryCodeByLocationId = (locationId) => {
   const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
   return countries[countryId]?.code;
 };
+
+export const isLocalhost = () => {
+  return new URL(window.location.href).hostname === "localhost";
+};
