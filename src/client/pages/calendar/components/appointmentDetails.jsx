@@ -50,7 +50,7 @@ const AppointmentDetails = () => {
   const showMyCalendar = location?.state?.showMyCalendar;
   const calendarView = location?.state?.calendarView;
   const selectedFilter = location?.state?.selectedFilter;
-  const filters= location?.state?.filters;
+  const filters = location?.state?.filters;
   const [isLoading, setLoading] = useState(true);
   const [isCheckIn, setIsCheckIn] = useState(false);
   const [isGratuityUpdated, setIsGratuityUpdated] = useState(false);
@@ -104,6 +104,12 @@ const AppointmentDetails = () => {
       appointmentId: appointmentId || selectedEvent?.eventInstanceId,
       clientId: selectedEvent?.clientId
     };
+    if (appointmentId) {
+      navigate("/appointment-details", {
+        state: { selectedEvent: { ...selectedEvent, eventInstanceId: appointmentId } }
+      });
+    }
+
     dispatch(getEventDetails(params))
       .unwrap()
       .then((resp) => {
