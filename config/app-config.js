@@ -263,7 +263,8 @@ module.exports = {
   },
   RoleDetails:{
     SPAMANAGER:"SPAMANAGER",
-    ADMIN:"ADMIN"
+    ADMIN:"ADMIN",
+    MANAGER:"MANAGER"
   },
   AllLocations:{
     ALLLOCATIONS:"All Locations",
