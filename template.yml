@@ -38,10 +38,10 @@ Mappings:
       Scheme: internal
     staging:
       MinCount: 1
-      DesiredCount: 2
-      MaxCount: 8
-      Cpu: 1024
-      Memory: 2048
+      DesiredCount: 1
+      MaxCount: 4
+      Cpu: 256
+      Memory: 512
       NodeEnv: staging
       DomainName: 'brass.staging.spa.equinox.com'
       Scheme: internal

@@ -46,7 +46,10 @@ export function getUniqueSlotsWithOutOverlapping(timeSlots, selectedSlots, emplo
       const { startTime, endTime } = eachTimeSlot;
       const givenTimeSlots = selectedSlots?.length
         ? selectedSlots.map((item) => {
-            return `${renderSlot(item.timeData.start)} - ${renderSlot(item.timeData.end)}`;
+            return {
+              employeeId: item?.employeeId,
+              timeSlot: `${renderSlot(item?.timeData?.start)} - ${renderSlot(item?.timeData?.end)}`
+            };
           })
         : [];
       // Convert start and end time to Date objects
@@ -59,10 +62,13 @@ export function getUniqueSlotsWithOutOverlapping(timeSlots, selectedSlots, emplo
       const isOverlap =
         givenTimeSlots?.length &&
         givenTimeSlots.some((existingSlot) => {
-          const [existingStartTime, existingEndTime] = existingSlot.split(" - ");
+          const [existingStartTime, existingEndTime] = existingSlot?.timeSlot?.split(" - ");
           const existingStartTimeObj = new Date(`${TIMESLOT_DATE} ${existingStartTime}`);
           const existingEndTimeObj = new Date(`${TIMESLOT_DATE} ${existingEndTime}`);
-          return checkOverlap(slotStartTime, slotEndTime, existingStartTimeObj, existingEndTimeObj);
+          return (
+            employeeId === existingSlot?.employeeId &&
+            checkOverlap(slotStartTime, slotEndTime, existingStartTimeObj, existingEndTimeObj)
+          );
         });
       const slotTimes = { startTime: getMilitaryTime(slotStartTime), endTime: getMilitaryTime(slotEndTime) };
       //filtering selected employee slots to hide overlapped slots with all practitioner

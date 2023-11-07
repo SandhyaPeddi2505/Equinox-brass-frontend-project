@@ -131,7 +131,7 @@ const Client = () => {
               successData={successData}
             />
           )}
-          <Button onClick={() => navigate(CLIENTPATH)} disableRipple sx={ClientStyles().backButton}>
+          <Button onClick={() => navigate(-1)} disableRipple sx={ClientStyles().backButton}>
             <img src={leftBackArrow} style={{ marginRight: "8px" }} />
             {locales[language].BACK}
           </Button>

@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { Typography, Box, Button, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
-import customerServices from "@assets/images/customer-services.png";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import NewAppointmentDetails from "./newAppointmentDetails";
@@ -42,6 +41,7 @@ const NewAppointment = ({
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const getSuggestions = async (e) => {
     const word = e?.target?.value?.replace(/[\/\\]/g, "  ");
@@ -53,10 +53,12 @@ const NewAppointment = ({
     };
     if (word && typeof word === "string") {
       setLoading(true);
+      setIsSuccess(false);
       dispatch(fetchSearchClientList(paginationData))
         .unwrap()
         .then((resp) => {
           setLoading(false);
+          setIsSuccess(true);
           if (resp?.data?.filteredClient?.length) {
             const modifiedData = resp.data.filteredClient.map((item) => {
               return {
@@ -66,10 +68,13 @@ const NewAppointment = ({
               };
             });
             setCustomers(modifiedData);
+          } else {
+            setCustomers([]);
           }
         })
         .catch(() => {
           setLoading(false);
+          setIsSuccess(false);
           dispatch(
             showSnackBar({
               open: true,
@@ -124,6 +129,8 @@ const NewAppointment = ({
             options={customers}
             optionId={"externalId"}
             optionLabel={"name"}
+            isSuccess={isSuccess}
+            setIsSuccess={setIsSuccess}
             noOptionsText={locales[language].NOCOUSTOMER}
           />
           {selectUserApproach === USER_APPROACH.EXISTING ? (
@@ -131,8 +138,7 @@ const NewAppointment = ({
           ) : (
             !selectUserApproach && (
               <>
-                <img src={customerServices} />
-                <Typography sx={AppointmentStyles().customerServiceContent} mb={2}>
+                <Typography sx={AppointmentStyles().customerServiceContent} mt={2} mb={2}>
                   {locales[language].SCHEDULE_APPOINTMENT}
                 </Typography>
                 <Button

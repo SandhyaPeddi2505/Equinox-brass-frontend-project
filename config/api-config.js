@@ -410,6 +410,9 @@ export const SERVICEDETAILS = {
 
   deleteServiceDetails: (id) => {
     return `${API_BASE_ENDPOINT}event-service/v1/type/${id}`;
+  },
+  refreshServiceCategoryById: (id) => {
+    return `${API_BASE_ENDPOINT}event-service/v1/type/sync/sku/facilities?eventGroupId=${id}`;
   }
 };
 
@@ -541,10 +544,16 @@ export const APPOINTMENTS = {
   },
   getIntakeFormStatus: (userId) => {
     return `${API_BASE_ENDPOINT}global-assessments/v2/assessments/user/${userId}/summary`;
+  },
+  editAppointmentServicesOrAddons: (appointmentId) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}`;
+  },
+  practionerServices: () => {
+    return `${API_BASE_ENDPOINT}event-service/v1/type/practitioner/services`;
+  },
+  getAddonsByService: () => {
+    return `${API_BASE_ENDPOINT}event-service/v1/type/practitioner/services`;
   }
-  // updateAppointment: () => {
-  //   return `${API_BASE_ENDPOINT}event-manager-service/events/rescheduleEvent`;
-  // }
 };
 
 export const User = {};

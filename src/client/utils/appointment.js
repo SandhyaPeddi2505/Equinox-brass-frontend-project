@@ -1,5 +1,5 @@
 import { ANY_PRACTITIONER_IDS, DATE_CONFIG, GRATUITY, GRATUITY_TYPE, OTHER_MEETINGS } from "@config/app-config";
-import { find as _find, isEmpty } from "lodash";
+import { find as _find, isEmpty, first as _first } from "lodash";
 
 import Icons from "@assets/images/icons";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
@@ -229,8 +229,8 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
           if (addons?.length) {
             totalTax += addons.reduce(
               (acc, eachAddon) =>
-                !eachAddon.isPackageAddon &&
-                acc + (Number(eachAddon.tax?.tax || 0) * Number(eachAddon.rate || 0)) / 100,
+                !eachAddon?.isPackageAddon &&
+                acc + (Number(eachAddon?.tax?.tax || 0) * Number(eachAddon?.rate || 0)) / 100,
               0
             );
           }
@@ -402,17 +402,23 @@ export const removeItemFromArray = (items, timeSlot) => {
   }
   return items;
 };
-export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
+export const getServiceBasedOnId = (allServices, serviceId) => {
   let serviceData;
-  if (allTabsPayload?.length) {
-    allTabsPayload.forEach((group) => {
+  const getService = (group, serviceId) => {
+    group.services.forEach((item) => {
+      if (item.eventTypeId === serviceId) {
+        serviceData = item;
+        return "";
+      }
+      if (item?.services?.length) {
+        getService(item, serviceId);
+      }
+    });
+  };
+  if (allServices?.length && serviceId) {
+    allServices.forEach((group) => {
       if (group.services?.length) {
-        group.services.forEach((item) => {
-          if (item.id === serviceId) {
-            serviceData = item;
-            return "";
-          }
-        });
+        getService(group, serviceId);
       }
     });
   }
@@ -530,4 +536,30 @@ export const isPastDate = (dateString) => {
 
 export const getCountryIdByCountryCode = (countries, code) => {
   return Number(Object.keys(countries).find((x) => countries[x]?.code?.toLowerCase() === code?.toLowerCase()));
+};
+
+export const getSelectedServicePackage = (servicePackageData, service) => {
+  const selectedPackageData = _first(
+    servicePackageData?.filter((servicePackage) => _first(servicePackage?.services)?.eventCode === service?.eventCode)
+  );
+
+  return selectedPackageData;
+};
+
+export const getAddOnsPackageData = (servicePackageData, service) => {
+  if (service?.addons && service?.addons?.length > 0) {
+    const addonsData = [];
+    service?.addons?.map((item) => {
+      const addOnFilteredData = servicePackageData.filter(
+        (servicePackage) => _first(servicePackage?.services)?.eventCode === item?.eventCode
+      );
+      if (addOnFilteredData && addOnFilteredData?.length > 0) {
+        addonsData.push({
+          addOnQuantity: _first(addOnFilteredData)?.quantity,
+          addOnName: item?.name
+        });
+      }
+    });
+    return addonsData;
+  }
 };

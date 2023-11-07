@@ -10,7 +10,7 @@ const DialogStyles = () => {
     marginLeft: "0",
     marginRight: "0"
   };
-  const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 };
+  const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5, cursor: "pointer" };
   const appointmentTypographyWrapper = { mt: 2, mb: 2, textAlign: "center" };
   const appointmentAlertWrapper = { mt: 2, mb: 2, textAlign: "left" };
   const appointmentDoneTypography = {

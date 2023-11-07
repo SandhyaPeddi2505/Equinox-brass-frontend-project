@@ -26,7 +26,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isOptionEqualToValue } from "@utils/appointmentTabs";
 
 const SelectLocation = ({
-  selectedCustomer,
+  customerId,
   selectedStates,
   handleClose,
   setSelectedStates,
@@ -43,7 +43,7 @@ const SelectLocation = ({
   const [locationData, setLocationData] = useState(null);
   const [allMasterLocations, setAllMasterLocations] = useState(null);
   const [showUserLocation, setShowUserLocation] = useState(true);
-  const clientID = !isEmpty(selectedCustomer) ? selectedCustomer?.clientId : null;
+  const clientID = customerId;
   const [isLoading, setIsLoading] = useState(false);
 
   let selectedSPALocation = {};
@@ -159,6 +159,7 @@ const SelectLocation = ({
                   {option?.name}
                 </ListItem>
               )}
+              freeSolo
               renderInput={(params) => <TextField {...params} size="small" label={locales[language].SEARCH_LOCATION} />}
             />
           )}

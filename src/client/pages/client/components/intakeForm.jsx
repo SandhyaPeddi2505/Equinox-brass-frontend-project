@@ -47,15 +47,15 @@ const intakeForm = () => {
     }
     eraseCookies();
   }, []);
-  const detailsData = useSelector((state) => state.clientDetails?.data?.data);
-  const navigations = useSelector((state) => state.navigationMenus);
+  const detailsData = useSelector((state) => state?.clientDetails?.data?.data);
+  const navigations = useSelector((state) => state?.navigationMenus);
   const trainerDetails = { trainerId: navigations?.data?.id };
-  const mosoIdEncrypted = btoa(detailsData.externalId);
+  const mosoIdEncrypted = btoa(detailsData?.externalId);
   const countryCode = detailsData?.countryCode && COUNTRY_CODES[detailsData?.countryCode.toUpperCase()];
   const memberData = {
     memberEmail: detailsData?.email,
     memberName: `${detailsData?.firstName} ${detailsData?.lastName}`,
-    memberId: detailsData.externalId,
+    memberId: detailsData?.externalId,
     memberCountryCode: countryCode,
     userId: detailsData?.userId
   };

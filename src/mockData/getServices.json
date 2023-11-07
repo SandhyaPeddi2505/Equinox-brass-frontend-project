@@ -1,0 +1,65 @@
+{
+    "data": {
+    "messages": null,
+    "servicesResponse": [
+        {
+            "serviceGroupName": "Bodywork",
+            "services": [
+                {
+                    "eventTypeId": 318,
+                    "masterServiceName": "Bodywork",
+                    "displayName": "Autumnal Bodywork Time Upgrade 9/18-9/21",
+                    "duration": 30,
+                    "description": "Autumnal Bodywork Time Upgrade 9/18-9/21",
+                    "eventCode": 2884,
+                    "prepTime": 0,
+                    "unitCostBeforeTax": 0.0,
+                    "unitCostAfterTax": 0.0,
+                    "cleanUpTime": 0,
+                    "taxPercentage": 4.5,
+                    "parentServiceId": 0,
+                    "isServiceGroup": false,
+                    "services": []
+                }
+            ]
+        },
+        {
+            "serviceGroupName": "Skincare",
+            "services": [
+                {
+                    "eventTypeId": 135,
+                    "masterServiceName": "Skincare",
+                    "displayName": "Brow Lamination",
+                    "duration": 25,
+                    "description": "Stubborn hairs are semi-permanently tamed into the desired shape.  ",
+                    "eventCode": 2879,
+                    "prepTime": 0,
+                    "unitCostBeforeTax": 100.0,
+                    "unitCostAfterTax": 104.5,
+                    "cleanUpTime": 5,
+                    "taxPercentage": 4.5,
+                    "parentServiceId": 0,
+                    "isServiceGroup": false,
+                    "services": []
+                },
+                {
+                    "eventTypeId": 319,
+                    "masterServiceName": "Skincare",
+                    "displayName": "Autumnal Renew Facial Time Upgrade 9/18-9/21",
+                    "duration": 20,
+                    "description": "Autumnal Renew Facial Time Upgrade 9/18-9/21",
+                    "eventCode": 2885,
+                    "prepTime": 0,
+                    "unitCostBeforeTax": 0.0,
+                    "unitCostAfterTax": 0.0,
+                    "cleanUpTime": 0,
+                    "taxPercentage": 4.5,
+                    "parentServiceId": 0,
+                    "isServiceGroup": false,
+                    "services": []
+                }
+            ]
+        }
+    ]
+}
+}

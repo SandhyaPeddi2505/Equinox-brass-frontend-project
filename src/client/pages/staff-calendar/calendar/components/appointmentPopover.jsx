@@ -44,7 +44,9 @@ export default function AppointmentPopover({
   fetchEvents,
   currentUserId,
   showMyCalendar,
-  calendarView
+  calendarView,
+  filters,
+  selectedFilter
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [timeSlot, setTimeSlot] = useState(
@@ -102,6 +104,7 @@ export default function AppointmentPopover({
       const apiPayload = {
         locationId: selectedEvent?.locationId,
         eventTypeId,
+        eventInstanceId: selectedEvent?.eventInstanceId,
         preference: {
           type: PREFERENCES.PRACTITIONER,
           value: resourceId
@@ -109,8 +112,7 @@ export default function AppointmentPopover({
         addons,
         date: moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)
       };
-      const timeSlotsData = dispatch(getPractitionersAvailabilities(apiPayload));
-      timeSlotsData.then((res) => {
+      dispatch(getPractitionersAvailabilities(apiPayload)).then((res) => {
         const practTimeSlots = res?.payload?.result?.filter((practitioner) => {
           return parseInt(practitioner?.employeeId) === parseInt(resourceId);
         });
@@ -124,7 +126,10 @@ export default function AppointmentPopover({
         _first(arrPractTimeSlots)?.timeSlots?.map((timeSlotObj) => {
           const st = convertDateToAMPM(timeSlotObj?.startTime);
           const et = convertDateToAMPM(timeSlotObj?.endTime);
-          timeSlotPrepData.push({ title: st + " - " + et });
+          const title = st + " - " + et;
+          if (timeSlotPrepData?.length ? timeSlotPrepData.find((e) => e.title !== title) : true) {
+            timeSlotPrepData.push({ title });
+          }
         });
         setTimeRange(timeSlotPrepData ?? []);
         if (timeSlotPrepData?.length === 0) {
@@ -244,7 +249,9 @@ export default function AppointmentPopover({
       setOpenWarningDialog(true);
     } else {
       onClose();
-      navigate("/appointment-details", { state: { selectedEvent, showMyCalendar, calendarView } });
+      navigate("/appointment-details", {
+        state: { selectedEvent, showMyCalendar, calendarView, filters, selectedFilter }
+      });
     }
   };
 
@@ -253,7 +260,9 @@ export default function AppointmentPopover({
   };
 
   const handleYesButton = () => {
-    navigate("/appointment-details", { state: { selectedEvent, showMyCalendar, calendarView } });
+    navigate("/appointment-details", {
+      state: { selectedEvent, showMyCalendar, calendarView, filters, selectedFilter }
+    });
   };
 
   const cancelOtherEvent = () => {

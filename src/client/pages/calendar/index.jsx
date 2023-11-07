@@ -89,6 +89,7 @@ const CalenderView = ({
   const [showCancelEventPopup, setShowCancelEventPopup] = useState(false);
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
+  const [expanded, setExpanded] = useState([]);
 
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -118,7 +119,9 @@ const CalenderView = ({
                 resoMap[employee?.employeeId] = {
                   ...employee,
                   count:
-                    resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                    resource?.eventInstanceId !== 0 &&
+                    resource?.eventInstanceStatus === "Scheduled" &&
+                    resource?.otherAppointmentTypeId === 0
                       ? (resoMap[employee?.employeeId]?.count || 0) + 1
                       : resoMap[employee?.employeeId]?.count,
                   fName: employee?.firstName.toLowerCase(),
@@ -127,7 +130,9 @@ const CalenderView = ({
                 resoIds.push(employee?.employeeId);
               } else {
                 resoMap[employee?.employeeId].count =
-                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                  resource?.eventInstanceId !== 0 &&
+                  resource?.eventInstanceStatus === "Scheduled" &&
+                  resource?.otherAppointmentTypeId === 0
                     ? (resoMap[employee?.employeeId]?.count || 0) + 1
                     : resoMap[employee?.employeeId]?.count;
               }
@@ -213,8 +218,12 @@ const CalenderView = ({
   };
 
   useEffect(() => {
-    if (defaultDate || isReschuduled) {
-      fetchEventsList();
+    if (filters) {
+      fetchFilteredEvents(filters);
+    } else {
+      if (defaultDate || isReschuduled) {
+        fetchEventsList();
+      }
     }
   }, [isReschuduled]);
 
@@ -510,6 +519,8 @@ const CalenderView = ({
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
     setDefaultDate(lastDate);
+    selectedFilter.date = dayjs(lastDate);
+    setSelectedFilter(selectedFilter);
     if (filterApplied) {
       const data = filters;
       data.date = moment(lastDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
@@ -521,6 +532,8 @@ const CalenderView = ({
   const handleNextDay = () => {
     const nextDate = new Date(moment(defaultDate).add(1, "days"));
     setDefaultDate(nextDate);
+    selectedFilter.date = dayjs(nextDate);
+    setSelectedFilter(selectedFilter);
     if (filterApplied) {
       const data = filters;
       data.date = moment(nextDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
@@ -544,6 +557,8 @@ const CalenderView = ({
   const setValue = (val) => {
     const date = new Date(val);
     setDefaultDate(date);
+    selectedFilter.date = dayjs(date);
+    setSelectedFilter(selectedFilter);
     if (filterApplied) {
       const data = filters;
       data.date = moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT);
@@ -554,15 +569,19 @@ const CalenderView = ({
   };
   const [filteredData, setFilteredData] = useState([]);
   const [filteredResources, setFilteredResources] = useState([]);
-  const [filterApplied, setFilterApplied] = useState(false);
-  const [filters, setFilters] = useState({});
-  const [selectedFilter, setSelectedFilter] = useState({
-    cust: null,
-    date: filters?.date ? dayjs(filters?.date) : dayjs(new Date(defaultDate)),
-    service: [],
-    genders: [],
-    practitioner: []
-  });
+  const calendarFilter = location?.state?.filters;
+  const selectedFilterOptions = location?.state?.selectedFilter;
+  const [filters, setFilters] = useState(calendarFilter || null);
+  const [filterApplied, setFilterApplied] = useState(filters ? true : false);
+  const [selectedFilter, setSelectedFilter] = useState(
+    selectedFilterOptions || {
+      cust: null,
+      date: filters?.date ? dayjs(filters?.date) : dayjs(new Date(defaultDate)),
+      service: [],
+      genders: [],
+      practitioner: []
+    }
+  );
   const filterData = (req) => {
     setDefaultDate(req.date.$d);
     req.date = moment(req.date.$d).format(DATE_CONFIG.YEAR_DATE_FORMAT);
@@ -656,7 +675,9 @@ const CalenderView = ({
                 resoMap[employee?.employeeId] = {
                   ...employee,
                   count:
-                    resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                    resource?.eventInstanceId !== 0 &&
+                    resource?.eventInstanceStatus === "Scheduled" &&
+                    resource?.otherAppointmentTypeId === 0
                       ? (resoMap[employee?.employeeId]?.count || 0) + 1
                       : resoMap[employee?.employeeId]?.count,
                   fName: employee?.firstName.toLowerCase(),
@@ -665,7 +686,9 @@ const CalenderView = ({
                 resoIds.push(employee?.employeeId);
               } else {
                 resoMap[employee?.employeeId].count =
-                  resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled"
+                  resource?.eventInstanceId !== 0 &&
+                  resource?.eventInstanceStatus === "Scheduled" &&
+                  resource?.otherAppointmentTypeId === 0
                     ? (resoMap[employee?.employeeId]?.count || 0) + 1
                     : resoMap[employee?.employeeId]?.count;
               }
@@ -779,14 +802,22 @@ const CalenderView = ({
   };
   const getSortedData = () => {
     const data = filterApplied ? filteredResources : resourceMap;
+    const tempData = [];
+    data.map((dt) => {
+      const rec = dt;
+      if (!dt.count) {
+        rec.count = 0;
+      }
+      tempData.push(rec);
+    });
     let dataSorted = data;
     if (selectedSortId === 1) {
-      dataSorted = orderBy(data, ["fName", "lName"], ["asc", "asc"]);
+      dataSorted = orderBy(tempData, ["fName", "lName"], ["asc", "asc"]);
     } else if (selectedSortId === 2) {
       dataSorted = data;
     }
     if (selectedSortId === 3) {
-      dataSorted = orderBy(data, ["count"], ["desc"]);
+      dataSorted = orderBy(tempData, ["count"], ["desc"]);
     }
     return dataSorted;
   };
@@ -794,6 +825,7 @@ const CalenderView = ({
   const calendarEvents = filterApplied
     ? getAllEvents(filteredData, unAvailableDummyEvents)
     : getAllEvents(pactitionerEvents, unAvailableDummyEvents);
+
   return isLoading || isPractitionerAvailabilitiesLoading ? (
     <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
   ) : (
@@ -813,6 +845,8 @@ const CalenderView = ({
         selectedFilter={selectedFilter}
         serviceSelection={serviceSelection}
         setServiceSelection={setServiceSelection}
+        expanded={expanded}
+        setExpanded={setExpanded}
       />
       <ClientCancelAppointment
         open={showCancelEventPopup}
@@ -823,7 +857,10 @@ const CalenderView = ({
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {filterApplied ? filteredData?.length : pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
+          {filterApplied
+            ? filteredData?.filter((item) => item?.otherAppointmentTypeId === 0)?.length
+            : pactitionerEvents?.filter((item) => item?.otherAppointmentTypeId === 0)?.length}{" "}
+          {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
           <img
@@ -1060,6 +1097,8 @@ const CalenderView = ({
             isAppointmentCheckedIn={isAppointmentCheckedIn}
             currentUserId={loggedinUserId}
             fetchEvents={fetchEventsList}
+            filters={filters}
+            selectedFilter={selectedFilter}
           />
         </Popover>
         {/* For Showing ADD Event and Other */}

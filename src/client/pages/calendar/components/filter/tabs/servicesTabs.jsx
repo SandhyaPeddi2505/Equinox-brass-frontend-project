@@ -1,13 +1,12 @@
-import React, { useState } from "react";
-import { Grid, Box, Typography, Tab, Tabs, IconButton } from "@mui/material";
+import React from "react";
+import { Grid, Box, Typography, Tab, Tabs } from "@mui/material";
 import FilterStyles from "../filterStyleConstant";
-import ServiceStyles from "../../../../services/ServicesStyleConstants";
+import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import { getGroupIconURL } from "@utils/appointment";
-import ServicesTreeView from "../../../../appointment/components/servicesTreeView";
-import { Close } from "@mui/icons-material";
-import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import ServicesTreeView from "@pages/appointment/components/servicesTreeView";
+import Backdrop from "@components/loader";
 
 const ServicesTab = ({
   selectedGroupId,
@@ -16,36 +15,19 @@ const ServicesTab = ({
   serviceGroupsData,
   selectedServiceGroupData,
   handleServiceGroup,
-  handleClose,
-  setSelectedFilter,
-  selectedFilter
+  expanded,
+  setExpanded,
+  loading
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
-  const [expanded, setExpanded] = useState([]);
   const { language } = globalReducer;
+
   return (
     <>
+      {loading ? <Backdrop open={loading} /> : <></>}
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
           <Box sx={FilterStyles().boxContentStyle}>
-            <Box sx={FilterStyles().boxContentChildStyle}>
-              <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
-                <Box>
-                  <Typography sx={FilterStyles().profileTypography}>{locales[language].SERVICES}</Typography>
-                  <Typography variant="caption" sx={FilterStyles().profileDesc}>
-                    {locales[language].SERVICES_CAPTION}
-                  </Typography>
-                </Box>
-                <IconButton
-                  aria-label="close"
-                  color="inherit"
-                  onClick={handleClose}
-                  sx={FilterStyles().servicesIconClose}
-                >
-                  <Close sx={AppointmentStyles().appointmentClose} />
-                </IconButton>
-              </Box>
-            </Box>
             <Box sx={FilterStyles().customerIdContainer}>
               <Box sx={FilterStyles().practitionerTabsBox}>
                 <Tabs
@@ -91,18 +73,16 @@ const ServicesTab = ({
             </Box>
             <Box>
               {selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length && (
-                <>
-                  <ServicesTreeView
-                    serviceSelection={serviceSelection}
-                    handleServiceGroup={handleServiceGroup}
-                    treeData={selectedServiceGroupData?.services}
-                    expanded={expanded}
-                    searchParam={""}
-                    setExpanded={setExpanded}
-                    selectedGroupId={selectedGroupId}
-                    serviceGroupName={selectedServiceGroupData?.serviceGroupName}
-                  />
-                </>
+                <ServicesTreeView
+                  serviceSelection={serviceSelection}
+                  handleServiceGroup={handleServiceGroup}
+                  treeData={selectedServiceGroupData?.services}
+                  expanded={expanded}
+                  searchParam={""}
+                  setExpanded={setExpanded}
+                  selectedGroupId={selectedGroupId}
+                  serviceGroupName={selectedServiceGroupData?.serviceGroupName}
+                />
               )}
             </Box>
           </Box>

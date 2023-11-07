@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useState } from "react";
 import { useSelector } from "react-redux";
 import { Autocomplete, TextField, createFilterOptions, ListItem } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -17,35 +17,60 @@ function SearchField({
   resetField,
   value,
   disabled,
+  isSuccess,
+  setIsSuccess,
   ...rest
 }) {
+  const [inputValue, setInputValue] = useState("");
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const searchCustomer = useCallback(
     debounce((e) => getSuggestions(e), 1000),
     []
   );
-
   const filterOptions = createFilterOptions({
     matchFrom: "any",
     ignoreCase: true,
-    stringify: ({ name, email }) => `${name} ${email}`
+    stringify: ({ name, email, externalId }) => `${name} ${email} ${externalId}`
   });
-
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      // Prevent the default Enter key behavior (selecting an option)
+      event.preventDefault();
+      if (event?.target?.value !== undefined) {
+        if (event?.target?.value?.length > 2) {
+          searchCustomer(event);
+        }
+      }
+    }
+  };
   return (
     <Autocomplete
       disableClearable
       id="disabled-options-demo"
-      loading={loading}
+      loading={loading || (isSuccess && inputValue && options?.length === 0)}
+      loadingText={
+        loading
+          ? locales[language].LOADING
+          : isSuccess && inputValue && options?.length === 0 && locales[language].NOCOUSTOMER
+      }
       disabled={disabled}
-      onInputChange={(e) => {
-        if (e?.target?.value) {
-          if (e?.target?.value?.length > 2) searchCustomer(e);
-        } else {
-          resetField();
+      onInputChange={(e, value, reason) => {
+        if (reason === "input") {
+          setInputValue(value);
+          setIsSuccess instanceof Function && setIsSuccess(false);
+          if (e?.target?.value) {
+            if (e?.target?.value?.length > 2) searchCustomer(e);
+          } else {
+            resetField();
+          }
         }
       }}
-      onChange={(event, value) => onChange(event, value)}
+      onChange={(event, value, reason) => {
+        if (reason !== "createOption") {
+          onChange(event, value);
+        }
+      }}
       value={value}
       options={options || []}
       filterOptions={filterOptions}
@@ -54,7 +79,7 @@ function SearchField({
         width: 540,
         marginRight: "12px"
       }}
-      getOptionLabel={(option) => option?.[optionLabel]}
+      getOptionLabel={(option) => option?.[optionLabel] || inputValue}
       isOptionEqualToValue={isOptionEqualToValue}
       renderOption={(props, option) => (
         <ListItem
@@ -68,9 +93,16 @@ function SearchField({
         </ListItem>
       )}
       renderInput={(params) => (
-        <TextField {...params} size="small" name="customerName" label={locales[language].SEARCH_CUSTOMER} />
+        <TextField
+          {...params}
+          size="small"
+          name="customerName"
+          label={locales[language].SEARCH_CUSTOMER}
+          onKeyDown={handleKeyDown}
+        />
       )}
-      noOptionsText={locales[language].NOCOUSTOMER}
+      freeSolo
+      selectOnFocus
       {...rest}
     />
   );

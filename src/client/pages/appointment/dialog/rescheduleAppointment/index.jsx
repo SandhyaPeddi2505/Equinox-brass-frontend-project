@@ -89,6 +89,9 @@ const RescheduleAppointment = ({
       setValue("initialPractitioner", practitionerDetails);
       setValue("appointmentDate", getMomentDate(appointmentDetails?.appointmentDate));
       setSelectedPractitioner(practitionerDetails?.id);
+      if (customerDetails?.appointmentNotes?.notes) {
+        setNotes(decryptData(customerDetails?.appointmentNotes?.notes));
+      }
       if (appointmentDetails.recurringType && isRecurringReschedule) {
         setReccuringData({
           recurringType: appointmentDetails.recurringType,
@@ -113,6 +116,7 @@ const RescheduleAppointment = ({
       const modifiedString = ANY_PRACTITIONER_IDS.find((e) => Number(e.id) === Number(selectedPractitioner))?.name;
       const apiPayload = {
         eventTypeId: serviceId,
+        eventInstanceId: appointmentDetails?.appointmentId,
         addons: addons?.length ? addons.map((item) => item.id) : [],
         preference:
           (!isAny &&
@@ -324,6 +328,7 @@ const RescheduleAppointment = ({
               <Notes
                 defaultNotes={decryptData(appointmentDetails?.customer?.appointmentNotes?.notes) || ""}
                 onChange={(e) => setNotes(e.target.value)}
+                notesValue={notes}
               />
             </Grid>
             <Box mt={3} sx={RescheduleStyles().btnWrapper}>

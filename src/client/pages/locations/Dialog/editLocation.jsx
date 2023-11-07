@@ -153,7 +153,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
         }
       });
   };
-
   // EDIT LOCATION FORM
   const {
     handleSubmit,
@@ -255,7 +254,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       }}
                     />
                   </FormGroup>
-                  <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
+                  <IconButton sx={styleData.buttonClose} onClick={() => handleClose()}>
                     <CloseIcon />
                   </IconButton>
                 </Box>
