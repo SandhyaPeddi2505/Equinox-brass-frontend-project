@@ -16,6 +16,10 @@ import App from "./app";
 import "@assets/scss/index.scss";
 
 import { init as initApm } from "@elastic/apm-rum";
+
+console.log("process.env.ELASTIC_LOG_SECRET ", process.env.ELASTIC_LOG_SECRET);
+console.log("process.env.ELASTIC_LOG_URL ", process.env.ELASTIC_LOG_URL);
+
 if (!isLocalhost()) {
   initApm({
     serviceName: "brass-frontend",
