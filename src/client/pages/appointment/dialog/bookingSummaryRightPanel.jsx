@@ -26,7 +26,7 @@ import { getDateTime } from "@utils/date";
 import { locales } from "@translations";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { useSelector } from "react-redux";
-import { getServicePackageNote } from "../../../utils/appointmentTabs";
+import { getServicePackageNote } from "@utils/appointmentTabs";
 
 function BookingSummaryRightPanel({
   recurringCharges,
@@ -255,7 +255,7 @@ function BookingSummaryRightPanel({
               <Typography sx={{ fontSize: "12px", paddingTop: "5px" }}>
                 {servicePackages}{" "}
                 {getServicePackageNote(
-                  services,
+                  servicePackages,
                   getAddonCount,
                   serviceSelection.filter((e) => !e.isPackage)?.length > 0,
                   language

@@ -161,15 +161,17 @@ export default function EditBookingSummary({
               <>
                 <Grid item lg={8} sx={CalendarStyles().editBookingGreyText}>
                   {item?.displayName}
-                  {item.isPackageAddon && <img style={CalendarStyles().servicePackageIcon} src={ServicePackagesIcon} />}
+                  {item?.isPackageAddon && (
+                    <img style={CalendarStyles().servicePackageIcon} src={ServicePackagesIcon} />
+                  )}
                 </Grid>
                 <Grid item lg={1.5} sx={CalendarStyles().editBookingDigitStyle}>
-                  {(!item.isPackageAddon && item?.taxPercentage) || 0}
+                  {(!item?.isPackageAddon && item?.taxPercentage) || 0}
                   {CALCULATION_UNITS.PERCENT}
                 </Grid>
                 <Grid item lg={1.5} sx={CalendarStyles().editBookingDigitStyle}>
                   {currencyCode}
-                  {(!item.isPackageAddon && item?.rate) || 0}
+                  {(!item?.isPackageAddon && item?.rate) || 0}
                 </Grid>
                 <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}>
                   <Close onClick={() => handleRemoveAddOn(item)} />

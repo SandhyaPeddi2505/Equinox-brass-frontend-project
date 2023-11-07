@@ -70,9 +70,8 @@ export const getServicePackageNote = (servicePackagesCount, packageAddonsCount, 
   const renderAndText = servicePackagesCount >= 0 && packageAddonsCount > 0 ? andText : "";
   const renderAddOnsWithText = packageAddonsCount ? packageAddonsCount + " " + addOnsText : " ";
   const renderAddOnWithText = packageAddonsCount ? packageAddonsCount + " " + addOnText : " ";
-
   const packageNote =
-    servicePackagesCount > 1 || packageAddonsCount > 1
+    servicePackagesCount > 0 || packageAddonsCount > 0
       ? `${
           servicePackagesCount > 1 || packageAddonsCount > 1
             ? `${servicesText} ${renderAndText} ${renderAddOnsWithText} ${areText}`
@@ -85,7 +84,9 @@ export const getServicePackageNote = (servicePackagesCount, packageAddonsCount, 
               }`
         }
  ${locales[language].SERVICE_PACKAGE_NOTE_1}
- ${hasDirectServices ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}` : ""}`
+ ${
+   hasDirectServices ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}` : ""
+ }  ${locales[language].SERVICE_PACKAGE_NOTE_4}`
       : "";
   return packageNote;
 };
