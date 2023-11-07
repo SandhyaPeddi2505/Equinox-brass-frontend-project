@@ -35,7 +35,7 @@ const SelectUnselectText = ({
     if((currentLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
       const filteredManagerAdminData = selectData?.filter(item => {
         const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
-        return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+        return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
       });
       setChips(filteredManagerAdminData);
      }else{
