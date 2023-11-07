@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, IconButton, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import FilterStyles from "../filterStyleConstant";
@@ -10,7 +10,6 @@ function FilterTitle({ handleClose, activeTab }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const getTitleAndDescription = (activeTab) => {
-    console.log(activeTab);
     switch (activeTab) {
       case 1:
         return { title: locales[language].SEARCH_CUSTOMERS, discription: locales[language].SEARCH_CUSTOMERS_CAPTION };
@@ -33,21 +32,16 @@ function FilterTitle({ handleClose, activeTab }) {
             {getTitleAndDescription(activeTab)?.discription}
           </Typography>
         </Box>
-        <IconButton
-          aria-label="close"
-          color="inherit"
+
+        <Close
           onClick={handleClose}
-          sx={{
+          sx={AppointmentStyles().appointmentClose}
+          style={{
             ...FilterStyles().customerIconClose,
-            position: "absolute",
-            right: "5px",
-            top: "0px",
-            display: "flex",
-            justifyContent: "flex-end"
+
+            cursor: "pointer"
           }}
-        >
-          <Close sx={AppointmentStyles().appointmentClose} />
-        </IconButton>
+        />
       </Box>
     </Box>
   );
