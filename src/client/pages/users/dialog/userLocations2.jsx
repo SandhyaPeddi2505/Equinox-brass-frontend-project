@@ -388,8 +388,11 @@ const userLocations2 = (props) => {
       if (x.isUpdated) {
         temp.push(x);
       }
+      if (x.isDefault) {
+        temp.push(x);
+      }
     });
-    return temp;
+    return [...new Set(temp)];
   }
   const saveUser = () => {
     const { userData, getUsersList, userVals } = props;
@@ -459,6 +462,9 @@ const userLocations2 = (props) => {
         count = count + 1;
       }
       if (isDelete) {
+        count = 0;
+      }
+      if (obj.isDefault) {
         count = 0;
       }
     });
