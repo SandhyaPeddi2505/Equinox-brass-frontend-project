@@ -1,13 +1,11 @@
 import React from "react";
-import { Grid, Box, Typography, Tab, Tabs, IconButton } from "@mui/material";
+import { Grid, Box, Typography, Tab, Tabs } from "@mui/material";
 import FilterStyles from "../filterStyleConstant";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import { getGroupIconURL } from "@utils/appointment";
 import ServicesTreeView from "@pages/appointment/components/servicesTreeView";
-import { Close } from "@mui/icons-material";
-import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 
 const ServicesTab = ({
@@ -17,7 +15,6 @@ const ServicesTab = ({
   serviceGroupsData,
   selectedServiceGroupData,
   handleServiceGroup,
-  handleClose,
   expanded,
   setExpanded,
   loading
@@ -76,18 +73,16 @@ const ServicesTab = ({
             </Box>
             <Box>
               {selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length && (
-                <>
-                  <ServicesTreeView
-                    serviceSelection={serviceSelection}
-                    handleServiceGroup={handleServiceGroup}
-                    treeData={selectedServiceGroupData?.services}
-                    expanded={expanded}
-                    searchParam={""}
-                    setExpanded={setExpanded}
-                    selectedGroupId={selectedGroupId}
-                    serviceGroupName={selectedServiceGroupData?.serviceGroupName}
-                  />
-                </>
+                <ServicesTreeView
+                  serviceSelection={serviceSelection}
+                  handleServiceGroup={handleServiceGroup}
+                  treeData={selectedServiceGroupData?.services}
+                  expanded={expanded}
+                  searchParam={""}
+                  setExpanded={setExpanded}
+                  selectedGroupId={selectedGroupId}
+                  serviceGroupName={selectedServiceGroupData?.serviceGroupName}
+                />
               )}
             </Box>
           </Box>

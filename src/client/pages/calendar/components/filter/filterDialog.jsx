@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Suspense } from "react";
 import PropTypes from "prop-types";
-import { Box, Button, Dialog, DialogContent, DialogTitle, IconButton, Typography } from "@mui/material";
+import { Box, Button, Dialog, DialogContent, Typography } from "@mui/material";
 import { locales } from "@translations";
 import dayjs from "dayjs";
 import { useSelector, useDispatch } from "react-redux";
@@ -20,6 +20,52 @@ import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
 import FilterTitle from "./tabs/filterTitle";
 
+function TabPanel(props) {
+  const { children, value, index, onClose, onClick, language, ...other } = props;
+
+  return (
+    <>
+      {value === index && (
+        <>
+          <div
+            role="tabpanel"
+            hidden={value !== index}
+            id={`vertical-tabpanel-${index}`}
+            aria-labelledby={`vertical-tab-${index}`}
+            {...other}
+            style={{ width: "100%" }}
+          >
+            <Box sx={{ p: 3 }}>
+              <FilterTitle activeTab={value} handleClose={onClose} />
+              <Typography>{children}</Typography>
+            </Box>
+          </div>
+          <Box sx={FilterStyles().applyBtnWrapper}>
+            <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={onClick}>
+              {locales[language].APPLY}
+            </Button>
+          </Box>
+        </>
+      )}
+    </>
+  );
+}
+
+TabPanel.propTypes = {
+  children: PropTypes.node,
+  index: PropTypes.number.isRequired,
+  value: PropTypes.number.isRequired,
+  onClose: PropTypes.func.isRequired,
+  language: PropTypes.string.isRequired,
+  onClick: PropTypes.func.isRequired
+};
+
+function a11yProps(index) {
+  return {
+    id: `vertical-tab-${index}`,
+    "aria-controls": `vertical-tabpanel-${index}`
+  };
+}
 const FilterDialogTabs = ({
   open,
   onClose,
@@ -121,7 +167,7 @@ const FilterDialogTabs = ({
   useEffect(() => {
     const ids = [];
     const filterServices = [];
-    if (serviceSelection) {
+    if (serviceSelection?.length) {
       serviceSelection.forEach((item) => {
         const isAvailable = ids?.some((i) => {
           if (ids.includes(item?.id)) return i;
@@ -188,309 +234,237 @@ const FilterDialogTabs = ({
     });
     return count;
   };
-  function TabPanel(props) {
-    const { children, value, index, ...other } = props;
-
-    return (
-      <div
-        role="tabpanel"
-        hidden={value !== index}
-        id={`vertical-tabpanel-${index}`}
-        aria-labelledby={`vertical-tab-${index}`}
-        {...other}
-      >
-        {value === index && (
-          <>
-            <Box sx={{ p: 3 }}>
-              <FilterTitle activeTab={value} handleClose={onClose} />
-              <Typography>{children}</Typography>
-            </Box>
-          </>
-        )}
-      </div>
-    );
-  }
-
-  TabPanel.propTypes = {
-    children: PropTypes.node,
-    index: PropTypes.number.isRequired,
-    value: PropTypes.number.isRequired
-  };
-
-  function a11yProps(index) {
-    return {
-      id: `vertical-tab-${index}`,
-      "aria-controls": `vertical-tabpanel-${index}`
-    };
-  }
   return (
-    <>
-      <Suspense fallback={<SuspenseLoader />}>
-        {" "}
-        <Dialog
-          disableEscapeKeyDown
-          open={open}
-          onClose={onClose}
-          fullWidth
-          maxWidth="lg"
-          sx={{ width: "1000px", margin: "auto" }}
-        >
-          <DialogContent sx={FilterStyles().appointmentDialogContent}>
-            <Box sx={FilterStyles().tabWrapper}>
-              <Tabs
-                orientation="vertical"
-                variant=""
-                value={value}
+    <Suspense fallback={<SuspenseLoader />}>
+      {" "}
+      <Dialog
+        disableEscapeKeyDown
+        open={open}
+        onClose={onClose}
+        fullWidth
+        maxWidth="lg"
+        sx={{ width: "1000px", margin: "auto" }}
+      >
+        <DialogContent sx={FilterStyles().appointmentDialogContent}>
+          <Box sx={FilterStyles().tabWrapper}>
+            <Tabs
+              orientation="vertical"
+              variant=""
+              value={value}
+              disableRipple
+              textColor="transparent"
+              indicatorColor="primary"
+              onChange={handleChange}
+              aria-label="Vertical tabs example"
+              sx={FilterStyles().verticalTab}
+            >
+              <Box sx={FilterStyles().verticalTabZero}>
+                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                  <Typography sx={FilterStyles().addFiltersText}>{locales[language].ADD_FILTERS}</Typography>
+                  <Button onClick={clearFilters} sx={{ "&:hover": { backgroundColor: "transparent" } }}>
+                    <Typography sx={FilterStyles().clearAllText}>{locales[language].CLEAR_ALL}</Typography>
+                  </Button>
+                </Box>
+                <Typography sx={FilterStyles().selectedFilterText}>
+                  {filterCount()} {"Filters Selected"}
+                </Typography>
+              </Box>
+
+              <Tab
                 disableRipple
-                textColor="transparent"
-                indicatorColor="primary"
-                onChange={handleChange}
-                aria-label="Vertical tabs example"
-                sx={FilterStyles().verticalTab}
-              >
-                <Box sx={FilterStyles().verticalTabZero}>
-                  <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                    <Typography sx={FilterStyles().addFiltersText}>{locales[language].ADD_FILTERS}</Typography>
-                    <Button onClick={clearFilters} sx={{ "&:hover": { backgroundColor: "transparent" } }}>
-                      <Typography sx={FilterStyles().clearAllText}>{locales[language].CLEAR_ALL}</Typography>
-                    </Button>
-                  </Box>
-                  <Typography sx={FilterStyles().selectedFilterText}>
-                    {filterCount()} {"Filters Selected"}
-                  </Typography>
-                </Box>
+                label={
+                  <>
+                    <Typography
+                      sx={{
+                        color: "#1A1A1A",
+                        fontSize: "14px",
+                        fontWeight: "600",
+                        textTransform: "capitalize"
+                      }}
+                    >
+                      {locales[language].SEARCH_CUSTOMERS}
+                    </Typography>
+                    <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                      {selectedFilter?.cust}
+                    </Typography>
+                  </>
+                }
+                {...a11yProps(1)}
+                sx={FilterStyles().tabsTitle}
+              />
 
-                <Tab
-                  disableRipple
-                  label={
-                    <>
-                      <Typography
-                        sx={{
-                          color: "#1A1A1A",
-                          fontSize: "14px",
-                          fontWeight: "600",
-                          textTransform: "capitalize"
-                        }}
-                      >
-                        {locales[language].SEARCH_CUSTOMERS}
-                      </Typography>
-                      <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
-                        {selectedFilter?.cust}
-                      </Typography>
-                    </>
-                  }
-                  {...a11yProps(1)}
-                  sx={FilterStyles().tabsTitle}
-                />
+              <Tab
+                disableRipple
+                label={
+                  <>
+                    <Typography
+                      sx={{
+                        color: "#1A1A1A",
+                        fontSize: "14px",
+                        fontWeight: "600",
+                        textTransform: "capitalize"
+                      }}
+                    >
+                      {locales[language].DATE}
+                    </Typography>
+                    <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                      {selectedFilter?.date && moment(selectedFilter.date.$d).format(DATE_CONFIG.FULL_MONTH_FORMAT)}
+                    </Typography>
+                  </>
+                }
+                {...a11yProps(2)}
+                sx={FilterStyles().tabsTitle}
+              />
 
-                <Tab
-                  disableRipple
-                  label={
-                    <>
-                      <Typography
-                        sx={{
-                          color: "#1A1A1A",
-                          fontSize: "14px",
-                          fontWeight: "600",
-                          textTransform: "capitalize"
-                        }}
-                      >
-                        {locales[language].DATE}
-                      </Typography>
-                      <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
-                        {selectedFilter?.date && moment(selectedFilter.date.$d).format(DATE_CONFIG.FULL_MONTH_FORMAT)}
-                      </Typography>
-                    </>
-                  }
-                  {...a11yProps(2)}
-                  sx={FilterStyles().tabsTitle}
-                />
+              <Tab
+                disableRipple
+                label={
+                  <>
+                    <Typography
+                      sx={{
+                        color: "#1A1A1A",
+                        fontSize: "14px",
+                        fontWeight: "600",
+                        textTransform: "capitalize"
+                      }}
+                    >
+                      {locales[language].SERVICE}
+                    </Typography>
+                    <Box sx={{ textAlign: "start", overflowY: "auto" }}>
+                      {selectedFilter?.service.length > 0 &&
+                        selectedFilter?.service.map((ser, index) => (
+                          <Typography key={ser} sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                            {ser}
+                            {index < selectedFilter?.service.length - 1 ? ", " : ""}
+                          </Typography>
+                        ))}
+                    </Box>
+                  </>
+                }
+                {...a11yProps(3)}
+                sx={FilterStyles().tabsTitle}
+              />
 
-                <Tab
-                  disableRipple
-                  label={
-                    <>
-                      <Typography
-                        sx={{
-                          color: "#1A1A1A",
-                          fontSize: "14px",
-                          fontWeight: "600",
-                          textTransform: "capitalize"
-                        }}
-                      >
-                        {locales[language].SERVICE}
-                      </Typography>
-                      <Box sx={{ textAlign: "start", overflowY: "auto" }}>
-                        {selectedFilter?.service.length > 0 &&
-                          selectedFilter?.service.map((ser, index) => (
-                            <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
-                              {ser}
-                              {index < selectedFilter?.service.length - 1 ? ", " : ""}
-                            </Typography>
-                          ))}
-                      </Box>
-                    </>
-                  }
-                  {...a11yProps(3)}
-                  sx={FilterStyles().tabsTitle}
-                />
+              <Tab
+                disableRipple
+                label={
+                  <>
+                    <Typography
+                      sx={{
+                        color: "#1A1A1A",
+                        fontSize: "14px",
+                        fontWeight: "600",
+                        textTransform: "capitalize"
+                      }}
+                    >
+                      {locales[language].GENDER}
+                    </Typography>
+                    <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
+                      {genderPref.length > 0 &&
+                        genderPref.map((gender, index) => {
+                          return <span key={gender}>{`${gender}${index < genderPref.length - 1 ? ", " : ""}`}</span>;
+                        })}
+                    </Typography>
+                  </>
+                }
+                {...a11yProps(4)}
+                sx={FilterStyles().tabsTitle}
+              />
 
-                <Tab
-                  disableRipple
-                  label={
-                    <>
-                      <Typography
-                        sx={{
-                          color: "#1A1A1A",
-                          fontSize: "14px",
-                          fontWeight: "600",
-                          textTransform: "capitalize"
-                        }}
-                      >
-                        {locales[language].GENDER}
-                      </Typography>
-                      <Typography sx={{ color: "#484848", fontSize: "12px", fontWeight: "400" }}>
-                        {genderPref.length > 0 &&
-                          genderPref.map((gender, index) => {
-                            return (
-                              <>
-                                <span>{`${gender}${index < genderPref.length - 1 ? ", " : ""}`}</span>
-                              </>
-                            );
-                          })}
-                      </Typography>
-                    </>
-                  }
-                  {...a11yProps(4)}
-                  sx={FilterStyles().tabsTitle}
-                />
+              <Tab
+                disableRipple
+                label={
+                  <>
+                    <Typography
+                      sx={{
+                        color: "#1A1A1A",
+                        fontSize: "14px",
+                        fontWeight: "600",
+                        textTransform: "capitalize"
+                      }}
+                    >
+                      {locales[language].PRACTITIONER}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        color: "#484848",
+                        fontSize: "12px",
+                        fontWeight: "400",
+                        width: "120px",
+                        overflowY: "auto",
+                        textAlign: "start"
+                      }}
+                    >
+                      {selectedFilter?.practitioner?.length > 0 &&
+                        selectedFilter?.practitioner.map((item, index) => {
+                          return (
+                            <span key={item.name}>{`${item.name}${
+                              index < selectedFilter?.practitioner.length - 1 ? ", " : ""
+                            }`}</span>
+                          );
+                        })}
+                    </Typography>
+                  </>
+                }
+                {...a11yProps(5)}
+                sx={FilterStyles().tabsTitle}
+              />
+            </Tabs>
 
-                <Tab
-                  disableRipple
-                  label={
-                    <>
-                      <Typography
-                        sx={{
-                          color: "#1A1A1A",
-                          fontSize: "14px",
-                          fontWeight: "600",
-                          textTransform: "capitalize"
-                        }}
-                      >
-                        {locales[language].PRACTITIONER}
-                      </Typography>
-                      <Typography
-                        sx={{
-                          color: "#484848",
-                          fontSize: "12px",
-                          fontWeight: "400",
-                          width: "120px",
-                          overflowY: "auto",
-                          textAlign: "start"
-                        }}
-                      >
-                        {selectedFilter?.practitioner.length > 0 &&
-                          selectedFilter?.practitioner.map((item, index) => {
-                            return (
-                              <>
-                                <span>{`${item.name}${
-                                  index < selectedFilter?.practitioner.length - 1 ? ", " : ""
-                                }`}</span>
-                              </>
-                            );
-                          })}
-                      </Typography>
-                    </>
-                  }
-                  {...a11yProps(5)}
-                  sx={FilterStyles().tabsTitle}
-                />
-              </Tabs>
-
-              <TabPanel value={value} index={1}>
-                <CustomerTab
-                  customers={customers}
-                  handleClose={onClose}
-                  setCustomers={setCustomers}
-                  clearCustomer={clearCustomer}
-                  customerId={customerId}
-                  setCustomerId={setCustomerId}
-                  selectedCustomer={selectedCustomer}
-                  setSelectedCustomer={setSelectedCustomer}
-                  setSelectedFilter={setSelectedFilter}
-                  selectedFilter={selectedFilter}
-                />
-                <Box sx={FilterStyles().applyBtnWrapper}>
-                  <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
-                    {locales[language].APPLY}
-                  </Button>
-                </Box>
-              </TabPanel>
-              <TabPanel value={value} index={2}>
-                <DateTab
-                  datePref={datePref}
-                  setDatePref={setDatePref}
-                  handleClose={onClose}
-                  setSelectedFilter={setSelectedFilter}
-                  selectedFilter={selectedFilter}
-                />
-                <Box sx={FilterStyles().applyBtnWrapper}>
-                  <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
-                    {locales[language].APPLY}
-                  </Button>
-                </Box>
-              </TabPanel>
-              <TabPanel value={value} index={3}>
-                <ServicesTab
-                  serviceSelection={serviceSelection}
-                  handleClose={onClose}
-                  serviceGroupsData={serviceGroupsData}
-                  setServiceSelection={setServiceSelection}
-                  selectedGroupId={selectedGroupId}
-                  setSelectedGroupId={setSelectedGroupId}
-                  selectedServiceGroupData={selectedServiceGroupData}
-                  setSelectedServiceGroupData={setSelectedServiceGroupData}
-                  handleServiceGroup={handleServiceGroup}
-                  setSelectedFilter={setSelectedFilter}
-                  selectedFilter={selectedFilter}
-                  expanded={expanded}
-                  setExpanded={setExpanded}
-                  loading={loading}
-                />
-                <Box sx={FilterStyles().applyBtnWrapper}>
-                  <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
-                    {locales[language].APPLY}
-                  </Button>
-                </Box>
-              </TabPanel>
-              <TabPanel value={value} index={4}>
-                <GenderTab genderPref={genderPref} setGenderPref={setGenderPref} handleClose={onClose} />
-                <Box sx={FilterStyles().applyBtnWrapper}>
-                  <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
-                    {locales[language].APPLY}
-                  </Button>
-                </Box>
-              </TabPanel>
-              <TabPanel value={value} index={5}>
-                <PractitionerTab
-                  practitioner={practitionersData}
-                  handleClose={onClose}
-                  practitionerId={practitionerId}
-                  setPractitionerId={setPractitionerId}
-                  setSelectedFilter={setSelectedFilter}
-                  selectedFilter={selectedFilter}
-                />
-                <Box sx={FilterStyles().applyBtnWrapper}>
-                  <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
-                    {locales[language].APPLY}
-                  </Button>
-                </Box>
-              </TabPanel>
-            </Box>
-          </DialogContent>
-        </Dialog>
-      </Suspense>
-    </>
+            <TabPanel value={value} index={1} onClose={onClose} onClick={() => filterData(reqBody)} language={language}>
+              <CustomerTab
+                customers={customers}
+                setCustomers={setCustomers}
+                clearCustomer={clearCustomer}
+                customerId={customerId}
+                setCustomerId={setCustomerId}
+                selectedCustomer={selectedCustomer}
+                setSelectedCustomer={setSelectedCustomer}
+                setSelectedFilter={setSelectedFilter}
+                selectedFilter={selectedFilter}
+              />
+            </TabPanel>
+            <TabPanel value={value} index={2} onClose={onClose} onClick={() => filterData(reqBody)} language={language}>
+              <DateTab
+                datePref={datePref}
+                setDatePref={setDatePref}
+                setSelectedFilter={setSelectedFilter}
+                selectedFilter={selectedFilter}
+              />
+            </TabPanel>
+            <TabPanel value={value} index={3} onClose={onClose} onClick={() => filterData(reqBody)} language={language}>
+              <ServicesTab
+                serviceSelection={serviceSelection}
+                serviceGroupsData={serviceGroupsData}
+                setServiceSelection={setServiceSelection}
+                selectedGroupId={selectedGroupId}
+                setSelectedGroupId={setSelectedGroupId}
+                selectedServiceGroupData={selectedServiceGroupData}
+                setSelectedServiceGroupData={setSelectedServiceGroupData}
+                handleServiceGroup={handleServiceGroup}
+                setSelectedFilter={setSelectedFilter}
+                selectedFilter={selectedFilter}
+                expanded={expanded}
+                setExpanded={setExpanded}
+                loading={loading}
+              />
+            </TabPanel>
+            <TabPanel value={value} index={4} onClose={onClose} onClick={() => filterData(reqBody)} language={language}>
+              <GenderTab genderPref={genderPref} setGenderPref={setGenderPref} />
+            </TabPanel>
+            <TabPanel value={value} index={5} onClose={onClose} onClick={() => filterData(reqBody)} language={language}>
+              <PractitionerTab
+                practitioner={practitionersData}
+                practitionerId={practitionerId}
+                setPractitionerId={setPractitionerId}
+                setSelectedFilter={setSelectedFilter}
+                selectedFilter={selectedFilter}
+              />
+            </TabPanel>
+          </Box>
+        </DialogContent>
+      </Dialog>
+    </Suspense>
   );
 };
 
