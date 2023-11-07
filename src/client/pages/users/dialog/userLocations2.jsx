@@ -136,7 +136,7 @@ const userLocations2 = (props) => {
   useEffect(() => {
     const filteredManagerAdminData = allRoles?.filter(item => {
       const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
-      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
     });
     if((newlySelctedLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
       setAllRoles(filteredManagerAdminData);
@@ -197,7 +197,7 @@ const userLocations2 = (props) => {
   const selectCurrentLocation = (obj) => {
     const filteredManagerAdminData = allRoles?.filter(item => {
       const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
-      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
     });
     if((currentLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
       setAllRoles(filteredManagerAdminData);
