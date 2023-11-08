@@ -24,7 +24,11 @@ function Availabilities({
   const { language } = globalReducer;
   const scheduledSlot = _first(serviceDetails?.practitioner?.timeSlots);
   const isSlotSelected = (slot) => {
-    return selectedTimeSlot?.startTime === slot.startTime && selectedTimeSlot?.endTime === slot.endTime;
+    return (
+      selectedTimeSlot?.startTime === slot.startTime &&
+      selectedTimeSlot?.endTime === slot.endTime &&
+      selectedTimeSlot?.employeeId === slot.employeeId
+    );
   };
 
   const handleSlotSelection = (slot, isSelected) => {
