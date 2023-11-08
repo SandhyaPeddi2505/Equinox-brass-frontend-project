@@ -102,7 +102,7 @@ function EditAddons({
             </Typography>
 
             {_first(addonsByServices)?.services?.map((item) => {
-              const addOnPackage = isServiceOrAddonAvailableInPackages(item.eventCode, true);
+              const addOnPackage = isServiceOrAddonAvailableInPackages(item?.eventCode, true);
               return (
                 <Grid item lg={12} md={12} key={item?.eventTypeId} sx={{ display: "flex", paddingRight: "10px" }}>
                   <FormControlLabel
@@ -112,13 +112,13 @@ function EditAddons({
                     label={item?.displayName}
                     checked={
                       serviceAddOns?.length &&
-                      serviceAddOns.findIndex((e) => e.eventTypeId === item?.eventTypeId) !== -1
+                      serviceAddOns.findIndex((e) => e?.eventTypeId === item?.eventTypeId) !== -1
                     }
                     onChange={() =>
                       handleAddOnChange({
                         ...item,
                         isPackageAddon: Boolean(!isEmpty(addOnPackage)),
-                        quantity: addOnPackage ? addOnPackage.quantity : 0,
+                        quantity: addOnPackage ? addOnPackage?.quantity : 0,
                         serviceName: selectedServiceData?.displayName,
                         parentServiceName: selectedServiceData?.masterServicesName,
                         serviceId: selectedServiceData?.eventTypeId,
@@ -126,7 +126,7 @@ function EditAddons({
                       })
                     }
                   />
-                  {isServiceOrAddonAvailableInPackages(item.eventCode, true) && (
+                  {isServiceOrAddonAvailableInPackages(item?.eventCode, true) && (
                     <CustomTooltip
                       title={locales[language].PART_OF_PACKAGE}
                       placement="right"
