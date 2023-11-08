@@ -122,7 +122,7 @@ function EditAddons({
             </Typography>
 
             {addonsByServices.map((item) => {
-              const addOnPackage = isServiceOrAddonAvailableInPackages(item.eventCode, true);
+              const addOnPackage = isServiceOrAddonAvailableInPackages(item?.eventCode, true);
               return (
                 <Grid item lg={12} md={12} key={item?.eventTypeId} sx={{ display: "flex", paddingRight: "10px" }}>
                   <FormControlLabel

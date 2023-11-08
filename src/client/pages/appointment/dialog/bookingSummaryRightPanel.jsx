@@ -311,13 +311,13 @@ function BookingSummaryRightPanel({
                   const service = _find(services, (service) => service?.id === item?.serviceId);
                   const appointmentsCount = getAppointmentCount(item.serviceId) || 0;
                   return (
-                    <Box key={item.serviceId} sx={{ marginTop: "20px" }}>
+                    <Box key={item?.serviceId} sx={{ marginTop: "20px" }}>
                       <Typography sx={AppointmentStyles().summarySubTitle}>{getFullServiceName(service)}</Typography>
                       {service?.addOns?.length
                         ? service?.addOns?.map((item) => {
                             return (
                               <Typography key={item?.id} sx={AppointmentStyles().addonTitle}>
-                                {item.name}
+                                {item?.name}
                               </Typography>
                             );
                           })
@@ -378,8 +378,8 @@ function BookingSummaryRightPanel({
                           {currencyCode}
                           {servicesWithRecurring?.length
                             ? getPriceFormat(
-                                servicesWithRecurring.find((e) => e.serviceId === item?.serviceId)?.recurringCharges +
-                                  servicesWithRecurring.find((e) => e.serviceId === item?.serviceId)
+                                servicesWithRecurring.find((e) => e?.serviceId === item?.serviceId)?.recurringCharges +
+                                  servicesWithRecurring.find((e) => e?.serviceId === item?.serviceId)
                                     ?.addOnRecurringTotalAmount
                               )
                             : 0}
