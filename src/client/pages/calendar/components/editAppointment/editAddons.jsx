@@ -67,15 +67,15 @@ function EditAddons({
             setIsLoading(false);
             if (resp) {
               setServiceAddOns((prev) => {
-                let existingAddons = [];
+                const existingAddons = [];
                 if (resp?.servicesResponse?.length) {
                   if (prev?.length) {
                     resp.servicesResponse.forEach((item) => {
                       if (
                         serviceAddOns?.length > 0 &&
-                        serviceAddOns.findIndex((event) => event.eventTypeId === item.eventTypeId) >= 0
+                        serviceAddOns.findIndex((event) => event?.eventTypeId === item?.eventTypeId) >= 0
                       ) {
-                        existingAddons.push(serviceAddOns.find((event) => event.eventTypeId === item.eventTypeId));
+                        existingAddons.push(serviceAddOns.find((event) => event?.eventTypeId === item?.eventTypeId));
                       }
                     });
                   }
