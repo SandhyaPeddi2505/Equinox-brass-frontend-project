@@ -7,12 +7,11 @@ import CalendarStyles from "@pages/calendar/calendarStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { CALCULATION_UNITS, REGEX } from "@config/app-config";
-import { getPriceFormat, getGratuityType } from "@utils/appointment";
+import { getPriceFormat, getGratuityType, getFullServiceName } from "@utils/appointment";
 import EditGratuity from "./editGratuity";
-import { getFullServiceName } from "../../../../utils/appointment";
-import { getServicePackageNote } from "../../../../utils/appointmentTabs";
+import { getServicePackageNote } from "@utils/appointmentTabs";
 import { GRATUITY } from "@config/app-config";
-import { GRATUITY_PERCENTAGES } from "../../../../../../config/app-config";
+import { GRATUITY_PERCENTAGES } from "@config/app-config";
 
 export default function EditBookingSummary({
   selectedServiceData,
@@ -102,9 +101,7 @@ export default function EditBookingSummary({
   }, [gratuityPercent, gratuityType, customGratuityValue, subTotal]);
 
   useEffect(() => {
-    setGratuityDetails(
-      getGratuityType(gratuityType, gratuityPercent, customGratuityValue, customGratuityType, gratuityAmount)
-    );
+    setGratuityDetails(getGratuityType(gratuityType, gratuityPercent, customGratuityValue, gratuityAmount));
   }, [gratuityType, gratuityPercent, gratuityAmount, customGratuityValue, subTotal]);
 
   const packageAddons =
@@ -224,12 +221,8 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingInfoText}>
           <Typography sx={CalendarStyles().paymentValue}>
-            {[GRATUITY.CASH, GRATUITY.CUSTOM, GRATUITY.DOLLAR].includes(gratuityType)
-              ? customGratuityType === currencyCode
-                ? " "
-                : `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-              : getPriceFormat(gratuityPercent) > 0
-              ? `(${gratuityPercent}${GRATUITY.CUSTOM_PERCENTAGE})`
+            {GRATUITY_PERCENTAGES.includes(gratuityPercent) || gratuityType === GRATUITY.PERCENT
+              ? `(${gratuityPercent}%)`
               : ""}{" "}
             {currencyCode}
             {getPriceFormat(gratuityAmount)}
