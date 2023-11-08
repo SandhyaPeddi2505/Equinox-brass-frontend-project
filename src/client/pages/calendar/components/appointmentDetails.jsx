@@ -104,6 +104,12 @@ const AppointmentDetails = () => {
       appointmentId: appointmentId || selectedEvent?.eventInstanceId,
       clientId: selectedEvent?.clientId
     };
+    if (appointmentId) {
+      navigate("/appointment-details", {
+        state: { selectedEvent: { ...selectedEvent, eventInstanceId: appointmentId } }
+      });
+    }
+
     dispatch(getEventDetails(params))
       .unwrap()
       .then((resp) => {

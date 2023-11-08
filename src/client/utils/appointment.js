@@ -494,32 +494,30 @@ export const isLessThanMinutes = (dateString, minutes = 1440) => {
   return targetDate.diff(currentDate, "minutes") < minutes;
 };
 
-export const getGratuityType = (gratuity, customGratuityValue, customGratuityType, gratuityAmount) => {
-  if (gratuity === GRATUITY.CASH) {
+export const getGratuityType = (gratuityType, gratuityPercent, customGratuityValue, gratuityAmount) => {
+  if (gratuityType === GRATUITY.CASH) {
     return {
       type: GRATUITY.CASH,
       typeId: GRATUITY_TYPE.CASH,
       value: 0
     };
-  } else if (gratuity === GRATUITY.CUSTOM) {
-    if (customGratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
-      return {
-        type: GRATUITY.PERCENT,
-        typeId: GRATUITY_TYPE.PERCENT,
-        value: customGratuityValue
-      };
-    } else {
-      return {
-        type: GRATUITY.DOLLAR,
-        typeId: GRATUITY_TYPE.DOLLAR,
-        value: gratuityAmount
-      };
-    }
+  } else if (customGratuityValue && gratuityType === GRATUITY.DOLLAR) {
+    return {
+      type: GRATUITY.DOLLAR,
+      typeId: GRATUITY_TYPE.DOLLAR,
+      value: gratuityAmount
+    };
+  } else if (customGratuityValue && gratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
+    return {
+      type: GRATUITY.PERCENT,
+      typeId: GRATUITY_TYPE.PERCENT,
+      value: customGratuityValue
+    };
   } else {
     return {
       type: GRATUITY.PERCENT,
       typeId: GRATUITY_TYPE.PERCENT,
-      value: gratuity
+      value: gratuityPercent
     };
   }
 };
