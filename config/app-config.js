@@ -261,18 +261,19 @@ module.exports = {
     WEEK: "Week",
     DAY: "Day"
   },
-  RoleDetails:{
-    SPAMANAGER:"SPAMANAGER",
-    ADMIN:"ADMIN"
+  RoleDetails: {
+    SPAMANAGER: "SPAMANAGER",
+    ADMIN: "ADMIN"
   },
-  AllLocations:{
-    ALLLOCATIONS:"All Locations",
+  AllLocations: {
+    ALLLOCATIONS: "All Locations",
     ALLLOCATION_ID: -99
   },
   Permission: {
     ViewSOAPnotes: "ViewSOAPNotes",
     ManageSOAPnotes: "ManageSOAPNotes",
-    ViewNotes: "ViewNotes"
+    ViewNotes: "ViewNotes",
+    ViewIntakeForm: "ViewIntakeForm"
   },
   bookingReportConstants: {
     all: "All",
