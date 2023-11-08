@@ -53,7 +53,6 @@ const intakeForm = () => {
   const hasPermissionViewIntakeForm = selectedSpaLocation?.roles.some((role) =>
     role?.accessDetails?.some((access) => access?.accessName === Permission?.ViewIntakeForm)
   );
-
   const detailsData = useSelector((state) => state?.clientDetails?.data?.data);
   const navigations = useSelector((state) => state?.navigationMenus);
   const trainerDetails = { trainerId: navigations?.data?.id };
@@ -175,6 +174,7 @@ const intakeForm = () => {
                   borderRadius: "4px",
                   textTransform: "capitalize"
                 }}
+                disabled={!hasPermissionViewIntakeForm}
               >
                 Fill intake form
               </Button>
