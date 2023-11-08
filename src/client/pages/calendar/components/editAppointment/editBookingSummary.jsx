@@ -171,7 +171,7 @@ export default function EditBookingSummary({
                   {(!item?.isPackageAddon && item?.rate) || 0}
                 </Grid>
                 <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}>
-                  <Close onClick={() => handleRemoveAddOn(item)} />
+                  <Close sx={{ cursor: "pointer" }} onClick={() => handleRemoveAddOn(item)} />
                 </Grid>
               </>
             );

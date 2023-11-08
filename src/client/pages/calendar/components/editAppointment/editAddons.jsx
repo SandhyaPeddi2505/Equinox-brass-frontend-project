@@ -68,18 +68,18 @@ function EditAddons({
             setIsLoading(false);
             if (resp) {
               setServiceAddOns((prev) => {
-                const existingAddons = [];
-                if (resp?.servicesResponse?.length) {
-                  if (prev?.length) {
-                    resp.servicesResponse.forEach((item) => {
-                      if (
-                        serviceAddOns?.length > 0 &&
-                        serviceAddOns.findIndex((event) => event?.eventTypeId === item?.eventTypeId) >= 0
-                      ) {
-                        existingAddons.push(serviceAddOns.find((event) => event?.eventTypeId === item?.eventTypeId));
-                      }
-                    });
-                  }
+                let existingAddons = [];
+                if (prev?.length && resp?.servicesResponse?.length) {
+                  resp?.servicesResponse.forEach((serviceGroup) => {
+                    if (serviceGroup?.services?.length) {
+                      serviceGroup?.services.forEach((item) => {
+                        const index = prev?.findIndex((event) => event?.eventTypeId === item?.eventTypeId);
+                        if (index >= 0) {
+                          existingAddons.push(prev.find((event) => event?.eventTypeId === item?.eventTypeId));
+                        }
+                      });
+                    }
+                  });
                 }
                 return existingAddons;
               });
