@@ -252,6 +252,7 @@ const userLocations2 = (props) => {
           onClick={() => {
             setIsDeleteOpen(true);
             setDeleteID(id);
+            setIsDelete(true);
           }}
         />
       </>
@@ -263,7 +264,7 @@ const userLocations2 = (props) => {
   };
 
   const handleDeleteLocation = (id) => {
-    setIsDelete(true);
+
     const deletedObjects = assignedLoc?.find((obj) => obj?.id === id);
     const defaultLocation = assignedLoc?.find((obj) => obj?.isDefault === true);
     const deletedItems = [...deletedLoc];
@@ -409,12 +410,12 @@ const userLocations2 = (props) => {
 
     uniqueData?.map((loc) => {
       const userLoc = {};
-      userLoc.locationId = loc.id;
-      userLoc.isDefault = loc.isDefault;
-      userLoc.address = loc.address;
+      userLoc.locationId = loc?.id;
+      userLoc.isDefault = loc?.isDefault;
+      userLoc.address = loc?.address;
       userLoc.isDelete = loc?.isDelete || false;
       userLoc.isUpdated = loc?.isUpdated || false;
-      userLoc.locationName = loc.name;
+      userLoc.locationName = loc?.name;
       const userRoles = [];
       loc?.roles?.map((ro) => {
         const rolesPayload = {
@@ -457,8 +458,10 @@ const userLocations2 = (props) => {
       if (obj?.roles?.length === 0) {
         count = count + 1;
       }
+      if (isDelete) {
+        count = 0;
+      }
     });
-
     if (count !== 0) {
       dispatch(
         showSnackBar({
