@@ -1,4 +1,6 @@
 import { first as _first, get } from "lodash";
+import { locales } from "@translations";
+
 export const getCustomerName = (selectedCustomer) => {
   return get(selectedCustomer, "firstName") + " " + get(selectedCustomer, "lastName");
 };
@@ -55,4 +57,36 @@ export const isServiceSelected = (serviceSelection, service) => {
     (Boolean(serviceSelection.find((e) => e.id === service.id)) ||
       Boolean(serviceSelection.find((e) => e.eventCode === service.eventCode)))
   );
+};
+export const getServicePackageNote = (servicePackagesCount, packageAddonsCount, hasDirectServices, language) => {
+  const servicesText = locales[language].SERVICES;
+  const serviceText = locales[language].SERVICE;
+  const andText = locales[language].AND;
+  const areText = locales[language].ARE;
+  const isText = locales[language].IS;
+  const addOnsText = locales[language].ADDONS;
+  const addOnText = locales[language].ADDON;
+
+  const renderAndText = servicePackagesCount >= 0 && packageAddonsCount > 0 ? andText : "";
+  const renderAddOnsWithText = packageAddonsCount ? packageAddonsCount + " " + addOnsText : " ";
+  const renderAddOnWithText = packageAddonsCount ? packageAddonsCount + " " + addOnText : " ";
+  const packageNote =
+    servicePackagesCount > 0 || packageAddonsCount > 0
+      ? `${
+          servicePackagesCount > 1 || packageAddonsCount > 1
+            ? `${servicesText} ${renderAndText} ${renderAddOnsWithText} ${areText}`
+            : `${serviceText} ${renderAndText} ${renderAddOnWithText} ${
+                servicePackagesCount > 1 ||
+                packageAddonsCount > 1 ||
+                (servicePackagesCount === 1 && packageAddonsCount === 1)
+                  ? areText
+                  : isText
+              }`
+        }
+ ${locales[language].SERVICE_PACKAGE_NOTE_1}
+ ${
+   hasDirectServices ? ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}` : ""
+ }  ${locales[language].SERVICE_PACKAGE_NOTE_4}`
+      : "";
+  return packageNote;
 };
