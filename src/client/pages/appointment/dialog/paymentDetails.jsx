@@ -1,6 +1,6 @@
 import { Box, Paper, RadioGroup, Typography } from "@mui/material";
 import { COOKIE, COUNTRY_NAMES, DELAY, STATUS_CHECKS } from "@config/app-config";
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { clearCookie, getCookie, getCountryStateNameByIds, postAxiosCall, setCookie } from "@utils/common";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -19,7 +19,12 @@ function PaymentDetails({
   handleIsCardAdded,
   cardSelected,
   setClientCardsList,
-  currencyCode
+  currencyCode,
+  setIsCardAdded,
+  isSkipCard,
+  setIsSkipCard,
+  isCardAdded,
+  isBtnEnable
 }) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
   const customerListData = useSelector((state) => state.addNewClientReducer?.addClientListing?.data?.data);
@@ -50,7 +55,18 @@ function PaymentDetails({
     window.open(redirectURL);
     handleReferesh();
   };
-
+  const handleSkipCard = () => {
+    setIsSkipCard(!isSkipCard);
+  };
+  useEffect(() => {
+    if (isSkipCard) {
+      setIsCardAdded(true);
+    } else if (isBtnEnable) {
+      setIsCardAdded(true);
+    } else {
+      setIsCardAdded(false);
+    }
+  }, [isSkipCard, isBtnEnable]);
   const getAddCardTokenDetails = () => {
     const custData = customerListData || customerDetails;
     const { state } = getCountryStateNameByIds(custData?.countryId, custData?.stateId);
@@ -197,7 +213,7 @@ function PaymentDetails({
         );
       });
   };
-
+  const skipCardStyle = isSkipCard ? { cursor: "not-allowed" } : { cursor: "pointer" };
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
@@ -214,12 +230,13 @@ function PaymentDetails({
           defaultValue={cardSelected}
           name="radio-buttons-group"
           sx={{ display: "flex" }}
+          style={{ skipCardStyle }}
         >
           {clientCardsList?.length
             ? clientCardsList.map((item) => {
                 return (
                   <Box key={item.cardNumber} sx={AppointmentStyles().paymentCardBox}>
-                    <CardFile key={item.cardNumber} isEdit={true} card={item} />
+                    <CardFile disabled={isSkipCard} key={item.cardNumber} isEdit={true} card={item} />
                   </Box>
                 );
               })
@@ -232,19 +249,29 @@ function PaymentDetails({
               handleRefereshButton();
             }}
             sx={AppointmentStyles().addNewGiftCard}
+            style={{ skipCardStyle }}
           >
             <RefreshIcon style={{ alignSelf: "center", fontSize: "20px" }} />
             {locales[language].REFRESH}{" "}
           </Box>
         )}
         <Box
-          disabled={!showRefreshButton}
+          disabled={!showRefreshButton || isSkipCard}
           onClick={() => {
             handleAddCard();
           }}
           sx={AppointmentStyles().addNewGiftCard}
         >
           {locales[language].ADD_NEW_CARD}{" "}
+        </Box>
+        <Box
+          onClick={() => {
+            handleSkipCard();
+          }}
+          sx={AppointmentStyles().addNewGiftCard}
+          style={ isSkipCard ? {background:"#8C71DF", color:"#fff"} : {background:"#fff", color:"#333"}}
+        >
+          {locales[language].SKIP_CARD} {isSkipCard ? "*" : ""}
         </Box>
       </Box>
     </Paper>
