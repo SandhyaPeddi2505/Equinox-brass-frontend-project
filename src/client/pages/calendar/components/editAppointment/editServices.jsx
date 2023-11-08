@@ -5,13 +5,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { first as _first, isEmpty as _isEmpty } from "lodash";
 import { practionerServices } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
-import { getGroupIconURL } from "@utils/appointment";
+import { getGroupIconURL, getServiceBasedOnId } from "@utils/appointment";
 import ServicesTreeView from "./servicesTreeView";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
-import { getServiceBasedOnId } from "@utils/appointment";
 import { showSnackBar } from "@redux/slices/global";
 
 function EditServices({

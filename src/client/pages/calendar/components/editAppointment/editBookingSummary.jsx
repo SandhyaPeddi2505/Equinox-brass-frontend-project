@@ -135,7 +135,7 @@ export default function EditBookingSummary({
               {getFullServiceName({
                 ...selectedServiceData,
                 name: selectedServiceData?.displayName,
-                parentServiceName: selectedServiceData?.masterServiceName
+                parentServiceName: selectedServiceData?.parentServiceName
               })}
             </Typography>
             {selectedServiceData?.isServicePackage && (

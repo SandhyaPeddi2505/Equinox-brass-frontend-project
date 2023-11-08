@@ -171,6 +171,7 @@ function EditExistingServices({
       caption: locales[language].ADDONS,
       renderComponent: (
         <EditAddons
+          setServiceAddOns={setServiceAddOns}
           setValue={setValue}
           selectedService={selectedService}
           selectedServiceData={selectedServiceData}

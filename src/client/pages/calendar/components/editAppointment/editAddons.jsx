@@ -9,7 +9,7 @@ import { getAddonsByService } from "@redux/slices/appointmentSlice";
 import { getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import CustomTooltip from "../../../appointment/components/tootlTip";
+import CustomTooltip from "@pages/appointment/components/tootlTip";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
@@ -23,14 +23,14 @@ function EditAddons({
   appointmentDetails,
   practitionerData,
   selectedService,
-  setValue
+  setValue,
+  setServiceAddOns
 }) {
   const [addonsByServices, setAddonsByServices] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-
   useEffect(() => {
     if (!isEmpty(appointmentDetails) && !selectedService) {
       setValue("service", appointmentDetails?.customer?.serviceDetail?.id);
@@ -67,6 +67,22 @@ function EditAddons({
           .then((resp) => {
             setIsLoading(false);
             if (resp) {
+              setServiceAddOns((prev) => {
+                const existingAddons = [];
+                if (resp?.servicesResponse?.length) {
+                  if (prev?.length) {
+                    resp.servicesResponse.forEach((item) => {
+                      if (
+                        serviceAddOns?.length > 0 &&
+                        serviceAddOns.findIndex((event) => event?.eventTypeId === item?.eventTypeId) >= 0
+                      ) {
+                        existingAddons.push(serviceAddOns.find((event) => event?.eventTypeId === item?.eventTypeId));
+                      }
+                    });
+                  }
+                }
+                return existingAddons;
+              });
               let addons = [];
               if (resp?.servicesResponse?.length) {
                 resp?.servicesResponse.forEach((item) => {
@@ -101,7 +117,7 @@ function EditAddons({
             <Typography sx={AppointmentStyles().dialogTitle}>
               {getFullServiceName({
                 name: selectedServiceData?.displayName,
-                parentServiceName: selectedServiceData?.masterServicesName || selectedServiceData?.parentServiceName
+                parentServiceName: selectedServiceData?.parentServiceName
               })}{" "}
             </Typography>
 
@@ -116,13 +132,13 @@ function EditAddons({
                     label={item?.displayName}
                     checked={
                       serviceAddOns?.length &&
-                      serviceAddOns.findIndex((e) => e.eventTypeId === item?.eventTypeId) !== -1
+                      serviceAddOns.findIndex((e) => e?.eventTypeId === item?.eventTypeId) !== -1
                     }
                     onChange={() =>
                       handleAddOnChange({
                         ...item,
                         isPackageAddon: Boolean(!isEmpty(addOnPackage)),
-                        quantity: addOnPackage ? addOnPackage.quantity : 0,
+                        quantity: addOnPackage ? addOnPackage?.quantity : 0,
                         serviceName: selectedServiceData?.displayName,
                         parentServiceName: selectedServiceData?.masterServicesName,
                         serviceId: selectedServiceData?.eventTypeId,
@@ -130,7 +146,7 @@ function EditAddons({
                       })
                     }
                   />
-                  {isServiceOrAddonAvailableInPackages(item.eventCode, true) && (
+                  {isServiceOrAddonAvailableInPackages(item?.eventCode, true) && (
                     <CustomTooltip
                       title={locales[language].PART_OF_PACKAGE}
                       placement="right"
