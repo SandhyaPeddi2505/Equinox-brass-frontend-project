@@ -104,8 +104,8 @@ export default function EditGratuity({
                       CUSTOM_GRATUITY_OPTIONS.length > 0 &&
                       CUSTOM_GRATUITY_OPTIONS.map((item) => {
                         return (
-                          <MenuItem key={item.value} value={item.key}>
-                            {item.key}
+                          <MenuItem key={item?.value} value={item?.key}>
+                            {item?.key}
                           </MenuItem>
                         );
                       })}

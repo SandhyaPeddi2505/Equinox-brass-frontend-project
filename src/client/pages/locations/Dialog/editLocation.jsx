@@ -52,10 +52,11 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   const [muiInput, setMUIInput] = useState("");
   const [isShowInMemberApp, setIsShowInMemberApp] = useState(false);
   const [isClientVisibleUpdated, setIsClientVisibleUpdated] = useState(false);
+
   // TO EDIT COUNTRY,STATE AND CITY
   const items = JSON.parse(localStorage.getItem("app_meta"));
   const isFromToggel = useRef(false);
-  useEffect(() => { 
+  useEffect(() => {
     handleCountryChange({ target: { value: data?.countryId } });
   }, [data]);
 
@@ -170,7 +171,8 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
       city: data.city,
       locationCode: data.code,
       zip: data.zip,
-      notes: data.notes
+      notes: data.notes,
+      isClientVisible: data.isClientVisible
     },
     values: {
       id: data.id,
@@ -196,6 +198,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
     data.modifiedBy = createdBy;
     data.isActive = true;
     isFromToggel.current = false;
+    data.isClientVisible = isShowInMemberApp;
 
     updateClientVisibility(data);
   };
