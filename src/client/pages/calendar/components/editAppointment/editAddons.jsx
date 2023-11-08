@@ -13,6 +13,7 @@ import CustomTooltip from "../../../appointment/components/tootlTip";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
+import PropTypes from "prop-types";
 function EditAddons({
   serviceAddOns,
   handleAddOnChange,
@@ -66,7 +67,13 @@ function EditAddons({
           .then((resp) => {
             setIsLoading(false);
             if (resp) {
-              setAddonsByServices(resp?.servicesResponse);
+              let addons = [];
+              if (resp?.servicesResponse?.length) {
+                resp?.servicesResponse.forEach((item) => {
+                  addons = addons.concat(...item.services);
+                });
+              }
+              setAddonsByServices(addons);
             }
           })
           .catch((err) => {
@@ -83,15 +90,12 @@ function EditAddons({
     }
   }, [selectedServiceData, practitionerData, appointmentDetails]);
 
-  const hasAddOns = (addOnsData) => {
-    return _first(addOnsData)?.services?.length > 0;
-  };
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
     <>
       {" "}
-      {(hasAddOns(addonsByServices) && (
+      {(addonsByServices?.length > 0 && (
         <Grid container>
           <Grid item lg={12} md={12}>
             <Typography sx={AppointmentStyles().dialogTitle}>
@@ -101,7 +105,7 @@ function EditAddons({
               })}{" "}
             </Typography>
 
-            {_first(addonsByServices)?.services?.map((item) => {
+            {addonsByServices.map((item) => {
               const addOnPackage = isServiceOrAddonAvailableInPackages(item.eventCode, true);
               return (
                 <Grid item lg={12} md={12} key={item?.eventTypeId} sx={{ display: "flex", paddingRight: "10px" }}>
@@ -147,4 +151,15 @@ function EditAddons({
   );
 }
 
+EditAddons.propTypes = {
+  serviceAddOns: PropTypes.array.isRequired,
+  handleAddOnChange: PropTypes.func.isRequired,
+  locationId: PropTypes.array.isRequired,
+  selectedServiceData: PropTypes.object.isRequired,
+  isServiceOrAddonAvailableInPackages: PropTypes.func.isRequired,
+  appointmentDetails: PropTypes.object.isRequired,
+  practitionerData: PropTypes.object.isRequired,
+  selectedService: PropTypes.object.isRequired,
+  setValue: PropTypes.func.isRequired
+};
 export default EditAddons;

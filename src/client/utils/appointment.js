@@ -494,13 +494,7 @@ export const isLessThanMinutes = (dateString, minutes = 1440) => {
   return targetDate.diff(currentDate, "minutes") < minutes;
 };
 
-export const getGratuityType = (
-  gratuityType,
-  gratuityPercent,
-  customGratuityValue,
-  customGratuityType,
-  gratuityAmount
-) => {
+export const getGratuityType = (gratuityType, gratuityPercent, customGratuityValue, gratuityAmount) => {
   if (gratuityType === GRATUITY.CASH) {
     return {
       type: GRATUITY.CASH,

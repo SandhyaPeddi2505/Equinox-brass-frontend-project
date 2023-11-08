@@ -15,9 +15,8 @@ import EditBookingSummary from "./editBookingSummary";
 import { SERVICE_TYPES } from "@config/app-config";
 import Backdrop from "@components/loader";
 import { showSnackBar } from "@redux/slices/global";
-import { getGratuityType } from "@utils/appointment";
 import { editAppointmentServices } from "@redux/slices/appointmentSlice";
-import { GRATUITY } from "../../../../../../config/app-config";
+import { isDisableGratuitySave } from "@utils/appointmentTabs";
 
 function EditExistingServices({
   appointmentDetails,
@@ -219,16 +218,11 @@ function EditExistingServices({
     });
     const isServiceSelected = Number(selectedService) === customerData?.serviceDetail?.id;
     const hasAddons = customerData?.serviceDetail?.addons?.length > 0;
-    const isGratuitySame =
-      GRATUITY.PERCENT === customerData?.servicePaymentDetails?.gratuity?.paymentType?.toLowerCase()
-        ? Number(customerData?.servicePaymentDetails?.gratuity?.percentage || 0) === Number(gratuityDetails?.value || 0)
-        : Number(customerData?.servicePaymentDetails?.gratuity?.gratuityAmount || 0) ===
-          Number(gratuityDetails?.value || 0);
+    const gratuityData = customerData?.servicePaymentDetails?.gratuity;
+    const isGratuityNotEdited = isDisableGratuitySave(gratuityDetails, gratuityData);
 
-    return currentStep === 0
-      ? !Number(selectedService)
-      : currentStep === 2 && isServiceSelected && hasAddons
-      ? areArraysOfObjectsEqual(existingAddons, newAddons) && isGratuitySame
+    return (currentStep === 0 && !Number(selectedService)) || (currentStep === 2 && isServiceSelected && hasAddons)
+      ? areArraysOfObjectsEqual(existingAddons, newAddons) && isGratuityNotEdited
       : false;
   };
   return (

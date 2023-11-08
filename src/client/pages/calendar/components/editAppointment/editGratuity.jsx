@@ -7,8 +7,9 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { first as _first, get as _get } from "lodash";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import PropTypes from "prop-types";
 
-export default function EditGratuity({
+function EditGratuity({
   gratuityType,
   currencyCode,
   setGratuityPercent,
@@ -134,3 +135,14 @@ export default function EditGratuity({
     </Grid>
   );
 }
+EditGratuity.propTypes = {
+  gratuityType: PropTypes.string.isRequired,
+  currencyCode: PropTypes.string.isRequired,
+  setGratuityPercent: PropTypes.func.isRequired,
+  setGratuityType: PropTypes.func.isRequired,
+  handleCustomGratuityChange: PropTypes.func.isRequired,
+  customGratuityValue: PropTypes.string,
+  gratuityPercent: PropTypes.string.isRequired,
+  setCustomGratuityValue: PropTypes.func.isRequired
+};
+export default EditGratuity;
