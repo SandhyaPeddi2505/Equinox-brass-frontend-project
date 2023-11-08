@@ -75,6 +75,8 @@ function ServicesTreeView({
                           onChange={(e) => {
                             setSelectedServiceData({
                               ...getServiceBasedOnId(servicesByLocation, Number(e?.target?.value)),
+                              parentServiceName: getServiceBasedOnId(servicesByLocation, Number(nodes?.parentServiceId))
+                                ?.displayName,
                               rate: nodes?.unitCostBeforeTax,
                               isServicePackage: !_isEmpty(isServiceOrAddonAvailableInPackages(nodes?.eventCode))
                             });
