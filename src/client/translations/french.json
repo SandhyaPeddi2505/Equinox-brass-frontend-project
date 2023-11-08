@@ -542,9 +542,10 @@
   "DELETE_ANATOMICAL_NOTE": "Vous souhaitez supprimer la note anatomique?",
   "SERVICE_PRICE_SYNC_SUCCESS": "Les prix des services ont été synchronisés avec succès.",
   "VIEW_ANATOMICAL_NOTE": "Voir la note anatomique",
-  "SHOW_MORE": "Montre plus",
-  "SHOW_LESS": "Montrer moins",
-  "UPDATED_BY_VALIDATION_MESSAGE": "Veuillez sélectionner Mis à jour par",
+  "SHOW_MORE":"Montre plus",
+  "SHOW_LESS":"Montrer moins",
+  "UPDATED_BY_VALIDATION_MESSAGE":"Veuillez sélectionner Mis à jour par",
+  "SKIP_CARD": "Ignorer la sélection de la carte",
   "GENERAL_NOTES": "Remarques générales",
   "SOAP_NOTES": "Notes sur le savon"
 }

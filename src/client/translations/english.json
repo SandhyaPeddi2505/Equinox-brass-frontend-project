@@ -575,9 +575,10 @@
   "ANATOMICAL_NOTES": "Anatomical notes",
   "SERVICE_PRICE_SYNC_SUCCESS": "Services Price Synced Successfully",
   "VIEW_ANATOMICAL_NOTE": "View Anatomical Note",
-  "SHOW_MORE": "Show More",
-  "SHOW_LESS": "Show Less",
-  "UPDATED_BY_VALIDATION_MESSAGE": "Please Select Updated By",
+  "SHOW_MORE":"Show More",
+  "SHOW_LESS":"Show Less",
+  "UPDATED_BY_VALIDATION_MESSAGE":"Please Select Updated By",
+  "SKIP_CARD": "Skip Card Select",
   "EDIT_NOTES": "Edit Notes",
   "GENERAL_NOTES": "General Notes",
   "SOAP_NOTES": "SOAP Notes"
