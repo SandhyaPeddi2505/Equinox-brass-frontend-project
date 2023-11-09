@@ -261,9 +261,10 @@ module.exports = {
     WEEK: "Week",
     DAY: "Day"
   },
-  RoleDetails: {
-    SPAMANAGER: "SPAMANAGER",
-    ADMIN: "ADMIN"
+  RoleDetails:{
+    SPAMANAGER:"SPAMANAGER",
+    ADMIN:"ADMIN",
+    MANAGER:"MANAGER"
   },
   AllLocations: {
     ALLLOCATIONS: "All Locations",

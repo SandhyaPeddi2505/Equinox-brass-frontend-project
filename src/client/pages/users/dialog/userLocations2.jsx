@@ -136,7 +136,7 @@ const userLocations2 = (props) => {
   useEffect(() => {
     const filteredManagerAdminData = allRoles?.filter((item) => {
       const upperCaseValue = item.value.replace(/\s/g, "").toUpperCase();
-      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+      return upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
     });
     if ((newlySelctedLocation?.id || selectedLocationId) === AllLocations.ALLLOCATION_ID) {
       setAllRoles(filteredManagerAdminData);
@@ -197,7 +197,7 @@ const userLocations2 = (props) => {
   const selectCurrentLocation = (obj) => {
     const filteredManagerAdminData = allRoles?.filter((item) => {
       const upperCaseValue = item.value.replace(/\s/g, "").toUpperCase();
-      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+      return upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
     });
     if ((currentLocation?.id || selectedLocationId) === AllLocations.ALLLOCATION_ID) {
       setAllRoles(filteredManagerAdminData);
@@ -264,7 +264,6 @@ const userLocations2 = (props) => {
   };
 
   const handleDeleteLocation = (id) => {
-
     const deletedObjects = assignedLoc?.find((obj) => obj?.id === id);
     const defaultLocation = assignedLoc?.find((obj) => obj?.isDefault === true);
     const deletedItems = [...deletedLoc];
@@ -380,7 +379,7 @@ const userLocations2 = (props) => {
   };
 
   function processData(data) {
-    let temp = [];
+    const temp = [];
     data?.forEach((x) => {
       if (x.isDelete) {
         temp.push(x);
@@ -429,7 +428,7 @@ const userLocations2 = (props) => {
         };
         userRoles.push(rolesPayload);
       });
-      userLoc.roles = (props.module === "editUser" || props.module === "details") ? processData(userRoles) : userRoles;
+      userLoc.roles = props.module === "editUser" || props.module === "details" ? processData(userRoles) : userRoles;
       // userLoc.roles = userRoles;
       userRolesLocations.push(userLoc);
     });
