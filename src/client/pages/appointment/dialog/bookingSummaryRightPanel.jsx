@@ -10,11 +10,12 @@ import {
   Paper,
   Select,
   TextField,
-  Typography
+  Typography,
+  Menu
 } from "@mui/material";
 import { CUSTOM_GRATUITY, GRATUITY, GRATUITY_PERCENTAGES, REGEX } from "@config/app-config";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { find as _find, first as _first, get as _get } from "lodash";
+import { find as _find, first as _first, get as _get, isEmpty } from "lodash";
 import { getFullServiceName, getPriceFormat } from "@utils/appointment";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -27,6 +28,25 @@ import { locales } from "@translations";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { useSelector } from "react-redux";
 import { getServicePackageNote } from "@utils/appointmentTabs";
+
+const data = [
+  {
+    discountCodeId: "74",
+    name: "New Member Spa Discount",
+    description: "New Member Spa Discount",
+    membersAllowed: 1,
+    prospectsAllowed: 0,
+    discountAmount: 25
+  },
+  {
+    discountCodeId: "75",
+    name: "Spa Rebook 10%",
+    description: "Spa Rebook 10%",
+    membersAllowed: 1,
+    prospectsAllowed: 1,
+    discountAmount: 10
+  }
+];
 
 function BookingSummaryRightPanel({
   recurringCharges,
@@ -53,8 +73,17 @@ function BookingSummaryRightPanel({
   servicesWithRecurring,
   isDisableFormValues,
   isUpdateAppointment,
-  currencyCode
+  currencyCode,
+  isDiscount,
+  setIsDiscount,
+  selectedDiscount,
+  setSelectedDiscount,
+  calculateDiscount,
+  grandTotalValue,
+  totalServiceAmountForSingleOccurance
 }) {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const CUSTOM_GRATUITY_OPTIONS = [
@@ -110,6 +139,20 @@ function BookingSummaryRightPanel({
         return GRATUITY.CUSTOM_PERCENTAGE;
     }
   };
+
+  const handleClickDiscount = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleCloseDiscount = () => {
+    setAnchorEl(null);
+  };
+  const handleMenuItemClick = (item) => {
+    setSelectedDiscount(item);
+    setIsDiscount(item?.discountAmount);
+    setAnchorEl(null); // Close the menu
+    console.log("Selected Item:", item);
+  };
+  const discountAmount = calculateDiscount(isDiscount, servicesTotalAmount, totalServiceAmountForSingleOccurance)?.discountedAmount
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
@@ -415,6 +458,46 @@ function BookingSummaryRightPanel({
               {tax}
             </Typography>
           </Box>
+          <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+            <Typography sx={AppointmentStyles().subTotalTaxText, !selectedDiscount?.name && AppointmentStyles().addMoreLinkText} onClick={handleClickDiscount}>
+              {selectedDiscount?.name ? (
+                `Discounts (${selectedDiscount?.name})`
+              ) : (
+                <>
+                  Add discount
+                  <IconButton sx={{ paddingTop: "0" }} aria-label="expand row" size="small" onClick={handleClickDiscount}>
+                    <KeyboardArrowDown />
+                  </IconButton>
+                </>
+              )}
+            </Typography>
+            {!isEmpty(selectedDiscount) && (
+              <Typography
+                variant="caption"
+                sx={AppointmentStyles().subTotalTaxText}
+                onClick={() => {
+                  setSelectedDiscount(null);
+                  setIsDiscount(0);
+                }}
+              >
+                {/* discounted percent here */}
+                {isDiscount > 0 && selectedDiscount?.discountAmount + "%" + "   X"}
+              </Typography>
+            )}
+            <Menu
+              id="basic-menu"
+              anchorEl={anchorEl}
+              open={open}
+              onClose={handleCloseDiscount}
+              MenuListProps={{ "aria-labelledby": "basic-button" }}
+            >
+              {data.map((item) => (
+                <MenuItem key={item.discountCodeId} onClick={() => handleMenuItemClick(item)}>
+                  {item.name}
+                </MenuItem>
+              ))}
+            </Menu>
+          </Box>
           <Box
             sx={{
               borderTop: "1px solid rgba(0, 0, 0, 0.12)",
@@ -550,6 +633,31 @@ function BookingSummaryRightPanel({
           <Typography sx={AppointmentStyles().summaryTotal}>
             {currencyCode}
             {calculateGrandTotal()}
+            {/* {grandTotalValue} */}
+          </Typography>
+        </Box>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between"
+          }}
+        >
+          <Typography sx={AppointmentStyles().summaryTotal}> Discounted Amount</Typography>
+          <Typography sx={AppointmentStyles().summaryTotal}>
+            {currencyCode}
+            {discountAmount}
+          </Typography>
+        </Box>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between"
+          }}
+        >
+          <Typography sx={AppointmentStyles().summaryTotal}> Net Payable</Typography>
+          <Typography sx={AppointmentStyles().summaryTotal}>
+            {currencyCode}
+            {grandTotalValue}
           </Typography>
         </Box>
         {recurringDetails?.length ? (

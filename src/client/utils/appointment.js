@@ -561,3 +561,14 @@ export const getAddOnsPackageData = (servicePackageData, service) => {
     return addonsData;
   }
 };
+
+export const calculateDiscount = (discount, amount, recurring) => {
+  const servicesAmount = recurring !== null ? Number(recurring) : Number(amount);
+  if (discount === 0) {
+    return { discountedTotal: amount, discountedAmount: 0 };
+  } else if (discount > 0 && (amount > 0 || recurring)) {
+    const discountAmount = servicesAmount * (discount / 100);
+    const discountedTotal = servicesAmount - discountAmount;
+    return { discountedTotal: Number(discountedTotal), discountedAmount: Number(discountAmount) };
+  }
+};
