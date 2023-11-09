@@ -3,13 +3,14 @@ import { Box, Button, Paper, Tab, Tabs, Typography } from "@mui/material";
 import cookies from "browser-cookies";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchAccessToken } from "@config/msal-auth";
-import { COUNTRY_CODES } from "@config/app-config";
+import { COUNTRY_CODES, constants, Permission } from "@config/app-config";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { getIntakeFormStatus } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
 import greenTick from "@assets/images/svg/green-tick-icon.svg";
 import exclaimationMark from "@assets/images/svg/exclaimation-icon-small.svg";
 import refresh from "@assets/images/svg/refresh.svg";
+import { decryptBase64ToJSONArray } from "@utils/common";
 const IntakeForm = ({ customerData }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [formDetails, setDetails] = useState(null);
@@ -53,6 +54,11 @@ const IntakeForm = ({ customerData }) => {
       });
     eraseCookies();
   }, []);
+
+  const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation));
+  const hasPermissionViewIntakeForm = selectedSpaLocation?.roles.some((role) =>
+    role?.accessDetails?.some((access) => access?.accessName === Permission?.ViewIntakeForm)
+  );
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const navigations = useSelector((state) => state.navigationMenus);
   const trainerDetails = { trainerId: navigations?.data?.id };
@@ -172,6 +178,7 @@ const IntakeForm = ({ customerData }) => {
                   borderRadius: "4px",
                   textTransform: "capitalize"
                 }}
+                disabled={!hasPermissionViewIntakeForm}
               >
                 Fill intake form
               </Button>
