@@ -7,7 +7,6 @@ import { ApmRoutes } from "@elastic/apm-rum-react";
 import React, { Suspense, lazy } from "react";
 import { useIsAuthenticated, useMsal } from "@azure/msal-react";
 import ProtectedRoute from "./protectedRoute";
-import { isLocalhost } from "@utils/common.js";
 // import route paths
 
 // import components
@@ -69,121 +68,61 @@ const AllRoutes = () => {
   return (
     <BrowserRouter>
       <BaseLayout>
-        {!isLocalhost() ? (
+        <Suspense>
           <ApmRoutes>
-            <Suspense>
-              <Routes>
-                <Route index path={paths.rootPath} element={<Login />} />
-                <Route element={<ProtectedRoute />}>
-                  <Route path={paths.homePath} element={<Home />} />
+            <Route index path={paths.rootPath} element={<Login />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path={paths.homePath} element={<Home />} />
 
-                  <Route path={paths.calendar} element={<Outlet />}>
-                    <Route path={paths.calendarView} element={<Calendar />} />
-                  </Route>
-
-                  <Route path={paths.employees} element={<Outlet />}>
-                    <Route path={paths.employeeList} element={<EmployeeList />} />
-                    <Route path={paths.employeeCreate} element={<EmployeeCreate />} />
-                  </Route>
-
-                  <Route path={paths.sampleCrud} element={<Outlet />}>
-                    <Route path={paths.sampleCrudList} element={<SampleCrudList />} />
-                    <Route path={paths.sampleCrudListDetails} element={<SampleCrudDetails />} />
-                    <Route path={paths.sampleCrudListEdit} element={<SampleCrudEdit />} />
-                    <Route path={paths.sampleCrudRegister} element={<SampleCrudRegister />} />
-                  </Route>
-                  <Route path={paths.events} element={<Outlet />}>
-                    <Route path={paths.eventsView} element={<EventTypes />} />
-                  </Route>
-
-                  <Route path={paths.roles} element={<Outlet />}>
-                    <Route path={paths.rolesMain} element={<RolesMain />} />
-                  </Route>
-                  <Route path={paths.users} element={<Users />}>
-                    <Route path={paths.usersMain} element={<RolesMain />} />
-                  </Route>
-                  <Route path={paths.appointment} element={<Appointment />} />
-                  <Route path={paths.staffCalendar} element={<StaffCalendar />} />
-                  <Route path={paths.services} element={<Services />} />
-                  <Route path={paths.client} element={<Client />} />
-                  <Route path={paths.clientDetails} element={<ClientDetails />} />
-                  <Route path={paths.practitioner} element={<Outlet />}>
-                    <Route path={paths.practitionerMain} element={<PractitionerMain />} />
-                    <Route path={paths.practitioner} element={<Practitioner />} />
-                  </Route>
-                  <Route path={paths.locations} element={<Locations />} />
-                  <Route path={paths.appointmentDetails} element={<AppointmentDetails />} />
-                  <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
-                  <Route path={paths.groupwiseCheckboxes} element={<GroupwiseCheckboxes />} />
-                  <Route path={paths.tmpClientPref} element={<TmpClientPref />} />
-                  <Route path={paths.tmpProfile} element={<TmpProfile />} />
-                </Route>
-                <Route path={paths.pageNotFound} element={<RouteNotFound />} />
-
-                <Route
-                  path="*"
-                  element={<Navigate replace to={!isAuthenticated ? paths.rootPath : paths.pageNotFound} />}
-                />
-              </Routes>
-            </Suspense>
-          </ApmRoutes>
-        ) : (
-          <Suspense>
-            <Routes>
-              <Route index path={paths.rootPath} element={<Login />} />
-              <Route element={<ProtectedRoute />}>
-                <Route path={paths.homePath} element={<Home />} />
-
-                <Route path={paths.calendar} element={<Outlet />}>
-                  <Route path={paths.calendarView} element={<Calendar />} />
-                </Route>
-
-                <Route path={paths.employees} element={<Outlet />}>
-                  <Route path={paths.employeeList} element={<EmployeeList />} />
-                  <Route path={paths.employeeCreate} element={<EmployeeCreate />} />
-                </Route>
-
-                <Route path={paths.sampleCrud} element={<Outlet />}>
-                  <Route path={paths.sampleCrudList} element={<SampleCrudList />} />
-                  <Route path={paths.sampleCrudListDetails} element={<SampleCrudDetails />} />
-                  <Route path={paths.sampleCrudListEdit} element={<SampleCrudEdit />} />
-                  <Route path={paths.sampleCrudRegister} element={<SampleCrudRegister />} />
-                </Route>
-                <Route path={paths.events} element={<Outlet />}>
-                  <Route path={paths.eventsView} element={<EventTypes />} />
-                </Route>
-
-                <Route path={paths.roles} element={<Outlet />}>
-                  <Route path={paths.rolesMain} element={<RolesMain />} />
-                </Route>
-                <Route path={paths.users} element={<Users />}>
-                  <Route path={paths.usersMain} element={<RolesMain />} />
-                </Route>
-                <Route path={paths.appointment} element={<Appointment />} />
-                <Route path={paths.staffCalendar} element={<StaffCalendar />} />
-                <Route path={paths.services} element={<Services />} />
-                <Route path={paths.client} element={<Client />} />
-                <Route path={paths.clientDetails} element={<ClientDetails />} />
-                <Route path={paths.practitioner} element={<Outlet />}>
-                  <Route path={paths.practitionerMain} element={<PractitionerMain />} />
-                  <Route path={paths.practitioner} element={<Practitioner />} />
-                </Route>
-                <Route path={paths.locations} element={<Locations />} />
-                <Route path={paths.appointmentDetails} element={<AppointmentDetails />} />
-                <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
-                <Route path={paths.groupwiseCheckboxes} element={<GroupwiseCheckboxes />} />
-                <Route path={paths.tmpClientPref} element={<TmpClientPref />} />
-                <Route path={paths.tmpProfile} element={<TmpProfile />} />
+              <Route path={paths.calendar} element={<Outlet />}>
+                <Route path={paths.calendarView} element={<Calendar />} />
               </Route>
-              <Route path={paths.pageNotFound} element={<RouteNotFound />} />
 
-              <Route
-                path="*"
-                element={<Navigate replace to={!isAuthenticated ? paths.rootPath : paths.pageNotFound} />}
-              />
-            </Routes>
-          </Suspense>
-        )}
+              <Route path={paths.employees} element={<Outlet />}>
+                <Route path={paths.employeeList} element={<EmployeeList />} />
+                <Route path={paths.employeeCreate} element={<EmployeeCreate />} />
+              </Route>
+
+              <Route path={paths.sampleCrud} element={<Outlet />}>
+                <Route path={paths.sampleCrudList} element={<SampleCrudList />} />
+                <Route path={paths.sampleCrudListDetails} element={<SampleCrudDetails />} />
+                <Route path={paths.sampleCrudListEdit} element={<SampleCrudEdit />} />
+                <Route path={paths.sampleCrudRegister} element={<SampleCrudRegister />} />
+              </Route>
+              <Route path={paths.events} element={<Outlet />}>
+                <Route path={paths.eventsView} element={<EventTypes />} />
+              </Route>
+
+              <Route path={paths.roles} element={<Outlet />}>
+                <Route path={paths.rolesMain} element={<RolesMain />} />
+              </Route>
+              <Route path={paths.users} element={<Users />}>
+                <Route path={paths.usersMain} element={<RolesMain />} />
+              </Route>
+              <Route path={paths.appointment} element={<Appointment />} />
+              <Route path={paths.staffCalendar} element={<StaffCalendar />} />
+              <Route path={paths.services} element={<Services />} />
+              <Route path={paths.client} element={<Client />} />
+              <Route path={paths.clientDetails} element={<ClientDetails />} />
+              <Route path={paths.practitioner} element={<Outlet />}>
+                <Route path={paths.practitionerMain} element={<PractitionerMain />} />
+                <Route path={paths.practitioner} element={<Practitioner />} />
+              </Route>
+              <Route path={paths.locations} element={<Locations />} />
+              <Route path={paths.appointmentDetails} element={<AppointmentDetails />} />
+              <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
+              <Route path={paths.groupwiseCheckboxes} element={<GroupwiseCheckboxes />} />
+              <Route path={paths.tmpClientPref} element={<TmpClientPref />} />
+              <Route path={paths.tmpProfile} element={<TmpProfile />} />
+            </Route>
+            <Route path={paths.pageNotFound} element={<RouteNotFound />} />
+
+            <Route
+              path="*"
+              element={<Navigate replace to={!isAuthenticated ? paths.rootPath : paths.pageNotFound} />}
+            />
+          </ApmRoutes>
+        </Suspense>
       </BaseLayout>
     </BrowserRouter>
   );
