@@ -570,7 +570,9 @@ function PaymentDetails({
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ ...CalendarStyles().paymentGridPadding, display: "flex" }}>
                   <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceName.toUpperCase()}</Typography>
-                  <img src={EditIconBlue} onClick={() => handleEditAppointment()} style={CalendarStyles().editIcon} />
+                  {!isMarkAsPaid && (
+                    <img src={EditIconBlue} onClick={() => handleEditAppointment()} style={CalendarStyles().editIcon} />
+                  )}{" "}
                 </Grid>
                 <Grid
                   item
@@ -601,7 +603,7 @@ function PaymentDetails({
                       return <div key={item?.id}>{item?.name}</div>;
                     })}
                   </Typography>
-                  {serviceDetails?.addons?.length > 0 && (
+                  {!isMarkAsPaid && serviceDetails?.addons?.length > 0 && (
                     <img
                       src={EditIconBlue}
                       onClick={() => handleEditAppointment(true)}
