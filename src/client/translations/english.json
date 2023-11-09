@@ -413,6 +413,9 @@
   "ADD_GIFT_CARD": "Add Gift Card",
   "RECURRING_EVENT": "Recurring event",
   "PRACTITIONERS": "Practitioners",
+  "PRACTITIONER_CREATION_RULE": "UKG ID or MOSO ID required for Practitioner role",
+  "UKG_ID":"UKG ID",
+  "EMPOLYEE_MOSO_ID":"Employee Moso ID",
   "CONFIRM_APPOINTMENT": "The appointment has been confirmed.",
   "SERVICE_DETAILS": "Service Details",
   "PROFILE_DETAILS": "Profile Details",
@@ -573,7 +576,11 @@
   "ANATOMICAL_NOTES": "Anatomical notes",
   "SERVICE_PRICE_SYNC_SUCCESS": "Services Price Synced Successfully",
   "VIEW_ANATOMICAL_NOTE": "View Anatomical Note",
-  "SHOW_MORE": "Show More",
-  "SHOW_LESS": "Show Less",
-  "UPDATED_BY_VALIDATION_MESSAGE": "Please Select Updated By"
+  "SHOW_MORE":"Show More",
+  "SHOW_LESS":"Show Less",
+  "UPDATED_BY_VALIDATION_MESSAGE":"Please Select Updated By",
+  "SKIP_CARD": "Skip Card Select",
+  "EDIT_NOTES": "Edit Notes",
+  "GENERAL_NOTES": "General Notes",
+  "SOAP_NOTES": "SOAP Notes"
 }

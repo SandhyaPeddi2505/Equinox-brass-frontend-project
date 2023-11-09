@@ -1,22 +1,12 @@
 import * as React from "react";
-
-import Box from "@mui/material/Box";
-import Chip from "@mui/material/Chip";
 import ClientStyles from "../ClientStyleConstants";
 import Collapse from "@mui/material/Collapse";
 import IconButton from "@mui/material/IconButton";
-import InputAdornment from "@mui/material/InputAdornment";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
-import { Search } from "@mui/icons-material";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import TextField from "@mui/material/TextField";
 import PurchaseHistDetailsComponent from "@pages/client/components/clientHistory/purchaseHistory/purchaseHistoryTable.jsx";
 
 function Row(props) {
@@ -79,125 +69,3 @@ Row.propTypes = {
     protein: PropTypes.number.isRequired
   }).isRequired
 };
-
-const rows = [
-  createData(
-    "THE GREY Exfolating Face Scrub",
-    "03/21/2023",
-    "Dallas, Market Place",
-    "$ 198.00",
-    "04",
-    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
-  ),
-  createData(
-    "Master Therapist 110min Package of 4",
-    "03/21/2023",
-    "Princeton",
-    "$ 269.00",
-    "02",
-    <Chip
-      label="MEMBER"
-      sx={{ backgroundColor: "white", color: "blue", border: 1, borderColor: "blue", width: "100px" }}
-    ></Chip>
-  ),
-  createData(
-    "prenatal Bodywork 80min",
-    "03/21/2023",
-    "Princeton",
-    "$ 120",
-    "01",
-    <Chip label="PRODUCT" sx={ClientStyles().nonMemberChip}></Chip>
-  ),
-  createData(
-    "SUPERGOOP Daily Dose Bio-Rentinol Fluid Spg 40-1",
-    "03/21/2023",
-    "Dallas, Market Place",
-    "$ 220.00",
-    "02",
-    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
-  ),
-  createData(
-    "NURSE JAME Super- Cryo Massaging Orb - Duo",
-    "03/21/2023",
-    "Princeton",
-    "$ 240.00",
-    "02",
-    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
-  ),
-  createData(
-    "Prenatal Bodywork 180min Package of 6",
-    "03/21/2023",
-    "Princeton",
-    "$ 210.00",
-    "01",
-    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
-  ),
-  createData(
-    "Prenatal Bodywork 80min",
-    "03/21/2023",
-    "Dallas, Market Place",
-    "$ 130.00",
-    "02",
-    <Chip
-      label="MEMBER"
-      sx={{ backgroundColor: "white", color: "blue", border: 1, borderColor: "blue", width: "100px" }}
-    ></Chip>
-  ),
-  createData(
-    "THE GREY Stimualting Shampoo",
-    "03/21/2023",
-    "Princeton",
-    "$ 50.00",
-    "02",
-    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
-  )
-];
-
-export default function PurchaseHistoryTable() {
-  return (
-    <Box>
-      <TextField
-        size="medium"
-        sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
-        label="Search Practitioner Name"
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <Search />
-            </InputAdornment>
-          )
-        }}
-      />
-      <TableContainer>
-        <Table sx={{ minWidth: 500, ml: 3, backgroundColor: "white" }} aria-label="simple table">
-          <TableHead>
-            <TableRow>
-              <TableCell sx={ClientStyles().tableHead}>Items</TableCell>
-              <TableCell align="left" sx={ClientStyles().tableHead}>
-                Date
-              </TableCell>
-              <TableCell align="left" sx={ClientStyles().tableHead}>
-                Location
-              </TableCell>
-              <TableCell align="left" sx={ClientStyles().tableHead}>
-                Total Amount
-              </TableCell>
-              <TableCell align="left" sx={ClientStyles().tableHead}>
-                Quantity
-              </TableCell>
-              <TableCell align="left" sx={ClientStyles().tableHead}>
-                Type
-              </TableCell>
-              <TableCell />
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {rows.map((row) => (
-              <Row key={row.Services} row={row} />
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </Box>
-  );
-}

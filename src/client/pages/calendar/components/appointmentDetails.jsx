@@ -420,7 +420,12 @@ const AppointmentDetails = () => {
                   <ProfileDetails profileDetails={customerData?.profileDetails} />
                 </TabPanel>
                 <TabPanel value="3">
-                  <Notes notes={customerData?.appointmentNotes} clientNotes={customerData?.clientNotes} />
+                  <Notes
+                    notes={customerData?.appointmentNotes}
+                    clientNotes={customerData?.clientNotes}
+                    fetchEventDetails={fetchEventDetails}
+                    appointmentId={appointmentDetails?.appointmentId}
+                  />
                 </TabPanel>
                 <TabPanel value="4">
                   <div>

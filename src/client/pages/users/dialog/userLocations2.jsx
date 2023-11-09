@@ -128,29 +128,29 @@ const userLocations2 = (props) => {
             rolesArray.push(role);
           });
         }
-        setAllExisitingRoles(rolesArray)
+        setAllExisitingRoles(rolesArray);
         setAllRoles(rolesArray);
       });
   }, []);
 
   useEffect(() => {
-    const filteredManagerAdminData = allRoles?.filter(item => {
-      const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
+    const filteredManagerAdminData = allRoles?.filter((item) => {
+      const upperCaseValue = item.value.replace(/\s/g, "").toUpperCase();
       return upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
     });
-    if((newlySelctedLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
+    if ((newlySelctedLocation?.id || selectedLocationId) === AllLocations.ALLLOCATION_ID) {
       setAllRoles(filteredManagerAdminData);
-    }else{
+    } else {
       setAllRoles(allExistingRolls);
     }
-  },[allExistingRolls, allRoles, newlySelctedLocation, selectedLocationId])
+  }, [allExistingRolls, allRoles, newlySelctedLocation, selectedLocationId]);
 
-  useEffect(() => {   
+  useEffect(() => {
     dispatch(locationsList())
       .unwrap()
       .then((resp) => {
-        const filteredLocationListData = resp?.data?.filter(location => {
-          return !assignedLoc.some(allocated => allocated?.id === location?.id);
+        const filteredLocationListData = resp?.data?.filter((location) => {
+          return !assignedLoc.some((allocated) => allocated?.id === location?.id);
         });
         const locationsArray = [];
         if (resp && resp?.data?.length > 0) {
@@ -163,12 +163,12 @@ const userLocations2 = (props) => {
             locationsArray.push(location);
           });
         }
-       
+
         locationsArray.unshift({
           id: newLocation?.id,
           name: newLocation?.label,
-          address: 'All Locations', 
-          isDefault: false 
+          address: "All Locations",
+          isDefault: false
         });
         setLocation(locationsArray);
         const modifiedAssignedLoc = [];
@@ -195,13 +195,13 @@ const userLocations2 = (props) => {
       });
   }, []);
   const selectCurrentLocation = (obj) => {
-    const filteredManagerAdminData = allRoles?.filter(item => {
-      const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
+    const filteredManagerAdminData = allRoles?.filter((item) => {
+      const upperCaseValue = item.value.replace(/\s/g, "").toUpperCase();
       return upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
     });
-    if((currentLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
+    if ((currentLocation?.id || selectedLocationId) === AllLocations.ALLLOCATION_ID) {
       setAllRoles(filteredManagerAdminData);
-    }else{
+    } else {
       setAllRoles(allExistingRolls);
     }
     const rolesModified = [];
@@ -221,7 +221,7 @@ const userLocations2 = (props) => {
   };
 
   const handleLocationChange = (e, newValue) => {
-    setSelectedLocationId(newValue?.id)
+    setSelectedLocationId(newValue?.id);
     const selctedLoc =
       locations &&
       locations.filter((loc) => {
@@ -379,7 +379,7 @@ const userLocations2 = (props) => {
   };
 
   function processData(data) {
-    let temp = [];
+    const temp = [];
     data?.forEach((x) => {
       if (x.isDelete) {
         temp.push(x);
@@ -387,8 +387,11 @@ const userLocations2 = (props) => {
       if (x.isUpdated) {
         temp.push(x);
       }
+      if (x.isDefault) {
+        temp.push(x);
+      }
     });
-    return temp;
+    return [...new Set(temp)];
   }
   const saveUser = () => {
     const { userData, getUsersList, userVals } = props;
@@ -428,7 +431,7 @@ const userLocations2 = (props) => {
         };
         userRoles.push(rolesPayload);
       });
-      userLoc.roles = (props.module === "editUser" || props.module === "details") ? processData(userRoles) : userRoles;
+      userLoc.roles = props.module === "editUser" || props.module === "details" ? processData(userRoles) : userRoles;
       // userLoc.roles = userRoles;
       userRolesLocations.push(userLoc);
     });
@@ -445,7 +448,9 @@ const userLocations2 = (props) => {
         email: props?.email ? props?.email : userData?.email || "",
         phoneNumber: props?.phoneNo ? props?.phoneNo : userData?.mobileNo,
         userLocationRoles: userRolesLocations?.length ? processData(userRolesLocations) : [],
-        accessLocked: props?.activeSwitch || false
+        accessLocked: props?.activeSwitch || false,
+        ukgId: userData?.ukgId,
+        employeeMosoId: userData?.employeeMosoId
       },
       asyncRequest: true
     };
@@ -458,8 +463,10 @@ const userLocations2 = (props) => {
       if (isDelete) {
         count = 0;
       }
+      if (obj.isDefault) {
+        count = 0;
+      }
     });
-
     if (count !== 0) {
       dispatch(
         showSnackBar({
@@ -470,6 +477,22 @@ const userLocations2 = (props) => {
       );
       return;
     }
+
+    if (
+      selectedRoles.find((role) => role.value === "Practitioner") &&
+      (!userData?.ukgId || !userData?.employeeMosoId)
+    ) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: locales[language].PRACTITIONER_CREATION_RULE,
+          type: "error"
+        })
+      );
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
     if (props.module === "editUser" || props.module === "details") {
       payload.user.userId = userVals.userId;
@@ -600,7 +623,7 @@ const userLocations2 = (props) => {
     });
     return locs;
   };
-  
+
   const locationsListData = getLocationsObj();
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>

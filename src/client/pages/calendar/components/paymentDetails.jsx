@@ -145,7 +145,6 @@ function PaymentDetails({
 
   useEffect(() => {
     if (!clientData && customerDetails && customerDetails?.externalId) {
-      setIsLoading(true);
       dispatch(getClientDetails(customerDetails?.externalId))
         .unwrap()
         .then((resp) => {

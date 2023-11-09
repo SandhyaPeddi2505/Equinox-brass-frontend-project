@@ -266,14 +266,15 @@ module.exports = {
     ADMIN:"ADMIN",
     MANAGER:"MANAGER"
   },
-  AllLocations:{
-    ALLLOCATIONS:"All Locations",
+  AllLocations: {
+    ALLLOCATIONS: "All Locations",
     ALLLOCATION_ID: -99
   },
   Permission: {
     ViewSOAPnotes: "ViewSOAPNotes",
     ManageSOAPnotes: "ManageSOAPNotes",
-    ViewNotes: "ViewNotes"
+    ViewNotes: "ViewNotes",
+    ViewIntakeForm: "ViewIntakeForm"
   },
   bookingReportConstants: {
     all: "All",

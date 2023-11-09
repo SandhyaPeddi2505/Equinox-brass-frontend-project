@@ -121,6 +121,26 @@ const addNewUserForm = (props) => {
               )}
             />
           </Grid>
+          <Grid item lg={6} md={6}>
+            <Controller
+              name="ukgId"
+              control={control}
+              defaultValue=""
+              render={({ field }) => (
+                <TextField {...field} label={locales[language].UKG_ID} variant="outlined" fullWidth />
+              )}
+            />
+          </Grid>
+          <Grid item lg={6} md={6}>
+            <Controller
+              name="employeeMosoId"
+              control={control}
+              defaultValue=""
+              render={({ field }) => (
+                <TextField {...field} label={locales[language].EMPOLYEE_MOSO_ID} variant="outlined" fullWidth />
+              )}
+            />
+          </Grid>
         </Grid>
       </DialogContent>
       <DialogActions sx={UserStyles().dialogActions}>

@@ -5,14 +5,14 @@ import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import { renderCardIcon } from "@utils/client";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 
-function CardFile({ card, isEdit }) {
+function CardFile({ card, isEdit, ...rest }) {
   return (
     <>
       {isEdit && (
         <FormControlLabel
           sx={ClientStyles().cardOnRadio}
           value={card?.paySourceId}
-          control={<Radio checked={card?.isChecked} />}
+          control={<Radio checked={card?.isChecked} {...rest} />}
         />
       )}
       <Box>
