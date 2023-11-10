@@ -17,7 +17,8 @@ const initialState = {
   multiRecurringWithStatusPayload: { state: "", data: [] },
   intakeFormData: {},
   practionerServices: { loading: false, data: [], error: "" },
-  getAddonsByService: { loading: false, data: [], error: "" }
+  getAddonsByService: { loading: false, data: [], error: "" },
+  getServiceDiscounts: { loading: false, data: [], error: "" }
 };
 
 export const appointmentSlice = createSlice({
@@ -278,6 +279,24 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.intakeFormData = {};
     });
+    builder.addCase(getServiceDiscounts.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = {};
+    });
+    builder.addCase(getServiceDiscounts.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getServiceDiscounts.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = {};
+    });
   }
 });
 
@@ -330,6 +349,10 @@ export const fetchServicesByLocationId = createAsyncThunk("fetchAddonsByServices
   return apiCall({ url: APPOINTMENTS.fetchServicesByLocation(locationId), method: "GET" }).then((response) => response);
 });
 
+export const getServiceDiscounts = createAsyncThunk("getServiceDiscounts", (data) => {
+  return apiCall({ url: APPOINTMENTS.getServiceDiscounts(data), method: "GET" }).then((response) => response);
+});
+
 export const fetchServicesByLocationIdAndTrainer = createAsyncThunk("fetchAddonsByServicesByTrainer", (payload) => {
   return apiCall({
     url: APPOINTMENTS.fetchServicesByLocationAndTrainer(payload.locationId, payload.trainerId),
@@ -370,6 +393,7 @@ export const editAppointmentServices = createAsyncThunk("editAppointmentServices
     data: apiData
   }).then((response) => response);
 });
+
 export const {
   setEventRecurringState,
   settRecurringPayload,

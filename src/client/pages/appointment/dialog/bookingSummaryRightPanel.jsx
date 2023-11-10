@@ -29,25 +29,6 @@ import { renderRecurringText } from "@utils/recurringAppointment";
 import { useSelector } from "react-redux";
 import { getServicePackageNote } from "@utils/appointmentTabs";
 
-const data = [
-  {
-    discountCodeId: "74",
-    name: "New Member Spa Discount",
-    description: "New Member Spa Discount",
-    membersAllowed: 1,
-    prospectsAllowed: 0,
-    discountAmount: 25
-  },
-  {
-    discountCodeId: "75",
-    name: "Spa Rebook 10%",
-    description: "Spa Rebook 10%",
-    membersAllowed: 1,
-    prospectsAllowed: 1,
-    discountAmount: 10
-  }
-];
-
 function BookingSummaryRightPanel({
   recurringCharges,
   setIsShowRecurringCharges,
@@ -80,7 +61,8 @@ function BookingSummaryRightPanel({
   setSelectedDiscount,
   calculateDiscount,
   grandTotalValue,
-  totalServiceAmountForSingleOccurance
+  totalServiceAmountForSingleOccurance,
+  discountData
 }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
@@ -458,46 +440,52 @@ function BookingSummaryRightPanel({
               {tax}
             </Typography>
           </Box>
-          <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-            <Typography sx={AppointmentStyles().subTotalTaxText, !selectedDiscount?.name && AppointmentStyles().addMoreLinkText} onClick={handleClickDiscount}>
-              {selectedDiscount?.name ? (
-                `Discounts (${selectedDiscount?.name})`
-              ) : (
+          {discountData?.discounts?.length > 0 && (
+            <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+              <Typography sx={AppointmentStyles().subTotalTaxText, !selectedDiscount?.name && AppointmentStyles().addMoreLinkText} onClick={handleClickDiscount}>
+                {selectedDiscount?.name ? (
+                  `Discounts (${selectedDiscount?.name})`
+                ) : (
+                  <>
+                    Add discount
+                    <IconButton sx={{ paddingTop: "0" }} aria-label="expand row" size="small" onClick={handleClickDiscount}>
+                      <KeyboardArrowDown />
+                    </IconButton>
+                  </>
+                )}
+              </Typography>
+              {!isEmpty(selectedDiscount) && (
                 <>
-                  Add discount
-                  <IconButton sx={{ paddingTop: "0" }} aria-label="expand row" size="small" onClick={handleClickDiscount}>
-                    <KeyboardArrowDown />
-                  </IconButton>
+                  <Box sx={{ display: "flex", justifyContent: "end"}}>
+                    <Typography variant="caption" sx={AppointmentStyles().subTotalTaxText}>
+                      {/* discounted percent here */}
+                      {isDiscount > 0 && selectedDiscount?.discountAmount + "%"}
+                    </Typography>
+                    <Close
+                      sx={AppointmentStyles().rateCloseButton}
+                      onClick={() => {
+                        setSelectedDiscount(null);
+                        setIsDiscount(0);
+                      }}
+                    />
+                  </Box>
                 </>
               )}
-            </Typography>
-            {!isEmpty(selectedDiscount) && (
-              <Typography
-                variant="caption"
-                sx={AppointmentStyles().subTotalTaxText}
-                onClick={() => {
-                  setSelectedDiscount(null);
-                  setIsDiscount(0);
-                }}
+              <Menu
+                id="basic-menu"
+                anchorEl={anchorEl}
+                open={open}
+                onClose={handleCloseDiscount}
+                MenuListProps={{ "aria-labelledby": "basic-button" }}
               >
-                {/* discounted percent here */}
-                {isDiscount > 0 && selectedDiscount?.discountAmount + "%" + "   X"}
-              </Typography>
-            )}
-            <Menu
-              id="basic-menu"
-              anchorEl={anchorEl}
-              open={open}
-              onClose={handleCloseDiscount}
-              MenuListProps={{ "aria-labelledby": "basic-button" }}
-            >
-              {data.map((item) => (
-                <MenuItem key={item.discountCodeId} onClick={() => handleMenuItemClick(item)}>
-                  {item.name}
-                </MenuItem>
-              ))}
-            </Menu>
-          </Box>
+                {discountData?.discounts?.map((item) => (
+                  <MenuItem key={item.discountCodeId} onClick={() => handleMenuItemClick(item)}>
+                    {item.name}
+                  </MenuItem>
+                ))}
+              </Menu>
+            </Box>
+          )}
           <Box
             sx={{
               borderTop: "1px solid rgba(0, 0, 0, 0.12)",
@@ -636,30 +624,34 @@ function BookingSummaryRightPanel({
             {/* {grandTotalValue} */}
           </Typography>
         </Box>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between"
-          }}
-        >
-          <Typography sx={AppointmentStyles().summaryTotal}> Discounted Amount</Typography>
-          <Typography sx={AppointmentStyles().summaryTotal}>
-            {currencyCode}
-            {discountAmount}
-          </Typography>
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between"
-          }}
-        >
-          <Typography sx={AppointmentStyles().summaryTotal}> Net Payable</Typography>
-          <Typography sx={AppointmentStyles().summaryTotal}>
-            {currencyCode}
-            {grandTotalValue}
-          </Typography>
-        </Box>
+        {isDiscount > 0 && (
+          <>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between"
+              }}
+            >
+              <Typography sx={AppointmentStyles().summaryTotal}> Discounted Amount</Typography>
+              <Typography sx={AppointmentStyles().summaryTotal}>
+                {currencyCode}
+                {discountAmount?.toFixed(2)}
+              </Typography>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between"
+              }}
+            >
+              <Typography sx={AppointmentStyles().summaryTotal}> Net Payable</Typography>
+              <Typography sx={AppointmentStyles().summaryTotal}>
+                {currencyCode}
+                {grandTotalValue}
+              </Typography>
+            </Box>
+          </>
+        )}
         {recurringDetails?.length ? (
           <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
             <img src={InfoIcon} />

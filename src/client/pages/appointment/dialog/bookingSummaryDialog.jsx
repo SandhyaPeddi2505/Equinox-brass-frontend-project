@@ -7,7 +7,8 @@ import {
   resetMultiRecurringPayload,
   resetMultiRecurringstatusPayload,
   updateAppointment,
-  zeroDollarTransaction
+  zeroDollarTransaction,
+  getServiceDiscounts
 } from "@redux/slices/appointmentSlice";
 import { encryptData, getCurrencyByLocationId, getCountryCodeByLocationId } from "@utils/common";
 import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
@@ -69,6 +70,7 @@ const BookingSummaryDialog = ({
   const [isDiscount, setIsDiscount] = useState(0);
   const [selectedDiscount, setSelectedDiscount] = useState(null);
   const [grandTotalValue, setGrandTotalValue] = useState(null);
+  const [discountDetails, setDiscountDetails] = useState([]);
   const [totalServiceAmountForSingleOccurance, setTotalServiceAmountForSingleOccurance] = useState(null);
   const currencyCode = getCurrencyByLocationId(location?.id, true);
   const handleCardChange = (event) => {
@@ -186,7 +188,9 @@ const BookingSummaryDialog = ({
     let totalServiceAmountForSingleOccurance = 0;
     if (serviceSelection?.length && services?.length) {
       totalServicesAmount = getServicesTotalAmount(serviceSelection, services, servicesWithRecurring);
-      totalServiceAmountForSingleOccurance = servicesWithRecurring.length ? getServicesTotalAmount(serviceSelection, services, []) : null;
+      totalServiceAmountForSingleOccurance = servicesWithRecurring.length
+        ? getServicesTotalAmount(serviceSelection, services, [])
+        : null;
       taxByAllServices = getServicesTotalTax(serviceSelection, services, servicesWithRecurring);
     }
     setServicesTotalAmount(getPriceFormat(totalServicesAmount));
@@ -301,7 +305,9 @@ const BookingSummaryDialog = ({
                 clientId: customerDetails.clientId,
                 notes: "",
                 payment: {
-                  paySourceId: isSkipCard ? null : clientDetailsData?.cardOnFile?.length
+                  paySourceId: isSkipCard
+                    ? null
+                    : clientDetailsData?.cardOnFile?.length
                     ? clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))
                         ?.paySourceId
                     : null,
@@ -395,7 +401,26 @@ const BookingSummaryDialog = ({
         });
     }
   };
-
+  useEffect(() => {
+    setIsLoading(true);
+    dispatch(getServiceDiscounts())
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        setDiscountDetails(resp);
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
+  }, []);
+  // console.log(discountDetails, "api result");
   return (
     <Dialog disableEscapeKeyDown open={open} onClose={onClose} fullWidth maxWidth="xl">
       <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px" }}>
@@ -450,6 +475,7 @@ const BookingSummaryDialog = ({
                     calculateDiscount={calculateDiscount}
                     grandTotalValue={grandTotalValue}
                     totalServiceAmountForSingleOccurance={totalServiceAmountForSingleOccurance}
+                    discountData={discountDetails}
                   />
                 </Grid>
                 <Grid item lg={5} md={12}>
