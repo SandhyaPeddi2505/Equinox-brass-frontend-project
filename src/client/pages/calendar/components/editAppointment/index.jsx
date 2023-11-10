@@ -15,7 +15,7 @@ import EditBookingSummary from "./editBookingSummary";
 import { SERVICE_TYPES } from "@config/app-config";
 import Backdrop from "@components/loader";
 import { showSnackBar } from "@redux/slices/global";
-import { editAppointmentServices } from "@redux/slices/appointmentSlice";
+import { editAppointmentServices, getServiceDiscounts } from "@redux/slices/appointmentSlice";
 import { isDisableGratuitySave } from "@utils/appointmentTabs";
 
 function EditExistingServices({
@@ -43,6 +43,9 @@ function EditExistingServices({
   const [currentStep, setCurrentStep] = useState(currentStepInParent);
   const [expanded, setExpanded] = useState([]);
   const [gratuityDetails, setGratuityDetails] = useState(null);
+  const [discountDetails, setDiscountDetails] = useState([]);
+  const [isDiscount, setIsDiscount] = useState(0);
+  const [selectedDiscount, setSelectedDiscount] = useState(null);
   const formRef = useRef();
 
   useEffect(() => {
@@ -70,9 +73,30 @@ function EditExistingServices({
     }
   }, [appointmentDetails, servicePackageData, customerData]);
 
+  useEffect(() => {
+    setIsLoading(true);
+    dispatch(getServiceDiscounts())
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        setDiscountDetails(resp);
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
+  }, []);
+
   const onSubmit = (data) => {
     const payload = {
       paySourceId: appointmentDetails?.paysourceId,
+      discountCode: selectedDiscount?.discountCodeId ? selectedDiscount?.discountCodeId : (appointmentDetails?.discountCode || null),
       validationOnly: false,
       events: {
         eventId: Number(selectedService),
@@ -197,6 +221,11 @@ function EditExistingServices({
           gratuityData={gratuityData}
           isServiceOrAddonAvailableInPackages={isServiceOrAddonAvailableInPackages}
           setGratuityDetails={setGratuityDetails}
+          discountData={discountDetails}
+          isDiscount={isDiscount}
+          setIsDiscount={setIsDiscount}
+          setSelectedDiscount={setSelectedDiscount}
+          selectedDiscount={selectedDiscount}
         />
       )
     }
