@@ -270,7 +270,7 @@ export default function EditBookingSummary({
               <Box sx={{ display: "flex", justifyContent: "end" }}>
                 <Typography variant="caption" sx={AppointmentStyles().subTotalTaxText}>
                   {/* discounted percent here */}
-                  {isDiscount > 0 && selectedDiscount?.discountAmount + "%"}
+                  {discountAmount > 0 ? `(${discountAmount?.toFixed(2)})` : 0}
                 </Typography>
                 <Close
                   sx={AppointmentStyles().rateCloseButton}
@@ -338,10 +338,12 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingGrandTotalValue}>
           {currencyCode}
-          {getPriceFormat(grandTotal)}
+          {isDiscount > 0
+            ? (getPriceFormat(grandTotal) - discountAmount?.toFixed(2))?.toFixed(2)
+            : getPriceFormat(grandTotal)}
         </Grid>
         {/* Discounted prices to show */}
-        {isDiscount > 0 && (
+        {/* {isDiscount > 0 && (
           <>
             <Grid item lg={8} sx={CalendarStyles().editBookingBoldText}>
               Discounted Amount
@@ -350,7 +352,6 @@ export default function EditBookingSummary({
               {currencyCode}
               {discountAmount?.toFixed(2)}
             </Grid>
-            {/*  */}
             <Grid item lg={8} sx={CalendarStyles().editBookingBoldText}>
               Net Payable
             </Grid>
@@ -359,7 +360,7 @@ export default function EditBookingSummary({
               {(getPriceFormat(grandTotal) - discountAmount?.toFixed(2))?.toFixed(2)}
             </Grid>
           </>
-        )}
+        )} */}
         <Grid item lg={1}></Grid>
       </Grid>
     </Box>

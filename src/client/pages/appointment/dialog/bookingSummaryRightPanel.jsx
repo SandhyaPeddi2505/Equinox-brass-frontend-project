@@ -132,7 +132,6 @@ function BookingSummaryRightPanel({
     setSelectedDiscount(item);
     setIsDiscount(item?.discountAmount);
     setAnchorEl(null); // Close the menu
-    console.log("Selected Item:", item);
   };
   const discountAmount = calculateDiscount(isDiscount, servicesTotalAmount, totalServiceAmountForSingleOccurance)?.discountedAmount
   return (
@@ -459,7 +458,8 @@ function BookingSummaryRightPanel({
                   <Box sx={{ display: "flex", justifyContent: "end"}}>
                     <Typography variant="caption" sx={AppointmentStyles().subTotalTaxText}>
                       {/* discounted percent here */}
-                      {isDiscount > 0 && selectedDiscount?.discountAmount + "%"}
+                      {/* {isDiscount > 0 && selectedDiscount?.discountAmount + "%"} */}
+                      {discountAmount > 0 ? `(${discountAmount?.toFixed(2)})` : 0}
                     </Typography>
                     <Close
                       sx={AppointmentStyles().rateCloseButton}
@@ -620,11 +620,11 @@ function BookingSummaryRightPanel({
           <Typography sx={AppointmentStyles().summaryTotal}> {locales[language].GRAND_TOTAL}</Typography>
           <Typography sx={AppointmentStyles().summaryTotal}>
             {currencyCode}
-            {calculateGrandTotal()}
+            {isDiscount > 0 ? grandTotalValue : calculateGrandTotal()}
             {/* {grandTotalValue} */}
           </Typography>
         </Box>
-        {isDiscount > 0 && (
+        {/* {isDiscount > 0 && (
           <>
             <Box
               sx={{
@@ -651,7 +651,7 @@ function BookingSummaryRightPanel({
               </Typography>
             </Box>
           </>
-        )}
+        )} */}
         {recurringDetails?.length ? (
           <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
             <img src={InfoIcon} />
