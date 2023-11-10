@@ -220,7 +220,8 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingDigitStyle}>
           {currencyCode}
-          {getPriceFormat(subTotal)}
+          {/* {getPriceFormat(subTotal)} */}
+          {isDiscount > 0 ? getPriceFormat(subTotal) - discountAmount?.toFixed(2) : getPriceFormat(subTotal) || 0}
         </Grid>
         <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}></Grid>
         <Grid item lg={8} sx={CalendarStyles().editBookingDataLabel}>

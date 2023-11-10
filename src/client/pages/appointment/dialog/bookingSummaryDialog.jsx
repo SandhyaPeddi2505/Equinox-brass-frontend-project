@@ -191,12 +191,12 @@ const BookingSummaryDialog = ({
       totalServiceAmountForSingleOccurance = servicesWithRecurring.length
         ? getServicesTotalAmount(serviceSelection, services, [])
         : null;
-      taxByAllServices = getServicesTotalTax(serviceSelection, services, servicesWithRecurring);
+      taxByAllServices = getServicesTotalTax(serviceSelection, services, servicesWithRecurring, isDiscount);
     }
     setServicesTotalAmount(getPriceFormat(totalServicesAmount));
     setTax(getPriceFormat(taxByAllServices));
     setTotalServiceAmountForSingleOccurance(totalServiceAmountForSingleOccurance);
-  }, [servicesWithRecurring, services, serviceSelection]);
+  }, [servicesWithRecurring, services, serviceSelection, isDiscount]);
 
   useEffect(() => {
     if (recurringDetails?.length && serviceSelection?.length && services.length) {
@@ -420,7 +420,6 @@ const BookingSummaryDialog = ({
         );
       });
   }, []);
-  // console.log(discountDetails, "api result");
   return (
     <Dialog disableEscapeKeyDown open={open} onClose={onClose} fullWidth maxWidth="xl">
       <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px" }}>

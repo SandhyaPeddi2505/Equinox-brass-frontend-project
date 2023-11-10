@@ -134,7 +134,11 @@ function BookingSummaryRightPanel({
     setAnchorEl(null); // Close the menu
   };
   const discountAmount = calculateDiscount(isDiscount, servicesTotalAmount, totalServiceAmountForSingleOccurance)?.discountedAmount
-  return (
+  const taxAfterDiscount =
+    isDiscount > 0
+      ? getPriceFormat(servicesTotalAmount) - discountAmount?.toFixed(2)
+      : getPriceFormat(servicesTotalAmount) || 0;
+    return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
         <Grid container spacing={1}>
@@ -414,6 +418,14 @@ function BookingSummaryRightPanel({
                 })}
               </Box>
             </Collapse>
+            {isDiscount > 0 ? (
+              <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
+                <img src={InfoIcon} />
+                <Typography sx={{ fontSize: "12px" }}>{locales[language].RECURRING_APPOINTMENT_DISCOUNT_NOTE}</Typography>
+              </Box>
+            ) : (
+              ""
+            )}
           </Box>
         ) : (
           ""
@@ -455,7 +467,7 @@ function BookingSummaryRightPanel({
               </Typography>
               {!isEmpty(selectedDiscount) && (
                 <>
-                  <Box sx={{ display: "flex", justifyContent: "end"}}>
+                  <Box sx={{ display: "flex", justifyContent: "end" }}>
                     <Typography variant="caption" sx={AppointmentStyles().subTotalTaxText}>
                       {/* discounted percent here */}
                       {/* {isDiscount > 0 && selectedDiscount?.discountAmount + "%"} */}
