@@ -1,7 +1,7 @@
 import * as React from "react";
 
-import { Box, Dialog, Step, StepContent, StepLabel, Container, Typography } from "@mui/material";
-import { Controller, useForm } from "react-hook-form";
+import { Box, Dialog, Container, Typography } from "@mui/material";
+import { useForm } from "react-hook-form";
 
 import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations2";
@@ -9,11 +9,9 @@ import UserStyles from "./userStyleConstants";
 import ServiceStyles from "../cssConstants";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
-import { updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
 import { useTheme } from "@mui/material/styles";
-import UserHeaderInfo from "./userHeaderInfo";
 
 const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
 const EditUser = (props) => {
@@ -22,11 +20,7 @@ const EditUser = (props) => {
   const { language } = globalReducer;
   const [completedStep, setCompletedStep] = React.useState(0);
   const [currentStep, setCurrentStep] = React.useState(0);
-  const dispatch = useDispatch();
-  const theme = useTheme();
   const [userData, setUserData] = React.useState({});
-  const [isLoading, setLoading] = React.useState(false);
-  const handleDelete = () => {};
   const handleClose = () => {
     reset();
     setCurrentStep(0);
@@ -47,7 +41,6 @@ const EditUser = (props) => {
     handleSubmit,
     control,
     reset,
-    setValue,
     formState: { errors }
   } = useForm({
     defaultValues: {
@@ -67,7 +60,6 @@ const EditUser = (props) => {
       gender: data?.gender
     }
   });
-  const onError = () => {};
   const onSubmit = (data) => {
     const payload = {
       applicationId: 1,
@@ -159,7 +151,6 @@ const EditUser = (props) => {
         open={props.open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
-        loading={isLoading}
       >
         <Container fixed sx={ServiceStyles().userDialogContainerWidth}>
           <Stepper
