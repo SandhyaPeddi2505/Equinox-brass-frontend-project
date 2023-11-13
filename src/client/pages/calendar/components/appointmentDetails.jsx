@@ -38,7 +38,7 @@ import moment from "moment";
 import IntakeForm from "./intakeForm";
 import EditExistingServices from "./editAppointment";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
-
+import { getServiceDiscounts } from "@redux/slices/appointmentSlice";
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -69,6 +69,7 @@ const AppointmentDetails = () => {
   const [cardSelectionUpdated, setCardSelectionUpdated] = useState(null);
   const [isEditServices, setIsEditServices] = useState(false);
   const [currentStepInParent, setCurrentStepInParent] = useState(0);
+  const [discountDetails, setDiscountDetails] = useState([]);
 
   const [servicePackageData, setServicePackageData] = useState(null);
   const navigate = useNavigate();
@@ -88,6 +89,26 @@ const AppointmentDetails = () => {
     userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
   }
 
+  // Get Discounts
+  useEffect(() => {
+    setIsLoading(true);
+    dispatch(getServiceDiscounts())
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        setDiscountDetails(resp);
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
+  }, []);
   // Get Cancellation Reasons
   useEffect(() => {
     dispatch(getCancelReasons())
@@ -257,6 +278,8 @@ const AppointmentDetails = () => {
           servicePackageData={servicePackageData}
           currencyCode={currencyCode}
           gratuityData={appointmentDetails?.customer?.servicePaymentDetails?.gratuity}
+          setDiscountDetails={setDiscountDetails}
+          discountDetails={discountDetails}
         />
       )}
 
@@ -455,6 +478,7 @@ const AppointmentDetails = () => {
             isPenaltyChecked={appointmentDetails?.isPenaltyChecked}
             servicePackageData={servicePackageData}
             setIsGratuityUpdated={setIsGratuityUpdated}
+            discountDetails={discountDetails}
           />
         </Grid>
       </Grid>

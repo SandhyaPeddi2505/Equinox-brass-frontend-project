@@ -139,6 +139,9 @@ export default function EditBookingSummary({
     setAnchorEl(null); // Close the menu
   };
   const discountAmount = calculateDiscount(isDiscount, subTotal, null)?.discountedAmount;
+  const afterDiscount = getPriceFormat(subTotal) - discountAmount?.toFixed(2);
+  const taxOnDiscount = calculateDiscount(selectedServiceData?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2)
+  const grandTotalBeforeDiscount =  getPriceFormat(grandTotal);
   return (
     <Box>
       <Grid container spacing={2}>
@@ -220,8 +223,7 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingDigitStyle}>
           {currencyCode}
-          {/* {getPriceFormat(subTotal)} */}
-          {isDiscount > 0 ? getPriceFormat(subTotal) - discountAmount?.toFixed(2) : getPriceFormat(subTotal) || 0}
+          {getPriceFormat(subTotal)}
         </Grid>
         <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}></Grid>
         <Grid item lg={8} sx={CalendarStyles().editBookingDataLabel}>
@@ -271,13 +273,14 @@ export default function EditBookingSummary({
               <Box sx={{ display: "flex", justifyContent: "end" }}>
                 <Typography variant="caption" sx={AppointmentStyles().subTotalTaxText}>
                   {/* discounted percent here */}
-                  {discountAmount > 0 ? `(${discountAmount?.toFixed(2)})` : 0}
+                  {discountAmount > 0 ? `- (${discountAmount?.toFixed(2)})` : 0}
                 </Typography>
                 <Close
                   sx={AppointmentStyles().rateCloseButton}
                   onClick={() => {
                     setSelectedDiscount(null);
                     setIsDiscount(0);
+                    // initial discount here if coming from api
                   }}
                 />
               </Box>
@@ -294,7 +297,8 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingDigitStyle}>
           {currencyCode}
-          {getPriceFormat(totalTax)}
+          {isDiscount > 0 ? calculateDiscount(selectedServiceData?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2) : getPriceFormat(totalTax)}
+          {/* {getPriceFormat(totalTax)} */}
         </Grid>
         <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}></Grid>
         <Grid item lg={12}>
@@ -339,9 +343,8 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingGrandTotalValue}>
           {currencyCode}
-          {isDiscount > 0
-            ? (getPriceFormat(grandTotal) - discountAmount?.toFixed(2))?.toFixed(2)
-            : getPriceFormat(grandTotal)}
+          {isDiscount > 0 ? (parseFloat(afterDiscount) + (parseFloat(taxOnDiscount) + parseFloat(getPriceFormat(gratuityAmount))))?.toFixed(2) : Number(grandTotalBeforeDiscount)?.toFixed(2)}
+          {/* {getPriceFormat(grandTotal)} */}
         </Grid>
         {/* Discounted prices to show */}
         {/* {isDiscount > 0 && (

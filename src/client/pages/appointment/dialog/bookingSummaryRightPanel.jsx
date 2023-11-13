@@ -514,7 +514,7 @@ function BookingSummaryRightPanel({
               <Box sx={{ display: "flex", gap: "12px" }}>
                 <Typography>
                   {GRATUITY_PERCENTAGES.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
-                    ? `(${gratuityPercent}%)`
+                    ? `- (${gratuityPercent}%)`
                     : ""}{" "}
                   {currencyCode}
                   {gratuityAmount}

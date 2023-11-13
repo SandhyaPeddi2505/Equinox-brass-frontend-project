@@ -15,7 +15,7 @@ import EditBookingSummary from "./editBookingSummary";
 import { SERVICE_TYPES } from "@config/app-config";
 import Backdrop from "@components/loader";
 import { showSnackBar } from "@redux/slices/global";
-import { editAppointmentServices, getServiceDiscounts } from "@redux/slices/appointmentSlice";
+import { editAppointmentServices } from "@redux/slices/appointmentSlice";
 import { isDisableGratuitySave } from "@utils/appointmentTabs";
 
 function EditExistingServices({
@@ -25,7 +25,8 @@ function EditExistingServices({
   servicePackageData,
   currencyCode,
   gratuityData,
-  fetchEventDetails
+  fetchEventDetails,
+  discountDetails
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -43,7 +44,6 @@ function EditExistingServices({
   const [currentStep, setCurrentStep] = useState(currentStepInParent);
   const [expanded, setExpanded] = useState([]);
   const [gratuityDetails, setGratuityDetails] = useState(null);
-  const [discountDetails, setDiscountDetails] = useState([]);
   const [isDiscount, setIsDiscount] = useState(0);
   const [selectedDiscount, setSelectedDiscount] = useState(null);
   const formRef = useRef();
@@ -72,26 +72,6 @@ function EditExistingServices({
         );
     }
   }, [appointmentDetails, servicePackageData, customerData]);
-
-  useEffect(() => {
-    setIsLoading(true);
-    dispatch(getServiceDiscounts())
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-        setDiscountDetails(resp);
-      })
-      .catch((err) => {
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-      });
-  }, []);
 
   const onSubmit = (data) => {
     const payload = {
