@@ -1,5 +1,5 @@
 import { Box, Button, Grid, Menu, MenuItem, Paper, Tab, Tabs, Typography } from "@mui/material";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
 import { decryptBase64ToJSONArray, getCurrencyByLocationId } from "@utils/common.js";
 import { getCancelReasons, getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
@@ -44,7 +44,7 @@ const AppointmentDetails = () => {
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
   const dispatch = useDispatch();
-  const [customerData, setCusomerData] = useState({});
+  const [customerData, setCustomerData] = useState({});
   const location = useLocation();
   const selectedEvent = location?.state?.selectedEvent;
   const showMyCalendar = location?.state?.showMyCalendar;
@@ -114,7 +114,7 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
-          setCusomerData(resp.customer);
+          setCustomerData(resp.customer);
           getServicePackageDetails(resp.locationId, resp.customer.externalId);
           setAppointmentDetails(resp);
           setIsCheckIn(resp.customer?.isCheckedIn);
@@ -335,31 +335,29 @@ const AppointmentDetails = () => {
                     )}
                   </>
                 ) : (
-                  <>
-                    <Box sx={CalendarStyles().appointmentCancelledBox}>
-                      <Typography sx={CalendarStyles().cancelledApptText}>
-                        <CloseIcon />
-                        {locales[language].APPOINTMENT_CANCELLED}
+                  <Box sx={CalendarStyles().appointmentCancelledBox}>
+                    <Typography sx={CalendarStyles().cancelledApptText}>
+                      <CloseIcon />
+                      {locales[language].APPOINTMENT_CANCELLED}
+                    </Typography>
+                    {appointmentDetails?.cancelledOn ? (
+                      <Typography sx={CalendarStyles().appointmentCancelledText}>
+                        <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].ON} - </span>
+                        {moment(appointmentDetails?.cancelledOn).format(`${DATE_CONFIG.DATE_FORMAT}`)} |
+                        {moment(appointmentDetails?.cancelledOn).format(`${TIME_FORMAT.TIME}`)}
                       </Typography>
-                      {appointmentDetails?.cancelledOn ? (
-                        <Typography sx={CalendarStyles().appointmentCancelledText}>
-                          <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].ON} - </span>
-                          {moment(appointmentDetails?.cancelledOn).format(`${DATE_CONFIG.DATE_FORMAT}`)} |
-                          {moment(appointmentDetails?.cancelledOn).format(`${TIME_FORMAT.TIME}`)}
-                        </Typography>
-                      ) : (
-                        ""
-                      )}
-                      {appointmentDetails?.appointmentCancelledBy ? (
-                        <Typography sx={CalendarStyles().appointmentCancelledText}>
-                          <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].BY} - </span>
-                          {appointmentDetails?.appointmentCancelledBy}
-                        </Typography>
-                      ) : (
-                        ""
-                      )}
-                    </Box>
-                  </>
+                    ) : (
+                      ""
+                    )}
+                    {appointmentDetails?.appointmentCancelledBy ? (
+                      <Typography sx={CalendarStyles().appointmentCancelledText}>
+                        <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].BY} - </span>
+                        {appointmentDetails?.appointmentCancelledBy}
+                      </Typography>
+                    ) : (
+                      ""
+                    )}
+                  </Box>
                 )}
               </Box>
               {appointmentDetails?.cancelledReason ? (
