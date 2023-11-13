@@ -26,7 +26,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { getCachedUser } from "@config/msal-auth";
 import { getDateTime } from "@utils/date.js";
-import { getFullName, getSelectedServicePackage } from "@utils/appointment.js";
+import { getFullName, getSelectedServicePackage, calculateDiscount } from "@utils/appointment.js";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { updateMarkAsPaid, updateGratuity } from "@redux/slices/universalCalendar.slice";
@@ -42,6 +42,7 @@ import MarkAsPaidDetails from "./markAsPaidDetails";
 import EditGratuity from "./editAppointment/editGratuity";
 import PropTypes from "prop-types";
 import { isDisableGratuitySave } from "@utils/appointmentTabs";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 function PaymentDetails({
   appointmentDetails,
   servicePaymentDetails,
@@ -55,7 +56,8 @@ function PaymentDetails({
   handleEditAppointment,
   isPenaltyChecked,
   servicePackageData,
-  setIsGratuityUpdated
+  setIsGratuityUpdated,
+  discountDetails
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -370,7 +372,10 @@ function PaymentDetails({
       setIsInvoiceEmptyError(true);
     }
   }, [updatedBy, invoiceId]);
-
+  const matchedDiscountCode = servicePaymentDetails?.discounts;
+  const discountAmount = calculateDiscount(matchedDiscountCode?.discountAmount, subTotal, null)?.discountedAmount;
+  const afterDiscount = getPriceFormat(subTotal) - discountAmount?.toFixed(2);
+  const taxOnDiscount = calculateDiscount(serviceDetails?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2)
   return !isLoading ? (
     <>
       {/* Warning Confirm Dialog */}
@@ -667,9 +672,22 @@ function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${getPriceFormat(
-                totalTaxAmount.current
-              )}`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>
+                {/* {`${currencyCode}${getPriceFormat(totalTaxAmount.current)}`} */}
+                {currencyCode}
+                {matchedDiscountCode?.discountAmount > 0 ? calculateDiscount(serviceDetails?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2) : getPriceFormat(totalTaxAmount.current)}
+              </Typography>
+            </Grid>
+            <Grid
+              item
+              lg={6}
+              md={6}
+              sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
+            >
+              <Typography sx={CalendarStyles().collapseTablePurchaseText}>Discount</Typography>
+            </Grid>
+            <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
+              <Typography sx={CalendarStyles().paymentValue}>{discountAmount > 0 ? `- (${discountAmount?.toFixed(2)})` : 0}</Typography>
             </Grid>
             <Grid
               item
@@ -775,9 +793,11 @@ function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>{locales[language].GRAND_TOTAL}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography
-                sx={CalendarStyles().collapseTablePurchaseTotal}
-              >{`${currencyCode}${calculateGrandTotal()}`}</Typography>
+              <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>
+                {currencyCode}
+                {matchedDiscountCode?.discountAmount > 0 ? (parseFloat(afterDiscount) + (parseFloat(taxOnDiscount) + parseFloat(getPriceFormat(gratuityAmount))))?.toFixed(2) : calculateGrandTotal()}
+                {/* todo */}
+                </Typography>
             </Grid>
           </Grid>
         </Collapse>
