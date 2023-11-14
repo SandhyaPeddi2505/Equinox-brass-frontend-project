@@ -555,6 +555,9 @@ export const APPOINTMENTS = {
   },
   getAddonsByService: () => {
     return `${API_BASE_ENDPOINT}event-service/v1/type/practitioner/services`;
+  },
+  getServiceDiscounts: () => {
+    return `${API_BASE_ENDPOINT}event-service/v1/type/spaDiscounts`;
   }
 };
 
