@@ -32,7 +32,7 @@ function EditExistingServices({
   const { language } = globalReducer;
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
-
+  const initialDiscountValue = appointmentDetails?.customer?.servicePaymentDetails?.discounts
   const appointmentDate = appointmentDetails?.appointmentDate;
   const customerData = appointmentDetails?.customer;
   const practitionerData = appointmentDetails?.customer?.serviceDetail?.practitioner;
@@ -44,8 +44,8 @@ function EditExistingServices({
   const [currentStep, setCurrentStep] = useState(currentStepInParent);
   const [expanded, setExpanded] = useState([]);
   const [gratuityDetails, setGratuityDetails] = useState(null);
-  const [isDiscount, setIsDiscount] = useState(0);
-  const [selectedDiscount, setSelectedDiscount] = useState(null);
+  const [isDiscount, setIsDiscount] = useState(initialDiscountValue?.discountAmount || 0);
+  const [selectedDiscount, setSelectedDiscount] = useState(initialDiscountValue);
   const formRef = useRef();
 
   useEffect(() => {
@@ -206,6 +206,7 @@ function EditExistingServices({
           setIsDiscount={setIsDiscount}
           setSelectedDiscount={setSelectedDiscount}
           selectedDiscount={selectedDiscount}
+          initialDiscountValue={initialDiscountValue}
         />
       )
     }

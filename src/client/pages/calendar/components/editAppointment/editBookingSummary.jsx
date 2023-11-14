@@ -26,7 +26,8 @@ export default function EditBookingSummary({
   isDiscount,
   setIsDiscount,
   selectedDiscount,
-  setSelectedDiscount
+  setSelectedDiscount,
+  initialDiscountValue
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
@@ -278,8 +279,8 @@ export default function EditBookingSummary({
                 <Close
                   sx={AppointmentStyles().rateCloseButton}
                   onClick={() => {
-                    setSelectedDiscount(null);
-                    setIsDiscount(0);
+                    setSelectedDiscount(initialDiscountValue || null);
+                    setIsDiscount(initialDiscountValue?.discountAmount || 0);
                     // initial discount here if coming from api
                   }}
                 />
