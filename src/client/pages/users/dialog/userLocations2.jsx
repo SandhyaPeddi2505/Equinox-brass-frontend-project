@@ -449,8 +449,8 @@ const userLocations2 = (props) => {
         phoneNumber: props?.phoneNo ? props?.phoneNo : userData?.mobileNo,
         userLocationRoles: userRolesLocations?.length ? processData(userRolesLocations) : [],
         accessLocked: props?.activeSwitch || false,
-        ukgId: userData?.ukgId,
-        employeeMosoId: userData?.employeeMosoId
+        ukgId: userData?.ukgId ? userData?.ukgId : null,
+        employeeMosoId: userData?.employeeMosoId ? userData?.employeeMosoId : null
       },
       asyncRequest: true
     };
