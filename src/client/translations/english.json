@@ -582,5 +582,6 @@
   "SKIP_CARD": "Skip Card Select",
   "EDIT_NOTES": "Edit Notes",
   "GENERAL_NOTES": "General Notes",
-  "SOAP_NOTES": "SOAP Notes"
+  "SOAP_NOTES": "SOAP Notes",
+  "RECURRING_APPOINTMENT_DISCOUNT_NOTE":"Discount will only apply for the first occurrence of Recurring appointments."
 }
