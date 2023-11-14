@@ -674,7 +674,6 @@ function PaymentDetails({
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
               <Typography sx={CalendarStyles().paymentValue}>
-                {/* {`${currencyCode}${getPriceFormat(totalTaxAmount.current)}`} */}
                 {currencyCode}
                 {matchedDiscountCode?.discountAmount > 0 ? calculateDiscount(serviceDetails?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2) : getPriceFormat(totalTaxAmount.current)}
               </Typography>
@@ -797,8 +796,7 @@ function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>
                 {currencyCode}
                 {matchedDiscountCode?.discountAmount > 0 ? (parseFloat(afterDiscount) + (parseFloat(taxOnDiscount) + parseFloat(getPriceFormat(gratuityAmount))))?.toFixed(2) : calculateGrandTotal()}
-                {/* todo */}
-                </Typography>
+              </Typography>
             </Grid>
           </Grid>
         </Collapse>

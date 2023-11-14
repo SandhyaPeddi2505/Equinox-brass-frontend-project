@@ -260,8 +260,8 @@ export default function EditBookingSummary({
                 MenuListProps={{ "aria-labelledby": "basic-button" }}
               >
                 {discountData?.discounts?.map((item) => (
-                  <MenuItem key={item.discountCodeId} onClick={() => handleMenuItemClick(item)}>
-                    {item.name}
+                  <MenuItem key={item?.discountCodeId} onClick={() => handleMenuItemClick(item)}>
+                    {item?.name}
                   </MenuItem>
                 ))}
               </Menu>
@@ -299,7 +299,6 @@ export default function EditBookingSummary({
         <Grid item lg={3} sx={CalendarStyles().editBookingDigitStyle}>
           {currencyCode}
           {isDiscount > 0 ? calculateDiscount(selectedServiceData?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2) : getPriceFormat(totalTax)}
-          {/* {getPriceFormat(totalTax)} */}
         </Grid>
         <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}></Grid>
         <Grid item lg={12}>
@@ -345,27 +344,7 @@ export default function EditBookingSummary({
         <Grid item lg={3} sx={CalendarStyles().editBookingGrandTotalValue}>
           {currencyCode}
           {isDiscount > 0 ? (parseFloat(afterDiscount) + (parseFloat(taxOnDiscount) + parseFloat(getPriceFormat(gratuityAmount))))?.toFixed(2) : Number(grandTotalBeforeDiscount)?.toFixed(2)}
-          {/* {getPriceFormat(grandTotal)} */}
         </Grid>
-        {/* Discounted prices to show */}
-        {/* {isDiscount > 0 && (
-          <>
-            <Grid item lg={8} sx={CalendarStyles().editBookingBoldText}>
-              Discounted Amount
-            </Grid>
-            <Grid item lg={3} sx={CalendarStyles().editBookingGrandTotalValue}>
-              {currencyCode}
-              {discountAmount?.toFixed(2)}
-            </Grid>
-            <Grid item lg={8} sx={CalendarStyles().editBookingBoldText}>
-              Net Payable
-            </Grid>
-            <Grid item lg={3} sx={CalendarStyles().editBookingGrandTotalValue}>
-              {currencyCode}
-              {(getPriceFormat(grandTotal) - discountAmount?.toFixed(2))?.toFixed(2)}
-            </Grid>
-          </>
-        )} */}
         <Grid item lg={1}></Grid>
       </Grid>
     </Box>

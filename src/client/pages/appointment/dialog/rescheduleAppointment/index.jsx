@@ -190,7 +190,6 @@ const RescheduleAppointment = ({
       }
       reschedulePayload.payload.event.recurrenceType = recurrenceType;
     }
-    console.log(reschedulePayload, "payload reschedule");
     setIsLoading(true);
     dispatch(updateAppointment(reschedulePayload))
       .unwrap()

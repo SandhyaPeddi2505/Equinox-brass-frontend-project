@@ -491,8 +491,8 @@ function BookingSummaryRightPanel({
                 MenuListProps={{ "aria-labelledby": "basic-button" }}
               >
                 {discountData?.discounts?.map((item) => (
-                  <MenuItem key={item.discountCodeId} onClick={() => handleMenuItemClick(item)}>
-                    {item.name}
+                  <MenuItem key={item?.discountCodeId} onClick={() => handleMenuItemClick(item)}>
+                    {item?.name}
                   </MenuItem>
                 ))}
               </Menu>
@@ -633,37 +633,8 @@ function BookingSummaryRightPanel({
           <Typography sx={AppointmentStyles().summaryTotal}>
             {currencyCode}
             {isDiscount > 0 ? grandTotalValue : calculateGrandTotal()}
-            {/* {grandTotalValue} */}
           </Typography>
         </Box>
-        {/* {isDiscount > 0 && (
-          <>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between"
-              }}
-            >
-              <Typography sx={AppointmentStyles().summaryTotal}> Discounted Amount</Typography>
-              <Typography sx={AppointmentStyles().summaryTotal}>
-                {currencyCode}
-                {discountAmount?.toFixed(2)}
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between"
-              }}
-            >
-              <Typography sx={AppointmentStyles().summaryTotal}> Net Payable</Typography>
-              <Typography sx={AppointmentStyles().summaryTotal}>
-                {currencyCode}
-                {grandTotalValue}
-              </Typography>
-            </Box>
-          </>
-        )} */}
         {recurringDetails?.length ? (
           <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
             <img src={InfoIcon} />
