@@ -477,20 +477,21 @@ const userLocations2 = (props) => {
       );
       return;
     }
-
-    if (
-      selectedRoles.find((role) => role.value === "Practitioner") &&
-      (!userData?.ukgId || !userData?.employeeMosoId)
-    ) {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: locales[language].PRACTITIONER_CREATION_RULE,
-          type: "error"
-        })
-      );
-      setIsLoading(false);
-      return;
+    if (props.module === "addUser") {
+      if (
+        selectedRoles.find((role) => role.value === "Practitioner") &&
+        (!userData?.ukgId || !userData?.employeeMosoId)
+      ) {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].PRACTITIONER_CREATION_RULE,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+        return;
+      }
     }
 
     setIsLoading(true);

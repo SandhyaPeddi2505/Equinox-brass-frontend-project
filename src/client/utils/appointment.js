@@ -5,6 +5,7 @@ import Icons from "@assets/images/icons";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { locales } from "@translations";
 import moment from "moment";
+import { SERVICE_TYPES } from "@config/app-config";
 
 require("moment-timezone");
 export const getGroupIconURL = (groupIconName = "na") => {
@@ -539,7 +540,14 @@ export const getCountryIdByCountryCode = (countries, code) => {
 
 export const getSelectedServicePackage = (servicePackageData, service) => {
   const selectedPackageData = _first(
-    servicePackageData?.filter((servicePackage) => _first(servicePackage?.services)?.eventCode === service?.eventCode)
+    servicePackageData?.filter((servicePackage) => {
+      const services = _first(servicePackage?.services);
+
+      return (
+        services.eventServiceType === SERVICE_TYPES.REGULAR &&
+        (services?.eventCode === service?.eventCode || services?.eventCode?.includes(service?.eventCode))
+      );
+    })
   );
 
   return selectedPackageData;
@@ -549,9 +557,14 @@ export const getAddOnsPackageData = (servicePackageData, service) => {
   if (service?.addons && service?.addons?.length > 0) {
     const addonsData = [];
     service?.addons?.map((item) => {
-      const addOnFilteredData = servicePackageData.filter(
-        (servicePackage) => _first(servicePackage?.services)?.eventCode === item?.eventCode
-      );
+      const addOnFilteredData = servicePackageData.filter((servicePackage) => {
+        const services = _first(servicePackage?.services);
+
+        return (
+          services.eventServiceType === SERVICE_TYPES.ADDONS &&
+          (services?.eventCode === item?.eventCode || services?.eventCode?.includes(item?.eventCode))
+        );
+      });
       if (addOnFilteredData && addOnFilteredData?.length > 0) {
         addonsData.push({
           addOnQuantity: _first(addOnFilteredData)?.quantity,
