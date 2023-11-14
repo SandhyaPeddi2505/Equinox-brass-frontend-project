@@ -322,7 +322,8 @@ function PaymentDetails({
         clientId: selectedEvent?.clientId?.toString(),
         payment: {
           paySourceId: null,
-          gratuity: gratuityDetails
+          gratuity: gratuityDetails,
+          discountCode: Number(appointmentDetails?.customer?.servicePaymentDetails?.discounts?.discountCodeId) || null
         }
       },
       params: {
@@ -684,7 +685,7 @@ function PaymentDetails({
               md={6}
               sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
             >
-              <Typography sx={CalendarStyles().collapseTablePurchaseText}>Discount</Typography>
+              <Typography sx={CalendarStyles().collapseTablePurchaseText}>Discount {`(${appointmentDetails?.customer?.servicePaymentDetails?.discounts?.name})` || ""}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
               <Typography sx={CalendarStyles().paymentValue}>{discountAmount > 0 ? `- (${discountAmount?.toFixed(2)})` : 0}</Typography>

@@ -32,7 +32,7 @@ function EditExistingServices({
   const { language } = globalReducer;
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
-  const initialDiscountValue = appointmentDetails?.customer?.servicePaymentDetails?.discounts
+  const initialDiscountValue = appointmentDetails?.customer?.servicePaymentDetails?.discounts;
   const appointmentDate = appointmentDetails?.appointmentDate;
   const customerData = appointmentDetails?.customer;
   const practitionerData = appointmentDetails?.customer?.serviceDetail?.practitioner;
@@ -75,8 +75,8 @@ function EditExistingServices({
 
   const onSubmit = (data) => {
     const payload = {
+      discountCode: selectedDiscount?.discountCodeId ? Number(selectedDiscount?.discountCodeId) : (Number(initialDiscountValue?.discountCodeId) || null),
       paySourceId: appointmentDetails?.paysourceId,
-      discountCode: selectedDiscount?.discountCodeId ? selectedDiscount?.discountCodeId : (appointmentDetails?.discountCode || null),
       validationOnly: false,
       events: {
         eventId: Number(selectedService),

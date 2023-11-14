@@ -315,7 +315,7 @@ const BookingSummaryDialog = ({
                     typeId: getGratuityType(gratuityType?.toLowerCase()),
                     value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
                   },
-                  discountCode: selectedDiscount?.discountCodeId || null
+                  discountCode: Number(selectedDiscount?.discountCodeId) || null
                 }
               }
             ]
