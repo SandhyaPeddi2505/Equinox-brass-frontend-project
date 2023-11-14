@@ -25,13 +25,14 @@ function EditExistingServices({
   servicePackageData,
   currencyCode,
   gratuityData,
-  fetchEventDetails
+  fetchEventDetails,
+  discountDetails
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
-
+  const initialDiscountValue = appointmentDetails?.customer?.servicePaymentDetails?.discounts;
   const appointmentDate = appointmentDetails?.appointmentDate;
   const customerData = appointmentDetails?.customer;
   const practitionerData = appointmentDetails?.customer?.serviceDetail?.practitioner;
@@ -43,6 +44,8 @@ function EditExistingServices({
   const [currentStep, setCurrentStep] = useState(currentStepInParent);
   const [expanded, setExpanded] = useState([]);
   const [gratuityDetails, setGratuityDetails] = useState(null);
+  const [isDiscount, setIsDiscount] = useState(initialDiscountValue?.discountAmount || 0);
+  const [selectedDiscount, setSelectedDiscount] = useState(initialDiscountValue);
   const formRef = useRef();
 
   useEffect(() => {
@@ -72,6 +75,7 @@ function EditExistingServices({
 
   const onSubmit = (data) => {
     const payload = {
+      discountCode: selectedDiscount?.discountCodeId ? Number(selectedDiscount?.discountCodeId) : (Number(initialDiscountValue?.discountCodeId) || null),
       paySourceId: appointmentDetails?.paysourceId,
       validationOnly: false,
       events: {
@@ -197,6 +201,12 @@ function EditExistingServices({
           gratuityData={gratuityData}
           isServiceOrAddonAvailableInPackages={isServiceOrAddonAvailableInPackages}
           setGratuityDetails={setGratuityDetails}
+          discountData={discountDetails}
+          isDiscount={isDiscount}
+          setIsDiscount={setIsDiscount}
+          setSelectedDiscount={setSelectedDiscount}
+          selectedDiscount={selectedDiscount}
+          initialDiscountValue={initialDiscountValue}
         />
       )
     }

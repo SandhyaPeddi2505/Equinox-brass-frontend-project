@@ -214,7 +214,7 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
   }
   return total;
 }
-export function getServicesTotalTax(services, validServices, servicesWithRecurring) {
+export function getServicesTotalTax(services, validServices, servicesWithRecurring, isDiscount) {
   let totalTax = 0;
   if (services.length) {
     services.forEach((item) => {
@@ -237,7 +237,8 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
           }
           if (!validServiceData?.isPackage) {
             // Service tax
-            totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
+            const basePrice = isDiscount ? calculateDiscount(isDiscount, item?.basePrice, null)?.discountedTotal : item?.basePrice;
+            totalTax += (Number(basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
           }
         }
       }
@@ -572,5 +573,16 @@ export const getAddOnsPackageData = (servicePackageData, service) => {
       }
     });
     return addonsData;
+  }
+};
+
+export const calculateDiscount = (discount, amount, recurring) => {
+  const servicesAmount = recurring !== null ? Number(recurring) : Number(amount);
+  if (discount === 0) {
+    return { discountedTotal: amount, discountedAmount: 0 };
+  } else if (discount > 0 && (amount > 0 || recurring)) {
+    const discountAmount = servicesAmount * (discount / 100);
+    const discountedTotal = servicesAmount - discountAmount;
+    return { discountedTotal: Number(discountedTotal), discountedAmount: Number(discountAmount) };
   }
 };

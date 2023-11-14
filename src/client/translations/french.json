@@ -548,5 +548,7 @@
   "UPDATED_BY_VALIDATION_MESSAGE":"Veuillez sélectionner Mis à jour par",
   "SKIP_CARD": "Ignorer la sélection de la carte",
   "GENERAL_NOTES": "Remarques générales",
-  "SOAP_NOTES": "Notes sur le savon"
+  "SOAP_NOTES": "Notes sur le savon",
+  "RECURRING_APPOINTMENT_DISCOUNT_NOTE":"La réduction ne s'appliquera que pour la première occurrence de rendez-vous récurrents."
+
 }
