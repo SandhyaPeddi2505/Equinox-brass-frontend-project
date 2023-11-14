@@ -15,8 +15,8 @@ import EditBookingSummary from "./editBookingSummary";
 import { SERVICE_TYPES } from "@config/app-config";
 import Backdrop from "@components/loader";
 import { showSnackBar } from "@redux/slices/global";
-import { getGratuityType } from "@utils/appointment";
 import { editAppointmentServices } from "@redux/slices/appointmentSlice";
+import { isDisableGratuitySave } from "@utils/appointmentTabs";
 
 function EditExistingServices({
   appointmentDetails,
@@ -25,13 +25,14 @@ function EditExistingServices({
   servicePackageData,
   currencyCode,
   gratuityData,
-  fetchEventDetails
+  fetchEventDetails,
+  discountDetails
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
-
+  const initialDiscountValue = appointmentDetails?.customer?.servicePaymentDetails?.discounts;
   const appointmentDate = appointmentDetails?.appointmentDate;
   const customerData = appointmentDetails?.customer;
   const practitionerData = appointmentDetails?.customer?.serviceDetail?.practitioner;
@@ -43,6 +44,8 @@ function EditExistingServices({
   const [currentStep, setCurrentStep] = useState(currentStepInParent);
   const [expanded, setExpanded] = useState([]);
   const [gratuityDetails, setGratuityDetails] = useState(null);
+  const [isDiscount, setIsDiscount] = useState(initialDiscountValue?.discountAmount || 0);
+  const [selectedDiscount, setSelectedDiscount] = useState(initialDiscountValue);
   const formRef = useRef();
 
   useEffect(() => {
@@ -52,13 +55,15 @@ function EditExistingServices({
         ...customerData?.serviceDetail,
         displayName: customerData?.serviceDetail?.name,
         eventTypeId: customerData?.serviceDetail?.id,
-        parentServiceName: appointmentDetails?.parentServiceName
+        parentServiceName: appointmentDetails?.parentServiceName,
+        isServicePackage: Boolean(isServiceOrAddonAvailableInPackages(customerData?.serviceDetail?.eventCode))
       });
       if (customerData?.serviceDetail?.addons?.length)
         setServiceAddOns(
           customerData?.serviceDetail?.addons.map((item) => {
             return {
               ...item,
+              isPackageAddon: Boolean(isServiceOrAddonAvailableInPackages(item?.eventCode, true)),
               displayName: item?.name,
               eventTypeId: item?.id,
               serviceId: customerData?.serviceDetail?.id
@@ -66,10 +71,11 @@ function EditExistingServices({
           })
         );
     }
-  }, [appointmentDetails, customerData]);
+  }, [appointmentDetails, servicePackageData, customerData]);
 
   const onSubmit = (data) => {
     const payload = {
+      discountCode: selectedDiscount?.discountCodeId ? Number(selectedDiscount?.discountCodeId) : (Number(initialDiscountValue?.discountCodeId) || null),
       paySourceId: appointmentDetails?.paysourceId,
       validationOnly: false,
       events: {
@@ -131,10 +137,10 @@ function EditExistingServices({
         ) {
           element.services.forEach((item) => {
             if (
-              isAddon
+              (isAddon
                 ? item?.eventServiceType === SERVICE_TYPES.ADDONS
-                : item?.eventServiceType === SERVICE_TYPES.REGULAR &&
-                  (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
+                : item?.eventServiceType === SERVICE_TYPES.REGULAR) &&
+              (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
             ) {
               serviceData = { ...item, quantity: element?.quantity, packageId: element?.id };
               return "";
@@ -142,8 +148,8 @@ function EditExistingServices({
           });
         }
       });
-      return serviceData;
     }
+    return serviceData;
   };
   const stepDefinations = [
     {
@@ -169,6 +175,7 @@ function EditExistingServices({
       caption: locales[language].ADDONS,
       renderComponent: (
         <EditAddons
+          setServiceAddOns={setServiceAddOns}
           setValue={setValue}
           selectedService={selectedService}
           selectedServiceData={selectedServiceData}
@@ -194,6 +201,12 @@ function EditExistingServices({
           gratuityData={gratuityData}
           isServiceOrAddonAvailableInPackages={isServiceOrAddonAvailableInPackages}
           setGratuityDetails={setGratuityDetails}
+          discountData={discountDetails}
+          isDiscount={isDiscount}
+          setIsDiscount={setIsDiscount}
+          setSelectedDiscount={setSelectedDiscount}
+          selectedDiscount={selectedDiscount}
+          initialDiscountValue={initialDiscountValue}
         />
       )
     }
@@ -216,13 +229,13 @@ function EditExistingServices({
     });
     const isServiceSelected = Number(selectedService) === customerData?.serviceDetail?.id;
     const hasAddons = customerData?.serviceDetail?.addons?.length > 0;
-    return currentStep === 0
-      ? !Number(selectedService)
-      : currentStep === 2 && isServiceSelected && hasAddons
-      ? areArraysOfObjectsEqual(existingAddons, newAddons)
+    const gratuityData = customerData?.servicePaymentDetails?.gratuity;
+    const isGratuityNotEdited = isDisableGratuitySave(gratuityDetails, gratuityData);
+
+    return (currentStep === 0 && !Number(selectedService)) || (currentStep === 2 && isServiceSelected && hasAddons)
+      ? areArraysOfObjectsEqual(existingAddons, newAddons) && isGratuityNotEdited
       : false;
   };
-
   return (
     <Dialog
       disableEscapeKeyDown

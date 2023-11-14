@@ -2,7 +2,7 @@
 
 import * as paths from "./routePaths";
 
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Outlet, Route } from "react-router-dom";
 import { ApmRoutes } from "@elastic/apm-rum-react";
 import React, { Suspense, lazy } from "react";
 import { useIsAuthenticated, useMsal } from "@azure/msal-react";

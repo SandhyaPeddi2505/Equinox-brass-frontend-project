@@ -136,7 +136,7 @@ const userLocations2 = (props) => {
   useEffect(() => {
     const filteredManagerAdminData = allRoles?.filter((item) => {
       const upperCaseValue = item.value.replace(/\s/g, "").toUpperCase();
-      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+      return upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
     });
     if ((newlySelctedLocation?.id || selectedLocationId) === AllLocations.ALLLOCATION_ID) {
       setAllRoles(filteredManagerAdminData);
@@ -197,7 +197,7 @@ const userLocations2 = (props) => {
   const selectCurrentLocation = (obj) => {
     const filteredManagerAdminData = allRoles?.filter((item) => {
       const upperCaseValue = item.value.replace(/\s/g, "").toUpperCase();
-      return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN;
+      return upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
     });
     if ((currentLocation?.id || selectedLocationId) === AllLocations.ALLLOCATION_ID) {
       setAllRoles(filteredManagerAdminData);
@@ -252,6 +252,7 @@ const userLocations2 = (props) => {
           onClick={() => {
             setIsDeleteOpen(true);
             setDeleteID(id);
+            setIsDelete(true);
           }}
         />
       </>
@@ -263,7 +264,6 @@ const userLocations2 = (props) => {
   };
 
   const handleDeleteLocation = (id) => {
-    setIsDelete(true);
     const deletedObjects = assignedLoc?.find((obj) => obj?.id === id);
     const defaultLocation = assignedLoc?.find((obj) => obj?.isDefault === true);
     const deletedItems = [...deletedLoc];
@@ -379,7 +379,7 @@ const userLocations2 = (props) => {
   };
 
   function processData(data) {
-    let temp = [];
+    const temp = [];
     data?.forEach((x) => {
       if (x.isDelete) {
         temp.push(x);
@@ -387,8 +387,11 @@ const userLocations2 = (props) => {
       if (x.isUpdated) {
         temp.push(x);
       }
+      if (x.isDefault) {
+        temp.push(x);
+      }
     });
-    return temp;
+    return [...new Set(temp)];
   }
   const saveUser = () => {
     const { userData, getUsersList, userVals } = props;
@@ -409,12 +412,12 @@ const userLocations2 = (props) => {
 
     uniqueData?.map((loc) => {
       const userLoc = {};
-      userLoc.locationId = loc.id;
-      userLoc.isDefault = loc.isDefault;
-      userLoc.address = loc.address;
+      userLoc.locationId = loc?.id;
+      userLoc.isDefault = loc?.isDefault;
+      userLoc.address = loc?.address;
       userLoc.isDelete = loc?.isDelete || false;
       userLoc.isUpdated = loc?.isUpdated || false;
-      userLoc.locationName = loc.name;
+      userLoc.locationName = loc?.name;
       const userRoles = [];
       loc?.roles?.map((ro) => {
         const rolesPayload = {
@@ -428,7 +431,7 @@ const userLocations2 = (props) => {
         };
         userRoles.push(rolesPayload);
       });
-      userLoc.roles = (props.module === "editUser" || props.module === "details") ? processData(userRoles) : userRoles;
+      userLoc.roles = props.module === "editUser" || props.module === "details" ? processData(userRoles) : userRoles;
       // userLoc.roles = userRoles;
       userRolesLocations.push(userLoc);
     });
@@ -457,8 +460,13 @@ const userLocations2 = (props) => {
       if (obj?.roles?.length === 0) {
         count = count + 1;
       }
+      if (isDelete) {
+        count = 0;
+      }
+      if (obj.isDefault) {
+        count = 0;
+      }
     });
-
     if (count !== 0) {
       dispatch(
         showSnackBar({
@@ -469,20 +477,21 @@ const userLocations2 = (props) => {
       );
       return;
     }
-
-    if (
-      selectedRoles.find((role) => role.value === "Practitioner") &&
-      (!userData?.ukgId || !userData?.employeeMosoId)
-    ) {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: locales[language].PRACTITIONER_CREATION_RULE,
-          type: "error"
-        })
-      );
-      setIsLoading(false);
-      return;
+    if (props.module === "addUser") {
+      if (
+        selectedRoles.find((role) => role.value === "Practitioner") &&
+        (!userData?.ukgId || !userData?.employeeMosoId)
+      ) {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].PRACTITIONER_CREATION_RULE,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+        return;
+      }
     }
 
     setIsLoading(true);

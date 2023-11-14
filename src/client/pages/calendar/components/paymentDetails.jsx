@@ -7,7 +7,6 @@ import {
   Divider,
   FormControl,
   Grid,
-  InputAdornment,
   InputLabel,
   MenuItem,
   Paper,
@@ -15,15 +14,8 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import {
-  GRATUITY,
-  GRATUITY_PERCENTAGES,
-  REGEX,
-  successMessage,
-  CUSTOM_GRATUITY,
-  STATUS_CHECKS
-} from "@config/app-config";
-import { getPercentage, getPriceFormat, getGratuityType } from "@utils/appointment";
+import { GRATUITY, GRATUITY_PERCENTAGES, REGEX, successMessage, STATUS_CHECKS } from "@config/app-config";
+import { getPriceFormat, getGratuityType } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 
 import Backdrop from "@components/loader";
@@ -34,22 +26,24 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { getCachedUser } from "@config/msal-auth";
 import { getDateTime } from "@utils/date.js";
-import { getFullName, getSelectedServicePackage } from "@utils/appointment.js";
+import { getFullName, getSelectedServicePackage, calculateDiscount } from "@utils/appointment.js";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { updateMarkAsPaid, updateGratuity } from "@redux/slices/universalCalendar.slice";
-import { useForm } from "react-hook-form";
 import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
-import { first as _first, get as _get, isEmpty } from "lodash";
+import { first as _first, isEmpty } from "lodash";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentCardOnFile from "../components/collapse/appointmentCardOnFile";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { renderCardIcon } from "@utils/client";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import MarkAsPaidDetails from "./markAsPaidDetails";
-
-export default function PaymentDetails({
+import EditGratuity from "./editAppointment/editGratuity";
+import PropTypes from "prop-types";
+import { isDisableGratuitySave } from "@utils/appointmentTabs";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+function PaymentDetails({
   appointmentDetails,
   servicePaymentDetails,
   serviceDetails,
@@ -62,27 +56,26 @@ export default function PaymentDetails({
   handleEditAppointment,
   isPenaltyChecked,
   servicePackageData,
-  setIsGratuityUpdated
+  setIsGratuityUpdated,
+  discountDetails
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [isMarkPopUpOpen, setIsMarkUpOpen] = useState(false);
+  const [isMarkPopUpOpen, setIsMarkPopUpOpen] = useState(false);
   const [isUpdateForm, setIsUpdateForm] = useState(false);
   const [isServicePaymentExpanded, setIsServicePaymentExpanded] = useState(true);
   const [updatedBy, setUpdatedBy] = useState("");
   const [invoiceId, setInvoiceId] = useState("");
-  const [customGratuityValue, setCustomGratuityValue] = useState("");
   const [gratuityAmount, setGratuityAmount] = useState(servicePaymentDetails?.gratuity?.gratuityAmount);
   const dispatch = useDispatch();
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [isMarkAsPaid, setIsMarkAsPaid] = useState(customerDetails?.isPaid);
-  const [customGratuityType, setCustomGratuityType] = useState(currencyCode);
   const [isEdit, setIsEdit] = useState(false);
   const [isValidForm, setIsValidForm] = useState(true);
-  const [isSaveEnable, setIsSaveEnable] = useState(false);
   const [cardSelected, setCardSelected] = useState(null);
   const [clientData, setClientData] = useState(null);
   const [isUpdatedError, setIsUpdatedError] = useState(false);
+  const [isInvoiceEmptyError, setIsInvoiceEmptyError] = useState(false);
   const totalTaxAmount = useRef(0);
   let selectedPackageData = null;
   const getSelectedPackage = () => {
@@ -98,16 +91,29 @@ export default function PaymentDetails({
       });
     }
   };
-  const CUSTOM_GRATUITY_OPTIONS = [
-    { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
-    _get(CUSTOM_GRATUITY, `[1]`)
-  ];
+  const gratuityData = servicePaymentDetails?.gratuity;
   const [isCardOnFileEdit, setIsCardOnFileEdit] = useState(false);
+  const [customGratuityType, setCustomGratuityType] = useState(currencyCode);
+  const [customGratuityValue, setCustomGratuityValue] = useState(
+    gratuityData?.paymentType?.toLowerCase() === GRATUITY.DOLLAR
+      ? gratuityData?.gratuityAmount
+      : !GRATUITY_PERCENTAGES.includes(Number(gratuityData?.percentage || 0)) && gratuityData?.percentage
+  );
+  const [gratuityType, setGratuityType] = useState(
+    gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT
+      ? GRATUITY.PERCENT
+      : (gratuityData?.paymentType?.toUpperCase() === GRATUITY.CASH && GRATUITY.CASH) || GRATUITY.DOLLAR
+  );
+  const [gratuityPercent, setGratuityPercent] = useState(
+    gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT ? gratuityData?.percentage : 0
+  );
+  const [gratuityDetails, setGratuityDetails] = useState(null);
 
   /* This is for temporary purpose, once we are good with the data then we are going to change */
   const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.practitionerId;
+
   const getAddOnsRate = () => {
     if (serviceDetails?.addons) {
       return serviceDetails?.addons?.reduce((sum, x) => sum + parseInt(x?.isFromServicePackage ? 0 : x?.rate || 0), 0);
@@ -122,43 +128,25 @@ export default function PaymentDetails({
       parseInt(selectedPackageData ? 0 : serviceDetails?.rate || 0) + getAddOnsRate() + parseInt(extraDiscount);
     return subTotal;
   };
+
   getSelectedPackage();
   const subTotal = calculateSubTotal();
-  const gratuityData = servicePaymentDetails?.gratuity;
-  const [gratuity, setGratuity] = useState(
-    gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT
-      ? gratuityData?.percentage
-      : (gratuityData?.paymentType?.toUpperCase() === GRATUITY.CASH ? GRATUITY.CASH : GRATUITY.DOLLAR) || 15
-  );
-  const isAdminTrue = () => {
-    return selectedSPALocation?.roles?.find((role) => role?.roleName?.toLowerCase() === "admin");
-  };
 
+  // calculating gratuity
   useEffect(() => {
-    if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
-      if (GRATUITY.CASH === gratuity) {
-        setGratuityAmount(0);
-      } else {
-        setGratuityAmount(
-          typeof gratuity === "string" && gratuity?.toLowerCase() === GRATUITY.DOLLAR
-            ? getPriceFormat(gratuityData?.gratuityAmount)
-            : getPriceFormat(subTotal * (Number(gratuity) / 100))
-        );
-      }
-      setCustomGratuityValue("");
-    } else if (gratuity === GRATUITY.CUSTOM) {
+    if (gratuityType === GRATUITY.CASH) {
       setGratuityAmount(0);
-      if (customGratuityValue && customGratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
-        setGratuityAmount(getPriceFormat(subTotal * (Number(customGratuityValue) / 100)));
-      } else if (customGratuityValue) {
-        setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
-      }
+    } else if (subTotal > 0 && gratuityType === GRATUITY.PERCENT && gratuityPercent) {
+      setGratuityAmount(getPriceFormat(subTotal * (Number(gratuityPercent) / 100)));
+    } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
+      setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
+    } else {
+      setGratuityAmount(0);
     }
-  }, [gratuity, customGratuityType, customGratuityValue, subTotal]);
+  }, [gratuityPercent, gratuityType, customGratuityValue, subTotal]);
 
   useEffect(() => {
     if (!clientData && customerDetails && customerDetails?.externalId) {
-      setLoading(true);
       dispatch(getClientDetails(customerDetails?.externalId))
         .unwrap()
         .then((resp) => {
@@ -166,7 +154,7 @@ export default function PaymentDetails({
           setCardSelected(
             _first(resp?.data?.cardOnFile?.filter((x) => x.paySourceId === Number(appointmentDetails?.paysourceId)))
           );
-          setLoading(false);
+          setIsLoading(false);
         })
         .catch((err) => {
           dispatch(
@@ -179,16 +167,25 @@ export default function PaymentDetails({
         });
     }
   }, []);
+
+  useEffect(() => {
+    setGratuityDetails(getGratuityType(gratuityType, gratuityPercent, customGratuityValue, gratuityAmount));
+  }, [gratuityType, gratuityPercent, gratuityAmount, customGratuityValue, subTotal]);
+
   const handleGratuityEdit = () => {
     setIsEdit(!isEdit);
-    setIsSaveEnable(false);
+  };
+
+  const isAdminTrue = () => {
+    return selectedSPALocation?.roles?.find((role) => role?.roleName?.toLowerCase() === "admin");
   };
   const isAdmin = isAdminTrue();
+
   const handleMarkAsDone = () => {
-    setIsMarkUpOpen(true);
+    setIsMarkPopUpOpen(true);
   };
   const handleClickClose = () => {
-    setIsMarkUpOpen(false);
+    setIsMarkPopUpOpen(false);
   };
 
   const handleUpdateClose = () => {
@@ -198,7 +195,7 @@ export default function PaymentDetails({
   };
 
   const handleYesButton = () => {
-    setIsMarkUpOpen(false);
+    setIsMarkPopUpOpen(false);
     if (isMarkAsPaid) {
       const payload = {
         updatedBy: getCachedUser().username?.toLowerCase(),
@@ -244,7 +241,7 @@ export default function PaymentDetails({
   };
 
   const markAsPaid = (payload) => {
-    setLoading(true);
+    setIsLoading(true);
     dispatch(updateMarkAsPaid(payload))
       .unwrap()
       .then((resp) => {
@@ -259,7 +256,9 @@ export default function PaymentDetails({
             type: "success"
           })
         );
-        setLoading(false);
+        if (isMarkAsPaid) {
+          setIsLoading(false);
+        }
         handleUpdateClose();
       })
       .catch((err) => {
@@ -270,13 +269,23 @@ export default function PaymentDetails({
             type: "error"
           })
         );
-        setLoading(false);
+        setIsLoading(false);
         handleUpdateClose();
       });
   };
   const options = ["Desk Staff", "Practitioner", "Others"];
   const handleSave = (e) => {
+    if (!isEmpty(updatedBy)) {
+      setIsUpdatedError(false);
+    } else {
+      setIsUpdatedError(true);
+    }
     if (!isEmpty(invoiceId)) {
+      setIsInvoiceEmptyError(false);
+    } else {
+      setIsInvoiceEmptyError(true);
+    }
+    if (!isEmpty(invoiceId) && !isEmpty(updatedBy)) {
       setIsValidForm(true);
       const payload = {
         updatedByType: updatedBy,
@@ -290,24 +299,22 @@ export default function PaymentDetails({
     } else {
       setIsValidForm(false);
     }
-    if (!isEmpty(updatedBy)) {
-      setIsUpdatedError(false);
-    } else {
-      setIsUpdatedError(true);
-    }
     e.preventDefault();
   };
 
   const handleCustomGratuityChange = (event) => {
     const inputValue = event.target.value;
-    setIsSaveEnable(true);
     // Validate the input using a regular expression
     const isValidInput = REGEX.CUSTOM_GRATUITY.test(inputValue);
-    if (isValidInput && inputValue) {
+    if (isValidInput) {
+      if (gratuityType === GRATUITY.PERCENT) {
+        setGratuityPercent(inputValue);
+      } else if (gratuityType === GRATUITY.DOLLAR) {
+        setGratuityPercent(0);
+      }
       setCustomGratuityValue(inputValue);
     }
   };
-
   const handleUpdateGratuity = () => {
     const payload = {
       body: {
@@ -315,7 +322,8 @@ export default function PaymentDetails({
         clientId: selectedEvent?.clientId?.toString(),
         payment: {
           paySourceId: null,
-          gratuity: getGratuityType(gratuity, customGratuityValue, customGratuityType, gratuityAmount)
+          gratuity: gratuityDetails,
+          discountCode: Number(appointmentDetails?.customer?.servicePaymentDetails?.discounts?.discountCodeId) || null
         }
       },
       params: {
@@ -326,6 +334,7 @@ export default function PaymentDetails({
   };
 
   const updateGratuityAPI = (payload) => {
+    setIsLoading(true);
     dispatch(updateGratuity(payload))
       .unwrap()
       .then((resp) => {
@@ -336,7 +345,7 @@ export default function PaymentDetails({
             type: "success"
           })
         );
-        setLoading(false);
+        setIsLoading(false);
         setIsEdit(false);
         setIsGratuityUpdated(true);
       })
@@ -348,7 +357,7 @@ export default function PaymentDetails({
             type: "error"
           })
         );
-        setLoading(false);
+        setIsLoading(false);
         setIsGratuityUpdated(false);
       });
   };
@@ -359,12 +368,15 @@ export default function PaymentDetails({
       setIsUpdatedError(true);
     }
     if (!isEmpty(invoiceId)) {
-      setIsValidForm(true);
+      setIsInvoiceEmptyError(false);
     } else {
-      setIsValidForm(false);
+      setIsInvoiceEmptyError(true);
     }
   }, [updatedBy, invoiceId]);
-
+  const matchedDiscountCode = servicePaymentDetails?.discounts;
+  const discountAmount = calculateDiscount(matchedDiscountCode?.discountAmount, subTotal, null)?.discountedAmount;
+  const afterDiscount = getPriceFormat(subTotal) - discountAmount?.toFixed(2);
+  const taxOnDiscount = calculateDiscount(serviceDetails?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2)
   return !isLoading ? (
     <>
       {/* Warning Confirm Dialog */}
@@ -463,7 +475,9 @@ export default function PaymentDetails({
                   </Select>
                 </FormControl>
                 {isUpdatedError && (
-                  <Typography sx={CalendarStyles().validationText}>{locales[language].UPDATED_BY_VALIDATION_MESSAGE}</Typography>
+                  <Typography sx={CalendarStyles().validationText}>
+                    {locales[language].UPDATED_BY_VALIDATION_MESSAGE}
+                  </Typography>
                 )}
                 <br />
                 <br />
@@ -480,7 +494,7 @@ export default function PaymentDetails({
               </Box>
             )}
           </Box>
-          {!isValidForm && (
+          {isInvoiceEmptyError && (
             <Typography sx={CalendarStyles().validationText}>{locales[language].INVOICE_VALIDATION_MESSAGE}</Typography>
           )}
         </form>
@@ -495,24 +509,22 @@ export default function PaymentDetails({
       </Dialog>
       <Paper variant="outlined" sx={CalendarStyles().paymentPaper}>
         {isMarkAsPaid ? (
-          <>
-            <Box sx={CalendarStyles().paymentSummaryContainer}>
-              <Typography sx={CalendarStyles().paymentSummaryText}>{locales[language].PAYMENT_SUMMARY}</Typography>
-              <Box sx={{ display: "flex" }}>
-                <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().paidButton}>
-                  {locales[language].PAID}
-                </Button>
-                <ExpandMoreIcon
-                  onClick={handleExpand}
-                  style={{
-                    cursor: "pointer",
-                    transform: isServicePaymentExpanded ? "rotate(-180deg)" : "rotate(0)",
-                    transition: "0.2s"
-                  }}
-                />
-              </Box>
+          <Box sx={CalendarStyles().paymentSummaryContainer}>
+            <Typography sx={CalendarStyles().paymentSummaryText}>{locales[language].PAYMENT_SUMMARY}</Typography>
+            <Box sx={{ display: "flex" }}>
+              <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().paidButton}>
+                {locales[language].PAID}
+              </Button>
+              <ExpandMoreIcon
+                onClick={handleExpand}
+                style={{
+                  cursor: "pointer",
+                  transform: isServicePaymentExpanded ? "rotate(-180deg)" : "rotate(0)",
+                  transition: "0.2s"
+                }}
+              />
             </Box>
-          </>
+          </Box>
         ) : (
           <>
             <Box sx={CalendarStyles().paymentSummaryContainer}>
@@ -564,7 +576,9 @@ export default function PaymentDetails({
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ ...CalendarStyles().paymentGridPadding, display: "flex" }}>
                   <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceName.toUpperCase()}</Typography>
-                  <img src={EditIconBlue} onClick={() => handleEditAppointment()} style={CalendarStyles().editIcon} />
+                  {!isMarkAsPaid && (
+                    <img src={EditIconBlue} onClick={() => handleEditAppointment()} style={CalendarStyles().editIcon} />
+                  )}{" "}
                 </Grid>
                 <Grid
                   item
@@ -595,7 +609,7 @@ export default function PaymentDetails({
                       return <div key={item?.id}>{item?.name}</div>;
                     })}
                   </Typography>
-                  {serviceDetails?.addons?.length > 0 && (
+                  {!isMarkAsPaid && serviceDetails?.addons?.length > 0 && (
                     <img
                       src={EditIconBlue}
                       onClick={() => handleEditAppointment(true)}
@@ -606,7 +620,6 @@ export default function PaymentDetails({
                 <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
                   <Typography sx={CalendarStyles().collapseTableBody}>
                     {serviceDetails?.addons?.map((item, key) => {
-                      // return <div key={item?.id}>{`${currencyCode}${getPriceFormat(item?.rate)}`}</div>;
                       return (
                         <div key={item?.id}>
                           {`${currencyCode}`}
@@ -660,9 +673,21 @@ export default function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${getPriceFormat(
-                totalTaxAmount.current
-              )}`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>
+                {currencyCode}
+                {matchedDiscountCode?.discountAmount > 0 ? calculateDiscount(serviceDetails?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2) : getPriceFormat(totalTaxAmount.current)}
+              </Typography>
+            </Grid>
+            <Grid
+              item
+              lg={6}
+              md={6}
+              sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
+            >
+              <Typography sx={CalendarStyles().collapseTablePurchaseText}>Discount {`(${appointmentDetails?.customer?.servicePaymentDetails?.discounts?.name})` || ""}</Typography>
+            </Grid>
+            <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
+              <Typography sx={CalendarStyles().paymentValue}>{discountAmount > 0 ? `- (${discountAmount?.toFixed(2)})` : 0}</Typography>
             </Grid>
             <Grid
               item
@@ -682,103 +707,36 @@ export default function PaymentDetails({
               </>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              <>
-                {gratuity && (
-                  <Typography sx={CalendarStyles().paymentValue}>
-                    {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
-                      ? (customGratuityType === currencyCode && " ") ||
-                        `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-                      : getPriceFormat(gratuity) > 0
-                      ? `(${getPriceFormat(gratuity)}${GRATUITY.CUSTOM_PERCENTAGE})`
-                      : ""}
-                    {currencyCode}
-                    {getPriceFormat(gratuityAmount)}
-                  </Typography>
-                )}
-              </>
+              {GRATUITY_PERCENTAGES.includes(gratuityPercent) || gratuityType === GRATUITY.PERCENT
+                ? `(${gratuityPercent}%)`
+                : ""}{" "}
+              {currencyCode}
+              {getPriceFormat(gratuityAmount)}
             </Grid>
             <Collapse in={isEdit} timeout="auto" unmountOnExit>
-              <Grid item lg={12} md={12} sx={{ paddingTop: "10px" }}>
-                <Box sx={{ display: "flex", gap: "8px" }}>
-                  {GRATUITY_PERCENTAGES.map((item) => {
-                    return (
-                      <Box
-                        sx={
-                          gratuity === item ? CalendarStyles().gratuitySelected : CalendarStyles().gratuityCollapseBox
-                        }
-                        key={item}
-                        onClick={() => {
-                          setGratuity(item);
-                          setIsSaveEnable(true);
-                        }}
-                      >
-                        <Typography sx={CalendarStyles().smallFont}>
-                          {item}
-                          {GRATUITY.CUSTOM_PERCENTAGE}
-                        </Typography>
-                      </Box>
-                    );
-                  })}
-                  <TextField
-                    onClick={() => {
-                      setGratuity(GRATUITY.CUSTOM);
-                    }}
-                    value={customGratuityValue}
-                    type="number"
-                    placeholder={locales[language].CUSTOM}
-                    onChange={handleCustomGratuityChange}
-                    InputProps={{
-                      sx: { padding: "0px", height: "33px", fontSize: "11px" },
-                      min: "0",
-                      step: "0.01",
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <FormControl>
-                            <Select
-                              onClick={() => {
-                                setGratuity(GRATUITY.CUSTOM);
-                              }}
-                              labelId="select-label"
-                              onChange={(e) => {
-                                setCustomGratuityType(e.target.value);
-                                setIsSaveEnable(true);
-                              }}
-                              sx={CalendarStyles().customGratuityDropdown}
-                              MenuProps={CommonStyleConstants().selectDropDownBG}
-                            >
-                              {CUSTOM_GRATUITY_OPTIONS.map((item) => {
-                                return (
-                                  <MenuItem key={item.value} value={item.key}>
-                                    {item.key}
-                                  </MenuItem>
-                                );
-                              })}
-                            </Select>
-                          </FormControl>
-                        </InputAdornment>
-                      )
-                    }}
-                  />
-
-                  <Box
-                    sx={
-                      gratuity === GRATUITY.CASH
-                        ? CalendarStyles().cashGratuitySelected
-                        : CalendarStyles().cashGratuityCollapseBox
-                    }
-                    onClick={() => {
-                      setGratuity(GRATUITY.CASH);
-                      setIsSaveEnable(true);
-                    }}
-                  >
-                    <Typography sx={CalendarStyles().smallFont}> {locales[language].CASH}</Typography>
-                  </Box>
-                </Box>
+              <Grid item lg={11} md={11} sx={{ padding: "10px 20px 0" }}>
+                <EditGratuity
+                  gratuityPercent={gratuityPercent}
+                  setGratuityType={setGratuityType}
+                  setGratuityPercent={setGratuityPercent}
+                  setCustomGratuityType={setCustomGratuityType}
+                  gratuityType={gratuityType}
+                  currencyCode={currencyCode}
+                  handleCustomGratuityChange={handleCustomGratuityChange}
+                  customGratuityValue={customGratuityValue}
+                  gratuityAmount={gratuityAmount}
+                  setCustomGratuityValue={setCustomGratuityValue}
+                />
               </Grid>
-              <Grid item lg={12} md={12} sx={{ ...CalendarStyles().gridAlignEnd, paddingTop: "10px" }}>
+              <Grid
+                item
+                lg={11}
+                md={11}
+                sx={{ ...CalendarStyles().gridAlignEnd, paddingTop: "10px", paddingRight: "20px" }}
+              >
                 <Box>
                   <Button
-                    disabled={!isSaveEnable}
+                    disabled={isDisableGratuitySave(gratuityDetails, gratuityData)}
                     type="button"
                     onClick={() => {
                       handleUpdateGratuity();
@@ -835,9 +793,10 @@ export default function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>{locales[language].GRAND_TOTAL}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography
-                sx={CalendarStyles().collapseTablePurchaseTotal}
-              >{`${currencyCode}${calculateGrandTotal()}`}</Typography>
+              <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>
+                {currencyCode}
+                {matchedDiscountCode?.discountAmount > 0 ? (parseFloat(afterDiscount) + (parseFloat(taxOnDiscount) + parseFloat(getPriceFormat(gratuityAmount))))?.toFixed(2) : calculateGrandTotal()}
+              </Typography>
             </Grid>
           </Grid>
         </Collapse>
@@ -847,3 +806,19 @@ export default function PaymentDetails({
     <Backdrop open={isLoading} />
   );
 }
+PaymentDetails.propTypes = {
+  appointmentDetails: PropTypes.object.isRequired,
+  servicePaymentDetails: PropTypes.object.isRequired,
+  serviceDetails: PropTypes.object.isRequired,
+  customerDetails: PropTypes.object.isRequired,
+  selectedEvent: PropTypes.object.isRequired,
+  setIsPaid: PropTypes.func.isRequired,
+  serviceName: PropTypes.string.isRequired,
+  currencyCode: PropTypes.string.isRequired,
+  setCardSelectionUpdated: PropTypes.func.isRequired,
+  handleEditAppointment: PropTypes.func.isRequired,
+  isPenaltyChecked: PropTypes.bool.isRequired,
+  servicePackageData: PropTypes.array.isRequired,
+  setIsGratuityUpdated: PropTypes.func.isRequired
+};
+export default PaymentDetails;

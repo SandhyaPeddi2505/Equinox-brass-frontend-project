@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Grid, Box, Typography, Checkbox, FormControlLabel, FormGroup, IconButton } from "@mui/material";
+import { Grid, Box, Typography, Checkbox, FormControlLabel, FormGroup } from "@mui/material";
 import FilterStyles from "../filterStyleConstant";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { useSelector } from "react-redux";
@@ -7,10 +7,9 @@ import { locales } from "@translations";
 import { Controller, useForm } from "react-hook-form";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
-import { Close } from "@mui/icons-material";
 
 const PractitionerTab = (props) => {
-  const { practitionerId, setPractitionerId, practitioner, handleClose } = props;
+  const { practitionerId, setPractitionerId, practitioner } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -79,53 +78,33 @@ const PractitionerTab = (props) => {
   };
 
   return (
-    <>
-      <Grid container spacing={4}>
-        <Grid item lg={12} md={12}>
-          <Box sx={FilterStyles().boxContentStyle}>
-            <Box sx={FilterStyles().boxContentChildStyle}>
-              <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
-                <Box>
-                  <Typography sx={FilterStyles().profileTypography}>{locales[language].PROVIDER}</Typography>
-                  <Typography variant="caption" sx={FilterStyles().profileDesc}>
-                    {locales[language].PROVIDER_CAPTION}
-                  </Typography>
-                </Box>
-                <IconButton
-                  aria-label="close"
-                  color="inherit"
-                  onClick={handleClose}
-                  sx={FilterStyles().practitionerIconClose}
-                >
-                  <Close sx={AppointmentStyles().appointmentClose} />
-                </IconButton>
-              </Box>
-            </Box>
-            <Box>
-              <SearchInput
-                placeholder={locales[language].SEARCH.concat(" ", locales[language].PROVIDER)}
-                label={locales[language].SEARCH.concat(" ", locales[language].PROVIDER)}
-                onChange={(e) => setSearchParam(e.target.value)}
-                sx={FilterStyles().searchBar}
-              />
-            </Box>
-            <Box sx={FilterStyles().customerIdContainer}>
-              <Controller
-                control={control}
-                name={""}
-                render={({ field }) => (
-                  <Box sx={{ display: "flex" }}>
-                    {male.length > 0 && getRadioOptions(male, PRACTITIONER_TYPES.MALE_LABEL, field)}
-                    {female.length > 0 && getRadioOptions(female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
-                    {nonBinary.length > 0 && getRadioOptions(nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
-                  </Box>
-                )}
-              />
-            </Box>
+    <Grid container spacing={4}>
+      <Grid item lg={12} md={12}>
+        <Box sx={FilterStyles().boxContentStyle}>
+          <Box>
+            <SearchInput
+              placeholder={locales[language].SEARCH.concat(" ", locales[language].PROVIDER)}
+              label={locales[language].SEARCH.concat(" ", locales[language].PROVIDER)}
+              onChange={(e) => setSearchParam(e.target.value)}
+              sx={FilterStyles().searchBar}
+            />
           </Box>
-        </Grid>
+          <Box sx={FilterStyles().customerIdContainer}>
+            <Controller
+              control={control}
+              name={""}
+              render={({ field }) => (
+                <Box sx={{ display: "flex" }}>
+                  {male.length > 0 && getRadioOptions(male, PRACTITIONER_TYPES.MALE_LABEL, field)}
+                  {female.length > 0 && getRadioOptions(female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
+                  {nonBinary.length > 0 && getRadioOptions(nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
+                </Box>
+              )}
+            />
+          </Box>
+        </Box>
       </Grid>
-    </>
+    </Grid>
   );
 };
 export default PractitionerTab;

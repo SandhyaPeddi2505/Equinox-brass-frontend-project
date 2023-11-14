@@ -32,7 +32,7 @@ const defaultProps = {
   columns: [],
   rows: [],
   id: "id",
-  paginationModel: { page: 0, pageSize: 5 },
+  paginationModel: { page: 0, pageSize: 25 },
   rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
   height: 372,
   autoHeight: false,
