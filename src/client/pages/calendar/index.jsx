@@ -841,6 +841,8 @@ const CalenderView = ({
     <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
   ) : (
     <>
+      {!unAvailableDummyEvents?.length && <Backdrop open={!unAvailableDummyEvents?.length} />}
+
       <FilterDialogTabs
         open={openFilter}
         onClose={() => setOpenFilter(false)}
