@@ -460,10 +460,10 @@ const userLocations2 = (props) => {
       if (obj?.roles?.length === 0) {
         count = count + 1;
       }
-      if (isDelete) {
+      if (isDelete && props.module !== "addUser") {
         count = 0;
       }
-      if (obj.isDefault) {
+      if (obj.isDefault && props.module !== "addUser") {
         count = 0;
       }
     });
