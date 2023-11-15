@@ -635,7 +635,7 @@ const userLocations2 = (props) => {
               <List>
                 <Typography sx={UserStyles().locationHeader}>{locales[language].LOCATIONS} </Typography>
               </List>
-              {assignedLoc?.map((obj) => {
+              {[...assignedLoc]?.sort((a, b) => a?.name.localeCompare(b?.name))?.map((obj) => {
                 return (
                   <List key={obj?.id} sx={UserStyles().userLocationList}>
                     <ListItem
