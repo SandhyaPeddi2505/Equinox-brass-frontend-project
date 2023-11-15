@@ -70,7 +70,8 @@ const AppointmentDetails = () => {
   const [isEditServices, setIsEditServices] = useState(false);
   const [currentStepInParent, setCurrentStepInParent] = useState(0);
   const [discountDetails, setDiscountDetails] = useState([]);
-
+  const [isDiscount, setIsDiscount] = useState(0);
+  const [selectedDiscount, setSelectedDiscount] = useState(null);
   const [servicePackageData, setServicePackageData] = useState(null);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
@@ -142,6 +143,8 @@ const AppointmentDetails = () => {
           setIsPaid(resp.customer?.isPaid);
           setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
           setIsPastAppointment(isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
+          setIsDiscount(resp?.customer?.servicePaymentDetails?.discounts?.discountAmount);
+          setSelectedDiscount(resp?.customer?.servicePaymentDetails?.discounts);
         } else {
           setIsLoading(false);
         }
@@ -280,6 +283,10 @@ const AppointmentDetails = () => {
           gratuityData={appointmentDetails?.customer?.servicePaymentDetails?.gratuity}
           setDiscountDetails={setDiscountDetails}
           discountDetails={discountDetails}
+          isDiscount={isDiscount}
+          setIsDiscount={setIsDiscount}
+          selectedDiscount={selectedDiscount}
+          setSelectedDiscount={setSelectedDiscount}
         />
       )}
 
@@ -476,7 +483,12 @@ const AppointmentDetails = () => {
             isPenaltyChecked={appointmentDetails?.isPenaltyChecked}
             servicePackageData={servicePackageData}
             setIsGratuityUpdated={setIsGratuityUpdated}
+            setDiscountDetails={setDiscountDetails}
             discountDetails={discountDetails}
+            isDiscount={isDiscount}
+            setIsDiscount={setIsDiscount}
+            selectedDiscount={selectedDiscount}
+            setSelectedDiscount={setSelectedDiscount}
           />
         </Grid>
       </Grid>

@@ -279,8 +279,8 @@ export default function EditBookingSummary({
                 <Close
                   sx={AppointmentStyles().rateCloseButton}
                   onClick={() => {
-                    setSelectedDiscount(initialDiscountValue || null);
-                    setIsDiscount(initialDiscountValue?.discountAmount || 0);
+                    setSelectedDiscount(null);
+                    setIsDiscount(0);
                     // initial discount here if coming from api
                   }}
                 />

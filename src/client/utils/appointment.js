@@ -584,5 +584,7 @@ export const calculateDiscount = (discount, amount, recurring) => {
     const discountAmount = servicesAmount * (discount / 100);
     const discountedTotal = servicesAmount - discountAmount;
     return { discountedTotal: Number(discountedTotal), discountedAmount: Number(discountAmount) };
+  } else {
+    return { discountedTotal: 0, discountedAmount: 0 };
   }
 };
