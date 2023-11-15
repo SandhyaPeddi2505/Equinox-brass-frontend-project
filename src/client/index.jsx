@@ -14,6 +14,14 @@ import App from "./app";
 // import css
 import "@assets/scss/index.scss";
 
+import { init as initApm } from "@elastic/apm-rum";
+
+initApm({
+  serviceName: "brass-frontend",
+  secretToken: process.env.ELASTIC_LOG_SECRET,
+  serverUrl: process.env.ELASTIC_LOG_URL,
+  environment: process.env.NODE_ENV // need to pass the environment
+});
 const root = ReactDOM.createRoot(document.getElementById("app-root"));
 root.render(
   <React.StrictMode>
