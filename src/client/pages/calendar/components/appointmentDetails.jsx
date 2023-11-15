@@ -175,7 +175,7 @@ const AppointmentDetails = () => {
         let addonsSubTotal = 0
         if(item.taxPercentage && isDiscount){
           addonsSubTotal += Number(item?.rate) - (Number(item?.rate) * isDiscount)/100;
-          totalTax += addonsSubTotal * Number(item.taxPercentage)/100;
+          totalTax += addonsSubTotal * Number(item?.taxPercentage)/100;
         }
       })
     }
