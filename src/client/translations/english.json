@@ -413,7 +413,7 @@
   "ADD_GIFT_CARD": "Add Gift Card",
   "RECURRING_EVENT": "Recurring event",
   "PRACTITIONERS": "Practitioners",
-  "PRACTITIONER_CREATION_RULE": "UKG ID and MOSO ID are required for Practitioner role",
+  "PRACTITIONER_CREATION_RULE": "UKG ID and Moso ID are required fields for a Practitioner role",
   "UKG_ID": "UKG ID",
   "EMPOLYEE_MOSO_ID": "Employee Moso ID",
   "CONFIRM_APPOINTMENT": "The appointment has been confirmed.",

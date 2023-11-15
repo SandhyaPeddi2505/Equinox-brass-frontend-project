@@ -537,7 +537,7 @@
   "EDIT_APPOINTMENT_FOR": "Modifier le rendez-vous pour",
   "EDIT_SERVICE_PACKAGE_COUNT_MSG": "sont sélectionnés dans un forfait régulier, le paiement sera donc effectué uniquement pour les forfaits réguliers.",
   "REASON_OF_CANCELATION": "Raison de l'annulation",
-  "PRACTITIONER_CREATION_RULE": "L’identifiant UKG et l’identifiant MOSO sont requis pour le rôle de praticienne",
+  "PRACTITIONER_CREATION_RULE": "UKG ID et Moso ID sont des champs obligatoires pour un rôle de praticienne",
   "UKG_ID": "Identifiant UKG",
   "EMPOLYEE_MOSO_ID": "Identifiant Moso de l'employé",
   "DELETE_ANATOMICAL_NOTE": "Vous souhaitez supprimer la note anatomique?",
