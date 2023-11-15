@@ -30,7 +30,8 @@ function EditExistingServices({
   isDiscount,
   setIsDiscount,
   selectedDiscount,
-  setSelectedDiscount
+  setSelectedDiscount,
+  taxWithDiscount
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -211,6 +212,7 @@ function EditExistingServices({
           setSelectedDiscount={setSelectedDiscount}
           selectedDiscount={selectedDiscount}
           initialDiscountValue={initialDiscountValue}
+          taxWithDiscount={taxWithDiscount}
         />
       )
     }

@@ -64,7 +64,8 @@ function PaymentDetails({
   setIsDiscount,
   selectedDiscount,
   setSelectedDiscount,
-  selectedServiceData
+  selectedServiceData,
+  taxWithDiscount
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -395,8 +396,7 @@ function PaymentDetails({
     setAnchorEl(null); // Close the menu
   };
 
-  const matchedDiscountCode = isDiscount;
-  const discountAmount = calculateDiscount(matchedDiscountCode, subTotal, null)?.discountedAmount;
+  const discountAmount = calculateDiscount(isDiscount, subTotal, null)?.discountedAmount;
   const afterDiscount = getPriceFormat(subTotal) - discountAmount?.toFixed(2);
   const taxOnDiscount = calculateDiscount(serviceDetails?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2);
 
@@ -698,9 +698,7 @@ function PaymentDetails({
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
               <Typography sx={CalendarStyles().paymentValue}>
                 {currencyCode}
-                {matchedDiscountCode > 0
-                  ? calculateDiscount(serviceDetails?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2)
-                  : getPriceFormat(totalTaxAmount.current)}
+                {isDiscount > 0 ? taxWithDiscount : getPriceFormat(totalTaxAmount.current)}
               </Typography>
             </Grid>
             <Grid
@@ -868,10 +866,10 @@ function PaymentDetails({
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
               <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>
                 {currencyCode}
-                {matchedDiscountCode > 0
+                {isDiscount > 0
                   ? (
                       parseFloat(afterDiscount) +
-                      (parseFloat(taxOnDiscount) + parseFloat(getPriceFormat(gratuityAmount)))
+                      (parseFloat(taxWithDiscount) + parseFloat(getPriceFormat(gratuityAmount)))
                     )?.toFixed(2)
                   : calculateGrandTotal()}
               </Typography>
