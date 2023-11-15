@@ -491,6 +491,9 @@ const BookingSummaryDialog = ({
                     isSkipCard={isSkipCard}
                     isCardAdded={isCardAdded}
                     isBtnEnable={isBtnEnable}
+                    isDiscount={isDiscount}
+                    calculateGrandTotal={calculateGrandTotal}
+                    grandTotalValue={grandTotalValue}
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>
