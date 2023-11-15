@@ -27,7 +27,7 @@ export default function EditBookingSummary({
   setIsDiscount,
   selectedDiscount,
   setSelectedDiscount,
-  initialDiscountValue
+  taxWithDiscount
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
@@ -279,8 +279,8 @@ export default function EditBookingSummary({
                 <Close
                   sx={AppointmentStyles().rateCloseButton}
                   onClick={() => {
-                    setSelectedDiscount(initialDiscountValue || null);
-                    setIsDiscount(initialDiscountValue?.discountAmount || 0);
+                    setSelectedDiscount(null);
+                    setIsDiscount(0);
                     // initial discount here if coming from api
                   }}
                 />
@@ -298,7 +298,7 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingDigitStyle}>
           {currencyCode}
-          {isDiscount > 0 ? calculateDiscount(selectedServiceData?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2) : getPriceFormat(totalTax)}
+          {isDiscount > 0 ? taxWithDiscount : getPriceFormat(totalTax)}
         </Grid>
         <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}></Grid>
         <Grid item lg={12}>
@@ -343,7 +343,7 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingGrandTotalValue}>
           {currencyCode}
-          {isDiscount > 0 ? (parseFloat(afterDiscount) + (parseFloat(taxOnDiscount) + parseFloat(getPriceFormat(gratuityAmount))))?.toFixed(2) : Number(grandTotalBeforeDiscount)?.toFixed(2)}
+          {isDiscount > 0 ? (parseFloat(afterDiscount) + (parseFloat(taxWithDiscount) + parseFloat(getPriceFormat(gratuityAmount))))?.toFixed(2) : Number(grandTotalBeforeDiscount)?.toFixed(2)}
         </Grid>
         <Grid item lg={1}></Grid>
       </Grid>

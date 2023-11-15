@@ -24,7 +24,10 @@ function PaymentDetails({
   isSkipCard,
   setIsSkipCard,
   isCardAdded,
-  isBtnEnable
+  isBtnEnable,
+  isDiscount,
+  grandTotalValue,
+  calculateGrandTotal
 }) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
   const customerListData = useSelector((state) => state.addNewClientReducer?.addClientListing?.data?.data);
@@ -222,7 +225,7 @@ function PaymentDetails({
         <Typography sx={AppointmentStyles().paymentCardDescription}>
           {" "}
           {locales[language].PLEASE_SELECT_CARD} {currencyCode}
-          {grandTotal}
+          {isDiscount > 0 ? grandTotalValue : calculateGrandTotal()}
         </Typography>
         <RadioGroup
           onChange={handleCardChange}
