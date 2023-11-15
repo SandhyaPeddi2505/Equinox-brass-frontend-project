@@ -537,18 +537,17 @@
   "EDIT_APPOINTMENT_FOR": "Modifier le rendez-vous pour",
   "EDIT_SERVICE_PACKAGE_COUNT_MSG": "sont sélectionnés dans un forfait régulier, le paiement sera donc effectué uniquement pour les forfaits réguliers.",
   "REASON_OF_CANCELATION": "Raison de l'annulation",
-  "PRACTITIONER_CREATION_RULE": "ID UKG ou ID MOSO requis pour le rôle de praticien",
+  "PRACTITIONER_CREATION_RULE": "ID UKG et ID MOSO requis pour le rôle de praticien",
   "UKG_ID": "Identifiant UKG",
   "EMPOLYEE_MOSO_ID": "Identifiant Moso de l'employé",
   "DELETE_ANATOMICAL_NOTE": "Vous souhaitez supprimer la note anatomique?",
   "SERVICE_PRICE_SYNC_SUCCESS": "Les prix des services ont été synchronisés avec succès.",
   "VIEW_ANATOMICAL_NOTE": "Voir la note anatomique",
-  "SHOW_MORE":"Montre plus",
-  "SHOW_LESS":"Montrer moins",
-  "UPDATED_BY_VALIDATION_MESSAGE":"Veuillez sélectionner Mis à jour par",
+  "SHOW_MORE": "Montre plus",
+  "SHOW_LESS": "Montrer moins",
+  "UPDATED_BY_VALIDATION_MESSAGE": "Veuillez sélectionner Mis à jour par",
   "SKIP_CARD": "Ignorer la sélection de la carte",
   "GENERAL_NOTES": "Remarques générales",
   "SOAP_NOTES": "Notes sur le savon",
-  "RECURRING_APPOINTMENT_DISCOUNT_NOTE":"La réduction ne s'appliquera que pour la première occurrence de rendez-vous récurrents."
-
+  "RECURRING_APPOINTMENT_DISCOUNT_NOTE": "La réduction ne s'appliquera que pour la première occurrence de rendez-vous récurrents."
 }
