@@ -90,7 +90,7 @@ const CalenderView = ({
   const [showMyCalendar, setShowMyCalendar] = useState(staffCalenderState);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
-  const [calendarView, setView] = useState(staffCalendarView || CALENDER_VIEWS.DAY);
+  const [calendarView, setCalendarView] = useState(staffCalendarView || CALENDER_VIEWS.DAY);
   const [scrollToLeft, setScrollToLeft] = useState(0);
   const [scrollWidth, setScrollWidth] = useState();
   const [cancelledEvents, setCancelledEvents] = useState([]);
@@ -98,15 +98,14 @@ const CalenderView = ({
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
   const [isShowMyCalendarButton, setIsShowMyCalendarButton] = useState(false);
-  const [weekStartDate, setWeekStart] = useState(() => {
+  const [weekStartDate, setWeekStartDate] = useState(() => {
     const initialState = selectedDate || new Date();
     return moment(initialState).startOf("week").format();
   });
-
   const [unAvailableDummyEvents, setUnAvailableDummyEvents] = useState([]);
   const [availabilityData, setAvailabilityData] = useState({});
   const [practitionerAvailabilities, setPractitionerAvailabilities] = useState(null);
-  const [availabilePractitioners, setAvailablePractitioners] = useState([]);
+  const [availablePractitioners, setAvailablePractitioners] = useState([]);
   const navigate = useNavigate();
   let selectedLocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -123,7 +122,7 @@ const CalenderView = ({
     if (isRescheduled) {
       if (calendarView === CALENDER_VIEWS.WEEK) {
         const momentWeekStartDate = moment(isRescheduled).startOf("week").format();
-        setWeekStart(momentWeekStartDate);
+        setWeekStartDate(momentWeekStartDate);
         fetchWeekEvents(momentWeekStartDate);
       } else {
         fetchDayEvents(isRescheduled);
@@ -135,12 +134,10 @@ const CalenderView = ({
   useEffect(() => {
     if (filters) {
       fetchFilteredEvents(filters);
+    } else if (staffCalendarView === CALENDER_VIEWS.WEEK) {
+      fetchWeekEvents();
     } else {
-      if (staffCalendarView === CALENDER_VIEWS.WEEK) {
-        fetchWeekEvents();
-      } else {
-        fetchDayEvents();
-      }
+      fetchDayEvents();
     }
   }, []);
 
@@ -679,13 +676,15 @@ const CalenderView = ({
     setDefaultDate(lastDate);
     selectedFilter.date = dayjs(lastDate);
     setSelectedFilter(selectedFilter);
+    setUnAvailableDummyEvents([]);
+    setAvailabilityData({});
     if (filterApplied) {
       const data = filters;
       data.date = moment(lastDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
       setFilters(data);
       fetchFilteredEvents(data);
     } else fetchDayEvents(lastDate);
-    setWeekStart(moment(lastDate).startOf("week").format());
+    setWeekStartDate(moment(lastDate).startOf("week").format());
   };
 
   const handleNextDay = () => {
@@ -693,13 +692,15 @@ const CalenderView = ({
     setDefaultDate(nextDate);
     selectedFilter.date = dayjs(nextDate);
     setSelectedFilter(selectedFilter);
+    setUnAvailableDummyEvents([]);
+    setAvailabilityData({});
     if (filterApplied) {
       const data = filters;
       data.date = moment(nextDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
       setFilters(data);
       fetchFilteredEvents(data);
     } else fetchDayEvents(nextDate);
-    setWeekStart(moment(nextDate).startOf("week").format());
+    setWeekStartDate(moment(nextDate).startOf("week").format());
   };
 
   const showOnlyMyCalendar = () => {
@@ -707,12 +708,12 @@ const CalenderView = ({
     setAvailabilityData({});
     setUnAvailableDummyEvents([]);
     if (calendarView === CALENDER_VIEWS.WEEK) {
-      setView(CALENDER_VIEWS.DAY);
+      setCalendarView(CALENDER_VIEWS.DAY);
     }
     // fetchDayEvents();
   };
   const changeCalendarView = (e) => {
-    setView(e.target.value.toString());
+    setCalendarView(e.target.value.toString());
     if (e.target.value === "week") {
       fetchWeekEvents();
     } else {
@@ -746,12 +747,12 @@ const CalenderView = ({
 
   const handleBeforeWeek = () => {
     const prevWeek = getMomentDate(moment(weekStartDate).add(-7, "days"));
-    setWeekStart(prevWeek);
+    setWeekStartDate(prevWeek);
     fetchWeekEvents(prevWeek);
   };
   const handleNextWeek = () => {
     const nextWeek = getMomentDate(moment(weekStartDate).add(7, "days"));
-    setWeekStart(nextWeek);
+    setWeekStartDate(nextWeek);
     fetchWeekEvents(nextWeek);
   };
 
@@ -772,9 +773,9 @@ const CalenderView = ({
     setDefaultDate(date);
     selectedFilter.date = dayjs(date);
     setSelectedFilter(selectedFilter);
-    setWeekStart(moment(date).startOf("week").format());
+    setWeekStartDate(moment(date).startOf("week").format());
     if (filterApplied) {
-      if (calendarView === CALENDER_VIEWS.WEEK) setView(CALENDER_VIEWS.DAY);
+      if (calendarView === CALENDER_VIEWS.WEEK) setCalendarView(CALENDER_VIEWS.DAY);
       const data = filters;
       data.date = moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT);
       setFilters(data);
@@ -975,7 +976,7 @@ const CalenderView = ({
         setFilteredData(flatten(tempEvents));
         setFilterApplied(true);
         setIsLoading(false);
-        if (calendarView === CALENDER_VIEWS.WEEK) setView(CALENDER_VIEWS.DAY);
+        if (calendarView === CALENDER_VIEWS.WEEK) setCalendarView(CALENDER_VIEWS.DAY);
       })
       .catch((err) => {
         setOpenFilter(false);
@@ -1013,14 +1014,16 @@ const CalenderView = ({
       } else if (practitionerAvailabilities?.length) {
         let resources = [];
         practitionerAvailabilities.forEach((item) => {
-          resources.push({
-            ...item,
-            count: 0,
-            employeeId: item.employeeId?.toString(),
-            resourceId: item.employeeId?.toString(),
-            fName: item?.firstName.toLowerCase(),
-            lName: item?.lastName.toLowerCase()
-          });
+          if (item?.availability?.filter((e) => e.slots)?.length) {
+            resources.push({
+              ...item,
+              count: 0,
+              employeeId: item.employeeId?.toString(),
+              resourceId: item.employeeId?.toString(),
+              fName: item?.firstName.toLowerCase(),
+              lName: item?.lastName.toLowerCase()
+            });
+          }
           modifiedData[item.employeeId] = { employeeId: item.employeeId, availability: item.availability };
           setAvailablePractitioners(resources);
         });
@@ -1067,18 +1070,19 @@ const CalenderView = ({
   const calendarEvents = filterApplied
     ? getAllEvents(filteredData, unAvailableDummyEvents)
     : getAllEvents(myEvents, unAvailableDummyEvents);
+
   const resourcesData = filterApplied
     ? filteredResources
-    : (resourceMap?.length && resourceMap) || availabilePractitioners;
-
+    : (resourceMap?.length && resourceMap) || availablePractitioners;
   return isLoading || isPractitionerAvailabilitiesLoading ? (
     <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
   ) : (
     <>
+      {!unAvailableDummyEvents?.length && <Backdrop open={!unAvailableDummyEvents?.length} />}
       <FilterDialogTabs
         open={openFilter}
         onClose={() => setOpenFilter(false)}
-        practitionersData={resourceMap?.length ? resourceMap : availabilePractitioners}
+        practitionersData={resourceMap?.length ? resourceMap : availablePractitioners}
         filterData={filterData}
         setOpenFilter={setOpenFilter}
         setFilterApplied={setFilterApplied}
@@ -1093,7 +1097,6 @@ const CalenderView = ({
         expanded={expanded}
         setExpanded={setExpanded}
       />
-
       <ClientCancelAppointment
         open={showCancelEventPopup}
         closeDialog={() => setShowCancelEventPopup(false)}
@@ -1317,7 +1320,6 @@ const CalenderView = ({
           </Select>
         </Box>
       </Box>
-
       {showMyCalendar && (
         <>
           {cancelledEvents?.filter((item) => item.employeeId === currentUserId)?.length > 0 && (
@@ -1334,7 +1336,6 @@ const CalenderView = ({
           )}
         </>
       )}
-
       <Box sx={CalendarStyles().calendarContainer}>
         {!showMyCalendar && (
           <div className={calendarView === CALENDER_VIEWS.DAY ? "staffDayView" : "staffWeekView"}>
@@ -1526,7 +1527,7 @@ const CalenderView = ({
             setSelectedService={setSelectedService}
             successData={successData}
             setSuccessData={setSuccessData}
-            setDate={calendarView === "week" ? setWeekStart : setDefaultDate}
+            setDate={calendarView === "week" ? setWeekStartDate : setDefaultDate}
             isWeekView={calendarView === "week"}
           />
         </Popover>
