@@ -1,9 +1,8 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, Divider } from "@mui/material";
 import { DATE_CONFIG, NOTE_TYPES, Permission, constants } from "@config/app-config";
 import { decryptBase64ToJSONArray, decryptData } from "@utils/common";
 
 import CalendarStyles from "../../calendarStyleConstants";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import React, { useState } from "react";
 import { locales } from "@translations";
 import moment from "moment";
