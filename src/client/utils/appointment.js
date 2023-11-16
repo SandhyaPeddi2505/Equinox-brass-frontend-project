@@ -214,7 +214,7 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
   }
   return total;
 }
-export function getServicesTotalTax(services, validServices, servicesWithRecurring, isDiscount) {
+export function getServicesTotalTax(services, validServices, servicesWithRecurring) {
   let totalTax = 0;
   if (services.length) {
     services.forEach((item) => {
@@ -237,8 +237,7 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
           }
           if (!validServiceData?.isPackage) {
             // Service tax
-            const basePrice = isDiscount ? calculateDiscount(isDiscount, item?.basePrice, null)?.discountedTotal : item?.basePrice;
-            totalTax += (Number(basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
+            totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
           }
         }
       }

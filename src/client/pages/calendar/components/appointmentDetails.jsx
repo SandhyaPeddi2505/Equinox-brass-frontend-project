@@ -38,7 +38,6 @@ import moment from "moment";
 import IntakeForm from "./intakeForm";
 import EditExistingServices from "./editAppointment";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
-import { getServiceDiscounts } from "@redux/slices/appointmentSlice";
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -69,11 +68,7 @@ const AppointmentDetails = () => {
   const [cardSelectionUpdated, setCardSelectionUpdated] = useState(null);
   const [isEditServices, setIsEditServices] = useState(false);
   const [currentStepInParent, setCurrentStepInParent] = useState(0);
-  const [discountDetails, setDiscountDetails] = useState([]);
-  const [isDiscount, setIsDiscount] = useState(0);
-  const [selectedDiscount, setSelectedDiscount] = useState(null);
   const [servicePackageData, setServicePackageData] = useState(null);
-  const [taxWithDiscount, setTaxWithDiscount] = useState(null);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -91,26 +86,6 @@ const AppointmentDetails = () => {
     userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
   }
 
-  // Get Discounts
-  useEffect(() => {
-    setIsLoading(true);
-    dispatch(getServiceDiscounts())
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-        setDiscountDetails(resp);
-      })
-      .catch((err) => {
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-      });
-  }, []);
   // Get Cancellation Reasons
   useEffect(() => {
     dispatch(getCancelReasons())
@@ -144,8 +119,6 @@ const AppointmentDetails = () => {
           setIsPaid(resp.customer?.isPaid);
           setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
           setIsPastAppointment(isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
-          setIsDiscount(resp?.customer?.servicePaymentDetails?.discounts?.discountAmount);
-          setSelectedDiscount(resp?.customer?.servicePaymentDetails?.discounts);
         } else {
           setIsLoading(false);
         }
@@ -161,26 +134,6 @@ const AppointmentDetails = () => {
         );
       });
   };
-
-  useEffect(() => {
-    let subTotal = 0;
-    let totalTax = 0;
-    const servicesTax = Number(customerData?.serviceDetail?.taxPercentage);
-    if(servicesTax && isDiscount){
-      subTotal += Number(customerData?.serviceDetail?.rate) - (Number(customerData?.serviceDetail?.rate) * isDiscount)/100;
-      totalTax = subTotal * servicesTax/100;
-    }
-    if(customerData.serviceDetail?.addons?.length){
-      customerData.serviceDetail?.addons?.map((item)=>{
-        let addonsSubTotal = 0
-        if(item.taxPercentage && isDiscount){
-          addonsSubTotal += Number(item?.rate) - (Number(item?.rate) * isDiscount)/100;
-          totalTax += addonsSubTotal * Number(item?.taxPercentage)/100;
-        }
-      })
-    }
-    setTaxWithDiscount(totalTax);
-  }, [isDiscount, customerData]);
 
   const getServicePackageDetails = (locationId, clientId) => {
     setIsLoading(true);
@@ -302,13 +255,6 @@ const AppointmentDetails = () => {
           servicePackageData={servicePackageData}
           currencyCode={currencyCode}
           gratuityData={appointmentDetails?.customer?.servicePaymentDetails?.gratuity}
-          setDiscountDetails={setDiscountDetails}
-          discountDetails={discountDetails}
-          isDiscount={isDiscount}
-          setIsDiscount={setIsDiscount}
-          selectedDiscount={selectedDiscount}
-          setSelectedDiscount={setSelectedDiscount}
-          taxWithDiscount={taxWithDiscount}
         />
       )}
 
@@ -505,14 +451,6 @@ const AppointmentDetails = () => {
             isPenaltyChecked={appointmentDetails?.isPenaltyChecked}
             servicePackageData={servicePackageData}
             setIsGratuityUpdated={setIsGratuityUpdated}
-            setDiscountDetails={setDiscountDetails}
-            discountDetails={discountDetails}
-            isDiscount={isDiscount}
-            setIsDiscount={setIsDiscount}
-            selectedDiscount={selectedDiscount}
-            setSelectedDiscount={setSelectedDiscount}
-            taxWithDiscount={taxWithDiscount}
-
           />
         </Grid>
       </Grid>

@@ -12,14 +12,11 @@ import {
   Paper,
   Select,
   TextField,
-  Typography,
-  Menu,
-  IconButton 
+  Typography 
 } from "@mui/material";
 import { GRATUITY, GRATUITY_PERCENTAGES, REGEX, successMessage, STATUS_CHECKS } from "@config/app-config";
 import { getPriceFormat, getGratuityType } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import { Close, KeyboardArrowDown } from "@mui/icons-material";
 import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
@@ -28,7 +25,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { getCachedUser } from "@config/msal-auth";
 import { getDateTime } from "@utils/date.js";
-import { getFullName, getSelectedServicePackage, calculateDiscount } from "@utils/appointment.js";
+import { getFullName, getSelectedServicePackage } from "@utils/appointment.js";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { updateMarkAsPaid, updateGratuity } from "@redux/slices/universalCalendar.slice";
@@ -44,7 +41,6 @@ import MarkAsPaidDetails from "./markAsPaidDetails";
 import EditGratuity from "./editAppointment/editGratuity";
 import PropTypes from "prop-types";
 import { isDisableGratuitySave } from "@utils/appointmentTabs";
-import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 function PaymentDetails({
   appointmentDetails,
   servicePaymentDetails,
@@ -58,14 +54,7 @@ function PaymentDetails({
   handleEditAppointment,
   isPenaltyChecked,
   servicePackageData,
-  setIsGratuityUpdated,
-  discountDetails,
-  isDiscount,
-  setIsDiscount,
-  selectedDiscount,
-  setSelectedDiscount,
-  selectedServiceData,
-  taxWithDiscount
+  setIsGratuityUpdated
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -84,8 +73,6 @@ function PaymentDetails({
   const [clientData, setClientData] = useState(null);
   const [isUpdatedError, setIsUpdatedError] = useState(false);
   const [isInvoiceEmptyError, setIsInvoiceEmptyError] = useState(false);
-  const [anchorEl, setAnchorEl] = useState(null);
-  const open = Boolean(anchorEl);
   const totalTaxAmount = useRef(0);
   let selectedPackageData = null;
   const getSelectedPackage = () => {
@@ -332,8 +319,7 @@ function PaymentDetails({
         clientId: selectedEvent?.clientId?.toString(),
         payment: {
           paySourceId: null,
-          gratuity: gratuityDetails,
-          discountCode: Number(selectedDiscount?.discountCodeId) || 0
+          gratuity: gratuityDetails
         }
       },
       params: {
@@ -383,22 +369,6 @@ function PaymentDetails({
       setIsInvoiceEmptyError(true);
     }
   }, [updatedBy, invoiceId]);
-
-  const handleClickDiscount = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleCloseDiscount = () => {
-    setAnchorEl(null);
-  };
-  const handleMenuItemClick = (item) => {
-    setSelectedDiscount(item);
-    setIsDiscount(item?.discountAmount);
-    setAnchorEl(null); // Close the menu
-  };
-
-  const discountAmount = calculateDiscount(isDiscount, subTotal, null)?.discountedAmount;
-  const afterDiscount = getPriceFormat(subTotal) - discountAmount?.toFixed(2);
-  const taxOnDiscount = calculateDiscount(serviceDetails?.taxPercentage, afterDiscount, null)?.discountedAmount?.toFixed(2);
 
   return !isLoading ? (
     <>
@@ -696,69 +666,9 @@ function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              <Typography sx={CalendarStyles().paymentValue}>
-                {currencyCode}
-                {isDiscount > 0 ? taxWithDiscount : getPriceFormat(totalTaxAmount.current)}
-              </Typography>
-            </Grid>
-            <Grid
-              item
-              lg={6}
-              md={6}
-              sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
-            >
-              {discountDetails?.discounts?.length > 0 && (
-                <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                  <Typography sx={CalendarStyles().collapseTablePurchaseText} onClick={handleClickDiscount}>
-                    {selectedDiscount?.name ? (
-                      `Discounts (${selectedDiscount?.name})`
-                    ) : (
-                      <>
-                        Discount
-                        <IconButton
-                          sx={{ paddingTop: "0" }}
-                          aria-label="expand row"
-                          size="small"
-                          onClick={handleClickDiscount}
-                        >
-                          <KeyboardArrowDown />
-                        </IconButton>
-                      </>
-                    )}
-                  </Typography>
-                  <Menu
-                    id="basic-menu"
-                    anchorEl={anchorEl}
-                    open={open}
-                    onClose={handleCloseDiscount}
-                    MenuListProps={{ "aria-labelledby": "basic-button" }}
-                  >
-                    {discountDetails?.discounts?.map((item) => (
-                      <MenuItem key={item?.discountCodeId} onClick={() => handleMenuItemClick(item)}>
-                        {item?.name}
-                      </MenuItem>
-                    ))}
-                  </Menu>
-                </Box>
-              )}
-            </Grid>
-            <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
-              {!isEmpty(selectedDiscount) && (
-                <>
-                  <Box sx={{ display: "flex", justifyContent: "end" }}>
-                    <Typography sx={CalendarStyles().paymentValue}>
-                      {discountAmount > 0 ? `- (${discountAmount?.toFixed(2)})` : 0}
-                    </Typography>
-                    <Close
-                      sx={AppointmentStyles().rateCloseButton}
-                      onClick={() => {
-                        setSelectedDiscount(null);
-                        setIsDiscount(0);
-                      }}
-                    />
-                  </Box>
-                </>
-              )}
+              <Typography sx={CalendarStyles().paymentValue}>{`${currencyCode}${getPriceFormat(
+                totalTaxAmount.current
+              )}`}</Typography>
             </Grid>
             <Grid
               item
@@ -864,15 +774,9 @@ function PaymentDetails({
               <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>{locales[language].GRAND_TOTAL}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>
-                {currencyCode}
-                {isDiscount > 0
-                  ? (
-                      parseFloat(afterDiscount) +
-                      (parseFloat(taxWithDiscount) + parseFloat(getPriceFormat(gratuityAmount)))
-                    )?.toFixed(2)
-                  : calculateGrandTotal()}
-              </Typography>
+              <Typography
+                sx={CalendarStyles().collapseTablePurchaseTotal}
+              >{`${currencyCode}${calculateGrandTotal()}`}</Typography>
             </Grid>
           </Grid>
         </Collapse>
