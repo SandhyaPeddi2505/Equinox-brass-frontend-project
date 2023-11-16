@@ -110,6 +110,7 @@ function BookingSummaryRightPanel({
         return GRATUITY.CUSTOM_PERCENTAGE;
     }
   };
+
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>

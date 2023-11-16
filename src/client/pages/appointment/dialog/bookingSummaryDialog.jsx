@@ -9,7 +9,7 @@ import {
   updateAppointment,
   zeroDollarTransaction
 } from "@redux/slices/appointmentSlice";
-import { encryptData, getCurrencyByLocationId } from "@utils/common";
+import { encryptData, getCurrencyByLocationId, getCountryCodeByLocationId } from "@utils/common";
 import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
@@ -53,7 +53,8 @@ const BookingSummaryDialog = ({
   const [recurringCharges, setRecurringCharges] = useState(0);
   const [isShowRecurringCharges, setIsShowRecurringCharges] = useState(false);
   const [gratuityType, setGratuityType] = useState(GRATUITY.PERCENT);
-  const [gratuityPercent, setGratuityPercent] = useState(DEFAULT_GRATUITY_PERCENTAGE);
+  const countryCode = getCountryCodeByLocationId(location?.id);
+  const [gratuityPercent, setGratuityPercent] = useState(countryCode === "UK" ? 0 : DEFAULT_GRATUITY_PERCENTAGE);
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const [servicesTotalAmount, setServicesTotalAmount] = useState(0);
@@ -62,6 +63,8 @@ const BookingSummaryDialog = ({
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const [cardSelected, setCardSelected] = useState(null);
   const [isCardAdded, setIsCardAdded] = useState(false);
+  const [isSkipCard, setIsSkipCard] = useState(false);
+  const [isBtnEnable, setIsBtnEnable] = useState(false);
   const [clientCardsListData, setClientCardsList] = useState(clientCardsList);
   const currencyCode = getCurrencyByLocationId(location?.id, true);
   const handleCardChange = (event) => {
@@ -104,6 +107,7 @@ const BookingSummaryDialog = ({
             })
           );
           handleIsCardAdded(true);
+          setIsBtnEnable(true);
         } else {
           setIsLoading(false);
           dispatch(
@@ -115,6 +119,7 @@ const BookingSummaryDialog = ({
           );
           handleIsCardAdded(false);
           setCardSelected(null);
+          setIsBtnEnable(false);
         }
       })
       .catch((err) => {
@@ -128,6 +133,7 @@ const BookingSummaryDialog = ({
         );
         handleIsCardAdded(false);
         setCardSelected(null);
+        setIsBtnEnable(false);
       });
   };
 
@@ -271,7 +277,9 @@ const BookingSummaryDialog = ({
                 clientId: customerDetails.clientId,
                 notes: "",
                 payment: {
-                  paySourceId: clientDetailsData?.cardOnFile?.length
+                  paySourceId: isSkipCard
+                    ? null
+                    : clientDetailsData?.cardOnFile?.length
                     ? clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))
                         ?.paySourceId
                     : null,
@@ -423,6 +431,11 @@ const BookingSummaryDialog = ({
                     cardSelected={cardSelected}
                     handleIsCardAdded={handleIsCardAdded}
                     setClientCardsList={setClientCardsList}
+                    setIsCardAdded={setIsCardAdded}
+                    setIsSkipCard={setIsSkipCard}
+                    isSkipCard={isSkipCard}
+                    isCardAdded={isCardAdded}
+                    isBtnEnable={isBtnEnable}
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>

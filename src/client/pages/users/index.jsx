@@ -1,17 +1,16 @@
 import "./index.scss";
 
 import { ACTION_OPTIONS, successMessage, constants } from "@config/app-config";
-import { Box, Button, Checkbox, Chip, Switch, TextField } from "@mui/material";
+import { Box, Button, Chip, TextField } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
-import { DisabledByDefaultRounded, KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
+import { Search } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
-import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
+import { deleteUser, getUsers } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 import Backdrop from "@components/loader";
-import CommonStyleConstants from "../../components/CommonStyleConstants";
 import InputAdornment from "@mui/material/InputAdornment";
 import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
@@ -27,14 +26,14 @@ const Users = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [userList, setUserList] = useState([]);
-  const [isDeleteOpen, setDeleteOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [rowRecord, setRowRecord] = useState({});
-  const [isDetailsDialogOpen, setDetailsOpen] = useState(false);
+  const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
   const [openCreate, setOpenCreate] = useState(false);
   const [filteredList, setFilteredList] = useState(userList);
-  const [searchedValue, setsearchedValue] = useState("");
+  const [searchedValue, setSearchedValue] = useState("");
   const [isEdit, setIsEdit] = useState(false);
-  const [showInactiveUsers, setShow] = useState(false);
+  const [showInactiveUsers, setShowInactiveUsers] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const selectedSpaLocation = decryptBase64ToJSONArray(
@@ -82,9 +81,9 @@ const Users = () => {
   }, []);
   const handleAction = (rowData, option, event) => {
     setRowRecord(rowData);
-    setDetailsOpen(false);
+    setIsDetailsDialogOpen(false);
     if (option === ACTION_OPTIONS.DELETE) {
-      setDeleteOpen(!isDeleteOpen);
+      setIsDeleteOpen(!isDeleteOpen);
     } else if (option === ACTION_OPTIONS.EDIT) {
       viewDetails(rowData);
     }
@@ -92,7 +91,7 @@ const Users = () => {
   const navigations = useSelector((state) => state.navigationMenus);
 
   const createdBy = navigations?.data?.userId;
- 
+
   const CustomTooltip = styled(({ className, ...props }) => <Tooltip {...props} classes={{ popper: className }} />)(
     ({ theme }) => ({
       [`& .${tooltipClasses.tooltip}`]: {
@@ -244,9 +243,9 @@ const Users = () => {
             type: "success"
           })
         );
-        setDeleteOpen(!isDeleteOpen);
+        setIsDeleteOpen(!isDeleteOpen);
         setIsLoading(false);
-        setsearchedValue("");
+        setSearchedValue("");
         setFilteredList([]);
         getUsersList();
       })
@@ -258,20 +257,20 @@ const Users = () => {
             type: "error"
           })
         );
-        setDeleteOpen(!isDeleteOpen);
+        setIsDeleteOpen(!isDeleteOpen);
         setIsLoading(false);
       });
   };
 
   const viewDetails = (rowData) => {
     setRowRecord(rowData);
-    setDetailsOpen(!isDetailsDialogOpen);
+    setIsDetailsDialogOpen(!isDetailsDialogOpen);
   };
   const closeDetails = () => {
-    setDetailsOpen(!isDetailsDialogOpen);
+    setIsDetailsDialogOpen(!isDetailsDialogOpen);
   };
   const closeDialog = () => {
-    setDeleteOpen(!isDeleteOpen);
+    setIsDeleteOpen(!isDeleteOpen);
   };
   const handleCreate = () => {
     setOpenCreate(!openCreate);
@@ -279,23 +278,23 @@ const Users = () => {
   const closeEdit = () => {
     setIsEdit(!isEdit);
   };
-  const searchValue = (event) => {
-    setsearchedValue(event.target.value);
-    if (searchedValue === "") {
+  const handleUserSearch = (event) => {
+    setSearchedValue(event?.target?.value);
+    if (!event?.target?.value) {
       setFilteredList(userList);
       return;
     }
     const filterBySearch = userList.filter((item) => {
-      if (item.firstName.toLowerCase().includes(searchedValue.toLowerCase())) {
+      if (
+        item?.firstName?.toLowerCase().includes(event?.target?.value?.toLowerCase()) ||
+        item?.lastName?.toLowerCase().includes(event?.target?.value?.toLowerCase()) ||
+        item?.email?.toLowerCase().includes(event?.target?.value?.toLowerCase())
+      ) {
         return item;
-      } else if (item.lastName.toLowerCase().includes(searchedValue.toLowerCase())) {
-        return item;
-      } else if (item.email.toLowerCase().includes(searchedValue.toLowerCase())) {
-        return item;
-      } else if (item.userLocationRoles && item.userLocationRoles.length > 0) {
+      } else if (item?.userLocationRoles && item?.userLocationRoles?.length > 0) {
         let matchningItem = null;
-        item.userLocationRoles.filter((loc) => {
-          if (loc.locationName.toLowerCase().includes(searchedValue.toLowerCase())) {
+        item?.userLocationRoles.filter((loc) => {
+          if (loc?.locationName.toLowerCase().includes(event?.target?.value?.toLowerCase())) {
             matchningItem = item;
           }
         });
@@ -307,7 +306,12 @@ const Users = () => {
   const usersList = () => {
     let list = [];
     if (filteredList.length > 0) {
-      list = filteredList;
+      userList.forEach((item) => {
+        const isExisting = filteredList.find((e) => e?.userId === item?.userId);
+        if (isExisting) {
+          list.push(item);
+        }
+      });
     } else if (searchedValue !== "" && filteredList.length < 1) {
       list = [];
     } else list = userList;
@@ -322,7 +326,7 @@ const Users = () => {
     }
   };
   const setShowInactive = () => {
-    setShow(!showInactiveUsers);
+    setShowInactiveUsers(!showInactiveUsers);
   };
   return (
     <>
@@ -334,7 +338,7 @@ const Users = () => {
           label={locales[language].SEARCH_USERS}
           value={searchedValue}
           defaultValue={""}
-          onChange={searchValue}
+          onChange={handleUserSearch}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">

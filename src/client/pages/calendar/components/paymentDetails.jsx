@@ -17,7 +17,6 @@ import {
 import { GRATUITY, GRATUITY_PERCENTAGES, REGEX, successMessage, STATUS_CHECKS } from "@config/app-config";
 import { getPriceFormat, getGratuityType } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-
 import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
@@ -145,7 +144,6 @@ function PaymentDetails({
 
   useEffect(() => {
     if (!clientData && customerDetails && customerDetails?.externalId) {
-      setIsLoading(true);
       dispatch(getClientDetails(customerDetails?.externalId))
         .unwrap()
         .then((resp) => {
@@ -571,7 +569,9 @@ function PaymentDetails({
                 </Grid>
                 <Grid item lg={6} md={6} sx={{ ...CalendarStyles().paymentGridPadding, display: "flex" }}>
                   <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceName.toUpperCase()}</Typography>
-                  <img src={EditIconBlue} onClick={() => handleEditAppointment()} style={CalendarStyles().editIcon} />
+                  {!isMarkAsPaid && !selectedEvent.cancelled && (
+                    <img src={EditIconBlue} onClick={() => handleEditAppointment()} style={CalendarStyles().editIcon} />
+                  )}{" "}
                 </Grid>
                 <Grid
                   item
@@ -602,7 +602,7 @@ function PaymentDetails({
                       return <div key={item?.id}>{item?.name}</div>;
                     })}
                   </Typography>
-                  {serviceDetails?.addons?.length > 0 && (
+                  {!isMarkAsPaid && serviceDetails?.addons?.length > 0 && !selectedEvent.cancelled && (
                     <img
                       src={EditIconBlue}
                       onClick={() => handleEditAppointment(true)}

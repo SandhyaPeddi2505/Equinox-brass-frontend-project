@@ -116,6 +116,7 @@ export default function EditBookingSummary({
     hasDirectServices,
     language
   );
+
   return (
     <Box>
       <Grid container spacing={2}>

@@ -2,13 +2,11 @@
 
 import * as paths from "./routePaths";
 
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Outlet, Route } from "react-router-dom";
+import { ApmRoutes } from "@elastic/apm-rum-react";
 import React, { Suspense, lazy } from "react";
 import { useIsAuthenticated, useMsal } from "@azure/msal-react";
-
-import { InteractionStatus } from "@azure/msal-browser";
 import ProtectedRoute from "./protectedRoute";
-import Backdrop from "@components/loader";
 // import route paths
 
 // import components
@@ -71,7 +69,7 @@ const AllRoutes = () => {
     <BrowserRouter>
       <BaseLayout>
         <Suspense>
-          <Routes>
+          <ApmRoutes>
             <Route index path={paths.rootPath} element={<Login />} />
             <Route element={<ProtectedRoute />}>
               <Route path={paths.homePath} element={<Home />} />
@@ -123,7 +121,7 @@ const AllRoutes = () => {
               path="*"
               element={<Navigate replace to={!isAuthenticated ? paths.rootPath : paths.pageNotFound} />}
             />
-          </Routes>
+          </ApmRoutes>
         </Suspense>
       </BaseLayout>
     </BrowserRouter>

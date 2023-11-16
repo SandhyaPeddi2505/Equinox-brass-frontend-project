@@ -28,19 +28,18 @@ const SelectUnselectText = ({
   const [chips, setChips] = useState(() => {});
   const [selected, setSelected] = useState([]);
   const [deletedChips, setDeletedChips] = useState([]);
-
   useEffect(() => {
     setChips(selectData);
     setChecked(false);
-    if((currentLocation?.id || selectedLocationId)===AllLocations.ALLLOCATION_ID){
-      const filteredManagerAdminData = selectData?.filter(item => {
-        const upperCaseValue = item.value.replace(/\s/g, '').toUpperCase();
-        return upperCaseValue === RoleDetails.SPAMANAGER || upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
+    if ((currentLocation?.id || selectedLocationId) === AllLocations.ALLLOCATION_ID) {
+      const filteredManagerAdminData = selectData?.filter((item) => {
+        const upperCaseValue = item.value.replace(/\s/g, "").toUpperCase();
+        return upperCaseValue === RoleDetails.ADMIN || upperCaseValue === RoleDetails.MANAGER;
       });
       setChips(filteredManagerAdminData);
-     }else{
+    } else {
       setChips(selectData);
-     }
+    }
   }, [selectData, currentLocation?.id, selectedLocationId]);
 
   const handleDelete = (newChip) => {
@@ -91,8 +90,8 @@ const SelectUnselectText = ({
       selectedChip.push(newChip);
       setSelected([...selectedChip]);
     }
-     // adding deleted data in payload to pass.
-     setSelectedData([...selChips, ...selected, ...deletedChips]);
+    // adding deleted data in payload to pass.
+    setSelectedData([...selChips, ...selected, ...deletedChips]);
   };
 
   useEffect(() => {
@@ -111,29 +110,31 @@ const SelectUnselectText = ({
         <Box sx={{ mt: 2 }}>
           <Typography sx={CommonStyleConstants().assignedText}>{assignedText}</Typography>
           {selChips?.length > 0 &&
-            selChips?.filter((chip) => !chip.isDelete).map((chip) => {
-              return (
-                <Chip
-                  key={chip.key}
-                  label={chip.value}
-                  onDelete={() => handleDelete(chip)}
-                  sx={{
-                    mr: 1,
-                    mb: 1,
-                    height: "26px",
-                    fontSize: "12px",
-                    fontWeight: "500",
-                    padding: "0 5px",
-                    color: (theme) => theme.palette.header.groupText,
+            selChips
+              ?.filter((chip) => !chip.isDelete)
+              .map((chip) => {
+                return (
+                  <Chip
+                    key={chip.key}
+                    label={chip.value}
+                    onDelete={() => handleDelete(chip)}
+                    sx={{
+                      mr: 1,
+                      mb: 1,
+                      height: "26px",
+                      fontSize: "12px",
+                      fontWeight: "500",
+                      padding: "0 5px",
+                      color: (theme) => theme.palette.header.groupText,
 
-                    "& .MuiChip-deleteIcon": {
-                      fontSize: "18px",
-                      display: "block"
-                    }
-                  }}
-                />
-              );
-            })}
+                      "& .MuiChip-deleteIcon": {
+                        fontSize: "18px",
+                        display: "block"
+                      }
+                    }}
+                  />
+                );
+              })}
           {!formChipsState ? (
             <Chip
               label={assignButtonText}
