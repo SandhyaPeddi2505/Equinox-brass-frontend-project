@@ -10,8 +10,9 @@ import { useSelector } from "react-redux";
 import { first as _first } from "lodash";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import { getTimeZoneAbbreviation, getDayDateFormat } from "@utils/date";
+import PropTypes from "prop-types";
 
-export default function ServiceDetails({ service, timeZone, servicePackageData }) {
+function ServiceDetails({ service, timeZone, servicePackageData, countryCode }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedPackageData, setSelectedPackageData] = useState({});
@@ -19,8 +20,8 @@ export default function ServiceDetails({ service, timeZone, servicePackageData }
 
   useEffect(() => {
     if (servicePackageData && servicePackageData.length > 0) {
-      setSelectedPackageData(getSelectedServicePackage(servicePackageData, service));
-      setAddOnsPackageData(getAddOnsPackageData(servicePackageData, service));
+      setSelectedPackageData(getSelectedServicePackage(servicePackageData, service, countryCode));
+      setAddOnsPackageData(getAddOnsPackageData(servicePackageData, service, countryCode));
     }
   }, [servicePackageData]);
 
@@ -155,3 +156,10 @@ export default function ServiceDetails({ service, timeZone, servicePackageData }
     </Grid>
   );
 }
+ServiceDetails.propTypes = {
+  service: PropTypes.object.isRequired,
+  servicePackageData: PropTypes.array.isRequired,
+  timeZone: PropTypes.string,
+  countryCode: PropTypes.string.isRequired
+};
+export default ServiceDetails;

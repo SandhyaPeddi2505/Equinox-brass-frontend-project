@@ -19,11 +19,13 @@ function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose
   const dispatch = useDispatch();
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
+  const currentUserName = navigations?.data?.displayName;
+
   const updateNotes = () => {
     setIsLoading(true);
     dispatch(updateAppointmentNotes({ note: encryptData(notes), updatedBy: createdBy, eventInstanceId: appointmentId }))
       .unwrap()
-      .then((resp) => {
+      .then(() => {
         setIsLoading(false);
         fetchEventDetails();
         handleClose();
@@ -52,7 +54,11 @@ function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose
             <Close sx={DialogStyles().appointmentCloseBtn} onClick={handleClose}></Close>
           </Box>
           <DialogContent>
-            <Typography mb={2}>{locales[language].UPDATED_BY} - Member</Typography>
+            {!isAdd && (
+              <Typography mb={2}>
+                {locales[language].UPDATED_BY} - {currentUserName}
+              </Typography>
+            )}
             <Notes notesValue={notes} onChange={(e) => setNotes(e.target.value)} defaultNotes={defaultNotes} />
           </DialogContent>
           <DialogActions sx={{ justifyContent: "center", alignItems: "center", marginBottom: "10px" }}>

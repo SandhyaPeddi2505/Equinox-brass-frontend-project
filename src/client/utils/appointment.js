@@ -1,11 +1,17 @@
-import { ANY_PRACTITIONER_IDS, DATE_CONFIG, GRATUITY, GRATUITY_TYPE, OTHER_MEETINGS } from "@config/app-config";
+import {
+  ANY_PRACTITIONER_IDS,
+  DATE_CONFIG,
+  GRATUITY,
+  GRATUITY_TYPE,
+  OTHER_MEETINGS,
+  SERVICE_TYPES
+} from "@config/app-config";
 import { find as _find, isEmpty, first as _first } from "lodash";
 
 import Icons from "@assets/images/icons";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { locales } from "@translations";
 import moment from "moment";
-import { SERVICE_TYPES } from "@config/app-config";
 
 require("moment-timezone");
 export const getGroupIconURL = (groupIconName = "na") => {
@@ -537,13 +543,13 @@ export const getCountryIdByCountryCode = (countries, code) => {
   return Number(Object.keys(countries).find((x) => countries[x]?.code?.toLowerCase() === code?.toLowerCase()));
 };
 
-export const getSelectedServicePackage = (servicePackageData, service) => {
+export const getSelectedServicePackage = (servicePackageData, service, countryCode) => {
   const selectedPackageData = _first(
     servicePackageData?.filter((servicePackage) => {
       const services = _first(servicePackage?.services);
-
       return (
-        services.eventServiceType === SERVICE_TYPES.REGULAR &&
+        services?.eventServiceType === SERVICE_TYPES.REGULAR &&
+        servicePackage.countryCode?.toLowerCase() === countryCode?.toLowerCase() &&
         (services?.eventCode === service?.eventCode || services?.eventCode?.includes(service?.eventCode))
       );
     })
@@ -552,7 +558,7 @@ export const getSelectedServicePackage = (servicePackageData, service) => {
   return selectedPackageData;
 };
 
-export const getAddOnsPackageData = (servicePackageData, service) => {
+export const getAddOnsPackageData = (servicePackageData, service, countryCode) => {
   if (service?.addons && service?.addons?.length > 0) {
     const addonsData = [];
     service?.addons?.map((item) => {
@@ -561,13 +567,15 @@ export const getAddOnsPackageData = (servicePackageData, service) => {
 
         return (
           services.eventServiceType === SERVICE_TYPES.ADDONS &&
+          servicePackage.countryCode?.toLowerCase() === countryCode?.toLowerCase() &&
           (services?.eventCode === item?.eventCode || services?.eventCode?.includes(item?.eventCode))
         );
       });
       if (addOnFilteredData && addOnFilteredData?.length > 0) {
         addonsData.push({
           addOnQuantity: _first(addOnFilteredData)?.quantity,
-          addOnName: item?.name
+          addOnName: item?.name,
+          eventCode: item?.eventCode
         });
       }
     });
