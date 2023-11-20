@@ -33,10 +33,14 @@ export default function MarkAsPaidDetails({ appointmentDetails }) {
                 <span style={CalendarStyles().markAsPaidDetails}>{appointmentDetails?.invoiceId}</span>
               </Typography>
               <Typography sx={CalendarStyles().markAsPaidDetailLabel}>
-                {locales[language].TIME}
+                {locales[language].DATE} {locales[language].TIME}
                 <span style={CalendarStyles().markAsPaidDetails}>
-                  {appointmentDetails?.markAsPaidRecord?.date &&
-                    moment(appointmentDetails?.markAsPaidRecord?.date).format(DATE_CONFIG.TIME_FORMAT_AM_PM)}
+                  {appointmentDetails?.markAsPaidRecord?.date && (
+                    <>
+                      {moment(appointmentDetails?.markAsPaidRecord?.date).format(DATE_CONFIG.DATE_FORMAT)}{" "}
+                      {moment(appointmentDetails?.markAsPaidRecord?.date).format(DATE_CONFIG.TIME_FORMAT_AM_PM)}
+                    </>
+                  )}
                 </span>
               </Typography>
             </Box>
