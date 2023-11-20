@@ -1388,7 +1388,7 @@ const CalenderView = ({
                 }}
                 step={30}
                 eventPropGetter={eventStyleGetter}
-                min={new Date(0, 0, 0, 7, 0, 0)}
+                min={new Date(0, 0, 0, 5, 0, 0)}
                 max={new Date(0, 0, 0, 23, 0, 0)}
               />
             ) : (
@@ -1414,7 +1414,7 @@ const CalenderView = ({
                 }}
                 step={30}
                 eventPropGetter={eventStyleGetter}
-                min={new Date(0, 0, 0, 7, 0, 0)}
+                min={new Date(0, 0, 0, 5, 0, 0)}
                 max={new Date(0, 0, 0, 23, 0, 0)}
               />
             )}
@@ -1454,7 +1454,7 @@ const CalenderView = ({
               }}
               step={30}
               eventPropGetter={eventStyleGetter}
-              min={new Date(0, 0, 0, 7, 0, 0)}
+              min={new Date(0, 0, 0, 5, 0, 0)}
               max={new Date(0, 0, 0, 23, 0, 0)}
             />
           </div>
