@@ -186,10 +186,10 @@ const SelectServices = ({
     if (isPackages) {
       if (servicePackagesData?.length) {
         servicePackagesData.forEach((element) => {
-          if (element?.countryCode.toLowerCase() === countryCode.toLowerCase() && element.services?.length) {
+          if (element?.countryCode?.toLowerCase() === countryCode?.toLowerCase() && element.services?.length) {
             element.services.forEach((item) => {
               if (
-                item.eventServiceType === SERVICE_TYPES.REGULAR &&
+                item?.eventServiceType === SERVICE_TYPES.REGULAR &&
                 (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
               ) {
                 serviceData = { ...item, quantity: element.quantity, packageId: element.id };
