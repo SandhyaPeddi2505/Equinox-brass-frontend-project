@@ -4,12 +4,13 @@ import cookies from "browser-cookies";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchAccessToken } from "@config/msal-auth";
 import { getIntakeFormStatus } from "@redux/slices/appointmentSlice";
-import { COUNTRY_CODES, constants, Permission } from "@config/app-config";
+import { COUNTRY_CODES, constants, Permission, DATE_CONFIG } from "@config/app-config";
 import Backdrop from "@components/loader";
 import greenTick from "@assets/images/svg/green-tick-icon.svg";
 import exclaimationMark from "@assets/images/svg/exclaimation-icon-small.svg";
 import refresh from "@assets/images/svg/refresh.svg";
 import { decryptBase64ToJSONArray } from "@utils/common";
+import moment from "moment";
 // import greenTickIcon from "@mui/icons-material/Print";
 const intakeForm = () => {
   const [formDetails, setDetails] = useState(null);
@@ -135,7 +136,7 @@ const intakeForm = () => {
               >
                 Submitted on
                 <span style={{ marginLeft: "12px", color: "#232429", fontSize: "14px", fontWeight: "600" }}>
-                  {formDetails?.submittedDate}
+                {formDetails?.submittedDate && moment(formDetails?.submittedDate).format(DATE_CONFIG.FORMAT)}
                 </span>
               </Typography>
               <Button
