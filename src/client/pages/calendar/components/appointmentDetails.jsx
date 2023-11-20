@@ -1,7 +1,7 @@
 import { Box, Button, Grid, Menu, MenuItem, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
-import { decryptBase64ToJSONArray, getCurrencyByLocationId } from "@utils/common.js";
+import { decryptBase64ToJSONArray, getCurrencyByLocationId, getCountryCodeByLocationId } from "@utils/common.js";
 import { getCancelReasons, getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import { getCapitalizedText, getFullServiceName, isLessThanMinutes, isPastDate } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
@@ -72,6 +72,7 @@ const AppointmentDetails = () => {
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
+  const countryCode = getCountryCodeByLocationId(selectedEvent?.locationId);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -409,6 +410,7 @@ const AppointmentDetails = () => {
                     cancellationRemark={appointmentDetails?.cancellationRemark}
                     timeZone={selectedEvent?.timezone}
                     servicePackageData={servicePackageData}
+                    countryCode={countryCode}
                   />
                 </TabPanel>
                 <TabPanel value="2">
@@ -451,6 +453,7 @@ const AppointmentDetails = () => {
             isPenaltyChecked={appointmentDetails?.isPenaltyChecked}
             servicePackageData={servicePackageData}
             setIsGratuityUpdated={setIsGratuityUpdated}
+            countryCode={countryCode}
           />
         </Grid>
       </Grid>

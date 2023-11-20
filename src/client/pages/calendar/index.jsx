@@ -73,7 +73,7 @@ const CalenderView = ({
 
   const loggedinUserId = navigations?.data?.userId;
   const currentUserId = navigations?.data?.practitionerId;
-  const [pactitionerEvents, setPractitionerEvents] = useState([]);
+  const [practitionerEvents, setPractitionerEvents] = useState([]);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
   const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
@@ -835,7 +835,7 @@ const CalenderView = ({
   const [serviceSelection, setServiceSelection] = useState([]);
   const calendarEvents = filterApplied
     ? getAllEvents(filteredData, unAvailableDummyEvents)
-    : getAllEvents(pactitionerEvents, unAvailableDummyEvents);
+    : getAllEvents(practitionerEvents, unAvailableDummyEvents);
 
   return isLoading || isPractitionerAvailabilitiesLoading ? (
     <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
@@ -872,7 +872,7 @@ const CalenderView = ({
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {filterApplied
             ? filteredData?.filter((item) => item?.otherAppointmentTypeId === 0)?.length
-            : pactitionerEvents?.filter((item) => item?.otherAppointmentTypeId === 0)?.length}{" "}
+            : practitionerEvents?.filter((item) => item?.otherAppointmentTypeId === 0)?.length}{" "}
           {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
@@ -1026,7 +1026,7 @@ const CalenderView = ({
               events={
                 filterApplied
                   ? getAllEvents(filteredData, unAvailableDummyEvents)
-                  : getAllEvents(pactitionerEvents, unAvailableDummyEvents)
+                  : getAllEvents(practitionerEvents, unAvailableDummyEvents)
               }
               localizer={localizer}
               resourceIdAccessor={"employeeId"}
@@ -1059,7 +1059,7 @@ const CalenderView = ({
               events={
                 filterApplied
                   ? getAllEvents(filteredData, unAvailableDummyEvents)
-                  : getAllEvents(pactitionerEvents, unAvailableDummyEvents)
+                  : getAllEvents(practitionerEvents, unAvailableDummyEvents)
               }
               localizer={localizer}
               startAccessor="start"

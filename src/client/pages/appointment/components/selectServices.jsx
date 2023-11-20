@@ -1,5 +1,5 @@
 import { Box, Button, Divider, Grid, IconButton, Typography } from "@mui/material";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { SERVICE_TYPES, USER_APPROACH } from "@config/app-config";
 import { first as _first, uniq as _uniq, isEmpty } from "lodash";
 import {
@@ -20,8 +20,9 @@ import ServicePackages from "@pages/appointment/table/servicePackages";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import YourServiceSelection from "@pages/appointment/components/yourServiceSelections";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
-import { isServiceSelected } from "../../../utils/appointmentTabs";
+import { isServiceSelected } from "@utils/appointmentTabs";
 import { locales } from "@translations";
+import { getCountryCodeByLocationId } from "@utils/common";
 
 const SelectServices = ({
   clientId,
@@ -48,9 +49,7 @@ const SelectServices = ({
   const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
   const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
-  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
-  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
-  const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
+  const countryCode = getCountryCodeByLocationId(locationId);
 
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
@@ -187,7 +186,7 @@ const SelectServices = ({
     if (isPackages) {
       if (servicePackagesData?.length) {
         servicePackagesData.forEach((element) => {
-          if ((element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase()) && element.services?.length) {
+          if (element?.countryCode.toLowerCase() === countryCode.toLowerCase() && element.services?.length) {
             element.services.forEach((item) => {
               if (
                 item.eventServiceType === SERVICE_TYPES.REGULAR &&
@@ -284,39 +283,37 @@ const SelectServices = ({
       {!isShowServicePackages ? (
         <Grid container sx={AppointmentStyles().servicePackageContainerStyle}>
           <>
-            <>
-              <Grid item lg={7} md={7}>
-                <ServiceGroupTabs
-                  serviceGroups={servicesByLocation}
-                  setSelectedGroupId={setSelectedGroupId}
-                  selectedGroupId={selectedGroupId}
-                  serviceSelection={serviceSelection}
+            <Grid item lg={7} md={7}>
+              <ServiceGroupTabs
+                serviceGroups={servicesByLocation}
+                setSelectedGroupId={setSelectedGroupId}
+                selectedGroupId={selectedGroupId}
+                serviceSelection={serviceSelection}
+                handleServiceGroup={handleServiceGroup}
+                setServiceSelection={setServiceSelection}
+                expanded={expanded}
+                setExpanded={setExpanded}
+                setSelectedServiceGroupData={setSelectedServiceGroupData}
+                isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+                selectedServiceGroupData={selectedServiceGroupData}
+                searchParam={searchParam}
+                isDisableFormValues={isDisableFormValues}
+                isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
+              />
+            </Grid>
+            {!isDisableFormValues && (
+              <>
+                <Divider orientation="vertical" flexItem></Divider>
+                <YourServiceSelection
+                  serviceSelectionGrouped={serviceSelectionGrouped}
+                  servicePackageSelection={servicePackageSelection}
+                  handleServicePackage={handleServicePackage}
                   handleServiceGroup={handleServiceGroup}
-                  setServiceSelection={setServiceSelection}
-                  expanded={expanded}
-                  setExpanded={setExpanded}
-                  setSelectedServiceGroupData={setSelectedServiceGroupData}
                   isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-                  selectedServiceGroupData={selectedServiceGroupData}
-                  searchParam={searchParam}
-                  isDisableFormValues={isDisableFormValues}
-                  isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
+                  isFormEditMode={isFormEditMode}
                 />
-              </Grid>
-              {!isDisableFormValues && (
-                <>
-                  <Divider orientation="vertical" flexItem></Divider>
-                  <YourServiceSelection
-                    serviceSelectionGrouped={serviceSelectionGrouped}
-                    servicePackageSelection={servicePackageSelection}
-                    handleServicePackage={handleServicePackage}
-                    handleServiceGroup={handleServiceGroup}
-                    isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-                    isFormEditMode={isFormEditMode}
-                  />
-                </>
-              )}
-            </>
+              </>
+            )}
           </>
         </Grid>
       ) : (
