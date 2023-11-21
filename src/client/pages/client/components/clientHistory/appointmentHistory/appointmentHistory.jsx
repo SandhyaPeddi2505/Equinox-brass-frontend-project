@@ -70,10 +70,9 @@ export default function AppointmentHistory() {
 
   const handleRebook = (row) => {
     const serviceData = _first(row.serviceDetails);
-    console.log(serviceData);
     const rebookValidationPayload = {
       locationId: row.locationId,
-      eventTypeId: serviceData.serivceId,
+      eventTypeId: serviceData.serviceId,
       addons: serviceData?.addons?.length ? serviceData.addons.map((item) => item.id) : [],
       employees: [Number(row.practitionerId)]
     };

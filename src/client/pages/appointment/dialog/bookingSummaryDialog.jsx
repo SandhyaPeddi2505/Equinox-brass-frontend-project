@@ -312,7 +312,6 @@ const BookingSummaryDialog = ({
         })
       : ""
   };
-  console.log(appointmentPayloadV2);
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {
       dispatch(resetMultiRecurringPayload());
@@ -332,6 +331,7 @@ const BookingSummaryDialog = ({
   };
   const handleSubmit = () => {
     setIsLoading(true);
+    console.log(appointmentPayloadV2);
     dispatch(createAppointment(appointmentPayloadV2))
       .unwrap()
       .then((resp) => {
