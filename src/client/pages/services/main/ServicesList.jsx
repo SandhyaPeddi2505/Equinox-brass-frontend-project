@@ -197,7 +197,7 @@ function ServicesList({
           </List>
           <List sx={ServiceStyles().serviceList}>
             {(serviceAutoCompleteList || servicesListData)?.map((service, index) =>
-              service?.services?.length === 0 ? (
+              !service?.services || service?.services?.length === 0 ? (
                 <ListItem
                   pb={0}
                   sx={ServiceStyles().serviceListItem}
