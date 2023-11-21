@@ -1,5 +1,7 @@
 import { first as _first } from "lodash";
 import { getYearMonthDateFormat } from "@utils/date";
+import { SERVICE_TYPES } from "@config/app-config";
+import { getCountryCodeByLocationId } from "./common";
 
 const DUMMY_DATE = getYearMonthDateFormat(new Date());
 
@@ -59,4 +61,70 @@ export const customFilterForPractitioners = (practitioners, isSelectedAny) => {
   //   }
   // }
   return practitionersList;
+};
+
+// searching if service is available in direct services/packages
+export const isServiceAvailableInServicePackages = (
+  eventCode,
+  isPackages,
+  servicePackagesData,
+  servicesByLocation,
+  locationId
+) => {
+  const countryCode = getCountryCodeByLocationId(locationId);
+  let serviceData;
+  if (isPackages) {
+    if (servicePackagesData?.length) {
+      servicePackagesData.forEach((element) => {
+        if (element?.countryCode?.toLowerCase() === countryCode?.toLowerCase() && element.services?.length) {
+          element.services.forEach((item) => {
+            if (
+              item?.eventServiceType === SERVICE_TYPES.REGULAR &&
+              (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
+            ) {
+              serviceData = { ...item, quantity: element.quantity, packageId: element.id };
+              return "";
+            }
+          });
+        }
+      });
+    }
+  } else {
+    function getServiceDetails(item) {
+      item.services.forEach((eachService) => {
+        if (eachService.eventCode === eventCode) {
+          serviceData = { ...eachService, serviceGroupName: item.serviceGroupName };
+          return "";
+        } else if (eachService?.services?.length) {
+          getServiceDetails(eachService);
+        }
+      });
+    }
+    servicesByLocation.forEach((item) => {
+      if (item.services?.length) {
+        getServiceDetails(item);
+      }
+    });
+  }
+  return serviceData;
+};
+export const isAddOnAvailableInPackages = (eventCode, servicePackagesData, locationId) => {
+  const countryCode = getCountryCodeByLocationId(locationId);
+  let addOnData;
+  if (servicePackagesData?.length) {
+    servicePackagesData.forEach((element) => {
+      if (element?.countryCode.toLowerCase() === countryCode?.toLowerCase() && element.services?.length) {
+        element.services.forEach((item) => {
+          if (
+            item.eventServiceType === SERVICE_TYPES.ADDONS &&
+            (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
+          ) {
+            addOnData = { ...item, quantity: element.quantity, packageId: element.id };
+            return "";
+          }
+        });
+      }
+    });
+  }
+  return addOnData;
 };

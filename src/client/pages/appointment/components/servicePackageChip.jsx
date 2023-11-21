@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import { ClearRounded } from "@mui/icons-material";
 import { getFullServiceName } from "@utils/appointment";
 
-function ServicePackageChip({ details, handleClick, isAvailableInServices, onDelete }) {
+function ServicePackageChip({ details, handleClick, isAvailableInServices, onDelete, isFormEditMode }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -26,7 +26,7 @@ function ServicePackageChip({ details, handleClick, isAvailableInServices, onDel
           </Typography>
         )}
       </div>
-      <ClearRounded onClick={onDelete} sx={AppointmentStyles().servicePackageChipDelete} />
+      {!isFormEditMode && <ClearRounded onClick={onDelete} sx={AppointmentStyles().servicePackageChipDelete} />}
     </Box>
   );
 }

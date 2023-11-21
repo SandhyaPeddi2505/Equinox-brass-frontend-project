@@ -45,14 +45,14 @@ export const getAllFathers = (id, data, list = []) => {
   return list;
 };
 // Get IDs of specific node
-export const findServiceElementId = (value, data, list = []) => {
+export const findServiceElementId = (value, data, list = [], searchById) => {
   for (const item of data) {
     const name = item.name.toLowerCase();
-    if (name.includes(value.toLowerCase())) {
+    if (searchById ? item.id === value : name.includes(value.toLowerCase())) {
       list.push(item);
     }
     if (item.services?.length) {
-      findServiceElementId(value, item.services, list);
+      findServiceElementId(value, item.services, list, searchById);
     }
   }
   return list;
@@ -414,7 +414,7 @@ export const getServiceBasedOnId = (allServices, serviceId) => {
   const getService = (group, serviceId) => {
     group.services.forEach((item) => {
       if (item.eventTypeId === serviceId) {
-        serviceData = item;
+        serviceData = { ...item, serviceGroupName: group?.serviceGroupName };
         return "";
       }
       if (item?.services?.length) {

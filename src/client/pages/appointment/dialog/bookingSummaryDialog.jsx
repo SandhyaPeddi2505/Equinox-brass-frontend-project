@@ -6,7 +6,6 @@ import {
   createAppointment,
   resetMultiRecurringPayload,
   resetMultiRecurringstatusPayload,
-  updateAppointment,
   zeroDollarTransaction
 } from "@redux/slices/appointmentSlice";
 import { encryptData, getCurrencyByLocationId, getCountryCodeByLocationId } from "@utils/common";
@@ -46,7 +45,7 @@ const BookingSummaryDialog = ({
   const navigations = useSelector((state) => state.navigationMenus);
   const clientDetailsData = useSelector((state) => state.clientDetails?.data?.data);
   const createdBy = navigations?.data?.userId;
-  const { appointmentDate, customerDetails, location, appointmentDetails, clientCardsList } = bookingSummaryData;
+  const { appointmentDate, customerDetails, location, clientCardsList } = bookingSummaryData;
   const [isLoading, setIsLoading] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");
@@ -65,7 +64,7 @@ const BookingSummaryDialog = ({
   const [isCardAdded, setIsCardAdded] = useState(false);
   const [isSkipCard, setIsSkipCard] = useState(false);
   const [isBtnEnable, setIsBtnEnable] = useState(false);
-  const [clientCardsListData, setClientCardsList] = useState(clientCardsList);
+  const [clientCardsListData, setClientCardsListData] = useState(clientCardsList);
   const currencyCode = getCurrencyByLocationId(location?.id, true);
   const handleCardChange = (event) => {
     if (event?.target?.value) {
@@ -265,6 +264,12 @@ const BookingSummaryDialog = ({
           const startDate = recurringData
             ? convertDateToUTC(getRecurringTypeData(recurringData)?.startDate, true)
             : convertDateToUTC(appointmentDate, true);
+          const paySourceId =
+            isSkipCard || !clientDetailsData?.cardOnFile?.length
+              ? null
+              : clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))
+                  ?.paySourceId ?? null;
+
           const eventDetails = {
             eventTypeId: serviceId,
             serviceProviderPref: service.trainerPref,
@@ -277,12 +282,7 @@ const BookingSummaryDialog = ({
                 clientId: customerDetails.clientId,
                 notes: "",
                 payment: {
-                  paySourceId: isSkipCard
-                    ? null
-                    : clientDetailsData?.cardOnFile?.length
-                    ? clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))
-                        ?.paySourceId
-                    : null,
+                  paySourceId,
                   gratuity: {
                     typeId: getGratuityType(gratuityType?.toLowerCase()),
                     value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
@@ -312,6 +312,7 @@ const BookingSummaryDialog = ({
         })
       : ""
   };
+  console.log(appointmentPayloadV2);
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {
       dispatch(resetMultiRecurringPayload());
@@ -331,46 +332,22 @@ const BookingSummaryDialog = ({
   };
   const handleSubmit = () => {
     setIsLoading(true);
-    if (isUpdateAppointment) {
-      const updateAppointmentPayload = {
-        ...appointmentPayloadV2,
-        applyToSeries: false,
-        rescheduledBy: createdBy
-      };
-      dispatch(updateAppointment(updateAppointmentPayload, appointmentDetails.appointmentId))
-        .unwrap()
-        .then((resp) => {
-          setIsLoading(false);
-          handleApiResponse(resp, true);
-        })
-        .catch((err) => {
-          setIsLoading(false);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err?.message,
-              type: "error"
-            })
-          );
-        });
-    } else {
-      dispatch(createAppointment(appointmentPayloadV2))
-        .unwrap()
-        .then((resp) => {
-          setIsLoading(false);
-          handleApiResponse(resp, false);
-        })
-        .catch((err) => {
-          setIsLoading(false);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err?.message,
-              type: "error"
-            })
-          );
-        });
-    }
+    dispatch(createAppointment(appointmentPayloadV2))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        handleApiResponse(resp, false);
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
   };
 
   return (
@@ -430,7 +407,7 @@ const BookingSummaryDialog = ({
                     handleCardChange={handleCardChange}
                     cardSelected={cardSelected}
                     handleIsCardAdded={handleIsCardAdded}
-                    setClientCardsList={setClientCardsList}
+                    setClientCardsList={setClientCardsListData}
                     setIsCardAdded={setIsCardAdded}
                     setIsSkipCard={setIsSkipCard}
                     isSkipCard={isSkipCard}
