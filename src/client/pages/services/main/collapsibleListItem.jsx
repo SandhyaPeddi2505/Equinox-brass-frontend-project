@@ -123,21 +123,20 @@ const CollapsibleListItem = (props) => {
         >
           {subServices?.map((ss) => (
             <>
-              {ss?.services?.length === 0 &&
-                (searchParam ? isSearched(service) || isSearched(ss.serviceName) : true) && (
-                  <ListItemButton
-                    key={ss.serviceId}
-                    disableRipple
-                    selected={selectedService?.serviceId === ss?.serviceId}
-                    onClick={() => {
-                      setSelectedService(ss);
-                      setDisableGroupFields(false);
-                    }}
-                    sx={ServiceStyles().listItemButtonCollapseSub}
-                  >
-                    {ss?.displayName}
-                  </ListItemButton>
-                )}
+              {!ss?.services?.length && (searchParam ? isSearched(service) || isSearched(ss.serviceName) : true) && (
+                <ListItemButton
+                  key={ss.serviceId}
+                  disableRipple
+                  selected={selectedService?.serviceId === ss?.serviceId}
+                  onClick={() => {
+                    setSelectedService(ss);
+                    setDisableGroupFields(false);
+                  }}
+                  sx={ServiceStyles().listItemButtonCollapseSub}
+                >
+                  {ss?.displayName}
+                </ListItemButton>
+              )}
               {ss?.services?.length > 0 && (
                 <GetChildren
                   service={ss?.serviceName}

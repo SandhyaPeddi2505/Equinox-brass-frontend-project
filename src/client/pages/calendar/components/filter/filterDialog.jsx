@@ -19,6 +19,7 @@ import SuspenseLoader from "@components/loaders/SuspenseLoader";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
 import FilterTitle from "./tabs/filterTitle";
+import { getServiceBasedOnId } from "../../../../utils/appointment";
 
 function TabPanel(props) {
   const { children, value, index, onClose, onClick, language, ...other } = props;
@@ -116,6 +117,15 @@ const FilterDialogTabs = ({
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+
+  useEffect(() => {
+    if (filters?.service?.length && !isEmpty(serviceGroups)) {
+      const services = filters.service.map((item) => {
+        return getServiceBasedOnId(serviceGroups, item);
+      });
+      setServiceSelection(services);
+    }
+  }, [filters, serviceGroups]);
   useEffect(() => {
     setLoading(true);
     dispatch(getServiceGroups()).then((resp) => {
@@ -182,7 +192,7 @@ const FilterDialogTabs = ({
     }
     selectedFilter.service = filterServices;
     setSelectedFilter(selectedFilter);
-    setSelectedServices(ids);
+    setSelectedServices((prev) => (prev && prev.concat(ids)) || ids);
   }, [serviceSelection]);
 
   const clearFilters = () => {
