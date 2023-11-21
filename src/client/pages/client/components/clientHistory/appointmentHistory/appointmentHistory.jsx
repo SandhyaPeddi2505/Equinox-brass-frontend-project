@@ -14,6 +14,7 @@ import RebookAppointmentDialog from "@pages/appointment/dialog/rebookAppointment
 import { getEventDetails } from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { reBookValidation } from "../../../../../redux/slices/appointmentSlice";
+import { first as _first } from "lodash";
 
 export default function AppointmentHistory() {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -68,10 +69,12 @@ export default function AppointmentHistory() {
   };
 
   const handleRebook = (row) => {
+    const serviceData = _first(row.serviceDetails);
+    console.log(serviceData);
     const rebookValidationPayload = {
-      locationId: row.locationId, // required
-      eventId: row.serviceDetails.serivceId, // required
-      addons: row.serviceDetails?.addons?.length ? row.serviceDetails.addons.map((item) => item.id) : [],
+      locationId: row.locationId,
+      eventTypeId: serviceData.serivceId,
+      addons: serviceData?.addons?.length ? serviceData.addons.map((item) => item.id) : [],
       employees: [Number(row.practitionerId)]
     };
     const appointmentDetailsPayload = {
@@ -79,17 +82,31 @@ export default function AppointmentHistory() {
       clientId: row?.clientId
     };
     setIsLoading(true);
-    // dispatch(reBookValidation(rebookValidationPayload))
-    //   .unwrap()
-    //   .then((resp) => {
-    //     if (resp) {
-    dispatch(getEventDetails(appointmentDetailsPayload))
+    dispatch(reBookValidation(rebookValidationPayload))
       .unwrap()
-      .then((details) => {
-        setIsLoading(false);
-        if (details) {
-          setAppointmentDetails(details);
-          setIsOpenAppointmentDialog(!isOpenAppointmentDialog);
+      .then((resp) => {
+        if (resp) {
+          dispatch(getEventDetails(appointmentDetailsPayload))
+            .unwrap()
+            .then((details) => {
+              setIsLoading(false);
+              if (details) {
+                setAppointmentDetails(details);
+                setIsOpenAppointmentDialog(!isOpenAppointmentDialog);
+              }
+            })
+            .catch((err) => {
+              setIsLoading(false);
+              dispatch(
+                showSnackBar({
+                  open: true,
+                  message: err.message,
+                  type: "error"
+                })
+              );
+            });
+        } else {
+          setIsLoading(false);
         }
       })
       .catch((err) => {
@@ -97,25 +114,11 @@ export default function AppointmentHistory() {
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );
       });
-    //   } else {
-    //     setIsLoading(false);
-    //   }
-    // })
-    // .catch((err) => {
-    //   setIsLoading(false);
-    //   dispatch(
-    //     showSnackBar({
-    //       open: true,
-    //       message: err.message,
-    //       type: "error"
-    //     })
-    //   );
-    // });
   };
   const handleAppointmentSuccess = () => {
     setIsOpenSuccessPopup(true);
