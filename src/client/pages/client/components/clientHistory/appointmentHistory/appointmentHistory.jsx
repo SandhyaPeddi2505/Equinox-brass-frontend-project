@@ -76,8 +76,7 @@ export default function AppointmentHistory() {
     };
     const appointmentDetailsPayload = {
       appointmentId: row?.eventInstanceId,
-      clientId: 114
-      // clientId: detailsData?.membershipData?.clientId
+      clientId: row?.clientId
     };
     setIsLoading(true);
     // dispatch(reBookValidation(rebookValidationPayload))
