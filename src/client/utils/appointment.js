@@ -413,7 +413,7 @@ export const getServiceBasedOnId = (allServices, serviceId) => {
   let serviceData;
   const getService = (group, serviceId) => {
     group.services.forEach((item) => {
-      if ([item.serviceId, item.eventTypeId].includes(serviceId)) {
+      if ([item?.serviceId, item?.eventTypeId].includes(serviceId)) {
         serviceData = item;
         return "";
       }
