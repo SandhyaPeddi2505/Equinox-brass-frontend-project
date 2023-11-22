@@ -139,7 +139,12 @@ const RebookAppointmentDialog = ({
 
   useEffect(() => {
     if (appointmentDetails && Object.keys(appointmentDetails)?.length) {
-      getServicePackagesByLocationAndClientIds({ clientId: 114, locationId: appointmentDetails?.locationId });
+      dispatch(
+        getServicePackagesByLocationAndClientIds({
+          clientId: appointmentDetails?.customerId,
+          locationId: appointmentDetails?.locationId
+        })
+      );
     }
   }, [appointmentDetails]);
   useEffect(() => {
@@ -153,7 +158,7 @@ const RebookAppointmentDialog = ({
         const customerId = customer.externalId;
 
         setExternalId(customerId);
-        setCustomerId(customerId);
+        setCustomerId(appointmentDetails?.customerId);
         setSelectedStates({ location: { name: appointmentDetails?.locationName, id: appointmentDetails?.locationId } });
         setPreferredLocationName({ name: appointmentDetails?.locationName, id: appointmentDetails?.locationId });
         setSelectedCustomer({
