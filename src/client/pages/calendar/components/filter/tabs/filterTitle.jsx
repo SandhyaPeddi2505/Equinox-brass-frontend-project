@@ -25,7 +25,7 @@ function FilterTitle({ handleClose, activeTab }) {
   };
   return (
     <Box sx={FilterStyles().boxContentChildStyle}>
-      <Box sx={{ ...AppointmentStyles().titleCloseBoxAppointment, position: "relative" }}>
+      <Box sx={{ ...AppointmentStyles().titleCloseBoxFilter, position: "relative" }}>
         <Box sx={{ marginRight: "30px" }}>
           <Typography sx={FilterStyles().profileTypography}> {getTitleAndDescription(activeTab)?.title}</Typography>
           <Typography variant="caption" sx={FilterStyles().profileDesc}>

@@ -13,7 +13,7 @@ import {
   Typography
 } from "@mui/material";
 import { TreeView, TreeItem } from "@mui/lab";
-import { REDUX_KEYS, SERVICE_TYPES, serviceConstant } from "@config/app-config";
+import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import React, { useEffect, useState, useRef } from "react";
 import { getServicesData, setServicesData } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
@@ -54,7 +54,7 @@ const GroupwiseCheckbox = ({
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(filterServices());
   const [checkBoxDataList, setCheckBoxDataList] = useState(filterServices());
   useEffect(() => {
-    if (!servicesData.length) {
+    if (!servicesData?.length) {
       dispatch(getServicesData())
         .unwrap()
         .then((resp) => {
@@ -95,7 +95,7 @@ const GroupwiseCheckbox = ({
 
       setSearchedValue(event.target.value);
       if (searchVal === "") {
-        if (!selectedCheckBoxIDs.length) {
+        if (!selectedCheckBoxIDs?.length) {
           setCheckBoxDataList(checkBoxDataListInit);
           return;
         } else {
@@ -112,7 +112,7 @@ const GroupwiseCheckbox = ({
           newFilteredList.push(obj);
         } else {
           const matchedSubGroups = obj.services.filter((ob) => ob.serviceName.toLowerCase().includes(searchVal));
-          if (matchedSubGroups.length) {
+          if (matchedSubGroups?.length) {
             newFilteredList.push({
               serviceGroupId: obj.serviceGroupId,
               serviceGroupName: obj.serviceGroupName,
@@ -124,13 +124,13 @@ const GroupwiseCheckbox = ({
 
       setCheckBoxDataList(newFilteredList);
     } else {
-      if (selectedCheckBoxIDs.length) {
+      if (selectedCheckBoxIDs?.length) {
         const newData = [];
         checkBoxDataListInit?.map((data, idx) => {
           if (selectedCheckBoxIDs.includes(data.serviceGroupId)) return newData.push(data);
         });
 
-        setCheckBoxDataList(newData.length ? newData : checkBoxDataListInit);
+        setCheckBoxDataList(newData?.length ? newData : checkBoxDataListInit);
       } else {
         setCheckBoxDataList(checkBoxDataListInit);
       }
@@ -194,7 +194,7 @@ const GroupwiseCheckbox = ({
     const groupIDsAry = [];
 
     checkBoxDataList?.map((list) => {
-      if (list?.services.length) {
+      if (list?.services?.length) {
         list.services?.map(({ serviceId, eventServiceType, complementoryEventTypeIds, isServiceGroup }) => {
           const parentMapped =
             type === locales[language].REGULAR.toUpperCase() &&
@@ -273,7 +273,7 @@ const GroupwiseCheckbox = ({
               const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
 
               if (isServiceGroup && !masterServicesName) {
-                if (addOnsSubGrpServs.length || hasSubSubGrp.length) {
+                if (addOnsSubGrpServs?.length || hasSubSubGrp?.length) {
                   treeViewHasData.current = true;
 
                   return (
@@ -404,7 +404,7 @@ const GroupwiseCheckbox = ({
         const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
 
         if (isServiceGroup && !masterServicesName) {
-          if (addOnsSubGrpServs.length || hasSubSubGrp.length) {
+          if (addOnsSubGrpServs?.length || hasSubSubGrp?.length) {
             showServiceGroup.current = true;
             return 1;
           }
