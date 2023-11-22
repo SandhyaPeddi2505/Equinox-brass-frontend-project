@@ -13,7 +13,7 @@ import { REDUX_KEYS } from "@config/app-config";
 import ServiceGroup from "./main/serviceGroup";
 import ServiceMeta from "./main/ServiceMeta";
 import ServicesList from "./main/ServicesList";
-import { find as _find } from "lodash";
+import { find as _find, first as _first } from "lodash";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { getServiceDetailsById } from "@redux/slices/serviceDetails";
@@ -45,7 +45,7 @@ const Services = (props) => {
   const [isAddOn, setIsAddOn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [groupData, setGroupData] = useState();
-  const [disableGroupsFields, setDisableGroupFields] = useState(true);
+  const [disableGroupsFields, setDisableGroupsFields] = useState(true);
   const [subServiceGroupCheckbox, setSubServiceGroupCheckbox] = useState(false);
 
   const setDataForGroupDetails = (groupID = "") => {
@@ -108,17 +108,16 @@ const Services = (props) => {
   }, [selectedGroupId]);
 
   const [listData, setListData] = useState();
-
   useEffect(() => {
     if (serviceGroup?.data) {
       if (["profile.updated", "service.deleted", "service.mapped"].includes(serviceCurrentState.state)) {
         const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
         setListData(serviceGrpObj?.services);
-        setSelectedService(serviceGrpObj?.services?.[0]);
+        setSelectedService(_first(serviceGrpObj?.services));
       } else {
-        setSelectedGroupId(serviceGroup?.data[0]?.serviceGroupId);
-        setSelectedGroupName(serviceGroup?.data[0]?.serviceGroupName);
-        setListData(serviceGroup?.data[0]?.services);
+        setSelectedGroupId(_first(serviceGroup?.data)?.serviceGroupId);
+        setSelectedGroupName(_first(serviceGroup?.data)?.serviceGroupName);
+        setListData(_first(serviceGroup?.data)?.services);
       }
     }
   }, [serviceGroup]);
@@ -152,8 +151,7 @@ const Services = (props) => {
 
   const getAllServicesByGroupId = (currentGroupID = selectedGroupId) => {
     const listDt =
-      serviceGroup &&
-      serviceGroup?.data?.length &&
+      serviceGroup?.data?.length > 0 &&
       serviceGroup?.data?.find((item) => item?.serviceGroupId === currentGroupID)?.services;
 
     setListData(listDt);
@@ -163,8 +161,8 @@ const Services = (props) => {
   useEffect(() => {
     let data = [];
     groupData?.map((item) => {
-      if (item?.serviceGroupId === selectedGroupId) {
-        data = [...item?.services];
+      if (item?.serviceGroupId === selectedGroupId && item?.services) {
+        data = [...item.services];
       }
     });
     data?.length && setListData(data);
@@ -176,36 +174,21 @@ const Services = (props) => {
   };
 
   useEffect(() => {
-    if (statusDel === true) {
-      setIsLoading(true);
-      dispatch(getServiceGroups())
-        .unwrap()
-        .then((resp) => {
-          resp?.data?.map((serviceGroup) => {
-            if (serviceGroup?.serviceGroupId === selectedGroupId) {
-              if (serviceGroup?.services?.length) {
-                setSelectedService(serviceGroup?.services[0]);
-              }
-            }
-          });
-          setIsLoading(false);
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-          setIsLoading(false);
-        });
+    if (statusDel && serviceGroup?.data?.length) {
+      serviceGroup?.data?.map((serviceGroup) => {
+        if (serviceGroup?.serviceGroupId === selectedGroupId) {
+          if (serviceGroup?.services?.length) {
+            const service = _first(serviceGroup?.services);
+            setSelectedService(statusDel === service?.serviceId ? serviceGroup?.services?.[1] : service);
+          }
+        }
+      });
       setStatusDel(false);
     }
-  }, [statusDel]);
+  }, [statusDel, serviceGroup]);
   return (
     <>
-      {serviceGroup && serviceGroup?.data && (
+      {serviceGroup?.data && (
         <ServiceGroup
           serviceData={serviceGroup?.data}
           getSelectedGroupId={getSelectedGroupId}
@@ -217,7 +200,7 @@ const Services = (props) => {
       )}
       {!isLoading ? (
         <>
-          {serviceGroup && serviceGroup.data?.length ? (
+          {serviceGroup?.data?.length ? (
             <Box sx={serviceManagerStyle().serviceManagerMidSection}>
               <ServicesList
                 servicesListData={listData}
@@ -231,7 +214,7 @@ const Services = (props) => {
                 selectedGroupId={selectedGroupId}
                 setNewlyAddedServiceId={setNewlyAddedServiceId}
                 disableGroupsFields={disableGroupsFields}
-                setDisableGroupFields={setDisableGroupFields}
+                setDisableGroupFields={setDisableGroupsFields}
               />
               <ServiceMeta
                 selectedService={selectedService}

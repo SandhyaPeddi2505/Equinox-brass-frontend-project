@@ -81,11 +81,11 @@ const AddNewServiceDialog = ({
 
   useEffect(() => {
     setValue("addOnEventTypeIds", selectedAddOnsList);
-  }, [selectedAddOnsList.length]);
+  }, [selectedAddOnsList?.length]);
 
   useEffect(() => {
     setValue("complementoryEventTypeIds", selectedComplList);
-  }, [selectedComplList.length]);
+  }, [selectedComplList?.length]);
 
   const serviceGroups = () => {
     dispatch(getServiceGroups())
