@@ -847,6 +847,11 @@ const AppointmentStyles = () => {
     justifyContent: "space-between",
     width: { lg: "100%", md: "94%" }
   };
+  const titleCloseBoxFilter = {
+    display: "flex",
+    justifyContent: "space-between",
+    width: "105.5%"
+  };
   const memberChip = {
     height: "22px",
     width: "107px",
@@ -921,6 +926,7 @@ const AppointmentStyles = () => {
     serviceBalanceChip,
     serviceAvailedChip,
     collapseTableBody,
+    titleCloseBoxFilter,
     servicePackageCollapseSecond,
     tableBody,
     tableHead,
