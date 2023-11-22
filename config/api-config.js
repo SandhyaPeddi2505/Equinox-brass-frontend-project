@@ -560,7 +560,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-service/v1/type/spaDiscounts`;
   },
   reBookValidationURL: () => {
-    return `${API_BASE_ENDPOINT}/v1/events/rebook/validation`;
+    return `${API_BASE_ENDPOINT}/event-manager-service/v1/events/rebook/validation`;
   }
 };
 
