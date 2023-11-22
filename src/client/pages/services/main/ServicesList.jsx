@@ -203,7 +203,7 @@ function ServicesList({
                       <ListItem
                         pb={0}
                         sx={ServiceStyles().serviceListItem}
-                        key={service.serviceName + "_" + service.serviceId}
+                        key={service?.serviceName + "_" + service?.serviceId}
                         disableGutters
                       >
                         <ListItemButton
@@ -215,28 +215,32 @@ function ServicesList({
                           sx={ServiceStyles().listItemButton}
                           selected={
                             newlyAddedServiceId > 0
-                              ? newlyAddedServiceId === service.serviceId
+                              ? newlyAddedServiceId === service?.serviceId
                               : !!(
-                                  selectedService?.serviceId === service.serviceId ||
+                                  selectedService?.serviceId === service?.serviceId ||
                                   (selectedService?.serviceId === undefined && index === 0)
                                 )
                           }
                         >
-                          {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.displayName}
+                          {updatedServiceData?.id == service?.serviceId
+                            ? updatedServiceData.name
+                            : service?.displayName}
                         </ListItemButton>
                       </ListItem>
                     ) : (
                       <ListItem
                         sx={ServiceStyles().serviceListItemCollapse}
-                        key={service.serviceName + "_" + service.serviceId}
+                        key={service?.serviceName + "_" + service?.serviceId}
                         disableGutters
                       >
                         <CollapsibleListItem
                           service={
-                            updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName
+                            updatedServiceData?.id == service?.serviceId
+                              ? updatedServiceData.name
+                              : service?.serviceName
                           }
-                          serviceId={service.serviceId}
-                          subServices={service.services}
+                          serviceId={service?.serviceId}
+                          subServices={service?.services}
                           setDisableGroupFields={setDisableGroupFields}
                           click={() => {
                             setSelectedService(service);
@@ -246,9 +250,9 @@ function ServicesList({
                           selectedService={selectedService}
                           isSelected={
                             newlyAddedServiceId > 0
-                              ? newlyAddedServiceId === service.serviceId
+                              ? newlyAddedServiceId === service?.serviceId
                               : !!(
-                                  selectedService?.serviceId === service.serviceId ||
+                                  selectedService?.serviceId === service?.serviceId ||
                                   (selectedService?.serviceId === undefined && index === 0)
                                 )
                           }
