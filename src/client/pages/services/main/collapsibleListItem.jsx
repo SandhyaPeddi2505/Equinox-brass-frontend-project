@@ -37,22 +37,24 @@ export const GetChildren = (props) => {
       </ListItemButton>
       <Collapse in={isOpen || isChildSelected} timeout="auto" unmountOnExit>
         <List component="div" disablePadding sx={{ backgroundColor: "#F4F7FC", padding: "12px", margin: "12px 28px" }}>
-          {subServices?.map((ss) => {
-            if (searchParam ? isSearched(service) || isSearched(ss?.serviceName) : true) {
-              return (
-                <ListItemButton
-                  key={ss.serviceId}
-                  disableRipple
-                  selected={selectedService?.serviceId === ss.serviceId}
-                  onClick={() => setSelectedService(ss)}
-                  sx={ServiceStyles().listItemButtonChildrenCollapse}
-                >
-                  {ss?.displayName}
-                </ListItemButton>
-              );
-            }
-            return <></>;
-          })}
+          {subServices?.length > 0
+            ? subServices?.map((ss) => {
+                if (ss && (!searchParam || isSearched(service) || isSearched(ss?.serviceName))) {
+                  return (
+                    <ListItemButton
+                      key={ss.serviceId}
+                      disableRipple
+                      selected={selectedService?.serviceId === ss.serviceId}
+                      onClick={() => setSelectedService(ss)}
+                      sx={ServiceStyles().listItemButtonChildrenCollapse}
+                    >
+                      {ss?.displayName}
+                    </ListItemButton>
+                  );
+                }
+                return <></>;
+              })
+            : ""}
         </List>
       </Collapse>
     </>
@@ -121,41 +123,48 @@ const CollapsibleListItem = (props) => {
             fontSize: "12px"
           }}
         >
-          {subServices?.map((ss) => (
-            <>
-              {!ss?.services?.length && (searchParam ? isSearched(service) || isSearched(ss.serviceName) : true) && (
-                <ListItemButton
-                  key={ss.serviceId}
-                  disableRipple
-                  selected={selectedService?.serviceId === ss?.serviceId}
-                  onClick={() => {
-                    setSelectedService(ss);
-                    setDisableGroupFields(false);
-                  }}
-                  sx={ServiceStyles().listItemButtonCollapseSub}
-                >
-                  {ss?.displayName}
-                </ListItemButton>
-              )}
-              {ss?.services?.length > 0 && (
-                <GetChildren
-                  service={ss?.serviceName}
-                  subServices={ss?.services}
-                  setSelectedService={setSelectedService}
-                  click={() => {
-                    setSelectedService(ss);
-                    setDisableGroupFields(false);
-                  }}
-                  newlyAddedServiceId={newlyAddedServiceId}
-                  serviceId={ss.serviceId}
-                  selectedService={selectedService}
-                  isSelected={selectedService?.serviceId === ss.serviceId}
-                  searchParam={searchParam}
-                  isChildSelected={isChildSelectedFunc(ss)}
-                />
-              )}
-            </>
-          ))}
+          {subServices?.length > 0
+            ? subServices?.map((ss) => {
+                if (ss) {
+                  return (
+                    <>
+                      {!ss?.services?.length &&
+                        (!searchParam || isSearched(service) || isSearched(ss?.serviceName)) && (
+                          <ListItemButton
+                            key={ss?.serviceId}
+                            disableRipple
+                            selected={selectedService?.serviceId === ss?.serviceId}
+                            onClick={() => {
+                              setSelectedService(ss);
+                              setDisableGroupFields(false);
+                            }}
+                            sx={ServiceStyles().listItemButtonCollapseSub}
+                          >
+                            {ss?.displayName}
+                          </ListItemButton>
+                        )}
+                      {ss?.services?.length > 0 && (
+                        <GetChildren
+                          service={ss?.serviceName}
+                          subServices={ss?.services}
+                          setSelectedService={setSelectedService}
+                          click={() => {
+                            setSelectedService(ss);
+                            setDisableGroupFields(false);
+                          }}
+                          newlyAddedServiceId={newlyAddedServiceId}
+                          serviceId={ss.serviceId}
+                          selectedService={selectedService}
+                          isSelected={selectedService?.serviceId === ss.serviceId}
+                          searchParam={searchParam}
+                          isChildSelected={isChildSelectedFunc(ss)}
+                        />
+                      )}
+                    </>
+                  );
+                }
+              })
+            : ""}
         </List>
       </Collapse>
     </>
