@@ -128,7 +128,7 @@ export function getUnavailableSlots(inputData, selectedDate) {
 
   const allSlots = [];
   // Create an array of all possible slots for the given date
-  for (let hour = 7; hour < 23; hour++) {
+  for (let hour = 5; hour < 23; hour++) {
     for (let minute = 0; minute < 60; minute += 30) {
       const startTime = `${hour.toString().padStart(2, "0")}:${minute.toString().padStart(2, "0")}`;
       const minutes = minute + 30;

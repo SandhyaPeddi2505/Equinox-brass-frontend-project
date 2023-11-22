@@ -1037,7 +1037,7 @@ const CalenderView = ({
               toolbar={false}
               formats={formats}
               scrollToTime={new Date()}
-              min={new Date(0, 0, 0, 7, 0, 0)}
+              min={new Date(0, 0, 0, 5, 0, 0)}
               max={new Date(0, 0, 0, 23, 0, 0)}
               selectable
               resizable
@@ -1067,7 +1067,7 @@ const CalenderView = ({
               toolbar={false}
               formats={formats}
               scrollToTime={new Date()}
-              min={new Date(0, 0, 0, 7, 0, 0)}
+              min={new Date(0, 0, 0, 5, 0, 0)}
               max={new Date(0, 0, 0, 23, 0, 0)}
               selectable
               resizable

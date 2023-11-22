@@ -102,8 +102,7 @@ Row.propTypes = {
 };
 
 export default function AppointmentHistoryTable(props) {
-  const { cell, appointmentHistoryData, handleRebook } = props;
-  const [page, setPage] = React.useState(0);
+  const { cell, appointmentHistoryData, handleRebook, page, setPage } = props;
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
 

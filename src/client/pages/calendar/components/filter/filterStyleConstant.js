@@ -60,9 +60,8 @@ const FilterStyles = () => {
     display: "flex",
     position: "absolute",
     bottom: "0px",
-    right: "0px",
-    left: "200px",
-    paddingBottom: "20px",
+    right: "20px",
+    paddingBottom: "10px",
     "&:hover": {
       backgroundColor: "transparent"
     }

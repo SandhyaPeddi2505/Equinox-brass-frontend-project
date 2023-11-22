@@ -13,7 +13,8 @@ import Backdrop from "@components/loader";
 import RebookAppointmentDialog from "@pages/appointment/dialog/rebookAppointmentDialog";
 import { getEventDetails } from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { reBookValidation } from "../../../../../redux/slices/appointmentSlice";
+import { reBookValidation } from "@redux/slices/appointmentSlice";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { first as _first } from "lodash";
 
 export default function AppointmentHistory() {
@@ -28,7 +29,6 @@ export default function AppointmentHistory() {
     locales[language].STATUS
   ];
   const dispatch = useDispatch();
-  const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data;
   const appointmentHistoryDataLoading = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY])?.loading;
   const [filteredList, setFilteredList] = useState(appointmentHistoryData);
@@ -39,6 +39,8 @@ export default function AppointmentHistory() {
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [page, setPage] = useState(0);
+
   useEffect(() => {
     dispatch(appointmentHistoryList({ clientId, flag: false }));
   }, []);
@@ -125,6 +127,17 @@ export default function AppointmentHistory() {
   };
   return (
     <>
+      {isOpenSuccessPopup && (
+        <SuccessPopUp
+          open={isOpenSuccessPopup}
+          onClose={() => {
+            setIsOpenSuccessPopup(false);
+            dispatch(appointmentHistoryList({ clientId, flag: false }));
+            setPage(0);
+          }}
+          successData={successData}
+        />
+      )}
       {isOpenAppointmentDialog && (
         <RebookAppointmentDialog
           appointmentDetails={appointmentDetails}
@@ -156,6 +169,8 @@ export default function AppointmentHistory() {
           cell={cell}
           appointmentHistoryData={appointmentTableList()}
           handleRebook={handleRebook}
+          setPage={setPage}
+          page={page}
         />
       </Box>
     </>
