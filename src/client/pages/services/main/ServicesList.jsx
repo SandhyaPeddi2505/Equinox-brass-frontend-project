@@ -196,70 +196,71 @@ function ServicesList({
             </Box>
           </List>
           <List sx={ServiceStyles().serviceList}>
-            {(serviceAutoCompleteList?.length > 0 || servicesListData?.length > 0) &&
-              (serviceAutoCompleteList || servicesListData)?.map((service, index) => {
-                if (service) {
-                  return !service?.services?.length ? (
-                    <ListItem
-                      pb={0}
-                      sx={ServiceStyles().serviceListItem}
-                      key={service.serviceName + "_" + service.serviceId}
-                      disableGutters
-                    >
-                      <ListItemButton
-                        onClick={() => {
-                          newlyAddedServiceId && setNewlyAddedServiceId(0);
-                          setSelectedService(service);
-                        }}
-                        disableRipple
-                        sx={ServiceStyles().listItemButton}
-                        selected={
-                          newlyAddedServiceId > 0
-                            ? newlyAddedServiceId === service.serviceId
-                            : !!(
-                                selectedService?.serviceId === service.serviceId ||
-                                (selectedService?.serviceId === undefined && index === 0)
-                              )
-                        }
+            {serviceAutoCompleteList?.length > 0 || servicesListData?.length > 0
+              ? (serviceAutoCompleteList || servicesListData)?.map((service, index) => {
+                  if (service) {
+                    return !service?.services?.length ? (
+                      <ListItem
+                        pb={0}
+                        sx={ServiceStyles().serviceListItem}
+                        key={service.serviceName + "_" + service.serviceId}
+                        disableGutters
                       >
-                        {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.displayName}
-                      </ListItemButton>
-                    </ListItem>
-                  ) : (
-                    <ListItem
-                      sx={ServiceStyles().serviceListItemCollapse}
-                      key={service.serviceName + "_" + service.serviceId}
-                      disableGutters
-                    >
-                      <CollapsibleListItem
-                        service={
-                          updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName
-                        }
-                        serviceId={service.serviceId}
-                        subServices={service.services}
-                        setDisableGroupFields={setDisableGroupFields}
-                        click={() => {
-                          setSelectedService(service);
-                        }}
-                        setSelectedService={setSelectedService}
-                        newlyAddedServiceId={newlyAddedServiceId}
-                        selectedService={selectedService}
-                        isSelected={
-                          newlyAddedServiceId > 0
-                            ? newlyAddedServiceId === service.serviceId
-                            : !!(
-                                selectedService?.serviceId === service.serviceId ||
-                                (selectedService?.serviceId === undefined && index === 0)
-                              )
-                        }
-                        isChildSelected={isChildSelected(service)}
-                        searchParam={searchService}
-                        isChildSelectedFunc={isChildSelected}
-                      />
-                    </ListItem>
-                  );
-                }
-              })}
+                        <ListItemButton
+                          onClick={() => {
+                            newlyAddedServiceId && setNewlyAddedServiceId(0);
+                            setSelectedService(service);
+                          }}
+                          disableRipple
+                          sx={ServiceStyles().listItemButton}
+                          selected={
+                            newlyAddedServiceId > 0
+                              ? newlyAddedServiceId === service.serviceId
+                              : !!(
+                                  selectedService?.serviceId === service.serviceId ||
+                                  (selectedService?.serviceId === undefined && index === 0)
+                                )
+                          }
+                        >
+                          {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.displayName}
+                        </ListItemButton>
+                      </ListItem>
+                    ) : (
+                      <ListItem
+                        sx={ServiceStyles().serviceListItemCollapse}
+                        key={service.serviceName + "_" + service.serviceId}
+                        disableGutters
+                      >
+                        <CollapsibleListItem
+                          service={
+                            updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName
+                          }
+                          serviceId={service.serviceId}
+                          subServices={service.services}
+                          setDisableGroupFields={setDisableGroupFields}
+                          click={() => {
+                            setSelectedService(service);
+                          }}
+                          setSelectedService={setSelectedService}
+                          newlyAddedServiceId={newlyAddedServiceId}
+                          selectedService={selectedService}
+                          isSelected={
+                            newlyAddedServiceId > 0
+                              ? newlyAddedServiceId === service.serviceId
+                              : !!(
+                                  selectedService?.serviceId === service.serviceId ||
+                                  (selectedService?.serviceId === undefined && index === 0)
+                                )
+                          }
+                          isChildSelected={isChildSelected(service)}
+                          searchParam={searchService}
+                          isChildSelectedFunc={isChildSelected}
+                        />
+                      </ListItem>
+                    );
+                  }
+                })
+              : ""}
           </List>
         </Box>
         <Button type="submit" sx={ServiceStyles().addServiceButton} onClick={() => openAddNewService(true)}>

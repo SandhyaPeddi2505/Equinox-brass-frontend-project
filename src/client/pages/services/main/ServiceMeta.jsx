@@ -65,7 +65,7 @@ const ServiceMeta = ({
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
-
+  console.log(selectedService, "selectedService");
   useEffect(() => {
     if (selectedService?.serviceId) {
       dispatch(fetchLocationDetails(selectedService?.serviceId));
@@ -180,7 +180,7 @@ const ServiceMeta = ({
     dispatch(deleteServiceDetails(id))
       .unwrap()
       .then((resp) => {
-        setstatus(true);
+        setstatus(id);
         dispatch(setServiceCurrentState({ state: "service.deleted", data: {} }));
         dispatch(
           showSnackBar({
