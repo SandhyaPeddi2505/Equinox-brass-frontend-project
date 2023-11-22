@@ -103,7 +103,6 @@ const RebookAppointmentDialog = ({
   const hasError = multiRecurringWithStatusPayload.some((item) => item.recurring.type === STATUS_CHECKS.ERROR);
   const countries = JSON.parse(localStorage.getItem("app_meta")).countries;
   const [isFormEditMode, setIsFormEditMode] = useState(false);
-  const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
   const [servicesDataFromDetails, setServicesDataFromDetails] = useState(null);
   const {
@@ -235,7 +234,7 @@ const RebookAppointmentDialog = ({
   useEffect(() => {
     setAllTabsPayload(serviceSelectionGrouped);
   }, [serviceSelectionGrouped]);
-  console.log({ serviceSelectionGrouped });
+
   useEffect(() => {
     clearErrors();
   }, [currentStep]);
