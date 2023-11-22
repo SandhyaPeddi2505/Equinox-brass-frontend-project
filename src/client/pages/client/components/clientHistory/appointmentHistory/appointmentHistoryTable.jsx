@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { TIME_FORMAT } from "@config/app-config";
 
 import AppointmentDetailsComponent from "@pages/client/components/clientHistory/appointmentHistory/appointmentDetailsComponent.jsx";
 import Box from "@mui/material/Box";
@@ -21,6 +21,8 @@ import { first as _first } from "lodash";
 import { getCurrencyByCountryCode, renderAppointmentStatus } from "@utils/common.js";
 import moment from "moment";
 import { useSelector } from "react-redux";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 require("moment-timezone");
 
@@ -31,6 +33,7 @@ function Row(props) {
   const { language } = globalReducer;
   const timezone = _first(locations?.filter((location) => location.id === row.locationId))?.timezone;
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
 
   let addOnAmount = 0;
   row?.serviceDetails?.map((service) =>
@@ -39,7 +42,7 @@ function Row(props) {
     })
   );
   const isApptCompleted = moment.tz(row.dateAndTime, timezone).isBefore(moment.tz(new Date(), timezone));
-  const apptDate = moment.tz(row.dateAndTime, timezone).format(DATE_CONFIG.DATE_FORMAT);
+  const apptDate = moment.tz(row.dateAndTime, timezone).format(dateFormat);
   const apptTime = moment.tz(row.dateAndTime, timezone).format(TIME_FORMAT.TIME);
   const totalAmount = parseFloat((row?.paymentDetails?.grandTotal + addOnAmount).toFixed(2));
 

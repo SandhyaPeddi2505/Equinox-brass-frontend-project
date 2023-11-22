@@ -10,12 +10,14 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { errorMessage } from "@config/app-config";
 import { rescheduleTimeSlots } from "@utils/countDownTimer";
-import { getYearMonthDateFormat } from "@utils/date";
+import { getYearMonthDateFormat, getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 const SelectDateTime = ({ control, appointmentDate }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const sixMonthsDates = (date) => moment(date).add(6, "months").toDate();
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).mui_format1;
   return (
     <>
       <Grid item md={6}>
@@ -37,6 +39,7 @@ const SelectDateTime = ({ control, appointmentDate }) => {
                 minDate={new Date()}
                 maxDate={sixMonthsDates(new Date())}
                 renderInput={(params) => <TextField {...params} />}
+                format={dateFormat}
               />
             </LocalizationProvider>
           )}

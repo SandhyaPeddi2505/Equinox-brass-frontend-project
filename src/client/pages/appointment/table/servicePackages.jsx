@@ -17,7 +17,6 @@ import {
 
 import AppointmentStyles from "../AppointmentStyleConstants";
 import ClientStyles from "../../client/ClientStyleConstants";
-import { DATE_CONFIG } from "@config/app-config";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
@@ -25,12 +24,15 @@ import ServiceStyles from "@pages/client/ClientStyleConstants";
 import { locales } from "@translations";
 import moment from "moment";
 import { useSelector } from "react-redux";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 function Row(props) {
   const { handleServicePackage, isServicesTab, row, servicePackageSelection, isServiceAvailable } = props;
   const [open, setOpen] = React.useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   return (
     <React.Fragment>
       <TableRow sx={{ "& > *": { borderBottom: "unset", backgroundColor: "#fafafa" } }}>
@@ -38,7 +40,7 @@ function Row(props) {
           {row.servicePackageName}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {moment(row.validTill).format(DATE_CONFIG.DATE_FORMAT)}
+          {moment(row.validTill).format(dateFormat)}
         </TableCell>
         {!isServicesTab && (
           <>

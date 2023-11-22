@@ -11,6 +11,8 @@ import { useNavigate } from "react-router-dom";
 import { first as _first, get as _get, isEmpty } from "lodash";
 import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
 import { getFullServiceName, renderSlot } from "@utils/appointment";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 const SuccessPopUp = ({
   open,
@@ -25,7 +27,8 @@ const SuccessPopUp = ({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigate = useNavigate();
-  //to handle navigation
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format2;
+  // to handle navigation
   const handleClose = () => {
     onClose();
     const selectedDate = moment(_first(successData.services)?.appointmentDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
@@ -87,7 +90,7 @@ const SuccessPopUp = ({
                           <Grid item lg={12} md={12} key={eachResponse.id} sx={{ padding: "0 20px" }}>
                             <>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                                {moment(eachResponse.appointmentDate).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
+                                {moment(eachResponse.appointmentDate).format(dateFormat)} |{" "}
                                 {renderSlot(eachResponse.startTime)} - {renderSlot(eachResponse.endTime)}
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>

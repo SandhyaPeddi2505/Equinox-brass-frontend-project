@@ -9,14 +9,16 @@ import moment from "moment";
 import { useSelector } from "react-redux";
 import { first as _first } from "lodash";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import { getTimeZoneAbbreviation, getDayDateFormat } from "@utils/date";
+import { getTimeZoneAbbreviation, getDayDateFormatByCountry, getDateFormatByCountry } from "@utils/date";
 import PropTypes from "prop-types";
+import { getSelectedCountryCode } from "@utils/common";
 
 function ServiceDetails({ service, timeZone, servicePackageData, countryCode }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedPackageData, setSelectedPackageData] = useState({});
   const [addOnsPackageData, setAddOnsPackageData] = useState([]);
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
 
   useEffect(() => {
     if (servicePackageData && servicePackageData.length > 0) {
@@ -102,7 +104,7 @@ function ServiceDetails({ service, timeZone, servicePackageData, countryCode }) 
 
           <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
             {_first(service?.practitioner?.timeSlots)?.start &&
-              getDayDateFormat(_first(service?.practitioner?.timeSlots)?.start)}
+              getDayDateFormatByCountry(_first(service?.practitioner?.timeSlots)?.start, dateFormat)}
           </Typography>
           <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
             {moment(_first(service?.practitioner?.timeSlots)?.start).format(TIME_FORMAT.TIME) + " - "}
