@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { TIME_FORMAT } from "@config/app-config";
 
 import Box from "@mui/material/Box";
 import PropTypes from "prop-types";
@@ -12,10 +12,10 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import { first as _first } from "lodash";
-import { getCurrencyByCountryCode, renderAppointmentStatus } from "@utils/common.js";
+import { getDateFormatByCountry } from "@utils/date";
+import { getCurrencyByCountryCode, renderAppointmentStatus, getSelectedCountryCode } from "@utils/common";
 import moment from "moment";
 import { useSelector } from "react-redux";
-
 require("moment-timezone");
 
 function Row(props) {
@@ -30,9 +30,9 @@ function Row(props) {
       addOnAmount = addOnAmount + (addon?.rate || 0) + (addon?.taxAmount || 0);
     })
   );
-
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const isApptCompleted = moment.tz(row.dateAndTime, timezone).isBefore(moment.tz(new Date(), timezone));
-  const apptDate = moment.tz(row.dateAndTime, timezone).format(DATE_CONFIG.DATE_FORMAT);
+  const apptDate = moment.tz(row.dateAndTime, timezone).format(dateFormat);
   const apptTime = moment.tz(row.dateAndTime, timezone).format(TIME_FORMAT.TIME);
   const grandTotal = parseFloat((row?.paymentDetails?.grandTotal + addOnAmount).toFixed(2));
   return (

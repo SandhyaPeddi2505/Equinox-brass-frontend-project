@@ -1,4 +1,4 @@
-import React, { lazy, useEffect, useState, useRef } from "react";
+import React, { lazy, useEffect, useState } from "react";
 import { Box } from "@mui/material";
 import { ACTION_OPTIONS, successMessage } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
@@ -6,9 +6,11 @@ import { showSnackBar } from "@redux/slices/global";
 import { customAvaiablityList, deleteAvaiablity } from "@redux/slices/customAvaiablity.slice";
 import { locales } from "@translations";
 import { styleData } from "../../../practitionerStyles";
-import { getDateTime } from "@utils/date";
+import { getDateTime, getDateFormatByCountry } from "@utils/date";
 import map from "lodash.map";
 import Backdrop from "@components/loader";
+import { getSelectedCountryCode } from "@utils/common";
+import moment from "moment";
 const Table = lazy(() => import("../../../table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
@@ -21,7 +23,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
   const [rowRecord, setRowRecord] = useState({});
   const [avaiablityList, setAvaiablityList] = useState([]);
   const dispatch = useDispatch();
-
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const getCustomAvaiablityList = (locationId, employeeId) => {
     setLoading(true);
     dispatch(customAvaiablityList({ locationId, employeeId }))
@@ -31,7 +33,9 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
         if (response?.empCustomWorkingHours?.length) {
           data = map(response?.empCustomWorkingHours, (value, key) => {
             const days =
-              getDateTime(value?.effectiveStartDate, false) + "-" + getDateTime(value?.effectiveEndDate, false);
+              moment(value?.effectiveStartDate).format(dateFormat) +
+              "-" +
+              moment(value?.effectiveEndDate).format(dateFormat);
             return {
               id: value?.workinghoursId,
               fromDate: getDateTime(value?.effectiveStartDate, true),

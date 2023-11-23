@@ -18,11 +18,12 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
 import moment from "moment";
-import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
-import { getCurrencyByCountryCode } from "@utils/common";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 function Row(props) {
   const { row } = props;
   const [open, setOpen] = React.useState(false);
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
 
   return (
     <React.Fragment>
@@ -31,10 +32,10 @@ function Row(props) {
           {row?.servicePackageName}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
-          {row.startDate ? <>{moment(row.startDate).format(DATE_CONFIG.DATE_FORMAT)}</> : "--"}
+          {row.startDate ? <>{moment(row.startDate).format(dateFormat)}</> : "--"}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
-          {row.validTill ? <>{moment(row.validTill).format(DATE_CONFIG.DATE_FORMAT)}</> : "--"}
+          {row.validTill ? <>{moment(row.validTill).format(dateFormat)}</> : "--"}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.location}

@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { TIME_FORMAT } from "@config/app-config";
 
 import AppointmentDetailsComponent from "@pages/client/components/clientHistory/appointmentHistory/appointmentDetailsComponent.jsx";
 import Box from "@mui/material/Box";
@@ -21,16 +21,19 @@ import { first as _first } from "lodash";
 import { getCurrencyByCountryCode, renderAppointmentStatus } from "@utils/common.js";
 import moment from "moment";
 import { useSelector } from "react-redux";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 require("moment-timezone");
 
 function Row(props) {
-  const { row, locations } = props;
+  const { row, locations, handleRebook } = props;
   const [open, setOpen] = React.useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const timezone = _first(locations?.filter((location) => location.id === row.locationId))?.timezone;
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
 
   let addOnAmount = 0;
   row?.serviceDetails?.map((service) =>
@@ -39,7 +42,7 @@ function Row(props) {
     })
   );
   const isApptCompleted = moment.tz(row.dateAndTime, timezone).isBefore(moment.tz(new Date(), timezone));
-  const apptDate = moment.tz(row.dateAndTime, timezone).format(DATE_CONFIG.DATE_FORMAT);
+  const apptDate = moment.tz(row.dateAndTime, timezone).format(dateFormat);
   const apptTime = moment.tz(row.dateAndTime, timezone).format(TIME_FORMAT.TIME);
   const totalAmount = parseFloat((row?.paymentDetails?.grandTotal + addOnAmount).toFixed(2));
 
@@ -70,7 +73,12 @@ function Row(props) {
       <TableRow>
         <TableCell style={{ padding: 0 }} colSpan={7}>
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <AppointmentDetailsComponent mainData={row} countryCurrancy={countryCurrancy} totalAmount={totalAmount} />
+            <AppointmentDetailsComponent
+              handleRebook={handleRebook}
+              mainData={row}
+              countryCurrancy={countryCurrancy}
+              totalAmount={totalAmount}
+            />
           </Collapse>
         </TableCell>
       </TableRow>
@@ -97,8 +105,7 @@ Row.propTypes = {
 };
 
 export default function AppointmentHistoryTable(props) {
-  const { cell, appointmentHistoryData } = props;
-  const [page, setPage] = React.useState(0);
+  const { cell, appointmentHistoryData, handleRebook, page, setPage } = props;
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
 
@@ -135,7 +142,9 @@ export default function AppointmentHistoryTable(props) {
             {filteredData?.length > 0 ? (
               filteredData
                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                ?.map((row, index) => <Row key={row.eventInstanceId} row={row} locations={locations} />)
+                ?.map((row, index) => (
+                  <Row key={row.eventInstanceId} row={row} locations={locations} handleRebook={handleRebook} />
+                ))
             ) : (
               <></>
             )}

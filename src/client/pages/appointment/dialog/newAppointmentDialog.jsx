@@ -456,7 +456,6 @@ const NewAppointmentDialog = ({
     if (result) {
       const { firstName, lastName, email, phone, membershipStatus } = getValues();
       const locID = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
-      const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
       const locations = JSON.parse(localStorage.getItem("app_meta_location"));
       const countryId = _first(locations?.filter((location) => location.id === locID.locationId))?.countryId;
       const payload = {

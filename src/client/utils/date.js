@@ -1,6 +1,6 @@
-import { DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG, COUNTRY_DATE_FORMAT } from "@config/app-config";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { isEmpty } from "lodash";
+import { isEmpty, has as _has } from "lodash";
 import map from "lodash.map";
 
 const moment = require("moment");
@@ -168,4 +168,16 @@ export const getMomentDate = (date) => {
 };
 export const getDayDateFormat = (date) => {
   return moment(date).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT}`);
+};
+export const getDayDateFormatByCountry = (date, format) => {
+  return moment(date).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${format}`);
+};
+
+export const getDateFormatByCountry = (countryCode) => {
+  const country = countryCode.toUpperCase();
+  if (_has(COUNTRY_DATE_FORMAT, country)) {
+    return COUNTRY_DATE_FORMAT[country];
+  } else {
+    return COUNTRY_DATE_FORMAT.US;
+  }
 };

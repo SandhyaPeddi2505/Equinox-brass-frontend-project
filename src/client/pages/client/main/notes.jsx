@@ -16,13 +16,13 @@ import {
   InputLabel,
   Select
 } from "@mui/material";
-import React, { lazy, useState, useEffect, useRef } from "react";
+import React, { lazy, useState, useEffect } from "react";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
 import { Tune } from "@mui/icons-material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import moment from "moment";
-import { DATE_CONFIG, TIME_FORMAT, FilterAllTypes, REGEX, ACTION_OPTIONS } from "@config/app-config";
+import { TIME_FORMAT, FilterAllTypes, REGEX, ACTION_OPTIONS } from "@config/app-config";
 import { locales } from "@translations";
 import {
   fetchSharingOptionsListing,
@@ -39,17 +39,18 @@ import JoditEditor from "jodit-react";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import EditAction from "@assets/images/svg/editAction.svg";
 import { useDispatch, useSelector } from "react-redux";
-import _ from "lodash";
+import _, { first as _first } from "lodash";
 import { useMsal, useAccount } from "@azure/msal-react";
 import Backdrop from "@components/loader";
-import { first as _first } from "lodash";
-import { encryptData } from "@utils/common";
+
+import { getDateFormatByCountry } from "@utils/date";
+import { encryptData, getSelectedCountryCode } from "@utils/common";
 import { modifyNotesList } from "@utils/client";
+import AnatomicalNote from "./anatomicalNote";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
 const DeleteNotes = lazy(() => import("../dialog/deleteNote"));
-import AnatomicalNote from "./anatomicalNote";
 const DeleteAnatomicalNote = lazy(() => import("../dialog/deleteAnatomicalNote"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
 const Notes = (props) => {
@@ -106,6 +107,7 @@ const Notes = (props) => {
   const { language } = globalReducer;
   const maxCharacters = 300;
   const FilterDropDownData = FilterAllTypes;
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
 
   useEffect(() => {
     dispatch(fetchSharingOptionsListing())
@@ -619,14 +621,13 @@ const Notes = (props) => {
                                 <>
                                   {locales[language].MODIFIED_DATE}
                                   <span style={ClientStyles().notesTypoLabel}>
-                                    {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I{" "}
+                                    {moment(data?.modifiedOn).format(dateFormat)}I{" "}
                                     {moment(data?.modifiedOn).format(TIME_FORMAT.TIME)}
                                   </span>
                                 </>
                               ) : (
                                 <>
-                                  {locales[language].CREATED_DATE}{" "}
-                                  {moment(data?.createdOn).format(DATE_CONFIG.DATE_FORMAT)} I
+                                  {locales[language].CREATED_DATE} {moment(data?.createdOn).format(dateFormat)} I
                                   <span style={ClientStyles().notesTypoLabel}>
                                     {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
                                   </span>
@@ -886,8 +887,8 @@ const Notes = (props) => {
                           />
                           <Box sx={ClientStyles().defaultContent}>
                             {selectedList?.modifiedOn
-                              ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
-                              : moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
+                              ? moment(selectedList?.modifiedOn).format(dateFormat)
+                              : moment(selectedList?.createdOn).format(dateFormat)}{" "}
                             |
                             {selectedList?.modifiedOn
                               ? moment(selectedList?.modifiedOn).format(TIME_FORMAT.TIME)
