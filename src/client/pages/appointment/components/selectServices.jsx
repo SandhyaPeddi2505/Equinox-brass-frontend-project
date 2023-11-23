@@ -98,7 +98,7 @@ const SelectServices = ({
       event.stopPropagation();
     }
     const servicePackage = isServiceAvailableInServicePackages(
-      service.eventCode,
+      service?.eventCode,
       true,
       servicePackagesData,
       servicesByLocation,
@@ -191,7 +191,7 @@ const SelectServices = ({
       const value = _first(serviceSelection)?.id;
       if (value && selectedServiceGroupData && !isEmpty(selectedServiceGroupData)) {
         const list = [];
-        const listOfIds = findServiceElementId(value, selectedServiceGroupData.services, list, true);
+        const listOfIds = findServiceElementId(value, selectedServiceGroupData?.services, list, true);
         // Collecting all parent ID's to expand the tree
         nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
         getAllFathers(_first(nodeIds), selectedServiceGroupData?.services, nodeIds);

@@ -31,8 +31,8 @@ function ServicesTreeView({
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
-  const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
+  const servicesByLocation = useSelector((state) => state?.appointment?.data?.data);
+  const servicePackagesData = useSelector((state) => state?.servicePackage?.data?.data);
 
   // searching if service is available in nested services or not
   const isNodeAvailable = (searchParam, node) => {

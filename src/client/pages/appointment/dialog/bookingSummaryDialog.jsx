@@ -331,7 +331,6 @@ const BookingSummaryDialog = ({
   };
   const handleSubmit = () => {
     setIsLoading(true);
-    console.log(appointmentPayloadV2);
     dispatch(createAppointment(appointmentPayloadV2))
       .unwrap()
       .then((resp) => {
