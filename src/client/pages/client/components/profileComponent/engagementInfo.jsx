@@ -50,6 +50,32 @@ function engagementInfo(props) {
       }
     }
   ];
+  const rendarCoachingNotes = () => {
+    if (coachingNotes.length > 0) {
+      return (
+        <Grid item lg={12} mg={12}>
+          <Box sx={{ marginTop: "32px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+              {locales[language].COACHING_NOTES}
+            </Typography>
+          </Box>
+          <Box component="div" sx={{ height: 400 }}>
+            <DataGrid
+              rows={coachingNotes.map((row, index) => ({ ...row, id: index }))}
+              columns={columnsData}
+              initialState={{
+                pagination: { paginationModel: { pageSize: 25 } }
+              }}
+              getRowId={(row) => row.id}
+              rowsPerPageOptions={[25, 50, 100]}
+              sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+              disableRowSelectionOnClick
+            />
+          </Box>
+        </Grid>
+      );
+    }
+  };
   return (
     <>
       <Box sx={ClientStyles().engagementDataInfo}>
@@ -107,30 +133,9 @@ function engagementInfo(props) {
           </Box>
         </Grid>
       </Grid>
-      {coachingNotes.length && (
-        <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
-          <Grid item lg={12} mg={12}>
-            <Box sx={{ marginTop: "32px" }}>
-              <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-                {locales[language].COACHING_NOTES}
-              </Typography>
-            </Box>
-            <Box component="div" sx={{ height: 400 }}>
-              <DataGrid
-                rows={coachingNotes.map((row, index) => ({ ...row, id: index }))}
-                columns={columnsData}
-                initialState={{
-                  pagination: { paginationModel: { pageSize: 25 } }
-                }}
-                getRowId={(row) => row.id}
-                rowsPerPageOptions={[25, 50, 100]}
-                sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
-                disableRowSelectionOnClick
-              />
-            </Box>
-          </Grid>
-        </Grid>
-      )}
+      <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
+        {rendarCoachingNotes()}
+      </Grid>
     </>
   );
 }
