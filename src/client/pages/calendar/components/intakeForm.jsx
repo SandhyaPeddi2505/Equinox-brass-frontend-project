@@ -3,7 +3,7 @@ import { Box, Button, Paper, Tab, Tabs, Typography } from "@mui/material";
 import cookies from "browser-cookies";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchAccessToken } from "@config/msal-auth";
-import { COUNTRY_CODES, constants, Permission } from "@config/app-config";
+import { COUNTRY_CODES, constants, Permission, DATE_CONFIG } from "@config/app-config";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { getIntakeFormStatus } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
@@ -11,6 +11,7 @@ import greenTick from "@assets/images/svg/green-tick-icon.svg";
 import exclaimationMark from "@assets/images/svg/exclaimation-icon-small.svg";
 import refresh from "@assets/images/svg/refresh.svg";
 import { decryptBase64ToJSONArray } from "@utils/common";
+import moment from "moment";
 const IntakeForm = ({ customerData }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [formDetails, setDetails] = useState(null);
@@ -138,7 +139,7 @@ const IntakeForm = ({ customerData }) => {
               >
                 Submitted on
                 <span style={{ marginLeft: "12px", color: "#232429", fontSize: "14px", fontWeight: "600" }}>
-                  {formDetails?.submittedDate}
+                  {formDetails?.submittedDate && moment(formDetails?.submittedDate).format(DATE_CONFIG.FORMAT)}
                 </span>
               </Typography>
               <Button

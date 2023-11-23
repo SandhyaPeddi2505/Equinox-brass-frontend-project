@@ -545,7 +545,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}/reschedule`;
   },
   getIntakeFormStatus: (userId) => {
-    return `${API_BASE_ENDPOINT}global-assessments/v2/assessments/user/${userId}/summary`;
+    return `${API_BASE_ENDPOINT}global-assessments/v2/assessments/user/${userId}/summary?source=Spa`;
   },
   editAppointmentServicesOrAddons: (appointmentId) => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}`;
