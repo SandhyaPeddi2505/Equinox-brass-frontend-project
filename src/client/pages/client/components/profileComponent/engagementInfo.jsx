@@ -1,20 +1,61 @@
 import React from "react";
-import { Grid, Box, Typography } from "@mui/material";
+import { Grid, Box, Typography, Tooltip } from "@mui/material";
 import ClientStyles from "../../ClientStyleConstants";
-import { DATE_CONFIG } from "@config/app-config";
+import { DataGrid } from "@mui/x-data-grid";
 import moment from "moment";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 function engagementInfo(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { engagementData } = props;
+  const { coachingNotes, engagementData } = props;
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
+  const columnsData = [
+    {
+      field: "createdOn",
+      headerName: "Created On",
+      minWidth: 150,
+      renderCell: (params) => {
+        const createdOn = params?.row?.createdOn;
+        return (
+          <>
+            <Box>{moment(createdOn).format(dateFormat)}</Box>
+          </>
+        );
+      }
+    },
+    {
+      field: "description",
+      headerName: "Description",
+      flex: 1,
+      renderCell: (params) => {
+        const description = params?.row?.description;
+        return (
+          <>
+            <Tooltip title={description}>
+              <span
+                style={{
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis"
+                }}
+              >
+                {description}
+              </span>
+            </Tooltip>
+          </>
+        );
+      }
+    }
+  ];
   return (
     <>
       <Box sx={ClientStyles().engagementDataInfo}>
         <Typography sx={ClientStyles().profileDataTitle}>{locales[language].ENGAGEMENT_INFO}</Typography>
       </Box>
-      <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
+      <Grid container spacing={2}>
         <Grid item lg={3} md={3}>
           <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
@@ -61,11 +102,35 @@ function engagementInfo(props) {
               {locales[language].ANCILLARY}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              { `$ ${engagementData?.totalAncillarySpendInDollars || "--"}`}
+              {`$ ${engagementData?.totalAncillarySpendInDollars || "--"}`}
             </Typography>
           </Box>
         </Grid>
       </Grid>
+      {coachingNotes.length && (
+        <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
+          <Grid item lg={12} mg={12}>
+            <Box sx={{ marginTop: "32px" }}>
+              <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+                {locales[language].COACHING_NOTES}
+              </Typography>
+            </Box>
+            <Box component="div" sx={{ height: 400 }}>
+              <DataGrid
+                rows={coachingNotes.map((row, index) => ({ ...row, id: index }))}
+                columns={columnsData}
+                initialState={{
+                  pagination: { paginationModel: { pageSize: 25 } }
+                }}
+                getRowId={(row) => row.id}
+                rowsPerPageOptions={[25, 50, 100]}
+                sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+                disableRowSelectionOnClick
+              />
+            </Box>
+          </Grid>
+        </Grid>
+      )}
     </>
   );
 }
