@@ -93,7 +93,7 @@ const ProfileDetails = (props) => {
             <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].JOINING_DATE}</Typography>
               <Typography sx={styleData.profileData}>
-                {moment(technicianDetails?.joiningDate).format(dateFormat) || "--"}
+                {moment(Date(technicianDetails?.joiningDate)).format(dateFormat) || "--"}
               </Typography>
             </Grid>
             <Grid item lg={4} md={4}>
