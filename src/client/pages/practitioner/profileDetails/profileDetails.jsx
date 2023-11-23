@@ -7,6 +7,9 @@ import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useSelector } from "react-redux";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
+import moment from "moment";
 
 const EditForm = lazy(() => import("./editForm"));
 const CommonProfile = lazy(() => import("./profileCommon"));
@@ -25,6 +28,7 @@ const ProfileDetails = (props) => {
   }, [language]);
 
   const { technicianDetails, getData, timezone } = props;
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const [payload, setPayload] = useState(technicianDetails);
   const [isEditOpen, setEditOpen] = useState(false);
   const profileData = useSelector((state) => state.techniciansSliceReducer.technicianData.data);
@@ -88,7 +92,9 @@ const ProfileDetails = (props) => {
             </Grid>
             <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].JOINING_DATE}</Typography>
-              <Typography sx={styleData.profileData}>{technicianDetails?.joiningDate || "--"}</Typography>
+              <Typography sx={styleData.profileData}>
+                {moment(technicianDetails?.joiningDate).format(dateFormat) || "--"}
+              </Typography>
             </Grid>
             <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].LICENCE}</Typography>

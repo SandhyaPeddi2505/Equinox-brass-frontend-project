@@ -22,11 +22,13 @@ import CommonStyleConstants from "@components/CommonStyleConstants";
 import InfoIcon from "@assets/images/svg/info-icon.svg";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import { getDateTime } from "@utils/date";
+import { getDateFormatByCountry } from "@utils/date";
 import { locales } from "@translations";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { useSelector } from "react-redux";
 import { getServicePackageNote } from "@utils/appointmentTabs";
+import { getSelectedCountryCode } from "@utils/common";
+import moment from "moment";
 
 function BookingSummaryRightPanel({
   recurringCharges,
@@ -81,7 +83,7 @@ function BookingSummaryRightPanel({
   const regularServices =
     serviceSelection?.length &&
     serviceSelection.filter((item) => !item.isPackage)?.length + getServicePackagesPayable();
-
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const handleCustomGratuityChange = (event) => {
     const inputValue = event.target.value;
     // Validate the input using a regular expression
@@ -328,8 +330,8 @@ function BookingSummaryRightPanel({
                           {locales[language].DURATION}
                         </Typography>
                         <Typography sx={AppointmentStyles().recurringCollapseText}>
-                          {getDateTime(item?.recurring?.start, false)} {locales[language].TO}{" "}
-                          {getDateTime(item?.recurring?.end, false)}{" "}
+                          {moment(item?.recurring?.start).format(dateFormat)} {locales[language].TO}{" "}
+                          {moment(item?.recurring?.end).format(dateFormat)}{" "}
                         </Typography>
                       </Box>
                       <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>

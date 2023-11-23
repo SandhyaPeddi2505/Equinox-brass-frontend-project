@@ -2,17 +2,18 @@ import React from "react";
 import { Avatar, Box, Divider, Grid, Typography } from "@mui/material";
 import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
-import { getDateTime } from "@utils/date";
+import { getDateFormatByCountry } from "@utils/date";
 import { renderSlot, getFullServiceName } from "@utils/appointment";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { get, find as _find } from "lodash";
-
+import { getSelectedCountryCode } from "@utils/common";
+const moment = require("moment");
 const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails, serviceSelection }) => {
   const { location, services, customerDetails } = bookingSummaryData;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   // sorting timeSlots in asc order
   const sortedServices = [...services];
 
@@ -43,7 +44,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails, service
           <Divider sx={{ marginBottom: "28px" }} />
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].CREATION_DATE}</Typography>
-            <Typography sx={AppointmentStyles().summaryDataLabel}>{getDateTime(new Date(), false)}</Typography>
+            <Typography sx={AppointmentStyles().summaryDataLabel}>{moment(new Date()).format(dateFormat)}</Typography>
           </Box>
           {recurringDetails?.length ? (
             <Box sx={{ marginBottom: "28px" }}>
@@ -70,8 +71,8 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails, service
                         {locales[language].STARTING}{" "}
                       </Typography>
                       <Typography sx={AppointmentStyles().summaryDataLabel}>
-                        {getDateTime(item.recurring.start, false)} {locales[language].TO}{" "}
-                        {getDateTime(item.recurring.end, false)}{" "}
+                        {moment(item.recurring.start).format(dateFormat)} {locales[language].TO}{" "}
+                        {moment(item.recurring.end).format(dateFormat)}{" "}
                       </Typography>
                     </Box>
                   );
@@ -99,8 +100,8 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails, service
                           <Typography sx={AppointmentStyles().summaryDataLabel}>{displayText}</Typography>
                           <Typography sx={AppointmentStyles().summaryDataLabel}>
                             {recurringService
-                              ? getDateTime(recurringService.recurring?.start, false)
-                              : getDateTime(bookingSummaryData?.appointmentDate, false)}
+                              ? moment(recurringService.recurring?.start).format(dateFormat)
+                              : moment(bookingSummaryData?.appointmentDate).format(dateFormat)}
                           </Typography>
                           <Typography sx={AppointmentStyles().summaryDataLabel}>
                             {renderSlot(item?.timeSlots?.start)} - {renderSlot(item?.timeSlots?.end)}

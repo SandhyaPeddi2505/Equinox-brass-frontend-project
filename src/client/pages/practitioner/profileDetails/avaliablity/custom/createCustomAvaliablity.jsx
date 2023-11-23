@@ -14,7 +14,13 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import { convertDateToUTC, convertTime, formatDateDDMMMYYYY, getDurationBetweenTime } from "@utils/date";
+import {
+  convertDateToUTC,
+  convertTime,
+  formatDateDDMMMYYYY,
+  getDurationBetweenTime,
+  getDateFormatByCountry
+} from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -25,13 +31,13 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import TextFieldInput from "@components/textField";
 import { createAvaiablity } from "@redux/slices/customAvaiablity.slice";
 import { errorMessage } from "@config/app-config";
-import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
-import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../../../practitionerStyles";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { timeSlots } from "@utils/countDownTimer";
+import { getSelectedCountryCode } from "@utils/common";
+import moment from "moment";
 require("moment-timezone");
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, timezone }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -65,7 +71,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
       note: ""
     }
   });
-
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode());
   useEffect(() => {
     setTimeLimitError(false);
     calculateHours();
@@ -154,6 +160,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                       }}
                       disablePast={true}
                       renderInput={(params) => <TextField {...params} />}
+                      format={dateFormat.mui_format1}
                     />
                   </LocalizationProvider>
                 )}
@@ -173,6 +180,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                       disablePast={true}
                       minDate={fromDate}
                       renderInput={(params) => <TextField {...params} />}
+                      format={dateFormat.mui_format1}
                     />
                   </LocalizationProvider>
                 )}
@@ -347,7 +355,8 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
               {locales[language].CUSTOM_AVAILABILITY_CREATED}
             </Typography>
             <Typography sx={styleData.dialogTypographyDateTime}>
-              {selectedStartDate} - {selectedEndDate}
+              {moment(selectedStartDate).format(dateFormat.format2)} -{" "}
+              {moment(selectedEndDate).format(dateFormat.format2)}
             </Typography>
             {isStartTimeSet && isEndTimeSet && (
               <Typography sx={styleData.dialogTypographyDateTime}>

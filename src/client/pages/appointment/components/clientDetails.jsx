@@ -17,6 +17,8 @@ import { first as _first, takeRight as _takeRight } from "lodash";
 import { renderMemberStatus } from "@utils/calender";
 import { renderCardIcon } from "@utils/client";
 import ClientStyles from "../../client/ClientStyleConstants";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 const CustomTooltip = styled(({ className, ...props }) => <Tooltip {...props} classes={{ popper: className }} />)(
   ({ theme }) => ({
@@ -37,6 +39,7 @@ const ClientDetails = ({ detailsData }) => {
     VISA,
     MASTER
   };
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
 
   return (
     <>
@@ -78,7 +81,7 @@ const ClientDetails = ({ detailsData }) => {
         <Grid item lg={2} md={2}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].BIRTHDAY}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>
-            {detailsData?.birthDate ? moment(detailsData?.birthDate).format(DATE_CONFIG.DATE_FORMAT) : ""}{" "}
+            {detailsData?.birthDate ? moment(detailsData?.birthDate).format(dateFormat) : ""}{" "}
           </Typography>
         </Grid>
         <Grid item lg={2} md={2}>
