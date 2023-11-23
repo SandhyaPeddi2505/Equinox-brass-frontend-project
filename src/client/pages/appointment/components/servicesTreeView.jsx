@@ -124,11 +124,15 @@ function ServicesTreeView({
       expanded={expanded}
       sx={{ maxHeight: "270px", overflow: "auto" }}
     >
-      {treeData.map((node) => {
-        if (isNodeAvailable(searchParam, node)) {
-          return renderTree(node);
-        }
-      })}
+      {treeData?.length ? (
+        treeData.map((node) => {
+          if (isNodeAvailable(searchParam, node)) {
+            return renderTree(node);
+          }
+        })
+      ) : (
+        <></>
+      )}
     </TreeView>
   );
 }
