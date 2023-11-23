@@ -261,10 +261,10 @@ module.exports = {
     WEEK: "Week",
     DAY: "Day"
   },
-  RoleDetails:{
-    SPAMANAGER:"SPAMANAGER",
-    ADMIN:"ADMIN",
-    MANAGER:"MANAGER"
+  RoleDetails: {
+    SPAMANAGER: "SPAMANAGER",
+    ADMIN: "ADMIN",
+    MANAGER: "MANAGER"
   },
   AllLocations: {
     ALLLOCATIONS: "All Locations",
@@ -671,5 +671,17 @@ module.exports = {
   APT_DETAILS: {
     SERVICE: "service",
     TOTAL_COUNT: "totalCount"
+  },
+  COUNTRY_DATE_FORMAT: {
+    US: {
+      format1: "MM/DD/YYYY",
+      format2: "MMM DD YYYY",
+      mui_format1: "MM/dd/yyyy" // this mui will be use to apply the format to the mui form controll
+    },
+    UK: {
+      format1: "DD/MM/YYYY",
+      format2: "DD MMM YYYY",
+      mui_format1: "dd/MM/yyyy" // this mui will be use to apply the format to the mui form controll
+    }
   }
 };

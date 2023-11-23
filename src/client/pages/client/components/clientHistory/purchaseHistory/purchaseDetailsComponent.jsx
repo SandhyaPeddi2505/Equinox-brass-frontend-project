@@ -10,7 +10,8 @@ import { locales } from "@translations";
 import moment from "moment";
 import { useSelector } from "react-redux";
 import { calculateNetPrice } from "@utils/client";
-import { getCurrencyByCountryCode } from "@utils/common.js";
+import { getDateFormatByCountry } from "@utils/date";
+import { getCurrencyByCountryCode, getSelectedCountryCode } from "@utils/common";
 
 const PurchaseDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -18,6 +19,7 @@ const PurchaseDetailsComponent = (props) => {
   const { mainData } = props;
 
   const countryCurrancy = getCurrencyByCountryCode(mainData?.paymentDetails?.countryCode || "US");
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
 
   const typeDetail = (mainData) => {
     if (mainData?.type?.toUpperCase() === CLIENT_HISTORY.PRODUCT?.toUpperCase()) {
@@ -34,8 +36,7 @@ const PurchaseDetailsComponent = (props) => {
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PURCHASED_ON}</Typography>
                     <Typography sx={ClientStyles().collapseTableBodyData}>
-                      {moment(mainData?.date).format(DATE_CONFIG.DATE_FORMAT)} -
-                      {moment(mainData?.date).format(TIME_FORMAT.TIME)}
+                      {moment(mainData?.date).format(dateFormat)} -{moment(mainData?.date).format(TIME_FORMAT.TIME)}
                     </Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>

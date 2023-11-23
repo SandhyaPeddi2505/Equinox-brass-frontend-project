@@ -119,6 +119,14 @@ export const getCountryCodeByLocationId = (locationId) => {
   return countries[countryId]?.code;
 };
 
+export const getSelectedCountryCode = () => {
+  const locationId = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")).locationId;
+  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
+  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+  const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
+  return countries[countryId]?.code;
+};
+
 export const isLocalhost = () => {
   return new URL(window.location.href).hostname === "localhost";
 };

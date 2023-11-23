@@ -12,7 +12,7 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { DATE_CONFIG, PREFERENCES, TIME_UNITS } from "@config/app-config";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { cancelEvent, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import { convertTime12to24, getFullName, getFullServiceName, getInitials, getSumOfDuration } from "@utils/appointment";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
@@ -28,8 +28,8 @@ import CloseIcon from "@mui/icons-material/Close";
 import ConfirmationDialog from "./confirmationDialog";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { first as _first } from "lodash";
-import { convertDateToAMPM } from "@utils/date";
-import { decryptData } from "@utils/common";
+import { convertDateToAMPM, getDateFormatByCountry } from "@utils/date";
+import { decryptData, getSelectedCountryCode } from "@utils/common";
 import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import moment from "moment";
@@ -55,8 +55,9 @@ export default function AppointmentPopover({
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
   const dispatch = useDispatch();
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const [showTimeRangeErrorMessage, setShowTimeRangeErrorMessage] = useState(false);
-  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.start).format(DATE_CONFIG.DATE_FORMAT));
+  const [selectedDate, setSelectedDate] = useState(moment(Date(selectedEvent?.start)).format(dateFormat));
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
   const [openWarningDialog, setOpenWarningDialog] = useState(false);
@@ -79,7 +80,7 @@ export default function AppointmentPopover({
     for (let i = 0; i <= totalDateCount; i++) {
       const date = startDate.clone().add(i, "days");
 
-      dates.push(date.format(DATE_CONFIG.DATE_FORMAT));
+      dates.push(date.format(dateFormat));
     }
 
     return dates;
@@ -110,7 +111,7 @@ export default function AppointmentPopover({
           value: resourceId
         },
         addons,
-        date: moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+        date: moment(selectedDate, dateFormat).format(DATE_CONFIG.YEAR_DATE_FORMAT)
       };
       dispatch(getPractitionersAvailabilities(apiPayload)).then((res) => {
         const practTimeSlots = res?.payload?.result?.filter((practitioner) => {
@@ -207,7 +208,7 @@ export default function AppointmentPopover({
         validationOnly: false,
         rescheduledBy: currentUserId,
         event: {
-          startDate: moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+          startDate: moment(selectedDate, dateFormat).format(DATE_CONFIG.YEAR_DATE_FORMAT),
           startTime: timeSlot ? convertTime12to24(_first(timeSlot?.split("-"))?.trim()) : ""
         }
       }

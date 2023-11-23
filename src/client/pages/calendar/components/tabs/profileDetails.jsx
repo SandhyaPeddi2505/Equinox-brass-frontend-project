@@ -4,11 +4,13 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import CalendarStyles from "../../calendarStyleConstants";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 export default function ProfileDetails({ profileDetails }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   return (
     <>
       <Grid container spacing={2} sx={CalendarStyles().wordWrap}>
@@ -68,7 +70,7 @@ export default function ProfileDetails({ profileDetails }) {
               {locales[language].BIRTHDATE_SMALL}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {profileDetails?.dob ? moment(profileDetails?.dob).format(DATE_CONFIG.FORMAT) : ""}
+              {profileDetails?.dob ? moment(profileDetails?.dob).format(dateFormat) : ""}
             </Typography>
           </Box>
         </Grid>
