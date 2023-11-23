@@ -173,6 +173,21 @@ const SelectPractitioner = ({
       }
     }
   }, []);
+  //while rebooking an appointment
+  useEffect(() => {
+    if (serviceSelectionGrouped?.length && isFormEditMode) {
+      const serviceGrp = _first(serviceSelectionGrouped);
+      if (serviceGrp.serviceGroupId) {
+        if (serviceGrp.services?.length && _first(serviceGrp.services)) {
+          setSelectedCriteria({
+            serviceId: _first(serviceGrp.services)?.id,
+            groupId: serviceGrp.serviceGroupId
+          });
+          setServiceId(_first(serviceGrp.services)?.id);
+        }
+      }
+    }
+  }, [serviceSelectionGrouped, isFormEditMode]);
   const { anyFemalePractitioner, anyMalePractitioner, anyNonBinaryPractitioner } = getAnyGenderPractitioners(language);
 
   return (

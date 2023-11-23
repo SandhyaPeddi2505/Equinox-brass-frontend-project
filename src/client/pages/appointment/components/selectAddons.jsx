@@ -8,14 +8,13 @@ import {
   IconButton,
   Typography
 } from "@mui/material";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 import CloseIcon from "@mui/icons-material/Close";
 import CustomTooltip from "./tootlTip";
-import { SERVICE_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import YourAddOnSelection from "@pages/appointment/components/yourAddonSelections";
@@ -24,6 +23,7 @@ import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
+import { isAddOnAvailableInPackages } from "@utils/filterPractitioners";
 
 function SelectAddons({
   selectedServicesList,
@@ -31,7 +31,6 @@ function SelectAddons({
   handleAddOnChange,
   isFormEditMode,
   handleClose,
-  isDisableFormValues,
   serviceSelection,
   locationId
 }) {
@@ -92,28 +91,6 @@ function SelectAddons({
     return hasAddOnsForSelectedServices;
   };
 
-  const isAddOnAvailableInPackages = (eventCode) => {
-    let addOnData;
-    if (servicePackagesData?.length) {
-      servicePackagesData.forEach((element) => {
-        if (
-          element?.countryCode.toLowerCase() === countries[countryId]?.code.toLowerCase() &&
-          element.services?.length
-        ) {
-          element.services.forEach((item) => {
-            if (
-              item.eventServiceType === SERVICE_TYPES.ADDONS &&
-              (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
-            ) {
-              addOnData = { ...item, quantity: element.quantity, packageId: element.id };
-              return "";
-            }
-          });
-        }
-      });
-    }
-    return addOnData;
-  };
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
@@ -159,7 +136,11 @@ function SelectAddons({
 
                           {service.addons.map((item) => {
                             if (item.name.toLowerCase().includes(searchParam)) {
-                              const addOnPackage = isAddOnAvailableInPackages(item.eventCode);
+                              const addOnPackage = isAddOnAvailableInPackages(
+                                item.eventCode,
+                                servicePackagesData,
+                                locationId
+                              );
                               return (
                                 <Grid item lg={12} md={12} key={item.id} sx={{ display: "flex", paddingRight: "10px" }}>
                                   <FormControlLabel
@@ -208,15 +189,17 @@ function SelectAddons({
                   })}
                 </Grid>
               </Grid>
-              {!isDisableFormValues && (
-                <>
-                  <Divider orientation="vertical" flexItem></Divider>
+              <>
+                <Divider orientation="vertical" flexItem></Divider>
 
-                  <Grid item lg={4} md={4} sx={{ paddingLeft: "2px" }}>
-                    <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
-                  </Grid>
-                </>
-              )}
+                <Grid item lg={4} md={4} sx={{ paddingLeft: "2px" }}>
+                  <YourAddOnSelection
+                    selectedAddons={serviceAddOns}
+                    handleAddOnChange={handleAddOnChange}
+                    isFormEditMode={isFormEditMode}
+                  />
+                </Grid>
+              </>
             </Grid>
           </>
         )) || <Typography>{locales[language].NO_ADDONS_FOUND}</Typography>

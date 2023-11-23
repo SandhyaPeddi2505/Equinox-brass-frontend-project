@@ -1,6 +1,6 @@
 import { Box, Button, Divider, Grid, IconButton, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { SERVICE_TYPES, USER_APPROACH } from "@config/app-config";
+import { USER_APPROACH } from "@config/app-config";
 import { first as _first, uniq as _uniq, isEmpty } from "lodash";
 import {
   checkPractitionerData,
@@ -22,7 +22,7 @@ import YourServiceSelection from "@pages/appointment/components/yourServiceSelec
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 import { isServiceSelected } from "@utils/appointmentTabs";
 import { locales } from "@translations";
-import { getCountryCodeByLocationId } from "@utils/common";
+import { isServiceAvailableInServicePackages } from "@utils/filterPractitioners";
 
 const SelectServices = ({
   clientId,
@@ -49,7 +49,6 @@ const SelectServices = ({
   const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
   const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
-  const countryCode = getCountryCodeByLocationId(locationId);
 
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
@@ -98,7 +97,13 @@ const SelectServices = ({
     if (event?.stopPropagation) {
       event.stopPropagation();
     }
-    const servicePackage = isServiceAvailableInServicePackages(service.eventCode, true);
+    const servicePackage = isServiceAvailableInServicePackages(
+      service?.eventCode,
+      true,
+      servicePackagesData,
+      servicesByLocation,
+      locationId
+    );
     if (servicePackage?.quantity && service) {
       service.isPackage = true;
       service.quantity = servicePackage.quantity;
@@ -180,51 +185,13 @@ const SelectServices = ({
     setSearchParam(value);
   };
 
-  // searching if service is available in direct services/packages
-  const isServiceAvailableInServicePackages = (eventCode, isPackages) => {
-    let serviceData;
-    if (isPackages) {
-      if (servicePackagesData?.length) {
-        servicePackagesData.forEach((element) => {
-          if (element?.countryCode?.toLowerCase() === countryCode?.toLowerCase() && element.services?.length) {
-            element.services.forEach((item) => {
-              if (
-                item?.eventServiceType === SERVICE_TYPES.REGULAR &&
-                (item?.eventCode?.includes(eventCode) || item?.eventCode === eventCode)
-              ) {
-                serviceData = { ...item, quantity: element.quantity, packageId: element.id };
-                return "";
-              }
-            });
-          }
-        });
-      }
-    } else {
-      function getServiceDetails(item) {
-        item.services.forEach((eachService) => {
-          if (eachService.eventCode === eventCode) {
-            serviceData = { ...eachService, serviceGroupName: item.serviceGroupName };
-            return "";
-          } else if (eachService?.services?.length) {
-            getServiceDetails(eachService);
-          }
-        });
-      }
-      servicesByLocation.forEach((item) => {
-        if (item.services?.length) {
-          getServiceDetails(item);
-        }
-      });
-    }
-    return serviceData;
-  };
-
   useEffect(() => {
     if (isFormEditMode && selectedServiceGroupData && !isEmpty(selectedServiceGroupData) && serviceSelection?.length) {
       let nodeIds = [];
-      const value = _first(serviceSelection).name.substring(0, 2);
+      const value = _first(serviceSelection)?.id;
       if (value && selectedServiceGroupData && !isEmpty(selectedServiceGroupData)) {
-        const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
+        const list = [];
+        const listOfIds = findServiceElementId(value, selectedServiceGroupData?.services, list, true);
         // Collecting all parent ID's to expand the tree
         nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
         getAllFathers(_first(nodeIds), selectedServiceGroupData?.services, nodeIds);
@@ -285,6 +252,7 @@ const SelectServices = ({
           <>
             <Grid item lg={7} md={7}>
               <ServiceGroupTabs
+                locationId={locationId}
                 serviceGroups={servicesByLocation}
                 setSelectedGroupId={setSelectedGroupId}
                 selectedGroupId={selectedGroupId}
@@ -298,28 +266,25 @@ const SelectServices = ({
                 selectedServiceGroupData={selectedServiceGroupData}
                 searchParam={searchParam}
                 isDisableFormValues={isDisableFormValues}
-                isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
               />
             </Grid>
-            {!isDisableFormValues && (
-              <>
-                <Divider orientation="vertical" flexItem></Divider>
-                <YourServiceSelection
-                  serviceSelectionGrouped={serviceSelectionGrouped}
-                  servicePackageSelection={servicePackageSelection}
-                  handleServicePackage={handleServicePackage}
-                  handleServiceGroup={handleServiceGroup}
-                  isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-                  isFormEditMode={isFormEditMode}
-                />
-              </>
-            )}
+
+            <Divider orientation="vertical" flexItem></Divider>
+            <YourServiceSelection
+              serviceSelectionGrouped={serviceSelectionGrouped}
+              servicePackageSelection={servicePackageSelection}
+              handleServicePackage={handleServicePackage}
+              handleServiceGroup={handleServiceGroup}
+              isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+              isFormEditMode={isFormEditMode}
+            />
           </>
         </Grid>
       ) : (
         <Grid container sx={AppointmentStyles().servicePackageContainerStyle2}>
           {servicePackagesData && (
             <ServicePackages
+              servicesByLocation={servicesByLocation}
               isFormEditMode={isFormEditMode}
               isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
               handleServicePackage={handleServicePackage}

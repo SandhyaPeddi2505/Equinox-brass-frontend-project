@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import { first as _first, groupBy as _groupBy } from "lodash";
 import { getFullServiceName } from "@utils/appointment";
 
-function YourAddOnSelection({ selectedAddons, handleAddOnChange }) {
+function YourAddOnSelection({ selectedAddons, handleAddOnChange, isFormEditMode }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const groupedAddOns = _groupBy(selectedAddons, "serviceId");
@@ -37,7 +37,9 @@ function YourAddOnSelection({ selectedAddons, handleAddOnChange }) {
                 </Typography>
                 {itemData?.length
                   ? itemData.map((addOn) => {
-                      return (
+                      return isFormEditMode ? (
+                        <Chip key={service.id} label={addOn?.name} sx={AppointmentStyles().selectedServiceDesc} />
+                      ) : (
                         <Chip
                           key={addOn.id}
                           label={addOn?.name}

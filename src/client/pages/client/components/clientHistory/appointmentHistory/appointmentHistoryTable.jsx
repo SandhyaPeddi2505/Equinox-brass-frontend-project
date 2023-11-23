@@ -27,7 +27,7 @@ import { getSelectedCountryCode } from "@utils/common";
 require("moment-timezone");
 
 function Row(props) {
-  const { row, locations } = props;
+  const { row, locations, handleRebook } = props;
   const [open, setOpen] = React.useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -73,7 +73,12 @@ function Row(props) {
       <TableRow>
         <TableCell style={{ padding: 0 }} colSpan={7}>
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <AppointmentDetailsComponent mainData={row} countryCurrancy={countryCurrancy} totalAmount={totalAmount} />
+            <AppointmentDetailsComponent
+              handleRebook={handleRebook}
+              mainData={row}
+              countryCurrancy={countryCurrancy}
+              totalAmount={totalAmount}
+            />
           </Collapse>
         </TableCell>
       </TableRow>
@@ -100,8 +105,7 @@ Row.propTypes = {
 };
 
 export default function AppointmentHistoryTable(props) {
-  const { cell, appointmentHistoryData } = props;
-  const [page, setPage] = React.useState(0);
+  const { cell, appointmentHistoryData, handleRebook, page, setPage } = props;
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
 
@@ -138,7 +142,9 @@ export default function AppointmentHistoryTable(props) {
             {filteredData?.length > 0 ? (
               filteredData
                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                ?.map((row, index) => <Row key={row.eventInstanceId} row={row} locations={locations} />)
+                ?.map((row, index) => (
+                  <Row key={row.eventInstanceId} row={row} locations={locations} handleRebook={handleRebook} />
+                ))
             ) : (
               <></>
             )}

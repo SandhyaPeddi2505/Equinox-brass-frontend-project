@@ -10,9 +10,11 @@ import React from "react";
 import { SERVICE_TYPES } from "@config/app-config";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import { getAllChild } from "@utils/appointment";
-import { isServiceSelected } from "../../../utils/appointmentTabs";
+import { isServiceSelected } from "@utils/appointmentTabs";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import PropTypes from "prop-types";
+import { isServiceAvailableInServicePackages } from "@utils/filterPractitioners";
 
 function ServicesTreeView({
   expanded,
@@ -24,10 +26,13 @@ function ServicesTreeView({
   searchParam,
   selectedGroupId,
   isDisableFormValues,
-  isServiceAvailableInServicePackages
+
+  locationId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const servicesByLocation = useSelector((state) => state?.appointment?.data?.data);
+  const servicePackagesData = useSelector((state) => state?.servicePackage?.data?.data);
 
   // searching if service is available in nested services or not
   const isNodeAvailable = (searchParam, node) => {
@@ -51,6 +56,9 @@ function ServicesTreeView({
     const isDisabled = nodes.isServiceGroup || isDisableFormValues;
     const isSelectedItem =
       nodes.isServiceGroup || (serviceSelection?.length && isServiceSelected(serviceSelection, nodes));
+    const servicePackageData =
+      isServiceAvailableInServicePackages instanceof Function &&
+      isServiceAvailableInServicePackages(nodes.eventCode, true, servicePackagesData, servicesByLocation, locationId);
     return (
       <TreeItem
         key={nodes.id}
@@ -83,7 +91,7 @@ function ServicesTreeView({
               }}
             />
             {nodes?.displayName || nodes?.name}{" "}
-            {isServiceAvailableInServicePackages && isServiceAvailableInServicePackages(nodes.eventCode, true) && (
+            {servicePackageData && (
               <CustomTooltip
                 title={locales[language].PART_OF_PACKAGE}
                 placement="right"
@@ -124,5 +132,16 @@ function ServicesTreeView({
     </TreeView>
   );
 }
-
+ServicesTreeView.propTypes = {
+  expanded: PropTypes.array.isRequired,
+  serviceSelection: PropTypes.array.isRequired,
+  handleServiceGroup: PropTypes.func.isRequired,
+  treeData: PropTypes.array.isRequired,
+  setExpanded: PropTypes.func.isRequired,
+  serviceGroupName: PropTypes.string.isRequired,
+  searchParam: PropTypes.string,
+  selectedGroupId: PropTypes.array.isRequired,
+  isDisableFormValues: PropTypes.bool.isRequired,
+  locationId: PropTypes.string.isRequired
+};
 export default ServicesTreeView;
