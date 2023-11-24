@@ -42,7 +42,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import filterIcon from "@assets/images/svg/filter-icon.svg";
 import flatten from "lodash.flatten";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
-import { isEmpty } from "lodash";
+import { isEmpty, first as _first } from "lodash";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import { locales } from "@translations";
@@ -262,7 +262,6 @@ const CalenderView = ({
               otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
             };
 
-            // tempCancelledEvents.push(Object.assign(resource.clients, tempResourceObj));
             if (isFromSelectedLocation(resource, selectedLocation)) {
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -298,7 +297,7 @@ const CalenderView = ({
                   tempEvents.push(Object.assign(client, tempResourceObj));
                 });
               } else {
-                tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
+                tempResourceObj.resourceId = _first(resource?.employees)?.employeeId;
                 delete tempResourceObj.employeeId;
                 tempEvents.push(tempResourceObj);
               }
@@ -307,17 +306,17 @@ const CalenderView = ({
         }
       });
       reso = resoIds.map((resoId) => resoMap[resoId]);
-      // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
       const availableSlotEmployeeIds = Array.from(
         new Set(getByAvailableSlots(practitionerSlotAvailabilities).map((item) => item.employeeId))
       );
       const resourceWithAvailability = reso.filter((itemA) =>
         availableSlotEmployeeIds.includes(parseInt(itemA.employeeId))
       );
+      const flattenEvents = flatten(tempEvents);
       setResourceMap(resourceWithAvailability);
-      setMyEvents(flatten(tempEvents));
-      const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
-        if (eve.resourceId === currentUserId) return eve;
+      setMyEvents(flattenEvents);
+      const onlyMyAppointments = flattenEvents?.filter((eve) => {
+        if (eve?.resourceId === currentUserId) return eve;
       });
       setCancelledEvents(flatten(tempCancelledEvents));
       setOnlyMyAppointments(onlyMyAppointments);
@@ -409,7 +408,7 @@ const CalenderView = ({
                 });
               } else {
                 tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
-                delete tempResourceObj.employeeId;
+                delete tempResourceObj?.employeeId;
                 tempCancelledEvents.push(tempResourceObj);
               }
             }
@@ -553,100 +552,96 @@ const CalenderView = ({
     const widths = calculateTypographyWidth(event.trainerPref);
 
     return (
-      <>
-        <Box
-        /* For Hover Effect
+      <Box
+      /* For Hover Effect
             // component="div"
             // onMouseOver={(e) => {
             //   setSelectedEvent(event);
             //   setIsPopOver(e.target);
             // }}
           */
-        >
-          {!event.dummyEvent && (
-            <>
-              <Box
-                component="div"
-                sx={
-                  event?.isPaid && event?.otherAppointmentTypeId === 0
-                    ? CalendarStyles().paidClientDetailsBox
-                    : CalendarStyles().clientDetailsBox
-                }
-              >
-                {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
-                  <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
-                )}
-                {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
-                  <Box sx={CalendarStyles().redFlag}>
-                    <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
-                  </Box>
+      >
+        {!event.dummyEvent && (
+          <>
+            <Box
+              component="div"
+              sx={
+                event?.isPaid && event?.otherAppointmentTypeId === 0
+                  ? CalendarStyles().paidClientDetailsBox
+                  : CalendarStyles().clientDetailsBox
+              }
+            >
+              {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
+                <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
+              )}
+              {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
+                <Box sx={CalendarStyles().redFlag}>
+                  <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
+                </Box>
+              ) : (
+                ""
+              )}
+              <Box sx={CalendarStyles().clientNameText}>
+                <Typography
+                  component="span"
+                  sx={{
+                    fontWeight: "600",
+                    fontSize: "13px",
+                    lineHeight: "18px",
+                    paddingTop: "5px",
+                    textIndent: 0,
+
+                    width: {
+                      doublelg: widths.doublelg,
+                      lg: widths.lg,
+                      tripplelg: widths.tripplelg,
+                      xxl: widths.xxl,
+                      xxxl: widths.xxxl
+                    },
+                    color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
+                  }}
+                >
+                  {!event?.otherAppointmentTypeId ? getFullName(event?.firstName, event?.lastName) : otherServiceName}
+                </Typography>
+                {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
+                  <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                    {event?.trainerPref.replace(/_/g, " ").toLowerCase().toUpperCase()}
+                  </Typography>
                 ) : (
                   ""
                 )}
-                <Box sx={CalendarStyles().clientNameText}>
-                  <Typography
-                    component="span"
-                    sx={{
-                      fontWeight: "600",
-                      fontSize: "13px",
-                      lineHeight: "18px",
-                      paddingTop: "5px",
-                      textIndent: 0,
-
-                      width: {
-                        doublelg: widths.doublelg,
-                        lg: widths.lg,
-                        tripplelg: widths.tripplelg,
-                        xxl: widths.xxl,
-                        xxxl: widths.xxxl
-                      },
-                      color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
-                    }}
-                  >
-                    {!event?.otherAppointmentTypeId ? getFullName(event?.firstName, event?.lastName) : otherServiceName}
-                  </Typography>
-                  {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
-                    <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                      {event?.trainerPref.replace(/_/g, " ").toLowerCase().toUpperCase()}
-                    </Typography>
-                  ) : (
-                    ""
-                  )}
-                </Box>
-                {event?.otherAppointmentTypeId === 0 && (
-                  <>
-                    <Typography component="span" sx={CalendarStyles().clientTypeText}>
-                      {event?.clientType}
-                    </Typography>
-                    <Typography sx={CalendarStyles().eventServiceText}>
-                      {getEventServicesFormatted(
-                        event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId),
-                        language,
-                        event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId)[0]
-                          ?.parentServiceName
-                      )}
-                    </Typography>
-                    <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
-                  </>
-                )}
-                <Typography sx={CalendarStyles().eventDurationText}>
-                  {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
-                </Typography>
-                <Typography sx={CalendarStyles().eventServiceText}>
-                  {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
-                </Typography>
               </Box>
-              <>
-                {event?.isRecurring && event?.otherAppointmentTypeId === 0 && (
-                  <Box sx={CalendarStyles().shuffelIcon}>
-                    <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
-                  </Box>
-                )}
-              </>
-            </>
-          )}
-        </Box>
-      </>
+              {event?.otherAppointmentTypeId === 0 && (
+                <>
+                  <Typography component="span" sx={CalendarStyles().clientTypeText}>
+                    {event?.clientType}
+                  </Typography>
+                  <Typography sx={CalendarStyles().eventServiceText}>
+                    {getEventServicesFormatted(
+                      event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId),
+                      language,
+                      event?.services?.filter((x) => x.eventInstanceId === event.eventInstanceId)[0]?.parentServiceName
+                    )}
+                  </Typography>
+                  <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
+                </>
+              )}
+              <Typography sx={CalendarStyles().eventDurationText}>
+                {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
+              </Typography>
+              <Typography sx={CalendarStyles().eventServiceText}>
+                {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
+              </Typography>
+            </Box>
+
+            {event?.isRecurring && event?.otherAppointmentTypeId === 0 && (
+              <Box sx={CalendarStyles().shuffelIcon}>
+                <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
+              </Box>
+            )}
+          </>
+        )}
+      </Box>
     );
   };
 
@@ -848,7 +843,7 @@ const CalenderView = ({
   const calendarFilter = location?.state?.filters;
   const selectedFilterOptions = location?.state?.selectedFilter;
   const [filters, setFilters] = useState(calendarFilter || null);
-  const [filterApplied, setFilterApplied] = useState(filters ? true : false);
+  const [filterApplied, setFilterApplied] = useState(Boolean(filters));
   const [selectedFilter, setSelectedFilter] = useState(
     selectedFilterOptions || {
       cust: null,
@@ -858,7 +853,7 @@ const CalenderView = ({
       practitioner: []
     }
   );
-  const [onlyMyFilterdEvents, setOnlyMyFilteredEvents] = useState([]);
+  const [onlyMyFilteredEvents, setOnlyMyFilteredEvents] = useState([]);
   const filterData = (req) => {
     setDefaultDate(req.date.$d);
     req.date = moment(req.date.$d).format(DATE_CONFIG.YEAR_DATE_FORMAT);
@@ -961,11 +956,9 @@ const CalenderView = ({
             }
           });
           reso = resoIds.map((resoId) => resoMap[resoId]);
-          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
           setFilteredResources(reso);
           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
-            if (eve.resourceId === Number(currentUserId)) return eve;
-            // if (eve.resourceId === Number(111522)) return eve;
+            if (Number(eve.resourceId) === Number(currentUserId)) return eve;
           });
           setCancelledEvents(flatten(tempCancelledEvents));
           setOnlyMyFilteredEvents(onlyMyAppointments);
@@ -1070,7 +1063,6 @@ const CalenderView = ({
   const calendarEvents = filterApplied
     ? getAllEvents(filteredData, unAvailableDummyEvents)
     : getAllEvents(myEvents, unAvailableDummyEvents);
-
   const resourcesData = filterApplied
     ? filteredResources
     : (resourceMap?.length && resourceMap) || availablePractitioners;
@@ -1113,7 +1105,7 @@ const CalenderView = ({
           {filterApplied &&
             (!showMyCalendar
               ? filteredData?.filter((item) => item?.otherAppointmentTypeId === 0)?.length
-              : onlyMyFilterdEvents?.filter((item) => item?.otherAppointmentTypeId === 0)?.length)}
+              : onlyMyFilteredEvents?.filter((item) => item?.otherAppointmentTypeId === 0)?.length)}
           {!filterApplied &&
             (!showMyCalendar
               ? myEvents?.filter((item) => item?.otherAppointmentTypeId === 0)?.length
@@ -1432,7 +1424,7 @@ const CalenderView = ({
               views={views}
               events={
                 filterApplied
-                  ? getAllEvents(onlyMyFilterdEvents, unAvailableDummyEvents)
+                  ? getAllEvents(onlyMyFilteredEvents, unAvailableDummyEvents)
                   : getAllEvents(onlyMyAppointments, unAvailableDummyEvents)
               }
               localizer={localizer}

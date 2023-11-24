@@ -10,7 +10,15 @@ import { showSnackBar } from "@redux/slices/global";
 import { encryptData } from "@utils/common";
 import Backdrop from "@components/loader";
 
-function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose, fetchEventDetails, isAdd }) {
+function EditAppointmentNotes({
+  appointmentId,
+  defaultNotes,
+  isOpen,
+  handleClose,
+  fetchEventDetails,
+  isAdd,
+  updatedBy
+}) {
   const [notes, setNotes] = useState(defaultNotes);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -19,7 +27,7 @@ function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose
   const dispatch = useDispatch();
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
-  const currentUserName = navigations?.data?.displayName;
+  const currentUserName = updatedBy;
 
   const updateNotes = () => {
     setIsLoading(true);

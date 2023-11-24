@@ -33,7 +33,6 @@ function ServicesList({
   setRefreshServiceGroup,
   newlyAddedServiceId,
   setNewlyAddedServiceId,
-  disableGroupsFields,
   setDisableGroupFields
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -52,7 +51,7 @@ function ServicesList({
     setIsLoading(true);
     dispatch(refreshServiceCategoryById(selectedGroupId))
       .unwrap()
-      .then((resp) => {
+      .then(() => {
         dispatch(
           showSnackBar({
             open: true,
