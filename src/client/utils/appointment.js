@@ -70,8 +70,8 @@ export const getInitials = (fullName) => {
   const names = fullName.split(" ");
   let initials = "";
 
-  for (const element of names) {
-    const name = element;
+  for (let i = 0; i < Math.min(2, names.length); i++) {
+    const name = names[i];
     if (name.length > 0) {
       initials += name[0].toUpperCase();
     }
@@ -229,7 +229,7 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
         const addons = validServiceData?.addOns;
         if (recurringService) {
-          //recurring service tax
+          // recurring service tax
           totalTax += Number(recurringService.recurringTax || 0);
         } else {
           // All addons tax

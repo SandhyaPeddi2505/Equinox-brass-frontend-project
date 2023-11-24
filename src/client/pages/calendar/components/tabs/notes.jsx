@@ -128,16 +128,18 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
                 }}
                 dangerouslySetInnerHTML={{ __html: decryptData(soapNote?.notes) }}
               ></Typography>
-              <Typography
-                onClick={() => {
-                  setShowAnatomicalNoteView(true);
-                  setOpenInReadMode(true);
-                  setSelectedSoapNoteIndex(index);
-                }}
-                sx={{ ...ClientStyles().anatomicalNotesButton, marginBottom: "12px" }}
-              >
-                {locales[language].VIEW_ANATOMICAL_NOTE}
-              </Typography>
+              {soapNote?.anatomicalNote && (
+                <Typography
+                  onClick={() => {
+                    setShowAnatomicalNoteView(true);
+                    setOpenInReadMode(true);
+                    setSelectedSoapNoteIndex(index);
+                  }}
+                  sx={{ ...ClientStyles().anatomicalNotesButton, marginBottom: "12px" }}
+                >
+                  {locales[language].VIEW_ANATOMICAL_NOTE}
+                </Typography>
+              )}
               <Divider sx={{ marginBottom: "20px" }}></Divider>
             </>
           ))}
