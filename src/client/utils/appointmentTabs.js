@@ -36,7 +36,7 @@ export const getPractionerNames = (practitionerDetails) => {
   });
 };
 export const hasPractitionerData = (serviceSelectionGrouped) => {
-  let practitioners = [];
+  const practitioners = [];
   serviceSelectionGrouped?.length &&
     serviceSelectionGrouped.forEach((group) => {
       if (group.services?.length) {
@@ -60,7 +60,7 @@ export const isServiceSelected = (serviceSelection, service) => {
   );
 };
 export const getServicePackageNote = (servicePackagesCount, packageAddonsCount, hasDirectServices, language) => {
-  const servicesText = servicePackagesCount > 0 ? locales[language].SERVICES : "";
+  const servicesText = servicePackagesCount > 1 ? locales[language].SERVICES : "";
   const serviceText = servicePackagesCount > 0 ? locales[language].SERVICE : "";
   const andText = locales[language].AND;
   const isText = locales[language].IS;
@@ -70,22 +70,28 @@ export const getServicePackageNote = (servicePackagesCount, packageAddonsCount, 
       : isText;
   const addOnsText = locales[language].ADDONS;
   const addOnText = locales[language].ADDON;
-
-  const renderAndText = servicePackagesCount ? andText : "";
-  const renderAddOnsWithText = packageAddonsCount ? packageAddonsCount + " " + addOnsText : " ";
-  const renderAddOnWithText = packageAddonsCount ? packageAddonsCount + " " + addOnText : " ";
+  const renderAddOnsWithText = packageAddonsCount ? andText + " " + packageAddonsCount + " " + addOnsText : " ";
+  const renderAddOnWithText = packageAddonsCount ? andText + " " + packageAddonsCount + " " + addOnText : " ";
   const packageNote =
     servicePackagesCount > 0 || packageAddonsCount > 0
       ? `${
-          ((servicePackagesCount > 1 || packageAddonsCount > 1) &&
-            `${servicesText} ${renderAndText} ${renderAddOnsWithText} ${locales[language].ARE}`) ||
-          `${serviceText} ${renderAndText} ${renderAddOnWithText} ${areText}`
+          (servicePackagesCount > 1 &&
+            packageAddonsCount > 1 &&
+            `${servicesText} ${renderAddOnsWithText} ${locales[language].ARE}`) ||
+          (servicePackagesCount === 1 &&
+            packageAddonsCount > 1 &&
+            `${serviceText} ${renderAddOnsWithText} ${locales[language].ARE}`) ||
+          (servicePackagesCount > 1 &&
+            packageAddonsCount === 1 &&
+            `${servicesText} ${renderAddOnWithText} ${locales[language].ARE}`) ||
+          `${serviceText} ${renderAddOnWithText} ${areText}`
         }
- ${locales[language].SERVICE_PACKAGE_NOTE_1}
- ${
-   (hasDirectServices && ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3}`) ||
-   ""
- }  ${locales[language].SERVICE_PACKAGE_NOTE_4}`
+   ${locales[language].SERVICE_PACKAGE_NOTE_1}
+   ${
+     (hasDirectServices &&
+       ` ${locales[language].SERVICE_PACKAGE_NOTE_2} ${locales[language].SERVICE_PACKAGE_NOTE_3} ${locales[language].SERVICE_PACKAGE_NOTE_4}`) ||
+     ""
+   }`
       : "";
   return packageNote;
 };
