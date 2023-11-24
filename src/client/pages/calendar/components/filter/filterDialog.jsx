@@ -173,8 +173,8 @@ const FilterDialogTabs = ({
     if (event?.stopPropagation) {
       event.stopPropagation();
     }
-    if (!event?.target?.checked || (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id))) {
-      setServiceSelection((prev) => prev.filter((node) => ![service.id].includes(node.id)));
+    if (!event?.target?.checked || (serviceSelection?.length && serviceSelection.find((e) => e?.id === service?.id))) {
+      setServiceSelection((prev) => prev?.filter((node) => ![service?.id].includes(node?.id)));
     } else {
       setServiceSelection((prev) => [...prev].concat(service));
     }

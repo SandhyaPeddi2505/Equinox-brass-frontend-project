@@ -315,8 +315,8 @@ const CalenderView = ({
       const flattenEvents = flatten(tempEvents);
       setResourceMap(resourceWithAvailability);
       setMyEvents(flattenEvents);
-      const onlyMyAppointments = flattenEvents.filter((eve) => {
-        if (eve.resourceId === currentUserId) return eve;
+      const onlyMyAppointments = flattenEvents?.filter((eve) => {
+        if (eve?.resourceId === currentUserId) return eve;
       });
       setCancelledEvents(flatten(tempCancelledEvents));
       setOnlyMyAppointments(onlyMyAppointments);
@@ -408,7 +408,7 @@ const CalenderView = ({
                 });
               } else {
                 tempResourceObj.resourceId = resource?.employees[0]?.employeeId;
-                delete tempResourceObj.employeeId;
+                delete tempResourceObj?.employeeId;
                 tempCancelledEvents.push(tempResourceObj);
               }
             }
