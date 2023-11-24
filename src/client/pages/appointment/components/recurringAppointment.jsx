@@ -78,7 +78,7 @@ const RecurringAppointment = ({
   const [onDayInput, setOnDayInput] = useState(null);
   const [startDate, setStartDate] = useState(new Date(selectedDate));
   const [endDate, setEndDate] = useState(
-    new Date(moment(startDate).add(1, "days").format(`${DATE_CONFIG.YEAR_FORMAT} `))
+    new Date(moment(startDate).add(1, "days").format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH} `))
   );
   const [radioValue, setRadioValue] = useState(constants.ONDAY);
   const recurringTypeSelections = _get(_first(filteredMultiRecurringPayload), "recurring.recurring_type_selections");
@@ -91,8 +91,8 @@ const RecurringAppointment = ({
   const [disableOnDay, setDisableOnDay] = useState(false);
   const [disableOnThe, setDisableOnThe] = useState(true);
   const [monthChange, SetMonthChange] = useState(selectedSlotDate?.month);
-  const formattedStartDate = moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT} `);
-  const formattedEndDate = endDate ? moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT} `) : "";
+  const formattedStartDate = moment(startDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH} `);
+  const formattedEndDate = endDate ? moment(endDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH} `) : "";
   const [customIntervalError, setCustomIntervalError] = useState(false);
   const [dayInputError, setDayInputError] = useState(false);
   const [monthIntervalError, setMonthIntervalError] = useState(false);
@@ -165,8 +165,8 @@ const RecurringAppointment = ({
         end: timesSlot?.length ? timesSlot?.endTime : _first(dataDisplay)?.timeData.end
       },
       recurring: {
-        start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
-        end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
+        start: moment(startDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`),
+        end: moment(endDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`),
         recurring_frequency: customInterval,
         recurring_type: repeatInterval,
         recurring_type_selections: {},
@@ -211,10 +211,10 @@ const RecurringAppointment = ({
       const nextDate = moment(modifiedStartDate).add(1, "days");
       const newRecurringData = {
         ...dataWithoutType(data, "recurring_err_message"),
-        start: moment(modifiedStartDate).format(`${DATE_CONFIG.YEAR_FORMAT}`)
+        start: moment(modifiedStartDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`)
       };
       if (!isEndDateNotNeeded) {
-        newRecurringData.end = moment(nextDate).format(`${DATE_CONFIG.YEAR_FORMAT}`);
+        newRecurringData.end = moment(nextDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`);
       }
       const payload = {
         serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selectedServiceId,
@@ -305,8 +305,8 @@ const RecurringAppointment = ({
   };
   const updateStartDateByRecurringCriteria = (typeSelection) => {
     const recurringData = {
-      start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
-      end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
+      start: moment(startDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`),
+      end: moment(endDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`),
       recurring_frequency: customInterval,
       ...typeSelection
     };
@@ -404,7 +404,7 @@ const RecurringAppointment = ({
       setEndDateError(true);
       setIsAvailablity(true);
     } else {
-      if (date >= new Date(moment(startDate).add(1, "days").format(`${DATE_CONFIG.YEAR_FORMAT} `))) {
+      if (date >= new Date(moment(startDate).add(1, "days").format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH} `))) {
         setEndDateError(false);
         setIsAvailablity(false);
       } else {
@@ -414,7 +414,7 @@ const RecurringAppointment = ({
       }
     }
     setEndDate(date);
-    checkPayloadVaried({ end: moment(date).format(`${DATE_CONFIG.YEAR_FORMAT}`) }, true);
+    checkPayloadVaried({ end: moment(date).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`) }, true);
   };
   const checkAvailabilityCall = (payload) => {
     const checkAvailabilityPayload = {
@@ -497,8 +497,8 @@ const RecurringAppointment = ({
         end: timesSlot?.length ? timesSlot?.endTime : _first(dataDisplay)?.timeData.end
       },
       recurring: {
-        start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
-        end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT}`),
+        start: moment(startDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`),
+        end: moment(endDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`),
         recurring_frequency: customInterval,
         recurring_type: repeatInterval,
         recurring_type_selections: {},
@@ -873,8 +873,8 @@ const RecurringAppointment = ({
     setEndDate(momentEndDate);
     if (!isUpdateNotNeeded) {
       const newValues = {
-        start: moment(date).format(`${DATE_CONFIG.YEAR_FORMAT}`),
-        end: moment(momentEndDate).format(`${DATE_CONFIG.YEAR_FORMAT}`)
+        start: moment(date).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`),
+        end: moment(momentEndDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH}`)
       };
       if (repeatInterval === constants.MONTH) {
         selectRecurringCriteriaByStartDate(date, radioValue, newValues);
