@@ -13,7 +13,7 @@ import CustomerTab from "./tabs/customerTab";
 import PractitionerTab from "./tabs/practitionerTab";
 import ServicesTab from "./tabs/servicesTabs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { isEmpty, first as _first } from "lodash";
+import { isEmpty, first as _first, uniqBy as _uniqBy } from "lodash";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import SuspenseLoader from "@components/loaders/SuspenseLoader";
 import moment from "moment";
@@ -120,10 +120,13 @@ const FilterDialogTabs = ({
 
   useEffect(() => {
     if (filters?.service?.length && !isEmpty(serviceGroups)) {
-      const services = filters.service.map((item) => {
-        return getServiceBasedOnId(serviceGroups, item);
+      const services = filters?.service?.map((item) => {
+        const serviceData = getServiceBasedOnId(serviceGroups, item);
+        if (serviceData) return { ...serviceData, id: serviceData?.serviceId };
       });
-      setServiceSelection(services);
+      if (services?.length) {
+        setServiceSelection(_uniqBy(services, "id"));
+      }
     }
   }, [filters, serviceGroups]);
   useEffect(() => {
@@ -167,13 +170,15 @@ const FilterDialogTabs = ({
   }, [serviceGroups, selectedGroupId]);
 
   const handleServiceGroup = (event, service) => {
-    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
+    if (event?.stopPropagation) {
+      event.stopPropagation();
+    }
+    if (!event?.target?.checked || (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id))) {
       setServiceSelection((prev) => prev.filter((node) => ![service.id].includes(node.id)));
     } else {
       setServiceSelection((prev) => [...prev].concat(service));
     }
   };
-
   useEffect(() => {
     const ids = [];
     const filterServices = [];
