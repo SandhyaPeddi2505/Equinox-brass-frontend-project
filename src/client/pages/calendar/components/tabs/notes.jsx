@@ -20,7 +20,7 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
   const [isEditNotes, setIsEditNotes] = useState(false);
   const [notesValue, setNotesValue] = useState(null);
   const [showAnatomicalNoteView, setShowAnatomicalNoteView] = useState(false);
-  const [openAnatomicalDialogInReadMode, setOpenInReadMode] = useState(true);
+  const [openAnatomicalDialogInReadMode, setOpenAnatomicalDialogInReadMode] = useState(true);
   const [selectedSoapNoteIndex, setSelectedSoapNoteIndex] = useState(null);
 
   const generalNotes = clientNotes?.filter((note) => {
@@ -50,6 +50,7 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
           fetchEventDetails={fetchEventDetails}
           appointmentId={appointmentId}
           isAdd={!notes?.notes}
+          updatedBy={notes?.updatedBy}
         />
       )}
       {notes && (
@@ -131,7 +132,7 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
               <Typography
                 onClick={() => {
                   setShowAnatomicalNoteView(true);
-                  setOpenInReadMode(true);
+                  setOpenAnatomicalDialogInReadMode(true);
                   setSelectedSoapNoteIndex(index);
                 }}
                 sx={{ ...ClientStyles().anatomicalNotesButton, marginBottom: "12px" }}
