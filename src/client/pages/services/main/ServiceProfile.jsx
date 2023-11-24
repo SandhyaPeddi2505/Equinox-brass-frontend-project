@@ -255,7 +255,7 @@ const ServiceProfile = ({
 
   return (
     <Box sx={{ flexGrow: 1, marginTop: "15px" }}>
-      <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
+      <form data-testid="profile-form" ref={formRef} onSubmit={handleSubmit(onSubmit)}>
         {EditModeAttr.state ? (
           <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
             <Grid item md={4} p={0} sx={{ padding: 0 }}>
