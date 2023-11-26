@@ -12,6 +12,7 @@ import { Add } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 import AnatomicalNote from "@pages/client/main/anatomicalNote";
+import { some as _some } from "lodash";
 
 export default function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -129,7 +130,7 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
                 }}
                 dangerouslySetInnerHTML={{ __html: decryptData(soapNote?.notes) }}
               ></Typography>
-              {soapNote?.anatomicalNote && (
+              {soapNote?.anatomicalNote && _some(soapNote.anatomicalNote, (value) => value !== "") && (
                 <Typography
                   onClick={() => {
                     setShowAnatomicalNoteView(true);
