@@ -1,6 +1,6 @@
 import "./index.scss";
 
-import React, { lazy, useEffect, useState, useRef } from "react";
+import React, { lazy, useEffect, useState } from "react";
 import { setServicesData } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -15,8 +15,6 @@ import ServiceMeta from "./main/ServiceMeta";
 import ServicesList from "./main/ServicesList";
 import { find as _find, first as _first } from "lodash";
 import { emitter } from "@utils/emitter";
-import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
-import { getServiceDetailsById } from "@redux/slices/serviceDetails";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { locales } from "@translations";
 import serviceManagerStyle from "./ServicesStyleConstants";

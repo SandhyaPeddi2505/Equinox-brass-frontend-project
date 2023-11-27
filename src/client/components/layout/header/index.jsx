@@ -194,7 +194,11 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     if (userLocations) {
       const result = userLocations && userLocations?.find((item) => item.locationId === e);
       localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(result));
-      window.location.reload();
+      if (window?.location?.pathname?.includes("details")) {
+        window.location = "/home";
+      } else {
+        window.location.reload();
+      }
     }
   };
   const renderSortedLocations = (userLocations) => {
@@ -216,7 +220,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
         paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "32px" }
       }}
     >
-
       <Toolbar disableGutters pr={0} sx={{ paddingRight: "0", justifyContent: "space-between" }}>
         <Box sx={{ display: { lg: "none", md: "flex", sm: "flex" } }}>
           <IconButton
