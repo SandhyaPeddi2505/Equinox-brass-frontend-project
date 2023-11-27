@@ -5,10 +5,13 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { DATE_CONFIG } from "@config/app-config";
 import moment from "moment";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 export default function MarkAsPaidDetails({ appointmentDetails }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   return (
     <>
       {appointmentDetails && (
@@ -37,7 +40,7 @@ export default function MarkAsPaidDetails({ appointmentDetails }) {
                 <span style={CalendarStyles().markAsPaidDetails}>
                   {appointmentDetails?.markAsPaidRecord?.date && (
                     <>
-                      {moment(appointmentDetails?.markAsPaidRecord?.date).format(DATE_CONFIG.DATE_FORMAT)}{" "}
+                      {moment(appointmentDetails?.markAsPaidRecord?.date).format(dateFormat)}{" "}
                       {moment(appointmentDetails?.markAsPaidRecord?.date).format(DATE_CONFIG.TIME_FORMAT_AM_PM)}
                     </>
                   )}
