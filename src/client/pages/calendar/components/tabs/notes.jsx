@@ -13,8 +13,8 @@ import { useSelector } from "react-redux";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 import AnatomicalNote from "@pages/client/main/anatomicalNote";
 import { some as _some } from "lodash";
-
-export default function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
+import PropTypes from "prop-types";
+function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -97,10 +97,9 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
                 {generalNote?.noteTile}
               </Typography>
               <Typography
-                key={index}
+                key={generalNote?.notes}
                 sx={{
                   ...CalendarStyles().profileData,
-                  ...CalendarStyles().textCaptilize,
                   ...CalendarStyles().smallFont,
                   ...CalendarStyles().notesDescription
                 }}
@@ -121,10 +120,9 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
                 {soapNote?.noteTile}
               </Typography>
               <Typography
-                key={index}
+                key={soapNote?.notes}
                 sx={{
                   ...CalendarStyles().profileData,
-                  ...CalendarStyles().textCaptilize,
                   ...CalendarStyles().smallFont,
                   ...CalendarStyles().notesDescription
                 }}
@@ -160,3 +158,10 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
     </>
   );
 }
+Notes.propTypes = {
+  notes: PropTypes.object.isRequired,
+  clientNotes: PropTypes.array.isRequired,
+  fetchEventDetails: PropTypes.func.isRequired,
+  appointmentId: PropTypes.string.isRequired
+};
+export default Notes;
