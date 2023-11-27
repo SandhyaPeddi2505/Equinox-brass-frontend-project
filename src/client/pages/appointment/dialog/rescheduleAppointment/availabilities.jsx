@@ -4,13 +4,12 @@ import { sortTimeSlots } from "@utils/breakTimingsIntoSlots";
 import { getUniqueObjects, getName, renderSlot } from "@utils/appointment";
 import AppointmentStyles from "../../AppointmentStyleConstants";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
-import { APPOINTMENT_CONSTANSTS, DATE_CONFIG } from "@config/app-config";
+import { APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import { isEmpty, first as _first } from "lodash";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import RescheduleStyles from "./RescheduleStyles";
-import moment from "moment";
-
+import PropTypes from "prop-types";
 function Availabilities({
   availabilities,
   appointmentDate,
@@ -47,20 +46,12 @@ function Availabilities({
       if (element?.values?.length) {
         element.values.forEach((availabilityData) => {
           sortTimeSlots(availabilityData.timeSlots).forEach((eachSlot) => {
-            const scheduledStartTime = `${moment(appointmentDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)} ${
-              eachSlot.startTime
-            }:00.0`;
-            const scheduledEndTime = `${moment(appointmentDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)} ${
-              eachSlot.endTime
-            }:00.0`;
-            if (scheduledSlot.start !== scheduledStartTime && scheduledSlot.end !== scheduledEndTime) {
-              element.newSlotsList.push({
-                ...eachSlot,
-                serviceId: availabilities.serviceId,
-                employeeName: getName(availabilityData),
-                employeeId: availabilityData.employeeId
-              });
-            }
+            element.newSlotsList.push({
+              ...eachSlot,
+              serviceId: availabilities.serviceId,
+              employeeName: getName(availabilityData),
+              employeeId: availabilityData.employeeId
+            });
           });
         });
       }
@@ -148,5 +139,12 @@ function Availabilities({
     </>
   );
 }
-
+Availabilities.propTypes = {
+  availabilities: PropTypes.object.isRequired,
+  appointmentDate: PropTypes.string.isRequired,
+  appointmentSlot: PropTypes.string.isRequired,
+  setSelectedTimeSlot: PropTypes.func.isRequired,
+  selectedTimeSlot: PropTypes.string.isRequired,
+  serviceDetails: PropTypes.object.isRequired
+};
 export default Availabilities;
