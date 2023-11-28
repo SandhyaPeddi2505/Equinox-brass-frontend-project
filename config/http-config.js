@@ -2,6 +2,7 @@ import { ERROR_STATUS_CODE } from "@config/app-config";
 import axios from "axios";
 import { fetchAccessToken } from "./msal-auth";
 import { get, first as _first } from "lodash";
+import { SESSION_EXPIRED } from "./app-config";
 
 const client = axios.create({
   // timeout: 1000,
@@ -51,7 +52,7 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
             : get(_first(error?.response?.data?.messages), "friendlyMessage", null)
         });
       } else {
-        return Promise.reject({ message: "User session expired, Please sign in to continue" });
+        return Promise.reject({ message: SESSION_EXPIRED });
       }
     }
   );
