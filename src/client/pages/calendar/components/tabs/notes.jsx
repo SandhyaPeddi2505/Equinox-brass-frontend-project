@@ -1,6 +1,6 @@
 import { Box, Typography, Divider } from "@mui/material";
-import { DATE_CONFIG, NOTE_TYPES, Permission, constants } from "@config/app-config";
-import { decryptBase64ToJSONArray, decryptData } from "@utils/common";
+import { NOTE_TYPES, Permission, constants } from "@config/app-config";
+import { decryptBase64ToJSONArray, decryptData, getSelectedCountryCode } from "@utils/common";
 
 import CalendarStyles from "../../calendarStyleConstants";
 import React, { useState } from "react";
@@ -14,6 +14,7 @@ import ClientStyles from "@pages/client/ClientStyleConstants";
 import AnatomicalNote from "@pages/client/main/anatomicalNote";
 import { some as _some } from "lodash";
 import PropTypes from "prop-types";
+import { getDateFormatByCountry } from "@utils/date";
 function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -23,7 +24,7 @@ function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
   const [showAnatomicalNoteView, setShowAnatomicalNoteView] = useState(false);
   const [openAnatomicalDialogInReadMode, setOpenAnatomicalDialogInReadMode] = useState(true);
   const [selectedSoapNoteIndex, setSelectedSoapNoteIndex] = useState(null);
-
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const generalNotes = clientNotes?.filter((note) => {
     return note.noteType === NOTE_TYPES.GENERAL;
   });
@@ -58,7 +59,7 @@ function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
         <>
           <Typography sx={CalendarStyles().notesTitle}>Appointment Note</Typography>
           <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
-            {notes?.date && moment(notes?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)}
+            {notes?.date && moment(notes?.date).format(dateFormat)}
           </Typography>
           <Box sx={{ display: "flex" }}>
             <Typography
@@ -93,8 +94,7 @@ function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
           {generalNotes?.map((generalNote, index) => (
             <>
               <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
-                {generalNote?.date && moment(generalNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)} |{" "}
-                {generalNote?.noteTile}
+                {generalNote?.date && moment(generalNote?.date).format(dateFormat)} | {generalNote?.noteTile}
               </Typography>
               <Typography
                 key={generalNote?.notes}
@@ -116,8 +116,7 @@ function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
           {soapNotes?.map((soapNote, index) => (
             <>
               <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
-                {soapNote?.date && moment(soapNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)} |{" "}
-                {soapNote?.noteTile}
+                {soapNote?.date && moment(soapNote?.date).format(dateFormat)} | {soapNote?.noteTile}
               </Typography>
               <Typography
                 key={soapNote?.notes}
