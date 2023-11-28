@@ -22,7 +22,9 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
       if (token) config.headers.authorizationtoken = `${token}`;
       return config;
     },
-    (error) => Promise.reject(error)
+    (error) => {
+      return Promise.reject(error);
+    }
   );
   // AXIOS RESPONSE
   client.interceptors.response.use(
@@ -49,7 +51,7 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
             : get(_first(error?.response?.data?.messages), "friendlyMessage", null)
         });
       } else {
-        return Promise.reject(error);
+        return Promise.reject({ message: "User session expired, Please sign in to continue" });
       }
     }
   );

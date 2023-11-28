@@ -1,5 +1,5 @@
 import { EventType, PublicClientApplication } from "@azure/msal-browser";
-
+import { first as _first } from "lodash";
 export const graphConfig = {
   graphMeEndpoint: "https://graph.microsoft.com/v1.0/me"
 };
@@ -71,7 +71,7 @@ export const getCachedUser = () => {
   if (instance) {
     const allAccounts = instance.getAllAccounts();
     if (allAccounts.length > 0) {
-      return allAccounts[0];
+      return _first(allAccounts);
     }
     return null;
   }
@@ -89,6 +89,7 @@ export const fetchAccessToken = async () => {
       })
       .catch((err) => {
         console.log(err);
+        window.location.reload();
         return null;
       });
   }
