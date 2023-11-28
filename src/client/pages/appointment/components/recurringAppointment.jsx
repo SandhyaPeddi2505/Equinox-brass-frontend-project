@@ -28,7 +28,7 @@ import {
   setMultiRecurringStatusPayload,
   popMultiRecurringStatusPayload
 } from "@redux/slices/appointmentSlice";
-import { convertDateToUTC, getDayNameFromDate, getMomentDate } from "@utils/date";
+import { convertDateToUTC, getDayNameFromDate, getMomentDate, getDateFormatByCountry } from "@utils/date";
 import { checkPractitionerData } from "@utils/appointment";
 import {
   Box,
@@ -58,6 +58,7 @@ import {
 } from "@utils/recurringAppointment";
 import { get as _get, isEmpty, first as _first } from "lodash";
 import Backdrop from "@components/loader";
+import { getSelectedCountryCode } from "@utils/common";
 
 const RecurringAppointment = ({
   selectedSlots,
@@ -73,6 +74,7 @@ const RecurringAppointment = ({
   const dataDisplay = selectedSlots.filter((e) => e.serviceId === selectedServiceId);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode());
   const [repeatInterval, setRepeatInterval] = useState(constants.DAY);
   const [customInterval, setCustomInterval] = useState(1);
   const [onDayInput, setOnDayInput] = useState(null);
@@ -91,8 +93,8 @@ const RecurringAppointment = ({
   const [disableOnDay, setDisableOnDay] = useState(false);
   const [disableOnThe, setDisableOnThe] = useState(true);
   const [monthChange, SetMonthChange] = useState(selectedSlotDate?.month);
-  const formattedStartDate = moment(startDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH} `);
-  const formattedEndDate = endDate ? moment(endDate).format(`${DATE_CONFIG.YEAR_DATE_FORMAT_SLASH} `) : "";
+  const formattedStartDate = moment(startDate).format(dateFormat.format1);
+  const formattedEndDate = endDate ? moment(endDate).format(dateFormat.format1) : "";
   const [customIntervalError, setCustomIntervalError] = useState(false);
   const [dayInputError, setDayInputError] = useState(false);
   const [monthIntervalError, setMonthIntervalError] = useState(false);
@@ -617,7 +619,7 @@ const RecurringAppointment = ({
       const selectedDay = getDayNameFromDate(startDate);
       const selectedDayIndex = newDaysCheckBoxes.findIndex((e) => e.name.toLowerCase() === selectedDay.toLowerCase());
       if (newDaysCheckBoxes[selectedDayIndex]) {
-        newDaysCheckBoxes[selectedDayIndex]["isChecked"] = true;
+        newDaysCheckBoxes[selectedDayIndex].isChecked = true;
       }
       setDaysCheckBoxesData([...newDaysCheckBoxes]);
       data.recurring_type = recurringType;
@@ -902,6 +904,7 @@ const RecurringAppointment = ({
                 minDate={new Date()}
                 maxDate={sixMonthsDates(new Date())}
                 error={datePickerError}
+                format={dateFormat.mui_format1}
               />
             </LocalizationProvider>
 
@@ -977,6 +980,7 @@ const RecurringAppointment = ({
                   minDate={startDate}
                   maxDate={sixMonthsDates(new Date())}
                   error={endDateError}
+                  format={dateFormat.mui_format1}
                 />
               </LocalizationProvider>
             </Box>
