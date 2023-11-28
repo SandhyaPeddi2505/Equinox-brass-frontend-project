@@ -22,9 +22,9 @@ import CalendarStyles from "../calendarStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
 import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { decryptBase64ToJSONArray, getSelectedCountryCode } from "@utils/common";
 import { getCachedUser } from "@config/msal-auth";
-import { getDateTime } from "@utils/date.js";
+import { getDateFormatByCountry, getTime } from "@utils/date";
 import { getFullName, getSelectedServicePackage } from "@utils/appointment.js";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -42,6 +42,7 @@ import EditGratuity from "./editAppointment/editGratuity";
 import PropTypes from "prop-types";
 import { isDisableGratuitySave } from "@utils/appointmentTabs";
 import { getAddOnsPackageData } from "../../../utils/appointment";
+import moment from "moment";
 function PaymentDetails({
   appointmentDetails,
   servicePaymentDetails,
@@ -75,6 +76,7 @@ function PaymentDetails({
   const [isUpdatedError, setIsUpdatedError] = useState(false);
   const [isInvoiceEmptyError, setIsInvoiceEmptyError] = useState(false);
   const totalTaxAmount = useRef(0);
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   let selectedPackageData = null;
   const getSelectedPackage = () => {
     if (servicePackageData && serviceDetails) {
@@ -420,7 +422,7 @@ function PaymentDetails({
 
             <Divider sx={CalendarStyles().divider} />
             <Typography sx={CalendarStyles().dateTimeText}>
-              {locales[language].DATE_TIME} - {getDateTime(new Date(), true)}
+              {locales[language].DATE_TIME} - {moment(Date()).format(dateFormat)} {getTime(new Date(), true)}
             </Typography>
             <br />
             {isAdmin ? (

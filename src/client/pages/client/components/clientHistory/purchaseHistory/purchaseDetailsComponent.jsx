@@ -1,5 +1,5 @@
 import { Divider } from "@mui/material";
-import { CLIENT_HISTORY, DATE_CONFIG, TIME_FORMAT, CALCULATION_UNITS } from "@config/app-config";
+import { CLIENT_HISTORY, TIME_FORMAT, CALCULATION_UNITS } from "@config/app-config";
 
 import Box from "@mui/material/Box";
 import ClientStyles from "../../../ClientStyleConstants";
@@ -146,8 +146,7 @@ const PurchaseDetailsComponent = (props) => {
                   <Grid item lg={4} md={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PURCHASED_ON}</Typography>
                     <Typography sx={ClientStyles().collapseTableBodyData}>
-                      {moment(mainData?.date).format(DATE_CONFIG.DATE_FORMAT)} -
-                      {moment(mainData?.date).format(TIME_FORMAT.TIME)}
+                      {moment(mainData?.date).format(dateFormat)} -{moment(mainData?.date).format(TIME_FORMAT.TIME)}
                     </Typography>
                   </Grid>
                   <Grid item lg={4} md={4}>

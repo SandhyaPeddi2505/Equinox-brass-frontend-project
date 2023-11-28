@@ -466,7 +466,8 @@ const AppointmentDetails = () => {
       <Box
         sx={{
           display: "flex",
-          justifyContent: "end"
+          justifyContent: "end",
+          paddingBottom: { md: "70px" }
         }}
       >
         {!isEmpty(customerData) && !isPaid && !isPastAppointment ? (
