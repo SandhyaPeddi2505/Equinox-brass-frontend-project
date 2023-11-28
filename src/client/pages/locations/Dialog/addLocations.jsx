@@ -80,7 +80,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
   // TO SELECT COUNTRY, STATE AND CITY
   const handleCountryChange = (event) => {
     setCountryId(event.target.value);
-    const selectedCountry = items.countries[event.target.value];
+    const selectedCountry = items?.countries && items?.countries[event.target.value];
     if (selectedCountry) {
       const listStates = selectedCountry.states;
       setListStates(listStates);
@@ -337,11 +337,16 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                             labelId="countryLocation"
                             MenuProps={styleData.selectListItem}
                           >
-                            {Object.values(items.countries).map((country) => (
-                              <MenuItem key={country.id} value={country.id} sx={CommonStyleConstants().selectListItem}>
-                                {country.name}
-                              </MenuItem>
-                            ))}
+                            {items?.countries &&
+                              Object.values(items?.countries).map((country) => (
+                                <MenuItem
+                                  key={country.id}
+                                  value={country.id}
+                                  sx={CommonStyleConstants().selectListItem}
+                                >
+                                  {country.name}
+                                </MenuItem>
+                              ))}
                           </Select>
                           {error && <FormHelperText>{error.message}</FormHelperText>}
                         </FormControl>

@@ -38,7 +38,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const { language, isLoading } = globalReducer;
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { name } = user;
 
   const [anchorElUser, setAnchorElUser] = useState(null);
   const [languageMenu, setLanguageMenu] = useState(null);

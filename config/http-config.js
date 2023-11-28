@@ -2,6 +2,7 @@ import { ERROR_STATUS_CODE } from "@config/app-config";
 import axios from "axios";
 import { fetchAccessToken } from "./msal-auth";
 import { get, first as _first } from "lodash";
+import { SESSION_EXPIRED } from "./app-config";
 
 const client = axios.create({
   // timeout: 1000,
@@ -22,7 +23,9 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
       if (token) config.headers.authorizationtoken = `${token}`;
       return config;
     },
-    (error) => Promise.reject(error)
+    (error) => {
+      return Promise.reject(error);
+    }
   );
   // AXIOS RESPONSE
   client.interceptors.response.use(
@@ -49,7 +52,7 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
             : get(_first(error?.response?.data?.messages), "friendlyMessage", null)
         });
       } else {
-        return Promise.reject(error);
+        return Promise.reject({ message: SESSION_EXPIRED });
       }
     }
   );
