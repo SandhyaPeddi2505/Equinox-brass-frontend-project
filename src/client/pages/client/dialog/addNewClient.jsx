@@ -110,8 +110,8 @@ const AddNewClient = (props) => {
   };
 
   const handleCountryChange = (event) => {
-    setCountryId(event.target.value);
-    const selectedCountry = items.countries[event.target.value];
+    setCountryId(event?.target?.value);
+    const selectedCountry = items?.countries && items.countries[event.target.value];
     if (selectedCountry) {
       const listStates = selectedCountry.states;
       setListStates(_sortBy(listStates, ["name"], ["asc"]));
@@ -164,15 +164,15 @@ const AddNewClient = (props) => {
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   const selectedCountry =
-    locations.length &&
+    locations?.length &&
     locations.filter((loc) => {
-      if (loc.id === defaultLocation.locationId) return loc;
+      if (loc.id === defaultLocation?.locationId) return loc;
     });
 
   useEffect(() => {
     const obj = {
       target: {
-        value: selectedCountry.length > 0 && selectedCountry[0]?.countryId
+        value: selectedCountry?.length > 0 && selectedCountry[0]?.countryId
       }
     };
     handleCountryChange(obj);
@@ -194,7 +194,7 @@ const AddNewClient = (props) => {
       addressLine1: data.Address,
       city: data.city,
       countryId,
-      countryCode: items.countries[countryId]?.code,
+      countryCode: items?.countries && items.countries[countryId]?.code,
       stateId,
       zip: data.Zip,
       createdBy,
@@ -421,15 +421,16 @@ const AddNewClient = (props) => {
                               label={locales[language].COUNTRY}
                               SelectProps={ClientStyles().selectList}
                             >
-                              {Object.values(items.countries).map((country) => (
-                                <MenuItem
-                                  key={country.id}
-                                  value={country.id}
-                                  sx={CommonStyleConstants().selectListItem}
-                                >
-                                  {country.name}
-                                </MenuItem>
-                              ))}
+                              {items?.countries &&
+                                Object.values(items.countries).map((country) => (
+                                  <MenuItem
+                                    key={country.id}
+                                    value={country.id}
+                                    sx={CommonStyleConstants().selectListItem}
+                                  >
+                                    {country.name}
+                                  </MenuItem>
+                                ))}
                             </TextField>
                           )}
                         />

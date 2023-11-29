@@ -683,5 +683,6 @@ module.exports = {
       format2: "DD MMM YYYY",
       mui_format1: "dd/MM/yyyy" // this mui will be use to apply the format to the mui form controll
     }
-  }
+  },
+  SESSION_EXPIRED: "User session expired, Please sign in to continue"
 };

@@ -1,7 +1,8 @@
 import { ERROR_STATUS_CODE } from "@config/app-config";
 import axios from "axios";
 import { fetchAccessToken } from "./msal-auth";
-import { get } from "lodash";
+import { get, first as _first } from "lodash";
+import { SESSION_EXPIRED } from "./app-config";
 
 const client = axios.create({
   // timeout: 1000,
@@ -22,7 +23,9 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
       if (token) config.headers.authorizationtoken = `${token}`;
       return config;
     },
-    (error) => Promise.reject(error)
+    (error) => {
+      return Promise.reject(error);
+    }
   );
   // AXIOS RESPONSE
   client.interceptors.response.use(
@@ -34,21 +37,22 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
         window.location = "/";
         return new Promise(() => {});
       } else if (error && error.response && error.response.status === ERROR_STATUS_CODE.CODE_500) {
-        if (error?.response?.data?.messages[0]?.friendlyMessage) {
-          return Promise.reject(error?.response?.data?.messages[0]?.friendlyMessage);
+        if (_first(error?.response?.data?.messages)?.friendlyMessage) {
+          return Promise.reject(_first(error?.response?.data?.messages)?.friendlyMessage);
         }
         return Promise.reject(error?.response);
       } else if (error && error?.response && error?.response?.status === ERROR_STATUS_CODE.CODE_400) {
-        if (get(error?.response?.data?.data?.messages[0], "friendlyMessage", false)) {
-          return Promise.reject(get(error?.response?.data?.data?.messages[0], "friendlyMessage", false));
+        if (get(_first(error?.response?.data?.data?.messages), "friendlyMessage", false)) {
+          return Promise.reject(get(_first(error?.response?.data?.data?.messages), "friendlyMessage", false));
         }
+
         return Promise.reject({
           message: error?.response?.data?.detail
             ? error?.response?.data?.detail
-            : get(error?.response?.data?.messages[0], "friendlyMessage", null)
+            : get(_first(error?.response?.data?.messages), "friendlyMessage", null)
         });
       } else {
-        return Promise.reject(error);
+        return Promise.reject({ message: SESSION_EXPIRED });
       }
     }
   );

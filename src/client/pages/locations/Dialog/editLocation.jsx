@@ -71,7 +71,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   // TO EDIT COUNTRY,STATE AND CITY
   const handleCountryChange = (event) => {
     setCountryId(event.target.value);
-    const selectedCountry = items.countries[event.target.value];
+    const selectedCountry = items?.countries && items?.countries[event.target.value];
     if (selectedCountry) {
       const listStates = selectedCountry.states;
       setListStates(listStates);

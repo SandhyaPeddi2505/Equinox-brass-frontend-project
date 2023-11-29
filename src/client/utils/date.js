@@ -174,7 +174,7 @@ export const getDayDateFormatByCountry = (date, format) => {
 };
 
 export const getDateFormatByCountry = (countryCode) => {
-  const country = countryCode.toUpperCase();
+  const country = countryCode?.toUpperCase();
   if (_has(COUNTRY_DATE_FORMAT, country)) {
     return COUNTRY_DATE_FORMAT[country];
   } else {
