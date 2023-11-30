@@ -112,7 +112,7 @@ const QuickBookAppointment = ({
     setIsShowAddAppointmentLine(Boolean(externalId));
   }, [externalId]);
 
-  const onSubmit = (data) => {
+  const onSubmit = () => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       setBookingSummaryData({
         location: selectedStates?.location,
@@ -408,7 +408,7 @@ const QuickBookAppointment = ({
     } else if (currentStep < maxStepsCount) {
       typeof proceed === "function" && proceed();
     } else {
-      formRef.current.requestSubmit();
+      onSubmit();
     }
   };
   const handleServiceAddMore = () => {
