@@ -273,11 +273,10 @@ const GroupwiseCheckbox = ({
           if (showGroupServices.includes(`S${serviceId}`)) {
             const addOnsSubGrpServs = services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
             const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
+            treeViewHasData.current = true;
 
             if (isServiceGroup && !masterServicesName) {
               if (addOnsSubGrpServs?.length || hasSubSubGrp?.length) {
-                treeViewHasData.current = true;
-
                 return (
                   <TreeItem
                     className="treeGroup"
@@ -433,12 +432,11 @@ const GroupwiseCheckbox = ({
 
   // *** CHECK IF SERVICE GROUP SHOW IN FILTER
   const shouldShowServiceGroup = (services) => {
-    showServiceGroup.current = false;
-    services?.map(({ serviceId, isServiceGroup, services, masterServicesName }) => {
+    showServiceGroup.current = services?.length > 0;
+    services?.map(({ serviceId, isServiceGroup, services, masterServicesName, serviceName }) => {
       if (showGroupServices.includes(`S${serviceId}`)) {
         const addOnsSubGrpServs = services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
         const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
-
         if (isServiceGroup && !masterServicesName) {
           if (addOnsSubGrpServs?.length || hasSubSubGrp?.length) {
             showServiceGroup.current = true;
@@ -450,117 +448,114 @@ const GroupwiseCheckbox = ({
   };
 
   return (
-    <>
-      <Box>
-        <Grid container direction="row" justifyContent="space-between" alignItems="left">
-          <TextField
-            size="small"
-            placeholder={locales[language].SEARCH_ADDONS}
-            sx={{ justifyContent: "end", width: "250px" }}
-            label={locales[language].SEARCH_ADDONS}
-            onChange={searchValue}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <SearchIcon />
-                </InputAdornment>
-              )
-            }}
-          />
+    <Box>
+      <Grid container direction="row" justifyContent="space-between" alignItems="left">
+        <TextField
+          size="small"
+          placeholder={locales[language].SEARCH_ADDONS}
+          sx={{ justifyContent: "end", width: "250px" }}
+          label={locales[language].SEARCH_ADDONS}
+          onChange={searchValue}
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <SearchIcon />
+              </InputAdornment>
+            )
+          }}
+        />
 
-          <Button
-            id="basic-button"
-            size="medium"
-            aria-controls={filterVisibleState ? "basic-menu" : undefined}
-            aria-haspopup="true"
-            aria-expanded={filterVisibleState ? "true" : undefined}
-            sx={CommonStyleConstants().filterButton}
-            onClick={showHideFilter}
-          >
-            <img src={filterIcon} style={{ marginLeft: "4px" }} /> {locales[language].FILTER}
-            <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
-          </Button>
+        <Button
+          id="basic-button"
+          size="medium"
+          aria-controls={filterVisibleState ? "basic-menu" : undefined}
+          aria-haspopup="true"
+          aria-expanded={filterVisibleState ? "true" : undefined}
+          sx={CommonStyleConstants().filterButton}
+          onClick={showHideFilter}
+        >
+          <img src={filterIcon} style={{ marginLeft: "4px" }} /> {locales[language].FILTER}
+          <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
+        </Button>
 
-          <Menu
-            id="basic-menu"
-            anchorEl={anchorEl}
-            open={filterVisibleState}
-            onClose={handleClose}
-            MenuListProps={{
-              "aria-labelledby": "basic-button"
-            }}
-            sx={{
-              ".MuiMenu-paper": {
-                backgroundColor: "#fff"
-              }
-            }}
-          >
-            {!isEmpty(checkBoxDataListInit) &&
-              checkBoxDataListInit.map(({ serviceGroupId, serviceGroupName, services }) => {
-                shouldShowServiceGroup(services);
+        <Menu
+          id="basic-menu"
+          anchorEl={anchorEl}
+          open={filterVisibleState}
+          onClose={handleClose}
+          MenuListProps={{
+            "aria-labelledby": "basic-button"
+          }}
+          sx={{
+            ".MuiMenu-paper": {
+              backgroundColor: "#fff"
+            }
+          }}
+        >
+          {!isEmpty(checkBoxDataListInit) &&
+            checkBoxDataListInit.map(({ serviceGroupId, serviceGroupName, services }) => {
+              shouldShowServiceGroup(services);
+              return (
+                showServiceGroup.current &&
+                showGroupServices.includes(`G${serviceGroupId}`) && (
+                  <MenuItem
+                    sx={{
+                      backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+                    }}
+                    key={serviceGroupId}
+                    onClick={() => showHideFilterCheckBoxClick(serviceGroupId)}
+                  >
+                    <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                      <Checkbox
+                        sx={{
+                          borderRadius: 0,
+                          color: "#E4E4E4",
+                          "&.Mui-checked": { color: "#8C71DF" }
+                        }}
+                        checked={selectedCheckBoxIDs.includes(serviceGroupId)}
+                      />
+                      {serviceGroupName}
+                    </Box>
+                  </MenuItem>
+                )
+              );
+            })}
+        </Menu>
+      </Grid>
 
-                return (
-                  showServiceGroup.current &&
-                  showGroupServices.includes(`G${serviceGroupId}`) && (
-                    <MenuItem
-                      sx={{
-                        backgroundColor: (theme) => theme.palette.button.backgroundFilterList
-                      }}
-                      key={serviceGroupId}
-                      onClick={() => showHideFilterCheckBoxClick(serviceGroupId)}
-                    >
-                      <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                        <Checkbox
-                          sx={{
-                            borderRadius: 0,
-                            color: "#E4E4E4",
-                            "&.Mui-checked": { color: "#8C71DF" }
-                          }}
-                          checked={selectedCheckBoxIDs.includes(serviceGroupId)}
-                        />
-                        {serviceGroupName}
-                      </Box>
-                    </MenuItem>
-                  )
-                );
-              })}
-          </Menu>
+      <Box position="relative">
+        <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
+          {renderGroupwisecheckbox()}
         </Grid>
 
-        <Box position="relative">
-          <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
-            {renderGroupwisecheckbox()}
-          </Grid>
-
-          {editable && editState && (
-            <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>
-              <Button
-                sx={{
-                  color: (theme) => theme.palette.button.main,
-                  bgackgroundColor: (theme) => theme.palette.button.contrastText,
-                  border: 1,
-                  padding: "7px 28px",
-                  borderColor: (theme) => theme.palette.button.main,
-                  textTransform: "capitalize",
-                  mr: 1
-                }}
-                color="info"
-                type="button"
-                onClick={() => {
-                  setEditState(false);
-                  setInitCheckedItems();
-                }}
-              >
-                {locales[language].CANCEL}
-              </Button>
-              <Button onClick={!submitInProgress ? handleSave : ""} sx={CommonStyleConstants().saveChangesButton}>
-                {submitInProgress ? <CircularProgress color="inherit" size={21} /> : locales[language].SAVE_CHANGES}
-              </Button>
-            </Toolbar>
-          )}
-        </Box>
+        {editable && editState && (
+          <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>
+            <Button
+              sx={{
+                color: (theme) => theme.palette.button.main,
+                bgackgroundColor: (theme) => theme.palette.button.contrastText,
+                border: 1,
+                padding: "7px 28px",
+                borderColor: (theme) => theme.palette.button.main,
+                textTransform: "capitalize",
+                mr: 1
+              }}
+              color="info"
+              type="button"
+              onClick={() => {
+                setEditState(false);
+                setInitCheckedItems();
+              }}
+            >
+              {locales[language].CANCEL}
+            </Button>
+            <Button onClick={!submitInProgress ? handleSave : ""} sx={CommonStyleConstants().saveChangesButton}>
+              {submitInProgress ? <CircularProgress color="inherit" size={21} /> : locales[language].SAVE_CHANGES}
+            </Button>
+          </Toolbar>
+        )}
       </Box>
-    </>
+    </Box>
   );
 };
 
