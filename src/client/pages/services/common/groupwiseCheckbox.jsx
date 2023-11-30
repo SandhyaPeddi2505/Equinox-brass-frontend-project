@@ -437,16 +437,6 @@ const GroupwiseCheckbox = ({
       if (showGroupServices.includes(`S${serviceId}`)) {
         const addOnsSubGrpServs = services?.length && _filter(services, { eventServiceType: SERVICE_TYPES.ADDONS });
         const hasSubSubGrp = services?.length && _filter(services, { isServiceGroup: true });
-
-        console.log(
-          serviceId,
-          isServiceGroup,
-          serviceName,
-          masterServicesName,
-          services,
-          addOnsSubGrpServs,
-          hasSubSubGrp
-        );
         if (isServiceGroup && !masterServicesName) {
           if (addOnsSubGrpServs?.length || hasSubSubGrp?.length) {
             showServiceGroup.current = true;
