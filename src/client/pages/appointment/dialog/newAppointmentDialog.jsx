@@ -132,14 +132,13 @@ const NewAppointmentDialog = ({
   useEffect(() => {
     setIsShowAddAppointmentLine(Boolean(externalId));
   }, [externalId]);
-
-  const onSubmit = (data) => {
+  const onSubmit = () => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails:
           selectUserApproach === USER_APPROACH.NEW
-            ? { ...data, externalId, clientId: customerId }
+            ? { ...savedClientData, externalId, clientId: customerId }
             : { ...selectedCustomer, clientId: customerId },
         appointmentDate: selectedDate,
         clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
@@ -490,7 +489,7 @@ const NewAppointmentDialog = ({
     } else if (currentStep < maxStepsCount) {
       typeof proceed === "function" && proceed();
     } else {
-      formRef.current.requestSubmit();
+      onSubmit();
     }
   };
   const handleServiceAddMore = () => {

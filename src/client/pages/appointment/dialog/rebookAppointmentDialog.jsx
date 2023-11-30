@@ -248,7 +248,7 @@ const RebookAppointmentDialog = ({
         location: selectedStates?.location,
         customerDetails:
           selectUserApproach === USER_APPROACH.NEW
-            ? { ...data, externalId, clientId: customerId }
+            ? { ...savedClientData, externalId, clientId: customerId }
             : { ...selectedCustomer, clientId: customerId },
         appointmentDate: selectedDate,
         clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
@@ -610,7 +610,7 @@ const RebookAppointmentDialog = ({
     } else if (currentStep < maxStepsCount) {
       typeof proceed === "function" && proceed();
     } else {
-      formRef.current.requestSubmit();
+      onSubmit();
     }
   };
   const handleServiceAddMore = () => {
