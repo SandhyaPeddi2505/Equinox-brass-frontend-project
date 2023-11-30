@@ -235,7 +235,6 @@ const PractitionerEdit = () => {
       return [];
     } else return technicianDetails?.locations;
   };
-  console.log(technicianDetails?.locations);
   const locations = locationsList() || [];
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   const navigate = useNavigate();
