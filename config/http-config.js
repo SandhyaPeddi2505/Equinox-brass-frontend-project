@@ -52,7 +52,7 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
             : get(_first(error?.response?.data?.messages), "friendlyMessage", null)
         });
       } else {
-        return Promise.reject({ message: SESSION_EXPIRED });
+        return Promise.reject({ message: error?.name === "AxiosError" ? SESSION_EXPIRED : error?.message });
       }
     }
   );
