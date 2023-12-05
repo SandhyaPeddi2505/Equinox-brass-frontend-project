@@ -55,6 +55,7 @@ const PermissionProvider = (props) => {
           return payload;
         })
         .catch((err) => {
+          console.log(err, "error in user api");
           setIsLoading(false);
           dispatch(
             showSnackBar({
