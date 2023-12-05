@@ -33,10 +33,9 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
       return response;
     },
     function (error) {
-      console.log(error);
+      console.log(error, "error in apiCall function");
       if (error?.response?.status === ERROR_STATUS_CODE.CODE_401) {
-        // window.location = "/";
-        console.log("window navigation");
+        window.location = "/";
         return new Promise(() => {});
       } else if (error?.response?.status === ERROR_STATUS_CODE.CODE_500) {
         if (_first(error?.response?.data?.messages)?.friendlyMessage) {
