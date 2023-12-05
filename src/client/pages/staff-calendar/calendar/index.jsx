@@ -150,7 +150,6 @@ const CalenderView = ({
   const isAppointmentUpdated = (date) => {
     setIsRescheduled(date);
     setDefaultDate(date);
-    fetchDayEvents();
     handleClose();
   };
 
