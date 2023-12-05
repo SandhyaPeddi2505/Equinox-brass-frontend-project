@@ -146,11 +146,9 @@ const CalenderView = ({
       fetchDayEvents();
     }
   }, [staffCalendarView, showMyCalendar]);
-
   const isAppointmentUpdated = (date) => {
     setIsRescheduled(date);
     setDefaultDate(date);
-    fetchDayEvents();
     handleClose();
   };
 
