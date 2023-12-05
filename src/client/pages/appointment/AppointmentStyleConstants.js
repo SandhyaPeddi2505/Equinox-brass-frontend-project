@@ -873,6 +873,19 @@ const AppointmentStyles = () => {
     paddingTop: "3px",
     paddingBottom: "0.2px"
   };
+  const employeeChip = {
+    ...nonMemberChip,
+    color: "#FF5733",
+    border: 1,
+    borderColor: "#FF5733"
+  };
+  const cancelledChip = {
+    ...nonMemberChip,
+    color: (theme) => theme.palette.error.dark,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.dark
+  };
+
   const expiredChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.error.lightRed,
@@ -1064,7 +1077,9 @@ const AppointmentStyles = () => {
     cardOptionDropdownStyle,
     cardMenuLabelStyle,
     paymentCardBox,
-    addonToolTipIcon
+    addonToolTipIcon,
+    employeeChip,
+    cancelledChip
   };
 };
 export default AppointmentStyles;

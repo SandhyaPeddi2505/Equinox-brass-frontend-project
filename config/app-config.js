@@ -322,7 +322,9 @@ module.exports = {
   MEMBERSHIP_TYPE: {
     member: "Member",
     nonMember: "Non Member",
-    expired: "Expired"
+    expired: "Expired",
+    employee: "Employee",
+    cancelled: "Cancelled"
   },
   EVENT_TYPE_VALIDATION: {
     name: "Name is required",
