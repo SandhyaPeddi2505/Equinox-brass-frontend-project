@@ -145,9 +145,8 @@ function AppointmentPopover({
   useEffect(() => {
     fetchTimeSlots(selectedDate);
   }, [selectedDate]);
-
   useEffect(() => {
-    if (timeRange?.length === 0) {
+    if (!timeRange?.length) {
       setIsSaveDisabled(true);
     } else {
       (isDateChanged || isTimeSlotChanged) && setIsSaveDisabled(false);
@@ -198,6 +197,8 @@ function AppointmentPopover({
     const date = moment(selectedDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const startTime = timeSlot ? convertTime12to24(_first(timeSlot?.split("-"))?.trim()) : "";
     const momentDate = timeSlot ? moment(`${date} ${startTime}:00`, "YYYY-MM-DD HH:mm:ss") : moment(date);
+
+    console.log(momentDate.isSameOrBefore(yesterdayDateTime), { isSaveDisabled });
     return momentDate.isSameOrBefore(yesterdayDateTime) || isSaveDisabled;
   };
   const onSubmit = () => {

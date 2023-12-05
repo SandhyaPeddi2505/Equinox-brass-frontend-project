@@ -88,7 +88,8 @@ export const fetchAccessToken = async () => {
         return response.accessToken;
       })
       .catch((err) => {
-        window.location.reload();
+        console.log(err, "errrrrrr");
+        // window.location.reload();
         return null;
       });
   }

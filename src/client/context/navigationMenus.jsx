@@ -29,9 +29,10 @@ const PermissionProvider = (props) => {
             selectedSpaLocation: selectedSpaLocation || false,
             mail: payload?.mail
           };
+          console.log(payload, "payload");
           if (
-            (payload && payload.type === API_RESPONSE_TYPE.USER_DETAILS_REJECTED) ||
-            (payload && payload.type === API_RESPONSE_TYPE.USER_DETAILS_PENDING)
+            payload?.type === API_RESPONSE_TYPE.USER_DETAILS_REJECTED ||
+            payload?.type === API_RESPONSE_TYPE.USER_DETAILS_PENDING
           ) {
             dispatch(showSnackBar({ open: true, message: locales[language].NO_USER_FOUND, type: "warning" }));
             triggerLogout();
