@@ -552,7 +552,12 @@ function PaymentDetails({
           </>
         )}
         <Box>{isMarkAsPaid && <MarkAsPaidDetails appointmentDetails={appointmentDetails} />}</Box>
-
+        {!isMarkAsPaid && appointmentDetails?.invoiceId && (
+          <Typography sx={CalendarStyles().markAsPaidDetailLabel}>
+            {locales[language].INVOICE_NO}
+            <span style={CalendarStyles().markAsPaidDetails}>{appointmentDetails?.invoiceId}</span>
+          </Typography>
+        )}
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
           <Divider sx={CalendarStyles().divider}></Divider>
           <Grid container spacing={2}>
