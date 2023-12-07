@@ -1,6 +1,6 @@
 import "./react-big-calendar.scss";
 
-import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS } from "@config/app-config";
+import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS, CALENDAR_TIMINGS } from "@config/app-config";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
@@ -1037,8 +1037,8 @@ const CalenderView = ({
               toolbar={false}
               formats={formats}
               scrollToTime={new Date()}
-              min={new Date(0, 0, 0, 5, 0, 0)}
-              max={new Date(0, 0, 0, 23, 0, 0)}
+              min={CALENDAR_TIMINGS.MIN}
+              max={CALENDAR_TIMINGS.MAX}
               selectable
               resizable
               onSelectSlot={(event) => handleSelectSlot(event)}
@@ -1067,8 +1067,8 @@ const CalenderView = ({
               toolbar={false}
               formats={formats}
               scrollToTime={new Date()}
-              min={new Date(0, 0, 0, 5, 0, 0)}
-              max={new Date(0, 0, 0, 23, 0, 0)}
+              min={CALENDAR_TIMINGS.MIN}
+              max={CALENDAR_TIMINGS.MAX}
               selectable
               resizable
               onSelectSlot={(event) => handleSelectSlot(event)}

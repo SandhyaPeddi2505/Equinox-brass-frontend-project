@@ -1,7 +1,7 @@
 import "@pages/staff-calendar/react-big-staff-calendar.scss";
 
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
-import { CALENDER_VIEWS, DATE_CONFIG, EVENTINSTANCESTATUS } from "@config/app-config";
+import { CALENDER_VIEWS, DATE_CONFIG, EVENTINSTANCESTATUS, CALENDAR_TIMINGS } from "@config/app-config";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import CustomPickersDay, {
   CustomHeaderWeek,
@@ -828,7 +828,7 @@ const CalenderView = ({
   const handleScrollRight = () => {
     const element = document.querySelector(".rbc-time-content");
     if (element) {
-      element.scrollLeft += 200;
+      element.scrollLeft += 210;
       setScrollToLeft(element.scrollLeft);
       setScrollWidth(element.scrollWidth - element.clientWidth);
     }
@@ -1378,8 +1378,8 @@ const CalenderView = ({
                 }}
                 step={30}
                 eventPropGetter={eventStyleGetter}
-                min={new Date(0, 0, 0, 5, 0, 0)}
-                max={new Date(0, 0, 0, 23, 0, 0)}
+                min={CALENDAR_TIMINGS.MIN}
+                max={CALENDAR_TIMINGS.MAX}
               />
             ) : (
               <DragAndDropCalendar
@@ -1404,8 +1404,8 @@ const CalenderView = ({
                 }}
                 step={30}
                 eventPropGetter={eventStyleGetter}
-                min={new Date(0, 0, 0, 5, 0, 0)}
-                max={new Date(0, 0, 0, 23, 0, 0)}
+                min={CALENDAR_TIMINGS.MIN}
+                max={CALENDAR_TIMINGS.MAX}
               />
             )}
           </div>
@@ -1444,8 +1444,8 @@ const CalenderView = ({
               }}
               step={30}
               eventPropGetter={eventStyleGetter}
-              min={new Date(0, 0, 0, 5, 0, 0)}
-              max={new Date(0, 0, 0, 23, 0, 0)}
+              min={CALENDAR_TIMINGS.MIN}
+              max={CALENDAR_TIMINGS.MAX}
             />
           </div>
         )}
