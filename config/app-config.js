@@ -686,5 +686,6 @@ module.exports = {
       mui_format1: "dd/MM/yyyy" // this mui will be use to apply the format to the mui form controll
     }
   },
-  SESSION_EXPIRED: "User session expired, Please sign in to continue"
+  SESSION_EXPIRED: "User session expired, Please sign in to continue",
+  CALENDAR_TIMINGS: { MIN: new Date(0, 0, 0, 5, 0, 0), MAX: new Date(0, 0, 0, 23, 0, 0), START_TIME: 5, END_TIME: 23 }
 };
