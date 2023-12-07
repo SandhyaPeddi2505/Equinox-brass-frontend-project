@@ -160,7 +160,7 @@ export default function AddOtherDialog(props) {
               <DialogTitle id="responsive-dialog-title" sx={AppointmentStyles().otherAppointmentDialogTitleWrapper}>
                 <Box sx={AppointmentStyles().otherAppointmentDialogWrapper}>
                   <Typography component="span" sx={AppointmentStyles().otherAppointmentDialogTitle}>
-                    Block
+                    {locales[language].BLOCK}
                   </Typography>
                   <CloseIcon sx={AppointmentStyles().otherAppointmentDialogClose} onClick={props.close}></CloseIcon>
                 </Box>
@@ -181,20 +181,21 @@ export default function AddOtherDialog(props) {
                   </Typography>
                 </Box>
                 <Box sx={AppointmentStyles().otherAppointmentTabSection}>
-                  {Object.values(DURATIONS).map((d) => {
-                    return (
-                      <Button
-                        sx={
-                          d?.id === selectedDurationId
-                            ? AppointmentStyles().otherAppointmentTabButtonActive
-                            : AppointmentStyles().otherAppointmentTabButton
-                        }
-                        onClick={() => handleDurationChange(d?.id)}
-                      >
-                        {d?.displayText}
-                      </Button>
-                    );
-                  })}
+                  {DURATIONS &&
+                    Object.values(DURATIONS).map((d) => {
+                      return (
+                        <Button
+                          sx={
+                            d?.id === selectedDurationId
+                              ? AppointmentStyles().otherAppointmentTabButtonActive
+                              : AppointmentStyles().otherAppointmentTabButton
+                          }
+                          onClick={() => handleDurationChange(d?.id)}
+                        >
+                          {d?.displayText}
+                        </Button>
+                      );
+                    })}
                 </Box>
                 <Box sx={{ marginBottom: "15px" }}>
                   <FormControl fullWidth>
@@ -205,7 +206,7 @@ export default function AddOtherDialog(props) {
                       onChange={handleChangeSelect}
                       label="Select Reason"
                     >
-                      {reasons &&
+                      {reasons?.length > 0 &&
                         reasons.map((item) => {
                           return (
                             <MenuItem selected={item?.eventId === appointmentId} value={item?.eventId}>
@@ -222,7 +223,7 @@ export default function AddOtherDialog(props) {
                           fontSize: "0.75rem"
                         }}
                       >
-                        {errorMessage.selectReason}
+                        {errorMessage?.selectReason}
                       </Typography>
                     )}
                   </FormControl>
@@ -230,7 +231,7 @@ export default function AddOtherDialog(props) {
               </DialogContent>
               <DialogActions sx={{ justifyContent: "center" }}>
                 <Button autoFocus sx={AppointmentStyles().otherAppointmentSubmitButton} onClick={submitDetails}>
-                  {isLoading ? <CircularProgress color="inherit" size={16} /> : "Submit"}
+                  {isLoading ? <CircularProgress color="inherit" size={16} /> : locales[language].SUBMIT}
                 </Button>
               </DialogActions>
             </Box>
