@@ -132,14 +132,13 @@ const NewAppointmentDialog = ({
   useEffect(() => {
     setIsShowAddAppointmentLine(Boolean(externalId));
   }, [externalId]);
-
-  const onSubmit = (data) => {
+  const onSubmit = () => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails:
           selectUserApproach === USER_APPROACH.NEW
-            ? { ...data, externalId, clientId: customerId }
+            ? { ...savedClientData, externalId, clientId: customerId }
             : { ...selectedCustomer, clientId: customerId },
         appointmentDate: selectedDate,
         clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
@@ -456,7 +455,6 @@ const NewAppointmentDialog = ({
     if (result) {
       const { firstName, lastName, email, phone, membershipStatus } = getValues();
       const locID = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
-      const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
       const locations = JSON.parse(localStorage.getItem("app_meta_location"));
       const countryId = _first(locations?.filter((location) => location.id === locID.locationId))?.countryId;
       const payload = {
@@ -491,7 +489,7 @@ const NewAppointmentDialog = ({
     } else if (currentStep < maxStepsCount) {
       typeof proceed === "function" && proceed();
     } else {
-      formRef.current.requestSubmit();
+      onSubmit();
     }
   };
   const handleServiceAddMore = () => {

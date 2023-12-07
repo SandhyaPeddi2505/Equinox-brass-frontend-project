@@ -22,9 +22,9 @@ import CalendarStyles from "../calendarStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
 import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { decryptBase64ToJSONArray, getSelectedCountryCode } from "@utils/common";
 import { getCachedUser } from "@config/msal-auth";
-import { getDateTime } from "@utils/date.js";
+import { getDateFormatByCountry, getTime } from "@utils/date";
 import { getFullName, getSelectedServicePackage } from "@utils/appointment.js";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -41,6 +41,8 @@ import MarkAsPaidDetails from "./markAsPaidDetails";
 import EditGratuity from "./editAppointment/editGratuity";
 import PropTypes from "prop-types";
 import { isDisableGratuitySave } from "@utils/appointmentTabs";
+import { getAddOnsPackageData } from "../../../utils/appointment";
+import moment from "moment";
 function PaymentDetails({
   appointmentDetails,
   servicePaymentDetails,
@@ -54,7 +56,8 @@ function PaymentDetails({
   handleEditAppointment,
   isPenaltyChecked,
   servicePackageData,
-  setIsGratuityUpdated
+  setIsGratuityUpdated,
+  countryCode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -68,23 +71,22 @@ function PaymentDetails({
   const [isLoading, setIsLoading] = useState(false);
   const [isMarkAsPaid, setIsMarkAsPaid] = useState(customerDetails?.isPaid);
   const [isEdit, setIsEdit] = useState(false);
-  const [isValidForm, setIsValidForm] = useState(true);
   const [cardSelected, setCardSelected] = useState(null);
   const [clientData, setClientData] = useState(null);
   const [isUpdatedError, setIsUpdatedError] = useState(false);
   const [isInvoiceEmptyError, setIsInvoiceEmptyError] = useState(false);
   const totalTaxAmount = useRef(0);
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   let selectedPackageData = null;
   const getSelectedPackage = () => {
     if (servicePackageData && serviceDetails) {
-      selectedPackageData = getSelectedServicePackage(servicePackageData, serviceDetails);
+      selectedPackageData = getSelectedServicePackage(servicePackageData, serviceDetails, countryCode);
+      const addonPackages = getAddOnsPackageData(servicePackageData, serviceDetails, countryCode);
       serviceDetails.addons?.map((item) => {
-        const addOnFilteredData = servicePackageData.find(
-          (servicePackage) => _first(servicePackage?.services)?.eventCode === item?.eventCode
+        const isAvailableInAddonPackages = addonPackages.find(
+          (addonPackage) => addonPackage?.eventCode === item?.eventCode
         );
-        if (addOnFilteredData) {
-          item.isFromServicePackage = true;
-        }
+        item.isFromServicePackage = Boolean(isAvailableInAddonPackages);
       });
     }
   };
@@ -283,7 +285,6 @@ function PaymentDetails({
       setIsInvoiceEmptyError(true);
     }
     if (!isEmpty(invoiceId) && !isEmpty(updatedBy)) {
-      setIsValidForm(true);
       const payload = {
         updatedByType: updatedBy,
         updatedBy: getCachedUser().username?.toLowerCase(),
@@ -293,8 +294,6 @@ function PaymentDetails({
         isMarkAsPaid: !isMarkAsPaid
       };
       markAsPaid(payload);
-    } else {
-      setIsValidForm(false);
     }
     e.preventDefault();
   };
@@ -423,7 +422,7 @@ function PaymentDetails({
 
             <Divider sx={CalendarStyles().divider} />
             <Typography sx={CalendarStyles().dateTimeText}>
-              {locales[language].DATE_TIME} - {getDateTime(new Date(), true)}
+              {locales[language].DATE_TIME} - {moment(Date()).format(dateFormat)} {getTime(new Date(), true)}
             </Typography>
             <br />
             {isAdmin ? (
@@ -553,7 +552,12 @@ function PaymentDetails({
           </>
         )}
         <Box>{isMarkAsPaid && <MarkAsPaidDetails appointmentDetails={appointmentDetails} />}</Box>
-
+        {!isMarkAsPaid && appointmentDetails?.invoiceId && (
+          <Typography sx={CalendarStyles().markAsPaidDetailLabel}>
+            {locales[language].INVOICE_NO}
+            <span style={CalendarStyles().markAsPaidDetails}>{appointmentDetails?.invoiceId}</span>
+          </Typography>
+        )}
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
           <Divider sx={CalendarStyles().divider}></Divider>
           <Grid container spacing={2}>
@@ -682,9 +686,6 @@ function PaymentDetails({
                 {!isMarkAsPaid && (
                   <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
                 )}
-                {/* {!isMarkAsPaid && subTotal > 0 && (
-                    <img src={DeleteAction} onClick={() => handleGratuityDelete()} style={CalendarStyles().editIcon} />
-                  )} */}
               </>
             </Grid>
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
@@ -799,6 +800,7 @@ PaymentDetails.propTypes = {
   handleEditAppointment: PropTypes.func.isRequired,
   isPenaltyChecked: PropTypes.bool.isRequired,
   servicePackageData: PropTypes.array.isRequired,
-  setIsGratuityUpdated: PropTypes.func.isRequired
+  setIsGratuityUpdated: PropTypes.func.isRequired,
+  countryCode: PropTypes.string.isRequired
 };
 export default PaymentDetails;

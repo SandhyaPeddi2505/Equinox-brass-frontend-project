@@ -9,8 +9,6 @@ import CommonStyleConstants from "@components/CommonStyleConstants";
 import { SERVICE_TYPES } from "@config/app-config";
 import ServiceStyles from "./ServicesStyleConstants";
 import TextFieldInput from "@components/textField";
-import { getCachedUser } from "@config/msal-auth.js";
-import { getCurrencyByLocationId } from "@utils/common.js";
 import { locales } from "@translations";
 import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
@@ -46,11 +44,10 @@ const ServiceProfile = ({
   const createdBy = navigations?.data?.userId;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [open, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [groupId, setGroupId] = useState(selectedGroupId);
   const [eventServiceType, setEventServiceType] = useState(Profile?.eventServiceType);
   const [selectedPricingByLoc, setSelectedPricingByLoc] = useState();
-  const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
   const selectedLocationId = localStorage.getItem("selectedSpaLocation");
   useEffect(() => {
@@ -146,7 +143,6 @@ const ServiceProfile = ({
     //   obj.complementoryEventTypeIds = [];
     // }
 
-    setLoading(true);
     dispatch(updateServiceDetails(obj))
       .unwrap()
       .then((resp) => {
@@ -160,7 +156,6 @@ const ServiceProfile = ({
           })
         );
         dispatch(getServiceDetailsById(selectedServiceId));
-        setLoading(false);
         EditModeAttr.fn(false);
         EditModeAttr.setSelectedServiceData({ id: obj.id, name: obj.name });
       })
@@ -173,7 +168,6 @@ const ServiceProfile = ({
           })
         );
         dispatch(getServiceDetailsById(selectedServiceId));
-        setLoading(false);
         EditModeAttr.fn(false);
         EditModeAttr.setSelectedServiceData({ id: obj.id, name: obj.name });
       });
@@ -249,7 +243,7 @@ const ServiceProfile = ({
     );
   };
   const handleClose = () => {
-    setIsOpen(!open);
+    setOpen(!open);
     setSubServiceGroupCheckbox(false);
   };
 
@@ -261,7 +255,7 @@ const ServiceProfile = ({
 
   return (
     <Box sx={{ flexGrow: 1, marginTop: "15px" }}>
-      <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
+      <form data-testid="profile-form" ref={formRef} onSubmit={handleSubmit(onSubmit)}>
         {EditModeAttr.state ? (
           <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
             <Grid item md={4} p={0} sx={{ padding: 0 }}>

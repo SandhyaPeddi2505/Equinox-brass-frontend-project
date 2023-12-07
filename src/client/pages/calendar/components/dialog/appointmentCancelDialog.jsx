@@ -13,7 +13,7 @@ import {
   Checkbox
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { DATE_CONFIG, TIME_FORMAT, errorMessage } from "@config/app-config";
+import { TIME_FORMAT, errorMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import _, { first as _first, isEmpty } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
@@ -33,6 +33,8 @@ import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { getFullServiceName, isLessThanMinutes } from "@utils/appointment";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancellationReasons, appointmentDetails }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -51,6 +53,7 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
   const [isLessThan24Check, setIsLessThan24Check] = useState(isLessThanMinutes(targetDate));
   const isLessThan24 = isLessThanMinutes(targetDate);
   const isRecurringAppointment = appointmentDetails?.recurringType;
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const onSubmit = (data) => {
     const isRecurring = data.appointment === "recurring";
 
@@ -134,7 +137,7 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
                   </Typography>
                   {/* Need to check it after appointments are available */}
                   <Typography sx={DialogStyles().appointmentClientName}>
-                    {moment(appointmentDetails?.appointmentDate).format(`${DATE_CONFIG.DATE_FORMAT} `)} |{" "}
+                    {moment(appointmentDetails?.appointmentDate).format(dateFormat)} |{" "}
                     {moment(_first(customerData?.serviceDetail?.practitioner?.timeSlots)?.start).format(
                       TIME_FORMAT.TIME
                     ) + " - "}

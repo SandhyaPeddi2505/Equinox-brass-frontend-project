@@ -393,6 +393,13 @@ export const editAppointmentServices = createAsyncThunk("editAppointmentServices
     data: apiData
   }).then((response) => response);
 });
+export const reBookValidation = createAsyncThunk("reBookValidation", (data) => {
+  return apiCall({
+    url: APPOINTMENTS.reBookValidationURL(data),
+    method: "POST",
+    data: data
+  }).then((response) => response);
+});
 
 export const {
   setEventRecurringState,

@@ -16,15 +16,17 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PurchaseDetailsComponent from "@pages/client/components/clientHistory/purchaseHistory/purchaseDetailsComponent.jsx";
 import moment from "moment";
-import { DATE_CONFIG, CLIENT_HISTORY, TIME_FORMAT } from "@config/app-config";
+import { CLIENT_HISTORY, TIME_FORMAT } from "@config/app-config";
 import TablePagination from "@mui/material/TablePagination";
-import { getCurrencyByCountryCode } from "@utils/common.js";
+import { getDateFormatByCountry } from "@utils/date";
+import { getCurrencyByCountryCode, getSelectedCountryCode } from "@utils/common";
 
 function Row(props) {
   const { row } = props;
   const [open, setOpen] = React.useState(false);
 
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode || "US");
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
 
   return (
     <React.Fragment>
@@ -35,7 +37,7 @@ function Row(props) {
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.date ? (
             <>
-              {moment(row.date).format(DATE_CONFIG.DATE_FORMAT)} | {moment(row.date).format(TIME_FORMAT.TIME)}
+              {moment(row.date).format(dateFormat)} | {moment(row.date).format(TIME_FORMAT.TIME)}
             </>
           ) : (
             "--"

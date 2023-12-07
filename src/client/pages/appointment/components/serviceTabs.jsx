@@ -22,7 +22,7 @@ function ServiceGroupTabs({
   searchParam,
   setSelectedServiceGroupData,
   isDisableFormValues,
-  isServiceAvailableInServicePackages
+  locationId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -88,7 +88,7 @@ function ServiceGroupTabs({
             selectedGroupId={selectedGroupId}
             serviceGroupName={selectedServiceGroupData?.serviceGroupName}
             isDisableFormValues={isDisableFormValues}
-            isServiceAvailableInServicePackages={isServiceAvailableInServicePackages}
+            locationId={locationId}
           />
         </Box>
       )}

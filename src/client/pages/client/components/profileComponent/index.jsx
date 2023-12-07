@@ -45,6 +45,7 @@ export default function profile() {
   const personalDetails = detailsData || {};
   const engagementData = detailsData?.engagement || {};
   const cardOnFileData = detailsData?.cardOnFile || [];
+  const coachingNotes = detailsData?.coachingNotes || [];
   const [dataZip, setData] = useState("");
 
   useEffect(() => {
@@ -187,7 +188,7 @@ export default function profile() {
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
           <Divider></Divider>
-          <EngagementInfo engagementData={engagementData} />
+          <EngagementInfo engagementData={engagementData} coachingNotes={coachingNotes} />
           <Divider></Divider>
           <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} detailsData={detailsData} />
         </>

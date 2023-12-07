@@ -15,7 +15,7 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import React, { lazy, useEffect, useRef, useState } from "react";
+import React, { lazy, useEffect, useState } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { getServicesByLocationId, getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -31,7 +31,6 @@ import PropTypes from "prop-types";
 import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 import { emitter } from "@utils/emitter";
-import { getServicesData } from "@redux/slices/services.slice";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { practitioner } from "@config/app-config";
@@ -93,7 +92,7 @@ const PractitionerEdit = () => {
   const [technicianDetails, setTechnicianDetails] = useState({});
   const [searchedValue, setSearchedValue] = useState("");
   const [filteredList, setFilteredList] = useState(technicianDetails?.locations);
-  const [isCustomCreateView, setCustomCreateView] = useState(() => false);
+  const [isCustomCreateView, setIsCustomCreateView] = useState(() => false);
   const [customUpdateView, setCustomUpdateView] = useState({ viewState: false, data: {} });
   const { employeeId } = useParams();
   const [isLoading, setIsLoading] = useState(false);
@@ -141,7 +140,7 @@ const PractitionerEdit = () => {
     if (isCustomCreateView) {
       return (
         <CreateCustomAvaliablity
-          setCustomCreateView={setCustomCreateView}
+          setCustomCreateView={setIsCustomCreateView}
           locationId={selectedLocation}
           employeeId={employeeId}
           timezone={selectedLocationTZ}
@@ -177,7 +176,7 @@ const PractitionerEdit = () => {
                 },
                 marginBottom: "12px"
               }}
-              onClick={() => setCustomCreateView(!isCustomCreateView)}
+              onClick={() => setIsCustomCreateView(!isCustomCreateView)}
             >
               {locales[language].ADD_NEW}
             </Button>
@@ -243,7 +242,7 @@ const PractitionerEdit = () => {
     <>
       <Button onClick={() => navigate(practitioner.list)} disableRipple sx={styleData.backButton}>
         <img src={leftBackArrow} style={{ marginRight: "8px" }} />
-        Back
+        {locales[language].BACK}
       </Button>
       <Grid container spacing={4}>
         <Grid item lg={4} md={4}>
@@ -313,6 +312,7 @@ const PractitionerEdit = () => {
               {locations?.map((loc) => {
                 return (
                   <ListItem
+                    key={loc.id}
                     sx={
                       String(selectedLocation) === String(loc.id) && !employeeDetails
                         ? { backgroundColor: "#f7f5fd", fontWeight: 600, borderBottom: "none" }

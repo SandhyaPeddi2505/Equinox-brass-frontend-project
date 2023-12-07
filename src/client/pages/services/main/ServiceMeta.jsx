@@ -180,7 +180,7 @@ const ServiceMeta = ({
     dispatch(deleteServiceDetails(id))
       .unwrap()
       .then((resp) => {
-        setstatus(true);
+        setstatus(id);
         dispatch(setServiceCurrentState({ state: "service.deleted", data: {} }));
         dispatch(
           showSnackBar({

@@ -15,7 +15,8 @@ function ServiceSelection({
   handleServicePackage,
   serviceSelectionGrouped,
   servicePackageSelection,
-  isExistingUser
+  isExistingUser,
+  isFormEditMode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -61,12 +62,20 @@ function ServiceSelection({
                     const isAvailableInServicePackage = false;
                     return (
                       <>
-                        <Chip
-                          key={service.id}
-                          label={getFullServiceName(service)}
-                          sx={AppointmentStyles().selectedServiceDesc}
-                          onDelete={(event) => handleServiceGroup(event, service)}
-                        />{" "}
+                        {isFormEditMode ? (
+                          <Chip
+                            key={service.id}
+                            label={getFullServiceName(service)}
+                            sx={AppointmentStyles().selectedServiceDesc}
+                          />
+                        ) : (
+                          <Chip
+                            key={service.id}
+                            label={getFullServiceName(service)}
+                            sx={AppointmentStyles().selectedServiceDesc}
+                            onDelete={(event) => handleServiceGroup(event, service)}
+                          />
+                        )}
                         {isAvailableInServicePackage && isExistingUser && (
                           <CustomTooltip
                             title={
@@ -121,6 +130,7 @@ function ServiceSelection({
               const isAvailableInServices = false;
               return (
                 <ServicePackageChip
+                  isFormEditMode={isFormEditMode}
                   key={servicePackage.eventTypeId}
                   details={servicePackage}
                   handleClick={() => handleServiceSwitch(isAvailableInServices)}

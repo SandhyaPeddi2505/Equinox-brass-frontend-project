@@ -1,6 +1,6 @@
 import { Box, Typography, Divider } from "@mui/material";
-import { DATE_CONFIG, NOTE_TYPES, Permission, constants } from "@config/app-config";
-import { decryptBase64ToJSONArray, decryptData } from "@utils/common";
+import { NOTE_TYPES, Permission, constants } from "@config/app-config";
+import { decryptBase64ToJSONArray, decryptData, getSelectedCountryCode } from "@utils/common";
 
 import CalendarStyles from "../../calendarStyleConstants";
 import React, { useState } from "react";
@@ -12,17 +12,19 @@ import { Add } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 import AnatomicalNote from "@pages/client/main/anatomicalNote";
-
-export default function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
+import { some as _some } from "lodash";
+import PropTypes from "prop-types";
+import { getDateFormatByCountry } from "@utils/date";
+function Notes({ notes, clientNotes, fetchEventDetails, appointmentId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const [isEditNotes, setIsEditNotes] = useState(false);
   const [notesValue, setNotesValue] = useState(null);
   const [showAnatomicalNoteView, setShowAnatomicalNoteView] = useState(false);
-  const [openAnatomicalDialogInReadMode, setOpenInReadMode] = useState(true);
+  const [openAnatomicalDialogInReadMode, setOpenAnatomicalDialogInReadMode] = useState(true);
   const [selectedSoapNoteIndex, setSelectedSoapNoteIndex] = useState(null);
-
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const generalNotes = clientNotes?.filter((note) => {
     return note.noteType === NOTE_TYPES.GENERAL;
   });
@@ -50,13 +52,14 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
           fetchEventDetails={fetchEventDetails}
           appointmentId={appointmentId}
           isAdd={!notes?.notes}
+          updatedBy={notes?.updatedBy}
         />
       )}
       {notes && (
         <>
           <Typography sx={CalendarStyles().notesTitle}>Appointment Note</Typography>
           <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
-            {notes?.date && moment(notes?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)}
+            {notes?.date && moment(notes?.date).format(dateFormat)}
           </Typography>
           <Box sx={{ display: "flex" }}>
             <Typography
@@ -91,14 +94,12 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
           {generalNotes?.map((generalNote, index) => (
             <>
               <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
-                {generalNote?.date && moment(generalNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)} |{" "}
-                {generalNote?.noteTile}
+                {generalNote?.date && moment(generalNote?.date).format(dateFormat)} | {generalNote?.noteTile}
               </Typography>
               <Typography
-                key={index}
+                key={generalNote?.notes}
                 sx={{
                   ...CalendarStyles().profileData,
-                  ...CalendarStyles().textCaptilize,
                   ...CalendarStyles().smallFont,
                   ...CalendarStyles().notesDescription
                 }}
@@ -115,29 +116,29 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
           {soapNotes?.map((soapNote, index) => (
             <>
               <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
-                {soapNote?.date && moment(soapNote?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)} |{" "}
-                {soapNote?.noteTile}
+                {soapNote?.date && moment(soapNote?.date).format(dateFormat)} | {soapNote?.noteTile}
               </Typography>
               <Typography
-                key={index}
+                key={soapNote?.notes}
                 sx={{
                   ...CalendarStyles().profileData,
-                  ...CalendarStyles().textCaptilize,
                   ...CalendarStyles().smallFont,
                   ...CalendarStyles().notesDescription
                 }}
                 dangerouslySetInnerHTML={{ __html: decryptData(soapNote?.notes) }}
               ></Typography>
-              <Typography
-                onClick={() => {
-                  setShowAnatomicalNoteView(true);
-                  setOpenInReadMode(true);
-                  setSelectedSoapNoteIndex(index);
-                }}
-                sx={{ ...ClientStyles().anatomicalNotesButton, marginBottom: "12px" }}
-              >
-                {locales[language].VIEW_ANATOMICAL_NOTE}
-              </Typography>
+              {soapNote?.anatomicalNote && _some(soapNote.anatomicalNote, (value) => value !== "") && (
+                <Typography
+                  onClick={() => {
+                    setShowAnatomicalNoteView(true);
+                    setOpenAnatomicalDialogInReadMode(true);
+                    setSelectedSoapNoteIndex(index);
+                  }}
+                  sx={{ ...ClientStyles().anatomicalNotesButton, marginBottom: "12px" }}
+                >
+                  {locales[language].VIEW_ANATOMICAL_NOTE}
+                </Typography>
+              )}
               <Divider sx={{ marginBottom: "20px" }}></Divider>
             </>
           ))}
@@ -156,3 +157,10 @@ export default function Notes({ notes, clientNotes, fetchEventDetails, appointme
     </>
   );
 }
+Notes.propTypes = {
+  notes: PropTypes.object.isRequired,
+  clientNotes: PropTypes.array.isRequired,
+  fetchEventDetails: PropTypes.func.isRequired,
+  appointmentId: PropTypes.string.isRequired
+};
+export default Notes;

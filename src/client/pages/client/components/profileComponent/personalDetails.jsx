@@ -1,16 +1,19 @@
 import { Box, Grid, Typography } from "@mui/material";
-import { DATE_CONFIG, clientGenders } from "@config/app-config";
+import { clientGenders } from "@config/app-config";
 
 import ClientStyles from "../../ClientStyleConstants";
 import React from "react";
 import { locales } from "@translations";
 import moment from "moment";
 import { useSelector } from "react-redux";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 function personalDetails(props) {
   const { personalDetails, enableEdit } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
 
   return (
     <>
@@ -71,7 +74,7 @@ function personalDetails(props) {
               {locales[language].BIRTHDATE_SMALL}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {personalDetails?.birthDate ? moment(personalDetails?.birthDate).format(DATE_CONFIG.DATE_FORMAT) : "--"}
+              {personalDetails?.birthDate ? moment(personalDetails?.birthDate).format(dateFormat) : "--"}
             </Typography>
           </Box>
         </Grid>

@@ -14,7 +14,7 @@ export const decryptBase64ToJSONArray = (base64EncodedString) => {
   const decodedString = atob(base64EncodedString);
 
   // Convert the decoded string to a JSONArray.
-  const jsonArray = JSON.parse(decodedString);
+  const jsonArray = decodedString && base64EncodedString && JSON.parse(decodedString);
 
   // Return the JSONArray.
   return jsonArray;
@@ -44,13 +44,13 @@ export const getCurrencyByLocationId = (locationId, isDecryptedId) => {
   const locID = isDecryptedId ? { locationId } : decryptBase64ToJSONArray(locationId);
   const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
-  const countryId = _first(locations?.filter((location) => location.id === locID.locationId))?.countryId;
-  return getCurrencyByCountryCode(countries[countryId]?.code);
+  const countryId = _first(locations?.filter((location) => location?.id === locID?.locationId))?.countryId;
+  return countries && countryId && getCurrencyByCountryCode(countries[countryId]?.code);
 };
 
 export const getCountryNameByCountryId = (countryId) => {
   const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
-  if (countries) return countries[countryId].name;
+  if (countries) return countries && countries[countryId].name;
 };
 
 export const getCountryStateNameByIds = (countryId, stateId) => {
@@ -117,6 +117,14 @@ export const getCountryCodeByLocationId = (locationId) => {
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const countryId = _first(locations?.filter((location) => location.id === locationId))?.countryId;
   return countries[countryId]?.code;
+};
+
+export const getSelectedCountryCode = () => {
+  const locationId = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"))?.locationId;
+  const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
+  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+  const countryId = _first(locations?.filter((location) => location?.id === locationId))?.countryId;
+  return countries && countryId && countries[countryId]?.code;
 };
 
 export const isLocalhost = () => {

@@ -1,7 +1,12 @@
 import { Box, Button, Grid, Menu, MenuItem, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { first as _first, isEmpty } from "lodash";
-import { decryptBase64ToJSONArray, getCurrencyByLocationId } from "@utils/common.js";
+import {
+  decryptBase64ToJSONArray,
+  getCurrencyByLocationId,
+  getCountryCodeByLocationId,
+  getSelectedCountryCode
+} from "@utils/common";
 import { getCancelReasons, getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import { getCapitalizedText, getFullServiceName, isLessThanMinutes, isPastDate } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
@@ -17,7 +22,7 @@ import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import Notes from "./tabs/notes";
-import { PERMISSIONS, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { PERMISSIONS, TIME_FORMAT } from "@config/app-config";
 import PaymentDetails from "./paymentDetails";
 import ProfileDetails from "./tabs/profileDetails";
 import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
@@ -38,6 +43,7 @@ import moment from "moment";
 import IntakeForm from "./intakeForm";
 import EditExistingServices from "./editAppointment";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
+import { getDateFormatByCountry } from "@utils/date";
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -72,7 +78,8 @@ const AppointmentDetails = () => {
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
-
+  const countryCode = getCountryCodeByLocationId(selectedEvent?.locationId);
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -341,7 +348,7 @@ const AppointmentDetails = () => {
                     {appointmentDetails?.cancelledOn ? (
                       <Typography sx={CalendarStyles().appointmentCancelledText}>
                         <span style={CalendarStyles().appointmentCancelledSpan}>{locales[language].ON} - </span>
-                        {moment(appointmentDetails?.cancelledOn).format(`${DATE_CONFIG.DATE_FORMAT}`)} |
+                        {moment(appointmentDetails?.cancelledOn).format(`${dateFormat}`)} |
                         {moment(appointmentDetails?.cancelledOn).format(`${TIME_FORMAT.TIME}`)}
                       </Typography>
                     ) : (
@@ -409,6 +416,7 @@ const AppointmentDetails = () => {
                     cancellationRemark={appointmentDetails?.cancellationRemark}
                     timeZone={selectedEvent?.timezone}
                     servicePackageData={servicePackageData}
+                    countryCode={countryCode}
                   />
                 </TabPanel>
                 <TabPanel value="2">
@@ -451,13 +459,15 @@ const AppointmentDetails = () => {
             isPenaltyChecked={appointmentDetails?.isPenaltyChecked}
             servicePackageData={servicePackageData}
             setIsGratuityUpdated={setIsGratuityUpdated}
+            countryCode={countryCode}
           />
         </Grid>
       </Grid>
       <Box
         sx={{
           display: "flex",
-          justifyContent: "end"
+          justifyContent: "end",
+          paddingBottom: { md: "70px" }
         }}
       >
         {!isEmpty(customerData) && !isPaid && !isPastAppointment ? (

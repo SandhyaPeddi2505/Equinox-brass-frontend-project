@@ -1,11 +1,17 @@
-import { ANY_PRACTITIONER_IDS, DATE_CONFIG, GRATUITY, GRATUITY_TYPE, OTHER_MEETINGS } from "@config/app-config";
+import {
+  ANY_PRACTITIONER_IDS,
+  DATE_CONFIG,
+  GRATUITY,
+  GRATUITY_TYPE,
+  OTHER_MEETINGS,
+  SERVICE_TYPES
+} from "@config/app-config";
 import { find as _find, isEmpty, first as _first } from "lodash";
 
 import Icons from "@assets/images/icons";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { locales } from "@translations";
 import moment from "moment";
-import { SERVICE_TYPES } from "@config/app-config";
 
 require("moment-timezone");
 export const getGroupIconURL = (groupIconName = "na") => {
@@ -39,14 +45,14 @@ export const getAllFathers = (id, data, list = []) => {
   return list;
 };
 // Get IDs of specific node
-export const findServiceElementId = (value, data, list = []) => {
+export const findServiceElementId = (value, data, list = [], searchById) => {
   for (const item of data) {
     const name = item.name.toLowerCase();
-    if (name.includes(value.toLowerCase())) {
+    if (searchById ? item.id === value : name.includes(value.toLowerCase())) {
       list.push(item);
     }
     if (item.services?.length) {
-      findServiceElementId(value, item.services, list);
+      findServiceElementId(value, item.services, list, searchById);
     }
   }
   return list;
@@ -64,8 +70,8 @@ export const getInitials = (fullName) => {
   const names = fullName.split(" ");
   let initials = "";
 
-  for (const element of names) {
-    const name = element;
+  for (let i = 0; i < Math.min(2, names.length); i++) {
+    const name = names[i];
     if (name.length > 0) {
       initials += name[0].toUpperCase();
     }
@@ -223,7 +229,7 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
         const addons = validServiceData?.addOns;
         if (recurringService) {
-          //recurring service tax
+          // recurring service tax
           totalTax += Number(recurringService.recurringTax || 0);
         } else {
           // All addons tax
@@ -407,8 +413,8 @@ export const getServiceBasedOnId = (allServices, serviceId) => {
   let serviceData;
   const getService = (group, serviceId) => {
     group.services.forEach((item) => {
-      if (item.eventTypeId === serviceId) {
-        serviceData = item;
+      if (item && [item?.serviceId, item?.eventTypeId].includes(serviceId)) {
+        serviceData = { ...item, serviceGroupName: group?.serviceGroupName };
         return "";
       }
       if (item?.services?.length) {
@@ -418,7 +424,7 @@ export const getServiceBasedOnId = (allServices, serviceId) => {
   };
   if (allServices?.length && serviceId) {
     allServices.forEach((group) => {
-      if (group.services?.length) {
+      if (group?.services?.length) {
         getService(group, serviceId);
       }
     });
@@ -537,13 +543,13 @@ export const getCountryIdByCountryCode = (countries, code) => {
   return Number(Object.keys(countries).find((x) => countries[x]?.code?.toLowerCase() === code?.toLowerCase()));
 };
 
-export const getSelectedServicePackage = (servicePackageData, service) => {
+export const getSelectedServicePackage = (servicePackageData, service, countryCode) => {
   const selectedPackageData = _first(
     servicePackageData?.filter((servicePackage) => {
       const services = _first(servicePackage?.services);
-
       return (
-        services.eventServiceType === SERVICE_TYPES.REGULAR &&
+        services?.eventServiceType === SERVICE_TYPES.REGULAR &&
+        servicePackage.countryCode?.toLowerCase() === countryCode?.toLowerCase() &&
         (services?.eventCode === service?.eventCode || services?.eventCode?.includes(service?.eventCode))
       );
     })
@@ -552,7 +558,7 @@ export const getSelectedServicePackage = (servicePackageData, service) => {
   return selectedPackageData;
 };
 
-export const getAddOnsPackageData = (servicePackageData, service) => {
+export const getAddOnsPackageData = (servicePackageData, service, countryCode) => {
   if (service?.addons && service?.addons?.length > 0) {
     const addonsData = [];
     service?.addons?.map((item) => {
@@ -561,13 +567,15 @@ export const getAddOnsPackageData = (servicePackageData, service) => {
 
         return (
           services.eventServiceType === SERVICE_TYPES.ADDONS &&
+          servicePackage.countryCode?.toLowerCase() === countryCode?.toLowerCase() &&
           (services?.eventCode === item?.eventCode || services?.eventCode?.includes(item?.eventCode))
         );
       });
       if (addOnFilteredData && addOnFilteredData?.length > 0) {
         addonsData.push({
           addOnQuantity: _first(addOnFilteredData)?.quantity,
-          addOnName: item?.name
+          addOnName: item?.name,
+          eventCode: item?.eventCode
         });
       }
     });

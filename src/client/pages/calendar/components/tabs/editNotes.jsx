@@ -10,7 +10,15 @@ import { showSnackBar } from "@redux/slices/global";
 import { encryptData } from "@utils/common";
 import Backdrop from "@components/loader";
 
-function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose, fetchEventDetails, isAdd }) {
+function EditAppointmentNotes({
+  appointmentId,
+  defaultNotes,
+  isOpen,
+  handleClose,
+  fetchEventDetails,
+  isAdd,
+  updatedBy
+}) {
   const [notes, setNotes] = useState(defaultNotes);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -19,11 +27,13 @@ function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose
   const dispatch = useDispatch();
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
+  const currentUserName = updatedBy;
+
   const updateNotes = () => {
     setIsLoading(true);
     dispatch(updateAppointmentNotes({ note: encryptData(notes), updatedBy: createdBy, eventInstanceId: appointmentId }))
       .unwrap()
-      .then((resp) => {
+      .then(() => {
         setIsLoading(false);
         fetchEventDetails();
         handleClose();
@@ -52,7 +62,11 @@ function EditAppointmentNotes({ appointmentId, defaultNotes, isOpen, handleClose
             <Close sx={DialogStyles().appointmentCloseBtn} onClick={handleClose}></Close>
           </Box>
           <DialogContent>
-            <Typography mb={2}>{locales[language].UPDATED_BY} - Member</Typography>
+            {!isAdd && (
+              <Typography mb={2}>
+                {locales[language].UPDATED_BY} - {currentUserName}
+              </Typography>
+            )}
             <Notes notesValue={notes} onChange={(e) => setNotes(e.target.value)} defaultNotes={defaultNotes} />
           </DialogContent>
           <DialogActions sx={{ justifyContent: "center", alignItems: "center", marginBottom: "10px" }}>

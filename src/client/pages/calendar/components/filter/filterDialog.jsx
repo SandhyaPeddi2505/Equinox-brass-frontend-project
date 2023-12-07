@@ -13,12 +13,13 @@ import CustomerTab from "./tabs/customerTab";
 import PractitionerTab from "./tabs/practitionerTab";
 import ServicesTab from "./tabs/servicesTabs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { isEmpty, first as _first } from "lodash";
+import { isEmpty, first as _first, uniqBy as _uniqBy } from "lodash";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import SuspenseLoader from "@components/loaders/SuspenseLoader";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
 import FilterTitle from "./tabs/filterTitle";
+import { getServiceBasedOnId } from "@utils/appointment";
 
 function TabPanel(props) {
   const { children, value, index, onClose, onClick, language, ...other } = props;
@@ -101,7 +102,7 @@ const FilterDialogTabs = ({
   // customer tab
   const [customers, setCustomers] = useState([]);
   const [customerId, setCustomerId] = useState(filters?.customerId || null);
-  const [clearCustomer, setCleatCustomer] = useState(false);
+  const [clearCustomer, setClearCustomer] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
   // service
@@ -116,6 +117,18 @@ const FilterDialogTabs = ({
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+
+  useEffect(() => {
+    if (filters?.service?.length && !isEmpty(serviceGroups)) {
+      const services = filters?.service?.map((item) => {
+        const serviceData = getServiceBasedOnId(serviceGroups, item);
+        if (serviceData) return { ...serviceData, id: serviceData?.serviceId };
+      });
+      if (services?.length) {
+        setServiceSelection(_uniqBy(services, "id"));
+      }
+    }
+  }, [filters, serviceGroups]);
   useEffect(() => {
     setLoading(true);
     dispatch(getServiceGroups()).then((resp) => {
@@ -157,13 +170,15 @@ const FilterDialogTabs = ({
   }, [serviceGroups, selectedGroupId]);
 
   const handleServiceGroup = (event, service) => {
-    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
-      setServiceSelection((prev) => prev.filter((node) => ![service.id].includes(node.id)));
+    if (event?.stopPropagation) {
+      event.stopPropagation();
+    }
+    if (!event?.target?.checked || (serviceSelection?.length && serviceSelection.find((e) => e?.id === service?.id))) {
+      setServiceSelection((prev) => prev?.filter((node) => ![service?.id].includes(node?.id)));
     } else {
       setServiceSelection((prev) => [...prev].concat(service));
     }
   };
-
   useEffect(() => {
     const ids = [];
     const filterServices = [];
@@ -182,7 +197,7 @@ const FilterDialogTabs = ({
     }
     selectedFilter.service = filterServices;
     setSelectedFilter(selectedFilter);
-    setSelectedServices(ids);
+    setSelectedServices((prev) => (prev?.length && prev.concat(ids)) || ids);
   }, [serviceSelection]);
 
   const clearFilters = () => {
@@ -193,7 +208,7 @@ const FilterDialogTabs = ({
     setSelectedServices([]);
     setCustomerId(null);
     setSelectedCustomer(null);
-    setCleatCustomer(true);
+    setClearCustomer(true);
     setDatePref(dayjs(filters.date));
     setFilterApplied(false);
     setOpenFilter(false);
@@ -219,16 +234,14 @@ const FilterDialogTabs = ({
 
   const filterCount = () => {
     let count = 0;
-    Object.keys(reqBody).map((key) => {
+    Object.keys(reqBody).forEach((key) => {
       if (key !== "locationId") {
         if (Array.isArray(reqBody[key])) {
           if (reqBody[key].length > 0) {
             count = count + 1;
           }
-        } else {
-          if (reqBody[key]) {
-            count = count + 1;
-          }
+        } else if (reqBody[key]) {
+          count = count + 1;
         }
       }
     });
@@ -467,5 +480,22 @@ const FilterDialogTabs = ({
     </Suspense>
   );
 };
-
+FilterDialogTabs.propTypes = {
+  open: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  practitionersData: PropTypes.array.isRequired,
+  filterData: PropTypes.func.isRequired,
+  setFilterApplied: PropTypes.func.isRequired,
+  setOpenFilter: PropTypes.func.isRequired,
+  filters: PropTypes.object.isRequired,
+  fetchEventsList: PropTypes.func.isRequired,
+  setFilters: PropTypes.func.isRequired,
+  defaultDate: PropTypes.string.isRequired,
+  setSelectedFilter: PropTypes.func.isRequired,
+  selectedFilter: PropTypes.object.isRequired,
+  serviceSelection: PropTypes.array.isRequired,
+  setServiceSelection: PropTypes.func.isRequired,
+  expanded: PropTypes.array.isRequired,
+  setExpanded: PropTypes.func.isRequired
+};
 export default FilterDialogTabs;

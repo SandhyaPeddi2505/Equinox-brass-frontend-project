@@ -24,7 +24,7 @@ import {
   popMultiRecurringPayload,
   popMultiRecurringStatusPayload
 } from "@redux/slices/appointmentSlice";
-
+import PropTypes from "prop-types";
 function AvailabilityTimeSlots({
   availabilities,
   selectedDate,
@@ -47,7 +47,7 @@ function AvailabilityTimeSlots({
   const dispatch = useDispatch();
   const [isRecurring, setIsRecurring] = useState(false);
   const [selectedSlotDate, setSelectedSlotDate] = useState();
-  const [timesSlot, setTimeSlot] = useState();
+  const [timeSlot, setTimeSlot] = useState();
   const [timeslotClicked, setTimeslotClicked] = useState(false);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringWithStatusPayload);
   const dataDisplay = selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId;
@@ -137,7 +137,7 @@ function AvailabilityTimeSlots({
           <RecurringAppointment
             filteredMultiRecurringPayload={filteredMultiRecurringPayload}
             selectedSlotDate={selectedSlotDate}
-            timesSlot={timesSlot}
+            timesSlot={timeSlot}
             selectedDate={selectedDate}
             selectedStates={selectedStates}
             selectedServiceId={selectedCriteria?.serviceId}
@@ -152,7 +152,7 @@ function AvailabilityTimeSlots({
             <RecurringAppointment
               filteredMultiRecurringPayload={filteredMultiRecurringPayload}
               selectedSlotDate={selectedSlotDate}
-              timesSlot={timesSlot}
+              timesSlot={timeSlot}
               selectedDate={selectedDate}
               selectedStates={selectedStates}
               selectedServiceId={selectedCriteria?.serviceId}
@@ -404,5 +404,15 @@ function AvailabilityTimeSlots({
     </>
   );
 }
-
+AvailabilityTimeSlots.propTypes = {
+  availabilities: PropTypes.object.isRequired,
+  selectedDate: PropTypes.string.isRequired,
+  selectedSlots: PropTypes.array.isRequired,
+  allTabsPayload: PropTypes.array.isRequired,
+  setAllTabsPayload: PropTypes.func.isRequired,
+  selectedCriteria: PropTypes.object.isRequired,
+  setSelectedSlots: PropTypes.func.isRequired,
+  selectedStates: PropTypes.object.isRequired,
+  timeZone: PropTypes.string
+};
 export default AvailabilityTimeSlots;

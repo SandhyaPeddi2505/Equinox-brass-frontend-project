@@ -15,7 +15,8 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
 import { updateTechnicianDetailsData } from "@redux/slices/technicianSlice";
-import { getDateTime, convertDateToUTC } from "@utils/date";
+import { getDateTime, convertDateToUTC, getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
 
 const details = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -26,6 +27,7 @@ const details = (props) => {
   const dispatch = useDispatch();
   const { getData } = props;
   const { technicianDetails } = props;
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).mui_format1;
   const formValues = {
     firstName: technicianDetails?.firstName || "",
     lastName: technicianDetails?.lastName || "",
@@ -352,6 +354,7 @@ const details = (props) => {
                     }}
                     renderInput={(params) => <TextField {...params} error={error} />}
                     value={new Date(getDateTime(value || technicianDetails?.joiningDate))}
+                    format={dateFormat}
                   />
                 </LocalizationProvider>
               )}

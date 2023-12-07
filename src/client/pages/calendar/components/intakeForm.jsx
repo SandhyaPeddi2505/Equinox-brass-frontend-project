@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Paper, Tab, Tabs, Typography } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 import cookies from "browser-cookies";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchAccessToken } from "@config/msal-auth";
@@ -10,10 +10,13 @@ import Backdrop from "@components/loader";
 import greenTick from "@assets/images/svg/green-tick-icon.svg";
 import exclaimationMark from "@assets/images/svg/exclaimation-icon-small.svg";
 import refresh from "@assets/images/svg/refresh.svg";
-import { decryptBase64ToJSONArray } from "@utils/common";
+import { decryptBase64ToJSONArray, getSelectedCountryCode } from "@utils/common";
+import { getDateFormatByCountry } from "@utils/date";
+import moment from "moment";
 const IntakeForm = ({ customerData }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [formDetails, setDetails] = useState(null);
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const dispatch = useDispatch();
   const eraseCookies = () => {
     cookies.erase("memberId", { domain: ".equinox.com" });
@@ -138,7 +141,7 @@ const IntakeForm = ({ customerData }) => {
               >
                 Submitted on
                 <span style={{ marginLeft: "12px", color: "#232429", fontSize: "14px", fontWeight: "600" }}>
-                  {formDetails?.submittedDate}
+                  {formDetails?.submittedDate && moment(formDetails?.submittedDate).format(dateFormat)}
                 </span>
               </Typography>
               <Button
