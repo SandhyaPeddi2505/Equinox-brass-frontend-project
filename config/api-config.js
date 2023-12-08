@@ -487,7 +487,8 @@ export const CLIENT = {
     return `${API_BASE_ENDPOINT}client-manager-service/v1/client`;
   },
   deletePreferences: (data) =>
-    `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/location/${data.locationId}/client/${data.clientId}`
+    `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/location/${data.locationId}/client/${data.clientId}`,
+  refreshClient: () => `${API_BASE_ENDPOINT}client-manager-service/v1/client/refreshDetails`
 };
 
 // CLIENT NOTES PAGE WITH TABS

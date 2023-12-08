@@ -907,6 +907,18 @@ const AppointmentStyles = () => {
   const addonToolTipIcon = {
     width: "25px"
   };
+  const refreshClientText = {
+    fontWeight: 600,
+    marginTop: "5px"
+  };
+  const refreshClientIcon = {
+    marginRight: "3px"
+  };
+  const refreshClientBox = {
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -986,7 +998,6 @@ const AppointmentStyles = () => {
     summarySelectButton,
     summarySubTitleDescription,
     locationRadioInfo,
-    dividerText,
     userDialogContainerWidth,
     userHeaderBoxContent,
     userHeaderSubContent,
@@ -1071,7 +1082,10 @@ const AppointmentStyles = () => {
     paymentCardBox,
     addonToolTipIcon,
     employeeChip,
-    cancelledChip
+    cancelledChip,
+    refreshClientBox,
+    refreshClientText,
+    refreshClientIcon
   };
 };
 export default AppointmentStyles;

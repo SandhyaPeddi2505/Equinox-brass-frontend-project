@@ -26,7 +26,7 @@ import SelectPractitioner from "@pages/appointment/components/selectPractitioner
 import SelectServices from "@pages/appointment/components/selectServices";
 import Stepper from "@pages/appointment/stepper";
 import { addNewClient } from "@redux/slices/addNewClient";
-import { closeSnackBar } from "@redux/slices/global";
+import { showSnackBar } from "@redux/slices/global";
 import { decryptBase64ToJSONArray } from "@utils/common";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import get from "lodash.get";
@@ -438,7 +438,7 @@ const NewAppointmentDialog = ({
         })
         .catch((err) => {
           dispatch(
-            closeSnackBar({
+            showSnackBar({
               open: true,
               message: err?.message,
               type: "error"

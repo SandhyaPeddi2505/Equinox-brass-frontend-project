@@ -5,20 +5,20 @@ import { styled } from "@mui/material/styles";
 import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
 
 import dialogUserImg from "@assets/images/user-img.png";
-import memberIdIcon from "@assets/images/svg/member-id-icon.svg";
 import VISA from "@assets/images/svg/visa.svg";
 import MASTER from "@assets/images/svg/Mastercard.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import CardsMenu from "./cardsMenu";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
 import { first as _first, takeRight as _takeRight } from "lodash";
 import { renderMemberStatus } from "@utils/calender";
 import { renderCardIcon } from "@utils/client";
 import ClientStyles from "../../client/ClientStyleConstants";
 import { getDateFormatByCountry } from "@utils/date";
 import { getSelectedCountryCode } from "@utils/common";
+import RefreshClientInfo from "./refreshClientInfo";
+import PropTypes from "prop-types";
 
 const CustomTooltip = styled(({ className, ...props }) => <Tooltip {...props} classes={{ popper: className }} />)(
   ({ theme }) => ({
@@ -62,6 +62,9 @@ const ClientDetails = ({ detailsData }) => {
               <Typography sx={ClientStyles().userHeaderContent}>
                 {renderMemberStatus(detailsData?.membershipStatus)}
               </Typography>
+              <Box sx={{ marginLeft: "50px" }}>
+                <RefreshClientInfo clientDetails={detailsData} />
+              </Box>
             </Box>
           </Typography>
         </Box>
@@ -121,5 +124,8 @@ const ClientDetails = ({ detailsData }) => {
       </Grid>
     </>
   );
+};
+ClientDetails.propTypes = {
+  detailsData: PropTypes.object.isRequired
 };
 export default ClientDetails;
