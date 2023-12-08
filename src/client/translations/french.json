@@ -552,5 +552,6 @@
   "SOAP_NOTES": "Notes sur le savon",
   "RECURRING_APPOINTMENT_DISCOUNT_NOTE": "La réduction ne s'appliquera que pour la première occurrence de rendez-vous récurrents.",
   "SUBMIT": "Envoyer",
-  "BLOCK": "Bloquer"
+  "BLOCK": "Bloquer",
+  "REFRESH_CLIENT_INFO": "Actualiser les informations sur le client"
 }

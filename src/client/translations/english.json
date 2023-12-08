@@ -586,5 +586,6 @@
   "SOAP_NOTES": "SOAP Notes",
   "RECURRING_APPOINTMENT_DISCOUNT_NOTE": "Discount will only apply for the first occurrence of Recurring appointments.",
   "SUBMIT": "Submit",
-  "BLOCK": "Block"
+  "BLOCK": "Block",
+  "REFRESH_CLIENT_INFO": "Refresh Client Info"
 }
