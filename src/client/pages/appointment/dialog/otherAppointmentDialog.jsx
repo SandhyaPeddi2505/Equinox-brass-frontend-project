@@ -14,14 +14,10 @@ import {
   Select,
   Typography
 } from "@mui/material";
-import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage } from "@config/app-config";
-import React, { useEffect, useRef, useState } from "react";
+import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage, CALENDAR_TIMINGS } from "@config/app-config";
+import React, { useEffect, useState } from "react";
 import { first as _first, get } from "lodash";
-import {
-  addOtherAppointment,
-  getOtherAppointmentCreate,
-  getOtherAppointmentOptions
-} from "@redux/slices/universalCalendar.slice";
+import { getOtherAppointmentCreate, getOtherAppointmentOptions } from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 
@@ -29,7 +25,6 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
 import ClockIcon from "@assets/images/svg/clock-dark-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
-import { getCachedUser } from "@config/msal-auth";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 
@@ -38,7 +33,6 @@ export default function AddOtherDialog(props) {
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
-  const currentEmployeeId = navigations?.data?.employeeId;
   const dispatch = useDispatch();
   const { event } = props;
   const [endTime, setEndTime] = useState(() => {
@@ -49,24 +43,27 @@ export default function AddOtherDialog(props) {
     const initialState = get(event, "start");
     return initialState;
   });
-  const [selectedMeetingType, setMeetingType] = useState(null);
   const [showError, setShowError] = useState(false);
   const [appointmentId, setAppointmentId] = useState();
-  const [selectedDurationId, setDurationId] = useState(1);
+  const [selectedDurationId, setSelectedDurationId] = useState(1);
   const [reasons, setReasons] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [selectReason, setSelectReason] = useState("");
-  const setDuration = (id) => {
-    setDurationId(id);
-    if (id === 1 || id === 2) {
+  const [appointmentReason, setAppointmentReason] = useState("");
+  const handleDurationChange = (id) => {
+    setSelectedDurationId(id);
+    if ([1, 2].includes(id)) {
       const durationToAdd = DURATIONS[id].duration;
       const start = get(event, "start");
       const end = moment(start).add(durationToAdd, "minutes");
       setStartTime(start);
       setEndTime(end);
     } else {
-      const start = moment(startTime).set({ hour: 7, minute: 0, second: 0, millisecond: 0 }).toDate();
-      const end = moment(startTime).set({ hour: 22, minute: 0, second: 0, millisecond: 0 }).toDate();
+      const start = moment(startTime)
+        .set({ hour: CALENDAR_TIMINGS.START_TIME, minute: 0, second: 0, millisecond: 0 })
+        .toDate();
+      const end = moment(startTime)
+        .set({ hour: CALENDAR_TIMINGS.END_TIME, minute: 0, second: 0, millisecond: 0 })
+        .toDate();
       setStartTime(start);
       setEndTime(end);
     }
@@ -99,19 +96,13 @@ export default function AddOtherDialog(props) {
   };
   const handleChangeSelect = (event) => {
     const selected = event.target.value;
-    setSelectReason(selected);
+    setAppointmentReason(selected);
     setShowError(false);
-    const selectedMeeting = OTHER_MEETINGS.find((m) => {
-      if (m.id === selected) {
-        return m;
-      }
-    });
-    setMeetingType(selectedMeeting?.name);
     setAppointmentId(selected);
   };
 
   const submitDetails = () => {
-    if (!selectReason) setShowError(true);
+    if (!appointmentReason) setShowError(true);
     else {
       setShowError(false);
       setIsLoading(true);
@@ -121,7 +112,7 @@ export default function AddOtherDialog(props) {
         endTime: moment(endTime).format(DATE_CONFIG.TIME_24_HRS),
         locationId: props?.selectedLocation,
         isAllDay: Boolean(selectedDurationId === 0),
-        eventTypeId: selectReason, // event id need to pass
+        eventTypeId: appointmentReason, // event id need to pass
         employeeId: event?.resourceId || props?.trainerId,
         createdBy
       };
@@ -169,7 +160,7 @@ export default function AddOtherDialog(props) {
               <DialogTitle id="responsive-dialog-title" sx={AppointmentStyles().otherAppointmentDialogTitleWrapper}>
                 <Box sx={AppointmentStyles().otherAppointmentDialogWrapper}>
                   <Typography component="span" sx={AppointmentStyles().otherAppointmentDialogTitle}>
-                    Block
+                    {locales[language].BLOCK}
                   </Typography>
                   <CloseIcon sx={AppointmentStyles().otherAppointmentDialogClose} onClick={props.close}></CloseIcon>
                 </Box>
@@ -190,20 +181,21 @@ export default function AddOtherDialog(props) {
                   </Typography>
                 </Box>
                 <Box sx={AppointmentStyles().otherAppointmentTabSection}>
-                  {Object.values(DURATIONS).map((d, index) => {
-                    return (
-                      <Button
-                        sx={
-                          d.id === selectedDurationId
-                            ? AppointmentStyles().otherAppointmentTabButtonActive
-                            : AppointmentStyles().otherAppointmentTabButton
-                        }
-                        onClick={() => setDuration(d.id)}
-                      >
-                        {d.displayText}
-                      </Button>
-                    );
-                  })}
+                  {DURATIONS &&
+                    Object.values(DURATIONS).map((d) => {
+                      return (
+                        <Button
+                          sx={
+                            d?.id === selectedDurationId
+                              ? AppointmentStyles().otherAppointmentTabButtonActive
+                              : AppointmentStyles().otherAppointmentTabButton
+                          }
+                          onClick={() => handleDurationChange(d?.id)}
+                        >
+                          {d?.displayText}
+                        </Button>
+                      );
+                    })}
                 </Box>
                 <Box sx={{ marginBottom: "15px" }}>
                   <FormControl fullWidth>
@@ -214,11 +206,11 @@ export default function AddOtherDialog(props) {
                       onChange={handleChangeSelect}
                       label="Select Reason"
                     >
-                      {reasons &&
-                        reasons.map((m) => {
+                      {reasons?.length > 0 &&
+                        reasons.map((item) => {
                           return (
-                            <MenuItem selected={m.eventId === appointmentId} value={m.eventId}>
-                              {m.name}
+                            <MenuItem selected={item?.eventId === appointmentId} value={item?.eventId}>
+                              {item?.name}
                             </MenuItem>
                           );
                         })}
@@ -231,7 +223,7 @@ export default function AddOtherDialog(props) {
                           fontSize: "0.75rem"
                         }}
                       >
-                        {errorMessage.selectReason}
+                        {errorMessage?.selectReason}
                       </Typography>
                     )}
                   </FormControl>
@@ -239,7 +231,7 @@ export default function AddOtherDialog(props) {
               </DialogContent>
               <DialogActions sx={{ justifyContent: "center" }}>
                 <Button autoFocus sx={AppointmentStyles().otherAppointmentSubmitButton} onClick={submitDetails}>
-                  {isLoading ? <CircularProgress color="inherit" size={16} /> : "Submit"}
+                  {isLoading ? <CircularProgress color="inherit" size={16} /> : locales[language].SUBMIT}
                 </Button>
               </DialogActions>
             </Box>

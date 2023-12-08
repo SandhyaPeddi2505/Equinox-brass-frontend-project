@@ -88,6 +88,7 @@ export const fetchAccessToken = async () => {
         return response.accessToken;
       })
       .catch((err) => {
+        console.log(err, "error in msal auth");
         window.location.reload();
         return null;
       });

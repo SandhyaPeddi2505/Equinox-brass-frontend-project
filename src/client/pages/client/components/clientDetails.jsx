@@ -1,12 +1,11 @@
 import { Box, Button, Paper, Tab, Tabs, Typography } from "@mui/material";
 import { Permission, constants } from "@config/app-config";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { fetchAllnotes, fetchGetNoteType, fetchSharingOptionsListing } from "@redux/slices/notesSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 
 import Backdrop from "@components/loader";
-import { client as CLIENTPATH } from "@routes/routePaths";
 import ClientHistory from "@pages/client/main/history";
 import ClientPreferences from "@pages/client/preferences";
 import ClientStyles from "@pages/client/ClientStyleConstants";
@@ -25,6 +24,7 @@ import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
 import IntakeForm from "./intakeForm";
+import RefreshClientInfo from "@pages/appointment/components/refreshClientInfo";
 
 const Client = () => {
   const navigate = useNavigate();
@@ -39,7 +39,6 @@ const Client = () => {
   const sharingOptions = useSelector((state) => state.notesReducer.SharingOptionsListing.data.data);
   const noteTypes = useSelector((state) => state.notesReducer.NoteTypeListing.data.data);
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
-
   const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
@@ -138,24 +137,34 @@ const Client = () => {
           <Box sx={ClientStyles().tabPanelPaper}>
             <Paper variant="outlined" sx={ClientStyles().clientPaper}>
               <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
-                <Box sx={ClientStyles().userHeaderBoxContent}>
-                  <img src={personalDetails?.profileImage} alt="logo-icon" style={ClientStyles().profileImageStyle} />
-                  <Box sx={ClientStyles().profileTypography}>
-                    {`${personalDetails?.firstName} ${personalDetails?.lastName}`}
-                    <br />
-                    <Box sx={{ display: "flex", mt: 1 }}>
-                      <Typography sx={ClientStyles().userHeaderContent}>
-                        {locales[language].CLIENT_ID} -{" "}
-                        <span style={{ color: "rgba(35, 36, 41, 1)", marginRight: 15 }}>
-                          {personalDetails?.externalId}
-                        </span>
-                      </Typography>
+                <Box
+                  sx={{
+                    ...ClientStyles().userHeaderBoxContent,
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start"
+                  }}
+                >
+                  <div style={{ display: "flex" }}>
+                    <img src={personalDetails?.profileImage} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+                    <Box sx={ClientStyles().profileTypography}>
+                      {`${personalDetails?.firstName} ${personalDetails?.lastName}`}
+                      <br />
+                      <Box sx={{ display: "flex", mt: 1 }}>
+                        <Typography sx={ClientStyles().userHeaderContent}>
+                          {locales[language].CLIENT_ID} -{" "}
+                          <span style={{ color: "rgba(35, 36, 41, 1)", marginRight: 15 }}>
+                            {personalDetails?.externalId}
+                          </span>
+                        </Typography>
 
-                      <Typography sx={ClientStyles().userHeaderContent}>
-                        {renderMemberStatus(personalDetails?.membershipStatus)}
-                      </Typography>
+                        <Typography sx={ClientStyles().userHeaderContent}>
+                          {renderMemberStatus(personalDetails?.membershipStatus)}
+                        </Typography>
+                      </Box>
                     </Box>
-                  </Box>
+                  </div>
+                  <RefreshClientInfo clientDetails={detailsData} />
                 </Box>
                 <TabContext value={activeTab}>
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
