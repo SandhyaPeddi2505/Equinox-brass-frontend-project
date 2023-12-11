@@ -112,6 +112,7 @@ const CalenderView = ({
     selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
   const [expanded, setExpanded] = useState([]);
+  const [rightArrowClick, setRightArrowClick] = useState(0);
 
   useEffect(() => {
     if (staffCalenderState !== undefined) {
@@ -822,13 +823,18 @@ const CalenderView = ({
     const element = document.querySelector(".rbc-time-content");
     if (element) {
       element.scrollLeft -= 200;
-      setScrollToLeft(element.scrollLeft);
     }
   };
   const handleScrollRight = () => {
     const element = document.querySelector(".rbc-time-content");
+    setRightArrowClick((prev) => prev + 1);
+
     if (element) {
-      element.scrollLeft += 210;
+      if (rightArrowClick >= 3) {
+        element.scrollLeft += 200;
+      } else {
+        element.scrollLeft += 205;
+      }
       setScrollToLeft(element.scrollLeft);
       setScrollWidth(element.scrollWidth - element.clientWidth);
     }

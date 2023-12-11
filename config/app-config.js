@@ -687,5 +687,11 @@ module.exports = {
     }
   },
   SESSION_EXPIRED: "User session expired, Please sign in to continue",
-  CALENDAR_TIMINGS: { MIN: new Date(0, 0, 0, 5, 0, 0), MAX: new Date(0, 0, 0, 23, 0, 0), START_TIME: 5, END_TIME: 23 }
+  CALENDAR_TIMINGS: {
+    MIN: new Date(0, 0, 0, 5, 0, 0),
+    MAX: new Date(0, 0, 0, 23, 0, 0),
+    START_TIME: 5,
+    END_TIME: 22,
+    END_TIME_FOR_SLOTS: 23
+  }
 };

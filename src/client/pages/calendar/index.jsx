@@ -91,6 +91,7 @@ const CalenderView = ({
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
   const [expanded, setExpanded] = useState([]);
+  const [rightArrowClick, setRightArrowClick] = useState(0);
 
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -149,6 +150,7 @@ const CalenderView = ({
     if (resp?.result?.length) {
       setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
       setScrollToLeft(0);
+      setRightArrowClick(0);
       let reso = [];
       const resoIds = [];
       const resoMap = {};
@@ -362,10 +364,16 @@ const CalenderView = ({
       setScrollToLeft(element.scrollLeft);
     }
   };
+
   const handleScrollRight = () => {
     const element = document.querySelector(".rbc-time-content");
+    setRightArrowClick((prev) => prev + 1);
     if (element) {
-      element.scrollLeft += 200;
+      if (rightArrowClick >= 3) {
+        element.scrollLeft += 200;
+      } else {
+        element.scrollLeft += 205;
+      }
       setScrollToLeft(element.scrollLeft);
       setScrollWidth(element.scrollWidth - element.clientWidth);
     }
