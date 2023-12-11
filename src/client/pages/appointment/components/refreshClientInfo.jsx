@@ -16,7 +16,7 @@ function RefreshClientInfo({ clientDetails }) {
   const { language } = globalReducer;
   const createdBy = navigations?.data?.userId;
   const [isLoading, setIsLoading] = useState(false);
-  console.log(clientDetails, "clientDetails");
+
   const handleClick = () => {
     const payload = {
       clientId: null,
