@@ -12,11 +12,16 @@ import refresh from "@assets/images/svg/refresh.svg";
 import { decryptBase64ToJSONArray, getSelectedCountryCode } from "@utils/common";
 import moment from "moment";
 import { getDateFormatByCountry } from "@utils/date";
+import { locales } from "@translations";
+import { DATE_CONFIG } from "@config/app-config";
+
 // import greenTickIcon from "@mui/icons-material/Print";
 const intakeForm = () => {
   const [formDetails, setDetails] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const eraseCookies = () => {
     cookies.erase("memberId", { domain: ".equinox.com" });
@@ -126,7 +131,7 @@ const intakeForm = () => {
             <>
               <Typography sx={{ color: "#2C2E48", fontSize: "14px", fontWeight: "700", marginBottom: "18px" }}>
                 <img src={greenTick} style={{ marginRight: "8px", marginBottom: "-3px" }} />
-                Intake form submitted successfully!
+                {locales[language].INTAKE_FORM_SUBMITTED}
               </Typography>
               <Typography
                 sx={{
@@ -136,9 +141,15 @@ const intakeForm = () => {
                   marginBottom: "24px"
                 }}
               >
-                Submitted on
+                {locales[language].SUBMITTED_ON}
+
                 <span style={{ marginLeft: "12px", color: "#232429", fontSize: "14px", fontWeight: "600" }}>
-                  {formDetails?.submittedDate && moment(formDetails?.submittedDate).format(dateFormat)}
+                  {formDetails?.submittedDate && (
+                    <>
+                      {moment(formDetails?.submittedDate).format(dateFormat)}{" "}
+                      {moment(formDetails?.submittedDate).format(DATE_CONFIG.TIME_FORMAT_AM_PM)}
+                    </>
+                  )}
                 </span>
               </Typography>
               <Button
@@ -153,7 +164,7 @@ const intakeForm = () => {
                   textTransform: "capitalize"
                 }}
               >
-                Show intake form
+                {locales[language].SHOW_INTAKE_FORM}
               </Button>
               <Button onClick={getFormStatus}>
                 <img src={refresh} style={{ marginRight: "8px", marginBottom: "-3px" }} />
@@ -164,7 +175,7 @@ const intakeForm = () => {
             <>
               <Typography sx={{ color: "#2C2E48", fontSize: "14px", fontWeight: "700", marginBottom: "24px" }}>
                 <img src={exclaimationMark} style={{ marginRight: "8px", marginBottom: "-3px" }} /> Intake form not
-                submitted!
+                {locales[language].SUBMITTED}
               </Typography>
               <Button
                 onClick={openAssessmentApp}
@@ -179,7 +190,7 @@ const intakeForm = () => {
                 }}
                 disabled={!hasPermissionViewIntakeForm}
               >
-                Fill intake form
+                {locales[language].FILL_INTAKE_FORM}
               </Button>
               <Button onClick={getFormStatus}>
                 <img src={refresh} style={{ marginRight: "8px", marginBottom: "-3px" }} />
