@@ -553,5 +553,10 @@
   "RECURRING_APPOINTMENT_DISCOUNT_NOTE": "La réduction ne s'appliquera que pour la première occurrence de rendez-vous récurrents.",
   "SUBMIT": "Envoyer",
   "BLOCK": "Bloquer",
-  "REFRESH_CLIENT_INFO": "Actualiser les informations sur le client"
+  "REFRESH_CLIENT_INFO": "Actualiser les informations sur le client",
+  "INTAKE_FORM_SUBMITTED": "Le formulaire d’admission a été soumis avec succès !",
+  "SUBMITTED_ON": "Soumis le",
+  "SUBMITTED": "soumis!",
+  "FILL_INTAKE_FORM": "Remplir le formulaire d’admission",
+  "SHOW_INTAKE_FORM": "Présenter le formulaire d’admission"
 }
