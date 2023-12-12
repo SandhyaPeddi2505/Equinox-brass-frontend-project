@@ -824,6 +824,8 @@ const CalenderView = ({
     if (element) {
       element.scrollLeft -= 200;
     }
+    setScrollToLeft(element.scrollLeft);
+    setScrollWidth(element.scrollWidth - element.clientWidth);
   };
   const handleScrollRight = () => {
     const element = document.querySelector(".rbc-time-content");
