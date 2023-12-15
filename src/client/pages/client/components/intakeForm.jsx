@@ -4,7 +4,7 @@ import cookies from "browser-cookies";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchAccessToken } from "@config/msal-auth";
 import { getIntakeFormStatus } from "@redux/slices/appointmentSlice";
-import { COUNTRY_CODES, constants, Permission } from "@config/app-config";
+import { COUNTRY_CODES, constants, Permission, DATE_CONFIG } from "@config/app-config";
 import Backdrop from "@components/loader";
 import greenTick from "@assets/images/svg/green-tick-icon.svg";
 import exclaimationMark from "@assets/images/svg/exclaimation-icon-small.svg";
@@ -13,11 +13,9 @@ import { decryptBase64ToJSONArray, getSelectedCountryCode } from "@utils/common"
 import moment from "moment";
 import { getDateFormatByCountry } from "@utils/date";
 import { locales } from "@translations";
-import { DATE_CONFIG } from "@config/app-config";
 
-// import greenTickIcon from "@mui/icons-material/Print";
-const intakeForm = () => {
-  const [formDetails, setDetails] = useState(null);
+function intakeForm() {
+  const [formDetails, setFormDetails] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -28,16 +26,12 @@ const intakeForm = () => {
     cookies.erase("TrainerDetails", { domain: ".equinox.com" });
     cookies.erase("Application", { domain: ".equinox.com" });
     cookies.erase("mosoId", { domain: ".equinox.com" });
-    // cookies.erase("memberId");
-    // cookies.erase("TrainerDetails");
-    // cookies.erase("Application");
-    // cookies.erase("mosoId");
   };
   const getFormStatus = () => {
     setIsLoading(true);
     if (detailsData?.userId) {
       dispatch(getIntakeFormStatus(detailsData?.userId)).then((resp) => {
-        setDetails(resp?.payload);
+        setFormDetails(resp?.payload);
         setIsLoading(false);
       });
     } else {
@@ -48,7 +42,7 @@ const intakeForm = () => {
     setIsLoading(true);
     if (detailsData?.userId) {
       dispatch(getIntakeFormStatus(detailsData?.userId)).then((resp) => {
-        setDetails(resp?.payload);
+        setFormDetails(resp?.payload);
         setIsLoading(false);
       });
     } else {
@@ -79,13 +73,6 @@ const intakeForm = () => {
     const token = await fetchAccessToken();
     const assessmentAppLink = `${process.env.ASSESSMENT_APP}/overview`;
     const memberId = { userId: detailsData?.userId };
-    // const assessmentAppLink = "http://localhost:8082/overview";
-    // cookies.set("memberId", JSON.stringify(memberId));
-    // cookies.set("TrainerDetails", JSON.stringify(trainerDetails));
-    // cookies.set("Application", "SPA");
-    // cookies.set("trainerapp-token", `${token}`);
-    // cookies.set("mosoId", mosoIdEncrypted);
-    // cookies.set(mosoIdEncrypted, JSON.stringify(memberData));
     cookies.set("memberId", JSON.stringify(memberId), {
       domain: ".equinox.com",
       secure: true
@@ -125,7 +112,9 @@ const intakeForm = () => {
   };
   return (
     <>
-      {!isLoading && (
+      {isLoading ? (
+        <Backdrop open={isLoading} />
+      ) : (
         <>
           {formDetails?.submittedDate && (
             <>
@@ -153,6 +142,7 @@ const intakeForm = () => {
                 </span>
               </Typography>
               <Button
+                disabled={!hasPermissionViewIntakeForm}
                 onClick={openAssessmentApp}
                 sx={{
                   padding: "12px 26px",
@@ -199,9 +189,8 @@ const intakeForm = () => {
           )}
         </>
       )}
-      {isLoading && <Backdrop open={isLoading} />}
     </>
   );
-};
+}
 
 export default intakeForm;
