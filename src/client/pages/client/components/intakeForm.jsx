@@ -13,6 +13,7 @@ import { decryptBase64ToJSONArray, getSelectedCountryCode } from "@utils/common"
 import moment from "moment";
 import { getDateFormatByCountry } from "@utils/date";
 import { locales } from "@translations";
+import { convertTimeToUTC } from "../../../utils/date";
 
 function intakeForm() {
   const [formDetails, setFormDetails] = useState(null);
@@ -136,7 +137,7 @@ function intakeForm() {
                   {formDetails?.submittedDate && (
                     <>
                       {moment(formDetails?.submittedDate).format(dateFormat)}{" "}
-                      {moment(formDetails?.submittedDate).format(DATE_CONFIG.TIME_FORMAT_AM_PM)}
+                      {convertTimeToUTC(formDetails?.submittedDate, "", DATE_CONFIG.TIME_FORMAT_AM_PM)}
                     </>
                   )}
                 </span>

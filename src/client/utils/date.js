@@ -108,14 +108,14 @@ export function convertDateToUTC(localDateTime, isLocal = false, inputFormat = D
 }
 
 // Converting to UTC
-export function convertTimeToUTC(inputTime, timeZone = null) {
+export function convertTimeToUTC(inputTime, timeZone = null, format) {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
   return moment
     .tz(inputTime, DATE_CONFIG.HOUR_MINUTE, timeZone || selectedSpaLocaion?.timezone)
     .utc()
-    .format(DATE_CONFIG.HOUR_MINUTE);
+    .format(format ? format : DATE_CONFIG.HOUR_MINUTE);
 }
 
 // Converting to local time with and without given timezone
