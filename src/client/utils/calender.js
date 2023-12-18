@@ -1,4 +1,4 @@
-import { DATE_CONFIG, MEMBERSHIP_TYPE } from "@config/app-config";
+import { DATE_CONFIG, MEMBERSHIP_TYPE, CALENDAR_TIMINGS } from "@config/app-config";
 import {
   find as _find,
   toLower as _toLower,
@@ -71,6 +71,10 @@ export const renderMemberStatus = (status) => {
     return <Chip label={_toUpper(MEMBERSHIP_TYPE.member)} sx={AppointmentStyles().memberChip}></Chip>;
   if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.nonMember))
     return <Chip label={_toUpper(MEMBERSHIP_TYPE.nonMember)} sx={AppointmentStyles().nonMemberChip}></Chip>;
+  if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.employee))
+    return <Chip label={_toUpper(MEMBERSHIP_TYPE.employee)} sx={AppointmentStyles().employeeChip}></Chip>;
+  if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.cancelled))
+    return <Chip label={_toUpper(MEMBERSHIP_TYPE.cancelled)} sx={AppointmentStyles().cancelledChip}></Chip>;
   else return <Chip label={_toUpper(MEMBERSHIP_TYPE.expired)} sx={AppointmentStyles().expiredChip}></Chip>;
 };
 export const calculateTypographyWidth = (trainerPref) => {
@@ -128,7 +132,7 @@ export function getUnavailableSlots(inputData, selectedDate) {
 
   const allSlots = [];
   // Create an array of all possible slots for the given date
-  for (let hour = 5; hour < 23; hour++) {
+  for (let hour = CALENDAR_TIMINGS.START_TIME; hour < CALENDAR_TIMINGS.END_TIME_FOR_SLOTS; hour++) {
     for (let minute = 0; minute < 60; minute += 30) {
       const startTime = `${hour.toString().padStart(2, "0")}:${minute.toString().padStart(2, "0")}`;
       const minutes = minute + 30;

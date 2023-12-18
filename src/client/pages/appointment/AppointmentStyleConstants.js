@@ -852,36 +852,41 @@ const AppointmentStyles = () => {
     justifyContent: "space-between",
     width: "105.5%"
   };
+  const chipStyle = { height: "21px", width: "107px", paddingTop: "3px", paddingBottom: "0.2px" };
   const memberChip = {
-    height: "22px",
-    width: "107px",
+    ...chipStyle,
     backgroundColor: (theme) => theme.palette.success.contrastText,
     color: (theme) => theme.palette.success.vividCyan,
     border: 1,
-    borderColor: (theme) => theme.palette.success.vividCyan,
-    paddingTop: "3px",
-    paddingBottom: "0.2px"
+    borderColor: (theme) => theme.palette.success.vividCyan
   };
 
   const nonMemberChip = {
-    height: "21px",
-    width: "107px",
+    ...chipStyle,
     backgroundColor: (theme) => theme.palette.success.contrastText,
     color: (theme) => theme.palette.warning.orangeDelight,
     border: 1,
-    borderColor: (theme) => theme.palette.warning.orangeDelight,
-    paddingTop: "3px",
-    paddingBottom: "0.2px"
+    borderColor: (theme) => theme.palette.warning.orangeDelight
   };
+  const employeeChip = {
+    ...chipStyle,
+    color: "#FF5733",
+    border: 1,
+    borderColor: "#FF5733"
+  };
+  const cancelledChip = {
+    ...chipStyle,
+    color: (theme) => theme.palette.error.dark,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.dark
+  };
+
   const expiredChip = {
+    ...chipStyle,
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.error.lightRed,
     border: 1,
-    borderColor: (theme) => theme.palette.error.lightRed,
-    height: "21px",
-    width: "107px",
-    paddingTop: "3px",
-    paddingBottom: "0.2px"
+    borderColor: (theme) => theme.palette.error.lightRed
   };
   const cardOptionDropdownStyle = {
     fontSize: "14px"
@@ -901,6 +906,18 @@ const AppointmentStyles = () => {
   };
   const addonToolTipIcon = {
     width: "25px"
+  };
+  const refreshClientText = {
+    fontWeight: 600,
+    marginTop: "5px"
+  };
+  const refreshClientIcon = {
+    marginRight: "3px"
+  };
+  const refreshClientBox = {
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center"
   };
   return {
     dialogBoxMaxWidth,
@@ -981,7 +998,6 @@ const AppointmentStyles = () => {
     summarySelectButton,
     summarySubTitleDescription,
     locationRadioInfo,
-    dividerText,
     userDialogContainerWidth,
     userHeaderBoxContent,
     userHeaderSubContent,
@@ -1064,7 +1080,12 @@ const AppointmentStyles = () => {
     cardOptionDropdownStyle,
     cardMenuLabelStyle,
     paymentCardBox,
-    addonToolTipIcon
+    addonToolTipIcon,
+    employeeChip,
+    cancelledChip,
+    refreshClientBox,
+    refreshClientText,
+    refreshClientIcon
   };
 };
 export default AppointmentStyles;

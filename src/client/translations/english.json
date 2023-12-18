@@ -584,5 +584,13 @@
   "EDIT_NOTES": "Edit Notes",
   "GENERAL_NOTES": "General Notes",
   "SOAP_NOTES": "SOAP Notes",
-  "RECURRING_APPOINTMENT_DISCOUNT_NOTE": "Discount will only apply for the first occurrence of Recurring appointments."
+  "RECURRING_APPOINTMENT_DISCOUNT_NOTE": "Discount will only apply for the first occurrence of Recurring appointments.",
+  "SUBMIT": "Submit",
+  "BLOCK": "Block",
+  "REFRESH_CLIENT_INFO": "Refresh Client Info",
+  "INTAKE_FORM_SUBMITTED": "Intake form submitted successfully!",
+  "SUBMITTED_ON": "Submitted on",
+  "SUBMITTED": "submitted!",
+  "FILL_INTAKE_FORM": "Fill intake form",
+  "SHOW_INTAKE_FORM": "Show intake form"
 }

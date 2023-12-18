@@ -1,6 +1,6 @@
 import "./react-big-calendar.scss";
 
-import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS } from "@config/app-config";
+import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS, CALENDAR_TIMINGS } from "@config/app-config";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
@@ -91,6 +91,7 @@ const CalenderView = ({
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
   const [expanded, setExpanded] = useState([]);
+  const [rightArrowClick, setRightArrowClick] = useState(0);
 
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -149,6 +150,7 @@ const CalenderView = ({
     if (resp?.result?.length) {
       setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
       setScrollToLeft(0);
+      setRightArrowClick(0);
       let reso = [];
       const resoIds = [];
       const resoMap = {};
@@ -360,12 +362,19 @@ const CalenderView = ({
     if (element) {
       element.scrollLeft -= 200;
       setScrollToLeft(element.scrollLeft);
+      setScrollWidth(element.scrollWidth - element.clientWidth);
     }
   };
+
   const handleScrollRight = () => {
     const element = document.querySelector(".rbc-time-content");
+    setRightArrowClick((prev) => prev + 1);
     if (element) {
-      element.scrollLeft += 200;
+      if (rightArrowClick >= 3) {
+        element.scrollLeft += 200;
+      } else {
+        element.scrollLeft += 205;
+      }
       setScrollToLeft(element.scrollLeft);
       setScrollWidth(element.scrollWidth - element.clientWidth);
     }
@@ -1037,8 +1046,8 @@ const CalenderView = ({
               toolbar={false}
               formats={formats}
               scrollToTime={new Date()}
-              min={new Date(0, 0, 0, 5, 0, 0)}
-              max={new Date(0, 0, 0, 23, 0, 0)}
+              min={CALENDAR_TIMINGS.MIN}
+              max={CALENDAR_TIMINGS.MAX}
               selectable
               resizable
               onSelectSlot={(event) => handleSelectSlot(event)}
@@ -1067,8 +1076,8 @@ const CalenderView = ({
               toolbar={false}
               formats={formats}
               scrollToTime={new Date()}
-              min={new Date(0, 0, 0, 5, 0, 0)}
-              max={new Date(0, 0, 0, 23, 0, 0)}
+              min={CALENDAR_TIMINGS.MIN}
+              max={CALENDAR_TIMINGS.MAX}
               selectable
               resizable
               onSelectSlot={(event) => handleSelectSlot(event)}

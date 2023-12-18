@@ -34,6 +34,7 @@ import addNewClientSlice from "@redux/slices/addNewClient";
 import navigationMenuSlice from "@redux/slices/navigationMenuSlice";
 import appointmentSlice from "@redux/slices/appointmentSlice";
 import practitionerSlice from "@redux/slices/practitioner.slice";
+import refreshClientDetails from "@redux/slices/client/refreshClientInfo.slice";
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
   userPermissions: permissionsReducer,
@@ -68,6 +69,7 @@ export const reducers = combineReducers({
   navigationMenus: navigationMenuSlice,
   [REDUX_KEYS.APPOINTMENT]: appointmentSlice,
   practitioner: practitionerSlice,
+  refreshClientDetails: refreshClientDetails,
   ...cycleAndBookableReducers
 });
 
