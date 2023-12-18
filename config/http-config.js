@@ -1,6 +1,6 @@
 import { ERROR_STATUS_CODE } from "@config/app-config";
 import axios from "axios";
-import { fetchAccessToken } from "./msal-auth";
+import { fetchAccessToken, triggerLogout } from "./msal-auth";
 import { get, first as _first } from "lodash";
 import { SESSION_EXPIRED } from "./app-config";
 
@@ -35,7 +35,7 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
     function (error) {
       console.log(error, "error in apiCall function");
       if (error?.response?.status === ERROR_STATUS_CODE.CODE_401) {
-        window.location = "/";
+        triggerLogout();
         return new Promise(() => {});
       } else if (error?.response?.status === ERROR_STATUS_CODE.CODE_500) {
         if (_first(error?.response?.data?.messages)?.friendlyMessage) {
