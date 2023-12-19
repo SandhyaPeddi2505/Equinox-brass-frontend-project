@@ -33,7 +33,6 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
       return response;
     },
     function (error) {
-      console.log(error, "error in apiCall function");
       if (error?.response?.status === ERROR_STATUS_CODE.CODE_401) {
         triggerLogout();
         return new Promise(() => {});
