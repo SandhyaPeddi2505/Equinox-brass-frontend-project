@@ -114,6 +114,26 @@ const CalenderView = ({
   const [expanded, setExpanded] = useState([]);
   const [rightArrowClick, setRightArrowClick] = useState(0);
 
+  //filter utils
+  const [openFilter, setOpenFilter] = useState(false);
+  const [filteredData, setFilteredData] = useState([]);
+  const [filteredResources, setFilteredResources] = useState([]);
+  const calendarFilter =
+    location?.state?.filters && Object.keys(location?.state?.filters)?.length ? location?.state?.filters : null;
+  const selectedFilterOptions = location?.state?.selectedFilter;
+  const [filters, setFilters] = useState(calendarFilter || null);
+  const [filterApplied, setFilterApplied] = useState(Boolean(filters));
+  const [selectedFilter, setSelectedFilter] = useState(
+    selectedFilterOptions || {
+      cust: null,
+      date: filters?.date ? dayjs(filters?.date) : dayjs(new Date(defaultDate)),
+      service: [],
+      genders: [],
+      practitioner: []
+    }
+  );
+  const [onlyMyFilteredEvents, setOnlyMyFilteredEvents] = useState([]);
+
   useEffect(() => {
     if (staffCalenderState !== undefined) {
       setShowMyCalendar(staffCalenderState);
@@ -842,24 +862,6 @@ const CalenderView = ({
     }
   };
 
-  // filter functionality
-  const [openFilter, setOpenFilter] = useState(false);
-  const [filteredData, setFilteredData] = useState([]);
-  const [filteredResources, setFilteredResources] = useState([]);
-  const calendarFilter = location?.state?.filters;
-  const selectedFilterOptions = location?.state?.selectedFilter;
-  const [filters, setFilters] = useState(calendarFilter || null);
-  const [filterApplied, setFilterApplied] = useState(Boolean(filters));
-  const [selectedFilter, setSelectedFilter] = useState(
-    selectedFilterOptions || {
-      cust: null,
-      date: filters?.date ? dayjs(filters?.date) : dayjs(new Date(defaultDate)),
-      service: [],
-      genders: [],
-      practitioner: []
-    }
-  );
-  const [onlyMyFilteredEvents, setOnlyMyFilteredEvents] = useState([]);
   const filterData = (req) => {
     setDefaultDate(req.date.$d);
     req.date = moment(req.date.$d).format(DATE_CONFIG.YEAR_DATE_FORMAT);
@@ -871,7 +873,7 @@ const CalenderView = ({
     // utc
     const reqParam = {
       date: moment(request.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: request.locationId,
+      locationId: request.locationId || selectedLocation?.locationId,
       payload: {
         customerId: request?.customerId?.externalId,
         gender: request.gender,
