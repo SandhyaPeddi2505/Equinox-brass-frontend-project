@@ -88,7 +88,7 @@ export const fetchAccessToken = async () => {
       .then(async (response) => {
         return response.accessToken;
       })
-      .catch(() => {
+      .catch((err) => {
         return null;
       });
   }
