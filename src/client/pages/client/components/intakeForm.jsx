@@ -165,8 +165,8 @@ function intakeForm() {
           {!formDetails?.submittedDate && (
             <>
               <Typography sx={{ color: "#2C2E48", fontSize: "14px", fontWeight: "700", marginBottom: "24px" }}>
-                <img src={exclaimationMark} style={{ marginRight: "8px", marginBottom: "-3px" }} /> Intake form not
-                {locales[language].SUBMITTED}
+                <img src={exclaimationMark} style={{ marginRight: "8px", marginBottom: "-3px" }} />
+                {locales[language].INTAKE_FORM_NOT_SUBMITTED}
               </Typography>
               <Button
                 onClick={openAssessmentApp}

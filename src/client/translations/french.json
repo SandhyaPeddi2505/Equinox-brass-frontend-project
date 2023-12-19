@@ -556,7 +556,8 @@
   "REFRESH_CLIENT_INFO": "Actualiser les informations sur le client",
   "INTAKE_FORM_SUBMITTED": "Le formulaire d’admission a été soumis avec succès !",
   "SUBMITTED_ON": "Soumis le",
-  "SUBMITTED": "soumis!",
+  "SUBMITTED": " soumis!",
   "FILL_INTAKE_FORM": "Remplir le formulaire d’admission",
-  "SHOW_INTAKE_FORM": "Présenter le formulaire d’admission"
+  "SHOW_INTAKE_FORM": "Présenter le formulaire d’admission",
+  "INTAKE_FORM_NOT_SUBMITTED": "Formulaire d'admission non soumis !"
 }
