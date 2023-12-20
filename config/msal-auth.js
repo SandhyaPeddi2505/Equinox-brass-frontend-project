@@ -65,6 +65,7 @@ export const triggerLogout = () => {
   };
   instance.logoutRedirect(logoutRequest);
   localStorage.clear();
+  window.location.reload();
 };
 
 export const getCachedUser = () => {
@@ -87,9 +88,7 @@ export const fetchAccessToken = async () => {
       .then(async (response) => {
         return response.accessToken;
       })
-      .catch((err) => {
-        console.log(err, "error in msal auth");
-        window.location.reload();
+      .catch(() => {
         return null;
       });
   }

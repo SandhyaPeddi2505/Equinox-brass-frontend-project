@@ -234,21 +234,20 @@ const GroupwiseCheckbox = ({
 
   const renderGroupwisecheckbox = () => {
     if (!isEmpty(checkBoxDataList)) {
-      return checkBoxDataList?.map(({ serviceGroupId, serviceGroupName, services }) => {
+      return checkBoxDataList?.map(({ serviceGroupId, serviceGroupName, services }, index) => {
         treeViewHasData.current = false;
         const treeView = servicesTreeView(services);
-
         return (
           !isEmpty(services) &&
           showGroupServices.includes(`G${serviceGroupId}`) && (
-            <Grid item md={6} key={serviceGroupId}>
+            <div style={{ marginTop: "10px", float: index % 2 === 0 ? "left" : "right" }}>
               <FormGroup>
                 {treeViewHasData.current && (
                   <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
                 )}
                 {treeView}
               </FormGroup>
-            </Grid>
+            </div>
           )
         );
       });
@@ -524,9 +523,7 @@ const GroupwiseCheckbox = ({
       </Grid>
 
       <Box position="relative">
-        <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
-          {renderGroupwisecheckbox()}
-        </Grid>
+        <div>{renderGroupwisecheckbox()}</div>
 
         {editable && editState && (
           <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>

@@ -1,13 +1,13 @@
 import { fetchNavigationMenu, getUserData } from "@redux/slices/navigationMenuSlice";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { getCachedUser, triggerLogout } from "@config/msal-auth";
-import { connect, useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { showSnackBar, setLoader } from "@redux/slices/global";
 
-import { API_RESPONSE_TYPE, successMessage, constants } from "@config/app-config";
+import { API_RESPONSE_TYPE, constants } from "@config/app-config";
 import { locales } from "@translations";
 import Backdrop from "@components/loader";
-import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 const PermissionContext = createContext({});
 export const usePermissionContext = () => useContext(PermissionContext);
 
@@ -29,7 +29,7 @@ const PermissionProvider = (props) => {
             selectedSpaLocation: selectedSpaLocation || false,
             mail: payload?.mail
           };
-          console.log(payload, "payload");
+          console.log(payload?.type, "payload");
           if (
             payload?.type === API_RESPONSE_TYPE.USER_DETAILS_REJECTED ||
             payload?.type === API_RESPONSE_TYPE.USER_DETAILS_PENDING

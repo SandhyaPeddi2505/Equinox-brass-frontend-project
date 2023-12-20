@@ -590,7 +590,8 @@
   "REFRESH_CLIENT_INFO": "Refresh Client Info",
   "INTAKE_FORM_SUBMITTED": "Intake form submitted successfully!",
   "SUBMITTED_ON": "Submitted on",
-  "SUBMITTED": "submitted!",
+  "SUBMITTED": " submitted!",
   "FILL_INTAKE_FORM": "Fill intake form",
-  "SHOW_INTAKE_FORM": "Show intake form"
+  "SHOW_INTAKE_FORM": "Show intake form",
+  "INTAKE_FORM_NOT_SUBMITTED": "Intake form not submitted!"
 }

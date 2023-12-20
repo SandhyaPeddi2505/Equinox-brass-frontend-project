@@ -256,10 +256,8 @@ const CalenderView = ({
   useEffect(() => {
     if (filters) {
       fetchFilteredEvents(filters);
-    } else {
-      if (defaultDate || isReschuduled) {
-        fetchEventsList();
-      }
+    } else if (defaultDate || isReschuduled) {
+      fetchEventsList(defaultDate || isReschuduled);
     }
   }, [isReschuduled]);
 
@@ -612,10 +610,11 @@ const CalenderView = ({
   };
   const [filteredData, setFilteredData] = useState([]);
   const [filteredResources, setFilteredResources] = useState([]);
-  const calendarFilter = location?.state?.filters;
+  const calendarFilter =
+    location?.state?.filters && Object.keys(location?.state?.filters)?.length ? location?.state?.filters : null;
   const selectedFilterOptions = location?.state?.selectedFilter;
   const [filters, setFilters] = useState(calendarFilter || null);
-  const [filterApplied, setFilterApplied] = useState(filters ? true : false);
+  const [filterApplied, setFilterApplied] = useState(Boolean(filters));
   const [selectedFilter, setSelectedFilter] = useState(
     selectedFilterOptions || {
       cust: null,
