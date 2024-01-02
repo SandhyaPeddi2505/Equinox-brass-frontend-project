@@ -29,7 +29,6 @@ const PermissionProvider = (props) => {
             selectedSpaLocation: selectedSpaLocation || false,
             mail: payload?.mail
           };
-          console.log(payload?.type, "payload");
           if (
             payload?.type === API_RESPONSE_TYPE.USER_DETAILS_REJECTED ||
             payload?.type === API_RESPONSE_TYPE.USER_DETAILS_PENDING
@@ -55,7 +54,6 @@ const PermissionProvider = (props) => {
           return payload;
         })
         .catch((err) => {
-          console.log(err, "error in user api");
           setIsLoading(false);
           dispatch(
             showSnackBar({
