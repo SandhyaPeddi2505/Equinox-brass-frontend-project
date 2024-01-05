@@ -46,11 +46,11 @@ Mappings:
       DomainName: 'brass.staging.spa.equinox.com'
       Scheme: internal
     production:
-      MinCount: 4 # for now, do not scale-in production until further testing is completed
+      MinCount: 2 # for now, do not scale-in production until further testing is completed
       DesiredCount: 1 # the desired count during peak times, will be set to this when service is updated and during peak
       MaxCount: 10 # times. this is set to scale up if necessary, but scale back down slowly
-      Cpu: 2048
-      Memory: 4096
+      Cpu: 512
+      Memory: 1024
       NodeEnv: production
       DomainName: 'spa.equinox.com'
       Scheme: internet-facing
