@@ -665,14 +665,14 @@ const CalenderView = ({
     setAvailabilityData(modifiedData);
   }, [practitionerAvailabilities, filteredResources, resourceMap, currentUserId]);
   useEffect(() => {
-    const unavailableTimeSlots = [];
+    let unavailableTimeSlots = [];
     if (!isEmpty(availabilityData)) {
       Object.keys(availabilityData).forEach((element) => {
         unavailableTimeSlots.push(...getUnavailableSlots(availabilityData[element], defaultDate));
       });
     }
     if (unavailableTimeSlots?.length) {
-      const dummyEvents = [];
+      let dummyEvents = [];
       unavailableTimeSlots.forEach((item) => {
         dummyEvents.push({
           resourceId: item.employeeId?.toString(),
