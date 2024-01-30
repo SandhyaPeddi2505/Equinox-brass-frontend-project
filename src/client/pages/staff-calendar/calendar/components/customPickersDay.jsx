@@ -33,7 +33,8 @@ export const HeaderDateDayView = (defaultDate) => {
   return (
     <Box sx={{ display: "flex" }}>
       <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
-      {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
+      {moment(defaultDate).format(DATE_CONFIG.DAY_MONTH_DATE_FORMAT)}
+      {", "}
       <span style={CalendarStyles().yearText}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
     </Box>
   );
