@@ -92,6 +92,7 @@ const CalenderView = ({
   const [practitionerSelected, setPractitionerSelected] = useState("");
   const [expanded, setExpanded] = useState([]);
   const [rightArrowClick, setRightArrowClick] = useState(0);
+  const [allowQuickCreateAppointment, setAllowQuickCreateAppointment] = useState(true);
 
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -147,6 +148,8 @@ const CalenderView = ({
         setIsLoading(false);
       });
     const practitionerSlotAvailabilities = await fetchAvailableSlots(calenderDate);
+    const allowQuickCreate = resp?.allowQuickCreateAppointment ? resp?.allowQuickCreateAppointment : false;
+    setAllowQuickCreateAppointment(allowQuickCreate);
     if (resp?.result?.length) {
       setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
       setScrollToLeft(0);
@@ -290,7 +293,7 @@ const CalenderView = ({
           const startTime = moment(event.start).format(DATE_CONFIG.HOUR_MINUTE);
           const endTime = moment(event.end).format(DATE_CONFIG.HOUR_MINUTE);
           if (isTimeInSlots(startTime, slotData) && isTimeInSlots(endTime, slotData)) {
-            setShowAddEvent(true);
+            allowQuickCreateAppointment ? setShowAddEvent(true) : setShowAddEvent(false);
             const position = {
               x: event?.box?.x,
               y: event?.box?.y
@@ -662,14 +665,14 @@ const CalenderView = ({
     setAvailabilityData(modifiedData);
   }, [practitionerAvailabilities, filteredResources, resourceMap, currentUserId]);
   useEffect(() => {
-    let unavailableTimeSlots = [];
+    const unavailableTimeSlots = [];
     if (!isEmpty(availabilityData)) {
       Object.keys(availabilityData).forEach((element) => {
         unavailableTimeSlots.push(...getUnavailableSlots(availabilityData[element], defaultDate));
       });
     }
     if (unavailableTimeSlots?.length) {
-      let dummyEvents = [];
+      const dummyEvents = [];
       unavailableTimeSlots.forEach((item) => {
         dummyEvents.push({
           resourceId: item.employeeId?.toString(),
@@ -705,7 +708,8 @@ const CalenderView = ({
       .unwrap()
       .then((resp) => {
         fetchAvailableSlots(calenderDate);
-
+        const allowQuickCreate = resp?.allowQuickCreateAppointment ? resp?.allowQuickCreateAppointment : false;
+        setAllowQuickCreateAppointment(allowQuickCreate);
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           let reso = [];

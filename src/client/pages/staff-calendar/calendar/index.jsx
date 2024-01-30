@@ -98,6 +98,7 @@ const CalenderView = ({
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
   const [isShowMyCalendarButton, setIsShowMyCalendarButton] = useState(false);
+  const [allowQuickCreateAppointment, setAllowQuickCreateAppointment] = useState(true);
   const [weekStartDate, setWeekStartDate] = useState(() => {
     const initialState = selectedDate || new Date();
     return moment(initialState).startOf("week").format();
@@ -114,7 +115,7 @@ const CalenderView = ({
   const [expanded, setExpanded] = useState([]);
   const [rightArrowClick, setRightArrowClick] = useState(0);
 
-  //filter utils
+  // filter utils
   const [openFilter, setOpenFilter] = useState(false);
   const [filteredData, setFilteredData] = useState([]);
   const [filteredResources, setFilteredResources] = useState([]);
@@ -242,6 +243,8 @@ const CalenderView = ({
       });
 
     const practitionerSlotAvailabilities = await fetchAvailableSlots(calenderDate);
+    const allowQuickCreate = resp?.allowQuickCreateAppointment ? resp?.allowQuickCreateAppointment : false;
+    setAllowQuickCreateAppointment(allowQuickCreate);
     if (resp?.result?.length) {
       setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
       let reso = [];
@@ -372,7 +375,10 @@ const CalenderView = ({
     dispatch(getResourcesListV2(data))
       .then((resp) => {
         fetchAvailableSlots(data.startDate, data.endDate);
-
+        const allowQuickCreate = resp?.payload?.allowQuickCreateAppointment
+          ? resp?.payload?.allowQuickCreateAppointment
+          : false;
+        setAllowQuickCreateAppointment(allowQuickCreate);
         if (resp?.payload?.result?.length) {
           setScrollWidth(resp?.payload?.result?.length > 5 ? 1 : 0);
           resp?.payload?.result?.forEach((resource) => {
@@ -821,7 +827,7 @@ const CalenderView = ({
             moment(time).format(DATE_CONFIG.HOUR_MINUTE)
           );
           if (isTimeInSlots(startTime, slotData) && isTimeInSlots(endTime, slotData)) {
-            setShowAddEvent(true);
+            allowQuickCreateAppointment ? setShowAddEvent(true) : setShowAddEvent(false);
             const position = {
               x: event?.box?.x,
               y: event?.box?.y
@@ -887,6 +893,10 @@ const CalenderView = ({
     dispatch(getResourcesListV2(reqParam))
       .unwrap()
       .then((resp) => {
+        const allowQuickCreate = resp?.result?.allowQuickCreateAppointment
+          ? resp?.result?.allowQuickCreateAppointment
+          : false;
+        setAllowQuickCreateAppointment(allowQuickCreate);
         if (resp?.result?.length) {
           let reso = [];
           const resoIds = [];
@@ -1025,7 +1035,10 @@ const CalenderView = ({
               lName: item?.lastName.toLowerCase()
             });
           }
-          modifiedData[item.employeeId] = { employeeId: item.employeeId, availability: item.availability };
+          modifiedData[item.employeeId] = {
+            employeeId: item.employeeId,
+            availability: item.availability
+          };
           setAvailablePractitioners(resources);
         });
       }
