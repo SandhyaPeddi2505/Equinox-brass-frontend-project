@@ -232,31 +232,23 @@ const SelectDateTime = ({
                     <img
                       src={leftArrowPurple}
                       style={{ marginLeft: "8px", cursor: isDisableLeftArrow ? "not-allowed" : "pointer" }}
-                      onClick={
-                        isDisableLeftArrow
-                          ? () => {
-                              return;
-                            }
-                          : () => handleDateChange(false)
-                      }
+                      onClick={isDisableLeftArrow ? () => {} : () => handleDateChange(false)}
                     />
                     <span style={{ display: "flex" }}>
                       <img src={calendarIcon} style={{ marginRight: "8px" }} />
                       <div style={{ fontSize: "16px", fontWeight: "600" }}>
                         {" "}
-                        {moment(new Date(selectedDate)).format(DATE_CONFIG.DATE_MONTH_YEAR_FORMAT)}
+                        {moment(new Date(selectedDate)).format(DATE_CONFIG.DAY_MONTH_DATE_FORMAT)}
+                        {", "}
+                        <span style={AppointmentStyles().yearText}>
+                          {moment(selectedDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}
+                        </span>
                       </div>
                     </span>
                     <img
                       src={rightArrowPurple}
                       style={{ marginRight: "8px", cursor: isDisableRightArrow ? "not-allowed" : "pointer" }}
-                      onClick={
-                        isDisableRightArrow
-                          ? () => {
-                              return;
-                            }
-                          : () => handleDateChange(true)
-                      }
+                      onClick={isDisableRightArrow ? () => {} : () => handleDateChange(true)}
                     />
                   </span>
                 }
