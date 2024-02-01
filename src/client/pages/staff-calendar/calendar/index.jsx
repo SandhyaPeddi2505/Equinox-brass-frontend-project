@@ -22,7 +22,7 @@ import {
   getByAvailableSlots
 } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
-import { getMomentDate, getTimeZoneAbbreviation } from "@utils/date";
+import { getMomentDate, getTimeZoneAbbreviation, getEventDateInISO } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -98,7 +98,7 @@ const CalenderView = ({
   const [cancelEventDialogData, setCancelEventDialogData] = useState([]);
   const [practitionerSelected, setPractitionerSelected] = useState("");
   const [isShowMyCalendarButton, setIsShowMyCalendarButton] = useState(false);
-  const [allowQuickCreateAppointment, setAllowQuickCreateAppointment] = useState(true);
+  const [createAppointmentAvailableDates, setCreateAppointmentAvailableDates] = useState([]);
   const [weekStartDate, setWeekStartDate] = useState(() => {
     const initialState = selectedDate || new Date();
     return moment(initialState).startOf("week").format();
@@ -243,8 +243,9 @@ const CalenderView = ({
       });
 
     const practitionerSlotAvailabilities = await fetchAvailableSlots(calenderDate);
-    const allowQuickCreate = resp?.allowQuickCreateAppointment ? resp?.allowQuickCreateAppointment : false;
-    setAllowQuickCreateAppointment(allowQuickCreate);
+    resp?.createAppointmentAvailableDates?.length > 0
+      ? setCreateAppointmentAvailableDates(resp?.createAppointmentAvailableDates)
+      : setCreateAppointmentAvailableDates([]);
     if (resp?.result?.length) {
       setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
       let reso = [];
@@ -375,10 +376,9 @@ const CalenderView = ({
     dispatch(getResourcesListV2(data))
       .then((resp) => {
         fetchAvailableSlots(data.startDate, data.endDate);
-        const allowQuickCreate = resp?.payload?.allowQuickCreateAppointment
-          ? resp?.payload?.allowQuickCreateAppointment
-          : false;
-        setAllowQuickCreateAppointment(allowQuickCreate);
+        resp?.payload?.createAppointmentAvailableDates?.length > 0
+          ? setCreateAppointmentAvailableDates(resp?.payload?.createAppointmentAvailableDates)
+          : setCreateAppointmentAvailableDates([]);
         if (resp?.payload?.result?.length) {
           setScrollWidth(resp?.payload?.result?.length > 5 ? 1 : 0);
           resp?.payload?.result?.forEach((resource) => {
@@ -827,7 +827,10 @@ const CalenderView = ({
             moment(time).format(DATE_CONFIG.HOUR_MINUTE)
           );
           if (isTimeInSlots(startTime, slotData) && isTimeInSlots(endTime, slotData)) {
-            allowQuickCreateAppointment ? setShowAddEvent(true) : setShowAddEvent(false);
+            if (createAppointmentAvailableDates?.length > 0) {
+              const doesExist = createAppointmentAvailableDates?.includes(getEventDateInISO(event.start));
+              doesExist ? setShowAddEvent(true) : setShowAddEvent(false);
+            }
             const position = {
               x: event?.box?.x,
               y: event?.box?.y
@@ -893,10 +896,9 @@ const CalenderView = ({
     dispatch(getResourcesListV2(reqParam))
       .unwrap()
       .then((resp) => {
-        const allowQuickCreate = resp?.result?.allowQuickCreateAppointment
-          ? resp?.result?.allowQuickCreateAppointment
-          : false;
-        setAllowQuickCreateAppointment(allowQuickCreate);
+        resp?.result?.createAppointmentAvailableDates?.length > 0
+          ? setCreateAppointmentAvailableDates(resp?.result?.createAppointmentAvailableDates)
+          : setCreateAppointmentAvailableDates([]);
         if (resp?.result?.length) {
           let reso = [];
           const resoIds = [];
