@@ -5,7 +5,7 @@ import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuIt
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
-import { getTimeZoneAbbreviation } from "@utils/date";
+import { getTimeZoneAbbreviation, getEventDateInISO } from "@utils/date";
 import {
   getEventServicesFormatted,
   getTimeDurationFormatted,
@@ -92,6 +92,7 @@ const CalenderView = ({
   const [practitionerSelected, setPractitionerSelected] = useState("");
   const [expanded, setExpanded] = useState([]);
   const [rightArrowClick, setRightArrowClick] = useState(0);
+  const [createAppointmentAvailableDates, setCreateAppointmentAvailableDates] = useState([]);
 
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -147,6 +148,9 @@ const CalenderView = ({
         setIsLoading(false);
       });
     const practitionerSlotAvailabilities = await fetchAvailableSlots(calenderDate);
+    resp?.createAppointmentAvailableDates?.length > 0
+      ? setCreateAppointmentAvailableDates(resp?.createAppointmentAvailableDates)
+      : setCreateAppointmentAvailableDates([]);
     if (resp?.result?.length) {
       setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
       setScrollToLeft(0);
@@ -290,7 +294,10 @@ const CalenderView = ({
           const startTime = moment(event.start).format(DATE_CONFIG.HOUR_MINUTE);
           const endTime = moment(event.end).format(DATE_CONFIG.HOUR_MINUTE);
           if (isTimeInSlots(startTime, slotData) && isTimeInSlots(endTime, slotData)) {
-            setShowAddEvent(true);
+            if (createAppointmentAvailableDates?.length > 0) {
+              const doesExist = createAppointmentAvailableDates?.includes(getEventDateInISO(event.start));
+              doesExist ? setShowAddEvent(true) : setShowAddEvent(false);
+            }
             const position = {
               x: event?.box?.x,
               y: event?.box?.y
@@ -705,7 +712,9 @@ const CalenderView = ({
       .unwrap()
       .then((resp) => {
         fetchAvailableSlots(calenderDate);
-
+        resp?.createAppointmentAvailableDates?.length > 0
+          ? setCreateAppointmentAvailableDates(resp?.createAppointmentAvailableDates)
+          : setCreateAppointmentAvailableDates([]);
         if (resp?.result?.length) {
           setScrollWidth(resp?.result?.length > 5 ? 1 : 0);
           let reso = [];
