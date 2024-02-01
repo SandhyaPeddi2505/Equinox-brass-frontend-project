@@ -38,6 +38,7 @@ const AppointmentStyles = () => {
   const addNewCustomerWrapper = { margin: "32px 55px", height: "400px", overflowY: "auto" };
   const addNewCustomer = { marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" };
   const addNewCustomerSubtext = { marginBottom: "16px", color: "#84858F", fontSize: "12px", fontWeight: "400" };
+  const yearText = { color: "#84858F" };
   const selectLocDesc = {
     marginBottom: "25px",
     fontWeight: "400",
@@ -1085,7 +1086,8 @@ const AppointmentStyles = () => {
     cancelledChip,
     refreshClientBox,
     refreshClientText,
-    refreshClientIcon
+    refreshClientIcon,
+    yearText
   };
 };
 export default AppointmentStyles;
