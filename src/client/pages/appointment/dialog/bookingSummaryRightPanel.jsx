@@ -489,7 +489,6 @@ function BookingSummaryRightPanel({
                   <Box sx={{ display: "flex", justifyContent: "end" }}>
                     <Typography variant="caption" sx={AppointmentStyles().subTotalTaxText}>
                       {/* discounted percent here */}
-                      {/* {isDiscount > 0 && selectedDiscount?.discountAmount + "%"} */}
                       {discountAmount > 0 ? `- (${discountAmount?.toFixed(2)})` : 0}
                     </Typography>
                     <Close
@@ -533,7 +532,7 @@ function BookingSummaryRightPanel({
               <Box sx={{ display: "flex", gap: "12px" }}>
                 <Typography>
                   {GRATUITY_PERCENTAGES.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
-                    ? `- (${gratuityPercent}%)`
+                    ? `(${gratuityPercent}%)`
                     : ""}{" "}
                   {currencyCode}
                   {gratuityAmount}
