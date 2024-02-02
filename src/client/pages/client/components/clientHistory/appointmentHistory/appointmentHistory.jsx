@@ -33,7 +33,7 @@ export default function AppointmentHistory() {
   const appointmentHistoryDataLoading = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY])?.loading;
   const [filteredList, setFilteredList] = useState(appointmentHistoryData);
   const [searchedValue, setSearchedValue] = useState("");
-  //rebook utils
+  // rebook utils
   const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);

@@ -17,7 +17,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TablePagination from "@mui/material/TablePagination";
 import TableRow from "@mui/material/TableRow";
-import { first as _first } from "lodash";
+import { first as _first, get as _get } from "lodash";
 import { getCurrencyByCountryCode, renderAppointmentStatus } from "@utils/common.js";
 import moment from "moment";
 import { useSelector } from "react-redux";
@@ -34,7 +34,6 @@ function Row(props) {
   const timezone = _first(locations?.filter((location) => location.id === row.locationId))?.timezone;
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
-
   let addOnAmount = 0;
   row?.serviceDetails?.map((service) =>
     service.addons?.map((addon) => {
@@ -44,6 +43,11 @@ function Row(props) {
   const isApptCompleted = moment.tz(row.dateAndTime, timezone).isBefore(moment.tz(new Date(), timezone));
   const apptDate = moment.tz(row.dateAndTime, timezone).format(dateFormat);
   const apptTime = moment.tz(row.dateAndTime, timezone).format(TIME_FORMAT.TIME);
+  const subTotal = _get(row, "serviceDetails[0].subTotal");
+  const discountOnSubTotal =
+    row?.paymentDetails?.discounts?.discountAmount > 0
+      ? parseFloat((Number(subTotal) * Number(row?.paymentDetails?.discounts?.discountAmount)) / 100).toFixed(2)
+      : 0;
   const totalAmount = parseFloat((row?.paymentDetails?.grandTotal + addOnAmount).toFixed(2));
 
   return (
@@ -78,6 +82,7 @@ function Row(props) {
               mainData={row}
               countryCurrancy={countryCurrancy}
               totalAmount={totalAmount}
+              discountOnSubTotal={discountOnSubTotal}
             />
           </Collapse>
         </TableCell>
@@ -108,7 +113,6 @@ export default function AppointmentHistoryTable(props) {
   const { cell, appointmentHistoryData, handleRebook, page, setPage } = props;
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
-
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
