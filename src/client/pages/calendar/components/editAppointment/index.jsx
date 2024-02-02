@@ -49,8 +49,6 @@ function EditExistingServices({
   const [currentStep, setCurrentStep] = useState(currentStepInParent);
   const [expanded, setExpanded] = useState([]);
   const [gratuityDetails, setGratuityDetails] = useState(null);
-  // const [isDiscount, setIsDiscount] = useState(initialDiscountValue?.discountAmount || 0);
-  // const [selectedDiscount, setSelectedDiscount] = useState(initialDiscountValue);
   const formRef = useRef();
 
   useEffect(() => {
