@@ -234,12 +234,16 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
         } else {
           // All addons tax
           if (addons?.length) {
-            totalTax += addons.reduce(
-              (acc, eachAddon) =>
-                !eachAddon?.isPackageAddon &&
-                acc + (Number(eachAddon?.tax?.tax || 0) * Number(eachAddon?.rate || 0)) / 100,
-              0
-            );
+            totalTax += addons.reduce((acc, eachAddon) => {
+              if (!eachAddon?.isPackageAddon) {
+                const addonRate = Number(eachAddon?.rate || 0);
+                const addonTax = Number(eachAddon?.tax?.tax || 0);
+                const discountedRate = calculateDiscount(isDiscount, addonRate, null)?.discountedTotal; // Applying discount
+
+                acc += (addonTax * discountedRate) / 100;
+              }
+              return acc;
+            }, 0);
           }
           if (!validServiceData?.isPackage) {
             // Service tax
@@ -588,6 +592,7 @@ export const getAddOnsPackageData = (servicePackageData, service, countryCode) =
 
 export const calculateDiscount = (discount, amount, recurring) => {
   const servicesAmount = recurring !== null ? Number(recurring) : Number(amount);
+  console.log("serviceTotal: " + servicesAmount);
   if (discount === 0) {
     return { discountedTotal: amount, discountedAmount: 0 };
   } else if (discount > 0 && (amount > 0 || recurring)) {

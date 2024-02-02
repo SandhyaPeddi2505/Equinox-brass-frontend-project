@@ -187,7 +187,7 @@ const AppointmentDetails = () => {
         }
       });
     }
-    setTaxWithDiscount(totalTax);
+    setTaxWithDiscount(Number(totalTax).toFixed(2));
   }, [isDiscount, customerData]);
 
   const getServicePackageDetails = (locationId, clientId) => {
