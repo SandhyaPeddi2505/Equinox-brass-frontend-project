@@ -66,7 +66,7 @@ const BookingSummaryDialog = ({
   const [isSkipCard, setIsSkipCard] = useState(false);
   const [isBtnEnable, setIsBtnEnable] = useState(false);
   const [clientCardsListData, setClientCardsListData] = useState(clientCardsList);
-  const [isDiscount, setIsDiscount] = useState(0);
+  const [discountAmount, setDiscountAmount] = useState(0);
   const [selectedDiscount, setSelectedDiscount] = useState(null);
   const [grandTotalValue, setGrandTotalValue] = useState(null);
   const [discountDetails, setDiscountDetails] = useState([]);
@@ -190,12 +190,12 @@ const BookingSummaryDialog = ({
       totalServiceAmountForSingleOccurance = servicesWithRecurring.length
         ? getServicesTotalAmount(serviceSelection, services, [])
         : null;
-      taxByAllServices = getServicesTotalTax(serviceSelection, services, servicesWithRecurring, isDiscount);
+      taxByAllServices = getServicesTotalTax(serviceSelection, services, servicesWithRecurring, discountAmount);
     }
     setServicesTotalAmount(getPriceFormat(totalServicesAmount));
     setTax(getPriceFormat(taxByAllServices));
     setTotalServiceAmountForSingleOccurance(totalServiceAmountForSingleOccurance);
-  }, [servicesWithRecurring, services, serviceSelection, isDiscount]);
+  }, [servicesWithRecurring, services, serviceSelection, discountAmount]);
 
   useEffect(() => {
     if (recurringDetails?.length && serviceSelection?.length && services.length) {
@@ -246,13 +246,13 @@ const BookingSummaryDialog = ({
     }
   }, [recurringDetails, serviceSelection, services]);
 
-  const calculateGrandTotal = (isDiscount) => {
-    if (isDiscount) {
+  const calculateGrandTotal = (discountAmount) => {
+    if (discountAmount) {
       return getPriceFormat(
         Number(servicesTotalAmount) +
           Number(tax) +
           Number(gratuityAmount) -
-          calculateDiscount(isDiscount, servicesTotalAmount, totalServiceAmountForSingleOccurance)?.discountedAmount
+          calculateDiscount(discountAmount, servicesTotalAmount, totalServiceAmountForSingleOccurance)?.discountedAmount
       );
     } else {
       return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
@@ -260,12 +260,12 @@ const BookingSummaryDialog = ({
   };
   const grandValueTemp = calculateGrandTotal();
   useEffect(() => {
-    if (isDiscount) {
-      setGrandTotalValue(calculateGrandTotal(isDiscount));
+    if (discountAmount) {
+      setGrandTotalValue(calculateGrandTotal(discountAmount));
     } else {
       setGrandTotalValue(grandValueTemp);
     }
-  }, [isDiscount, grandValueTemp]);
+  }, [discountAmount, grandValueTemp]);
   const getGratuityType = (type) => {
     switch (type) {
       case GRATUITY.CASH.toLowerCase():
@@ -445,8 +445,8 @@ const BookingSummaryDialog = ({
                     servicesWithRecurring={servicesWithRecurring}
                     isUpdateAppointment={isUpdateAppointment}
                     currencyCode={currencyCode}
-                    isDiscount={isDiscount}
-                    setIsDiscount={setIsDiscount}
+                    discountAmount={discountAmount}
+                    setDiscountAmount={setDiscountAmount}
                     setSelectedDiscount={setSelectedDiscount}
                     selectedDiscount={selectedDiscount}
                     calculateDiscount={calculateDiscount}
@@ -469,7 +469,7 @@ const BookingSummaryDialog = ({
                     isSkipCard={isSkipCard}
                     isCardAdded={isCardAdded}
                     isBtnEnable={isBtnEnable}
-                    isDiscount={isDiscount}
+                    discountAmount={discountAmount}
                     calculateGrandTotal={calculateGrandTotal}
                     grandTotalValue={grandTotalValue}
                   />

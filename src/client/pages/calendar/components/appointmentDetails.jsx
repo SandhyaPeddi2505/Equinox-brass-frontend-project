@@ -76,7 +76,7 @@ const AppointmentDetails = () => {
   const [isEditServices, setIsEditServices] = useState(false);
   const [currentStepInParent, setCurrentStepInParent] = useState(0);
   const [discountDetails, setDiscountDetails] = useState([]);
-  const [isDiscount, setIsDiscount] = useState(0);
+  const [discountAmount, setDiscountAmount] = useState(0);
   const [selectedDiscount, setSelectedDiscount] = useState(null);
   const [servicePackageData, setServicePackageData] = useState(null);
   const [taxWithDiscount, setTaxWithDiscount] = useState(null);
@@ -151,7 +151,7 @@ const AppointmentDetails = () => {
           setIsPaid(resp.customer?.isPaid);
           setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
           setIsPastAppointment(isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
-          setIsDiscount(resp?.customer?.servicePaymentDetails?.discounts?.discountAmount);
+          setDiscountAmount(resp?.customer?.servicePaymentDetails?.discounts?.discountAmount);
           setSelectedDiscount(resp?.customer?.servicePaymentDetails?.discounts);
         } else {
           setIsLoading(false);
@@ -173,22 +173,22 @@ const AppointmentDetails = () => {
     let subTotal = 0;
     let totalTax = 0;
     const servicesTax = Number(customerData?.serviceDetail?.taxPercentage);
-    if (servicesTax && isDiscount) {
+    if (servicesTax && discountAmount) {
       subTotal +=
-        Number(customerData?.serviceDetail?.rate) - (Number(customerData?.serviceDetail?.rate) * isDiscount) / 100;
+        Number(customerData?.serviceDetail?.rate) - (Number(customerData?.serviceDetail?.rate) * discountAmount) / 100;
       totalTax = (subTotal * servicesTax) / 100;
     }
     if (customerData.serviceDetail?.addons?.length) {
       customerData.serviceDetail?.addons?.map((item) => {
         let addonsSubTotal = 0;
-        if (item.taxPercentage && isDiscount) {
-          addonsSubTotal += Number(item?.rate) - (Number(item?.rate) * isDiscount) / 100;
+        if (item.taxPercentage && discountAmount) {
+          addonsSubTotal += Number(item?.rate) - (Number(item?.rate) * discountAmount) / 100;
           totalTax += (addonsSubTotal * Number(item?.taxPercentage)) / 100;
         }
       });
     }
     setTaxWithDiscount(Number(totalTax).toFixed(2));
-  }, [isDiscount, customerData]);
+  }, [discountAmount, customerData]);
 
   const getServicePackageDetails = (locationId, clientId) => {
     setIsLoading(true);
@@ -312,8 +312,8 @@ const AppointmentDetails = () => {
           gratuityData={appointmentDetails?.customer?.servicePaymentDetails?.gratuity}
           setDiscountDetails={setDiscountDetails}
           discountDetails={discountDetails}
-          isDiscount={isDiscount}
-          setIsDiscount={setIsDiscount}
+          discountAmount={discountAmount}
+          setDiscountAmount={setDiscountAmount}
           selectedDiscount={selectedDiscount}
           setSelectedDiscount={setSelectedDiscount}
           taxWithDiscount={taxWithDiscount}
@@ -517,8 +517,8 @@ const AppointmentDetails = () => {
             countryCode={countryCode}
             setDiscountDetails={setDiscountDetails}
             discountDetails={discountDetails}
-            isDiscount={isDiscount}
-            setIsDiscount={setIsDiscount}
+            discountAmount={discountAmount}
+            setDiscountAmount={setDiscountAmount}
             selectedDiscount={selectedDiscount}
             setSelectedDiscount={setSelectedDiscount}
             taxWithDiscount={taxWithDiscount}

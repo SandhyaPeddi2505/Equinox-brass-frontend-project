@@ -27,8 +27,8 @@ function EditExistingServices({
   gratuityData,
   fetchEventDetails,
   discountDetails,
-  isDiscount,
-  setIsDiscount,
+  discountAmount,
+  setDiscountAmount,
   selectedDiscount,
   setSelectedDiscount,
   taxWithDiscount
@@ -207,8 +207,8 @@ function EditExistingServices({
           isServiceOrAddonAvailableInPackages={isServiceOrAddonAvailableInPackages}
           setGratuityDetails={setGratuityDetails}
           discountData={discountDetails}
-          isDiscount={isDiscount}
-          setIsDiscount={setIsDiscount}
+          discountAmount={discountAmount}
+          setDiscountAmount={setDiscountAmount}
           setSelectedDiscount={setSelectedDiscount}
           selectedDiscount={selectedDiscount}
           initialDiscountValue={initialDiscountValue}
@@ -237,9 +237,12 @@ function EditExistingServices({
     const hasAddons = customerData?.serviceDetail?.addons?.length > 0;
     const gratuityData = customerData?.servicePaymentDetails?.gratuity;
     const isGratuityNotEdited = isDisableGratuitySave(gratuityDetails, gratuityData);
-
+    let isDiscountNotUpdated = true;
+    if (customerData?.servicePaymentDetails?.discounts?.discountCodeId !== selectedDiscount?.discountCodeId) {
+      isDiscountNotUpdated = false;
+    }
     return (currentStep === 0 && !Number(selectedService)) || (currentStep === 2 && isServiceSelected && hasAddons)
-      ? areArraysOfObjectsEqual(existingAddons, newAddons) && isGratuityNotEdited
+      ? areArraysOfObjectsEqual(existingAddons, newAddons) && isGratuityNotEdited && isDiscountNotUpdated
       : false;
   };
   return (

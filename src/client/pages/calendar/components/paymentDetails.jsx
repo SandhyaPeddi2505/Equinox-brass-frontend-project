@@ -63,8 +63,8 @@ function PaymentDetails({
   setIsGratuityUpdated,
   countryCode,
   discountDetails,
-  isDiscount,
-  setIsDiscount,
+  discountAmount,
+  setDiscountAmount,
   selectedDiscount,
   setSelectedDiscount,
   selectedServiceData,
@@ -391,12 +391,12 @@ function PaymentDetails({
   };
   const handleMenuItemClick = (item) => {
     setSelectedDiscount(item);
-    setIsDiscount(item?.discountAmount);
+    setDiscountAmount(item?.discountAmount);
     setAnchorEl(null); // Close the menu
   };
 
-  const discountAmount = calculateDiscount(isDiscount, subTotal, null)?.discountedAmount;
-  const afterDiscount = getPriceFormat(subTotal) - discountAmount?.toFixed(2);
+  const calculatedDiscountAmount = calculateDiscount(discountAmount, subTotal, null)?.discountedAmount;
+  const afterDiscount = getPriceFormat(subTotal) - calculatedDiscountAmount?.toFixed(2);
   const taxOnDiscount = calculateDiscount(
     serviceDetails?.taxPercentage,
     afterDiscount,
@@ -706,7 +706,7 @@ function PaymentDetails({
             <Grid item lg={6} md={6} sx={{ ...CalendarStyles().gridAlignEnd, ...CalendarStyles().paymentGridPadding }}>
               <Typography sx={CalendarStyles().paymentValue}>
                 {currencyCode}
-                {isDiscount > 0 ? taxWithDiscount : getPriceFormat(totalTaxAmount.current)}
+                {discountAmount > 0 ? taxWithDiscount : getPriceFormat(totalTaxAmount.current)}
               </Typography>
             </Grid>
             <Grid
@@ -755,13 +755,13 @@ function PaymentDetails({
                 <>
                   <Box sx={{ display: "flex", justifyContent: "end" }}>
                     <Typography sx={CalendarStyles().paymentValue}>
-                      {discountAmount > 0 ? `- (${discountAmount?.toFixed(2)})` : 0}
+                      {calculatedDiscountAmount > 0 ? `- (${calculatedDiscountAmount?.toFixed(2)})` : 0}
                     </Typography>
                     <Close
                       sx={AppointmentStyles().rateCloseButton}
                       onClick={() => {
                         setSelectedDiscount(null);
-                        setIsDiscount(0);
+                        setDiscountAmount(0);
                       }}
                     />
                   </Box>
@@ -871,7 +871,7 @@ function PaymentDetails({
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
               <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>
                 {currencyCode}
-                {isDiscount > 0
+                {discountAmount > 0
                   ? (
                       parseFloat(afterDiscount) +
                       (parseFloat(taxWithDiscount) + parseFloat(getPriceFormat(gratuityAmount)))

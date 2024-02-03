@@ -220,7 +220,7 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
   }
   return total;
 }
-export function getServicesTotalTax(services, validServices, servicesWithRecurring, isDiscount) {
+export function getServicesTotalTax(services, validServices, servicesWithRecurring, discountAmount) {
   let totalTax = 0;
   if (services.length) {
     services.forEach((item) => {
@@ -238,7 +238,7 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
               if (!eachAddon?.isPackageAddon) {
                 const addonRate = Number(eachAddon?.rate || 0);
                 const addonTax = Number(eachAddon?.tax?.tax || 0);
-                const discountedRate = calculateDiscount(isDiscount, addonRate, null)?.discountedTotal; // Applying discount
+                const discountedRate = calculateDiscount(discountAmount, addonRate, null)?.discountedTotal; // Applying discount
 
                 acc += (addonTax * discountedRate) / 100;
               }
@@ -247,8 +247,8 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
           }
           if (!validServiceData?.isPackage) {
             // Service tax
-            const basePrice = isDiscount
-              ? calculateDiscount(isDiscount, item?.basePrice, null)?.discountedTotal
+            const basePrice = discountAmount
+              ? calculateDiscount(discountAmount, item?.basePrice, null)?.discountedTotal
               : item?.basePrice;
             totalTax += (Number(basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
           }
@@ -592,13 +592,12 @@ export const getAddOnsPackageData = (servicePackageData, service, countryCode) =
 
 export const calculateDiscount = (discount, amount, recurring) => {
   const servicesAmount = recurring !== null ? Number(recurring) : Number(amount);
-  console.log("serviceTotal: " + servicesAmount);
   if (discount === 0) {
     return { discountedTotal: amount, discountedAmount: 0 };
   } else if (discount > 0 && (amount > 0 || recurring)) {
-    const discountAmount = servicesAmount * (discount / 100);
-    const discountedTotal = servicesAmount - discountAmount;
-    return { discountedTotal: Number(discountedTotal), discountedAmount: Number(discountAmount) };
+    const calculatedDiscountAmount = servicesAmount * (discount / 100);
+    const discountedTotal = servicesAmount - calculatedDiscountAmount;
+    return { discountedTotal: Number(discountedTotal), discountedAmount: Number(calculatedDiscountAmount) };
   } else {
     return { discountedTotal: 0, discountedAmount: 0 };
   }

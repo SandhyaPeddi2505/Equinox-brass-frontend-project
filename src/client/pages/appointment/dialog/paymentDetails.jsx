@@ -25,7 +25,7 @@ function PaymentDetails({
   setIsSkipCard,
   isCardAdded,
   isBtnEnable,
-  isDiscount,
+  discountAmount,
   grandTotalValue,
   calculateGrandTotal
 }) {
@@ -225,7 +225,7 @@ function PaymentDetails({
         <Typography sx={AppointmentStyles().paymentCardDescription}>
           {" "}
           {locales[language].PLEASE_SELECT_CARD} {currencyCode}
-          {isDiscount > 0 ? grandTotalValue : calculateGrandTotal()}
+          {discountAmount > 0 ? grandTotalValue : calculateGrandTotal()}
         </Typography>
         <RadioGroup
           onChange={handleCardChange}

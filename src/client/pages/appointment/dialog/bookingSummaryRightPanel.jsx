@@ -57,8 +57,8 @@ function BookingSummaryRightPanel({
   isDisableFormValues,
   isUpdateAppointment,
   currencyCode,
-  isDiscount,
-  setIsDiscount,
+  discountAmount,
+  setDiscountAmount,
   selectedDiscount,
   setSelectedDiscount,
   calculateDiscount,
@@ -132,17 +132,17 @@ function BookingSummaryRightPanel({
   };
   const handleMenuItemClick = (item) => {
     setSelectedDiscount(item);
-    setIsDiscount(item?.discountAmount);
+    setDiscountAmount(item?.discountAmount);
     setAnchorEl(null); // Close the menu
   };
-  const discountAmount = calculateDiscount(
-    isDiscount,
+  const calculatedDiscountAmount = calculateDiscount(
+    discountAmount,
     servicesTotalAmount,
     totalServiceAmountForSingleOccurance
   )?.discountedAmount;
   const taxAfterDiscount =
-    isDiscount > 0
-      ? getPriceFormat(servicesTotalAmount) - discountAmount?.toFixed(2)
+    discountAmount > 0
+      ? getPriceFormat(servicesTotalAmount) - calculatedDiscountAmount?.toFixed(2)
       : getPriceFormat(servicesTotalAmount) || 0;
 
   return (
@@ -425,7 +425,7 @@ function BookingSummaryRightPanel({
                 })}
               </Box>
             </Collapse>
-            {isDiscount > 0 ? (
+            {discountAmount > 0 ? (
               <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
                 <img src={InfoIcon} />
                 <Typography sx={{ fontSize: "12px" }}>
@@ -489,13 +489,13 @@ function BookingSummaryRightPanel({
                   <Box sx={{ display: "flex", justifyContent: "end" }}>
                     <Typography variant="caption" sx={AppointmentStyles().subTotalTaxText}>
                       {/* discounted percent here */}
-                      {discountAmount > 0 ? `- (${discountAmount?.toFixed(2)})` : 0}
+                      {calculatedDiscountAmount > 0 ? `- (${calculatedDiscountAmount?.toFixed(2)})` : 0}
                     </Typography>
                     <Close
                       sx={AppointmentStyles().rateCloseButton}
                       onClick={() => {
                         setSelectedDiscount(null);
-                        setIsDiscount(0);
+                        setDiscountAmount(0);
                       }}
                     />
                   </Box>
@@ -650,7 +650,7 @@ function BookingSummaryRightPanel({
           <Typography sx={AppointmentStyles().summaryTotal}> {locales[language].GRAND_TOTAL}</Typography>
           <Typography sx={AppointmentStyles().summaryTotal}>
             {currencyCode}
-            {isDiscount > 0 ? grandTotalValue : calculateGrandTotal()}
+            {discountAmount > 0 ? grandTotalValue : calculateGrandTotal()}
           </Typography>
         </Box>
         {recurringDetails?.length ? (
