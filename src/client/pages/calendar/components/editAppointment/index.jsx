@@ -25,12 +25,19 @@ function EditExistingServices({
   servicePackageData,
   currencyCode,
   gratuityData,
-  fetchEventDetails
+  fetchEventDetails,
+  discountDetails,
+  discountAmount,
+  setDiscountAmount,
+  selectedDiscount,
+  setSelectedDiscount,
+  taxWithDiscount
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const initialDiscountValue = appointmentDetails?.customer?.servicePaymentDetails?.discounts;
   const appointmentDate = appointmentDetails?.appointmentDate;
   const customerData = appointmentDetails?.customer;
   const practitionerData = appointmentDetails?.customer?.serviceDetail?.practitioner;
@@ -71,6 +78,9 @@ function EditExistingServices({
 
   const onSubmit = (data) => {
     const payload = {
+      discountCode: selectedDiscount?.discountCodeId
+        ? Number(selectedDiscount?.discountCodeId)
+        : Number(initialDiscountValue?.discountCodeId) || null,
       paySourceId: appointmentDetails?.paysourceId,
       validationOnly: false,
       events: {
@@ -196,6 +206,13 @@ function EditExistingServices({
           gratuityData={gratuityData}
           isServiceOrAddonAvailableInPackages={isServiceOrAddonAvailableInPackages}
           setGratuityDetails={setGratuityDetails}
+          discountData={discountDetails}
+          discountAmount={discountAmount}
+          setDiscountAmount={setDiscountAmount}
+          setSelectedDiscount={setSelectedDiscount}
+          selectedDiscount={selectedDiscount}
+          initialDiscountValue={initialDiscountValue}
+          taxWithDiscount={taxWithDiscount}
         />
       )
     }
@@ -220,9 +237,12 @@ function EditExistingServices({
     const hasAddons = customerData?.serviceDetail?.addons?.length > 0;
     const gratuityData = customerData?.servicePaymentDetails?.gratuity;
     const isGratuityNotEdited = isDisableGratuitySave(gratuityDetails, gratuityData);
-
+    let isDiscountNotUpdated = true;
+    if (customerData?.servicePaymentDetails?.discounts?.discountCodeId !== selectedDiscount?.discountCodeId) {
+      isDiscountNotUpdated = false;
+    }
     return (currentStep === 0 && !Number(selectedService)) || (currentStep === 2 && isServiceSelected && hasAddons)
-      ? areArraysOfObjectsEqual(existingAddons, newAddons) && isGratuityNotEdited
+      ? areArraysOfObjectsEqual(existingAddons, newAddons) && isGratuityNotEdited && isDiscountNotUpdated
       : false;
   };
   return (
