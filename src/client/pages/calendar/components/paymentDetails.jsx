@@ -715,26 +715,31 @@ function PaymentDetails({
               md={6}
               sx={{ ...CalendarStyles().gridAlignStart, ...CalendarStyles().paymentGridPadding }}
             >
-              {discountDetails?.discounts?.length > 0 && (
+              {selectedDiscount && (
                 <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                  <Typography sx={CalendarStyles().collapseTablePurchaseText} onClick={handleClickDiscount}>
+                  <Typography sx={CalendarStyles().collapseTablePurchaseText} /* onClick={handleClickDiscount} */>
                     {selectedDiscount?.name ? (
                       `Discounts (${selectedDiscount?.name})`
                     ) : (
                       <>
                         Discount
-                        <IconButton
+                        {
+                          // keeping this as commented as this will be needed in future versions
+                          /* <IconButton
                           sx={{ paddingTop: "0" }}
                           aria-label="expand row"
                           size="small"
                           onClick={handleClickDiscount}
                         >
                           <KeyboardArrowDown />
-                        </IconButton>
+                        </IconButton> */
+                        }
                       </>
                     )}
                   </Typography>
-                  <Menu
+                  {
+                    // keeping this as commented as this will be needed in future versions
+                    /* <Menu
                     id="basic-menu"
                     anchorEl={anchorEl}
                     open={open}
@@ -746,7 +751,8 @@ function PaymentDetails({
                         {item?.name}
                       </MenuItem>
                     ))}
-                  </Menu>
+                  </Menu> */
+                  }
                 </Box>
               )}
             </Grid>
@@ -757,13 +763,17 @@ function PaymentDetails({
                     <Typography sx={CalendarStyles().paymentValue}>
                       {calculatedDiscountAmount > 0 ? `- (${calculatedDiscountAmount?.toFixed(2)})` : 0}
                     </Typography>
-                    <Close
+
+                    {
+                      // keeping this as commented as this will be needed in future versions
+                      /* <Close
                       sx={AppointmentStyles().rateCloseButton}
                       onClick={() => {
                         setSelectedDiscount(null);
                         setDiscountAmount(0);
                       }}
-                    />
+                    /> */
+                    }
                   </Box>
                 </>
               )}
