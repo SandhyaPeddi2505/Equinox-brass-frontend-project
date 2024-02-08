@@ -82,6 +82,7 @@ const AppointmentDetails = () => {
   const [selectedDiscountDetails, setSelectedDiscountDetails] = useState(null);
   const [servicePackageData, setServicePackageData] = useState(null);
   const [taxWithDiscount, setTaxWithDiscount] = useState(null);
+  const [taxWithDiscountDetails, setTaxWithDiscountDetails] = useState(null);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -193,6 +194,27 @@ const AppointmentDetails = () => {
     }
     setTaxWithDiscount(Number(totalTax).toFixed(2));
   }, [discountAmount, customerData]);
+
+  useEffect(() => {
+    let subTotal = 0;
+    let totalTax = 0;
+    const servicesTax = Number(customerData?.serviceDetail?.taxPercentage);
+    if (servicesTax && discountAmount) {
+      subTotal +=
+        Number(customerData?.serviceDetail?.rate) - (Number(customerData?.serviceDetail?.rate) * discountAmount) / 100;
+      totalTax = (subTotal * servicesTax) / 100;
+    }
+    if (customerData.serviceDetail?.addons?.length) {
+      customerData.serviceDetail?.addons?.map((item) => {
+        let addonsSubTotal = 0;
+        if (item.taxPercentage && discountAmount) {
+          addonsSubTotal += Number(item?.rate) - (Number(item?.rate) * discountAmount) / 100;
+          totalTax += (addonsSubTotal * Number(item?.taxPercentage)) / 100;
+        }
+      });
+    }
+    setTaxWithDiscountDetails(Number(totalTax).toFixed(2));
+  }, [customerData]);
 
   const getServicePackageDetails = (locationId, clientId) => {
     setIsLoading(true);
@@ -526,7 +548,8 @@ const AppointmentDetails = () => {
             // setDiscountAmount={setDiscountAmount} //Keeping this commented as required in upcomming feature
             selectedDiscount={selectedDiscountDetails}
             // setSelectedDiscount={setSelectedDiscount} //Keeping this commented as required in upcomming feature
-            taxWithDiscount={taxWithDiscount}
+            // taxWithDiscount={taxWithDiscount} //Keeping this commented as required in upcomming feature
+            taxWithDiscount={taxWithDiscountDetails}
           />
         </Grid>
       </Grid>
