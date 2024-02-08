@@ -84,17 +84,52 @@ export default function EditBookingSummary({
       (sum, x) => sum + Number(x?.isPackageAddon ? 0 : (x?.rate / 100) * Number(x?.taxPercentage || 0)),
       0
     );
+
     const serviceTax = selectedServiceData?.isServicePackage
       ? 0
       : Number((selectedServiceData?.rate / 100) * Number(selectedServiceData?.taxPercentage || 0));
-    setTotalTax(addOnsTax + serviceTax);
-    setGrandTotal(addOnsTax + serviceTax + subTotal + Number(gratuityAmount));
+
+    let taxAmount = 0;
+    if (discountAmount > 0) {
+      taxAmount = calculateTax();
+    } else {
+      taxAmount = addOnsTax + serviceTax;
+    }
+    const grandTotal = (
+      Number(taxAmount) +
+      Number(subTotal) +
+      Number(gratuityAmount) -
+      calculateDiscount(discountAmount, subTotal, null)?.discountedAmount
+    ).toFixed(2);
+    setGrandTotal(grandTotal);
+  };
+
+  const calculateTax = () => {
+    let subTotal = 0;
+    let totalTax = 0;
+    const servicesTax = Number(selectedServiceData?.taxPercentage);
+    if (servicesTax && discountAmount) {
+      subTotal += Number(selectedServiceData?.rate) - (Number(selectedServiceData?.rate) * discountAmount) / 100;
+      totalTax = (subTotal * servicesTax) / 100;
+    }
+    if (serviceAddOns?.length) {
+      serviceAddOns?.map((item) => {
+        let addonsSubTotal = 0;
+        if (item.taxPercentage && discountAmount) {
+          addonsSubTotal += Number(item?.rate) - (Number(item?.rate) * discountAmount) / 100;
+          totalTax += (addonsSubTotal * Number(item?.taxPercentage)) / 100;
+        }
+      });
+    }
+    setTotalTax(Number(totalTax).toFixed(2));
+    return Number(totalTax).toFixed(2);
   };
 
   useEffect(() => {
     calculateSubTotal();
+    calculateTax();
     calculateGrandTotal();
-  }, [serviceAddOns, selectedServiceData, subTotal, gratuityAmount]);
+  }, [serviceAddOns, selectedServiceData, subTotal, gratuityAmount, discountAmount]);
   // calculating gratuity
   useEffect(() => {
     if (gratuityType === GRATUITY.CASH) {
@@ -299,7 +334,7 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingDigitStyle}>
           {currencyCode}
-          {discountAmount > 0 ? taxWithDiscount : getPriceFormat(totalTax)}
+          {getPriceFormat(totalTax)}
         </Grid>
         <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}></Grid>
         <Grid item lg={12}>
@@ -344,12 +379,7 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingGrandTotalValue}>
           {currencyCode}
-          {discountAmount > 0
-            ? (
-                parseFloat(afterDiscount) +
-                (parseFloat(taxWithDiscount) + parseFloat(getPriceFormat(gratuityAmount)))
-              )?.toFixed(2)
-            : Number(grandTotalBeforeDiscount)?.toFixed(2)}
+          {grandTotal}
         </Grid>
         <Grid item lg={1}></Grid>
       </Grid>
