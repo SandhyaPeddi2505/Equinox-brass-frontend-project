@@ -78,6 +78,8 @@ const AppointmentDetails = () => {
   const [discountDetails, setDiscountDetails] = useState([]);
   const [discountAmount, setDiscountAmount] = useState(0);
   const [selectedDiscount, setSelectedDiscount] = useState(null);
+  const [discountAmountDetail, setDiscountAmountDetail] = useState(0);
+  const [selectedDiscountDetails, setSelectedDiscountDetails] = useState(null);
   const [servicePackageData, setServicePackageData] = useState(null);
   const [taxWithDiscount, setTaxWithDiscount] = useState(null);
   const navigate = useNavigate();
@@ -152,7 +154,9 @@ const AppointmentDetails = () => {
           setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
           setIsPastAppointment(isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
           setDiscountAmount(resp?.customer?.servicePaymentDetails?.discounts?.discountAmount);
+          setDiscountAmountDetail(resp?.customer?.servicePaymentDetails?.discounts?.discountAmount);
           setSelectedDiscount(resp?.customer?.servicePaymentDetails?.discounts);
+          setSelectedDiscountDetails(resp?.customer?.servicePaymentDetails?.discounts);
         } else {
           setIsLoading(false);
         }
@@ -515,12 +519,13 @@ const AppointmentDetails = () => {
             servicePackageData={servicePackageData}
             setIsGratuityUpdated={setIsGratuityUpdated}
             countryCode={countryCode}
-            setDiscountDetails={setDiscountDetails}
+            // setDiscountDetails={setDiscountDetails} //Keeping this commented as required in upcomming feature
             discountDetails={discountDetails}
-            discountAmount={discountAmount}
-            setDiscountAmount={setDiscountAmount}
-            selectedDiscount={selectedDiscount}
-            setSelectedDiscount={setSelectedDiscount}
+            // discountAmount={discountAmount} //Keeping this commented as required in upcomming feature
+            discountAmount={discountAmountDetail}
+            // setDiscountAmount={setDiscountAmount} //Keeping this commented as required in upcomming feature
+            selectedDiscount={selectedDiscountDetails}
+            // setSelectedDiscount={setSelectedDiscount} //Keeping this commented as required in upcomming feature
             taxWithDiscount={taxWithDiscount}
           />
         </Grid>
