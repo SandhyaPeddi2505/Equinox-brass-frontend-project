@@ -111,6 +111,10 @@ export default function EditBookingSummary({
     if (servicesTax && discountAmount) {
       subTotal += Number(selectedServiceData?.rate) - (Number(selectedServiceData?.rate) * discountAmount) / 100;
       totalTax = (subTotal * servicesTax) / 100;
+    } else {
+      totalTax = selectedServiceData?.isServicePackage
+        ? 0
+        : Number((selectedServiceData?.rate / 100) * Number(selectedServiceData?.taxPercentage || 0));
     }
     if (serviceAddOns?.length) {
       serviceAddOns?.map((item) => {
@@ -118,6 +122,8 @@ export default function EditBookingSummary({
         if (item.taxPercentage && discountAmount) {
           addonsSubTotal += Number(item?.rate) - (Number(item?.rate) * discountAmount) / 100;
           totalTax += (addonsSubTotal * Number(item?.taxPercentage)) / 100;
+        } else {
+          totalTax += (item?.rate / 100) * Number(item?.taxPercentage || 0);
         }
       });
     }
