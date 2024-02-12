@@ -13,7 +13,7 @@ import {
   Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, clientGenders } from "@config/app-config";
+import { REGEX, clientGenders, DATE_CONFIG } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
@@ -26,13 +26,14 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { closeSnackBar } from "@redux/slices/global";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { decryptBase64ToJSONArray, getSelectedCountryCode } from "@utils/common";
 import { get as _get, sortBy as _sortBy } from "lodash";
 import { locales } from "@translations";
 import moment from "moment/moment";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
 import Backdrop from "@components/loader";
+import { getDateFormatByCountry } from "@utils/date";
 
 const AddNewClient = (props) => {
   const {
@@ -64,7 +65,7 @@ const AddNewClient = (props) => {
   const [findYear, setYear] = useState(false);
   const theme = useTheme();
   const [loading, setLoading] = useState(false);
-
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).mui_format1;
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
@@ -180,6 +181,7 @@ const AddNewClient = (props) => {
   const onSubmit = (data) => {
     setaddClicked(true);
     setLoading(true);
+    const formatedDate = moment(data.birthDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const AddNewClientObj = {
       firstName: data.first_name,
       lastName: data.last_name,
@@ -190,7 +192,7 @@ const AddNewClient = (props) => {
       phoneNo: data.phone,
       alternatePhone: data.alternatePhone,
       defaultLocation: defaultLocation?.locationName,
-      birthDate: data.birthDate,
+      birthDate: formatedDate,
       addressLine1: data.Address,
       city: data.city,
       countryId,
@@ -372,6 +374,7 @@ const AddNewClient = (props) => {
                                   clientYear(event);
                                 }}
                                 inputProps={{ min: 0, style: { textAlign: "center" } }}
+                                format={dateFormat}
                                 renderInput={(params) => <TextField {...params} sx={ClientStyles().dialogTextField} />}
                               />
                               <Box sx={ClientStyles().errorMessage}>

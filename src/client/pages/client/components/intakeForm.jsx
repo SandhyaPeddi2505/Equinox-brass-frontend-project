@@ -13,7 +13,7 @@ import { decryptBase64ToJSONArray, getSelectedCountryCode } from "@utils/common"
 import moment from "moment";
 import { getDateFormatByCountry } from "@utils/date";
 import { locales } from "@translations";
-import { convertTimeToUTC } from "../../../utils/date";
+import { isEmpty, has as _has } from "lodash";
 
 function intakeForm() {
   const [formDetails, setFormDetails] = useState(null);
@@ -111,6 +111,10 @@ function intakeForm() {
       }
     }, 1000);
   };
+  let selectedSpaLocaion;
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
+  }
   return (
     <>
       {isLoading ? (
@@ -137,7 +141,9 @@ function intakeForm() {
                   {formDetails?.submittedDate && (
                     <>
                       {moment(formDetails?.submittedDate).format(dateFormat)}{" "}
-                      {convertTimeToUTC(formDetails?.submittedDate, "", DATE_CONFIG.TIME_FORMAT_AM_PM)}
+                      {moment
+                        .tz(formDetails?.submittedDate, DATE_CONFIG.TIME_FORMAT_AM_PM, selectedSpaLocaion?.timezone)
+                        .format(DATE_CONFIG.TIME_FORMAT_AM_PM)}
                     </>
                   )}
                 </span>

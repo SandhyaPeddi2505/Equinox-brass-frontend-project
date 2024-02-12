@@ -140,6 +140,7 @@ export default function EditServiceGroupDialog(props) {
           })
         );
         dispatch(getServiceGroups());
+        setRefreshServiceGroup((state) => !state);
         reset();
         setImgValue(undefined);
         handleClose();

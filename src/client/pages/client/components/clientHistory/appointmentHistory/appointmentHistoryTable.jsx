@@ -17,7 +17,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TablePagination from "@mui/material/TablePagination";
 import TableRow from "@mui/material/TableRow";
-import { first as _first } from "lodash";
+import { first as _first, get as _get } from "lodash";
 import { getCurrencyByCountryCode, renderAppointmentStatus } from "@utils/common.js";
 import moment from "moment";
 import { useSelector } from "react-redux";
@@ -34,17 +34,45 @@ function Row(props) {
   const timezone = _first(locations?.filter((location) => location.id === row.locationId))?.timezone;
   const countryCurrancy = getCurrencyByCountryCode(row?.paymentDetails?.countryCode);
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
-
-  let addOnAmount = 0;
-  row?.serviceDetails?.map((service) =>
-    service.addons?.map((addon) => {
-      addOnAmount = addOnAmount + (addon?.rate || 0) + (addon?.taxAmount || 0);
-    })
-  );
+  const discountAmount = row?.paymentDetails?.discounts?.discountAmount || 0;
+  const gratuityAmount = row?.paymentDetails?.gratuity || 0;
+  let serviceTotal = 0;
+  let addonTotal = 0;
+  let subTotal = 0;
+  let totalTax = 0;
+  row?.serviceDetails?.map((service) => {
+    serviceTotal += Number(service?.price);
+    if (discountAmount > 0) {
+      subTotal += Number(service?.price) - (Number(service?.price) * discountAmount) / 100;
+      totalTax = (subTotal * service?.taxPercentage) / 100;
+    } else {
+      totalTax = Number((service?.price / 100) * Number(service?.taxPercentage || 0));
+    }
+  });
+  row?.serviceDetails?.map((service) => {
+    service?.addons?.map((addon) => {
+      let addonsSubTotal = 0;
+      addonTotal += Number(addon?.rate);
+      if (discountAmount > 0) {
+        addonsSubTotal += Number(addon?.rate) - (Number(addon?.rate) * discountAmount) / 100;
+        totalTax += (addonsSubTotal * addon.taxPercentage) / 100;
+      } else {
+        totalTax += Number((addon?.rate / 100) * Number(addon.taxPercentage || 0));
+      }
+    });
+  });
   const isApptCompleted = moment.tz(row.dateAndTime, timezone).isBefore(moment.tz(new Date(), timezone));
   const apptDate = moment.tz(row.dateAndTime, timezone).format(dateFormat);
   const apptTime = moment.tz(row.dateAndTime, timezone).format(TIME_FORMAT.TIME);
-  const totalAmount = parseFloat((row?.paymentDetails?.grandTotal + addOnAmount).toFixed(2));
+  const subTotalAmount = _get(row, "serviceDetails[0].subTotal");
+  const discountOnSubTotal =
+    row?.paymentDetails?.discounts?.discountAmount > 0
+      ? parseFloat((Number(subTotalAmount) * Number(row?.paymentDetails?.discounts?.discountAmount)) / 100).toFixed(2)
+      : 0;
+  const totalAmount =
+    discountOnSubTotal > 0
+      ? parseFloat((serviceTotal + addonTotal + totalTax + gratuityAmount - discountOnSubTotal).toFixed(2))
+      : parseFloat((serviceTotal + addonTotal + totalTax + gratuityAmount ?? 0).toFixed(2));
 
   return (
     <React.Fragment>
@@ -77,7 +105,9 @@ function Row(props) {
               handleRebook={handleRebook}
               mainData={row}
               countryCurrancy={countryCurrancy}
+              totalTax={totalTax.toFixed(2)}
               totalAmount={totalAmount}
+              discountOnSubTotal={discountOnSubTotal}
             />
           </Collapse>
         </TableCell>
@@ -108,7 +138,6 @@ export default function AppointmentHistoryTable(props) {
   const { cell, appointmentHistoryData, handleRebook, page, setPage } = props;
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
-
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };

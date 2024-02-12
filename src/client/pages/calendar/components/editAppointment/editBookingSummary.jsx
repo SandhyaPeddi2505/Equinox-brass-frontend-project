@@ -1,17 +1,17 @@
 import React, { useState, useEffect } from "react";
-import { Box, Divider, Grid, Typography, Collapse } from "@mui/material";
+import { Box, Divider, Grid, Typography, Collapse, Menu, IconButton, MenuItem } from "@mui/material";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import InfoIcon from "@assets/images/svg/info-icon.svg";
 import { Close, KeyboardArrowDown } from "@mui/icons-material";
 import CalendarStyles from "@pages/calendar/calendarStyleConstants";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { CALCULATION_UNITS, REGEX } from "@config/app-config";
-import { getPriceFormat, getGratuityType, getFullServiceName } from "@utils/appointment";
+import { CALCULATION_UNITS, REGEX, GRATUITY, GRATUITY_PERCENTAGES } from "@config/app-config";
+import { getPriceFormat, getGratuityType, getFullServiceName, calculateDiscount } from "@utils/appointment";
 import EditGratuity from "./editGratuity";
 import { getServicePackageNote } from "@utils/appointmentTabs";
-import { GRATUITY } from "@config/app-config";
-import { GRATUITY_PERCENTAGES } from "@config/app-config";
+import { isEmpty } from "lodash";
 
 export default function EditBookingSummary({
   selectedServiceData,
@@ -19,8 +19,16 @@ export default function EditBookingSummary({
   setServiceAddOns,
   currencyCode,
   gratuityData,
-  setGratuityDetails
+  setGratuityDetails,
+  discountData,
+  discountAmount,
+  setDiscountAmount,
+  selectedDiscount,
+  setSelectedDiscount,
+  taxWithDiscount
 }) {
+  const [anchorEl, setAnchorEl] = useState(null);
+  const open = Boolean(anchorEl);
   const [isGratuityOpen, setIsGratuityOpen] = useState(false);
   const [customGratuityType, setCustomGratuityType] = useState(currencyCode);
   const [customGratuityValue, setCustomGratuityValue] = useState(
@@ -76,17 +84,58 @@ export default function EditBookingSummary({
       (sum, x) => sum + Number(x?.isPackageAddon ? 0 : (x?.rate / 100) * Number(x?.taxPercentage || 0)),
       0
     );
+
     const serviceTax = selectedServiceData?.isServicePackage
       ? 0
       : Number((selectedServiceData?.rate / 100) * Number(selectedServiceData?.taxPercentage || 0));
-    setTotalTax(addOnsTax + serviceTax);
-    setGrandTotal(addOnsTax + serviceTax + subTotal + Number(gratuityAmount));
+
+    let taxAmount = 0;
+    if (discountAmount > 0) {
+      taxAmount = calculateTax();
+    } else {
+      taxAmount = addOnsTax + serviceTax;
+    }
+    const grandTotal = (
+      Number(taxAmount) +
+      Number(subTotal) +
+      Number(gratuityAmount) -
+      calculateDiscount(discountAmount, subTotal, null)?.discountedAmount
+    ).toFixed(2);
+    setGrandTotal(grandTotal);
+  };
+
+  const calculateTax = () => {
+    let subTotal = 0;
+    let totalTax = 0;
+    const servicesTax = Number(selectedServiceData?.taxPercentage);
+    if (servicesTax && discountAmount) {
+      subTotal += Number(selectedServiceData?.rate) - (Number(selectedServiceData?.rate) * discountAmount) / 100;
+      totalTax = (subTotal * servicesTax) / 100;
+    } else {
+      totalTax = selectedServiceData?.isServicePackage
+        ? 0
+        : Number((selectedServiceData?.rate / 100) * Number(selectedServiceData?.taxPercentage || 0));
+    }
+    if (serviceAddOns?.length) {
+      serviceAddOns?.map((item) => {
+        let addonsSubTotal = 0;
+        if (item.taxPercentage && discountAmount) {
+          addonsSubTotal += Number(item?.rate) - (Number(item?.rate) * discountAmount) / 100;
+          totalTax += (addonsSubTotal * Number(item?.taxPercentage)) / 100;
+        } else {
+          totalTax += (item?.rate / 100) * Number(item?.taxPercentage || 0);
+        }
+      });
+    }
+    setTotalTax(Number(totalTax).toFixed(2));
+    return Number(totalTax).toFixed(2);
   };
 
   useEffect(() => {
     calculateSubTotal();
+    calculateTax();
     calculateGrandTotal();
-  }, [serviceAddOns, selectedServiceData, subTotal, gratuityAmount]);
+  }, [serviceAddOns, selectedServiceData, subTotal, gratuityAmount, discountAmount]);
   // calculating gratuity
   useEffect(() => {
     if (gratuityType === GRATUITY.CASH) {
@@ -116,6 +165,25 @@ export default function EditBookingSummary({
     hasDirectServices,
     language
   );
+  const handleClickDiscount = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleCloseDiscount = () => {
+    setAnchorEl(null);
+  };
+  const handleMenuItemClick = (item) => {
+    setSelectedDiscount(item);
+    setDiscountAmount(item?.discountAmount);
+    setAnchorEl(null); // Close the menu
+  };
+  const calculatedDiscountAmount = calculateDiscount(discountAmount, subTotal, null)?.discountedAmount;
+  const afterDiscount = getPriceFormat(subTotal) - calculatedDiscountAmount?.toFixed(2);
+  const taxOnDiscount = calculateDiscount(
+    selectedServiceData?.taxPercentage,
+    afterDiscount,
+    null
+  )?.discountedAmount?.toFixed(2);
+  const grandTotalBeforeDiscount = getPriceFormat(grandTotal);
 
   return (
     <Box>
@@ -201,6 +269,67 @@ export default function EditBookingSummary({
           {getPriceFormat(subTotal)}
         </Grid>
         <Grid item lg={1} sx={CalendarStyles().editBookingTextEnd}></Grid>
+        <Grid item lg={8} sx={CalendarStyles().editBookingDataLabel}>
+          {discountData?.discounts?.length > 0 && (
+            <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+              <Typography
+                sx={
+                  (AppointmentStyles().subTotalTaxText, !selectedDiscount?.name && AppointmentStyles().addMoreLinkText)
+                }
+                onClick={handleClickDiscount}
+              >
+                {selectedDiscount?.name ? (
+                  `Discounts (${selectedDiscount?.name})`
+                ) : (
+                  <>
+                    {locales[language].ADD_DISCOUNT}
+                    <IconButton
+                      sx={{ paddingTop: "0" }}
+                      aria-label="expand row"
+                      size="small"
+                      onClick={handleClickDiscount}
+                    >
+                      <KeyboardArrowDown />
+                    </IconButton>
+                  </>
+                )}
+              </Typography>
+              <Menu
+                id="basic-menu"
+                anchorEl={anchorEl}
+                open={open}
+                onClose={handleCloseDiscount}
+                MenuListProps={{ "aria-labelledby": "basic-button" }}
+              >
+                {discountData?.discounts?.map((item) => (
+                  <MenuItem key={item?.discountCodeId} onClick={() => handleMenuItemClick(item)}>
+                    {item?.name}
+                  </MenuItem>
+                ))}
+              </Menu>
+            </Box>
+          )}
+        </Grid>
+        <Grid item lg={3} sx={CalendarStyles().editBookingDigitStyle}>
+          {!isEmpty(selectedDiscount) && (
+            <>
+              <Box sx={{ display: "flex", justifyContent: "end" }}>
+                <Typography variant="caption" sx={AppointmentStyles().subTotalTaxText}>
+                  {/* discounted percent here */}
+                  {calculatedDiscountAmount > 0 ? `- (${calculatedDiscountAmount?.toFixed(2)})` : 0}
+                </Typography>
+                <Close
+                  sx={AppointmentStyles().rateCloseButton}
+                  onClick={() => {
+                    setSelectedDiscount(null);
+                    setDiscountAmount(0);
+                    // initial discount here if coming from api
+                  }}
+                />
+              </Box>
+            </>
+          )}
+        </Grid>
         <Grid item lg={12}>
           <Grid item lg={12}>
             <Divider></Divider>
@@ -256,7 +385,7 @@ export default function EditBookingSummary({
         </Grid>
         <Grid item lg={3} sx={CalendarStyles().editBookingGrandTotalValue}>
           {currencyCode}
-          {getPriceFormat(grandTotal)}
+          {grandTotal}
         </Grid>
         <Grid item lg={1}></Grid>
       </Grid>

@@ -35,8 +35,14 @@ export const getCurrencyByCountryCode = (countryCode) => {
     const countryCodeMap = COUNTRY_CODES_FOR_CURRENCY;
     const inputCountryCode = countryCode?.toUpperCase();
     const code = countryCodeMap[inputCountryCode];
-    const currencySymbol = new Intl.NumberFormat("en", { style: "currency", currency: code }).formatToParts(1)[0].value;
-    return currencySymbol;
+    try {
+      const currencySymbol = new Intl.NumberFormat("en", { style: "currency", currency: code }).formatToParts(1)[0]
+        .value;
+      return currencySymbol;
+    } catch (err) {
+      console.log(err);
+      return "";
+    }
   }
 };
 
@@ -50,7 +56,7 @@ export const getCurrencyByLocationId = (locationId, isDecryptedId) => {
 
 export const getCountryNameByCountryId = (countryId) => {
   const countries = JSON.parse(localStorage.getItem("app_meta"))?.countries;
-  if (countries) return countries && countries[countryId].name;
+  if (countries) return countries[countryId]?.name;
 };
 
 export const getCountryStateNameByIds = (countryId, stateId) => {

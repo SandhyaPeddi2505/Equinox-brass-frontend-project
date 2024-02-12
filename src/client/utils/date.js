@@ -54,7 +54,9 @@ export const isDateInRange = (inputDate, startDate, endDate) => {
 export const getDateISO = (date) => {
   return new Date(date).toISOString();
 };
-
+export const getEventDateInISO = (date) => {
+  return date.toISOString().split("T")[0];
+};
 export const getYearMonthDateFormat = (date, format) => {
   const dateFormat = format || DATE_CONFIG.YEAR_DATE_FORMAT;
   return moment(new Date(date)).format(dateFormat);
@@ -115,7 +117,7 @@ export function convertTimeToUTC(inputTime, timeZone = null, format) {
   return moment
     .tz(inputTime, DATE_CONFIG.HOUR_MINUTE, timeZone || selectedSpaLocaion?.timezone)
     .utc()
-    .format(format ? format : DATE_CONFIG.HOUR_MINUTE);
+    .format(format || DATE_CONFIG.HOUR_MINUTE);
 }
 
 // Converting to local time with and without given timezone

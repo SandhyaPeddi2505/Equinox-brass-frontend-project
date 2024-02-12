@@ -12,7 +12,7 @@ import { renderCardIcon } from "@utils/client";
 const AppointmentDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { mainData, countryCurrancy, totalAmount, handleRebook } = props;
+  const { mainData, countryCurrancy, totalTax, totalAmount, handleRebook, discountOnSubTotal } = props;
   const cardOnFileData = useSelector((state) => state.clientDetails?.data?.data)?.cardOnFile || [];
   const getPaymentCard = (paySourceId) => {
     return cardOnFileData?.length > 0 && cardOnFileData.find((e) => e.paySourceId === paySourceId);
@@ -149,6 +149,20 @@ const AppointmentDetailsComponent = (props) => {
                   {countryCurrancy} {mainData?.paymentDetails?.extraDiscount || 0}
                 </Typography>
               </Grid>
+              {discountOnSubTotal > 0 && (
+                <>
+                  <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
+                    <Typography sx={ClientStyles().collapseTablePurchaseText}>
+                      {locales[language].DISCOUNT} ({mainData?.paymentDetails?.discounts?.name})
+                    </Typography>
+                  </Grid>
+                  <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
+                    <Typography sx={ClientStyles().tableBody}>
+                      {countryCurrancy} {discountOnSubTotal || 0}
+                    </Typography>
+                  </Grid>
+                </>
+              )}
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].GRATUITY}</Typography>
               </Grid>
@@ -162,7 +176,7 @@ const AppointmentDetailsComponent = (props) => {
               </Grid>
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
                 <Typography sx={ClientStyles().tableBody}>
-                  {countryCurrancy} {mainData?.paymentDetails?.tax || 0}
+                  {countryCurrancy} {totalTax || 0}
                 </Typography>
               </Grid>
               <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
