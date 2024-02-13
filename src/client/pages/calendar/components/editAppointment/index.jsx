@@ -37,7 +37,9 @@ function EditExistingServices({
   const { language } = globalReducer;
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
-  const initialDiscountValue = appointmentDetails?.customer?.servicePaymentDetails?.discounts;
+  const [initialDiscountValue, setInitialDiscountValue] = useState(
+    appointmentDetails?.customer?.servicePaymentDetails?.discounts
+  );
   const appointmentDate = appointmentDetails?.appointmentDate;
   const customerData = appointmentDetails?.customer;
   const practitionerData = appointmentDetails?.customer?.serviceDetail?.practitioner;
@@ -212,6 +214,7 @@ function EditExistingServices({
           setSelectedDiscount={setSelectedDiscount}
           selectedDiscount={selectedDiscount}
           initialDiscountValue={initialDiscountValue}
+          setInitialDiscountValue={setInitialDiscountValue}
           taxWithDiscount={taxWithDiscount}
         />
       )
