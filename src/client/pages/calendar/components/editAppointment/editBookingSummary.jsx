@@ -25,7 +25,8 @@ export default function EditBookingSummary({
   setDiscountAmount,
   selectedDiscount,
   setSelectedDiscount,
-  taxWithDiscount
+  taxWithDiscount,
+  setInitialDiscountValue
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
@@ -323,6 +324,7 @@ export default function EditBookingSummary({
                   onClick={() => {
                     setSelectedDiscount(null);
                     setDiscountAmount(0);
+                    setInitialDiscountValue(null);
                     // initial discount here if coming from api
                   }}
                 />
