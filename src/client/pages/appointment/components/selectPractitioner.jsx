@@ -47,14 +47,14 @@ const SelectPractitioner = ({
   const [allPractitioners, setAllPractitioners] = useState([]);
   const [practitionersByServices, setPractitionersByServices] = useState([]);
   const [serviceId, setServiceId] = useState(null);
-  const [addonIds, setAddonIds] = useState(null);
+  const [addOnIds, setAddOnIds] = useState(null);
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
   const [trainerPref, setTrainerPref] = useState(null);
   useEffect(() => {
     if (serviceId && locationId) {
       setIsLoading(true);
-      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId, addonIds }))
+      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId, addOnIds }))
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
@@ -154,10 +154,10 @@ const SelectPractitioner = ({
   };
 
   const getGroupData = (groupId, serviceId) => {
-    const addonIds = getAddonIdsByService(groupId, serviceId);
-    setAddonIds(addonIds);
+    const addOnIds = getAddonIdsByService(groupId, serviceId);
+    setAddOnIds(addOnIds);
     setServiceId(serviceId);
-    setSelectedCriteria({ groupId, serviceId, addonIds });
+    setSelectedCriteria({ groupId, serviceId, addOnIds });
   };
   useEffect(() => {
     if (defaultService) {
@@ -171,14 +171,14 @@ const SelectPractitioner = ({
       const serviceGrp = _first(serviceSelectionGrouped);
       if (serviceGrp.serviceGroupId) {
         if (serviceGrp.services?.length && _first(serviceGrp.services)) {
-          const addonIds = getAddonIdsByService(serviceGrp.serviceGroupId, _first(serviceGrp.services)?.id);
+          const addOnIds = getAddonIdsByService(serviceGrp.serviceGroupId, _first(serviceGrp.services)?.id);
           setSelectedCriteria({
             serviceId: _first(serviceGrp.services)?.id,
             groupId: serviceGrp.serviceGroupId,
-            addonIds
+            addOnIds
           });
           setServiceId(_first(serviceGrp.services)?.id);
-          setAddonIds(_map(_first(serviceGrp.services)?.addOns, "id"));
+          setAddOnIds(_map(_first(serviceGrp.services)?.addOns, "id"));
         }
       }
     }
@@ -189,11 +189,11 @@ const SelectPractitioner = ({
       const serviceGrp = _first(serviceSelectionGrouped);
       if (serviceGrp.serviceGroupId) {
         if (serviceGrp.services?.length && _first(serviceGrp.services)) {
-          const addonIds = getAddonIdsByService(serviceGrp.serviceGroupId, _first(serviceGrp.services)?.id);
+          const addOnIds = getAddonIdsByService(serviceGrp.serviceGroupId, _first(serviceGrp.services)?.id);
           setSelectedCriteria({
             serviceId: _first(serviceGrp.services)?.id,
             groupId: serviceGrp.serviceGroupId,
-            addonIds
+            addOnIds
           });
           setServiceId(_first(serviceGrp.services)?.id);
         }

@@ -31,11 +31,11 @@ const Practitioner = ({
   const dispatch = useDispatch();
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
   const [isLoading, setIsLoading] = useState(false);
-  const [addonIds, setAddonIds] = useState(_map(addons, "id"));
+  const [addOnIds, setAddOnIds] = useState(_map(addons, "id"));
   useEffect(() => {
     if (serviceId && locationId) {
       setIsLoading(true);
-      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId, addonIds })) // 3339, 309 locationId, serviceId
+      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId, addOnIds })) // 3339, 309 locationId, serviceId
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
