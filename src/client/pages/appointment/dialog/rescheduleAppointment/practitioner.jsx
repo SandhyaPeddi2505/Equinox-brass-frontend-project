@@ -9,6 +9,7 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
 import { showSnackBar } from "@redux/slices/global";
 import Backdrop from "@components/loader";
+import { map as _map } from "lodash";
 import { getAnyGenderPractitioners } from "@utils/appointment";
 
 const Practitioner = ({
@@ -17,6 +18,7 @@ const Practitioner = ({
   selectedPractitioner,
   locationId,
   serviceId,
+  addons,
   isAny,
   setIsAny,
   practitionerData,
@@ -29,11 +31,11 @@ const Practitioner = ({
   const dispatch = useDispatch();
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
   const [isLoading, setIsLoading] = useState(false);
-
+  const [addonIds, setAddonIds] = useState(_map(addons, "id"));
   useEffect(() => {
     if (serviceId && locationId) {
       setIsLoading(true);
-      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId })) // 3339, 309 locationId, serviceId
+      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId, addonIds })) // 3339, 309 locationId, serviceId
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
