@@ -13,13 +13,12 @@ import { getTimeZoneAbbreviation, getDayDateFormatByCountry, getDateFormatByCoun
 import PropTypes from "prop-types";
 import { getSelectedCountryCode } from "@utils/common";
 
-function ServiceDetails({ service, timeZone, servicePackageData, countryCode }) {
+function ServiceDetails({ service, timeZone, servicePackageData, countryCode, bookedBy }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedPackageData, setSelectedPackageData] = useState({});
   const [addOnsPackageData, setAddOnsPackageData] = useState([]);
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
-
   useEffect(() => {
     if (servicePackageData && servicePackageData.length > 0) {
       setSelectedPackageData(getSelectedServicePackage(servicePackageData, service, countryCode));
@@ -115,6 +114,16 @@ function ServiceDetails({ service, timeZone, servicePackageData, countryCode }) 
           </Typography>
         </Box>
       </Grid>
+      {bookedBy && <Grid item lg={4} md={4}>
+        <Box sx={CalendarStyles().emailDataContainer}>
+          <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
+            {locales[language].BOOKED_BY}
+          </Typography>
+          <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
+            {bookedBy}
+          </Typography>
+        </Box>
+      </Grid>}
       <Grid item lg={12} md={12}>
         {!isAppointmentInPast && selectedPackageData?.quantity && selectedPackageData?.servicePackageName && (
           <>
