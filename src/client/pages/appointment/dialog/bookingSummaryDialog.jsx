@@ -38,7 +38,8 @@ const BookingSummaryDialog = ({
   services,
   isUpdateAppointment,
   handleCloseDialog,
-  setDefaultCriteria
+  setDefaultCriteria,
+  isRebookAppointment
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -339,7 +340,8 @@ const BookingSummaryDialog = ({
           });
           return eventDetails;
         })
-      : ""
+      : "",
+      isRebookEvent: isRebookAppointment ? true : false
   };
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {
