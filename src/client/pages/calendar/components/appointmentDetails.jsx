@@ -263,7 +263,7 @@ const AppointmentDetails = () => {
   const handleCheckIn = () => {
     const body = {
       params: {
-        isCheckIn: !customerData?.isCheckedIn,
+        isCheckIn: !isCheckIn,
         clientId: selectedEvent?.clientId,
         appointmentId: selectedEvent?.eventInstanceId,
         updatedBy: getCachedUser().username?.toLowerCase()
@@ -274,7 +274,7 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
-          setIsCheckIn(true);
+          setIsCheckIn(!isCheckIn);
         }
       })
       .catch((err) => {
@@ -416,7 +416,7 @@ const AppointmentDetails = () => {
                         {locales[language].CHECK_IN}
                       </Typography>
                     ) : (
-                      <Typography sx={CalendarStyles().checkedInText}>
+                      <Typography sx={CalendarStyles().checkedInText} onClick={handleCheckIn}>
                         <img height={16} src={CheckedInIcon} />
                         {locales[language].CHECKED_IN}
                       </Typography>
