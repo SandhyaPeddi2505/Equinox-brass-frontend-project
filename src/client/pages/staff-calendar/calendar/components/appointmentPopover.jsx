@@ -159,7 +159,7 @@ function AppointmentPopover({
   const handleCheckIn = () => {
     const body = {
       params: {
-        isCheckIn: !selectedEvent?.isCheckIn,
+        isCheckIn: !isCheckIn,
         clientId: selectedEvent?.clientId,
         appointmentId: selectedEvent?.eventInstanceId,
         updatedBy: getCachedUser().username?.toLowerCase()
@@ -170,7 +170,7 @@ function AppointmentPopover({
       .unwrap()
       .then((resp) => {
         if (resp) {
-          setIsCheckIn(true);
+          setIsCheckIn(!isCheckIn);
           isAppointmentCheckedIn();
         }
       })
@@ -362,7 +362,7 @@ function AppointmentPopover({
                 {locales[language].CHECK_IN}
               </Typography>
             ) : (
-              <Typography sx={CalendarStyles().popOverCheckInText}>
+              <Typography sx={CalendarStyles().popOverCheckInText} onClick={handleCheckIn}>
                 <img src={CheckedInIcon} />
                 {locales[language].CHECKED_IN}
               </Typography>

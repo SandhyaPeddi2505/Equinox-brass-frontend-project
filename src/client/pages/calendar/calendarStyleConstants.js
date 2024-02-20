@@ -933,6 +933,7 @@ const CalendarStyles = () => {
     fontWeight: "500",
     fontSize: "14px",
     marginTop: "24px",
+    cursor: "pointer",
     color: (theme) => theme.palette.success.accentGreen
   };
   const cancelledApptText = {

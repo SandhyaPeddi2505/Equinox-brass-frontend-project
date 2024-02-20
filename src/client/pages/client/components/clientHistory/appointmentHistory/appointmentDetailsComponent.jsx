@@ -76,6 +76,10 @@ const AppointmentDetailsComponent = (props) => {
                       )) ||
                         "-"}
                     </Grid>
+                    {mainData?.bookedBy && <Grid item lg={4} md={4}>
+                      <Typography sx={ClientStyles().collapseTableBody}>{locales[language].BOOKED_BY}</Typography>
+                      <Typography sx={ClientStyles().collapseTableBodyData}>{mainData?.bookedBy}</Typography>
+                      </Grid>}
                     {!isEmpty(mainData?.cancelledReason) && (
                       <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].CANCEL_REASON}</Typography>
