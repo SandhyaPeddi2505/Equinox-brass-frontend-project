@@ -3,6 +3,9 @@ export const pageNotFound = "/404";
 export const homePath = "/home";
 
 // MEMBER MENU
+export const msalByPass = "/msal-bypass";
+
+// MEMBER MENU
 export const members = "/members";
 export const searchMembers = `${members}/search-members`;
 export const memberDetails = `${members}/search-members/:memberId`;
@@ -96,3 +99,5 @@ export const tmpProfile = "/tmpProfile";
 
 //staff Calendar
 export const staffCalendar = "/trainer-appointment";
+
+

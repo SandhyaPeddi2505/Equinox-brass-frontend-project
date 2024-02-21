@@ -60,6 +60,9 @@ const Locations = lazy(() => import("@pages/locations"));
 // STAFF-CALENDAR
 const StaffCalendar = lazy(() => import("@pages/staff-calendar"));
 
+// MSAL-BY-PASS
+const MSALByPass = lazy(() => import("@pages/msalByPass"));
+
 // component
 const AllRoutes = () => {
   const isAuthenticated = useIsAuthenticated();
@@ -71,6 +74,7 @@ const AllRoutes = () => {
         <Suspense>
           <ApmRoutes>
             <Route index path={paths.rootPath} element={<Login />} />
+            <Route path={paths.msalByPass} element={<MSALByPass />} />
             <Route element={<ProtectedRoute />}>
               <Route path={paths.homePath} element={<Home />} />
 
