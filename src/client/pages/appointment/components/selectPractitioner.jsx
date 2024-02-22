@@ -7,10 +7,10 @@ import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import PractitionerGroupTabs from "./practitionerTabs";
 import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
-import { PRACTITIONER_TYPES, PREFERENCES } from "@config/app-config";
+import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { showSnackBar } from "@redux/slices/global";
-import { first as _first } from "lodash";
+import { first as _first, map as _map, find as _find } from "lodash";
 import { getAnyGenderPractitioners } from "@utils/appointment";
 
 const SelectPractitioner = ({
@@ -47,14 +47,14 @@ const SelectPractitioner = ({
   const [allPractitioners, setAllPractitioners] = useState([]);
   const [practitionersByServices, setPractitionersByServices] = useState([]);
   const [serviceId, setServiceId] = useState(null);
+  const [addOnIds, setAddOnIds] = useState(null);
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
   const [trainerPref, setTrainerPref] = useState(null);
-
   useEffect(() => {
     if (serviceId && locationId) {
       setIsLoading(true);
-      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId }))
+      dispatch(getPractitionerByServiceId({ locationId, serviceId, clientId, addOnIds }))
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
@@ -148,9 +148,16 @@ const SelectPractitioner = ({
     }
   }, [serviceGroupsData]);
 
+  const getAddonIdsByService = (groupId, serviceId) => {
+    const selectedService = _first(serviceSelectionGrouped, { serviceGroupId: groupId }).services;
+    return _map(_find(selectedService, { id: serviceId }).addOns, "id");
+  };
+
   const getGroupData = (groupId, serviceId) => {
+    const addOnIds = getAddonIdsByService(groupId, serviceId);
+    setAddOnIds(addOnIds);
     setServiceId(serviceId);
-    setSelectedCriteria({ groupId, serviceId });
+    setSelectedCriteria({ groupId, serviceId, addOnIds });
   };
   useEffect(() => {
     if (defaultService) {
@@ -164,24 +171,29 @@ const SelectPractitioner = ({
       const serviceGrp = _first(serviceSelectionGrouped);
       if (serviceGrp.serviceGroupId) {
         if (serviceGrp.services?.length && _first(serviceGrp.services)) {
+          const addOnIds = getAddonIdsByService(serviceGrp.serviceGroupId, _first(serviceGrp.services)?.id);
           setSelectedCriteria({
             serviceId: _first(serviceGrp.services)?.id,
-            groupId: serviceGrp.serviceGroupId
+            groupId: serviceGrp.serviceGroupId,
+            addOnIds
           });
           setServiceId(_first(serviceGrp.services)?.id);
+          setAddOnIds(_map(_first(serviceGrp.services)?.addOns, "id"));
         }
       }
     }
   }, []);
-  //while rebooking an appointment
+  // while rebooking an appointment
   useEffect(() => {
     if (serviceSelectionGrouped?.length && isFormEditMode) {
       const serviceGrp = _first(serviceSelectionGrouped);
       if (serviceGrp.serviceGroupId) {
         if (serviceGrp.services?.length && _first(serviceGrp.services)) {
+          const addOnIds = getAddonIdsByService(serviceGrp.serviceGroupId, _first(serviceGrp.services)?.id);
           setSelectedCriteria({
             serviceId: _first(serviceGrp.services)?.id,
-            groupId: serviceGrp.serviceGroupId
+            groupId: serviceGrp.serviceGroupId,
+            addOnIds
           });
           setServiceId(_first(serviceGrp.services)?.id);
         }
