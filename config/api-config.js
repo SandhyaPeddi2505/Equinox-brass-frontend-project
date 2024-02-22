@@ -71,6 +71,9 @@ const EQUINOX_API_HOST_ENDPOINT = `${getEquinoxEndPoint()}`;
 
 // FOR GETITNG THE LOGGED IN USER PERMISSIONS
 export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
+export const BYPASS_MSAL = {
+   tokenGeneration: () => `${API_BASE_ENDPOINT}/spa/generate-token`,
+};
 const BASE_URI_EVENT_TYPE_TEST = `${getEventTypePath()}`;
 
 export const UPDATE_REGISTER_MEMBER = () => `${BASE_URI}/member/registerMember/put/`; // register member API

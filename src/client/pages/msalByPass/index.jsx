@@ -11,7 +11,7 @@ import { CircularProgress, Box } from "@mui/material";
 // // import constatns
 // import { ERROR_MESSAGES } from "@utils/constants";
 // import { COMMON, getMsalStaticTokens } from "@config/apiConfig";
-// import { byPassMSAL } from "@redux/slices/permissions";
+import { byPassMSAL } from "@redux/slices/permissions";
 
 // // import redux actions
 // import { showSnackBar } from "@redux/slices/global";
@@ -26,7 +26,7 @@ const MSALByPass = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
   console.log("landed on MSALByPass page");
-//   const user = searchParams.get("user");
+  const username = searchParams.get("username");
 //   const password = searchParams.get("pass");
 //   const facilityId = searchParams.get("facilityId");
 //   const redirectUrl = searchParams.get("redirectURL");
@@ -53,39 +53,40 @@ const MSALByPass = () => {
 //     return homePath;
 //   };
 
-//   useEffect(() => {
-//     localStorage.clear("bypass");
-//     localStorage.clear("facilityId");
-//     localStorage.clear("clubAppUser");
-//     localStorage.clear("clubAppPword");
-//     if (user?.length && password?.length) {
-//       setLoading(true);
-//       const defaultOptions = {
-//         headers: {
-//           authorizationToken: getMsalStaticTokens(),
-//           "Content-Type": "application/json"
-//         }
-//       };
-//       dispatch(byPassMSAL({ url: COMMON?.msal_bypass(), configs: { ...defaultOptions } }))
-//         .then(({ payload }) => {
-//           setLoading(false);
-//           if (payload && payload?.data && payload?.data?.access_token) {
-//             localStorage.setItem("bypass", payload?.data?.access_token);
-//             localStorage.setItem("facilityId", facilityId);
-//             localStorage.setItem("clubAppUser", user);
-//             localStorage.setItem("clubAppPword", password);
-//             setSearchParams({});
-//             return navigate(getPath());
-//           }
-//           return checkError(payload?.data);
-//         })
-//         .catch((response) => {
-//           setLoading(false);
-//           return checkError(response?.payload);
-//         });
-//     }
-//     // eslint-disable-next-line react-hooks/exhaustive-deps
-//   }, []);
+  useEffect(() => {
+    localStorage.clear("bypass");
+    console.log("username", username);
+    if (username) {
+      console.log("in if");
+      // setLoading(true);
+      // const defaultOptions = {
+      //   headers: {
+      //     authorizationToken: getMsalStaticTokens(),
+      //     "Content-Type": "application/json"
+      //   }
+      // };
+      console.log("dispatch");
+      dispatch(byPassMSAL())
+        .then(({ payload }) => {
+          setLoading(false);
+          console.log("payload", payload);
+          // if (payload && payload?.data && payload?.data?.access_token) {
+          //   localStorage.setItem("bypass", payload?.data?.access_token);
+          //   localStorage.setItem("facilityId", facilityId);
+          //   localStorage.setItem("clubAppUser", user);
+          //   localStorage.setItem("clubAppPword", password);
+          //   setSearchParams({});
+          //   return navigate(getPath());
+          // }
+          // return checkError(payload?.data);
+        })
+        .catch((response) => {
+          setLoading(false);
+          return checkError(response?.payload);
+        });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <Box
