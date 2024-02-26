@@ -65,7 +65,8 @@ const MSALByPass = lazy(() => import("@pages/msalByPass"));
 
 // component
 const AllRoutes = () => {
-  const isAuthenticated = useIsAuthenticated();
+  const bypassToken = localStorage.getItem("bypass");
+  const isAuthenticated = bypassToken ? true : useIsAuthenticated();
   const { inProgress } = useMsal();
 
   return (

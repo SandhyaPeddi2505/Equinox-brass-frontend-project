@@ -1,4 +1,7 @@
 import { isEmpty } from "lodash";
+import {
+  MSAL_STATIC_TOKENS
+} from "@config/app-config";
 export function getServicePath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT;
@@ -72,7 +75,11 @@ const EQUINOX_API_HOST_ENDPOINT = `${getEquinoxEndPoint()}`;
 // FOR GETITNG THE LOGGED IN USER PERMISSIONS
 export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
 export const BYPASS_MSAL = {
-   tokenGeneration: () => `${API_BASE_ENDPOINT}/spa/generate-token`,
+   tokenGeneration: () => `${API_BASE_ENDPOINT}v1/spa/generate-token`,
+};
+
+export const getMsalStaticTokens = () => {
+  return MSAL_STATIC_TOKENS.TOKEN;
 };
 const BASE_URI_EVENT_TYPE_TEST = `${getEventTypePath()}`;
 
@@ -511,8 +518,10 @@ export const NAVIGATIONS = {
     const locationQuery = id?.selectedSpaLocation ? `?locationId=${id.selectedSpaLocation}` : "";
     return `${baseUrl}${locationQuery}`;
   },
-  getUserDetails: () => {
-    return `${API_BASE_ENDPOINT}msal-security-service/msal/user`;
+  getUserDetails: (username) => {
+    const url = `${API_BASE_ENDPOINT}msal-security-service/msal/user`;
+    if(username) return `${url}?userName=${username}`;
+    return url ;
   }
 };
 

@@ -596,5 +596,6 @@
   "FILL_INTAKE_FORM": "Fill intake form",
   "SHOW_INTAKE_FORM": "Show intake form",
   "INTAKE_FORM_NOT_SUBMITTED": "Intake form not submitted!",
-  "BOOKED_BY": "Booked By"
+  "BOOKED_BY": "Booked By",
+  "SOMETHING_WENT_WRONG": "Something went wrong"
 }

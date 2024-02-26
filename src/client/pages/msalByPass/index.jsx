@@ -1,98 +1,162 @@
 // import packages
 import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import get from "lodash.get";
+import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { CircularProgress, Box } from "@mui/material";
+import { showSnackBar } from "@redux/slices/global";
+import { byPassMSAL } from "@redux/slices/permissions";
+import { locales } from "@translations";
+import { API_RESPONSE_TYPE } from "@config/app-config";
+import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
+import { isEmpty, first as _first, get as _get } from "lodash";
+import { fetchNavigationMenu, getUserDataMSALBypass } from "@redux/slices/navigationMenuSlice";
+import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
+import dtLogo from "@assets/images/equinoxlogo.svg";
 
 // // import route paths
-// import { homePath, gfClassCounts, cbcManageBooking } from "@routes/routePaths";
-
-// // import constatns
-// import { ERROR_MESSAGES } from "@utils/constants";
-// import { COMMON, getMsalStaticTokens } from "@config/apiConfig";
-import { byPassMSAL } from "@redux/slices/permissions";
-
-// // import redux actions
-// import { showSnackBar } from "@redux/slices/global";
-
-// import images
-// import webadminLogo from "@assets/images/eq-webadmin-logo.png";
-// import BGIMG from "@assets/images/login-background.png";
+import { homePath } from "@routes/routePaths";
 
 const MSALByPass = () => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [loading, setLoading] = useState(false);
-  console.log("landed on MSALByPass page");
+  const [loading, setLoading] = useState(true);
   const username = searchParams.get("username");
-//   const password = searchParams.get("pass");
-//   const facilityId = searchParams.get("facilityId");
-//   const redirectUrl = searchParams.get("redirectURL");
+  const [userLocationRoles, setUserLocationRoles] = useState([]);
 
   // FOR CHECKING THE PAYLOAD ERRORS
-//   const checkError = (payload) => {
-//     if (get(payload, "messages") && get(payload, "messages")?.length) {
-//       return dispatch(showSnackBar({ open: true, message: get(payload, "messages.0.friendlyMessage"), type: "error" }));
-//     }
-//     if (payload === undefined) {
-//       return dispatch(showSnackBar({ open: true, message: ERROR_MESSAGES.SOMETHING_WENT_WRONG, type: "error" }));
-//     }
-//     return null;
-//   };
+  const checkError = (payload) => {
+    if (get(payload, "messages") && get(payload, "messages")?.length) {
+      return dispatch(showSnackBar({ open: true, message: get(payload, "messages.0.friendlyMessage"), type: "error" }));
+    }
+    if (payload === undefined) {
+      return dispatch(showSnackBar({ open: true, message: locales[language].SOMETHING_WENT_WRONG, type: "error" }));
+    }
+    return null;
+  };
 
   // FOR GETTING THE REDIRECT URL
-//   const getPath = () => {
-//     if (redirectUrl === "classcounts") {
-//       return gfClassCounts;
-//     }
-//     if (redirectUrl === "standby") {
-//       return cbcManageBooking;
-//     }
-//     return homePath;
-//   };
-
-  useEffect(() => {
-    localStorage.clear("bypass");
-    console.log("username", username);
-    if (username) {
-      console.log("in if");
-      // setLoading(true);
-      // const defaultOptions = {
-      //   headers: {
-      //     authorizationToken: getMsalStaticTokens(),
-      //     "Content-Type": "application/json"
-      //   }
-      // };
-      console.log("dispatch");
-      dispatch(byPassMSAL())
+  const getPath = () => {
+    return homePath;
+  };
+  const getUserDetails = async (token) => {
+    localStorage.removeItem("bypassUser");
+   const userDetails =  await dispatch(getUserDataMSALBypass({token, username}))
         .then(({ payload }) => {
-          setLoading(false);
-          console.log("payload", payload);
-          // if (payload && payload?.data && payload?.data?.access_token) {
-          //   localStorage.setItem("bypass", payload?.data?.access_token);
-          //   localStorage.setItem("facilityId", facilityId);
-          //   localStorage.setItem("clubAppUser", user);
-          //   localStorage.setItem("clubAppPword", password);
-          //   setSearchParams({});
-          //   return navigate(getPath());
-          // }
-          // return checkError(payload?.data);
+          return payload;
         })
         .catch((response) => {
-          setLoading(false);
           return checkError(response?.payload);
         });
+      return userDetails.data;
+  }
+
+  const getAccessTokn = async () => {
+    localStorage.removeItem("bypass");
+    if (username) {
+      const access_token = await dispatch(byPassMSAL())
+        .then(({ payload }) => {
+          if (payload && payload?.data && payload?.data?.access_token) {
+            return payload?.data?.access_token;
+          }
+        })
+        .catch((response) => {
+          return checkError(response?.payload);
+        });
+        return access_token;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }
+
+  let selectedSpaLocaion;
+  let userLocations = [];
+  const setSPALocation = async () => {
+    if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+      userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+      selectedSpaLocaion = await userLocations?.filter((data) => {
+        return data.isDefault;
+      });
+    } else {
+      selectedSpaLocaion = await userLocationRoles?.filter((data) => {
+        return data.isDefault;
+      });
+    }
+    if (selectedSpaLocaion?.length > 0) {
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(Object.assign({}, ...selectedSpaLocaion)));
+    } else {
+      selectedSpaLocaion = _first(userLocations);
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(selectedSpaLocaion));
+    }
+  };
+
+  const getUserRolesDetails = async (userDetails) => {
+    const bypassUser = userDetails;
+      const locationMenuDataPass = await dispatch(getUserRoles(bypassUser?.mail.toLowerCase()))
+          .unwrap()
+          .then((resp) => {
+            setUserLocationRoles(resp?.locationRoles);
+            localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+            setSPALocation(resp?.locationRoles);
+              const bypassUserMail = bypassUser?.mail.toLowerCase(); 
+              const selectedSpalocationId = _get(selectedSpaLocaion, "[0].locationId");
+              const LocationMenuDataPass = {
+                selectedSpaLocation: selectedSpalocationId || false,
+                mail: bypassUserMail
+              };
+              return LocationMenuDataPass
+          })
+          .catch((err) => {
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          });
+          return locationMenuDataPass;
+  }
+
+  const getNavigationMenus = async (LocationMenuDataPass) => {
+    dispatch(fetchNavigationMenu(LocationMenuDataPass)).then((resp) => {
+      navigate(getPath());
+      if (
+        (resp?.payload && resp?.payload?.menu?.length === 0) ||
+        (resp && resp.type === API_RESPONSE_TYPE.NAVIGATIONS_REJECTED) ||
+        (resp && resp.type === API_RESPONSE_TYPE.NAVIGATIONS_PENDING)
+      ) {
+        dispatch(  
+          showSnackBar({ open: true, message: locales[language].NAVIGATIONS_NOT_FOUND, type: "warning" })
+        );
+        //triggerLogout();
+      }
+    });
+  }
+  useEffect(() => {
+    async function fetchData() {
+    setLoading(true);
+    const access_token = await getAccessTokn();
+    localStorage.setItem("bypass", access_token);
+    const userDetails = await getUserDetails(access_token);
+    let updatedBypassUser = {
+      ...userDetails, // Copying properties from bypassUser
+      name: username // Adding the "username" key with the value of the "mail" key
+    };
+    localStorage.setItem("bypassUser", JSON.stringify(updatedBypassUser));
+    const userRoles = await getUserRolesDetails(updatedBypassUser);
+    await getNavigationMenus(userRoles);
+    setLoading(false);
+    };
+    fetchData();
+    
   }, []);
 
   return (
     <Box
       sx={{
         height: "100vh",
-        backgroundColor: "#000",
+        backgroundColor: "#fff",
         backgroundRepeat: "no-repeat",
         backgroundSize: "cover"
       }}
@@ -106,8 +170,9 @@ const MSALByPass = () => {
           flexDirection: "column"
         }}
       >
-
-        {loading && <CircularProgress size={32} sx={{ color: "#fff", mt: 3 }} />}
+        {loading && <CircularProgress size={32} sx={{ color: "#000", marginBottom: "40px" }} />}
+        <img src={dtLogo} alt="brass-logo" width="265" height="64" sx={{ color: "#000"}} />
+        Please wait while we loggin you in...
       </Box>
     </Box>
   );

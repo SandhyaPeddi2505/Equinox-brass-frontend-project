@@ -2,6 +2,8 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { FETCH_USER_PERMISSIONS, BYPASS_MSAL } from "@config/api-config";
 import { apiCall } from "@config/http-config";
 import { mockPermissionsData } from "@redux/mockData/permissions-mock";
+import { getMsalStaticTokens } from "@config/api-config";
+import axios from "axios";
 
 const initialState = {
   loading: false,
@@ -53,7 +55,15 @@ export const fetchUserPermissions = createAsyncThunk("userPermissions/fetchUserP
 });
 
 export const byPassMSAL = createAsyncThunk("userPermissions/bypassmsal", () => {
-  console.log("in byPassMSAL");
-  return apiCall({ url: BYPASS_MSAL.tokenGeneration(), method: "GET" }).then((response) => response);
+  const defaultOptions = {
+    headers: {
+      authorizationToken: getMsalStaticTokens(),
+      "Content-Type": "application/json"
+    }
+  };
+  return axios
+      .post(BYPASS_MSAL.tokenGeneration(), {}, { ...defaultOptions })
+      .then((response) => response)
+      .catch((err) => rejectWithValue(err));
 });
 export default permissions.reducer;
