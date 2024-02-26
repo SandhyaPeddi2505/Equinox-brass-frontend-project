@@ -164,7 +164,7 @@ export const updateServices = createAsyncThunk("updateServices", (data) => {
 });
 
 export const getPractitionerByServiceId = createAsyncThunk("getPractitionerByServiceId", (data) => {
-  return apiCall({ url: `${TECHNICIANS.getPractitionerByServiceId(data)}`, method: "GET" }).then(
+  return apiCall({ url: `${TECHNICIANS.getPractitionerByServiceId(data)}`, method: "POST", data }).then(
     (response) => response
   );
 });

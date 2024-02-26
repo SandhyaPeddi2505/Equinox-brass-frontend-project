@@ -40,6 +40,7 @@ import { first as _first } from "lodash";
 
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
+const PractitionerAddons = lazy(() => import("./addons"));
 const TabPanel = (props) => {
   const { children, value, index, ...other } = props;
   return (
@@ -380,6 +381,7 @@ const PractitionerEdit = () => {
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                     <Tabs value={tab} onChange={handleChange} aria-label="basic tabs example">
                       <Tab label="Services" {...a11yProps(0)} sx={{ paddingLeft: "0", alignItems: "start" }} />
+                      <Tab label="Add-ons" {...a11yProps(0)} sx={{ paddingLeft: "0", alignItems: "start" }} />
                       <Tab
                         label="Standard Availability"
                         {...a11yProps(1)}
@@ -405,6 +407,18 @@ const PractitionerEdit = () => {
                     />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
+                    <PractitionerAddons
+                        sx={{ padding: "0" }}
+                        technicianDetails={technicianDetails}
+                        selectedLocation={selectedLocation}
+                        setSelectedLocation={setSelectedLocation}
+                        getTechniciansData={getTechniciansData}
+                        isLoading={isLoading}
+                        setIsLoading={setIsLoading}
+                        data={data}
+                      />
+                  </TabPanel>
+                  <TabPanel value={tab} index={2}>
                     <StandardAvaliablity
                       sx={{ padding: "0" }}
                       timezone={selectedLocationTZ}
@@ -412,7 +426,7 @@ const PractitionerEdit = () => {
                       employeeId={employeeId}
                     />
                   </TabPanel>
-                  <TabPanel value={tab} index={2}>
+                  <TabPanel value={tab} index={3}>
                     {renderOperationalView()}
                   </TabPanel>
                 </Box>
