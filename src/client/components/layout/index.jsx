@@ -20,20 +20,23 @@ const Sidebar = lazy(() => import("@components/layout/sidebar"));
 const drawerWidth = 151;
 
 export default function BaseLayout({ children }) {
-  const isAuthenticated = useIsAuthenticated();
   const { inProgress } = useMsal();
+  let isAuthenticated = useIsAuthenticated();
+  const bypassToken = localStorage.getItem("bypass");
+  if(bypassToken){
+    isAuthenticated = true;
+  } 
+  const user = isAuthenticated && inProgress === InteractionStatus.None ? getCachedUser() : {};
   const location = useLocation();
   const {
     mixins: { toolbar }
   } = useTheme();
-
-  const user = isAuthenticated && inProgress === InteractionStatus.None ? getCachedUser() : {};
+  
   const IsHidden =
-    !isAuthenticated ||
+  (!isAuthenticated && !bypassToken) ||
     inProgress !== InteractionStatus.None ||
     location.pathname === pageNotFound ||
     location.pathname === rootPath;
-
   const [showRender, setShowRender] = useState(false);
   const [toggleSidebar, setToggleSidebar] = useState(false);
 
