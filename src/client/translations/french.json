@@ -562,7 +562,5 @@
   "FILL_INTAKE_FORM": "Remplir le formulaire d’admission",
   "SHOW_INTAKE_FORM": "Présenter le formulaire d’admission",
   "INTAKE_FORM_NOT_SUBMITTED": "Formulaire d'admission non soumis !",
-  "BOOKED_BY": "Réservé par",
-  "SOMETHING_WENT_WRONG": "Quelque chose s'est mal passé",
-  "FAILED_TO_GET_ACCESS_TOKEN": "Impossible d'obtenir le jeton d'accès"
+  "BOOKED_BY": "Réservé par"
 }
