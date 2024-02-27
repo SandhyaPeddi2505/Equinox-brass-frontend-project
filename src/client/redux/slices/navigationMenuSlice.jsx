@@ -5,6 +5,7 @@ import { apiCall } from "@config/http-config";
 import { getRoutes, sortMenus } from "../utility";
 import { mockPermissionsData } from "@redux/mockData/permissions-mock";
 import { cloneDeep } from "lodash";
+import axios from "axios";
 
 const initialState = {
   loading: false,
@@ -51,6 +52,21 @@ export const navigations = createSlice({
       state.routes = [];
       state.error = action.error.message;
     });
+    builder.addCase(getUserDataMSALBypass.pending, (state) => {
+      state.loading = true;
+      state.data = [];
+      state.error = "";
+    });
+    builder.addCase(getUserDataMSALBypass.fulfilled, (state, action) => {
+      state.loading = false;
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getUserDataMSALBypass.rejected, (state, action) => {
+      state.loading = false;
+      state.data = {}; // LOADING MOCK DATA FOR NOW;
+      state.error = action.error.message;
+    });
   }
 });
 
@@ -59,11 +75,28 @@ export const fetchNavigationMenu = createAsyncThunk("navigations", (userId) => {
 });
 
 export const getUserData = createAsyncThunk("userDetails", (userId) => {
-  return apiCall({ url: NAVIGATIONS.getUserDetails(), method: "GET" }).then((response) => {
+  return apiCall({ url: NAVIGATIONS.getUserDetails(userId), method: "GET" }).then((response) => {
     const updatedUserData = cloneDeep(response);
     updatedUserData.userId = parseInt(updatedUserData.userId, 10);
     return updatedUserData;
   });
+});
+
+export const getUserDataMSALBypass = createAsyncThunk("getUserDataMSALBypass", (data) => {
+  const defaultOptions = {
+    headers: {
+      authorizationToken: data.token,
+      "Content-Type": "application/json"
+    }
+  };
+  return axios
+      .get(NAVIGATIONS.getUserDetails(data.username), { ...defaultOptions })
+      .then((response) => {
+        const updatedUserData = cloneDeep(response);
+        updatedUserData.userId = parseInt(updatedUserData.userId, 10);
+        return updatedUserData;
+      })
+      .catch((err) => {return err;});
 });
 
 export default navigations.reducer;

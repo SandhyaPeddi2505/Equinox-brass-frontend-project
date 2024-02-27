@@ -22,7 +22,8 @@ const PermissionProvider = (props) => {
   useEffect(() => {
     const selectedSpaLocation = checkLocalData && decryptBase64ToJSONArray(checkLocalData)?.locationId;
     if (!navigations?.data?.mail && navigations?.data?.mail !== getCachedUser()?.username) {
-      dispatch(getUserData())
+      const bypassUserData = JSON.parse(localStorage.getItem("bypassUser"));
+      dispatch(getUserData(bypassUserData?.name))
         .unwrap()
         .then((payload) => {
           const LocationMenuDataPass = {
