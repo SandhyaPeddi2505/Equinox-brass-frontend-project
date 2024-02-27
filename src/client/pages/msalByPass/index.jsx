@@ -28,8 +28,10 @@ const MSALByPass = () => {
 
   // FOR CHECKING THE PAYLOAD ERRORS
   const checkError = (payload) => {
-    if (get(payload, "messages") && get(payload, "messages")?.length) {
-      return dispatch(showSnackBar({ open: true, message: get(payload, "messages.0.friendlyMessage"), type: "error" }));
+    localStorage.clear();
+    setLoading(false);
+    if (_get(payload, "messages") && _get(payload, "messages")?.length) {
+      return dispatch(showSnackBar({ open: true, message: _get(payload, "messages.0.friendlyMessage"), type: "error" }));
     }
     if (payload === undefined) {
       return dispatch(showSnackBar({ open: true, message: locales[language].SOMETHING_WENT_WRONG, type: "error" }));
@@ -45,10 +47,15 @@ const MSALByPass = () => {
     localStorage.removeItem("bypassUser");
    const userDetails =  await dispatch(getUserDataMSALBypass({token, username}))
         .then(({ payload }) => {
-          return payload;
+          if(payload && payload.status === 200 || payload.status === 201) {
+            return payload;
+          } else
+          if(payload && payload?.response?.status !== 200 && payload?.response?.status !== 201) {
+            return checkError(payload?.response?.data);
+          }
         })
         .catch((response) => {
-          return checkError(response?.payload);
+          return checkError(response?.response?.data);
         });
       return userDetails.data;
   }
@@ -129,7 +136,7 @@ const MSALByPass = () => {
         dispatch(  
           showSnackBar({ open: true, message: locales[language].NAVIGATIONS_NOT_FOUND, type: "warning" })
         );
-        //triggerLogout();
+        localStorage.clear();
       }
     });
   }
@@ -137,14 +144,30 @@ const MSALByPass = () => {
     async function fetchData() {
     setLoading(true);
     const access_token = await getAccessTokn();
+    if (!access_token) {
+      setLoading(false);
+      localStorage.clear();
+      dispatch(  
+        showSnackBar({ open: true, message: locales[language].FAILED_TO_GET_ACCESS_TOKEN, type: "warning" })
+      );
+      return;
+    }
     localStorage.setItem("bypass", access_token);
     const userDetails = await getUserDetails(access_token);
+    if(!userDetails) {
+      localStorage.clear();
+      return;
+    }
     let updatedBypassUser = {
       ...userDetails, // Copying properties from bypassUser
       name: username // Adding the "username" key with the value of the "mail" key
     };
     localStorage.setItem("bypassUser", JSON.stringify(updatedBypassUser));
     const userRoles = await getUserRolesDetails(updatedBypassUser);
+    if(!userRoles) {
+      localStorage.clear();
+      return;
+    }
     await getNavigationMenus(userRoles);
     setLoading(false);
     };
