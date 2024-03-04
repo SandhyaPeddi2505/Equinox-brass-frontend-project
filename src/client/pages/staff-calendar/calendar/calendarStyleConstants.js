@@ -121,6 +121,7 @@ const CalendarStyles = () => {
   const popOverCheckInText = {
     fontWeight: "500",
     fontSize: "14px",
+    cursor: "pointer",
     color: (theme) => theme.palette.success.accentGreen
   };
 

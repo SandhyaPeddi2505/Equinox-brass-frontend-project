@@ -304,6 +304,7 @@ const RescheduleAppointment = ({
                     selectedPractitioner={selectedPractitioner}
                     locationId={locationId}
                     serviceId={serviceId}
+                    addons={addons}
                     isAny={isAny}
                     setIsAny={setIsAny}
                     setPractitionerData={setPractitionerData}

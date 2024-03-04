@@ -561,5 +561,6 @@
   "SUBMITTED": " soumis!",
   "FILL_INTAKE_FORM": "Remplir le formulaire d’admission",
   "SHOW_INTAKE_FORM": "Présenter le formulaire d’admission",
-  "INTAKE_FORM_NOT_SUBMITTED": "Formulaire d'admission non soumis !"
+  "INTAKE_FORM_NOT_SUBMITTED": "Formulaire d'admission non soumis !",
+  "BOOKED_BY": "Réservé par"
 }

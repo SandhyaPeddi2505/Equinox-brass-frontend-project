@@ -83,6 +83,7 @@ const AppointmentDetails = () => {
   const [servicePackageData, setServicePackageData] = useState(null);
   const [taxWithDiscount, setTaxWithDiscount] = useState(null);
   const [taxWithDiscountDetails, setTaxWithDiscountDetails] = useState(null);
+  const [bookedBy, setBookedBy] = useState(null);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -147,8 +148,9 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
-          setCustomerData(resp.customer);
-          getServicePackageDetails(resp.locationId, resp.customer.externalId);
+          setCustomerData(resp?.customer);
+          setBookedBy(resp?.bookedBy);
+          getServicePackageDetails(resp?.locationId, resp?.customer?.externalId);
           setAppointmentDetails(resp);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
@@ -261,7 +263,7 @@ const AppointmentDetails = () => {
   const handleCheckIn = () => {
     const body = {
       params: {
-        isCheckIn: !customerData?.isCheckedIn,
+        isCheckIn: !isCheckIn,
         clientId: selectedEvent?.clientId,
         appointmentId: selectedEvent?.eventInstanceId,
         updatedBy: getCachedUser().username?.toLowerCase()
@@ -272,7 +274,7 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
-          setIsCheckIn(true);
+          setIsCheckIn(!isCheckIn);
         }
       })
       .catch((err) => {
@@ -414,7 +416,7 @@ const AppointmentDetails = () => {
                         {locales[language].CHECK_IN}
                       </Typography>
                     ) : (
-                      <Typography sx={CalendarStyles().checkedInText}>
+                      <Typography sx={CalendarStyles().checkedInText} onClick={handleCheckIn}>
                         <img height={16} src={CheckedInIcon} />
                         {locales[language].CHECKED_IN}
                       </Typography>
@@ -498,6 +500,7 @@ const AppointmentDetails = () => {
                     timeZone={selectedEvent?.timezone}
                     servicePackageData={servicePackageData}
                     countryCode={countryCode}
+                    bookedBy={bookedBy}
                   />
                 </TabPanel>
                 <TabPanel value="2">
