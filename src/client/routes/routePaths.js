@@ -3,7 +3,7 @@ export const pageNotFound = "/404";
 export const homePath = "/home";
 
 // MEMBER MENU
-export const msalByPass = "/msal-bypass";
+export const msalByPass = "/auto-login";
 
 // MEMBER MENU
 export const members = "/members";
