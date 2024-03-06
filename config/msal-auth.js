@@ -71,8 +71,12 @@ export const triggerLogout = () => {
 export const getCachedUser = () => {
   if (instance) {
     const allAccounts = instance.getAllAccounts();
+    const bypassUser = JSON.parse(localStorage.getItem("bypassUser"));
     if (allAccounts.length > 0) {
       return _first(allAccounts);
+    } else if(bypassUser){
+      bypassUser.username= bypassUser?.mail?.toLowerCase();;
+      return bypassUser;
     }
     return null;
   }
