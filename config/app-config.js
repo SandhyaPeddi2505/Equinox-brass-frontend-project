@@ -550,6 +550,10 @@ module.exports = {
     TIME_SLOT_INTERVAL: 15
   },
   EVENTINSTANCESTATUS: {
+    SCHEDULED: "Scheduled",
+    CHECKEDIN: "CheckedIn",
+    COMPLETED: "Completed",
+    CANCELED: "Canceled",
     LATECANCELWITHPENALTY: "LateCancelledWithPenalty",
     LATECANCELWITHOUTPENALTY: "LateCancelledWithoutPenalty"
   },
