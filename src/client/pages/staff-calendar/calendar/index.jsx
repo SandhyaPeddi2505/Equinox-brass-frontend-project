@@ -178,7 +178,7 @@ const CalenderView = ({
     const isLocationMatch = selectedLocation?.locationId === resource?.locationId || showMyCalendar;
     const isEventScheduled =
       resource?.eventInstanceId !== 0 &&
-      resource?.eventInstanceStatus === "Scheduled" &&
+      (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
       resource?.otherAppointmentTypeId === 0;
     const employeeId = employee?.employeeId;
     const employeeCount = resoMap[employeeId]?.count || 0;
@@ -299,7 +299,7 @@ const CalenderView = ({
               }
             }
           }
-          if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+          if (resource.eventInstanceId !== 0 && (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)) {
             const tempResourceObj = {
               startTime: resource.startTime,
               start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
@@ -382,7 +382,7 @@ const CalenderView = ({
         if (resp?.payload?.result?.length) {
           setScrollWidth(resp?.payload?.result?.length > 5 ? 1 : 0);
           resp?.payload?.result?.forEach((resource) => {
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+            if (resource.eventInstanceId !== 0 && (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)) {
               const tempResourceObj = {
                 startTime: resource.startTime,
 
@@ -948,7 +948,7 @@ const CalenderView = ({
                   tempCancelledEvents.push(tempResourceObj);
                 }
               }
-              if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+              if (resource.eventInstanceId !== 0 && (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus ===  EVENTINSTANCESTATUS.CHECKEDIN)) {
                 const tempResourceObj = {
                   startTime: resource.startTime,
                   start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
