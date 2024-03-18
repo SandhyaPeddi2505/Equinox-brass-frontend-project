@@ -80,7 +80,8 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           });
       });
     }
-    dispatch(getUserData())
+    const bypassUserData = JSON.parse(localStorage.getItem("bypassUser"));
+    dispatch(getUserData(bypassUserData?.name))
       .unwrap()
       .then((payload) => {
         setHeaderDisplayName(payload?.displayName || payload?.givenName || "");

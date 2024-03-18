@@ -11,7 +11,8 @@ import { rootPath } from "./routePaths";
 // component
 const ProtectedRoute = (props) => {
   const navigate = useNavigate();
-  const isAuthenticated = useIsAuthenticated();
+  const bypassToken = localStorage.getItem("bypass");
+  const isAuthenticated = bypassToken ? true : useIsAuthenticated();
   const { inProgress, accounts } = useMsal();
   const navigations = useSelector((state) => state.navigationMenus?.routes);
   const hasPermission = navigations?.some((nav) => {

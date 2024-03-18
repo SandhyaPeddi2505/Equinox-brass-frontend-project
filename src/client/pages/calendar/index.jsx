@@ -166,7 +166,7 @@ const CalenderView = ({
               ...employee,
               count:
                 resource?.eventInstanceId !== 0 &&
-                resource?.eventInstanceStatus === "Scheduled" &&
+                (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
                 resource?.otherAppointmentTypeId === 0
                   ? (resoMap[employee?.employeeId]?.count || 0) + 1
                   : resoMap[employee?.employeeId]?.count,
@@ -177,7 +177,7 @@ const CalenderView = ({
           } else {
             resoMap[employee?.employeeId].count =
               resource?.eventInstanceId !== 0 &&
-              resource?.eventInstanceStatus === "Scheduled" &&
+              (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
               resource?.otherAppointmentTypeId === 0
                 ? (resoMap[employee?.employeeId]?.count || 0) + 1
                 : resoMap[employee?.employeeId]?.count;
@@ -212,7 +212,7 @@ const CalenderView = ({
             tempCancelledEvents.push(tempResourceObj);
           }
         }
-        if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+        if (resource.eventInstanceId !== 0 && (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus ===  EVENTINSTANCESTATUS.CHECKEDIN)) {
           const tempResourceObj = {
             startTime: resource.startTime,
             start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
@@ -727,7 +727,7 @@ const CalenderView = ({
                   ...employee,
                   count:
                     resource?.eventInstanceId !== 0 &&
-                    resource?.eventInstanceStatus === "Scheduled" &&
+                    (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
                     resource?.otherAppointmentTypeId === 0
                       ? (resoMap[employee?.employeeId]?.count || 0) + 1
                       : resoMap[employee?.employeeId]?.count,
@@ -738,7 +738,7 @@ const CalenderView = ({
               } else {
                 resoMap[employee?.employeeId].count =
                   resource?.eventInstanceId !== 0 &&
-                  resource?.eventInstanceStatus === "Scheduled" &&
+                  (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus ===  EVENTINSTANCESTATUS.CHECKEDIN) &&
                   resource?.otherAppointmentTypeId === 0
                     ? (resoMap[employee?.employeeId]?.count || 0) + 1
                     : resoMap[employee?.employeeId]?.count;
@@ -773,7 +773,7 @@ const CalenderView = ({
                 tempCancelledEvents.push(tempResourceObj);
               }
             }
-            if (resource.eventInstanceId !== 0 && resource?.eventInstanceStatus === "Scheduled") {
+            if (resource.eventInstanceId !== 0 && (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
