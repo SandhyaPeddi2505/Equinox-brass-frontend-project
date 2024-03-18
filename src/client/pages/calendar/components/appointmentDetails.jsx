@@ -309,6 +309,11 @@ const AppointmentDetails = () => {
   const navigateToClient = (clientId) => {
     navigate(`/client/details/${clientId}`);
   };
+  useEffect(()=>{
+    if(!isEditServices){
+      fetchEventDetails();
+    }
+  },[!isEditServices]);
   const handleEditAppointment = (isAddon) => {
     setIsEditServices(true);
     if (isAddon) {
