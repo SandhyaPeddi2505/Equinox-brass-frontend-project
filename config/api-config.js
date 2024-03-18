@@ -6,6 +6,10 @@ export function getServicePath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT;
 }
+
+export function getNodeEnv() {
+  return process.env.NODE_ENV;
+}
 // Client side API switching:
 // const { location: { origin } } = window;
 // export const isLocalhost = origin.indexOf('localhost') > -1;
@@ -79,7 +83,17 @@ export const BYPASS_MSAL = {
 };
 
 export const getMsalStaticTokens = () => {
-  return MSAL_STATIC_TOKENS.TOKEN;
+  switch (getNodeEnv()) {
+    case "development":
+      return MSAL_STATIC_TOKENS.DEV;
+    case "staging":
+      return MSAL_STATIC_TOKENS.STAG;
+    case "production":
+      return MSAL_STATIC_TOKENS.PROD;
+    default:
+      return MSAL_STATIC_TOKENS.TOKEN;
+  }
+  
 };
 const BASE_URI_EVENT_TYPE_TEST = `${getEventTypePath()}`;
 
