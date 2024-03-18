@@ -4,6 +4,7 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const TerserPlugin = require('terser-webpack-plugin');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 module.exports = {
   entry: ["@babel/polyfill", path.resolve(__dirname, "../../src/client")],
@@ -59,6 +60,11 @@ module.exports = {
       filename: "[name].css",
       chunkFilename: "[chunkhash].css",
       linkType: "text/css"
+    }),
+    new CopyWebpackPlugin({
+      patterns: [
+        { from: "public/google4518a06c2aeff500.html", to: "google4518a06c2aeff500.html" }
+      ]
     })
   ],
   resolve: {
