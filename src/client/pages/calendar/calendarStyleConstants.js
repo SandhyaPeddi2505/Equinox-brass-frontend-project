@@ -1221,6 +1221,15 @@ const CalendarStyles = () => {
     paddingTop: "2px",
     paddingLeft: "15px"
   };
+  const isCheckedInOverlay = {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    backgroundColor: 'rgba(0, 0, 0, 0.2)',
+    zIndex: 1,
+  };
   const recurringIcon = { paddingRight: "3px", paddingBottom: "5px" };
   const cancelBarBox = { backgroundColor: "#ffdae1", color: "#fc7693", marginTop: "10px", marginBottom: "-10px" };
   const cancelCount = {
@@ -1623,6 +1632,7 @@ const CalendarStyles = () => {
     validationText,
     clientDetailsBox,
     paidClientDetailsBox,
+    isCheckedInOverlay,
     recurringIcon,
     cancelledApptText,
     cardOnFileContainer,

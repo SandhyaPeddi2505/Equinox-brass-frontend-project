@@ -596,6 +596,12 @@ const CalenderView = ({
                   : CalendarStyles().clientDetailsBox
               }
             >
+              {event?.isCheckedIn && ( 
+                <Box
+                  component="div"
+                  sx={CalendarStyles().isCheckedInOverlay}
+                />
+              )}
               {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
                 <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
               )}
