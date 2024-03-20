@@ -9,6 +9,7 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
 import Backdrop from "@components/loader";
 import { Close } from "@mui/icons-material";
+import { getSelectedCountryCode } from "@utils/common";
 
 const AddNewUser = ({ control, setIsShowAddAppointmentLine, getValues, watch, setHookFormName, handleClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -35,7 +36,10 @@ const AddNewUser = ({ control, setIsShowAddAppointmentLine, getValues, watch, se
   }, [firstName, lastName, email, phone]);
 
   const validatePhone = async (phone) => {
-    if (phone && phone?.length !== 10) {
+    const selectedCountryCode = getSelectedCountryCode();
+    if (selectedCountryCode === "UK" && phone && phone?.length !== 11) {
+      return errorMessage.phoneNumberLengthUK;
+    }else if (selectedCountryCode !== "UK" && phone && phone?.length !== 10) {
       return errorMessage.phoneNumberLength;
     }
     return true;

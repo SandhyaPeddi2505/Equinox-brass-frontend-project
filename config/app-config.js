@@ -79,6 +79,7 @@ module.exports = {
     emailExist: "Entered email is already exist.",
     selectReason: "Please Select the reason.",
     phoneNumberLength: "Phone number should have exactly 10 digits",
+    phoneNumberLengthUK: "Phone number should have exactly 11 digits",
     maxLength: "Max length is 500 characters",
     anatomicalNotes: "Add at least one note to save."
   },
