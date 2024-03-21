@@ -27,7 +27,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { closeSnackBar } from "@redux/slices/global";
 import { decryptBase64ToJSONArray, getSelectedCountryCode } from "@utils/common";
-import { get as _get, sortBy as _sortBy } from "lodash";
+import { get as _get, sortBy as _sortBy, trimStart as _trimStart } from "lodash";
 import { locales } from "@translations";
 import moment from "moment/moment";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
@@ -66,6 +66,7 @@ const AddNewClient = (props) => {
   const theme = useTheme();
   const [loading, setLoading] = useState(false);
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).mui_format1;
+  const selectedCountryCode = getSelectedCountryCode();
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
@@ -178,9 +179,49 @@ const AddNewClient = (props) => {
     };
     handleCountryChange(obj);
   }, []);
+  const getCleanPhoneForUK = (phoneNumber) => {
+    const cleanedNumber = _.trimStart(phoneNumber.replace(/\s/g, ''), '+44');
+    const lengthIsValid = cleanedNumber.length >= 10 && cleanedNumber.length <= 11 ;
+    if (lengthIsValid) {
+      return cleanedNumber;
+    } else {
+      return false;
+    }
+  }
   const onSubmit = (data) => {
     setaddClicked(true);
     setLoading(true);
+    let alternatePhone = "";
+    let phoneNumber = "";
+    if(selectedCountryCode === "UK") {
+      if(!getCleanPhoneForUK(data.phone)){
+        setLoading(false);
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: locales[language].INVALID_UK_NUMBER,
+            type: "error"
+          })
+        );
+        return;
+      }
+      phoneNumber = getCleanPhoneForUK(data.phone);
+      if(data.alternatePhone && !getCleanPhoneForUK(data.alternatePhone)){
+        setLoading(false);
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: locales[language].INVALID_UK_ALT_NUMBER,
+            type: "error"
+          })
+        );
+        return;
+      }
+      alternatePhone = data.alternatePhone ? getCleanPhoneForUK(data.alternatePhone) : "";
+    } else {
+      phoneNumber = data.phone;
+      alternatePhone = data.alternatePhone;
+    }
     const formatedDate = moment(data.birthDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const AddNewClientObj = {
       firstName: data.first_name,
@@ -189,8 +230,8 @@ const AddNewClient = (props) => {
       alternateEmail: data.alternateEmail,
       gender: data.Gender,
       location,
-      phoneNo: data.phone,
-      alternatePhone: data.alternatePhone,
+      phoneNo: phoneNumber,
+      alternatePhone: alternatePhone,
       defaultLocation: defaultLocation?.locationName,
       birthDate: formatedDate,
       addressLine1: data.Address,
@@ -202,7 +243,6 @@ const AddNewClient = (props) => {
       createdBy,
       isActive: true
     };
-
     dispatch(addNewClient(AddNewClientObj))
       .unwrap()
       .then((resp) => {
@@ -505,7 +545,7 @@ const AddNewClient = (props) => {
                           control={control}
                           rules={{
                             required: locales[language].PHONENUMBER,
-                            pattern: { value: REGEX.PHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
+                            pattern: { value: selectedCountryCode === "UK" ? REGEX.PHONE_NUMBER_UK : REGEX.PHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
                           }}
                           defaultValue=""
                           render={({ field: { onChange, value }, fieldState: { error } }) => (
@@ -529,7 +569,7 @@ const AddNewClient = (props) => {
                           name="alternatePhone"
                           control={control}
                           rules={{
-                            pattern: { value: REGEX.PHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
+                            pattern: { value: selectedCountryCode === "UK" ? REGEX.PHONE_NUMBER_UK : REGEX.PHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
                           }}
                           defaultValue=""
                           render={({ field: { onChange, value }, fieldState: { error } }) => (

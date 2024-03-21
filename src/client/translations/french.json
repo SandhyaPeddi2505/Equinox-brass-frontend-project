@@ -564,5 +564,7 @@
   "INTAKE_FORM_NOT_SUBMITTED": "Formulaire d'admission non soumis !",
   "BOOKED_BY": "Réservé par",
   "SOMETHING_WENT_WRONG": "Quelque chose s'est mal passé",
-  "FAILED_TO_GET_ACCESS_TOKEN": "Impossible d'obtenir le jeton d'accès"
+  "FAILED_TO_GET_ACCESS_TOKEN": "Impossible d'obtenir le jeton d'accès",
+  "INVALID_UK_NUMBER": "Numéro UK invalide",
+  "INVALID_UK_ALT_NUMBER": "Numéro UK alternatif invalide"
 }
