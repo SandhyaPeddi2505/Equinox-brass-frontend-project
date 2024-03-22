@@ -32,6 +32,7 @@ import { getFullName, getSelectedServicePackage, calculateDiscount } from "@util
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { updateMarkAsPaid, updateGratuity } from "@redux/slices/universalCalendar.slice";
+import { updateAutoPurhase } from "@redux/slices/autoPurchase.slice";
 import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { first as _first, isEmpty } from "lodash";
@@ -41,6 +42,7 @@ import { getClientDetails } from "@redux/slices/client/details.slice";
 import { renderCardIcon } from "@utils/client";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import MarkAsPaidDetails from "./markAsPaidDetails";
+import AutoJobPauseDetails from "./autoJobPausedDetails";
 import EditGratuity from "./editAppointment/editGratuity";
 import PropTypes from "prop-types";
 import { isDisableGratuitySave } from "@utils/appointmentTabs";
@@ -54,6 +56,7 @@ function PaymentDetails({
   customerDetails,
   selectedEvent,
   setIsPaid,
+  setIsPauseAutoJob,
   serviceName,
   currencyCode,
   setCardSelectionUpdated,
@@ -73,6 +76,7 @@ function PaymentDetails({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [isMarkPopUpOpen, setIsMarkPopUpOpen] = useState(false);
+  const [isPauseAutoJobPopUpOpen, setIsPauseAutoJobPopUpOpen] = useState(false);
   const [isUpdateForm, setIsUpdateForm] = useState(false);
   const [isServicePaymentExpanded, setIsServicePaymentExpanded] = useState(true);
   const [updatedBy, setUpdatedBy] = useState("");
@@ -198,6 +202,13 @@ function PaymentDetails({
   };
   const handleClickClose = () => {
     setIsMarkPopUpOpen(false);
+  };
+
+  const handleIsPauseAutoJob = () => {
+    setIsPauseAutoJobPopUpOpen(true);
+  };
+  const handleClickCloseIsPauseAutoJob = () => {
+    setIsPauseAutoJobPopUpOpen(false);
   };
 
   const handleUpdateClose = () => {
@@ -403,6 +414,40 @@ function PaymentDetails({
     null
   )?.discountedAmount?.toFixed(2);
 
+  const handleJobPause = (jobPayload) => {
+    const payload = {
+      isPaused: jobPayload?.isPaused,
+      pausedBy: currentUserId,
+      eventInstanceId: selectedEvent?.eventInstanceId
+    };
+    setIsLoading(true);
+    dispatch(updateAutoPurhase(payload))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: payload.isPaused ? successMessage.pausedAutoPurchaseJob : successMessage.resumedAutoPurchaseJob,
+            type: "success"
+          })
+        );
+        setIsPauseAutoJob(payload.isPaused);
+        handleClickCloseIsPauseAutoJob();
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        handleClickCloseIsPauseAutoJob();
+        setIsLoading(false);
+      });
+  };
+
   return !isLoading ? (
     <>
       {/* Warning Confirm Dialog */}
@@ -430,6 +475,35 @@ function PaymentDetails({
             {locales[language].NO}
           </Button>
           <Button onClick={() => handleYesButton()} sx={CalendarStyles().yesButton}>
+            {locales[language].YES}
+          </Button>
+        </Box>
+      </Dialog>
+      {/* Warning Confirm Dialog for pause job */}
+      <Dialog open={isPauseAutoJobPopUpOpen} onClose={handleClickCloseIsPauseAutoJob} sx={CalendarStyles().warningConfirmContainer}>
+        <Box sx={CalendarStyles().textAlignEnd}>
+          <CloseIcon onClick={handleClickCloseIsPauseAutoJob} sx={CalendarStyles().closeIcon}></CloseIcon>
+        </Box>
+        <Box component="div" sx={CalendarStyles().confirmDialog}>
+          <img src={warningIcon} />
+          <Box component="div" sx={CalendarStyles().warningTitle}>
+            {locales[language].ARE_YOU_SURE}
+          </Box>
+          {!appointmentDetails?.isPaused ? (
+            <Box component="div" sx={CalendarStyles().warningText}>
+              {locales[language].PAUSE_AUTO_PURCHASE_MESSAGE}
+            </Box>
+          ) : (
+            <Box component="div" sx={CalendarStyles().warningText}>
+              {locales[language].RESUME_AUTO_PURCHASE_MESSAGE}
+            </Box>
+          )}
+        </Box>
+        <Box sx={{ textAlign: "center", marginTop: "32px" }}>
+          <Button onClick={handleClickCloseIsPauseAutoJob} sx={CalendarStyles().noButton}>
+            {locales[language].NO}
+          </Button>
+          <Button onClick={() => handleJobPause({isPaused: !appointmentDetails?.isPaused})} sx={CalendarStyles().yesButton}>
             {locales[language].YES}
           </Button>
         </Box>
@@ -564,7 +638,7 @@ function PaymentDetails({
                 }}
               />
             </Box>
-            <Box sx={CalendarStyles().paymentSummaryContainer}>
+            {!appointmentDetails?.isPaused && (<Box sx={CalendarStyles().paymentSummaryContainer}>
               <Typography sx={CalendarStyles().collapseTableBody}>
                 {locales[language].APPOINTMENT_ID}{" "}
                 <b>
@@ -582,10 +656,22 @@ function PaymentDetails({
                   </Button>
                 )
               )}
+            </Box>)}
+            <Box sx={CalendarStyles().paymentSummaryContainer}>
+              <Typography sx={CalendarStyles().collapseTableBody}>
+              </Typography>
+              { !appointmentDetails?.isPaused ? ( <Button onClick={() =>{handleIsPauseAutoJob({isPaused: true})}} sx={CalendarStyles().pauseJobButton}>
+                {locales[language].PAUSE_AUTO_JOBS}
+              </Button>) : (
+                <Button onClick={() =>{handleIsPauseAutoJob({isPaused: false})}} sx={CalendarStyles().jobpausedButton}>
+                  {locales[language].JOBS_PAUSED}
+                </Button>
+              )}
             </Box>
           </>
         )}
         <Box>{isMarkAsPaid && <MarkAsPaidDetails appointmentDetails={appointmentDetails} />}</Box>
+        <Box>{appointmentDetails?.isPaused && <AutoJobPauseDetails appointmentDetails={appointmentDetails} />}</Box>
         {!isMarkAsPaid && appointmentDetails?.invoiceId && (
           <Typography sx={CalendarStyles().markAsPaidDetailLabel}>
             {locales[language].INVOICE_NO}
