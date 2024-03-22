@@ -14,6 +14,7 @@ module.exports = {
     NAME: /^[A-Za-z\s'-]*$/,
     PHONE_NUMBER:
       /^(?!0)(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})|\+?1\s?\(\d{3}\)\s?\d{3}[-]\d{4}$/,
+    PHONE_NUMBER_UK: /^(?:\+?44\s?)?\d{3,4}\s?\d{7,8}$/,
     CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g,
     CUSTOM_GRATUITY: /^\d*\.?\d{0,2}$/,
     ONETOTHIRTYONE: /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/,
@@ -79,6 +80,7 @@ module.exports = {
     emailExist: "Entered email is already exist.",
     selectReason: "Please Select the reason.",
     phoneNumberLength: "Phone number should have exactly 10 digits",
+    phoneNumberLengthUK: "Phone number should have exactly 11 digits",
     maxLength: "Max length is 500 characters",
     anatomicalNotes: "Add at least one note to save."
   },

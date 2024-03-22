@@ -9,12 +9,14 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
 import Backdrop from "@components/loader";
 import { Close } from "@mui/icons-material";
+import { getSelectedCountryCode } from "@utils/common";
 
 const AddNewUser = ({ control, setIsShowAddAppointmentLine, getValues, watch, setHookFormName, handleClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const addNewClientLoading = useSelector((state) => state.addNewClientReducer?.addClientListing?.loading);
   const { language } = globalReducer;
   const { firstName, lastName, email, phone } = getValues();
+  const selectedCountryCode = getSelectedCountryCode();
 
   useEffect(() => {
     watch("firstName");
@@ -35,7 +37,11 @@ const AddNewUser = ({ control, setIsShowAddAppointmentLine, getValues, watch, se
   }, [firstName, lastName, email, phone]);
 
   const validatePhone = async (phone) => {
-    if (phone && phone?.length !== 10) {
+    const cleanedNumber = _.trimStart(phone.replace(/\s/g, ''), '+44');
+    const lengthIsValid = cleanedNumber.length >= 10 && cleanedNumber.length <= 11;
+    if (selectedCountryCode === "UK" && !lengthIsValid) {
+      return errorMessage.phoneNumberLengthUK;
+    }else if (selectedCountryCode !== "UK" && phone && phone?.length !== 10) {
       return errorMessage.phoneNumberLength;
     }
     return true;
@@ -125,7 +131,7 @@ const AddNewUser = ({ control, setIsShowAddAppointmentLine, getValues, watch, se
               control={control}
               rules={{
                 required: errorMessage.Required,
-                pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber },
+                pattern: { value: selectedCountryCode === "UK" ? REGEX.PHONE_NUMBER_UK : REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber },
                 validate: validatePhone
               }}
               render={({ field, fieldState: { error } }) => (
