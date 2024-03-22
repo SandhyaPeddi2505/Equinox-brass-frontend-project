@@ -98,7 +98,9 @@ module.exports = {
     availabilityUpdated: "Availbility Updated Successfully",
     paymentUpdated: "Payment Updated Successfully",
     roleAssignMessage: "No role assigned to location, Please assign at least one role to location",
-    defaultLocation: "Please select any one location as Default Location."
+    defaultLocation: "Please select any one location as Default Location.",
+    pausedAutoPurchaseJob: "Auto Purchase Job Paused Successfully!",
+    resumedAutoPurchaseJob: "Auto Purchase Job Resumed Successfully!",
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -227,6 +229,7 @@ module.exports = {
     CLIENT_HISTORY: "clientHistorySlice",
     SERVICE_PACKAGE: "servicePackage",
     CLIENT_DETAILS: "clientDetails",
+    AUTO_PURCHASE: "autoPurchase",
     CLIENT_PREFERENCE: "clientPreference",
     USERS_ROLES: "usersRolesSlice",
     NAVIGATIONS: "navigationMenus",
