@@ -368,6 +368,37 @@ const CalendarStyles = () => {
       background: "#8c71df"
     }
   };
+  const pauseJobButton = {
+    background: "#cccccc",
+    color: "#6d6d6d",
+    fontSize: "10px",
+    height: "28px",
+    width: "125px",
+    textTransform: "capitalize",
+    alignItems: "baseline",
+    "&:hover": {
+      cursor: "pointer",
+      background: "#E56D8D",
+      color: "#ffffff",
+      alignItems: "baseline",
+    }
+  };
+  const jobpausedButton = {
+    color: "#E56D8D",
+    fontSize: "10px",
+    fontWeight: "700",
+    height: "28px",
+    width: "125px",
+    textTransform: "capitalize",
+    border: "1.5px solid #E56D8D",
+    alignItems: "baseline",
+    "&:hover": {
+      cursor: "pointer",
+      background: "#E56D8D",
+      color: "#ffffff",
+      alignItems: "baseline"
+    }
+  };
   const warningConfirmContainer = { ".MuiDialog-container": { ".MuiPaper-root": { padding: "24px" } } };
   const paidButton = {
     background: "white",
@@ -1579,6 +1610,8 @@ const CalendarStyles = () => {
     redFlag,
     calendarContainer,
     markAsPaidButton,
+    pauseJobButton,
+    jobpausedButton,
     warningIcon,
     warningTitle,
     warningIconContainer,
