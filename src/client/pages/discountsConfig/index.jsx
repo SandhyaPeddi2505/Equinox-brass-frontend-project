@@ -96,6 +96,8 @@ const DiscountsConfig = () => {
         setGeneratedShortenedLink(shortenedLink);
         setGeneratedLink(discountLink);
         setActive(false);
+        setDiscountMessageCount(0);
+        setBannerMessageCount(0);
         reset();
         setLoading(false);
       })
