@@ -59,6 +59,7 @@ const TmpProfile = lazy(() => import("@pages/services/main/ServiceProfile"));
 const Locations = lazy(() => import("@pages/locations"));
 // STAFF-CALENDAR
 const StaffCalendar = lazy(() => import("@pages/staff-calendar"));
+const DiscountConfig = lazy(() => import("@pages/discountsConfig"));
 
 // MSAL-BY-PASS
 const MSALByPass = lazy(() => import("@pages/msalByPass"));
@@ -119,6 +120,7 @@ const AllRoutes = () => {
               <Route path={paths.groupwiseCheckboxes} element={<GroupwiseCheckboxes />} />
               <Route path={paths.tmpClientPref} element={<TmpClientPref />} />
               <Route path={paths.tmpProfile} element={<TmpProfile />} />
+              <Route path={paths.discountConfig} element={<DiscountConfig />} />
             </Route>
             <Route path={paths.pageNotFound} element={<RouteNotFound />} />
 
