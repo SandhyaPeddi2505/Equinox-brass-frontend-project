@@ -146,6 +146,7 @@
   "PRICING_BY_LOCATION": "Pricing by Location",
   "SERVICE_TYPE": "Service Type",
   "SERVICES": "Services",
+  "DISCOUNT_CONFIGURATION": "Discount Configurations",
   "SERVICE": "Service",
   "SEARCH_SERVICES": "Search Services",
   "ADD_NEW_SERVICE": "Add New Service",
@@ -605,5 +606,15 @@
   "SOMETHING_WENT_WRONG": "Something went wrong",
   "FAILED_TO_GET_ACCESS_TOKEN": "Failed to get access token",
   "INVALID_UK_NUMBER": "Invalid phone number for UK",
-  "INVALID_UK_ALT_NUMBER": "Invalid alternate phone number for UK"
+  "INVALID_UK_ALT_NUMBER": "Invalid alternate phone number for UK",
+  "MOSO_CODE": "MoSo Code",
+  "PROMO_CODE":"Promo Code",
+  "DISCOUNT_MESSAGE":"Discount Message",
+  "BANNER_MESSAGE":"Banner Message",
+  "MAX_USE":"Max Use",
+  "LINK_EXPIRATION_DATE":"Link Expiration Date",
+  "LINK_TYPE":"Link Type",
+  "GENERATE_LINK":"Generate Link",
+  "VALIDATION_MSG_LINK_EXPIRATION":"Link Expiration Date must be between tomorrow and two months from tomorrow",
+  "GENERATED_LINK_COPIED": "Generated link copied to clipboard!"
 }

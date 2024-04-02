@@ -190,6 +190,15 @@ export const SAMPLE_CRUD = {
   }
 };
 
+export const DISCOUNT_CONFIG = {
+  getLinkTypes: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/discount/link-types`;
+  },
+  generateDiscountLink: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/discount`;
+  }
+};
+
 export const USERS = {
   usersList: (data) => {
     return `${API_BASE_ENDPOINT}user-access-service/v1/user/1?locationId=${data}`;
