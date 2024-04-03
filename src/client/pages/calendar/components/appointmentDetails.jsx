@@ -572,6 +572,7 @@ const AppointmentDetails = () => {
         }}
       >
         {!isEmpty(customerData) && !isPaid && !isPastAppointment && !isPauseAutoJob ? (
+          !isCheckIn && (
           <>
             {" "}
             {!selectedEvent?.cancelled && (
@@ -597,7 +598,6 @@ const AppointmentDetails = () => {
                 )}
               </>
             )}
-            {!isCheckIn && (
               <>
                 {!selectedEvent?.cancelled &&
                   hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && !isPauseAutoJob && (
@@ -663,8 +663,7 @@ const AppointmentDetails = () => {
                     </>
                   )}
               </>
-            )}
-          </>
+          </>)
         ) : (
           ""
         )}

@@ -381,7 +381,7 @@ function AppointmentPopover({
               render={({ field: { onChange } }) => (
                 <Autocomplete
                   freeSolo
-                  disabled={selectedEvent?.otherAppointmentTypeId !== 0}
+                  disabled={isCheckIn ? true : selectedEvent?.otherAppointmentTypeId !== 0}
                   options={dateOptions}
                   sx={{}}
                   value={selectedDate}
@@ -396,7 +396,7 @@ function AppointmentPopover({
                       label={locales[language].DATE}
                       variant="outlined"
                       disabled={selectedEvent?.otherAppointmentTypeId !== 0}
-                      sx={CalendarStyles().autoCompleteText}
+                      sx={isCheckIn ? CalendarStyles().autoCompleteTextDisabled : CalendarStyles().autoCompleteText}
                       InputProps={{
                         ...params.InputProps,
                         endAdornment: (
@@ -423,7 +423,7 @@ function AppointmentPopover({
               render={({ field: { onChange } }) => (
                 <Autocomplete
                   freeSolo
-                  disabled={selectedEvent?.otherAppointmentTypeId !== 0}
+                  disabled={isCheckIn ? true : selectedEvent?.otherAppointmentTypeId !== 0}
                   options={timeRange?.map((option) => option.title) ?? []}
                   sx={CalendarStyles().autoCompleteTextFeild}
                   value={timeSlot}
@@ -438,7 +438,7 @@ function AppointmentPopover({
                       label={locales[language].TIME_SLOTS}
                       variant="outlined"
                       disabled={selectedEvent?.otherAppointmentTypeId !== 0}
-                      sx={CalendarStyles().autoCompleteText}
+                      sx={isCheckIn ? CalendarStyles().autoCompleteTextDisabled : CalendarStyles().autoCompleteText}
                       InputProps={{
                         ...params.InputProps,
                         endAdornment: (
