@@ -515,6 +515,10 @@ export const CLIENT = {
   refreshClient: () => `${API_BASE_ENDPOINT}client-manager-service/v1/client/refreshDetails`
 };
 
+export const AUTO_PURCHASE = {
+  pausePullJob: (eventInstanceId) => `${API_BASE_ENDPOINT}event-manager-service/v1/events/pause/${eventInstanceId}`,
+};
+
 // CLIENT NOTES PAGE WITH TABS
 export const NOTES = {
   getSharingOption: () => `${API_BASE_ENDPOINT}client-manager-service/v1/notes/getSharingOption`,

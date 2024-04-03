@@ -67,6 +67,7 @@ const AppointmentDetails = () => {
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
   const [isPaid, setIsPaid] = useState(false);
+  const [isPauseAutoJob, setIsPauseAutoJob] = useState(false);
   const [cancellationReasons, setCancellationReasons] = useState([]);
   const [anchorEl, setAnchorEl] = useState(null);
   const [isRecurringReschedule, setIsRecurringReschedule] = useState(false);
@@ -154,6 +155,7 @@ const AppointmentDetails = () => {
           setAppointmentDetails(resp);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
+          setIsPauseAutoJob(resp?.isPaused);
           setIsLessThan24(isLessThanMinutes(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
           setIsPastAppointment(isPastDate(_first(resp?.customer?.serviceDetail?.practitioner?.timeSlots)?.start));
           setDiscountAmount(resp?.customer?.servicePaymentDetails?.discounts?.discountAmount);
@@ -251,10 +253,10 @@ const AppointmentDetails = () => {
   }, [cardSelectionUpdated]);
 
   useEffect(() => {
-    if (isCheckIn || isPaid || isGratuityUpdated) {
+    if (isCheckIn || isPaid || isGratuityUpdated || ( isPauseAutoJob || !isPauseAutoJob ) ) {
       fetchEventDetails();
     }
-  }, [isCheckIn, isPaid, isGratuityUpdated]);
+  }, [isCheckIn, isPaid, isGratuityUpdated, isPauseAutoJob]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -309,6 +311,11 @@ const AppointmentDetails = () => {
   const navigateToClient = (clientId) => {
     navigate(`/client/details/${clientId}`);
   };
+  useEffect(()=>{
+    if(!isEditServices){
+      fetchEventDetails();
+    }
+  },[!isEditServices]);
   const handleEditAppointment = (isAddon) => {
     setIsEditServices(true);
     if (isAddon) {
@@ -533,6 +540,7 @@ const AppointmentDetails = () => {
             productPaymentDetails={customerData?.productPaymentDetails}
             selectedEvent={selectedEvent}
             setIsPaid={setIsPaid}
+            setIsPauseAutoJob={setIsPauseAutoJob}
             serviceName={getFullServiceName({
               parentServiceName: appointmentDetails?.parentServiceName,
               name: customerData?.serviceDetail?.name
@@ -563,7 +571,7 @@ const AppointmentDetails = () => {
           paddingBottom: { md: "70px" }
         }}
       >
-        {!isEmpty(customerData) && !isPaid && !isPastAppointment ? (
+        {!isEmpty(customerData) && !isPaid && !isPastAppointment && !isPauseAutoJob ? (
           <>
             {" "}
             {!selectedEvent?.cancelled && (
@@ -592,7 +600,7 @@ const AppointmentDetails = () => {
             {!isCheckIn && (
               <>
                 {!selectedEvent?.cancelled &&
-                  hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && (
+                  hasAccess(PERMISSIONS.RescheduleBooking, userLocations, selectedEvent?.locationId) && !isPauseAutoJob && (
                     <>
                       {!appointmentDetails?.recurringType ? (
                         <Button

@@ -368,6 +368,37 @@ const CalendarStyles = () => {
       background: "#8c71df"
     }
   };
+  const pauseJobButton = {
+    background: "#cccccc",
+    color: "#6d6d6d",
+    fontSize: "10px",
+    height: "28px",
+    width: "125px",
+    textTransform: "capitalize",
+    alignItems: "baseline",
+    "&:hover": {
+      cursor: "pointer",
+      background: "#E56D8D",
+      color: "#ffffff",
+      alignItems: "baseline",
+    }
+  };
+  const jobpausedButton = {
+    color: "#E56D8D",
+    fontSize: "10px",
+    fontWeight: "700",
+    height: "28px",
+    width: "125px",
+    textTransform: "capitalize",
+    border: "1.5px solid #E56D8D",
+    alignItems: "baseline",
+    "&:hover": {
+      cursor: "pointer",
+      background: "#E56D8D",
+      color: "#ffffff",
+      alignItems: "baseline"
+    }
+  };
   const warningConfirmContainer = { ".MuiDialog-container": { ".MuiPaper-root": { padding: "24px" } } };
   const paidButton = {
     background: "white",
@@ -1221,6 +1252,15 @@ const CalendarStyles = () => {
     paddingTop: "2px",
     paddingLeft: "15px"
   };
+  const isCheckedInOverlay = {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    backgroundColor: 'rgba(0, 0, 0, 0.2)',
+    zIndex: 1,
+  };
   const recurringIcon = { paddingRight: "3px", paddingBottom: "5px" };
   const cancelBarBox = { backgroundColor: "#ffdae1", color: "#fc7693", marginTop: "10px", marginBottom: "-10px" };
   const cancelCount = {
@@ -1570,6 +1610,8 @@ const CalendarStyles = () => {
     redFlag,
     calendarContainer,
     markAsPaidButton,
+    pauseJobButton,
+    jobpausedButton,
     warningIcon,
     warningTitle,
     warningIconContainer,
@@ -1623,6 +1665,7 @@ const CalendarStyles = () => {
     validationText,
     clientDetailsBox,
     paidClientDetailsBox,
+    isCheckedInOverlay,
     recurringIcon,
     cancelledApptText,
     cardOnFileContainer,
