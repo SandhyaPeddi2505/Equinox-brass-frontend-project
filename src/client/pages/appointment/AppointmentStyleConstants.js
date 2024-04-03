@@ -164,9 +164,13 @@ const AppointmentStyles = () => {
   const otherAppointmentTime = { color: "#232429", fontSize: "14px", fontWeight: "600" };
 
   const otherAppointmentDate = { color: "#232429", fontSize: "14px", fontWeight: "600", marginRight: "40px" };
-  const otherAppointmentTabSection = { display: "flex", justifyContent: "space-between", marginBottom: "40px" };
+  const otherAppointmentTabSection = { display: "grid",
+  gridTemplateColumns: "repeat(2, 1fr)", // 2 columns
+  gridTemplateRows: "repeat(2, auto)", // 2 rows
+  gridGap: "10px",
+  marginBottom: "40px" };
   const otherAppointmentTabButton = {
-    width: "152px",
+    width: "100%",
     color: "#84858F",
     fontSize: "14px",
     fontWeight: "500",
@@ -175,7 +179,7 @@ const AppointmentStyles = () => {
     textTransform: "capitalize"
   };
   const otherAppointmentTabButtonActive = {
-    width: "152px",
+    width: "100%",
     color: (theme) => theme.palette.button.contrastText,
     fontSize: "14px",
     fontWeight: "500",
