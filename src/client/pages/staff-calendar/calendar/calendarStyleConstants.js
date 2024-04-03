@@ -85,6 +85,17 @@ const CalendarStyles = () => {
       fontSize: "12px"
     }
   };
+
+  const autoCompleteTextDisabled = {
+    width: 180,
+    backgroundColor: "#d0d1d6",
+    marginRight: "12px",
+    ".MuiInputBase-root": {
+      fontSize: "12px",
+      opacity: 0.26
+    }
+  };
+
   const popOverHeaderText = {
     fontWeight: "600",
     fontSize: "14px",
@@ -1147,6 +1158,7 @@ const CalendarStyles = () => {
     loginIcon,
     divider,
     autoCompleteText,
+    autoCompleteTextDisabled,
     datePicker,
     serviceContainer,
     serviceText,
