@@ -167,6 +167,7 @@ const RescheduleAppointment = ({
         discountCode: Number(appointmentDetails?.customer?.servicePaymentDetails?.discounts?.discountCodeId) || null,
         applyToSeries: isRecurringReschedule,
         validationOnly: false,
+        isRebookEvent: appointmentDetails?.isRebookEvent,
         rescheduledBy: createdBy,
         appointmentNotes: notes ? encryptData(notes) : appointmentDetails?.customer?.appointmentNotes?.notes,
         event: {

@@ -207,6 +207,7 @@ function AppointmentPopover({
       payload: {
         applyToSeries: false,
         validationOnly: false,
+        isRebookEvent: selectedEvent?.isRebookEvent || false,
         rescheduledBy: currentUserId,
         event: {
           startDate: moment(selectedDate, dateFormat).format(DATE_CONFIG.YEAR_DATE_FORMAT),

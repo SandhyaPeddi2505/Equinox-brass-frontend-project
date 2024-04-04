@@ -94,7 +94,8 @@ function EditExistingServices({
         value: gratuityDetails?.value
       },
       modifiedBy: createdBy,
-      appointmentId: appointmentDetails?.appointmentId
+      appointmentId: appointmentDetails?.appointmentId,
+      isRebookEvent: appointmentDetails?.isRebookEvent
     };
     setIsLoading(true);
     dispatch(editAppointmentServices(payload))
