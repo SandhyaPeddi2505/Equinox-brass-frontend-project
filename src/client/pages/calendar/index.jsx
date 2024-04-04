@@ -197,6 +197,7 @@ const CalenderView = ({
             locationId: resource.locationId,
             locationName: resource.locationName,
             isRecurring: resource.isRecurring,
+            isRebookEvent: resource?.isRebookEvent || false,
             otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
             eventInstanceStatus: resource.eventInstanceStatus
           };
@@ -222,6 +223,7 @@ const CalenderView = ({
             locationId: resource.locationId,
             locationName: resource.locationName,
             isRecurring: resource.isRecurring,
+            isRebookEvent: resource?.isRebookEvent || false,
             otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
             otherAppointmentName: resource.otherAppointmentName
           };
@@ -764,6 +766,7 @@ const CalenderView = ({
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
+                isRebookEvent: resource?.isRebookEvent || false,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
                 eventInstanceStatus: resource.eventInstanceStatus
               };
@@ -789,6 +792,7 @@ const CalenderView = ({
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
+                isRebookEvent: resource?.isRebookEvent || false,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
                 otherAppointmentName: resource.otherAppointmentName
               };
