@@ -233,7 +233,8 @@ module.exports = {
     CLIENT_PREFERENCE: "clientPreference",
     USERS_ROLES: "usersRolesSlice",
     NAVIGATIONS: "navigationMenus",
-    APPOINTMENT: "appointment"
+    APPOINTMENT: "appointment",
+    DISCOUNT_CONFIG: "DiscountConfig"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
@@ -378,6 +379,25 @@ module.exports = {
     description: "Description is required",
     descriptionMinLength: "Description must be at least 10 characters long",
     descriptionMaxLength: "Description cannot exceed 200 characters"
+  },
+  DISCOUNT_VALIDATION: {
+    mosoCodeRequired: "MoSo Code is required",
+    mosoCodeMinLength: "MoSo Code must be at least 4 characters",
+    mosoCodeMaxLength: "MoSo Code must be at most 30 characters",
+    discountActiveRequired: "The discount must be Active to generate the link",
+    promoCoderequired: "promoCode Code is required",
+    promoCodeMinLength: "Promo Code must be at least 4 characters",
+    promoCodeMaxLength: "Promo Code must be at most 30 characters",
+    discountMessageRequired: "Discount Message is required",
+    discountMessageMinLength: "Discount Message must be at least 4 characters",
+    discountMessageMaxLength: "Discount Message must be at most 100 characters",
+    bannerMessageRequired: "Banner Message is required",
+    bannerMessageMinLength: "Banner Message must be at least 4 characters",
+    bannerMessageMaxLength: "Banner Message must be at most 100 characters",
+    maxUsesRequired: "Max Use is required",
+    linkExpirationRequired: "Link Expiration Date is required",
+    linkTypeIsRequired: "Link Type is required"
+
   },
   ADD_CLIENT_TYPE_VALIDATION: {
     firstName: "First Name is required",
