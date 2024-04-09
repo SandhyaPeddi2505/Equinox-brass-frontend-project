@@ -301,7 +301,7 @@ const CalendarStyles = () => {
     lineHeight: "12px"
   };
   const eventDurationText = {
-    fontWeight: "400",
+    fontWeight: "bold",
     fontSize: "12px",
     lineHeight: "10px",
     textIndent: 0, // Adjust this value based on the desired leading
