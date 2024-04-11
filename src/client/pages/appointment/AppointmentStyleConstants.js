@@ -168,7 +168,7 @@ const AppointmentStyles = () => {
   gridTemplateColumns: "repeat(2, 1fr)", // 2 columns
   gridTemplateRows: "repeat(2, auto)", // 2 rows
   gridGap: "10px",
-  marginBottom: "40px" };
+  marginBottom: "10px" };
   const otherAppointmentTabButton = {
     width: "100%",
     color: "#84858F",

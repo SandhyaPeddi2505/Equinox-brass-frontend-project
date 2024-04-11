@@ -12,7 +12,9 @@ import {
   MenuItem,
   Paper,
   Select,
-  Typography
+  Typography,
+  TextField,
+  Autocomplete
 } from "@mui/material";
 import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage, CALENDAR_TIMINGS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
@@ -20,13 +22,14 @@ import { first as _first, get } from "lodash";
 import { getOtherAppointmentCreate, getOtherAppointmentOptions } from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
-
+import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
 import ClockIcon from "@assets/images/svg/clock-dark-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
+import { timeSlots } from "@utils/countDownTimer";
 
 export default function AddOtherDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -37,10 +40,12 @@ export default function AddOtherDialog(props) {
   const { event } = props;
   const [endTime, setEndTime] = useState(() => {
     const initialState = get(event, "end");
+    console.log("initialState end",initialState);
     return initialState;
   });
   const [startTime, setStartTime] = useState(() => {
     const initialState = get(event, "start");
+    console.log("initialState start",initialState);
     return initialState;
   });
   const [showError, setShowError] = useState(false);
@@ -49,6 +54,8 @@ export default function AddOtherDialog(props) {
   const [reasons, setReasons] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [appointmentReason, setAppointmentReason] = useState("");
+  const [notes, setNotes] = useState('');
+  console.log("event",event);
   const handleDurationChange = (id) => {
     setSelectedDurationId(id);
     if ([1, 2].includes(id)) {
@@ -73,12 +80,17 @@ export default function AddOtherDialog(props) {
     getAppointmentOptions();
   }, []);
 
+  const handleNotesChange = (event) => {
+    setNotes(event.target.value);
+    console.log("e", event.target.value);
+  };
   const getAppointmentOptions = () => {
     dispatch(getOtherAppointmentOptions())
       .unwrap()
       .then((response) => {
         if (response) {
           const events = _first(response?.result)?.events;
+          events.push({eventId: 0, name: 'Other', durations: null});
           if (events?.length) {
             setReasons(events);
           }
@@ -104,8 +116,8 @@ export default function AddOtherDialog(props) {
   const submitDetails = () => {
     if (!appointmentReason) setShowError(true);
     else {
-      setShowError(false);
-      setIsLoading(true);
+      //setShowError(false);
+      //setIsLoading(true);
       const payload = {
         date: moment(startTime).format(DATE_CONFIG.YEAR_DATE_FORMAT),
         startTime: moment(startTime).format(DATE_CONFIG.TIME_24_HRS),
@@ -116,32 +128,33 @@ export default function AddOtherDialog(props) {
         employeeId: event?.resourceId || props?.trainerId,
         createdBy
       };
-      dispatch(getOtherAppointmentCreate(payload))
-        .unwrap()
-        .then((resp) => {
-          setIsLoading(false);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: locales[language].CREATED_SUCCESSFULLY,
-              type: "success"
-            })
-          );
-          if (resp) {
-            props.handleOtherClose();
-            props.fetchEvents();
-          }
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-          setIsLoading(false);
-        });
+      console.log("payload ",payload);
+      // dispatch(getOtherAppointmentCreate(payload))
+      //   .unwrap()
+      //   .then((resp) => {
+      //     setIsLoading(false);
+      //     dispatch(
+      //       showSnackBar({
+      //         open: true,
+      //         message: locales[language].CREATED_SUCCESSFULLY,
+      //         type: "success"
+      //       })
+      //     );
+      //     if (resp) {
+      //       props.handleOtherClose();
+      //       props.fetchEvents();
+      //     }
+      //   })
+      //   .catch((err) => {
+      //     dispatch(
+      //       showSnackBar({
+      //         open: true,
+      //         message: err.message,
+      //         type: "error"
+      //       })
+      //     );
+      //     setIsLoading(false);
+      //   });
     }
   };
 
@@ -197,6 +210,55 @@ export default function AddOtherDialog(props) {
                       );
                     })}
                 </Box>
+                {selectedDurationId === 3 && (
+                  <Box sx={{ display: "flex", justifyContent: 'space-between' }}>
+                    <Box sx={{ marginBottom: "15px", marginRight: "10px", width: "90%"}}>
+                    <Autocomplete
+                          freeSolo
+                          options={timeSlots}
+                          fullWidth
+                          onChange={(event, values) => {
+                            values ? setStartTime(values) : setStartTime("");
+                          }}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label={locales[language].START_TIME}
+                              variant="outlined"
+                              inputProps={{
+                                ...params.inputProps,
+                                readOnly: true,
+                                tabIndex: -1
+                              }}
+                            />
+                          )}
+                        />
+                    </Box>
+                    <Box sx={{ marginBottom: "15px", width: "90%" }}>
+                    <Autocomplete
+                          freeSolo
+                          options={timeSlots}
+                          fullWidth
+                          onChange={(event, values) => {
+                            values ? setEndTime(values) : setEndTime("");
+                          }}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label={locales[language].END_TIME}
+                              variant="outlined"
+                              inputProps={{
+                                ...params.inputProps,
+                                readOnly: true,
+                                tabIndex: -1
+                              }}
+                            />
+                          )}
+                        />
+                    </Box>
+                  </Box>
+                  )
+                }
                 <Box sx={{ marginBottom: "15px" }}>
                   <FormControl fullWidth>
                     <InputLabel id="demo-simple-select-label">Select Reason</InputLabel>
@@ -227,7 +289,24 @@ export default function AddOtherDialog(props) {
                       </Typography>
                     )}
                   </FormControl>
+
                 </Box>
+                {appointmentId === 0 && (<Box sx={{ marginBottom: "15px" }}>
+                  <FormControl fullWidth>
+                    <TextField
+                      multiline
+                      maxRows={5}
+                      id="notes"
+                      name="notes"
+                      label={locales[language].NOTES}
+                      variant="outlined"
+                      placeholder={locales[language].NOTES}
+                      fullWidth
+                      inputProps={{ maxLength: 500 }}
+                      onChange={handleNotesChange}
+                    />
+                  </FormControl>
+                </Box>)}
               </DialogContent>
               <DialogActions sx={{ justifyContent: "center" }}>
                 <Button autoFocus sx={AppointmentStyles().otherAppointmentSubmitButton} onClick={submitDetails}>

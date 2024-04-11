@@ -253,6 +253,7 @@ const CalenderView = ({
       const resoMap = {};
       const tempCancelledEvents = [];
       setScrollToLeft(0);
+      console.log("result 1", practitionerSlotAvailabilities);
       resp?.result?.forEach((resource) => {
         resource.employees.forEach((employee) => {
           if (!resoMap[employee?.employeeId]) {
@@ -283,6 +284,7 @@ const CalenderView = ({
               locationName: resource.locationName,
               isRecurring: resource.isRecurring,
               isRebookEvent: resource?.isRebookEvent || false,
+              practitionerAvailabilitiesSlot: 
               otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
             };
 
@@ -377,6 +379,7 @@ const CalenderView = ({
     const tempCancelledEvents = [];
     dispatch(getResourcesListV2(data))
       .then((resp) => {
+        console.log("result 2", resp?.payload?.result);
         fetchAvailableSlots(data.startDate, data.endDate);
         resp?.payload?.createAppointmentAvailableDates?.length > 0
           ? setCreateAppointmentAvailableDates(resp?.payload?.createAppointmentAvailableDates)
@@ -909,11 +912,13 @@ const CalenderView = ({
         resp?.result?.createAppointmentAvailableDates?.length > 0
           ? setCreateAppointmentAvailableDates(resp?.result?.createAppointmentAvailableDates)
           : setCreateAppointmentAvailableDates([]);
+          
         if (resp?.result?.length) {
           let reso = [];
           const resoIds = [];
           const resoMap = {};
           const tempCancelledEvents = [];
+          console.log("result 3", resp?.result);
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
               if (!resoMap[employee?.employeeId]) {
