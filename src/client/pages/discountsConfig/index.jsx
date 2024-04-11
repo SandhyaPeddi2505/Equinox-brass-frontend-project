@@ -6,6 +6,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useForm, Controller } from "react-hook-form";
 import { DISCOUNT_VALIDATION } from "@config/app-config";
+import { getDiscountLink } from "@config/api-config";
 import { getLinkTypes, generateDiscountLink } from "@redux/slices/discountConfig.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
@@ -27,7 +28,7 @@ const DiscountsConfig = () => {
   const [bannerMessageCount, setBannerMessageCount] = useState(0);
   const [generatedShortenedLink, setGeneratedShortenedLink] = useState();
   const [generatedLink, setGeneratedLink] = useState();
-  let discountLink = "https://equinox-spa.com/?codeId=";
+  let discountLink = getDiscountLink();
   
   const maxUseDropdownValues = ["Unlimited"];
   const [linkTypeOptions , setLinkTypeOptions] = useState([]);
