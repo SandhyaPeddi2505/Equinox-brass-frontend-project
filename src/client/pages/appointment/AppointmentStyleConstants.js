@@ -178,6 +178,12 @@ const AppointmentStyles = () => {
     border: "0.50px #84858F solid",
     textTransform: "capitalize"
   };
+  const otherApointmentErrorText = {
+    color: (theme) => theme.palette.error.main,
+    fontWight: "400",
+    fontSize: "0.75rem",
+    marginBottom: "10px"
+  };
   const otherAppointmentTabButtonActive = {
     width: "100%",
     color: (theme) => theme.palette.button.contrastText,
@@ -194,7 +200,7 @@ const AppointmentStyles = () => {
   const otherAppointmentSubmitButton = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
-    mt: 4,
+    mt: 0,
     mb: 3,
     pl: 3,
     pr: 3,
@@ -1079,6 +1085,7 @@ const AppointmentStyles = () => {
     otherAppointmentTime,
     otherAppointmentDate,
     otherAppointmentTabSection,
+    otherApointmentErrorText,
     otherAppointmentTabButtonActive,
     otherAppointmentTabButton,
     otherAppointmentSubmitButton,

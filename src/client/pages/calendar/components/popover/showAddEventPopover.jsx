@@ -18,7 +18,8 @@ export default function ShowAddEventPopover({
   fetchEvents,
   selectedLocation,
   setDate,
-  isWeekView
+  isWeekView,
+  selectedPractitionerSlots
 }) {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
@@ -73,6 +74,7 @@ export default function ShowAddEventPopover({
           handleOtherClose={handleOtherClose}
           fetchEvents={fetchEvents}
           selectedLocation={selectedLocation}
+          selectedPractitionerSlots={selectedPractitionerSlots}
         />
       )}
       {isOpenSuccessPopup && (
