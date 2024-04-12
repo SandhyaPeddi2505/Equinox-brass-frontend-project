@@ -546,6 +546,11 @@ const CalenderView = ({
                 <Typography sx={CalendarStyles().eventDurationText}>
                   {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
                 </Typography>
+                {event?.otherAppointmentTypeId ? (
+                <Typography sx={{...CalendarStyles().eventDurationText, lineHeight:"normal"}}>
+                  Note: {event?.eventNote || ""}
+                </Typography>
+                ) : ("")}
                 <Typography sx={CalendarStyles().eventServiceText}>
                   {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
                 </Typography>
