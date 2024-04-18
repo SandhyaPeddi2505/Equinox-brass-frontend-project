@@ -45,6 +45,25 @@ export const DiscountConfig = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    //get max use
+    builder.addCase(getMaxUse.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(getMaxUse.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getMaxUse.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
     //generateDiscountLink
     builder.addCase(generateDiscountLink.pending, (state) => {
       state.loading = true;
@@ -75,6 +94,10 @@ export const generateDiscountLink = createAsyncThunk("generateDiscountLink", (da
 
 export const getLinkTypes = createAsyncThunk("getLinkTypes", () => {
   return apiCall({ url: DISCOUNT_CONFIG.getLinkTypes(), method: "GET"}).then((response) => response);
+});
+
+export const getMaxUse = createAsyncThunk("getMaxUse", () => {
+  return apiCall({ url: DISCOUNT_CONFIG.getMaxUse(), method: "GET"}).then((response) => response);
 });
 
 export const { registerUser, clearRegisterUser } = DiscountConfig.actions;
