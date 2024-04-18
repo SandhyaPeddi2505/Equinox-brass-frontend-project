@@ -591,7 +591,8 @@ module.exports = {
   DURATIONS: {
     0: { id: 0, duration: 24, unit: "hr", displayText: "All Day" },
     1: { id: 1, duration: 30, unit: "min", displayText: "30 Min" },
-    2: { id: 2, duration: 60, unit: "min", displayText: "1 Hr" }
+    2: { id: 2, duration: 60, unit: "min", displayText: "1 Hr" },
+    3: { id: 3, duration: 0, unit: "", displayText: "Custom" }
   },
   OTHER_MEETINGS: [
     { id: 1, name: "Meal Break" },

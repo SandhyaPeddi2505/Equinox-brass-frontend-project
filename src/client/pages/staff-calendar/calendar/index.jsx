@@ -42,7 +42,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import filterIcon from "@assets/images/svg/filter-icon.svg";
 import flatten from "lodash.flatten";
 import { getResourcesListV2 } from "@redux/slices/universalCalendar.slice";
-import { isEmpty, first as _first } from "lodash";
+import { isEmpty, first as _first, get as _get } from "lodash";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import { locales } from "@translations";
@@ -106,6 +106,7 @@ const CalenderView = ({
   const [unAvailableDummyEvents, setUnAvailableDummyEvents] = useState([]);
   const [availabilityData, setAvailabilityData] = useState({});
   const [practitionerAvailabilities, setPractitionerAvailabilities] = useState(null);
+  const [selectedPractitionerSlots, setSelectedPractitionerSlots] = useState(null);
   const [availablePractitioners, setAvailablePractitioners] = useState([]);
   const navigate = useNavigate();
   let selectedLocation = {};
@@ -283,7 +284,8 @@ const CalenderView = ({
               locationName: resource.locationName,
               isRecurring: resource.isRecurring,
               isRebookEvent: resource?.isRebookEvent || false,
-              otherAppointmentTypeId: resource.otherAppointmentTypeId || 0
+              otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
+              eventNote: resource?.eventNote || "",
             };
 
             if (isFromSelectedLocation(resource, selectedLocation)) {
@@ -312,7 +314,8 @@ const CalenderView = ({
               isRecurring: resource.isRecurring,
               isRebookEvent: resource?.isRebookEvent || false,
               otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-              otherAppointmentName: resource.otherAppointmentName
+              otherAppointmentName: resource.otherAppointmentName,
+              eventNote: resource?.eventNote || ""
             };
             if (isFromSelectedLocation(resource, selectedLocation)) {
               if (resource?.clients) {
@@ -377,6 +380,7 @@ const CalenderView = ({
     const tempCancelledEvents = [];
     dispatch(getResourcesListV2(data))
       .then((resp) => {
+        console.log("result 2", resp?.payload?.result);
         fetchAvailableSlots(data.startDate, data.endDate);
         resp?.payload?.createAppointmentAvailableDates?.length > 0
           ? setCreateAppointmentAvailableDates(resp?.payload?.createAppointmentAvailableDates)
@@ -397,7 +401,8 @@ const CalenderView = ({
                 isRecurring: resource.isRecurring,
                 isRebookEvent: resource?.isRebookEvent || false,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                otherAppointmentName: resource.otherAppointmentName
+                otherAppointmentName: resource.otherAppointmentName,
+                eventNote: resource?.eventNote || ""
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -427,7 +432,8 @@ const CalenderView = ({
                 isRecurring: resource.isRecurring,
                 isRebookEvent: resource?.isRebookEvent || false,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                eventInstanceStatus: resource.eventInstanceStatus
+                eventInstanceStatus: resource.eventInstanceStatus,
+                eventNote: resource?.eventNote || ""
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -664,6 +670,11 @@ const CalenderView = ({
               <Typography sx={CalendarStyles().eventDurationText}>
                 {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
               </Typography>
+              {event?.otherAppointmentTypeId ? (
+                <Typography sx={{...CalendarStyles().eventDurationText, lineHeight:"normal"}}>
+                  Note: {event?.eventNote || ""}
+                </Typography>
+              ) : ("")}
               <Typography sx={CalendarStyles().eventServiceText}>
                 {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
               </Typography>
@@ -828,6 +839,12 @@ const CalenderView = ({
       const employeeData = !event.resourceId
         ? availabilityData[Number(currentUserId)]
         : availabilityData[Number(event.resourceId)];
+        if(calendarView !== CALENDER_VIEWS.WEEK){
+          setSelectedPractitionerSlots(_get(employeeData.availability, "[0].slots"));
+        }else{
+          const slotsForDate = employeeData?.availability.find(availability => availability.date === moment(event?.start).format(DATE_CONFIG.YEAR_FORMAT))?.slots;
+          setSelectedPractitionerSlots(slotsForDate);
+        }
       if (employeeData?.availability?.length) {
         const slotData = employeeData.availability.find((item) =>
           moment(item?.date).isSame(moment(event?.start), "day")
@@ -909,11 +926,13 @@ const CalenderView = ({
         resp?.result?.createAppointmentAvailableDates?.length > 0
           ? setCreateAppointmentAvailableDates(resp?.result?.createAppointmentAvailableDates)
           : setCreateAppointmentAvailableDates([]);
+          
         if (resp?.result?.length) {
           let reso = [];
           const resoIds = [];
           const resoMap = {};
           const tempCancelledEvents = [];
+          console.log("result 3", resp?.result);
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
               if (!resoMap[employee?.employeeId]) {
@@ -945,7 +964,8 @@ const CalenderView = ({
                   isRecurring: resource.isRecurring,
                   isRebookEvent: resource?.isRebookEvent || false,
                   otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                  eventInstanceStatus: resource.eventInstanceStatus
+                  eventInstanceStatus: resource.eventInstanceStatus,
+                  eventNote: resource?.eventNote || ""
                 };
                 if (resource?.clients) {
                   resource?.clients?.map((client) => {
@@ -971,7 +991,8 @@ const CalenderView = ({
                   isRecurring: resource.isRecurring,
                   isRebookEvent: resource?.isRebookEvent || false,
                   otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                  otherAppointmentName: resource.otherAppointmentName
+                  otherAppointmentName: resource.otherAppointmentName,
+                  eventNote: resource?.eventNote || ""
                 };
                 if (resource?.clients) {
                   resource?.clients?.map((client) => {
@@ -1556,6 +1577,7 @@ const CalenderView = ({
             setSuccessData={setSuccessData}
             setDate={calendarView === "week" ? setWeekStartDate : setDefaultDate}
             isWeekView={calendarView === "week"}
+            selectedPractitionerSlots={selectedPractitionerSlots}
           />
         </Popover>
       </Box>
