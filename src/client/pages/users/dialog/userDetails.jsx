@@ -1,8 +1,8 @@
 import "./detailsDialog.scss";
 
-import { Box, Button, Dialog, DialogActions, Divider } from "@mui/material";
+import { Dialog, Divider } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 
 import UserHeaderInfo from "./userHeaderInfo";
 import UserLocations from "./userLocations2";
@@ -35,10 +35,14 @@ export default function UserEditDialog(props) {
   const [isLoading, setLoading] = useState(false);
   const [phoneNo, setPhoneNo] = useState();
   const [email, setEmailAdd] = useState();
+  const [mosoExternalIdParam, setMosoExternalIdParam] = useState();
+  const [ukgIdParam, setUkgIdParam] = useState();
   const [activeSwitch, setActiveSwitch] = useState();
   const [userChange, setUserChange] = useState(false);
   const [validEmail, setValidEmail] = useState(false);
   const [validPhone, setValidPhone] = useState(false);
+  const [notValidMosoExternalId, setNotValidMosoExternalId] = useState(false);
+  const [notValidUkgId, setNotValidUkgId] = useState(false);
 
   return (
     <div>
@@ -52,6 +56,10 @@ export default function UserEditDialog(props) {
         <UserHeaderInfo
           setValidEmail={setValidEmail}
           setValidPhone={setValidPhone}
+          setMosoExternalIdParam={setMosoExternalIdParam}
+          setUkgIdParam={setUkgIdParam}
+          setNotValidMosoExternalId={setNotValidMosoExternalId}
+          setNotValidUkgId={setNotValidUkgId}
           setUserChange={setUserChange}
           setPhoneNo={setPhoneNo}
           setEmailAdd={setEmailAdd}
@@ -65,11 +73,15 @@ export default function UserEditDialog(props) {
           getUsersList={props.getUsersList}
           module="details"
           phoneNo={phoneNo}
+          mosoExternalIdParam={mosoExternalIdParam}
+          ukgIdParam={ukgIdParam}
           setUserChange={setUserChange}
           userChange={userChange}
           email={email}
           validEmail={validEmail}
           validPhone={validPhone}
+          notValidMosoExternalId={notValidMosoExternalId}
+          notValidUkgId={notValidUkgId}
           activeSwitch={activeSwitch}
           assignedLocations={getUser() || {}}
           setIsLoading={props.setIsLoading}

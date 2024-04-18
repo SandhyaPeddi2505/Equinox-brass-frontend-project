@@ -423,6 +423,7 @@
   "PRACTITIONER_CREATION_RULE": "UKG ID and Moso ID are required fields for a Practitioner role",
   "UKG_ID": "UKG ID",
   "EMPOLYEE_MOSO_ID": "Employee Moso ID",
+  "MOSO_EXTERNAL_ID": "MoSo External ID",
   "CONFIRM_APPOINTMENT": "The appointment has been confirmed.",
   "SERVICE_DETAILS": "Service Details",
   "PROFILE_DETAILS": "Profile Details",

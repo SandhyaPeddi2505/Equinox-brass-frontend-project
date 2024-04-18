@@ -82,7 +82,12 @@ module.exports = {
     phoneNumberLength: "Phone number should have exactly 10 digits",
     phoneNumberLengthUK: "Phone number should have exactly 11 digits",
     maxLength: "Max length is 500 characters",
-    anatomicalNotes: "Add at least one note to save."
+    anatomicalNotes: "Add at least one note to save.",
+    mosoExternalIdRequired: "Moso External Id is required",
+    mosoMinLength: "Moso External Id should be atleast 3 characters",
+    ukgIdRequired: "UKG Id is required",
+    ukgMinLength: "UKG Id should be atleast 3 characters"
+
   },
   successMessage: {
     userCreated: "User Created Successfully!",
@@ -281,7 +286,8 @@ module.exports = {
     ViewSOAPnotes: "ViewSOAPNotes",
     ManageSOAPnotes: "ManageSOAPNotes",
     ViewNotes: "ViewNotes",
-    ViewIntakeForm: "ViewIntakeForm"
+    ViewIntakeForm: "ViewIntakeForm",
+    ManageEmployeeIDS: "ManageEmployeeIDS"
   },
   bookingReportConstants: {
     all: "All",
