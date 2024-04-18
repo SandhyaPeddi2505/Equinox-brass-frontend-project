@@ -552,6 +552,7 @@
   "PRACTITIONER_CREATION_RULE": "UKG ID et Moso ID sont des champs obligatoires pour un rôle de praticienne",
   "UKG_ID": "Identifiant UKG",
   "EMPOLYEE_MOSO_ID": "Identifiant Moso de l'employé",
+  "MOSO_EXTERNAL_ID": "Identifiant externe MoSo",
   "DELETE_ANATOMICAL_NOTE": "Vous souhaitez supprimer la note anatomique?",
   "SERVICE_PRICE_SYNC_SUCCESS": "Les prix des services ont été synchronisés avec succès.",
   "VIEW_ANATOMICAL_NOTE": "Voir la note anatomique",
