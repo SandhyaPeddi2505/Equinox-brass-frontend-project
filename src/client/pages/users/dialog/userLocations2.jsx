@@ -407,6 +407,16 @@ const userLocations2 = (props) => {
       return;
     }
 
+    if(props.notValidMosoExternalId){
+      setIsLoading(false);
+      return;
+    }
+
+    if(props.notValidUkgId){
+      setIsLoading(false);
+      return;
+    }
+
     const locationArrayValue = [...deletedLoc, ...assignedLoc]; // deleted location
     const uniqueData = [...new Set(locationArrayValue)];
 
@@ -449,8 +459,8 @@ const userLocations2 = (props) => {
         phoneNumber: props?.phoneNo ? props?.phoneNo : userData?.mobileNo,
         userLocationRoles: userRolesLocations?.length ? processData(userRolesLocations) : [],
         accessLocked: props?.activeSwitch || false,
-        ukgId: userData?.ukgId ? userData?.ukgId : null,
-        employeeMosoId: userData?.employeeMosoId ? userData?.employeeMosoId : null
+        ukgId: props?.ukgIdParam ? props?.ukgIdParam : userData?.ukgId,
+        employeeMosoId: props?.mosoExternalIdParam ? props?.mosoExternalIdParam : userData?.employeeMosoId 
       },
       asyncRequest: true
     };
