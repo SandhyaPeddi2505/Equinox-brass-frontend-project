@@ -105,7 +105,9 @@ const DiscountsConfig = () => {
       mosoDiscountCode: data?.mosoCode,
       linkExpirationDate: convertDateToUTC(data?.linkExpirationDate),
       linkTypeId: data?.linkTypeId,
-      maxuseId: data?.maxUseId,
+      linkType: data?.linkType,
+      maxUseId: data?.maxUseId,
+      maxUse: data?.maxUse,
       promoCode: data?.promoCode,
       name: data?.promoCode,  // setting this name to promoCode as they are needed in payload but not in form 
       description: data?.promoCode, // setting this description to promoCode as they are needed in payload but not in form
@@ -152,6 +154,7 @@ const DiscountsConfig = () => {
     const selectedOption = linkTypeOptions.find(option => option.linkType === selectedLinkType);
     if (selectedOption) {
       setValue("linkTypeId", selectedOption.linkTypeId);
+      setValue("linkType", selectedOption.linkType);
     }
   }, [watch("linkType")]);
 
@@ -160,6 +163,7 @@ const DiscountsConfig = () => {
     const selectedOption = maxUseOptions.find(option => option.maxUse === selectedLinkType);
     if (selectedOption) {
       setValue("maxUseId", selectedOption.maxUseId);
+      setValue("maxUse", selectedOption.maxUse);
     }
   }, [watch("maxUse")]);
   const validateLinkExpirationDate = (value) => {
