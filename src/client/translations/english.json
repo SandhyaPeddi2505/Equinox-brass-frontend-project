@@ -609,6 +609,7 @@
   "BOOKED_BY": "Booked By",
   "SOMETHING_WENT_WRONG": "Something went wrong",
   "FAILED_TO_GET_ACCESS_TOKEN": "Failed to get access token",
+  "FAILED_GENERATE_DISCOUNT_link": "Failed to generate discount link",
   "INVALID_UK_NUMBER": "Invalid phone number for UK",
   "INVALID_UK_ALT_NUMBER": "Invalid alternate phone number for UK",
   "MOSO_CODE": "MoSo Code",
