@@ -233,7 +233,8 @@ module.exports = {
     CLIENT_PREFERENCE: "clientPreference",
     USERS_ROLES: "usersRolesSlice",
     NAVIGATIONS: "navigationMenus",
-    APPOINTMENT: "appointment"
+    APPOINTMENT: "appointment",
+    DISCOUNT_CONFIG: "DiscountConfig"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
@@ -378,6 +379,25 @@ module.exports = {
     description: "Description is required",
     descriptionMinLength: "Description must be at least 10 characters long",
     descriptionMaxLength: "Description cannot exceed 200 characters"
+  },
+  DISCOUNT_VALIDATION: {
+    mosoCodeRequired: "MoSo Code is required",
+    mosoCodeMinLength: "MoSo Code must be at least 4 characters",
+    mosoCodeMaxLength: "MoSo Code must be at most 30 characters",
+    discountActiveRequired: "The discount must be Active to generate the link",
+    promoCoderequired: "promoCode Code is required",
+    promoCodeMinLength: "Promo Code must be at least 4 characters",
+    promoCodeMaxLength: "Promo Code must be at most 30 characters",
+    discountMessageRequired: "Discount Message is required",
+    discountMessageMinLength: "Discount Message must be at least 4 characters",
+    discountMessageMaxLength: "Discount Message must be at most 100 characters",
+    bannerMessageRequired: "Banner Message is required",
+    bannerMessageMinLength: "Banner Message must be at least 4 characters",
+    bannerMessageMaxLength: "Banner Message must be at most 100 characters",
+    maxUsesRequired: "Max Use is required",
+    linkExpirationRequired: "Link Expiration Date is required",
+    linkTypeIsRequired: "Link Type is required"
+
   },
   ADD_CLIENT_TYPE_VALIDATION: {
     firstName: "First Name is required",
@@ -709,5 +729,10 @@ module.exports = {
     STAG: "eyJodHRwczovL2VxdWlub3guY29tL3Byb3BlcnRpZXMiOnsiZW1haWwiOiIxMTM4NzgzQGVxdWlub3guY29tIiwiZXF1aW5veE1lbWJlcklkIjoiMjExMDA0MDQ5OCIsImVxdWlub3hVc2VySWQiOjExMzg3ODMsImVxdWlub3hUcmFja2luZ0lkIjoiNDE0RjcxM0JGNTJENEMyNkExQTQxMjRBMzhEODY4MTUiLCJjbGllbnRJZCI6InBvc3RtYW4tY29sbGVjdGlvbiIsImVxdWlub3hQbHVzSWQiOiI4NDNmNzE5Ny0xYzliLTQyOTUtOTdlMC03N2VjODc3YjM4MDYiLCJicmFuZHMiOnsiZXF1aW5veCI6IjIxMTAwNDA0OTgifSwic3Vic2NyaXB0aW9uQWN0aXZlIjp0cnVlLCJzdWJzY3JpcHRpb25UeXBlIjoicHJpbWFyeSIsInN1YnNjcmlwdGlvblNvdXJjZSI6InN1YnNjcmlwdGlvbiIsImVwIjoiMjUwMDEiLCJldCI6bnVsbCwiZWEiOnRydWUsImVjIjoidXMiLCJlbWFpbFZlcmlmaWVkIjp0cnVlfSwiZ2l2ZW5fbmFtZSI6IjExMzg3ODNfRk4iLCJmYW1pbHlfbmFtZSI6IjExMzg3ODNfTE4iLCJuaWNrbmFtZSI6IjExMzg3ODMiLCJuYW1lIjoiMTEzODc4M0BlcXVpbm94LmNvbSIsInBpY3R1cmUiOiJodHRwczovL3MuZ3JhdmF0YXIuY29tL2F2YXRhci81ODAwNjVjOWQzNjU0MzdjZjE0MjNmZjRkMmRhNWI5NT9zPTQ4MCZyPXBnJmQ9aHR0cHMlM0ElMkYlMkZjZG4uYXV0aDAuY29tJTJGYXZhdGFycyUyRjExLnBuZyIsInVwZGF0ZWRfYXQiOiIyMDIzLTEwLTA1VDA4OjIxOjEyLjQ3MloiLCJ.XaI-4RoiiCkb0EitFf4sOlTpVBqni0j3bzFjx23XVup8qyGkKk6mAWnDO7DeMf775ZFtHJWwJKNB9SGUjTMLordLu6fkKbgyw9qA7MWeP6i9dJwuNLjSTfFnAQiyH_-doozufOMaVV49KhxQ2YoZ7TbYmvWMIpLBhBcCxJ8ZdDfG8D2jj5UYweNlbWwyZ7OWwKcUT0uQLMG9KbFAfm3Co2W2zmcxlS8fH3ZIYL-s5mlVCZ1rXq8KpBsMUsgLb1xkFFEaKRTofDryn0tHOwrg7hwnJETqXVqyE0_eOj1d7MZiGPbfX0Yqv5HBtfGphLQ1831NpG4Wr5V8k2TlFNCVWA",
     PROD: "eyJodHRwczovL2VxdWlub3guY29tL3Byb3BlcnRpZXMiOnsiZW1haWwiOiIxMTM4NzgzQGVxdWlub3guY29tIiwiZXF1aW5veE1lbWJlcklkIjoiMjExMDA0MDQ5OCIsImVxdWlub3hVc2VySWQiOjExMzg3ODMsImVxdWlub3hUcmFja2luZ0lkIjoiNDE0RjcxM0JGNTJENEMyNkExQTQxMjRBMzhEODY4MTUiLCJjbGllbnRJZCI6InBvc3RtYW4tY29sbGVjdGlvbiIsImVxdWlub3hQbHVzSWQiOiI4NDNmNzE5Ny0xYzliLTQyOTUtOTdlMC03N2VjODc3YjM4MDYiLCJicmFuZHMiOnsiZXF1aW5veCI6IjIxMTAwNDA0OTgifSwic3ZSI6IjExMzg3ODMiLCJuYW1lIjoiMTEzODc4M0BlcXVpbm94LmNvbSIsInBpY3R1cmUiOiJodHRwczovL3MuZ3JhdmF0YXIuY29tL2F2YXRhci81ODAwNjVjOWQzNjU0MzdjZjE0MjNmZjRkMmRhNWI5NT9zPTQ4MCZyPXBnJmQ9aHR0cHMlM0ElMkYlMkZjZG4uYXV0aDAuY29tJTJGYXZhdGFycyUyRjExLnBuZyIsInVwZGF0ZWRfYXQiOiIyMDIzLTEwLTA1VDA4OjMxOjUxLjc4MloiLCJlbWFpbCI6IjExMzg3ODNAZXF1aW5veC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiaXNzIjoiaHR0cHM6Ly9lcXVpbm94cGx1cy1zdGFnaW5nLnVzLmF1dGgwLmNvbS8iLCJhdWQiOiJuRkdjOFhlaDdzMVNlZTgwR216dFZ2aXhsUnlkc0cwZCIsImlhdCI6MTY5NjQ5NDcxMiwiZXhwIjoxNjk2NTAwMTEyLCJzdWIiOiJhdXRoMHwxMTM4NzgzIn0.r-QZ0s-cq6bzwPaWUjVyMy64OhfMvpX3b61N1w38KCizuAYjeErtyFUWEG5JLdsISf7nbhLnol2Dd65yYJVPvLiun33TF_2WQUPs8eI7Rjip79Jk-TmmipjgJTtO9dT1FAtJDJPH4UDIr5ULPohbEU4Ygaw7fnfvEoN_c8ONbEjSGeWCQVGx4OQ14qXR6mdM6a2XZlMsp929kNGOqy3bH2GYrloAik0F06_z0vPWZrguDa8HERRNlDjHGYay13fM5z4gw9HXC8oHYBIhOe-EQFOuoCJjS3tW_rpL5mQy4tLBe05-2E",
     TOKEN: "eyJodHRwczovL2VxdWlub3guY29tL3Byb3BlcnRpZXMiOnsiZW1haWwiOiIxMTM4NzgzQGVxdWlub3guY29tIiwiZXF1aW5veE1lbWJlcklkIjoiMjExMDA0MDQ5OCIsImVxdWlub3hVc2VySWQiOjExMzg3ODMsImVxdWlub3hUcmFja2luZ0lkIjoiNDE0RjcxM0JGNTJENEMyNkExQTQxMjRBMzhEODY4MTUiLCJjbGllbnRJZCI6InBvc3RtYW4tY29sbGVjdGlvbiIsImVxdWlub3hQbHVzSWQiOiI4NDNmNzE5Ny0xYzliLTQyOTUtOTdlMC03N2VjODc3YjM4MDYiLCJicmFuZHMiOnsiZXF1aW5veCI6IjIxMTAwNDA0OTgifSwic3Vic2NyaXB0aW9uQWN0aXZlIjp0cnVlLCJzdWJzY3JpcHRpb25UeXBlIjoicHJpbWFyeSIsInN1YnNjcmlwdGlvblNvdXJjZSI6InN1YnNjcmlwdGlvbiIsImVwIjoiMjUwMDEiLCJldCI6bnVsbCwiZWEiOnRydWUsImVjIjoidXMiLCJlbWFpbFZlcmlmaWVkIjp0cnVlfSwiZ2l2ZW5fbmFtZSI6IjExMzg3ODNfRk4iLCJmYW1pbHlfbmFtZSI6IjExMzg3ODNfTE4iLCJuaWNrbmFtZSI6IjExMzg3ODMiLCJuYW1lIjoiMTEzODc4M0BlcXVpbm94LmNvbSIsInBpY3R1cmUiOiJodHRwczovL3MuZ3JhdmF0YXIuY29tL2F2YXRhci81ODAwNjVjOWQzNjU0MzdjZjE0MjNmZjRkMmRhNWI5NT9zPTQ4MCZyPXBnJmQ9aHR0cHMlM0ElMkYlMkZjZG4uYXV0aDAuY29tJTJGYXZhdGFycyUyRjExLnBuZyIsInVwZGF0ZWRfYXQiOiIyMDIzLTEwLTA1VDA4OjIxOjEyLjQ3MloiLCJ.XaI-4RoiiCkb0EitFf4sOlTpVBqni0j3bzFjx23XVup8qyGkKk6mAWnDO7DeMf775ZFtHJWwJKNB9SGUjTMLordLu6fkKbgyw9qA7MWeP6i9dJwuNLjSTfFnAQiyH_-doozufOMaVV49KhxQ2YoZ7TbYmvWMIpLBhBcCxJ8ZdDfG8D2jj5UYweNlbWwyZ7OWwKcUT0uQLMG9KbFAfm3Co2W2zmcxlS8fH3ZIYL-s5mlVCZ1rXq8KpBsMUsgLb1xkFFEaKRTofDryn0tHOwrg7hwnJETqXVqyE0_eOj1d7MZiGPbfX0Yqv5HBtfGphLQ1831NpG4Wr5V8k2TlFNCVWA"
+  },
+  DISCOUNT_LINK: {
+    DEV: "https://brassmember.develop.spa.equinox.com/?codeId=",
+    STAG: "https://brassmember.staging.spa.equinox.com/?codeId=",
+    PROD: "https://equinox-spa.com/?codeId="
   }
 };

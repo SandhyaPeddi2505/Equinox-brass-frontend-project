@@ -1,6 +1,6 @@
 import { isEmpty } from "lodash";
 import {
-  MSAL_STATIC_TOKENS
+  MSAL_STATIC_TOKENS, DISCOUNT_LINK
 } from "@config/app-config";
 export function getServicePath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
@@ -93,7 +93,18 @@ export const getMsalStaticTokens = () => {
     default:
       return MSAL_STATIC_TOKENS.TOKEN;
   }
-  
+};
+export const getDiscountLink = () => {
+  switch (getNodeEnv()) {
+    case "development":
+      return DISCOUNT_LINK.DEV;
+    case "staging":
+      return DISCOUNT_LINK.STAG;
+    case "production":
+      return DISCOUNT_LINK.PROD;
+    default:
+      return DISCOUNT_LINK.DEV;
+  }
 };
 const BASE_URI_EVENT_TYPE_TEST = `${getEventTypePath()}`;
 
@@ -187,6 +198,15 @@ export const SAMPLE_CRUD = {
   getListData: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/${data}`;
     else return `${BASE_URI_LOCAL_TEST}`;
+  }
+};
+
+export const DISCOUNT_CONFIG = {
+  getLinkTypes: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/discount/link-types`;
+  },
+  generateDiscountLink: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/discount`;
   }
 };
 

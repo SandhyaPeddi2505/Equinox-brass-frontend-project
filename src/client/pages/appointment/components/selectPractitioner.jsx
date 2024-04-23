@@ -150,7 +150,7 @@ const SelectPractitioner = ({
 
   const getAddonIdsByService = (groupId, serviceId) => {
     const selectedService = _first(serviceSelectionGrouped, { serviceGroupId: groupId }).services;
-    return _map(_find(selectedService, { id: serviceId }).addOns, "id");
+    return _map(_find(selectedService, { id: serviceId })?.addOns || [], "id");
   };
 
   const getGroupData = (groupId, serviceId) => {

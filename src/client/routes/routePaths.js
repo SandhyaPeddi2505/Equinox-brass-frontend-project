@@ -100,4 +100,7 @@ export const tmpProfile = "/tmpProfile";
 //staff Calendar
 export const staffCalendar = "/trainer-appointment";
 
+//Discount Configuration page
+export const discountConfig = "/discount";
+
 
