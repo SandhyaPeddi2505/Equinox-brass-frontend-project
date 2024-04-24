@@ -93,7 +93,7 @@ const CalenderView = ({
   const [expanded, setExpanded] = useState([]);
   const [rightArrowClick, setRightArrowClick] = useState(0);
   const [createAppointmentAvailableDates, setCreateAppointmentAvailableDates] = useState([]);
-
+  const [selectedPractitionerSlots, setSelectedPractitionerSlots] = useState(null);
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
@@ -199,7 +199,8 @@ const CalenderView = ({
             isRecurring: resource.isRecurring,
             isRebookEvent: resource?.isRebookEvent || false,
             otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-            eventInstanceStatus: resource.eventInstanceStatus
+            eventInstanceStatus: resource.eventInstanceStatus,
+            eventNote: resource?.eventNote || ""
           };
           if (resource?.clients) {
             resource?.clients?.map((client) => {
@@ -225,7 +226,8 @@ const CalenderView = ({
             isRecurring: resource.isRecurring,
             isRebookEvent: resource?.isRebookEvent || false,
             otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-            otherAppointmentName: resource.otherAppointmentName
+            otherAppointmentName: resource.otherAppointmentName,
+            eventNote: resource?.eventNote || ""
           };
           if (resource?.clients) {
             resource?.clients?.map((client) => {
@@ -288,6 +290,12 @@ const CalenderView = ({
   const handleSelectSlot = (event) => {
     if (event) {
       const employeeData = availabilityData[Number(event.resourceId)];
+      if(calendarView !== CALENDER_VIEWS.WEEK){
+        setSelectedPractitionerSlots(_get(employeeData.availability, "[0].slots"));
+      }else{
+        const slotsForDate = employeeData?.availability.find(availability => availability.date === moment(event?.start).format(DATE_CONFIG.YEAR_FORMAT))?.slots;
+        setSelectedPractitionerSlots(slotsForDate);
+      }
       if (employeeData?.availability?.length) {
         const slotData = employeeData.availability.find((item) =>
           moment(item?.date).isSame(moment(event?.start), "day")
@@ -538,6 +546,11 @@ const CalenderView = ({
                 <Typography sx={CalendarStyles().eventDurationText}>
                   {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
                 </Typography>
+                {event?.otherAppointmentTypeId ? (
+                <Typography sx={{...CalendarStyles().eventDurationText, lineHeight:"normal"}}>
+                  Note: {event?.eventNote || ""}
+                </Typography>
+                ) : ("")}
                 <Typography sx={CalendarStyles().eventServiceText}>
                   {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
                 </Typography>
@@ -768,7 +781,8 @@ const CalenderView = ({
                 isRecurring: resource.isRecurring,
                 isRebookEvent: resource?.isRebookEvent || false,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                eventInstanceStatus: resource.eventInstanceStatus
+                eventInstanceStatus: resource.eventInstanceStatus,
+                eventNote: resource?.eventNote || ""
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -794,7 +808,8 @@ const CalenderView = ({
                 isRecurring: resource.isRecurring,
                 isRebookEvent: resource?.isRebookEvent || false,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                otherAppointmentName: resource.otherAppointmentName
+                otherAppointmentName: resource.otherAppointmentName,
+                eventNote: resource?.eventNote || ""
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -1171,6 +1186,7 @@ const CalenderView = ({
             successData={successData}
             setSuccessData={setSuccessData}
             setDate={setDefaultDate}
+            selectedPractitionerSlots={selectedPractitionerSlots}
           />
         </Popover>
       </Box>

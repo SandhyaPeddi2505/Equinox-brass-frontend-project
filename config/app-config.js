@@ -82,7 +82,12 @@ module.exports = {
     phoneNumberLength: "Phone number should have exactly 10 digits",
     phoneNumberLengthUK: "Phone number should have exactly 11 digits",
     maxLength: "Max length is 500 characters",
-    anatomicalNotes: "Add at least one note to save."
+    anatomicalNotes: "Add at least one note to save.",
+    mosoExternalIdRequired: "Moso External Id is required",
+    mosoMinLength: "Moso External Id should be atleast 3 characters",
+    ukgIdRequired: "UKG Id is required",
+    ukgMinLength: "UKG Id should be atleast 3 characters"
+
   },
   successMessage: {
     userCreated: "User Created Successfully!",
@@ -281,7 +286,8 @@ module.exports = {
     ViewSOAPnotes: "ViewSOAPNotes",
     ManageSOAPnotes: "ManageSOAPNotes",
     ViewNotes: "ViewNotes",
-    ViewIntakeForm: "ViewIntakeForm"
+    ViewIntakeForm: "ViewIntakeForm",
+    ManageEmployeeIDS: "ManageEmployeeIDS"
   },
   bookingReportConstants: {
     all: "All",
@@ -585,7 +591,8 @@ module.exports = {
   DURATIONS: {
     0: { id: 0, duration: 24, unit: "hr", displayText: "All Day" },
     1: { id: 1, duration: 30, unit: "min", displayText: "30 Min" },
-    2: { id: 2, duration: 60, unit: "min", displayText: "1 Hr" }
+    2: { id: 2, duration: 60, unit: "min", displayText: "1 Hr" },
+    3: { id: 3, duration: 0, unit: "", displayText: "Custom" }
   },
   OTHER_MEETINGS: [
     { id: 1, name: "Meal Break" },

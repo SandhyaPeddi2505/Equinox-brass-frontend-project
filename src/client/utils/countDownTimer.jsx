@@ -39,6 +39,44 @@ export const timeSlots = Array.from({ length: (22 - 5) * 2 + 1 }, (_, index) => 
   const minutes = totalMinutes % 60;
   return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
 });
+
+export const convertTimeToAMPM = (timeString) => {
+  const [hours, minutes] = timeString.split(":").map(Number);
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  const formattedHours = (hours % 12 || 12).toString().padStart(2, '0');
+  const formattedMinutes = minutes.toString().padStart(2, '0');
+  
+  return `${formattedHours}:${formattedMinutes} ${ampm}`;
+}
+
+export const getTimeSlotsFromStartTime = (startTime, timeSlotsArray) => {
+  const result = [];
+
+  timeSlotsArray.forEach(slot => {
+    const [slotStartHour, slotStartMinute] = slot.startTime.split(":").map(Number);
+    const [slotEndHour, slotEndMinute] = slot.endTime.split(":").map(Number);
+
+    if (startTime >= slot.startTime && startTime <= slot.endTime) {
+      const startTotalMinutes = parseInt(startTime.split(":")[0]) * 60 + parseInt(startTime.split(":")[1]);
+      const slotStartTotalMinutes = slotStartHour * 60 + slotStartMinute;
+
+      // Ensure the first time slot generated starts exactly from the provided start time within the time slot
+      let totalMinutes = Math.floor((startTotalMinutes - slotStartTotalMinutes) / 15) * 15 + slotStartTotalMinutes;
+
+      // Ensure we are not generating time slots beyond the end time of the slot
+      totalMinutes = Math.min(totalMinutes, slotEndHour * 60 + slotEndMinute);
+
+      for (let minutes = totalMinutes; minutes <= slotEndHour * 60 + slotEndMinute; minutes += 15) {
+        const hours = Math.floor(minutes / 60);
+        const mins = minutes % 60;
+        result.push(`${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}`);
+      }
+    }
+  });
+
+  return result;
+}
+
 export const rescheduleTimeSlots = Array.from(new Array(31)).map((_, index) => {
   const hour = Math.floor(index / 2) + 5;
   const minute = index % 2 === 0 ? "00" : "30";

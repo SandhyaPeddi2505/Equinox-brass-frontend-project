@@ -205,6 +205,9 @@ export const DISCOUNT_CONFIG = {
   getLinkTypes: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events/discount/link-types`;
   },
+  getMaxUse: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/discount/max-use`;
+  },
   generateDiscountLink: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/v1/events/discount`;
   }
