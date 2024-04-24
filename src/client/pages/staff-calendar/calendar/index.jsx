@@ -670,7 +670,7 @@ const CalenderView = ({
               <Typography sx={CalendarStyles().eventDurationText}>
                 {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
               </Typography>
-              {event?.otherAppointmentTypeId ? (
+              {event?.otherAppointmentTypeId && event?.eventNote ? (
                 <Typography sx={{...CalendarStyles().eventDurationText, lineHeight:"normal"}}>
                   Note: {event?.eventNote || ""}
                 </Typography>
