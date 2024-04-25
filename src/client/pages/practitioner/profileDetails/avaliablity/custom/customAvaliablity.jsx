@@ -44,7 +44,9 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
               days,
               startTime: value?.startTime,
               endTime: value?.endTime,
-              note: value?.note
+              note: value?.note,
+              isDeleteAllowed: value?.isDeleteAllowed,
+              isUpdateAllowed: value?.isUpdateAllowed
             };
           });
         }
@@ -166,10 +168,17 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
       headerName: locales[language].ACTIONS,
       width: 100,
       renderCell: (params) => {
+        const OptionsArray = [];
+        if (params?.row?.isUpdateAllowed) {
+          OptionsArray.push(ACTION_OPTIONS.EDIT);
+        }
+        if (params?.row?.isDeleteAllowed) {
+          OptionsArray.push(ACTION_OPTIONS.DELETE);
+        }
         return (
           <Box>
             <ActionMenu
-              options={[ACTION_OPTIONS.EDIT, ACTION_OPTIONS.DELETE]}
+              options={OptionsArray}
               handleAction={handleAction}
               rowData={params.row}
               isIconMenu={true}
