@@ -202,67 +202,71 @@ const UserHeaderInfo = ({
                   )}
                 />
               </Paper>
-              {hasPermissionManageEmployeeIDS && (<Typography sx={UserStyles().userHeaderContent}>
-                Employee ID <span style={UserStyles().userHeaderDataLabel}>{`${data?.externalId}`}</span>
-              </Typography>)}
-              <Typography sx={UserStyles().userHeaderContent}>
-                {isMosoExternalIdEdit ? (
-                  <>
-                    <TextField
-                      label={locales[language].MOSO_EXTERNAL_ID}
-                      variant="outlined"
-                      fullWidth
-                      margin="normal"
-                      value={mosoExternalId}
-                      onChange={handleMosoExternalIdChange}
-                    />
-                    {isMosoExternalIdError && <Box sx={{ color: (theme) => theme.palette.error.main }}>{isMosoExternalIdError}</Box>}
-                  </>
-                ) : (
-                  <>
-                    {" "}
-                    {locales[language].MOSO_EXTERNAL_ID}
-                    <span style={UserStyles().userHeaderDataLabel}>{` ${
-                      data?.employeeMosoId || errorMessage.notAvailable
-                    }`}</span>
-                    <img
-                      src={UsersEditIcon}
-                      fontSize="inherit"
-                      style={{ marginLeft: "7px", cursor: "pointer" }}
-                      onClick={onEditMosoExternalIdIconClick}
-                    />
-                  </>
-                )}
-              </Typography>
-              <Typography sx={UserStyles().userHeaderContent}>
-                {isUkgIdEdit ? (
-                  <>
-                    <TextField
-                      label={locales[language].UKG_ID}
-                      variant="outlined"
-                      fullWidth
-                      margin="normal"
-                      value={ukgId}
-                      onChange={handleUkgIdChange}
-                    />
-                    {isUkgIdError && <Box sx={{ color: (theme) => theme.palette.error.main }}>{isUkgIdError}</Box>}
-                  </>
-                ) : (
-                  <>
-                    {" "}
-                    {locales[language].UKG_ID}
-                    <span style={UserStyles().userHeaderDataLabel}>{` ${
-                      data?.ukgId || errorMessage.notAvailable
-                    }`}</span>
-                    <img
-                      src={UsersEditIcon}
-                      fontSize="inherit"
-                      style={{ marginLeft: "7px", cursor: "pointer" }}
-                      onClick={onEditUkgIdIconClick}
-                    />
-                  </>
-                )}
-              </Typography>
+              {hasPermissionManageEmployeeIDS && (
+                <>
+                  <Typography sx={UserStyles().userHeaderContent}>
+                    Employee ID <span style={UserStyles().userHeaderDataLabel}>{`${data?.externalId}`}</span>
+                  </Typography>
+                  <Typography sx={UserStyles().userHeaderContent}>
+                    {isMosoExternalIdEdit ? (
+                      <>
+                        <TextField
+                          label={locales[language].MOSO_EXTERNAL_ID}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          value={mosoExternalId}
+                          onChange={handleMosoExternalIdChange}
+                        />
+                        {isMosoExternalIdError && <Box sx={{ color: (theme) => theme.palette.error.main }}>{isMosoExternalIdError}</Box>}
+                      </>
+                    ) : (
+                      <>
+                        {" "}
+                        {locales[language].MOSO_EXTERNAL_ID}
+                        <span style={UserStyles().userHeaderDataLabel}>{` ${
+                          data?.employeeMosoId || errorMessage.notAvailable
+                        }`}</span>
+                        <img
+                          src={UsersEditIcon}
+                          fontSize="inherit"
+                          style={{ marginLeft: "7px", cursor: "pointer" }}
+                          onClick={onEditMosoExternalIdIconClick}
+                        />
+                      </>
+                    )}
+                  </Typography>
+                  <Typography sx={UserStyles().userHeaderContent}>
+                    {isUkgIdEdit ? (
+                      <>
+                        <TextField
+                          label={locales[language].UKG_ID}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          value={ukgId}
+                          onChange={handleUkgIdChange}
+                        />
+                        {isUkgIdError && <Box sx={{ color: (theme) => theme.palette.error.main }}>{isUkgIdError}</Box>}
+                      </>
+                    ) : (
+                      <>
+                        {" "}
+                        {locales[language].UKG_ID}
+                        <span style={UserStyles().userHeaderDataLabel}>{` ${
+                          data?.ukgId || errorMessage.notAvailable
+                        }`}</span>
+                        <img
+                          src={UsersEditIcon}
+                          fontSize="inherit"
+                          style={{ marginLeft: "7px", cursor: "pointer" }}
+                          onClick={onEditUkgIdIconClick}
+                        />
+                      </>
+                    )}
+                  </Typography>
+                </>
+              )}
               <Typography sx={UserStyles().userHeaderContent}>
                 {isPhoneEdit ? (
                   <>
