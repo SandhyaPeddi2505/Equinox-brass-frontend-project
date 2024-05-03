@@ -1,6 +1,6 @@
 import "./react-big-calendar.scss";
 
-import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS, CALENDAR_TIMINGS } from "@config/app-config";
+import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS, CALENDAR_TIMINGS, CALENDER_VIEWS } from "@config/app-config";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
@@ -18,7 +18,7 @@ import {
   getByAvailableSlots
 } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
-import { isEmpty, orderBy } from "lodash";
+import { isEmpty, orderBy, get as _get } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
 import AppointmentPopover from "../staff-calendar/calendar/components/appointmentPopover";
@@ -68,9 +68,10 @@ const CalenderView = ({
   const navigate = useNavigate();
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
+  const staffCalendarView = location?.state?.calendarView;
+  const [calendarView, setCalendarView] = useState(staffCalendarView || CALENDER_VIEWS.DAY);
   const navigations = useSelector((state) => state.navigationMenus);
   const isPractitionerAvailabilitiesLoading = useSelector((state) => state.practitioner?.loading);
-
   const loggedinUserId = navigations?.data?.userId;
   const currentUserId = navigations?.data?.practitionerId;
   const [practitionerEvents, setPractitionerEvents] = useState([]);
