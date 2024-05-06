@@ -7,7 +7,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useForm, Controller } from "react-hook-form";
 import { DISCOUNT_VALIDATION } from "@config/app-config";
 import { getDiscountLink } from "@config/api-config";
-import { getLinkTypes, generateDiscountLink } from "@redux/slices/discountConfig.slice";
+import { getLinkTypes, generateDiscountLink, getMaxUse } from "@redux/slices/discountConfig.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { styleData } from "./disountStyles";
@@ -32,6 +32,7 @@ const DiscountsConfig = () => {
   
   const maxUseDropdownValues = ["Unlimited"];
   const [linkTypeOptions , setLinkTypeOptions] = useState([]);
+  const [maxUseOptions , setMaxUseOptions] = useState([]);
   const {
     handleSubmit,
     control,
@@ -74,6 +75,28 @@ const DiscountsConfig = () => {
         );
         setLoading(false);
       });
+
+      dispatch(getMaxUse())
+      .unwrap()
+      .then((response) => {
+        if(response?.maxUses.length > 0) {
+          setMaxUseOptions(response?.maxUses);
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setLoading(false);
+      });
+      
+
+
   },[]);
 
   const onSubmit = (data) => {
@@ -82,6 +105,9 @@ const DiscountsConfig = () => {
       mosoDiscountCode: data?.mosoCode,
       linkExpirationDate: convertDateToUTC(data?.linkExpirationDate),
       linkTypeId: data?.linkTypeId,
+      linkType: data?.linkType,
+      maxUseId: data?.maxUseId,
+      maxUse: data?.maxUse,
       promoCode: data?.promoCode,
       name: data?.promoCode,  // setting this name to promoCode as they are needed in payload but not in form 
       description: data?.promoCode, // setting this description to promoCode as they are needed in payload but not in form
@@ -92,14 +118,24 @@ const DiscountsConfig = () => {
     dispatch(generateDiscountLink(payload))
       .unwrap()
       .then((response) => {
-        discountLink+=response?.discountToken;
-        const shortenedLink = discountLink.length > 40 ? `${discountLink.slice(0, 80)}...` : discountLink;
-        setGeneratedShortenedLink(shortenedLink);
-        setGeneratedLink(discountLink);
-        setActive(false);
-        setDiscountMessageCount(0);
-        setBannerMessageCount(0);
-        reset();
+        if(response.discountToken){
+          discountLink+=response?.discountToken;
+          const shortenedLink = discountLink.length > 40 ? `${discountLink.slice(0, 80)}...` : discountLink;
+          setGeneratedShortenedLink(shortenedLink);
+          setGeneratedLink(discountLink);
+          setActive(false);
+          setDiscountMessageCount(0);
+          setBannerMessageCount(0);
+          reset();
+        }else{
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: locales[language].FAILED_GENERATE_DISCOUNT_link,
+              type: "error"
+            })
+          );
+        }
         setLoading(false);
       })
       .catch((err) => {
@@ -118,8 +154,18 @@ const DiscountsConfig = () => {
     const selectedOption = linkTypeOptions.find(option => option.linkType === selectedLinkType);
     if (selectedOption) {
       setValue("linkTypeId", selectedOption.linkTypeId);
+      setValue("linkType", selectedOption.linkType);
     }
   }, [watch("linkType")]);
+
+  useEffect(() => {
+    const selectedLinkType = watch("maxUse");
+    const selectedOption = maxUseOptions.find(option => option.maxUse === selectedLinkType);
+    if (selectedOption) {
+      setValue("maxUseId", selectedOption.maxUseId);
+      setValue("maxUse", selectedOption.maxUse);
+    }
+  }, [watch("maxUse")]);
   const validateLinkExpirationDate = (value) => {
     const today = moment().startOf('day');
     const tomorrow = moment().add(1, 'day').startOf('day');
@@ -277,9 +323,9 @@ const DiscountsConfig = () => {
                   label={locales[language].MAX_USE}
                   error={!!errors.maxUse}
                 >
-                  {maxUseDropdownValues.map((option) => (
-                    <MenuItem key={option} value={option}>
-                      {option}
+                  {maxUseOptions.map((option) => (
+                    <MenuItem key={option.maxUseId} value={option.maxUse}>
+                    {option.maxUse}
                     </MenuItem>
                   ))}
                 </TextField>

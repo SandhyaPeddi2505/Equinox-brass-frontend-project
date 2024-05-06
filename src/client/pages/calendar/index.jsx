@@ -1,6 +1,6 @@
 import "./react-big-calendar.scss";
 
-import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS, CALENDAR_TIMINGS } from "@config/app-config";
+import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS, CALENDAR_TIMINGS, CALENDER_VIEWS } from "@config/app-config";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
@@ -18,7 +18,7 @@ import {
   getByAvailableSlots
 } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
-import { isEmpty, orderBy } from "lodash";
+import { isEmpty, orderBy, get as _get } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
 import AppointmentPopover from "../staff-calendar/calendar/components/appointmentPopover";
@@ -68,9 +68,10 @@ const CalenderView = ({
   const navigate = useNavigate();
   const location = useLocation();
   const selectedDate = location?.state?.selectedDate;
+  const staffCalendarView = location?.state?.calendarView;
+  const [calendarView, setCalendarView] = useState(staffCalendarView || CALENDER_VIEWS.DAY);
   const navigations = useSelector((state) => state.navigationMenus);
   const isPractitionerAvailabilitiesLoading = useSelector((state) => state.practitioner?.loading);
-
   const loggedinUserId = navigations?.data?.userId;
   const currentUserId = navigations?.data?.practitionerId;
   const [practitionerEvents, setPractitionerEvents] = useState([]);
@@ -93,7 +94,7 @@ const CalenderView = ({
   const [expanded, setExpanded] = useState([]);
   const [rightArrowClick, setRightArrowClick] = useState(0);
   const [createAppointmentAvailableDates, setCreateAppointmentAvailableDates] = useState([]);
-
+  const [selectedPractitionerSlots, setSelectedPractitionerSlots] = useState(null);
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
@@ -199,7 +200,8 @@ const CalenderView = ({
             isRecurring: resource.isRecurring,
             isRebookEvent: resource?.isRebookEvent || false,
             otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-            eventInstanceStatus: resource.eventInstanceStatus
+            eventInstanceStatus: resource.eventInstanceStatus,
+            eventNote: resource?.eventNote || ""
           };
           if (resource?.clients) {
             resource?.clients?.map((client) => {
@@ -225,7 +227,8 @@ const CalenderView = ({
             isRecurring: resource.isRecurring,
             isRebookEvent: resource?.isRebookEvent || false,
             otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-            otherAppointmentName: resource.otherAppointmentName
+            otherAppointmentName: resource.otherAppointmentName,
+            eventNote: resource?.eventNote || ""
           };
           if (resource?.clients) {
             resource?.clients?.map((client) => {
@@ -288,6 +291,12 @@ const CalenderView = ({
   const handleSelectSlot = (event) => {
     if (event) {
       const employeeData = availabilityData[Number(event.resourceId)];
+      if(calendarView !== CALENDER_VIEWS.WEEK){
+        setSelectedPractitionerSlots(_get(employeeData.availability, "[0].slots"));
+      }else{
+        const slotsForDate = employeeData?.availability.find(availability => availability.date === moment(event?.start).format(DATE_CONFIG.YEAR_FORMAT))?.slots;
+        setSelectedPractitionerSlots(slotsForDate);
+      }
       if (employeeData?.availability?.length) {
         const slotData = employeeData.availability.find((item) =>
           moment(item?.date).isSame(moment(event?.start), "day")
@@ -538,6 +547,11 @@ const CalenderView = ({
                 <Typography sx={CalendarStyles().eventDurationText}>
                   {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
                 </Typography>
+                {event?.otherAppointmentTypeId && event?.eventNote ? (
+                <Typography sx={{...CalendarStyles().eventDurationText, lineHeight:"normal"}}>
+                  Note: {event?.eventNote || ""}
+                </Typography>
+                ) : ("")}
                 <Typography sx={CalendarStyles().eventServiceText}>
                   {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
                 </Typography>
@@ -768,7 +782,8 @@ const CalenderView = ({
                 isRecurring: resource.isRecurring,
                 isRebookEvent: resource?.isRebookEvent || false,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                eventInstanceStatus: resource.eventInstanceStatus
+                eventInstanceStatus: resource.eventInstanceStatus,
+                eventNote: resource?.eventNote || ""
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -794,7 +809,8 @@ const CalenderView = ({
                 isRecurring: resource.isRecurring,
                 isRebookEvent: resource?.isRebookEvent || false,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-                otherAppointmentName: resource.otherAppointmentName
+                otherAppointmentName: resource.otherAppointmentName,
+                eventNote: resource?.eventNote || ""
               };
               if (resource?.clients) {
                 resource?.clients?.map((client) => {
@@ -1171,6 +1187,7 @@ const CalenderView = ({
             successData={successData}
             setSuccessData={setSuccessData}
             setDate={setDefaultDate}
+            selectedPractitionerSlots={selectedPractitionerSlots}
           />
         </Popover>
       </Box>
