@@ -18,7 +18,7 @@ import {
 } from "@mui/material";
 import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage, CALENDAR_TIMINGS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import { first as _first, get } from "lodash";
+import { first as _first, get, find as _find } from "lodash";
 import { getOtherAppointmentCreate, getOtherAppointmentOptions } from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
@@ -117,9 +117,10 @@ export default function AddOtherDialog(props) {
   };
   const handleChangeSelect = (event) => {
     const selected = event.target.value;
-    setAppointmentReason(selected);
-    setShowError(false);
+    const selectedReasions = _.find(reasons, { 'eventId': selected });
+    setAppointmentReason(selectedReasions?.name);
     setAppointmentId(selected);
+    setShowError(false);
   };
 
   const validateCustomTime = () => {
@@ -143,7 +144,7 @@ export default function AddOtherDialog(props) {
   const submitDetails = () => {
     if (!appointmentReason) setShowError(true);
     else {
-      if(appointmentReason === 631 && notes.length === 0){
+      if(appointmentReason.toLowerCase() === "other" && notes.length === 0){
         setNotesError(locales[language].NOTES_REQUIRED);
         return;
       }
@@ -155,7 +156,7 @@ export default function AddOtherDialog(props) {
         isAllDay: Boolean(selectedDurationId === 0),
         isCustom: false,
         notes: notes || "",
-        eventTypeId: appointmentReason, // event id need to pass
+        eventTypeId: appointmentId, // event id need to pass
         employeeId: event?.resourceId || props?.trainerId,
         createdBy
       };
@@ -170,7 +171,7 @@ export default function AddOtherDialog(props) {
           isAllDay: Boolean(selectedDurationId === 0),
           isCustom: true,
           notes: notes || "",
-          eventTypeId: appointmentReason, // event id need to pass
+          eventTypeId: appointmentId, // event id need to pass
           employeeId: event?.resourceId || props?.trainerId,
           createdBy
         };
@@ -353,7 +354,7 @@ export default function AddOtherDialog(props) {
                   </FormControl>
 
                 </Box>
-                {appointmentId === 631 && (
+                {appointmentReason.toLowerCase() === "other" && (
                   <Box sx={{ marginBottom: "15px" }}>
                     <FormControl fullWidth>
                       <TextField
