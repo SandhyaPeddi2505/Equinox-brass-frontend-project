@@ -343,7 +343,7 @@ function PaymentDetails({
         payment: {
           paySourceId: null,
           gratuity: gratuityDetails,
-          discountCode: Number(selectedDiscount?.discountCodeId) || 0
+          discountCode: Number(selectedDiscount?.discountCodeId) || null
         }
       },
       params: {
