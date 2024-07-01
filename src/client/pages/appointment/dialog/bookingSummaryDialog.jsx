@@ -98,7 +98,8 @@ const BookingSummaryDialog = ({
       paySourceId: _first(clientCardsListData?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId,
       threeDSReturnUrl: "stag-equinox.com",
       source: "SPA",
-      channel: "Web"
+      channel: "Web",
+      paymentGateway: "Adyen"
     };
     setIsLoading(true);
     dispatch(zeroDollarTransaction(payload))
