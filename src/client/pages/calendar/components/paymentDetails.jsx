@@ -16,7 +16,7 @@ import {
   Menu,
   IconButton
 } from "@mui/material";
-import { GRATUITY, GRATUITY_PERCENTAGES, REGEX, successMessage, STATUS_CHECKS } from "@config/app-config";
+import { GRATUITY, GRATUITY_PERCENTAGES, REGEX, successMessage, STATUS_CHECKS, PERMISSIONS } from "@config/app-config";
 import { getPriceFormat, getGratuityType } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 import { Close, KeyboardArrowDown } from "@mui/icons-material";
@@ -39,7 +39,7 @@ import { first as _first, isEmpty } from "lodash";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentCardOnFile from "../components/collapse/appointmentCardOnFile";
 import { getClientDetails } from "@redux/slices/client/details.slice";
-import { renderCardIcon } from "@utils/client";
+import { renderCardIcon, hasAccess } from "@utils/client";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import MarkAsPaidDetails from "./markAsPaidDetails";
 import AutoJobPauseDetails from "./autoJobPausedDetails";
@@ -91,10 +91,20 @@ function PaymentDetails({
   const [isUpdatedError, setIsUpdatedError] = useState(false);
   const [isInvoiceEmptyError, setIsInvoiceEmptyError] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
+  const [hasMarkAsPaidPermission, setHasMarkAsPaidPermission] = useState(false);
   const open = Boolean(anchorEl);
   const totalTaxAmount = useRef(0);
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   let selectedPackageData = null;
+  let userLocations = [];
+  if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+    userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
+  }
+
+  useEffect(()=> {
+    const hasPermission = hasAccess(PERMISSIONS.MarkAsPaid, userLocations, selectedEvent?.locationId);
+    setHasMarkAsPaidPermission(hasPermission);
+  }, [selectedEvent])
   const getSelectedPackage = () => {
     if (servicePackageData && serviceDetails) {
       selectedPackageData = getSelectedServicePackage(servicePackageData, serviceDetails, countryCode);
@@ -645,7 +655,7 @@ function PaymentDetails({
                   <span>{appointmentDetails?.appointmentId}</span>
                 </b>
               </Typography>
-              {!appointmentDetails?.cancelledBy ? (
+              {hasMarkAsPaidPermission && (!appointmentDetails?.cancelledBy ? (
                 <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
                   {locales[language].MARK_AS_PAID}
                 </Button>
@@ -655,7 +665,7 @@ function PaymentDetails({
                     {locales[language].MARK_AS_PAID}
                   </Button>
                 )
-              )}
+              ))}
             </Box>)}
             <Box sx={CalendarStyles().paymentSummaryContainer}>
               <Typography sx={CalendarStyles().collapseTableBody}>
