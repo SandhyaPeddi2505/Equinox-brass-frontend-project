@@ -341,7 +341,7 @@ const BookingSummaryDialog = ({
           return eventDetails;
         })
       : "",
-      isRebookEvent: isRebookAppointment ? true : false
+    isRebookEvent: !!isRebookAppointment
   };
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {

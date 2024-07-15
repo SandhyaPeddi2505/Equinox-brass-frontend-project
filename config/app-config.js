@@ -572,7 +572,8 @@ module.exports = {
     ManageBookings: 9,
     ViewSOAPnotes: 10,
     ManageSKULocations: 17,
-    ManageLateCancellation: 18
+    ManageLateCancellation: 18,
+    MarkAsPaid: 39
   },
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
