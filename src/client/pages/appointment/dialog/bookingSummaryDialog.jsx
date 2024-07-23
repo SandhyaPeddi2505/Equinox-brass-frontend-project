@@ -102,7 +102,6 @@ const BookingSummaryDialog = ({
     if (isAdyenPilot) {
       payload = {
         ...payload,
-        threeDSReturnUrl: "stag-equinox.com",
         source: "SPA",
         channel: "Web",
         paymentGateway: "Adyen",
@@ -498,6 +497,8 @@ const BookingSummaryDialog = ({
                     discountAmount={discountAmount}
                     calculateGrandTotal={calculateGrandTotal}
                     grandTotalValue={grandTotalValue}
+                    country={countryCode}
+                    homeFacilityId={clientDetailsData?.clientHomeExternalFaicilityId}
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>
