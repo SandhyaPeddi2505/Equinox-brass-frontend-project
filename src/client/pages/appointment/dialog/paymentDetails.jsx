@@ -27,7 +27,9 @@ function PaymentDetails({
   isBtnEnable,
   discountAmount,
   grandTotalValue,
-  calculateGrandTotal
+  calculateGrandTotal,
+  country,
+  homeFacilityId
 }) {
   const customerDetails = useSelector((state) => state.clientDetails?.data?.data);
   const customerListData = useSelector((state) => state.addNewClientReducer?.addClientListing?.data?.data);
@@ -44,8 +46,10 @@ function PaymentDetails({
   const redirectURL = process.env.PAYMENT_APP_HOST;
   const cookieOptions = {
     expires: new Date(Date.now() + 20 * 60 * 1000),
-    domain: ".equinox.com",
-    secure: true
+    path: "/",
+    maxAge: 1200,
+    domain: process.env.NEXT_PUBLIC_ENVIRONMENT === "localhost" ? "localhost" : ".equinox.com",
+    secure: process.env.NEXT_PUBLIC_ENVIRONMENT !== "localhost"
   };
 
   const handleAddCard = async () => {
@@ -54,6 +58,7 @@ function PaymentDetails({
     setCookie(COOKIE.PAYMENT_ADD_CARD.SOURCE.KEY, COOKIE.PAYMENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
     setCookie(COOKIE.PAYMENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
     setCookie(COOKIE.PAYMENT_ADD_CARD.REFERRER.KEY, COOKIE.PAYMENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
+    setCookie(COOKIE.PAYMENT_ADD_CARD.USERINFO.KEY, JSON.stringify({ country, homeFacilityId }), cookieOptions);
 
     window.open(redirectURL);
     handleReferesh();

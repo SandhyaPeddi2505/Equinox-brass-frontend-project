@@ -24,6 +24,7 @@ import PaymentDetails from "./paymentDetails";
 import { convertDateToUTC } from "@utils/date";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
+import axios from "axios";
 
 const BookingSummaryDialog = ({
   open,
@@ -79,6 +80,7 @@ const BookingSummaryDialog = ({
       getAuthZeroTransaction(event.target.value);
     } else setCardSelected(null);
   };
+  const [isAdyenPilot, setIsAdyenPilot] = useState(false);
 
   const handleIsCardAdded = (status) => {
     setIsCardAdded(status);
@@ -92,11 +94,20 @@ const BookingSummaryDialog = ({
   };
 
   const getAuthZeroTransaction = (selectedCardNumber) => {
-    const payload = {
+    let payload = {
       facilityId: location?.id, // -- -> Location Id
       memberId: customerDetails?.externalId, // ---> Member Id / external Id
       paySourceId: _first(clientCardsListData?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId
     };
+    if (isAdyenPilot) {
+      payload = {
+        ...payload,
+        source: "SPA",
+        channel: "Web",
+        paymentGateway: "Adyen",
+        homeFacilityId: clientDetailsData?.clientHomeExternalFaicilityId
+      };
+    }
     setIsLoading(true);
     dispatch(zeroDollarTransaction(payload))
       .unwrap()
@@ -380,6 +391,17 @@ const BookingSummaryDialog = ({
       });
   };
 
+  const isAdyenPilotPayment = async (facilityId) => {
+    await axios
+      .get(`${process.env.EQUINOX_API_HOST}/v6/payment/adyen/pilot/${facilityId}`)
+      .then((response) => {
+        setIsAdyenPilot(response?.data?.adyenPilotClub);
+      })
+      .catch((e) => {
+        return false;
+      });
+  };
+
   useEffect(() => {
     setIsLoading(true);
     dispatch(getServiceDiscounts())
@@ -398,6 +420,7 @@ const BookingSummaryDialog = ({
           })
         );
       });
+    isAdyenPilotPayment(clientDetailsData?.clientHomeExternalFaicilityId);
   }, []);
 
   return (
@@ -474,6 +497,8 @@ const BookingSummaryDialog = ({
                     discountAmount={discountAmount}
                     calculateGrandTotal={calculateGrandTotal}
                     grandTotalValue={grandTotalValue}
+                    country={countryCode}
+                    homeFacilityId={clientDetailsData?.clientHomeExternalFaicilityId}
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>
