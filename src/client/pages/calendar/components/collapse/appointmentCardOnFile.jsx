@@ -171,6 +171,14 @@ export default function AppointmentCardOnFile({
     setCookie(COOKIE.PAYMENT_ADD_CARD.SOURCE.KEY, COOKIE.PAYMENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
     setCookie(COOKIE.PAYMENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
     setCookie(COOKIE.PAYMENT_ADD_CARD.REFERRER.KEY, COOKIE.PAYMENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
+    setCookie(
+      COOKIE.PAYMENT_ADD_CARD.USERINFO.KEY,
+      JSON.stringify({
+        country: clientDetails?.countryCode?.toUpperCase(),
+        homeFacilityId: clientDetails?.clientHomeExternalFaicilityId
+      }),
+      cookieOptions
+    );
 
     window.open(redirectURL);
     handleReferesh();
