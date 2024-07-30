@@ -105,7 +105,7 @@ const BookingSummaryDialog = ({
         source: "SPA",
         channel: "Web",
         paymentGateway: "Adyen",
-        homeFacilityId: clientDetailsData?.clientHomeExternalFaicilityId
+        homeFacilityId: clientDetailsData?.clientHomeExternalFaicilityId || location?.locationExternalId
       };
     }
     setIsLoading(true);
@@ -420,7 +420,7 @@ const BookingSummaryDialog = ({
           })
         );
       });
-    isAdyenPilotPayment(clientDetailsData?.clientHomeExternalFaicilityId);
+    isAdyenPilotPayment(clientDetailsData?.clientHomeExternalFaicilityId || location?.locationExternalId);
   }, []);
 
   return (
@@ -498,7 +498,7 @@ const BookingSummaryDialog = ({
                     calculateGrandTotal={calculateGrandTotal}
                     grandTotalValue={grandTotalValue}
                     country={countryCode}
-                    homeFacilityId={clientDetailsData?.clientHomeExternalFaicilityId}
+                    homeFacilityId={clientDetailsData?.clientHomeExternalFaicilityId || location?.locationExternalId}
                   />
                 </Grid>
                 <Grid item lg={12} md={12}>
