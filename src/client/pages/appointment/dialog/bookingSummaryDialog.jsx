@@ -105,7 +105,8 @@ const BookingSummaryDialog = ({
         source: "SPA",
         channel: "Web",
         paymentGateway: "Adyen",
-        homeFacilityId: clientDetailsData?.clientHomeExternalFaicilityId || location?.locationExternalId
+        homeFacilityId: clientDetailsData?.clientHomeExternalFaicilityId || location?.locationExternalId,
+        threeDSReturnUrl: window.location.origin
       };
     }
     setIsLoading(true);
