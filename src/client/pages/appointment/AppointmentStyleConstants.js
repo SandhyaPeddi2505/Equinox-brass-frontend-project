@@ -745,8 +745,8 @@ const AppointmentStyles = () => {
     }
   };
   const activeSlotButton = {
-    backgroundColor: "#6391FC",
-    color: (theme) => theme.palette.button.contrastText,
+    backgroundColor: "#6391FC !important",
+    color: (theme) =>  `${theme.palette.button.contrastText} !important`,
     border: 1,
     padding: "8px 20px",
     fontSize: "12px",
