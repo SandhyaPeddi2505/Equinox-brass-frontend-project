@@ -24,6 +24,9 @@ Parameters:
     Description: The TCP Port the service binds to
     Type: String
     Default: 8080
+  CorporateOfficeCidrs:
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /default/corporate_office_cidrs
 Mappings:
   # Define environment specific values here
   Environments:
@@ -209,12 +212,17 @@ Resources:
           FromPort: !Ref PortParameter
           ToPort: !Ref PortParameter
         - Description: Allow all TCP from office subnets
-          CidrIp: !Select [0, !Split [',', !ImportValue CorporateOfficeCIDRS]]
+          CidrIp: !Select [0, !Split [',', !Sub '${CorporateOfficeCidrs}']]
           IpProtocol: tcp
           FromPort: !Ref PortParameter
           ToPort: !Ref PortParameter
         - Description: Allow all TCP from office subnets
-          CidrIp: !Select [1, !Split [',', !ImportValue CorporateOfficeCIDRS]]
+          CidrIp: !Select [1, !Split [',', !Sub '${CorporateOfficeCidrs}']]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from office subnets
+          CidrIp: !Select [2, !Split [',', !Sub '${CorporateOfficeCidrs}']]
           IpProtocol: tcp
           FromPort: !Ref PortParameter
           ToPort: !Ref PortParameter
