@@ -36,6 +36,14 @@ function CardonFile(props) {
     setCookie(COOKIE.CLIENT_ADD_CARD.SOURCE.KEY, COOKIE.CLIENT_ADD_CARD.SOURCE.VALUE, cookieOptions);
     setCookie(COOKIE.CLIENT_ADD_CARD.PRODUCT_TOKEN.KEY, productToken.data.result, cookieOptions);
     setCookie(COOKIE.CLIENT_ADD_CARD.REFERRER.KEY, COOKIE.CLIENT_ADD_CARD.REFERRER.VALUE, cookieOptions);
+    setCookie(
+      COOKIE.PAYMENT_ADD_CARD.USERINFO.KEY,
+      JSON.stringify({
+        country: detailsData?.countryCode?.toUpperCase(),
+        homeFacilityId: detailsData?.clientHomeExternalFaicilityId
+      }),
+      cookieOptions
+    );
     window.open(redirectURL);
     handleReferesh();
   };
