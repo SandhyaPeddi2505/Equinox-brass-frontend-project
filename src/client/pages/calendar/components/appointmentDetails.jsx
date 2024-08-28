@@ -561,6 +561,7 @@ const AppointmentDetails = () => {
             // setSelectedDiscount={setSelectedDiscount} //Keeping this commented as required in upcomming feature
             // taxWithDiscount={taxWithDiscount} //Keeping this commented as required in upcomming feature
             taxWithDiscount={taxWithDiscountDetails}
+            isCheckIn={isCheckIn}
           />
         </Grid>
       </Grid>
