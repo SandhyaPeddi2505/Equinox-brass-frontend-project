@@ -31,7 +31,7 @@ function SearchField({
   const filterOptions = createFilterOptions({
     matchFrom: "any",
     ignoreCase: true,
-    stringify: ({ name, email, externalId }) => `${name} ${email} ${externalId}`
+    stringify: ({ name, email, externalId, phoneNo }) => `${name} ${email} ${externalId} ${phoneNo}`
   });
   const handleKeyDown = (event) => {
     if (event.key === "Enter") {
