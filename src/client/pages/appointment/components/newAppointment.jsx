@@ -12,6 +12,7 @@ import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import AddNewUser from "./addNewUser";
 import AutoCompleteSearch from "./autoCompleteSearch";
 import { USER_APPROACH } from "@config/app-config";
+import { normalizePhoneNumber } from "@utils/common";
 
 const NewAppointment = ({
   control,
@@ -44,7 +45,7 @@ const NewAppointment = ({
   const [isSuccess, setIsSuccess] = useState(false);
 
   const getSuggestions = async (e) => {
-    const word = e?.target?.value?.replace(/[\/\\]/g, "  ");
+    const word = normalizePhoneNumber(e?.target?.value?.replace(/[\/\\]/g, "  "));
     const paginationData = {
       searchData: word || "*",
       page: 0,

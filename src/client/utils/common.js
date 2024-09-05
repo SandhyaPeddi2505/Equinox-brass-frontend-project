@@ -136,3 +136,8 @@ export const getSelectedCountryCode = () => {
 export const isLocalhost = () => {
   return new URL(window.location.href).hostname === "localhost";
 };
+
+export const normalizePhoneNumber = (phoneNumber) => {
+  if(phoneNumber)
+    return phoneNumber.replace(/\D/g, '');
+};

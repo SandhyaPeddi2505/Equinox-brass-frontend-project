@@ -6,6 +6,7 @@ import CommonStyleConstants from "@components/CommonStyleConstants";
 import debounce from "lodash.debounce";
 import { locales } from "@translations";
 import { isOptionEqualToValue } from "@utils/appointmentTabs";
+import { normalizePhoneNumber } from "@utils/common";
 
 function SearchField({
   getSuggestions,
@@ -31,7 +32,10 @@ function SearchField({
   const filterOptions = createFilterOptions({
     matchFrom: "any",
     ignoreCase: true,
-    stringify: ({ name, email, externalId }) => `${name} ${email} ${externalId}`
+    stringify: ({ name, email, externalId, phoneNo }) => {
+      const normalizedPhoneNo = normalizePhoneNumber(phoneNo);
+      return `${name} ${email} ${externalId} ${normalizedPhoneNo}`;
+    }
   });
   const handleKeyDown = (event) => {
     if (event.key === "Enter") {
