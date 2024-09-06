@@ -1,6 +1,6 @@
 import React from "react";
 import { APPOINTMENTS } from "@config/api-config";
-import { COUNTRY_CODES_FOR_CURRENCY, APPOINTMENT_STATUS } from "@config/app-config";
+import { COUNTRY_CODES_FOR_CURRENCY, APPOINTMENT_STATUS, REGEX } from "@config/app-config";
 import CryptoJS from "crypto-js";
 import { first as _first } from "lodash";
 import axios from "axios";
@@ -138,6 +138,17 @@ export const isLocalhost = () => {
 };
 
 export const normalizePhoneNumber = (phoneNumber) => {
-  if(phoneNumber)
-    return phoneNumber.replace(/\D/g, '');
+  if(phoneNumber) {
+    if (isPhoneNumber(phoneNumber)) {
+      return phoneNumber.replace(/\D/g, '');
+    } else {
+      return phoneNumber;
+    }
+  }
 };
+
+export const isPhoneNumber = (num) => {
+  const numStr = num.toString();
+  const phonePattern = REGEX.PHONE_NUMBER;
+  return phonePattern.test(numStr);
+}

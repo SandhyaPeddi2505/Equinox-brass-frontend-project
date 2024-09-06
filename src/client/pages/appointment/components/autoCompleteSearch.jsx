@@ -33,8 +33,8 @@ function SearchField({
     matchFrom: "any",
     ignoreCase: true,
     stringify: ({ name, email, externalId, phoneNo }) => {
-      const normalizedPhoneNo = normalizePhoneNumber(phoneNo);
-      return `${name} ${email} ${externalId} ${normalizedPhoneNo}`;
+
+      return `${name} ${email} ${externalId} ${phoneNo}`;
     }
   });
   const handleKeyDown = (event) => {
