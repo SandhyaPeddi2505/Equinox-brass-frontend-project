@@ -28,8 +28,10 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../../../practitionerStyles";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
-import { timeSlots } from "@utils/countDownTimer";
+import { timeSlots, convertTimeToAMPM } from "@utils/countDownTimer";
+import { convertTimeTo24Hour } from "@utils/date";
 import { updateAvaiablity } from "@redux/slices/customAvaiablity.slice";
+import { getCountryCodeByLocationId } from "@utils/common";
 import moment from "moment";
 require("moment-timezone");
 
@@ -50,6 +52,15 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   const [calculatedHours, setCalculatedHours] = useState("");
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
   const [fromDate, setFromDate] = useState("");
+  const [timeLimitError, setTimeLimitError] = useState(false);
+  const isValidTime = (time) => time != null && time !== "";
+  const countryCode = getCountryCodeByLocationId(locationId);
+  let startTime = data?.startTime;
+  let endTime = data?.endTime;
+  if (countryCode === 'UK' && (isValidTime(data?.startTime) && isValidTime(data?.endTime))) {
+    startTime = convertTimeTo24Hour(data?.startTime);
+    endTime = convertTimeTo24Hour(data?.endTime);
+  }
   const {
     handleSubmit,
     control,
@@ -68,23 +79,39 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
       fromDate: getDateTime(data?.fromDate, true),
       toDate: getDateTime(data?.toDate, true),
       isDayOff: data?.isDayOff,
-      startTime: data?.startTime,
-      endTime: data?.endTime,
+      startTime: startTime,
+      endTime: endTime,
       note: data?.note
     }
   });
   useEffect(() => {
     setDayOff(data?.isDayOff);
-    setStartTime(data?.startTime);
-    setEndTime(data.endTime);
+    if(countryCode !== "UK" && (isValidTime(data?.startTime) && isValidTime(data?.endTime))){
+      setStartTime(convertTimeToAMPM(data?.startTime));
+      setEndTime(convertTimeToAMPM(data.endTime));
+    }else{
+      setStartTime(data?.startTime);
+      setEndTime(data.endTime);
+    }
   }, []);
   useEffect(() => {
-    calculateHours();
+    setTimeLimitError(false);
+    if(isStartTimeSet && isEndTimeSet) {
+      calculateHours();
+    }
   }, [isStartTimeSet, isEndTimeSet]);
 
   const calculateHours = () => {
-    const { hours, minutes, duration } = getDurationBetweenTime(isStartTimeSet, isEndTimeSet);
-    if (duration < 0) {
+    let startTime = isStartTimeSet;
+    let endTime = isEndTimeSet;
+    if(countryCode !== "UK") {
+      startTime = convertTimeTo24Hour(isStartTimeSet);
+      endTime = convertTimeTo24Hour(isEndTimeSet);
+    } 
+    const { hours, minutes, duration } = getDurationBetweenTime(startTime, endTime);
+    if (duration === 0) {
+      setTimeLimitError(true);
+    } else if (duration < 0) {
       setEndTimeLower(true);
     } else {
       setEndTimeLower(false);
@@ -95,23 +122,31 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   };
   const onSubmit = (data) => {
     setLoading(true);
-    const timeSlots = data.isDayOff
-      ? { start: "", end: "" }
-      : {
-          start: data.startTime,
-          end: data.endTime
-        };
+    if(timeLimitError || isEndLower) {
+      return;
+    }
+    let timeSlots;
+    let startTime = data?.startTime;
+    let endTime = data?.endTime;
+    if(countryCode !== "UK" && (isValidTime(data?.startTime) && isValidTime(data?.endTime))) {
+      startTime = convertTimeTo24Hour(data?.startTime);
+      endTime = convertTimeTo24Hour(data?.endTime);
+    }
     const payload = {
       customWorkingHours: [
         {
           workinghoursId: customUpdateView.data.id,
           employeeId,
           locationId,
-          effectiveStartDate: convertDateToUTC(data.fromDate, timezone),
-          effectiveEndDate: convertDateToUTC(data.toDate, timezone),
+          effectiveStartDate: convertDateToUTC(data?.fromDate, timezone),
+          effectiveEndDate: convertDateToUTC(data?.toDate, timezone),
           isDayOff: data.isDayOff,
-          startTime: timeSlots.start ? timeSlots.start : "",
-          endTime: timeSlots.end ? timeSlots.end : "",
+          ...(isDayOff
+            ? {}
+            : {
+                startTime,
+                endTime
+              }),
           note: data.note,
           modifiedBy
         }
@@ -226,12 +261,12 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                     render={({ field: { onChange, value } }) => (
                       <Autocomplete
                         freeSolo
-                        options={timeSlots}
+                        options={countryCode !== "UK" ? timeSlots.map(convertTimeToAMPM) : timeSlots}
                         onChange={(event, values) => {
                           onChange(values);
                           values ? setStartTime(values) : setStartTime("");
                         }}
-                        value={value}
+                        value={isStartTimeSet}
                         renderInput={(params) => (
                           <TextField
                             {...params}
@@ -261,20 +296,28 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                     render={({ field: { onChange, value } }) => (
                       <Autocomplete
                         freeSolo
-                        options={timeSlots}
+                        options={countryCode !== "UK" ? timeSlots.map(convertTimeToAMPM) : timeSlots}
                         onChange={(event, values) => {
                           onChange(values);
                           values ? setEndTime(values) : setEndTime("");
                         }}
-                        value={value}
+                        value={isEndTimeSet}
                         renderInput={(params) => (
                           <TextField
                             {...params}
                             label={locales[language].END_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            error={isEndLower}
-                            helperText={isEndLower ? locales[language].END_TIME_GREATER_START_TIME : calculatedHours}
+                            error={!!errors.startTime || isEndLower || timeLimitError}
+                            helperText={
+                              timeLimitError
+                                ? locales[language].TIME_ERROR
+                                : errors.startTime
+                                ? errors.startTime.message
+                                : isEndLower
+                                ? locales[language].END_TIME_GREATER_START_TIME
+                                : calculatedHours
+                            }
                             sx={styleData.endTime}
                             inputProps={{
                               ...params.inputProps,

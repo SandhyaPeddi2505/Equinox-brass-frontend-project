@@ -35,8 +35,9 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../../../practitionerStyles";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
-import { timeSlots } from "@utils/countDownTimer";
-import { getSelectedCountryCode } from "@utils/common";
+import { timeSlots, convertTimeToAMPM } from "@utils/countDownTimer";
+import { convertTimeTo24Hour } from "@utils/date";
+import { getSelectedCountryCode, getCountryCodeByLocationId } from "@utils/common";
 import moment from "moment";
 require("moment-timezone");
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, timezone }) => {
@@ -56,6 +57,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
   const [selectedEndDate, setEndDate] = useState("");
   const [timeLimitError, setTimeLimitError] = useState(false);
   const [fromDate, setFromDate] = useState("");
+  const countryCode = getCountryCodeByLocationId(locationId);
   const {
     handleSubmit,
     control,
@@ -72,14 +74,22 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
     }
   });
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode());
+  const isValidTime = (time) => time != null && time !== "";
   useEffect(() => {
     setTimeLimitError(false);
-    calculateHours();
+    if(isStartTimeSet && isEndTimeSet) {
+      calculateHours();
+    }
   }, [isStartTimeSet, isEndTimeSet]);
 
   const calculateHours = () => {
-    const { hours, minutes, duration } = getDurationBetweenTime(isStartTimeSet, isEndTimeSet);
-
+    let startTime = isStartTimeSet;
+    let endTime = isEndTimeSet;
+    if(countryCode !== "UK") {
+      startTime = convertTimeTo24Hour(isStartTimeSet);
+      endTime = convertTimeTo24Hour(isEndTimeSet);
+    } 
+    const { hours, minutes, duration } = getDurationBetweenTime(startTime, endTime);
     if (duration === 0) {
       setTimeLimitError(true);
     } else if (duration < 0) {
@@ -94,6 +104,15 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
 
   const onSubmit = (data) => {
     setLoading(true);
+    if(timeLimitError || isEndLower) {
+      return;
+    }
+    let startTime = data.startTime;
+    let endTime = data.endTime;
+    if(countryCode !== "UK" && (isValidTime(data?.startTime) && isValidTime(data?.endTime))) {
+      startTime = convertTimeTo24Hour(data.startTime);
+      endTime = convertTimeTo24Hour(data.endTime);
+    }
     const payload = {
       customWorkingHours: [
         {
@@ -106,15 +125,14 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
           ...(isDayOff
             ? {}
             : {
-                startTime: data.startTime,
-                endTime: data.endTime
+                startTime,
+                endTime
               }),
           note: data.note,
           createdBy
         }
       ]
     };
-
     dispatch(createAvaiablity(payload))
       .unwrap()
       .then((response) => {
@@ -222,7 +240,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                     render={({ field: { onChange, value } }) => (
                       <Autocomplete
                         freeSolo
-                        options={timeSlots}
+                        options={countryCode !== "UK" ? timeSlots.map(convertTimeToAMPM) : timeSlots}
                         onChange={(event, values) => {
                           onChange(values);
                           values ? setStartTime(values) : setStartTime("");
@@ -257,7 +275,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
                     render={({ field: { onChange, value } }) => (
                       <Autocomplete
                         freeSolo
-                        options={timeSlots}
+                        options={countryCode !== "UK" ? timeSlots.map(convertTimeToAMPM) : timeSlots}
                         onChange={(event, values) => {
                           onChange(values);
                           values ? setEndTime(values) : setEndTime("");
