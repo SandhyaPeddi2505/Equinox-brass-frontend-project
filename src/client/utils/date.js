@@ -187,3 +187,16 @@ export const getDateFormatByCountry = (countryCode) => {
     return COUNTRY_DATE_FORMAT.US;
   }
 };
+
+export const convertTimeTo24Hour = (time) => {
+  const [timePart, period] = time.split(' ');
+  let [hours, minutes] = timePart.split(':').map(Number);
+
+  if (period === 'PM' && hours !== 12) {
+    hours += 12;
+  } else if (period === 'AM' && hours === 12) {
+    hours = 0;
+  }
+
+  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+};
