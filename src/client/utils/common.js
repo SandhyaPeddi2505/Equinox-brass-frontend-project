@@ -151,4 +151,4 @@ export const isPhoneNumber = (num) => {
   const numStr = num.toString();
   const phonePattern = REGEX.PHONE_NUMBER;
   return phonePattern.test(numStr);
-}
+};
