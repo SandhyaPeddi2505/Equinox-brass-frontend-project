@@ -62,8 +62,10 @@ const NewAppointment = ({
           setIsSuccess(true);
           if (resp?.data?.filteredClient?.length) {
             const modifiedData = resp.data.filteredClient.map((item) => {
+              const normalizedPhoneNo = normalizePhoneNumber(item?.phoneNo);
               return {
                 ...item,
+                normalizedPhoneNo: normalizedPhoneNo,
                 value: item.externalId,
                 name: `${item.firstName} ${item.lastName}`
               };
