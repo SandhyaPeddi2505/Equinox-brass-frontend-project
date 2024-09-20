@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { Box, Paper, RadioGroup, Button } from "@mui/material";
+import axios from "axios";
 import CalendarStyles from "../../calendarStyleConstants";
 import Backdrop from "@components/loader";
 import CardFile from "@pages/client/components/profileComponent/cardFile";
@@ -30,18 +31,42 @@ export default function AppointmentCardOnFile({
   const [selectedCardPaySourceId, setSelectedCardPaySourceId] = useState(appointmentDetails?.paysourceId || null);
   const [isSaveEnable, setIsSaveEnable] = useState(false);
   const cardsCount = useRef(0);
+  const [isAdyenPilot, setIsAdyenPilot] = useState(false);
+
   const handleCardChange = (event) => {
     if (event?.target?.value) {
       setCardSelected(event.target.value);
       getAuthZeroTransaction(event.target.value);
     } else setCardSelected(null);
   };
+
+  const isAdyenPilotPayment = async (facilityId) => {
+    await axios
+      .get(`${process.env.EQUINOX_API_HOST}/v6/payment/adyen/pilot/${facilityId}`)
+      .then((response) => {
+        setIsAdyenPilot(response?.data?.adyenPilotClub);
+      })
+      .catch((e) => {
+        return false;
+      });
+  };
+
   const getAuthZeroTransaction = (selectedCardNumber) => {
-    const payload = {
+    let payload = {
       facilityId: appointmentDetails?.locationId, // -- -> Location Id
       memberId: appointmentDetails?.customer?.externalId, // ---> Member Id / external Id
       paySourceId: _first(clientCardsList?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId
     };
+    if (isAdyenPilot) {
+      payload = {
+        ...payload,
+        source: "SPA",
+        channel: "Web",
+        paymentGateway: "Adyen",
+        homeFacilityId: clientDetails?.clientHomeExternalFaicilityId,
+        threeDSReturnUrl: window.location.origin
+      };
+    }
     setIsLoading(true);
     dispatch(zeroDollarTransaction(payload))
       .unwrap()
@@ -128,6 +153,13 @@ export default function AppointmentCardOnFile({
         setCardSelectionUpdated(null);
       });
   };
+
+  useEffect(() => {
+    if (clientDetails?.clientHomeExternalFaicilityId) {
+      isAdyenPilotPayment(clientDetails?.clientHomeExternalFaicilityId);
+    }
+  }, [clientDetails]);
+
   useEffect(() => {
     setIsLoading(true);
     dispatch(getClientDetails(appointmentDetails?.customer?.externalId))
