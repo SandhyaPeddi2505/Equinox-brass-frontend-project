@@ -4,12 +4,12 @@ import CommonStyleConstants from "../../../../../../../components/CommonStyleCon
 import { Box, Grid, Button, Autocomplete, TextField, CircularProgress, Divider, InputAdornment } from "@mui/material";
 import { successMessage, DATE_CONFIG } from "@config/app-config";
 import { locales } from "@translations";
-import { timeSlots } from "@utils/countDownTimer";
+import { timeSlots, convertTimeToAMPM } from "@utils/countDownTimer";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAvailability } from "@redux/slices/standardAvailability.slice.js";
-import { getDurationBetweenTime } from "@utils/date";
+import { getDurationBetweenTime, convertTimeTo24Hour } from "@utils/date";
+import { getCountryCodeByLocationId } from "@utils/common";
 import moment from "moment";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 // Import components
 const DialogPopup = lazy(() => import("@components/dialog"));
@@ -33,12 +33,19 @@ const UpdateAvailabilityDialog = ({
   const navigations = useSelector((state) => state.navigationMenus);
   const modifiedBy = navigations?.data?.userId;
   const [isLoading, setLoading] = useState(false);
+  const countryCode = getCountryCodeByLocationId(locationId);
   const [startTime, setStartTime] = useState(slotStartTime);
   const [endTime, setEndTime] = useState(slotEndTime);
   const [isEndLower, setEndTimeLower] = useState(false);
+
   useLayoutEffect(() => {
+    if(countryCode !== "UK" && (slotStartTime !== "" && slotEndTime !== "")){
+      setStartTime(convertTimeToAMPM(slotStartTime));
+      setEndTime(convertTimeToAMPM(slotEndTime));
+    }else{
     setStartTime(slotStartTime);
     setEndTime(slotEndTime);
+    }
   }, [slotStartTime, slotEndTime]);
   const handleClose = () => {
     onClose();
@@ -69,6 +76,18 @@ const UpdateAvailabilityDialog = ({
       setLoading(false);
       return;
     }
+    let updatedSlot;
+    if(countryCode !== "UK"){
+      updatedSlot = {
+        startTime: convertTimeTo24Hour(startTime),
+        endTime: convertTimeTo24Hour(endTime)
+      }
+    }else{
+      updatedSlot = {
+        startTime: startTime,
+        endTime: endTime
+      }
+    }
     const payload = {
       empWorkingHours: [
         {
@@ -82,10 +101,7 @@ const UpdateAvailabilityDialog = ({
                 startTime: slotStartTime,
                 endTime: slotEndTime
               },
-              updatedSlot: {
-                startTime,
-                endTime
-              }
+              updatedSlot,
             }
           ],
           modifiedBy
@@ -118,19 +134,32 @@ const UpdateAvailabilityDialog = ({
       });
   };
   useEffect(() => {
-    setStartTime(slotStartTime);
-    setEndTime(slotEndTime);
-    setStartTime(slotStartTime);
-    setEndTime(slotEndTime);
+    if(countryCode !== "UK" && (slotStartTime !== "" && slotEndTime !== "")){
+      setStartTime(convertTimeToAMPM(slotStartTime));
+      setEndTime(convertTimeToAMPM(slotEndTime));
+    }else{
+      setStartTime(slotStartTime);
+      setEndTime(slotEndTime);
+    }
   }, []);
   useEffect(() => {
     calculateHours();
   }, [startTime, endTime]);
 
   const calculateHours = () => {
+    let startTimeParam; 
+    let endTimeParam;
+    if (countryCode !== "UK") {
+      startTime === "" ? startTimeParam = convertTimeTo24Hour(slotStartTime) : startTimeParam = convertTimeTo24Hour(startTime);
+      endTime === "" ? endTimeParam = convertTimeTo24Hour(slotEndTime) : endTimeParam = convertTimeTo24Hour(endTime)
+    }else{
+      startTime === "" ? startTimeParam = slotStartTime : startTimeParam = startTime,
+      endTime === "" ? endTimeParam = slotEndTime : endTimeParam = endTime
+    }
+    
     const { duration } = getDurationBetweenTime(
-      startTime === "" ? slotStartTime : startTime,
-      endTime === "" ? slotEndTime : endTime
+      startTimeParam,
+      endTimeParam
     );
     duration < 0 ? setEndTimeLower(true) : setEndTimeLower(false);
   };
@@ -165,7 +194,7 @@ const UpdateAvailabilityDialog = ({
           <Grid item lg={6}>
             <Autocomplete
               freeSolo
-              options={timeSlots}
+              options={countryCode !== "UK" ? timeSlots.map(convertTimeToAMPM) : timeSlots}
               onChange={(event, value) => {
                 value ? setStartTime(value) : setStartTime("");
               }}
@@ -188,7 +217,7 @@ const UpdateAvailabilityDialog = ({
           <Grid item lg={6}>
             <Autocomplete
               freeSolo
-              options={timeSlots}
+              options={countryCode !== "UK" ? timeSlots.map(convertTimeToAMPM) : timeSlots}
               onChange={(event, value) => {
                 value ? setEndTime(value) : setEndTime("");
               }}

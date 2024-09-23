@@ -3,7 +3,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { Box, Grid, Button, Checkbox, Autocomplete, TextField, InputLabel, CircularProgress } from "@mui/material";
 import { recursiveOptions, dayOfWeek, successMessage, DATE_CONFIG } from "@config/app-config";
 import { locales } from "@translations";
-import { timeSlots } from "@utils/countDownTimer";
+import { timeSlots, convertTimeToAMPM } from "@utils/countDownTimer";
+import { convertTimeTo24Hour } from "@utils/date";
+import { getCountryCodeByLocationId } from "@utils/common";
 import { showSnackBar } from "@redux/slices/global";
 import { createAvailability } from "@redux/slices/standardAvailability.slice.js";
 import sicon from "@assets/images/svg/sicon.svg";
@@ -31,6 +33,7 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
   const createdBy = navigations?.data?.userId;
   const [isLoading, setLoading] = useState(false);
   const [inputList, setInputList] = useState([{ startTime: "", endTime: "", endTimeGreater: false, helperText: "" }]);
+  const countryCode = getCountryCodeByLocationId(locationId);
   const daysCheckBoxes = [
     {
       name: dayOfWeek.SUNDAY,
@@ -142,6 +145,12 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
       return;
     }
     const timeSlots = map(inputList, (timeSlot) => {
+      if(countryCode !== "UK") {
+        return {
+          startTime: convertTimeTo24Hour(timeSlot.startTime),
+          endTime: convertTimeTo24Hour(timeSlot.endTime)
+        };
+      }
       return {
         startTime: timeSlot.startTime,
         endTime: timeSlot.endTime
@@ -170,7 +179,6 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
         }
       ]
     };
-
     dispatch(createAvailability(payload))
       .unwrap()
       .then((resp) => {
@@ -244,7 +252,17 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
     );
   };
   const validateEndTime = (index, event) => {
-    if (!moment(inputList[index].startTime, "HH:mm").isBefore(moment(inputList[index].endTime, "HH:mm"))) {
+    let startTime ;
+    let endTime;
+    if(countryCode !== "UK") {
+      startTime = convertTimeTo24Hour(inputList[index].startTime);
+      endTime = convertTimeTo24Hour(inputList[index].endTime);
+    } else {   
+      startTime = inputList[index].startTime;
+      endTime = inputList[index].endTime;
+    }
+
+    if (!moment(startTime, "HH:mm").isBefore(moment(endTime, "HH:mm"))) {
       inputList[index].endTimeGreater = true;
       inputList[index].helperText = "End Time must not be smaller then Start Time";
     } else {
@@ -351,7 +369,7 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
                 <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
                   <Autocomplete
                     freeSolo
-                    options={timeSlots}
+                    options={countryCode !== "UK" ? timeSlots.map(convertTimeToAMPM) : timeSlots}
                     onChange={(event, value) => {
                       handleInputChange(i, "startTime", value, event);
                     }}
@@ -373,7 +391,7 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
 
                   <Autocomplete
                     freeSolo
-                    options={timeSlots}
+                    options={countryCode !== "UK" ? timeSlots.map(convertTimeToAMPM) : timeSlots }
                     onChange={(event, value) => {
                       handleInputChange(i, "endTime", value, event);
                       validateEndTime(i, event);

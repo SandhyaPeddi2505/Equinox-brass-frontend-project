@@ -104,11 +104,11 @@ const AppointmentDetails = () => {
   }
   // Get Discounts
   useEffect(() => {
-    setIsLoading(true);
+    if(!isLoading)
+      setIsLoading(true);
     dispatch(getServiceDiscounts())
       .unwrap()
       .then((resp) => {
-        setIsLoading(false);
         setDiscountDetails(resp);
       })
       .catch((err) => {
@@ -121,20 +121,26 @@ const AppointmentDetails = () => {
           })
         );
       });
-  }, []);
-
-  // Get Cancellation Reasons
-  useEffect(() => {
-    dispatch(getCancelReasons())
+      dispatch(getCancelReasons())
       .unwrap()
       .then((res) => {
         setCancellationReasons(res?.data);
       })
-      .catch(() => {});
+      .catch(() => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
   }, []);
-  const fetchEventDetails = (appointmentId) => {
+  const fetchEventDetails = async (appointmentId) => {
     setIsGratuityUpdated(false);
-    setIsLoading(true);
+    if(!isLoading)
+      setIsLoading(true);
     const params = {
       appointmentId: appointmentId || selectedEvent?.eventInstanceId,
       clientId: selectedEvent?.clientId
@@ -145,13 +151,13 @@ const AppointmentDetails = () => {
       });
     }
 
-    dispatch(getEventDetails(params))
+    await dispatch(getEventDetails(params))
       .unwrap()
-      .then((resp) => {
+      .then(async (resp) => {
         if (resp) {
           setCustomerData(resp?.customer);
           setBookedBy(resp?.bookedBy);
-          getServicePackageDetails(resp?.locationId, resp?.customer?.externalId);
+          await getServicePackageDetails(resp?.locationId, resp?.customer?.externalId);
           setAppointmentDetails(resp);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
@@ -162,9 +168,8 @@ const AppointmentDetails = () => {
           setDiscountAmountDetail(resp?.customer?.servicePaymentDetails?.discounts?.discountAmount);
           setSelectedDiscount(resp?.customer?.servicePaymentDetails?.discounts);
           setSelectedDiscountDetails(resp?.customer?.servicePaymentDetails?.discounts);
-        } else {
-          setIsLoading(false);
         }
+        setIsLoading(false);
       })
       .catch((err) => {
         setIsLoading(false);
@@ -220,20 +225,16 @@ const AppointmentDetails = () => {
     setTaxWithDiscountDetails(Number(totalTax).toFixed(2));
   }, [customerData]);
 
-  const getServicePackageDetails = (locationId, clientId) => {
-    setIsLoading(true);
+  const getServicePackageDetails = async (locationId, clientId) => {
     if (locationId && clientId) {
-      dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }))
+      await dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }))
         .unwrap()
         .then((res) => {
-          setIsLoading(false);
           if (res?.data?.length > 0) {
             setServicePackageData(res?.data);
           }
-          setIsLoading(false);
         })
         .catch((err) => {
-          setIsLoading(false);
           dispatch(
             showSnackBar({
               open: true,
@@ -246,17 +247,13 @@ const AppointmentDetails = () => {
   };
 
   useEffect(() => {
-    if (!appointmentDetails || cardSelectionUpdated) {
+    if (isCheckIn || isPaid || isGratuityUpdated || ( isPauseAutoJob || !isPauseAutoJob ) ) {
+      fetchEventDetails();
+    } else if (!appointmentDetails || cardSelectionUpdated) {
       fetchEventDetails();
       setCardSelectionUpdated(null);
     }
-  }, [cardSelectionUpdated]);
-
-  useEffect(() => {
-    if (isCheckIn || isPaid || isGratuityUpdated || ( isPauseAutoJob || !isPauseAutoJob ) ) {
-      fetchEventDetails();
-    }
-  }, [isCheckIn, isPaid, isGratuityUpdated, isPauseAutoJob]);
+  }, [isCheckIn, isPaid, isGratuityUpdated, isPauseAutoJob, cardSelectionUpdated]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -561,6 +558,7 @@ const AppointmentDetails = () => {
             // setSelectedDiscount={setSelectedDiscount} //Keeping this commented as required in upcomming feature
             // taxWithDiscount={taxWithDiscount} //Keeping this commented as required in upcomming feature
             taxWithDiscount={taxWithDiscountDetails}
+            isCheckIn={isCheckIn}
           />
         </Grid>
       </Grid>

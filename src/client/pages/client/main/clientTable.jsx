@@ -14,6 +14,7 @@ import { useNavigate } from "react-router-dom";
 import "../index.scss";
 import { renderMemberStatus } from "@utils/calender";
 import PropTypes from "prop-types";
+import { normalizePhoneNumber } from "@utils/common";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -154,8 +155,9 @@ const ClientTable = (props) => {
 
   const fetchData = () => {
     setIsLoading(true);
+    const searchData = normalizePhoneNumber(searchedValue) || "*";
     const paginationModelData = {
-      searchData: searchedValue || "*",
+      searchData,
       page: controller.page,
       pageSize: controller.rowsPerPage,
       isClientSearch: true
