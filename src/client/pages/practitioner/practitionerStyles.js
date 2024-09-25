@@ -274,5 +274,13 @@ export const styleData = {
         }
       }
     }
+  },
+  eventDurationTest: {
+    fontWeight: "bold",
+    fontSize: "12px",
+    lineHeight: "14px",
+    textIndent: 0, // Adjust this value based on the desired leading
+    color: "#44455D",
+    marginTop: "8px"
   }
 };

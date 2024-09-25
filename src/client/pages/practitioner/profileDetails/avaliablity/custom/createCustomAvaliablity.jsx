@@ -378,7 +378,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
             </Typography>
             {isStartTimeSet && isEndTimeSet && (
               <Typography sx={styleData.dialogTypographyDateTime}>
-                {convertTime(isStartTimeSet)} - {convertTime(isEndTimeSet)}
+                {countryCode !== 'UK' ?  `${convertTime(isStartTimeSet)} - ${convertTime(isEndTimeSet)}` : `${convertTimeTo24Hour(isStartTimeSet)} - ${convertTimeTo24Hour(isEndTimeSet)}`}
               </Typography>
             )}
             <Button autoFocus onClick={() => onDialogDone()} sx={CommonStyleConstants().saveChangesButton}>
