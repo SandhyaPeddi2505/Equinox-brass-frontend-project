@@ -6,10 +6,11 @@ import { showSnackBar } from "@redux/slices/global";
 import { customAvaiablityList, deleteAvaiablity } from "@redux/slices/customAvaiablity.slice";
 import { locales } from "@translations";
 import { styleData } from "../../../practitionerStyles";
-import { getDateTime, getDateFormatByCountry } from "@utils/date";
+import { getDateTime, getDateFormatByCountry, convertTimeTo24Hour } from "@utils/date";
 import map from "lodash.map";
 import Backdrop from "@components/loader";
-import { getSelectedCountryCode } from "@utils/common";
+import { getSelectedCountryCode, getCountryCodeByLocationId } from "@utils/common";
+import { convertTimeToAMPM } from "@utils/countDownTimer";
 import moment from "moment";
 const Table = lazy(() => import("../../../table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
@@ -24,6 +25,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
   const [avaiablityList, setAvaiablityList] = useState([]);
   const dispatch = useDispatch();
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
+  const countryCode = getCountryCodeByLocationId(locationId);
   const getCustomAvaiablityList = (locationId, employeeId) => {
     setLoading(true);
     dispatch(customAvaiablityList({ locationId, employeeId }))
@@ -42,8 +44,8 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
               toDate: getDateTime(value?.effectiveEndDate, true),
               isDayOff: value?.isDayOff,
               days,
-              startTime: value?.startTime,
-              endTime: value?.endTime,
+              startTime: countryCode !== 'UK' ? convertTimeToAMPM(value?.startTime) : convertTimeTo24Hour(value?.startTime),
+              endTime:  countryCode !== 'UK' ? convertTimeToAMPM(value?.endTime) : convertTimeTo24Hour(value?.endTime),
               note: value?.note,
               isDeleteAllowed: value?.isDeleteAllowed,
               isUpdateAllowed: value?.isUpdateAllowed

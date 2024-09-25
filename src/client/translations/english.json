@@ -563,7 +563,7 @@
   "IS": "is",
   "ARE": "are",
   "AND": "and",
-  "ADD_CUSTOM_AVAILABILITY": "Add a client availability to override on standard availability",
+  "ADD_CUSTOM_AVAILABILITY": "Add Custom Availability to override the Standard Availability",
   "NO_TIMESLOTS_ERRO_MSG": "This date and time is not available.",
   "CARD_UPDATED_SUCCESSFULLY": "Card updated successfully",
   "USER_ERROR_MESSAGE": "Something went wrong",
