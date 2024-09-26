@@ -328,7 +328,7 @@
   "OKAY": "Okay",
   "AWESOME": "Awesome!",
   "DATA_NOT_FOUND": "No records available",
-  "SEARCH_CUSTOMER": "Search by Name or Email",
+  "SEARCH_CUSTOMER": "Search with Name, Email, or Phone Number",
   "CARD_DETAILS": "Card details",
   "SERVICE_PACKAGE_NAME": "Service Package Name",
   "VALID_TILL": "Valid Till",

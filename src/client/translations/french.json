@@ -307,7 +307,7 @@
   "OKAY": "d'accord",
   "AWESOME": "Génial!",
   "DATA_NOT_FOUND": "Aucun enregistrement disponible",
-  "SEARCH_CUSTOMER": "Recherche par nom ou par e-mail",
+  "SEARCH_CUSTOMER": "Rechercher avec nom, e-mail ou numéro de téléphone",
   "CARD_DETAILS": "Détails de la carte",
   "SERVICE_PACKAGE_NAME": "Nom du package de service",
   "VALID_TILL": "Valable jusqu'au",
