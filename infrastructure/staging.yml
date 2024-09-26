@@ -1,0 +1,9 @@
+---
+environment: staging
+desired_count: 1
+enable_autoscaling: true
+autoscaling_min_capacity: 1
+autoscaling_max_capacity: 2
+launch_type: EC2
+region: us-east-1
+lb_reference: private_alb_arn
