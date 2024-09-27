@@ -104,8 +104,9 @@ const AppointmentDetails = () => {
   }
   // Get Discounts
   useEffect(() => {
-    if(!isLoading)
+    if(!isLoading){
       setIsLoading(true);
+    }
     dispatch(getServiceDiscounts())
       .unwrap()
       .then((resp) => {
@@ -139,8 +140,6 @@ const AppointmentDetails = () => {
   }, []);
   const fetchEventDetails = async (appointmentId) => {
     setIsGratuityUpdated(false);
-    if(!isLoading)
-      setIsLoading(true);
     const params = {
       appointmentId: appointmentId || selectedEvent?.eventInstanceId,
       clientId: selectedEvent?.clientId
@@ -247,13 +246,13 @@ const AppointmentDetails = () => {
   };
 
   useEffect(() => {
-    if (isCheckIn || isPaid || isGratuityUpdated || ( isPauseAutoJob || !isPauseAutoJob ) ) {
+    if (isCheckIn || isPaid || isGratuityUpdated || ( isPauseAutoJob || !isPauseAutoJob ) || !isEditServices) {
       fetchEventDetails();
     } else if (!appointmentDetails || cardSelectionUpdated) {
       fetchEventDetails();
       setCardSelectionUpdated(null);
     }
-  }, [isCheckIn, isPaid, isGratuityUpdated, isPauseAutoJob, cardSelectionUpdated]);
+  }, [isCheckIn, isPaid, isGratuityUpdated, isPauseAutoJob, cardSelectionUpdated, isEditServices]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -308,11 +307,6 @@ const AppointmentDetails = () => {
   const navigateToClient = (clientId) => {
     navigate(`/client/details/${clientId}`);
   };
-  useEffect(()=>{
-    if(!isEditServices){
-      fetchEventDetails();
-    }
-  },[!isEditServices]);
   const handleEditAppointment = (isAddon) => {
     setIsEditServices(true);
     if (isAddon) {
