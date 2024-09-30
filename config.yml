@@ -1,7 +1,7 @@
 ---
 owner: contech
 company: fitness
-project_cost: spa
+project_cost: brass
 language: javascript
 targetgroup_healthcheck_path: /health
 aws_account: core

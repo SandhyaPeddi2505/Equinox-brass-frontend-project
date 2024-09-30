@@ -31,17 +31,18 @@ pipeline {
                 script {
                     echo "Starting Initialize"
 
+                    def packageVersion = sh(script: "jq -r '.version' package.json", returnStdout: true).trim()
                     if (env.CHANGE_ID != null) {
                         // This is a PR
-                        version = VersionNumber(versionNumberString: 'pr${CHANGE_ID}.${BUILD_YEAR}.${BUILD_MONTH}.${BUILD_DAY}.${BUILDS_TODAY}', skipFailedBuilds:false)
+                        version = VersionNumber(versionNumberString: 'pr${packageVersion}.${CHANGE_ID}.${BUILD_YEAR}.${BUILD_MONTH}.${BUILD_DAY}.${BUILDS_TODAY}', skipFailedBuilds:false)
                         deployEnvironment = environmentFromBranch(env.CHANGE_TARGET)
                     } else if (env.BRANCH_NAME != 'master' && env.BRANCH_NAME != 'main'){
                         // develop or release
-                        version = VersionNumber(versionNumberString:'v${BUILD_YEAR}.${BUILD_MONTH}.${BUILD_DAY}.${BUILDS_TODAY}', skipFailedBuilds:false)
+                        version = VersionNumber(versionNumberString:'v${packageVersion}.${BUILD_YEAR}.${BUILD_MONTH}.${BUILD_DAY}.${BUILDS_TODAY}', skipFailedBuilds:false)
                         deployEnvironment = environmentFromBranch(env.BRANCH_NAME)
                     } else {
                         // main
-                        version = VersionNumber(versionNumberString: 'v1.0.${BUILD_NUMBER, X}', skipFailedBuilds:false)
+                        version = VersionNumber(versionNumberString: 'v${packageVersion}.${BUILD_NUMBER, X}', skipFailedBuilds:false)
                         deployEnvironment = environmentFromBranch(env.BRANCH_NAME)
                     }
                     currentBuild.displayName = version
@@ -119,7 +120,8 @@ pipeline {
                 echo "Docker Build, ECR Push, etc..."
                 script {
                     dockerBuildArgs = [
-                        'GIT_BRANCH': deployEnvironment
+                        'GIT_BRANCH': deployEnvironment,
+                        'ENV': deployEnvironment
                     ]
                     buildSecrets = [
                         'GITHUB_TOKEN'
