@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: brass-frontend
+  title: brass-frontend
+  description: Brass frontend staff facing
+  annotations:
+    backstage.io/code-coverage: scm-only
+    github.com/project-slug: equinox-platformx/${{ (parameters.repoURL | parseRepoUrl).repo }}
+    jenkins.io/job-full-name: /Apps/brass-frontend
+    sonarqube.org/project-key: equinox-platformx_brass-frontend_94ec1837-1b0d-4c16-95a9-ab9312cd2aae
+  tags:
+    - ecs
+    - javascript
+    - frontend
+    - reactjs
+spec:
+  type: website
+  system: system:default/spaapp
+  lifecycle: production
+  owner: contech

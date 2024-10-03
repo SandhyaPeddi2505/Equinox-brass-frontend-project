@@ -44,6 +44,6 @@ module.exports = merge(commonConfig, {
     new webpack.DefinePlugin({
       "process.env.NODE_ENV": JSON.stringify(process.env.NODE_ENV) || JSON.stringify("development")
     }),
-    new Dotenv({ path: path.resolve(__dirname, "../../.env.development") })
+    new Dotenv({ path: path.resolve(__dirname, "../../.env.develop") })
   ]
 });
