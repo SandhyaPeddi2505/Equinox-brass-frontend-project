@@ -2,6 +2,15 @@
 
 ## Overview
 
+### Environments
+
+* https://spa.equinox.com/
+* https://spa.staging.equinox.com/
+* https://spa.develop.equinox.com/
+
+### Jenkins job
+* https://ci.equinoxfitness.com/job/Apps/job/brass-frontend
+
 ## Requirements
 
 `• Node version 14.17.3 or later`
