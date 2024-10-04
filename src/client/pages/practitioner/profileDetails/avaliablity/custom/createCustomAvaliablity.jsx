@@ -16,7 +16,6 @@ import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
 import {
   convertDateToUTC,
-  convertTime,
   formatDateDDMMMYYYY,
   getDurationBetweenTime,
   getDateFormatByCountry
@@ -378,7 +377,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
             </Typography>
             {isStartTimeSet && isEndTimeSet && (
               <Typography sx={styleData.dialogTypographyDateTime}>
-                {countryCode !== 'UK' ?  `${convertTime(isStartTimeSet)} - ${convertTime(isEndTimeSet)}` : `${convertTimeTo24Hour(isStartTimeSet)} - ${convertTimeTo24Hour(isEndTimeSet)}`}
+                {countryCode !== 'UK' ?  `${isStartTimeSet} - ${isEndTimeSet}` : `${convertTimeTo24Hour(isStartTimeSet)} - ${convertTimeTo24Hour(isEndTimeSet)}`}
               </Typography>
             )}
             <Button autoFocus onClick={() => onDialogDone()} sx={CommonStyleConstants().saveChangesButton}>

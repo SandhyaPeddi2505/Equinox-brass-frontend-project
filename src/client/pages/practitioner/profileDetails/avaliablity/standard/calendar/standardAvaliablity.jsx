@@ -24,6 +24,7 @@ import EditAction from "@assets/images/svg/editAction.svg";
 import AllLocationsIcon from "@assets/images/svg/all-locations-pin-icon.svg";
 import Backdrop from "@components/loader";
 import { getCountryCodeByLocationId } from "@utils/common";
+import { convertTimeToAMPM } from "@utils/countDownTimer";
 
 const localizer = momentLocalizer(moment);
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -283,11 +284,12 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
   };
 
   const CustomEvent = ({ event }) => {
-    const timeFormat = countryCode === 'UK' ? 'HH:mm' : 'hh:mm A';
+    const startTime = countryCode === 'UK' ? convertTimeTo24Hour(moment(event?.start).format('HH:mm')) : convertTimeToAMPM(moment(event?.start).format('HH:mm'));
+    const endTime = countryCode === 'UK' ? convertTimeTo24Hour(moment(event?.end).format('HH:mm')) : convertTimeToAMPM(moment(event?.end).format('HH:mm'));
     return (
     <Box>
       <Typography sx={styleData.eventDurationTest}>
-        {moment(event.start).format(timeFormat)} - {moment(event.end).format(timeFormat)}
+        {startTime} - {endTime}
       </Typography>
       <Typography sx={styleData.eventDurationTest}>
         {event.title}
