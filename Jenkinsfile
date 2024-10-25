@@ -126,10 +126,10 @@ pipeline {
                     dockerBuildArgs = [
                         'GIT_BRANCH': deployEnvironment,
                         'ENV': deployEnvironment,
-                        'REACT_APP_MSAL_AUTH_CLIENT_ID': env.REACT_APP_MSAL_AUTH_CLIENT_ID
-                        'REACT_APP_MSAL_AUTH_TENANT_ID': env.REACT_APP_MSAL_AUTH_TENANT_ID
-                        'REACT_APP_ELASTIC_LOG_SECRET': env.REACT_APP_ELASTIC_LOG_SECRET
-                        'REACT_APP_CRYPTO_SECRET_KEY': env.REACT_APP_CRYPTO_SECRET_KEY
+                        'REACT_APP_MSAL_AUTH_CLIENT_ID': env.REACT_APP_MSAL_AUTH_CLIENT_ID,
+                        'REACT_APP_MSAL_AUTH_TENANT_ID': env.REACT_APP_MSAL_AUTH_TENANT_ID,
+                        'REACT_APP_ELASTIC_LOG_SECRET': env.REACT_APP_ELASTIC_LOG_SECRET,
+                        'REACT_APP_CRYPTO_SECRET_KEY': env.REACT_APP_CRYPTO_SECRET_KEY,
                     ]
                     buildSecrets = [
                         'GITHUB_TOKEN'
