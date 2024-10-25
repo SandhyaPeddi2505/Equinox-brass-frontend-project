@@ -16,5 +16,5 @@ container_secrets:
     valueFrom: masl_auth_tenant_id
   - name: REACT_APP_ELASTIC_LOG_SECRET
     valueFrom: elastic_log_secret
-  - name: REACT_APP_CRYPTO_SECRET_KEY
+  - name: REACT_APP_CRYPTO_SECRET
     valueFrom: crypto_secret_key
