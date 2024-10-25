@@ -10,11 +10,11 @@ region: us-east-1
 lb_reference: public_alb_arn
 hosted_zone_name: equinox.com
 container_secrets:
-  - name: MSAL_AUTH_CLIENT_ID
-    valueFrom: msal_auth_client-id
-  - name: MSAL_AUTH_TENANT_ID
+  - name: REACT_APP_MSAL_AUTH_CLIENT_ID
+    valueFrom: msal_auth_client_id
+  - name: REACT_APP_MSAL_AUTH_TENANT_ID
     valueFrom: masl_auth_tenant_id
-  - name: ELASTIC_LOG_SECRET
+  - name: REACT_APP_ELASTIC_LOG_SECRET
     valueFrom: elastic_log_secret
-  - name: CRYPTO_SECRET_KEY
+  - name: REACT_APP_CRYPTO_SECRET_KEY
     valueFrom: crypto_secret_key
