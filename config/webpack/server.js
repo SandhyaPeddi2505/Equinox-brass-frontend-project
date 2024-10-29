@@ -1,7 +1,6 @@
 const path = require("path");
 const webpack = require("webpack");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
-const Dotenv = require("dotenv-webpack");
 
 module.exports = {
   target: "node",
@@ -28,11 +27,7 @@ module.exports = {
       cleanOnceBeforeBuildPatterns: [".env", "server.js"]
     }),
     new webpack.DefinePlugin({
-      "process.env": "process.env"
-    }),
-    new Dotenv({
-      systemvars: true,
-      expand: true
+      "process.env.NODE_ENV": process.env.NODE_ENV || JSON.stringify("production")
     })
   ],
   resolve: {
