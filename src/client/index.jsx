@@ -23,9 +23,6 @@ initApm({
   environment: process.env.NODE_ENV // need to pass the environment
 });
 const root = ReactDOM.createRoot(document.getElementById("app-root"));
-console.log(process.env.REACT_APP_MSAL_AUTH_CLIENT_ID, "REACT_APP_MSAL_AUTH_CLIENT_ID");
-console.log(process.env.REACT_APP_MSAL_AUTH_TENANT_ID, "REACT_APP_MSAL_AUTH_TENANT_ID");
-console.log(process.env.GIT_BRANCH, "git branch");
 root.render(
   <React.StrictMode>
     <MsalProvider instance={instance}>
