@@ -18,11 +18,14 @@ import { init as initApm } from "@elastic/apm-rum";
 
 initApm({
   serviceName: "brass-frontend",
-  secretToken: process.env.ELASTIC_LOG_SECRET,
+  secretToken: process.env.REACT_APP_ELASTIC_LOG_SECRET,
   serverUrl: process.env.ELASTIC_LOG_URL,
   environment: process.env.NODE_ENV // need to pass the environment
 });
 const root = ReactDOM.createRoot(document.getElementById("app-root"));
+console.log(JSON.stringify(process.env.REACT_APP_MSAL_AUTH_CLIENT_ID), "process.env.REACT_APP_MSAL_AUTH_CLIENT_ID");
+const msalClientId = process.env.REACT_APP_MSAL_AUTH_CLIENT_ID;
+console.log("Client ID:", msalClientId);
 root.render(
   <React.StrictMode>
     <MsalProvider instance={instance}>

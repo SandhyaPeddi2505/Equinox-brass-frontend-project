@@ -95,8 +95,8 @@
     "format": "prettier --write \"./**/*.{js,jsx,css,scss,json}\" --config .prettierrc",
     "build": "npm run build:develop",
     "build:develop": "webpack --config ./config/webpack/dev.js --mode production && npm run build:server",
-    "build:staging": "webpack --config ./config/webpack/stage.js --mode production && npm run build:server",
-    "build:production": "webpack --config ./config/webpack/build.js --mode production && npm run build:server",
+    "build:staging": "webpack --config ./config/webpack/common.js --mode production && npm run build:server",
+    "build:production": "webpack --config ./config/webpack/common.js --mode production && npm run build:server",
     "build:server": "webpack --config ./config/webpack/server.js --mode production",
     "husky:prepare": "npx husky install",
     "test": ""

@@ -9,8 +9,8 @@ app.use(express.static("dist"));
 
 app.get("/login-test", (req, res) => res.send("login"));
 
-app.get('/google4518a06c2aeff500.html', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'google4518a06c2aeff500.html'));
+app.get("/google4518a06c2aeff500.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "google4518a06c2aeff500.html"));
 });
 
 app.get("/*", (req, res) => {
