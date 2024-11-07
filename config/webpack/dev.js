@@ -1,5 +1,4 @@
 const { merge } = require("webpack-merge");
-const Dotenv = require("dotenv-webpack");
 const commonConfig = require("./common");
 
 module.exports = merge(commonConfig, {
@@ -24,11 +23,5 @@ module.exports = merge(commonConfig, {
       "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, PATCH, OPTIONS",
       "Access-Control-Allow-Headers": "X-Requested-With, content-type, Authorization, authorizationtoken"
     }
-  },
-  plugins: [
-    new Dotenv({
-      systemvars: true,
-      expand: true
-    })
-  ]
+  }
 });
