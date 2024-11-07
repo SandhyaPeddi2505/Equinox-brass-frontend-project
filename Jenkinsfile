@@ -122,6 +122,7 @@ pipeline {
                     dockerBuildArgs = [
                         'GIT_BRANCH': deployEnvironment,
                         'ENV': deployEnvironment,
+                        'REACT_APP_MSAL_AUTH_AUTHORITY': '${REACT_APP_MSAL_AUTH_AUTHORITY}',
                         'REACT_APP_MSAL_AUTH_CLIENT_ID': '${REACT_APP_MSAL_AUTH_CLIENT_ID}',
                         'REACT_APP_MSAL_AUTH_TENANT_ID': '${REACT_APP_MSAL_AUTH_TENANT_ID}',
                         'REACT_APP_ELASTIC_LOG_SECRET': '${REACT_APP_ELASTIC_LOG_SECRET}',

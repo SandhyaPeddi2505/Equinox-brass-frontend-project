@@ -8,7 +8,7 @@ lb_reference: "private_alb_arn"
 container_environmental_variables:
   - name: NODE_ENV
     value: development
-  - name: MSAL_AUTH_AUTHORITY
+  - name: REACT_APP_MSAL_AUTH_AUTHORITY
     value: https://login.microsoftonline.com/3016677c-32d5-4346-ba5e-7dd46f666260
   - name: MSAL_AUTH_TENANT_URL
     value: equinoxfitness.onmicrosoft.com

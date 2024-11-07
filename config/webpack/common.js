@@ -6,12 +6,6 @@ const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 const Dotenv = require("dotenv-webpack");
-const webpack = require("webpack");
-
-const envKeys = Object.keys(process.env).reduce((prev, next) => {
-  prev[`process.env.${next}`] = JSON.stringify(process.env[next]);
-  return prev;
-}, {});
 
 module.exports = {
   entry: ["@babel/polyfill", path.resolve(__dirname, "../../src/client")],
@@ -71,13 +65,9 @@ module.exports = {
     new CopyWebpackPlugin({
       patterns: [{ from: "public/google4518a06c2aeff500.html", to: "google4518a06c2aeff500.html" }]
     }),
-    new webpack.DefinePlugin(envKeys),
     new Dotenv({
       systemvars: true,
-      expand: true,
-      safe: false,
-      allowEmptyValues: true,
-      defaults: false
+      expand: true
     })
   ],
   resolve: {

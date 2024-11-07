@@ -1,7 +1,7 @@
 export const msalConfig = {
   auth: {
     clientId: process.env.REACT_APP_MSAL_AUTH_CLIENT_ID,
-    authority: process.env.MSAL_AUTH_AUTHORITY,
+    authority: process.env.REACT_APP_MSAL_AUTH_AUTHORITY,
     redirectUri: "/"
   },
   cache: {
