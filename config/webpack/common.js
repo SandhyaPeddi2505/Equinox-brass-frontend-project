@@ -74,7 +74,10 @@ module.exports = {
     new webpack.DefinePlugin(envKeys),
     new Dotenv({
       systemvars: true,
-      expand: true
+      expand: true,
+      safe: false,
+      allowEmptyValues: true,
+      defaults: false
     })
   ],
   resolve: {
