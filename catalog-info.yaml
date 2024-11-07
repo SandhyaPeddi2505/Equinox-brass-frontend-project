@@ -6,9 +6,10 @@ metadata:
   description: Brass frontend staff facing
   annotations:
     backstage.io/code-coverage: scm-only
-    github.com/project-slug: equinox-platformx/${{ (parameters.repoURL | parseRepoUrl).repo }}
+    github.com/project-slug: equinox-platformx/brass-frontend
     jenkins.io/job-full-name: /Apps/brass-frontend
     sonarqube.org/project-key: equinox-platformx_brass-frontend_94ec1837-1b0d-4c16-95a9-ab9312cd2aae
+    aws.amazon.com/amazon-ecs-service-tags: application=brass-frontend
   tags:
     - ecs
     - javascript
