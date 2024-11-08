@@ -22,6 +22,8 @@ ARG GIT_BRANCH
 ARG GIT_COMMIT
 ARG BUILD_DISPLAY_NAME
 ARG ENV
+ARG ENV_VARIABLES
+ARG ENV_KEYS
 
 # ------------------
 # Environment variables not defined below are set on the task definition in ECS by Terraform
@@ -29,6 +31,12 @@ ARG ENV
 ENV GIT_BRANCH=${GIT_BRANCH}
 ENV GIT_COMMIT=${GIT_COMMIT}
 ENV BUILD_DISPLAY_NAME=${BUILD_DISPLAY_NAME}
+ENV ENV_VARIABLES=${ENV_VARIABLES}
+ENV ENV_KEYS=${ENV_KEYS}
+
+RUN echo "$ENV_VARIABLES" && echo "$ENV_KEYS"
+
+RUN echo "$ENV" && echo "$GIT_BRANCH"
 
 # ------------------
 # Install app dependencies
