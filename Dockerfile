@@ -1,6 +1,14 @@
 FROM node:14.17.3
 
+# Install AWS CLI if not already installed
+RUN apt-get update && apt-get install -y awscli
+
 RUN npm install --prefix /usr/lib/ elastic-apm-node
+
+# Fetch the secrets before running the build process
+RUN export REACT_APP_CRYPTO_SECRET=$(aws secretsmanager get-secret-value --secret-id crypto_secret_key --query 'SecretString' --output text) && \
+    export REACT_APP_MSAL_AUTH_TENANT_ID=$(aws secretsmanager get-secret-value --secret-id masl_auth_tenant_id --query 'SecretString' --output text) && \
+		export REACT_APP_MSAL_AUTH_CLIENT_ID=$(aws secretsmanager get-secret-value --secret-id msal_auth_client_id --query 'SecretString' --output text)
 
 # ------------------
 # Create app directory
@@ -34,9 +42,7 @@ ENV BUILD_DISPLAY_NAME=${BUILD_DISPLAY_NAME}
 ENV ENV_VARIABLES=${ENV_VARIABLES}
 ENV ENV_KEYS=${ENV_KEYS}
 
-RUN echo "$ENV_VARIABLES" && echo "$ENV_KEYS"
-
-RUN echo "$ENV" && echo "$GIT_BRANCH"
+RUN echo "REACT_APP_CRYPTO_SECRET: $REACT_APP_CRYPTO_SECRET" && echo "REACT_APP_MSAL_AUTH_TENANT_ID: $REACT_APP_MSAL_AUTH_TENANT_ID" && echo "REACT_APP_MSAL_AUTH_CLIENT_ID: $REACT_APP_MSAL_AUTH_CLIENT_ID"
 
 # ------------------
 # Install app dependencies

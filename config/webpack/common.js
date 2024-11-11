@@ -66,7 +66,9 @@ module.exports = {
       patterns: [{ from: "public/google4518a06c2aeff500.html", to: "google4518a06c2aeff500.html" }]
     }),
     new webpack.DefinePlugin({
-      "process.env": JSON.stringify(process.env)
+      "process.env.REACT_APP_CRYPTO_SECRET": JSON.stringify(process.env.REACT_APP_CRYPTO_SECRET),
+      "process.env.REACT_APP_MSAL_AUTH_TENANT_ID": JSON.stringify(process.env.REACT_APP_MSAL_AUTH_TENANT_ID),
+      "process.env.REACT_APP_MSAL_AUTH_CLIENT_ID": JSON.stringify(process.env.REACT_APP_MSAL_AUTH_CLIENT_ID)
     })
   ],
   resolve: {

@@ -11,8 +11,6 @@ String awsRole
 String stateFile
 String ecrRepoUrl
 String awsRegion
-String containerEnv
-String containerKeys
 
 pipeline {
     agent none
@@ -63,8 +61,7 @@ pipeline {
                     def environment_config_file = readYaml file: "./infrastructure/${deployEnvironment}.yml"
                     // We need to define a region
                     awsRegion = checkConfigProperty(environment_config_file,"region")
-                    containerEnv = checkConfigProperty(environment_config_file, "container_environmental_variables")
-                    containerKeys =  checkConfigProperty(environment_config_file, "container_secrets")
+                   
                     // Generate default awsRole and Statefile
                     accountId = awsAccountId(awsAccount,deployEnvironment)
                     stateFile = "${owner}/${accountId}/${deployEnvironment}/${appName}/terraform.tfstate"
@@ -124,9 +121,7 @@ pipeline {
                 script {
                     dockerBuildArgs = [
                         'GIT_BRANCH': deployEnvironment,
-                        'ENV': deployEnvironment,
-                        'ENV_VARIABLES': containerEnv,
-                        "ENV_KEYS": containerKeys,
+                        'ENV': deployEnvironment
                     ]
                     buildSecrets = [
                         'GITHUB_TOKEN'
