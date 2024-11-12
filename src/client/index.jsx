@@ -32,6 +32,7 @@ const msalClientId = process.env.REACT_APP_MSAL_AUTH_CLIENT_ID;
 console.log("Client ID:", msalClientId);
 console.log(process.env.REACT_APP_MSAL_AUTH_AUTHORITY, "REACT_APP_MSAL_AUTH_AUTHORITY");
 console.log(JSON.stringify(process.env), "process");
+console.log(process.env.DOMAIN, "DOMAIN");
 root.render(
   <React.StrictMode>
     <MsalProvider instance={instance}>
