@@ -2,9 +2,7 @@
 const express = require("express");
 const path = require("path");
 const app = express();
-const { HOST } = require("@config/api-config");
-
-console.log(process.env, "env data");
+const fs = require("fs");
 
 app.use(express.static("dist"));
 
@@ -16,7 +14,14 @@ app.get("/google4518a06c2aeff500.html", (req, res) => {
 });
 
 app.get("/env", (req, res) => {
-  res.send(JSON.stringify(process.env, null, 2));
+  const envContent = Object.entries(process.env)
+    .map(([key, value]) => `${key}=${value}`)
+    .join("\n");
+
+  fs.writeFileSync(path.join(__dirname, "..", "..", ".env"), envContent, "utf8");
+  console.log(".env file created with environment variables");
+
+  res.send(".env file created successfully");
 });
 
 app.get("/*", (req, res) => {
@@ -30,4 +35,4 @@ app.use((err, req, res, next) => {
   res.status(500).send(`${err.stack} : ${__dirname} : ${path.dirname(__filename)}`);
 });
 
-app.listen(HOST === "localhost" ? 8888 : 8080);
+app.listen(8080);
