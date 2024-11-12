@@ -1,9 +1,10 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 const express = require("express");
 const path = require("path");
-console.log(process.env, "env data");
 const app = express();
-// const { HOST } = require("@config/api-config");
+const { HOST } = require("@config/api-config");
+
+console.log(process.env, "env data");
 
 app.use(express.static("dist"));
 
@@ -29,4 +30,4 @@ app.use((err, req, res, next) => {
   res.status(500).send(`${err.stack} : ${__dirname} : ${path.dirname(__filename)}`);
 });
 
-app.listen(8080);
+app.listen(HOST === "localhost" ? 8888 : 8080);
