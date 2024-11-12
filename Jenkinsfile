@@ -61,7 +61,7 @@ pipeline {
                     def environment_config_file = readYaml file: "./infrastructure/${deployEnvironment}.yml"
                     // We need to define a region
                     awsRegion = checkConfigProperty(environment_config_file,"region")
-                   
+
                     // Generate default awsRole and Statefile
                     accountId = awsAccountId(awsAccount,deployEnvironment)
                     stateFile = "${owner}/${accountId}/${deployEnvironment}/${appName}/terraform.tfstate"
