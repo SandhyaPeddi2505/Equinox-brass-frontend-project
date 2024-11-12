@@ -1,16 +1,22 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 const express = require("express");
 const path = require("path");
-
 const app = express();
 const { HOST } = require("@config/api-config");
+
+console.log(process.env, "env data");
 
 app.use(express.static("dist"));
 
 app.get("/login-test", (req, res) => res.send("login"));
 
+app.get("/get-test", (req, res) => res.send("get"));
 app.get("/google4518a06c2aeff500.html", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "google4518a06c2aeff500.html"));
+});
+
+app.get("/env", (req, res) => {
+  res.send(JSON.stringify(process.env, null, 2));
 });
 
 app.get("/*", (req, res) => {

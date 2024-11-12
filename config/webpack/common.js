@@ -5,7 +5,7 @@ const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
-const webpack = require("webpack");
+const Dotenv = require("dotenv-webpack");
 
 module.exports = {
   entry: ["@babel/polyfill", path.resolve(__dirname, "../../src/client")],
@@ -65,8 +65,9 @@ module.exports = {
     new CopyWebpackPlugin({
       patterns: [{ from: "public/google4518a06c2aeff500.html", to: "google4518a06c2aeff500.html" }]
     }),
-    new webpack.DefinePlugin({
-      "process.env": JSON.stringify(process.env)
+    new Dotenv({
+      systemvars: true,
+      expand: true
     })
   ],
   resolve: {
