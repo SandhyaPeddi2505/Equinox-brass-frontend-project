@@ -456,6 +456,7 @@
   "CANCEL_CURRENT": "Cancel current appointment",
   "CANCEL_VALIDATE_MSG": "Please select cancellation reason",
   "ONLY_MY_CALENDAR": "Only my Calendar",
+  "STRETCH": "Stretch",
   "DAY_VIEW": "Day View",
   "WEEK_VIEW": "Week View",
   "NO_USER_FOUND": "No User Found",

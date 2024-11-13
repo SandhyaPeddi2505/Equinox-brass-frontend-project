@@ -43,6 +43,8 @@ import filterIcon from "@assets/images/svg/filter-icon.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
+import stretchIcon from "@assets/images/svg/stretch.svg";
+import nonStretchIcon from "@assets/images/svg/non-stretch.svg";
 import { useLocation, useNavigate } from "react-router-dom";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { fetchPractitionersAvailability } from "@redux/slices/practitioner.slice";
@@ -95,6 +97,7 @@ const CalenderView = ({
   const [rightArrowClick, setRightArrowClick] = useState(0);
   const [createAppointmentAvailableDates, setCreateAppointmentAvailableDates] = useState([]);
   const [selectedPractitionerSlots, setSelectedPractitionerSlots] = useState(null);
+  const [isStretchEnable, setIsStretchEnable] = useState(false);
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
@@ -249,7 +252,7 @@ const CalenderView = ({
         new Set(getByAvailableSlots(practitionerSlotAvailabilities).map((item) => item.employeeId))
       );
       const resourceWithAvailability = reso.filter((itemA) =>
-        availableSlotEmployeeIds.includes(parseInt(itemA.employeeId))
+        availableSlotEmployeeIds.includes(parseInt(itemA.employeeId)) && itemA.stretchTechnician === isStretchEnable
       );
       setResourceMap(resourceWithAvailability);
       setPractitionerEvents(flatten(tempEvents));
@@ -268,7 +271,7 @@ const CalenderView = ({
     } else if (defaultDate || isReschuduled) {
       fetchEventsList(defaultDate || isReschuduled);
     }
-  }, [isReschuduled]);
+  }, [isReschuduled, isStretchEnable]);
 
   const isAppointmentUpdated = () => {
     setIsReschuduled(true);
@@ -825,8 +828,7 @@ const CalenderView = ({
               }
             }
           });
-          reso = resoIds.map((resoId) => resoMap[resoId]);
-          // reso.sort((a, b) => a.firstName.localeCompare(b.firstName));
+          reso = resoIds.map((resoId) => resoMap[resoId]).filter((item) => item?.stretchTechnician === isStretchEnable);
           setFilteredResources(reso);
         } else {
           setFilteredResources([]);
@@ -874,6 +876,9 @@ const CalenderView = ({
       dataSorted = orderBy(tempData, ["count"], ["desc"]);
     }
     return dataSorted;
+  };
+  const showStretchTechnician = () => {
+    setIsStretchEnable(!isStretchEnable);
   };
   const [serviceSelection, setServiceSelection] = useState([]);
   const calendarEvents = filterApplied
@@ -977,6 +982,18 @@ const CalenderView = ({
         </Popover>
         <Box sx={CalendarStyles().filterContainer}>
           <Box sx={CalendarStyles().filterContainer}>
+          <Button
+            id="basic-button"
+            size="medium"
+            sx={
+              isStretchEnable
+                ? CommonStyleConstants().stretchCalendarButton
+                : CalendarStyles().stretchCalendarButtonUnselected
+            }
+            onClick={() => showStretchTechnician()}
+          >
+            {locales[language].STRETCH}<img src={isStretchEnable? stretchIcon : nonStretchIcon} style={CalendarStyles().tuneIcon} />
+          </Button>
             <Button
               id="basic-button"
               size="medium"
