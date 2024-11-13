@@ -37,11 +37,11 @@ COPY package.json package-lock.json /usr/src/app/
 RUN npm install --no-optional
 COPY . ./
 
-# Start the server in the background to hit the /env endpoint
-RUN node src/server/index.js & \
-    sleep 2 && \
-    curl http://localhost:8080/env && \
-    kill $!
+# COPY build.sh
+COPY build.sh /usr/src/app/build.sh
+
+# Execute build.sh
+RUN chmod +x /usr/src/app/build.sh
 
 RUN npm run build:${ENV}
 

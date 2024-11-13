@@ -66,8 +66,8 @@ module.exports = {
       patterns: [{ from: "public/google4518a06c2aeff500.html", to: "google4518a06c2aeff500.html" }]
     }),
     new Dotenv({
-      systemvars: true,
-      expand: true
+      path: path.resolve(__dirname, "../../env.example"),
+      systemvars: true
     })
   ],
   resolve: {
