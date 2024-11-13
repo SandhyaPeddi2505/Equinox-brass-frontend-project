@@ -992,7 +992,7 @@ const CalenderView = ({
             }
             onClick={() => showStretchTechnician()}
           >
-            {locales[language].STRETCH}<img src={isStretchEnable? stretchIcon : nonStretchIcon} style={CalendarStyles().tuneIcon} />
+            {locales[language].STRETCH}<img src={isStretchEnable? stretchIcon : nonStretchIcon} style={CalendarStyles().tuneIcon} alt="stretch-img" />
           </Button>
             <Button
               id="basic-button"
