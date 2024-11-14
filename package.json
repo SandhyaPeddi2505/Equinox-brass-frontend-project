@@ -94,7 +94,6 @@
     "lint": "eslint --fix .",
     "format": "prettier --write \"./**/*.{js,jsx,css,scss,json}\" --config .prettierrc",
     "build": "npm run build:develop",
-    "build-with-env": "curl http://localhost:8080/env && npm run build:develop",
     "build:develop": "webpack --config ./config/webpack/common.js --mode production && npm run build:server",
     "build:staging": "webpack --config ./config/webpack/common.js --mode production && npm run build:server",
     "build:production": "webpack --config ./config/webpack/common.js --mode production && npm run build:server",

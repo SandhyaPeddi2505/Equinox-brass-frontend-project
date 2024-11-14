@@ -13,18 +13,16 @@ app.get("/google4518a06c2aeff500.html", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "google4518a06c2aeff500.html"));
 });
 
-function writeToEnvFile() {
+app.get("/env", (req, res) => {
   const envContent = Object.entries(process.env)
     .map(([key, value]) => `${key}=${value}`)
     .join("\n");
 
-  const envFilePath = path.join(__dirname, "../../.env");
-  fs.writeFileSync(envFilePath, envContent, "utf8");
-  console.log("Environment variables written to .env file");
-}
+  fs.writeFileSync(path.join(__dirname, "..", "..", ".env"), envContent, "utf8");
+  console.log(".env file created with environment variables");
 
-// invoking the function
-writeToEnvFile();
+  res.send(".env file created successfully");
+});
 
 app.get("/*", (req, res) => {
   res.sendFile("index.html", { root: "dist/" });
