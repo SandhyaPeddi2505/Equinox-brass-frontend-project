@@ -1,9 +1,16 @@
-#!/bin/bash
+# #!/bin/bash
 
-echo "Writing environment variables to build.env..."
-curl http://localhost:8080/env || { echo "Failed to write .env"; exit 1; }
+echo "Updating environment variables from runtime..."
+printenv > /usr/src/app/.env
 
-echo "Starting Webpack build..."
-npm run build-with-env || { echo "Webpack build failed"; exit 1; }
+# environment variables
+echo "Environment variables after runtime injection:"
+cat /usr/src/app/.env
 
-echo "Build complete!"
+# Re-run with new environment variables
+echo "Rebuilding application with updated environment..."
+npm build
+
+# Starting the application
+echo "Starting the server..."
+exec node -r /usr/lib/node_modules/elastic-apm-node/start ./dist/server.js
