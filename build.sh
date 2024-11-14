@@ -9,7 +9,7 @@ cat /usr/src/app/.env
 
 # Re-run with new environment variables
 echo "Rebuilding application with updated environment..."
-npm build
+npm run build
 
 # Starting the application
 echo "Starting the server..."
