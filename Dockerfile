@@ -33,18 +33,15 @@ ENV BUILD_DISPLAY_NAME=${BUILD_DISPLAY_NAME}
 # ------------------
 # Install app dependencies
 # ------------------
-COPY package.json package-lock.json /usr/src/app/
+COPY package.json package-lock.json build.sh /usr/src/app/
 RUN npm install --no-optional
 COPY . ./
-
-# Start the server in the background to hit the /env endpoint
-RUN node src/server/index.js & \
-    sleep 2 && \
-    curl http://localhost:8080/env && \
-    kill $!
-
 RUN npm run build:${ENV}
+
+# Copy the rebuild script into the container
+COPY build.sh /usr/src/app/build.sh
+RUN chmod +x /usr/src/app/build.sh
 
 EXPOSE 8080:8080
 
-CMD ["node", "-r", "/usr/lib/node_modules/elastic-apm-node/start", "./dist/server.js"]
+CMD ["/usr/src/app/build.sh"]
