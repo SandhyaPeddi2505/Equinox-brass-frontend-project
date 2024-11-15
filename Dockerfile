@@ -35,14 +35,12 @@ ENV BUILD_DISPLAY_NAME=${BUILD_DISPLAY_NAME}
 # ------------------
 COPY package.json package-lock.json /usr/src/app/
 RUN npm install --no-optional
-COPY . ./
+COPY . .
 
-# Start the server in the background to hit the /env endpoint
-RUN node src/server/index.js & \
-    sleep 2 && \
-    curl http://localhost:8080/env && \
-    kill $!
+# COPY .envs/mock.env .env
+COPY .envs/mock.env .env
 
+# NPM RUN BUILD
 RUN npm run build:${ENV}
 
 EXPOSE 8080:8080
