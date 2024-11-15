@@ -23,12 +23,6 @@ initApm({
   environment: process.env.NODE_ENV // need to pass the environment
 });
 const root = ReactDOM.createRoot(document.getElementById("app-root"));
-console.log(
-  JSON.stringify(process.env.REACT_APP_MSAL_AUTH_CLIENT_ID),
-  "stringify-process.env.REACT_APP_MSAL_AUTH_CLIENT_ID"
-);
-console.log(process.env.REACT_APP_MSAL_AUTH_CLIENT_ID, "process.env.REACT_APP_MSAL_AUTH_CLIENT_ID");
-console.log(process.env.MSAL_AUTH_AUTHORITY, "MSAL_AUTH_AUTHORITY");
 root.render(
   <React.StrictMode>
     <MsalProvider instance={instance}>
