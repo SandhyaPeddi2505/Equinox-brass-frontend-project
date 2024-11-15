@@ -32,14 +32,13 @@
 ### 1. Project:
 
 1. Install Node via [NVM](https://github.com/nvm-sh/nvm)
-2. Install yarn with the global flag: `npm install -g yarn`
-3. Clone this repository `git clone https://github.com/equinox-platformx/brass-frontend.git`
-4. In the terminal / CMD: navigate to this project folder
-5. Run: `yarn install`
+2. Clone this repository `git clone https://github.com/equinox-platformx/brass-frontend.git`
+3. In the terminal / CMD: navigate to this project folder
+4. Run: `npm install`
 
 ### 2. .ENV file
 
-Fill in env values `.env.development` for dev/stage environment and `.env.production` for production environment
+Copy the env.example to `.env` and fill the values
 
 ### 3. Docker
 
@@ -67,14 +66,14 @@ The consts are exported from the file individually so you can access `PORT` & `H
 
 ## Yarn
 
-| Command                 | Description                                                   |
-| ----------------------- | ------------------------------------------------------------- |
-| `yarn run dev`          | Transpiles and loads client side code into webpack-dev-server |
-| `yarn run build:stage`  | Runs server in dev mode                                       |
-| `yarn run build:client` | Builds client production artifacts                            |
-| `yarn run build:server` | Builds server production artifacts                            |
-| `yarn run lint`         | Runs lint on the repo                                         |
-| `yarn update`           | Interactively updates yarn dependancies                       |
+| Command                    | Description                                                   |
+| -------------------------- | ------------------------------------------------------------- |
+| `npm run dev`              | Transpiles and loads client side code into webpack-dev-server |
+| `npm run build:develop`    | Runs server in dev mode                                       |
+| `npm run build:production` | Builds client production artifacts                            |
+| `npm run build:staging`    | Builds staging production artifacts                            |
+| `npm run lint`             | Runs lint on the repo                                         |
+| `npm update`               | Interactively updates yarn dependancies                       |
 
 ## Make
 
