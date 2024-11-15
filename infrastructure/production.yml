@@ -12,7 +12,7 @@ hosted_zone_name: equinox.com
 container_environmental_variables:
   - name: NODE_ENV
     value: production
-  - name: REACT_APP_MSAL_AUTH_AUTHORITY
+  - name: MSAL_AUTH_AUTHORITY
     value: https://login.microsoftonline.com/3016677c-32d5-4346-ba5e-7dd46f666260
   - name: MSAL_AUTH_TENANT_URL
     value: equinoxfitness.onmicrosoft.com
