@@ -86,13 +86,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   });
   useEffect(() => {
     setDayOff(data?.isDayOff);
-    if(countryCode !== "UK" && (isValidTime(data?.startTime) && isValidTime(data?.endTime))){
-      setStartTime(convertTimeToAMPM(data?.startTime));
-      setEndTime(convertTimeToAMPM(data.endTime));
-    }else{
-      setStartTime(data?.startTime);
-      setEndTime(data.endTime);
-    }
+    setStartTime(data?.startTime);
+    setEndTime(data.endTime);
   }, []);
   useEffect(() => {
     setTimeLimitError(false);
@@ -399,7 +394,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
 
             {isStartTimeSet && isEndTimeSet && (
               <Typography sx={styleData.dialogTypographyDateTime}>
-                {convertTime(isStartTimeSet)} - {convertTime(isEndTimeSet)}
+                 {countryCode !== 'UK' ?  `${isStartTimeSet} - ${isEndTimeSet}` : `${convertTimeTo24Hour(isStartTimeSet)} - ${convertTimeTo24Hour(isEndTimeSet)}`}
               </Typography>
             )}
             <Button autoFocus onClick={() => onDialogDone()} sx={CommonStyleConstants().saveChangesButton}>

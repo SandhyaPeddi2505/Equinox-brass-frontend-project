@@ -1232,7 +1232,7 @@ const CalendarStyles = () => {
     color: "#E4E4E4",
     "&.Mui-checked": { color: "#8C71DF" }
   };
-  const onlyMyCalendarButtonUnselected = {
+  const baseCalendarButtonUnselected = {
     backgroundColor: (theme) => theme.palette.background.backgroundFilter,
     color: (theme) => theme.palette.background.filterColor,
     width: "160px",
@@ -1240,6 +1240,15 @@ const CalendarStyles = () => {
     justifyContent: "space-between",
     alignItems: "center",
     textTransform: "capitalize"
+  };
+  const onlyMyCalendarButtonUnselected = {
+    ...baseCalendarButtonUnselected,
+    width: "160px"
+  };
+
+  const stretchCalendarButtonUnselected = {
+    ...baseCalendarButtonUnselected,
+    width: "100px"
   };
 
   const wordWrap = {
@@ -1650,6 +1659,7 @@ const CalendarStyles = () => {
     dateCalender,
     checkboxStyle,
     onlyMyCalendarButtonUnselected,
+    stretchCalendarButtonUnselected,
     disabledButton,
     timeIcon,
     autoCompleteTextFeild,
