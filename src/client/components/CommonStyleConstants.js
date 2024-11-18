@@ -253,16 +253,23 @@ const CommonStyleConstants = () => {
       backgroundColor: "#fff"
     }
   };
-  const onlyMyCalendarButton = {
+  const baseCalendarButton = {
     backgroundColor: (theme) => theme.palette.background.backgroundFilter,
     color: (theme) => theme.palette.background.filterColor,
-    width: "160px",
     height: "38px",
     justifyContent: "space-between",
     alignItems: "center",
     textTransform: "capitalize",
     border: 1,
     borderColor: (theme) => theme.palette.primary.main
+  };
+  const onlyMyCalendarButton = {
+    ...baseCalendarButton,
+    width: "160px"
+  };
+  const stretchCalendarButton = {
+    ...baseCalendarButton,
+    width: "100px"
   };
   const filterButtonCalendar = {
     backgroundColor: (theme) => theme.palette.background.backgroundFilter,
@@ -423,6 +430,7 @@ const CommonStyleConstants = () => {
     backButtons,
     backButtonsAppointment,
     onlyMyCalendarButton,
+    stretchCalendarButton,
     borderBlueButtonsAppointment,
     borderBlueButtonsSmall,
     borderBlueButtons,
