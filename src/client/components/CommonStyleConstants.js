@@ -430,6 +430,7 @@ const CommonStyleConstants = () => {
     backButtons,
     backButtonsAppointment,
     onlyMyCalendarButton,
+    stretchCalendarButton,
     borderBlueButtonsAppointment,
     borderBlueButtonsSmall,
     borderBlueButtons,

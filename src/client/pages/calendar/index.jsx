@@ -97,6 +97,8 @@ const CalenderView = ({
   const [rightArrowClick, setRightArrowClick] = useState(0);
   const [createAppointmentAvailableDates, setCreateAppointmentAvailableDates] = useState([]);
   const [selectedPractitionerSlots, setSelectedPractitionerSlots] = useState(null);
+  const [isStretchEnable, setIsStretchEnable] = useState(false);
+  
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
