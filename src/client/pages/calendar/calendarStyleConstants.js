@@ -1250,6 +1250,15 @@ const CalendarStyles = () => {
     ...baseCalendarButtonUnselected,
     width: "100px"
   };
+  const onlyMyCalendarButtonUnselected = {
+    ...baseCalendarButtonUnselected,
+    width: "160px"
+  };
+
+  const stretchCalendarButtonUnselected = {
+    ...baseCalendarButtonUnselected,
+    width: "100px"
+  };
 
   const wordWrap = {
     wordBreak: "break-word"
