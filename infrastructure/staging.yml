@@ -23,8 +23,6 @@ container_environmental_variables:
     value: http://localhost:3004/EVENTS
   - name: CLIENTLISTING
     value: http://localhost:3000/clientListing
-  - name: ELASTIC_LOG_URL
-    value: https://a47f5fe0e65c483888a6d0408d598bef.apm.us-east-1.aws.cloud.es.io:443
   - name: EQUINOX_API_HOST
     value: https://stag-api.equinox.com
   - name: LEFT_MENU_PERMISSIONS
@@ -54,7 +52,5 @@ container_secrets:
     valueFrom: msal_auth_client_id
   - name: REACT_APP_MSAL_AUTH_TENANT_ID
     valueFrom: masl_auth_tenant_id
-  - name: REACT_APP_ELASTIC_LOG_SECRET
-    valueFrom: elastic_log_secret
   - name: REACT_APP_CRYPTO_SECRET
     valueFrom: crypto_secret_key

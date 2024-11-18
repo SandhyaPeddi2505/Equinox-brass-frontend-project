@@ -30,14 +30,10 @@ container_environmental_variables:
     value: https://api.equinox.com
   - name: ASSESSMENT_APP
     value: https://assessment.equinox.com
-  - name: ELASTIC_LOG_URL
-    value: https://a47f5fe0e65c483888a6d0408d598bef.apm.us-east-1.aws.cloud.es.io:443
 container_secrets:
   - name: REACT_APP_MSAL_AUTH_CLIENT_ID
     valueFrom: msal_auth_client_id
   - name: REACT_APP_MSAL_AUTH_TENANT_ID
     valueFrom: masl_auth_tenant_id
-  - name: REACT_APP_ELASTIC_LOG_SECRET
-    valueFrom: elastic_log_secret
   - name: REACT_APP_CRYPTO_SECRET
     valueFrom: crypto_secret_key
