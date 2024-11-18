@@ -85,7 +85,7 @@ locals {
   cicd_url       = trimsuffix(local.config["cicd_url"], "/job/${local.cicd_url_array[length(local.cicd_url_array) - 1]}")
 }
 module "application" {
-  source = "github.com/equinox-platformx/terraform-modules.git//application_modules/ecs_default"
+  source = "github.com/equinox-platformx/terraform-modules.git//application_modules/ecs_default?ref=ecs_container_brass_frontend"
   providers = {
     aws.alt_dns = aws.fitness_prod
     aws.app     = aws.app
