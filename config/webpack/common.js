@@ -3,8 +3,9 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
-const TerserPlugin = require('terser-webpack-plugin');
-const CopyWebpackPlugin = require('copy-webpack-plugin');
+const TerserPlugin = require("terser-webpack-plugin");
+const CopyWebpackPlugin = require("copy-webpack-plugin");
+const Dotenv = require("dotenv-webpack");
 
 module.exports = {
   entry: ["@babel/polyfill", path.resolve(__dirname, "../../src/client")],
@@ -62,9 +63,11 @@ module.exports = {
       linkType: "text/css"
     }),
     new CopyWebpackPlugin({
-      patterns: [
-        { from: "public/google4518a06c2aeff500.html", to: "google4518a06c2aeff500.html" }
-      ]
+      patterns: [{ from: "public/google4518a06c2aeff500.html", to: "google4518a06c2aeff500.html" }]
+    }),
+    new Dotenv({
+      systemvars: true,
+      expand: true
     })
   ],
   resolve: {
@@ -100,9 +103,9 @@ module.exports = {
         extractComments: false, // Set to true if you want to preserve comments in the output
         terserOptions: {
           compress: {
-            drop_console: false, // Remove console.* statements
-          },
-        },
+            drop_console: false // Remove console.* statements
+          }
+        }
       }),
       new CssMinimizerPlugin({
         parallel: true,

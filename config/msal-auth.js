@@ -6,7 +6,7 @@ export const graphConfig = {
 
 export const msalConfig = {
   auth: {
-    clientId: process.env.MSAL_AUTH_CLIENT_ID,
+    clientId: process.env.REACT_APP_MSAL_AUTH_CLIENT_ID,
     authority: process.env.MSAL_AUTH_AUTHORITY,
     redirectUri: "/"
   },
@@ -59,7 +59,7 @@ export const triggerLogin = () => {
 
 export const triggerLogout = () => {
   const logoutRequest = {
-    clientId: process.env.MSAL_AUTH_CLIENT_ID,
+    clientId: process.env.REACT_APP_MSAL_AUTH_CLIENT_ID,
     authority: process.env.MSAL_AUTH_AUTHORITY,
     postLogoutRedirectUri: "/"
   };
@@ -74,8 +74,8 @@ export const getCachedUser = () => {
     const bypassUser = JSON.parse(localStorage.getItem("bypassUser"));
     if (allAccounts.length > 0) {
       return _first(allAccounts);
-    } else if(bypassUser){
-      bypassUser.username= bypassUser?.mail?.toLowerCase();;
+    } else if (bypassUser) {
+      bypassUser.username = bypassUser?.mail?.toLowerCase();
       return bypassUser;
     }
     return null;
