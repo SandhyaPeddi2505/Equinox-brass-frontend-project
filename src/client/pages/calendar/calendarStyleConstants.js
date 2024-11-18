@@ -1240,15 +1240,6 @@ const CalendarStyles = () => {
     justifyContent: "space-between",
     alignItems: "center",
     textTransform: "capitalize"
-  }
-  const onlyMyCalendarButtonUnselected = {
-    ...baseCalendarButtonUnselected,
-    width: "160px"
-  };
-
-  const stretchCalendarButtonUnselected = {
-    ...baseCalendarButtonUnselected,
-    width: "100px"
   };
   const onlyMyCalendarButtonUnselected = {
     ...baseCalendarButtonUnselected,
