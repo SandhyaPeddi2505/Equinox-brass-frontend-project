@@ -8,7 +8,7 @@ import Popover from "@mui/material/Popover";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { standardAvailabilityList } from "@redux/slices/standardAvailability.slice.js";
-import { getDayNameFromDate, getMilitaryTime, getDateTime } from "@utils/date";
+import { getDayNameFromDate, getMilitaryTime, getDateTime, convertTimeTo24Hour } from "@utils/date";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import map from "lodash.map";
 import flatten from "lodash.flatten";
@@ -23,6 +23,9 @@ import DeleteAction from "@assets/images/svg/delete-icon-black.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
 import AllLocationsIcon from "@assets/images/svg/all-locations-pin-icon.svg";
 import Backdrop from "@components/loader";
+import { getCountryCodeByLocationId } from "@utils/common";
+import { convertTimeToAMPM } from "@utils/countDownTimer";
+
 const localizer = momentLocalizer(moment);
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
@@ -50,6 +53,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
   const [locationName, setLocationName] = useState("");
   const [slotDate, setSlotDate] = useState("");
   const [updateView, setUpdateView] = useState(false);
+  const countryCode = getCountryCodeByLocationId(selectedLocationId);
 
   useEffect(() => {
     setIsLoading(true);
@@ -155,7 +159,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
         // the day header in the 'week' and 'day' (Time Grid) views
         dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
         // the time in the gutter in the Time Grid views
-        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "h A", culture)
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, countryCode === 'UK' ? 'HH:mm' : 'h A', culture)
       }
     }),
     []
@@ -279,6 +283,21 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
     };
   };
 
+  const CustomEvent = ({ event }) => {
+    const startTime = countryCode === 'UK' ? convertTimeTo24Hour(moment(event?.start).format('HH:mm')) : convertTimeToAMPM(moment(event?.start).format('HH:mm'));
+    const endTime = countryCode === 'UK' ? convertTimeTo24Hour(moment(event?.end).format('HH:mm')) : convertTimeToAMPM(moment(event?.end).format('HH:mm'));
+    return (
+    <Box>
+      <Typography sx={styleData.eventDurationTest}>
+        {startTime} - {endTime}
+      </Typography>
+      <Typography sx={styleData.eventDurationTest}>
+        {event.title}
+      </Typography>
+    </Box>
+    );
+  }
+
   return !isLoading ? (
     <div className="standardAvailability">
       <Box
@@ -336,6 +355,9 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timez
       <DragAndDropCalendar
         defaultDate={defaultDate}
         events={eventDetails}
+        components={{
+          event: CustomEvent // Override the default Event component
+        }}
         // onEventDrop={onEventDrop} // this event we will be used for drag and drop
         onSelectSlot={handleSelectSlot}
         onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
