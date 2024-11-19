@@ -1241,6 +1241,7 @@ const CalendarStyles = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
+  
   const onlyMyCalendarButtonUnselected = {
     ...baseCalendarButtonUnselected,
     width: "160px"
