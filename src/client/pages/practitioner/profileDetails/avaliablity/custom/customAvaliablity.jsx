@@ -38,14 +38,20 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
               moment(value?.effectiveStartDate).format(dateFormat) +
               "-" +
               moment(value?.effectiveEndDate).format(dateFormat);
+            let startTime = null;
+            let endTime = null;
+            if (value?.startTime && value?.endTime) {
+              startTime = countryCode !== "UK" ? convertTimeToAMPM(value?.startTime) : convertTimeTo24Hour(value?.startTime);
+              endTime = countryCode !== "UK" ? convertTimeToAMPM(value?.endTime) : convertTimeTo24Hour(value?.endTime);
+            }
             return {
               id: value?.workinghoursId,
               fromDate: getDateTime(value?.effectiveStartDate, true),
               toDate: getDateTime(value?.effectiveEndDate, true),
               isDayOff: value?.isDayOff,
               days,
-              startTime: countryCode !== 'UK' ? convertTimeToAMPM(value?.startTime) : convertTimeTo24Hour(value?.startTime),
-              endTime:  countryCode !== 'UK' ? convertTimeToAMPM(value?.endTime) : convertTimeTo24Hour(value?.endTime),
+              startTime,
+              endTime,
               note: value?.note,
               isDeleteAllowed: value?.isDeleteAllowed,
               isUpdateAllowed: value?.isUpdateAllowed
