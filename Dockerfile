@@ -35,12 +35,7 @@ ENV BUILD_DISPLAY_NAME=${BUILD_DISPLAY_NAME}
 # ------------------
 COPY package.json package-lock.json /usr/src/app/
 RUN npm install --no-optional
-COPY . .
-
-# COPY .envs/mock.env .env
-COPY .envs/mock.env .env
-
-# NPM RUN BUILD
+COPY . ./
 RUN npm run build:${ENV}
 
 EXPOSE 8080:8080

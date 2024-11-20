@@ -17,10 +17,10 @@ import "@assets/scss/index.scss";
 import { init as initApm } from "@elastic/apm-rum";
 
 initApm({
-  serviceName: process.env.ELASTIC_APM_SERVICE_NAME,
-  secretToken: process.env.ELASTIC_APM_SECRET_TOKEN,
-  serverUrl: process.env.ELASTIC_APM_SERVER_URL,
-  environment: process.env.ELASTIC_APM_ENVIRONMENT
+  serviceName: "brass-frontend",
+  secretToken: process.env.ELASTIC_LOG_SECRET,
+  serverUrl: process.env.ELASTIC_LOG_URL,
+  environment: process.env.NODE_ENV // need to pass the environment
 });
 const root = ReactDOM.createRoot(document.getElementById("app-root"));
 root.render(
