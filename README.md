@@ -38,7 +38,7 @@
 
 ### 2. .ENV file
 
-Copy the env.example to `.env` and fill the values
+Fill in env values `.env.develop` for dev/stage environment and `.env.production` for production environment
 
 ### 3. Docker
 
