@@ -394,7 +394,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
 
             {isStartTimeSet && isEndTimeSet && (
               <Typography sx={styleData.dialogTypographyDateTime}>
-                {countryCode !== 'UK' ?  `${isStartTimeSet} - ${isEndTimeSet}` : `${convertTimeTo24Hour(isStartTimeSet)} - ${convertTimeTo24Hour(isEndTimeSet)}`}
+                 {countryCode !== 'UK' ?  `${isStartTimeSet} - ${isEndTimeSet}` : `${convertTimeTo24Hour(isStartTimeSet)} - ${convertTimeTo24Hour(isEndTimeSet)}`}
               </Typography>
             )}
             <Button autoFocus onClick={() => onDialogDone()} sx={CommonStyleConstants().saveChangesButton}>
