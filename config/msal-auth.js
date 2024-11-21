@@ -6,7 +6,7 @@ export const graphConfig = {
 
 export const msalConfig = {
   auth: {
-    clientId: process.env.REACT_APP_MSAL_AUTH_CLIENT_ID,
+    clientId: process.env.MSAL_AUTH_CLIENT_ID,
     authority: process.env.MSAL_AUTH_AUTHORITY,
     redirectUri: "/"
   },
@@ -59,7 +59,7 @@ export const triggerLogin = () => {
 
 export const triggerLogout = () => {
   const logoutRequest = {
-    clientId: process.env.REACT_APP_MSAL_AUTH_CLIENT_ID,
+    clientId: process.env.MSAL_AUTH_CLIENT_ID,
     authority: process.env.MSAL_AUTH_AUTHORITY,
     postLogoutRedirectUri: "/"
   };

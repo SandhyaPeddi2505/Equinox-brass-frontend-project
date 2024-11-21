@@ -70,14 +70,14 @@ export const getCountryStateNameByIds = (countryId, stateId) => {
 
 export const encryptData = (data) => {
   if (data) {
-    const randomPassphrase = process.env.REACT_APP_CRYPTO_SECRET;
+    const randomPassphrase = process.env.CRYPTO_SECRET_KEY;
     return CryptoJS.AES.encrypt(data, randomPassphrase).toString();
   }
   return "";
 };
 export const decryptData = (data) => {
   if (data) {
-    const randomPassphrase = process.env.REACT_APP_CRYPTO_SECRET;
+    const randomPassphrase = process.env.CRYPTO_SECRET_KEY;
     const bytes = CryptoJS.AES.decrypt(data, randomPassphrase);
     try {
       return bytes.toString(CryptoJS.enc.Utf8);
