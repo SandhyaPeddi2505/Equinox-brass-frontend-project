@@ -1,0 +1,81 @@
+import React, { useState } from "react";
+import { useSelector } from "react-redux";
+import { Box, Paper, Switch, Typography } from "@mui/material";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import EmailIcon from "@assets/images/svg/email-icon.svg";
+import { locales } from "@translations";
+
+const EmailSettings = ({ onChange, isQuickReschedule }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const [sendConfirmation, setSendConfirmation] = useState(true);
+  const [sendReminder, setSendReminder] = useState(true);
+
+  const handleSendConfirmationChange = (event) => {
+    setSendConfirmation(event.target.checked);
+    onChange('sendConfirmation', event.target.checked);
+  };
+
+  const handleSendReminderChange = (event) => {
+    setSendReminder(event.target.checked);
+    onChange('sendReminder', event.target.checked);
+  };
+
+  const renderEmaiIcon = () => {
+    if(isQuickReschedule)
+    {
+        return <Typography sx={{fontSize: "12px"}}>{locales[language].EMAIL}</Typography>;
+    } else {
+        return (
+            <>
+                <img src={EmailIcon} alt="email icon" />
+                <Typography sx={AppointmentStyles().notesTitle}>{locales[language].EMAIL}</Typography>
+            </>
+        )
+    }
+    
+  }
+  return (
+    <Paper elevation={0} sx={AppointmentStyles().emailSettingPaper}>
+        <Box sx={isQuickReschedule 
+        ? AppointmentStyles().emailSettingPopupWrapper 
+        : AppointmentStyles().emailSettingWrapper
+      }>
+            <Box sx={AppointmentStyles().emailSettingBlocks}>
+                {renderEmaiIcon()}
+            </Box>
+            <Box sx={AppointmentStyles().emailSettingBlocks}>
+                <Typography sx={isQuickReschedule ? { fontSize: "12px" } : {}}  >{locales[language].SEND_CONFIRMATION}</Typography>
+                <Switch  
+                sx={{
+                    ".Mui-checked": {
+                        ".MuiSwitch-thumb": {
+                        color: "#8C71DF"
+                        },
+                        ".MuiSwitch-track": {
+                        backgroundColor: "rgba(132, 133, 143, 0.8)"
+                        }
+                    }
+                }} 
+                checked={sendConfirmation} onChange={handleSendConfirmationChange} />
+            </Box>
+            <Box sx={AppointmentStyles().emailSettingBlocks}>
+                <Typography sx={isQuickReschedule ? { fontSize: "12px" } : {}}>{locales[language].SEND_REMINDER}</Typography>
+                <Switch sx={{
+                    ".Mui-checked": {
+                        ".MuiSwitch-thumb": {
+                        color: "#8C71DF"
+                        },
+                        ".MuiSwitch-track": {
+                        backgroundColor: "rgba(132, 133, 143, 0.8)"
+                        }
+                    }
+                }} 
+                checked={sendReminder} onChange={handleSendReminderChange} />
+            </Box>
+        </Box>
+    </Paper>
+  );
+};
+
+export default EmailSettings;

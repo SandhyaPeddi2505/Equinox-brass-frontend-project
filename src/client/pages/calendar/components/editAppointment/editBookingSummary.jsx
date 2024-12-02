@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Box, Divider, Grid, Typography, Collapse, Menu, IconButton, MenuItem } from "@mui/material";
+import { Box, Divider, Grid, Typography, Collapse, Menu, IconButton, MenuItem, Switch } from "@mui/material";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import InfoIcon from "@assets/images/svg/info-icon.svg";
 import { Close, KeyboardArrowDown } from "@mui/icons-material";
@@ -12,6 +12,7 @@ import { getPriceFormat, getGratuityType, getFullServiceName, calculateDiscount 
 import EditGratuity from "./editGratuity";
 import { getServicePackageNote } from "@utils/appointmentTabs";
 import { isEmpty } from "lodash";
+import EmailIcon from "@assets/images/svg/email-icon.svg";
 
 export default function EditBookingSummary({
   selectedServiceData,
@@ -26,7 +27,8 @@ export default function EditBookingSummary({
   selectedDiscount,
   setSelectedDiscount,
   taxWithDiscount,
-  setInitialDiscountValue
+  setInitialDiscountValue,
+  handleEmailSettingChange
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
@@ -54,6 +56,18 @@ export default function EditBookingSummary({
   const [subTotal, setSubTotal] = useState(0);
   const [grandTotal, setGrandTotal] = useState(0);
   const [totalTax, setTotalTax] = useState(0);
+  const [sendConfirmation, setSendConfirmation] = useState(true);
+  const [sendReminder, setSendReminder] = useState(true);
+
+  const handleSendConfirmationChange = (event) => {
+    setSendConfirmation(event.target.checked);
+    handleEmailSettingChange('sendConfirmation', event.target.checked);
+  };
+
+  const handleSendReminderChange = (event) => {
+    setSendReminder(event.target.checked);
+    handleEmailSettingChange('sendReminder', event.target.checked);
+  };
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -390,6 +404,48 @@ export default function EditBookingSummary({
           {grandTotal}
         </Grid>
         <Grid item lg={1}></Grid>
+        <Grid item lg={12}>
+          <Divider></Divider>
+        </Grid>
+        <Grid item lg={12}>
+          <Box sx={AppointmentStyles().emailSettingWrapper}>
+              <Box sx={AppointmentStyles().emailSettingBlocks}>
+                  <img src={EmailIcon} alt="email icon" />
+                  <Typography sx={AppointmentStyles().notesTitle}>{locales[language].EMAIL}</Typography>
+              </Box>
+              <Box sx={AppointmentStyles().emailSettingBlocks}>
+                  <Typography>{locales[language].SEND_CONFIRMATION}</Typography>
+                  <Switch  
+                  sx={{
+                      ".Mui-checked": {
+                          ".MuiSwitch-thumb": {
+                          color: "#8C71DF"
+                          },
+                          ".MuiSwitch-track": {
+                          backgroundColor: "rgba(132, 133, 143, 0.8)"
+                          }
+                      }
+                  }} 
+                  checked={sendConfirmation} onChange={handleSendConfirmationChange}
+                  />
+              </Box>
+              <Box sx={AppointmentStyles().emailSettingBlocks}>
+                  <Typography>{locales[language].SEND_REMINDER}</Typography>
+                  <Switch sx={{
+                      ".Mui-checked": {
+                          ".MuiSwitch-thumb": {
+                          color: "#8C71DF"
+                          },
+                          ".MuiSwitch-track": {
+                          backgroundColor: "rgba(132, 133, 143, 0.8)"
+                          }
+                      }
+                  }} 
+                  checked={sendReminder} onChange={handleSendReminderChange} 
+                  />
+              </Box>
+          </Box>
+        </Grid>
       </Grid>
     </Box>
   );

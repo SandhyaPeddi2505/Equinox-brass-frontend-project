@@ -43,7 +43,10 @@ function EditExistingServices({
   const appointmentDate = appointmentDetails?.appointmentDate;
   const customerData = appointmentDetails?.customer;
   const practitionerData = appointmentDetails?.customer?.serviceDetail?.practitioner;
-  const { control, handleSubmit, watch, setValue } = useForm({ mode: "onChange" });
+  const { control, handleSubmit, watch, setValue } = useForm({ mode: "onChange",  defaultValues: {
+    sendConfirmation: true,
+    sendReminder: true,
+  } });
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
@@ -51,6 +54,16 @@ function EditExistingServices({
   const [currentStep, setCurrentStep] = useState(currentStepInParent);
   const [expanded, setExpanded] = useState([]);
   const [gratuityDetails, setGratuityDetails] = useState(null);
+  const [emailSettingValues, setEmailSettingValues] = useState({
+    sendConfirmation: true,
+    sendReminder: true,
+  });
+  const handleEmailSettingChange = (emailSettingName, value) => {
+    setEmailSettingValues((prevState) => ({
+      ...prevState,
+      [emailSettingName]: value,
+    }));
+  };
   const formRef = useRef();
 
   useEffect(() => {
@@ -95,7 +108,9 @@ function EditExistingServices({
       },
       modifiedBy: createdBy,
       appointmentId: appointmentDetails?.appointmentId,
-      isRebookEvent: appointmentDetails?.isRebookEvent
+      isRebookEvent: appointmentDetails?.isRebookEvent,
+      sendConfirmation: emailSettingValues?.sendConfirmation,
+      sendReminder: emailSettingValues?.sendReminder
     };
     setIsLoading(true);
     dispatch(editAppointmentServices(payload))
@@ -217,6 +232,7 @@ function EditExistingServices({
           initialDiscountValue={initialDiscountValue}
           setInitialDiscountValue={setInitialDiscountValue}
           taxWithDiscount={taxWithDiscount}
+          handleEmailSettingChange={handleEmailSettingChange}
         />
       )
     }

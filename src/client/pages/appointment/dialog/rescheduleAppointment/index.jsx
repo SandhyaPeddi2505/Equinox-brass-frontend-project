@@ -28,6 +28,7 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import stepperStyle from "@components/CommonStyleConstants";
 import { useForm } from "react-hook-form";
+import EmailSettings from "../../components/emailSettings";
 
 const RescheduleAppointment = ({
   appointmentDetails,
@@ -65,6 +66,10 @@ const RescheduleAppointment = ({
   const [practitionerData, setPractitionerData] = useState([]);
   const [reccuringData, setReccuringData] = useState(null);
   const [selectedReccuringValues, setSelectedReccuringValues] = useState(null);
+  const [emailSettingValues, setEmailSettingValues] = useState({
+    sendConfirmation: true,
+    sendReminder: true,
+  });
 
   useEffect(() => {
     watch("appointmentDate");
@@ -160,6 +165,13 @@ const RescheduleAppointment = ({
     addons
   ]);
 
+  const handleEmailSettingChange = (emailSettingName, value) => {
+    setEmailSettingValues((prevState) => ({
+      ...prevState,
+      [emailSettingName]: value,
+    }));
+  };
+
   const onSubmit = (data) => {
     const reschedulePayload = {
       appointmentId: appointmentDetails?.appointmentId,
@@ -174,7 +186,9 @@ const RescheduleAppointment = ({
           startDate: convertDateToUTC(data.appointmentDate, true),
           startTime: selectedTimeSlot?.startTime,
           employees: [selectedTimeSlot.employeeId]
-        }
+        },
+        sendConfirmation: emailSettingValues?.sendConfirmation,
+        sendReminder: emailSettingValues?.sendReminder
       }
     };
     if (reccuringData) {
@@ -327,6 +341,14 @@ const RescheduleAppointment = ({
                 />
               )}
             </>
+            { 
+              !isRecurringReschedule ? 
+              <>
+                <Grid item md={12} sx={{ paddingTop: "20px" }}>
+                  <EmailSettings onChange={handleEmailSettingChange} />
+                </Grid>
+              </> : ""
+            }
             <Grid item md={12} sx={{ paddingTop: "20px" }}>
               <Notes
                 defaultNotes={decryptData(appointmentDetails?.customer?.appointmentNotes?.notes) || ""}
