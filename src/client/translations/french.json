@@ -427,6 +427,7 @@
   "CANCEL_CURRENT": "Annuler le rendez-vous en cours",
   "CANCEL_VALIDATE_MSG": "Veuillez sélectionner le motif d'annulation",
   "ONLY_MY_CALENDAR": "Uniquement mon calendrier",
+  "STRETCH": "Extensible",
   "DAY_VIEW": "Vue quotidienne",
   "WEEK_VIEW": "Vue hebdomadaire",
   "NO_USER_FOUND": "Aucun utilisateur trouvé",

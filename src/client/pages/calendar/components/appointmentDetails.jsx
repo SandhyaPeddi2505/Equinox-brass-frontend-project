@@ -307,7 +307,6 @@ const AppointmentDetails = () => {
   const navigateToClient = (clientId) => {
     navigate(`/client/details/${clientId}`);
   };
-
   const handleEditAppointment = (isAddon) => {
     setIsEditServices(true);
     if (isAddon) {

@@ -9,14 +9,13 @@ app.use(express.static("dist"));
 
 app.get("/login-test", (req, res) => res.send("login"));
 
-app.get('/google4518a06c2aeff500.html', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'google4518a06c2aeff500.html'));
+app.get("/google4518a06c2aeff500.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "google4518a06c2aeff500.html"));
 });
 
 app.get("/*", (req, res) => {
   res.sendFile("index.html", { root: "dist/" });
 });
-
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   res.header("Access-Control-Allow-Origin", "*");

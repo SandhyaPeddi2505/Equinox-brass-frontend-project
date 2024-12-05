@@ -98,7 +98,6 @@ const CalenderView = ({
   const [createAppointmentAvailableDates, setCreateAppointmentAvailableDates] = useState([]);
   const [selectedPractitionerSlots, setSelectedPractitionerSlots] = useState(null);
   const [isStretchEnable, setIsStretchEnable] = useState(false);
-  
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
@@ -829,7 +828,6 @@ const CalenderView = ({
               }
             }
           });
-
           reso = resoIds.map((resoId) => resoMap[resoId]).filter((item) => item?.stretchTechnician === isStretchEnable);
           setFilteredResources(reso);
         } else {

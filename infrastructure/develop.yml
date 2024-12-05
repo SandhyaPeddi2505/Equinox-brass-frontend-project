@@ -1,0 +1,7 @@
+---
+environment: develop
+memory: 512
+enable_autoscaling: false
+launch_type: EC2
+region: us-east-1
+lb_reference: "private_alb_arn"

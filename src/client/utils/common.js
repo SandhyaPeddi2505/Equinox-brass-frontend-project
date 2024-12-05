@@ -138,9 +138,9 @@ export const isLocalhost = () => {
 };
 
 export const normalizePhoneNumber = (phoneNumber) => {
-  if(phoneNumber) {
+  if (phoneNumber) {
     if (isPhoneNumber(phoneNumber)) {
-      return phoneNumber.replace(/\D/g, '');
+      return phoneNumber.replace(/\D/g, "");
     } else {
       return phoneNumber;
     }
