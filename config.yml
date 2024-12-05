@@ -7,6 +7,5 @@ targetgroup_healthcheck_path: /health
 aws_account: core
 enable_secrets: true
 enable_dns: true
-host_name: spa
 lb_rule_path: /*
 port: 8080
