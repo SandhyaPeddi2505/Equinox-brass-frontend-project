@@ -7,4 +7,5 @@ autoscaling_min_capacity: 1
 autoscaling_max_capacity: 4
 launch_type: EC2
 region: us-east-1
+host_name: spa
 lb_reference: private_alb_arn
