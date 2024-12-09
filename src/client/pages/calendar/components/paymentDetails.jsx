@@ -289,11 +289,9 @@ function PaymentDetails({
             message: successMessage.paymentUpdated,
             type: "success"
           })
-        );
-        if (isMarkAsPaid) {
-          setIsLoading(false);
-        }
+        );  
         handleUpdateClose();
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -303,8 +301,8 @@ function PaymentDetails({
             type: "error"
           })
         );
-        setIsLoading(false);
         handleUpdateClose();
+        setIsLoading(false);
       });
   };
   const options = ["Desk Staff", "Practitioner", "Others"];

@@ -8,4 +8,4 @@ autoscaling_max_capacity: 7
 launch_type: EC2
 region: us-east-1
 lb_reference: public_alb_arn
-hosted_zone_name: equinox.com
+hosted_zone_name: spa.equinox.com
