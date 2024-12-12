@@ -122,6 +122,32 @@ const AddNewServiceSummary = ({
         <Grid item xs={12} container spacing={2}>
           <Item>
             <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+              {locales[language].GRATUITY_US}
+            </FormLabel>
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              {summary?.gratuityUS ? `${summary.gratuityUS} %` : ''}
+            </Typography>
+          </Item>
+          <Item>
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+              {locales[language].GRATUITY_CAN}
+            </FormLabel>
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              {summary?.gratuityCAN ? `${summary.gratuityCAN} %` : ''}
+            </Typography>
+          </Item>
+          <Item>
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+              {locales[language].GRATUITY_UK}
+            </FormLabel>
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              {summary?.gratuityUK ? `${summary.gratuityUK} %` : ''}
+            </Typography>
+          </Item>
+        </Grid>
+        <Grid item xs={12} container spacing={2}>
+          <Item>
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].INSTRUCTIONS}
             </FormLabel>
             <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>

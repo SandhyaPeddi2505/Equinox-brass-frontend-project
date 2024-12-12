@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import { REGEX } from "@config/app-config";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import PercentIcon from "@mui/icons-material/Percent";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import Checkbox from "@mui/material/Checkbox";
 import CloseIcon from "@mui/icons-material/Close";
@@ -265,6 +266,70 @@ const AddNewServiceForm = ({
                   )}
                 </Grid>
               )}
+              <Grid item lg={6} md={6} mb={2}>
+              </Grid>
+              <Grid item lg={12} md={12} mb={2}>
+                <Grid container spacing={2}>
+                  <Grid item lg={4} md={4} mb={2}>
+                    <TextField
+                      label={locales[language].GRATUITY_US}
+                      InputProps={{
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <PercentIcon />
+                          </InputAdornment>
+                        )
+                      }}
+                      variant="outlined"
+                      fullWidth
+                      {...register("gratuityUS", { min: 0 })}
+                      onKeyDown={(event) => {
+                        const key = event.key;
+                        if (key === "Backspace" || key === "Delete") {
+                          return;
+                        }
+                        if (!REGEX.ONLY_NUMBER.test(key)) {
+                          event.preventDefault();
+                        }
+                      }}
+                    />
+                  </Grid>
+                  <Grid item lg={4} md={4} mb={2}>
+                    <TextField
+                      label={locales[language].GRATUITY_CAN}
+                      variant="outlined"
+                      fullWidth
+                      {...register("gratuityCAN", { min: 0 })}
+                      onKeyDown={(event) => {
+                        const key = event.key;
+                        if (key === "Backspace" || key === "Delete") {
+                          return;
+                        }
+                        if (!REGEX.ONLY_NUMBER.test(key)) {
+                          event.preventDefault();
+                        }
+                      }}
+                    />
+                  </Grid>
+                  <Grid item lg={4} md={4} mb={2}>
+                    <TextField
+                      label={locales[language].GRATUITY_UK}
+                      variant="outlined"
+                      fullWidth
+                      {...register("gratuityUK", { min: 0 })}
+                      onKeyDown={(event) => {
+                        const key = event.key;
+                        if (key === "Backspace" || key === "Delete") {
+                          return;
+                        }
+                        if (!REGEX.ONLY_NUMBER.test(key)) {
+                          event.preventDefault();
+                        }
+                      }}
+                    />
+                  </Grid>
+                </Grid>
+              </Grid>
               <Grid item lg={12} md={12} mb={2}>
                 <TextField
                   label={locales[language].INSTRUCTIONS}

@@ -3,6 +3,8 @@ import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
 import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
+import InputAdornment from "@mui/material/InputAdornment";
+import PercentIcon from "@mui/icons-material/Percent";
 
 import AddNewServiceDialog from "../dialog/addNewService";
 import CommonStyleConstants from "@components/CommonStyleConstants";
@@ -100,7 +102,10 @@ const ServiceProfile = ({
       cleanupTime: Profile?.cleanupTime,
       instructions: Profile?.instructions,
       isServiceGroup: serviceGrpCheck,
-      showInMemberApp: Profile?.showInMemberApp
+      showInMemberApp: Profile?.showInMemberApp,
+      gratuityUS: Profile?.gratuityUS,
+      gratuityCAN: Profile?.gratuityCAN,
+      gratuityUK: Profile?.gratuityUK
     }
   });
 
@@ -395,6 +400,91 @@ const ServiceProfile = ({
                     </Item>
                   </Grid>
                 )}
+                <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}></Grid>
+                <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>
+                  <TextFieldInput
+                        id="gratuityUS"
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <PercentIcon />
+                            </InputAdornment>
+                          )
+                        }}
+                        label={locales[language].GRATUITY_US}
+                        variant="outlined"
+                        fullWidth
+                        sx={{ mb: 2 }}
+                        control={control}
+                        onKeyDown={(event) => {
+                          const key = event.key;
+                          if (key === "Backspace" || key === "Delete") {
+                            return;
+                          }
+                          if (!REGEX.ONLY_NUMBER.test(key)) {
+                            event.preventDefault();
+                          }
+                        }}
+                      />
+                  </Item>
+                </Grid>
+                <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>
+                  <TextFieldInput
+                        id="gratuityCAN"
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <PercentIcon />
+                            </InputAdornment>
+                          )
+                        }}
+                        label={locales[language].GRATUITY_CAN}
+                        variant="outlined"
+                        fullWidth
+                        sx={{ mb: 2 }}
+                        control={control}
+                        onKeyDown={(event) => {
+                          const key = event.key;
+                          if (key === "Backspace" || key === "Delete") {
+                            return;
+                          }
+                          if (!REGEX.ONLY_NUMBER.test(key)) {
+                            event.preventDefault();
+                          }
+                        }}
+                      />
+                  </Item>
+                </Grid>
+                <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>
+                  <TextFieldInput
+                        id="gratuityUK"
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <PercentIcon />
+                            </InputAdornment>
+                          )
+                        }}
+                        label={locales[language].GRATUITY_UK}
+                        variant="outlined"
+                        fullWidth
+                        sx={{ mb: 2 }}
+                        control={control}
+                        onKeyDown={(event) => {
+                          const key = event.key;
+                          if (key === "Backspace" || key === "Delete") {
+                            return;
+                          }
+                          if (!REGEX.ONLY_NUMBER.test(key)) {
+                            event.preventDefault();
+                          }
+                        }}
+                      />
+                  </Item>
+                </Grid>
                 <Grid item xs={12} sm={12} md={12} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextField
@@ -485,6 +575,24 @@ const ServiceProfile = ({
                   </Item>
                 </Grid>
               )}
+              <Grid item xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].GRATUITY_US}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.gratuityUS ? `${Profile?.gratuityUS} %`: "" }</Typography>
+                </Item>
+              </Grid>
+              <Grid item xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].GRATUITY_CAN}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.gratuityCAN ? `${Profile?.gratuityCAN} %`: ""}</Typography>
+                </Item>
+              </Grid>
+              <Grid item xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].GRATUITY_UK}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.gratuityUK ? `${Profile?.gratuityUK} %`: ""}</Typography>
+                </Item>
+              </Grid>
               <Grid item xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].INSTRUCTIONS}</Typography>
