@@ -38,7 +38,13 @@
 
 ### 2. .ENV file
 
-Fill in env values `.env.develop` for dev/stage environment and `.env.production` for production environment
+1. Copy the `env.example` file to `.env` and populate the empty values to run the application locally.
+2. Under the new CICD 2.0 standards, environment variables are injected into the codebase at runtime using the `server/index.js` file .
+3. Ensure the environment-specific values are maintained in the corresponding `.yml` file inside `infrastructure` directory to utilize the environment variables/secrets appropriately.
+4. Any secrets required in the codebase must be configured in AWS Secrets Manager.
+5. Secrets can be defined in the `infrastructure/develop.yml` file under `environmental_secrets`, and their values should be referenced using `value_from` to point to the corresponding AWS Secret.
+6. When adding a new secret or environment variable to the code, ensure that the `mock.env` file is updated accordingly, along with the relevant infrastructure `{environment}.yml` files.
+7. Ensure that no secrets are included in the `env.example` file.
 
 ### 3. Docker
 

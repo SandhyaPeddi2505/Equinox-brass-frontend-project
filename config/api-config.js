@@ -1,71 +1,45 @@
 import { isEmpty } from "lodash";
 import { MSAL_STATIC_TOKENS, DISCOUNT_LINK } from "@config/app-config";
+
 export function getServicePath() {
-  // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT;
 }
 
 export function getNodeEnv() {
   return process.env.NODE_ENV;
 }
-// Client side API switching:
-// const { location: { origin } } = window;
-// export const isLocalhost = origin.indexOf('localhost') > -1;
-// const isQA = origin.indexOf('qa-') > -1 || origin.indexOf('int-') > -1 || origin.indexOf('test-') > -1;
-// const isStag = origin.indexOf('stag-') > -1;
-// export const isProd = !isQA && !isStag && !isLocalhost;
 
-export function getApiBaseEndPoint() {
-  // #TODO: Handle ENV switching (QA, STAG, PROD)
-  // if (isQA) {
-  //   return process.env.API_BASE_ENDPOINT;
-  // } else if (isStag) {
-  //   return process.env.API_STAG_BASE_ENDPOINT;
-  // } else if (isProd) {
-  //   return process.env.API_PROD_BASE_ENDPOINT;
-  // } else {
-  //   return process.env.API_BASE_ENDPOINT;
-  // }
-  return process.env.API_BASE_ENDPOINT;
+export function getApiBaseEndPointOld() {
+  return process.env.API_BASE_ENDPOINT_OLD; // OLD GATEWAY WITHOUT CICD2.0 MIGRATION
 }
 
-export function getNewApiBaseEndPoint() {
-  return process.env.NEW_API_BASE_ENDPOINT;
+export function getApiBaseEndPoint() {
+  return process.env.API_BASE_ENDPOINT; // WITH CICD2.0 STANDARDS
 }
 
 export function getEquinoxEndPoint() {
-  // #TODO: Handle ENV switching (QA, STAG, PROD)
-  // if (isQA) {
-  //   return process.env.API_BASE_ENDPOINT;
-  // } else if (isStag) {
-  //   return process.env.API_STAG_BASE_ENDPOINT;
-  // } else if (isProd) {
-  //   return process.env.API_PROD_BASE_ENDPOINT;
-  // } else {
-  //   return process.env.API_BASE_ENDPOINT;
-  // }
   return process.env.EQUINOX_API_HOST;
 }
 export function getServiceLocalTestPath() {
-  // #TODO: Handle ENV switching (QA, STAG, PROD)
-  return process.env.API_ENDPOINT_LOCAL_TEST;
+  return process.env.API_ENDPOINT_LOCAL_TEST; // NOT IN USE AS REAL API END POINT
 }
+
 export function getCalenderPath() {
   return process.env.CALENDAR_URL;
 }
+
 export function getResourcePath() {
   return process.env.RESOURCE_URL;
 }
+
 export function getLocationTax() {
   return process.env.LOCATION_TAX;
-}
-export function getLocationDetails() {
-  return process.env.LOCATION_DETAILS;
 }
 
 export function getLocationEndPoint() {
   return process.env.API_ENDPOINT_LOCATION_TEST;
 }
+
 // FOR API END POINT VERSION and BASE PATH OF THE API
 const versionType = "v1";
 const BASE_URI = `${getServicePath()}/api/${versionType}`;
@@ -73,16 +47,15 @@ const BASE_URI_LOCAL_TEST = `${getServiceLocalTestPath()}`;
 const BASE_URI_CALENDAR_TEST = `${getCalenderPath()}`;
 const BASE_URI_RESOURCE_TEST = `${getResourcePath()}`;
 const LOCATION_TAX_URI = `${getLocationTax()}`;
-const LOCATION_DETAILS_URI = `${getLocationDetails()}`;
 const BASE_URL_LOCATION = `${getLocationEndPoint()}`;
-const API_BASE_ENDPOINT = `${getApiBaseEndPoint()}`;
-const NEW_API_BASE_ENDPOINT = `${getNewApiBaseEndPoint()}`;
+const API_BASE_ENDPOINT_OLD = `${getApiBaseEndPointOld()}`; // WITHOUT CICD2.0 MIGRATION
+const API_BASE_ENDPOINT = `${getApiBaseEndPoint()}`; // WITH CICD2.0 MIGRATION
 const EQUINOX_API_HOST_ENDPOINT = `${getEquinoxEndPoint()}`;
 
 // FOR GETITNG THE LOGGED IN USER PERMISSIONS
 export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
 export const BYPASS_MSAL = {
-  tokenGeneration: () => `${NEW_API_BASE_ENDPOINT}v1/spa/generate-token`
+  tokenGeneration: () => `${API_BASE_ENDPOINT}v1/spa/generate-token`
 };
 
 export const getMsalStaticTokens = () => {
@@ -192,9 +165,9 @@ export const LOCATION_TAX = {
   fetch_location_tax: () => `${LOCATION_TAX_URI}`
 };
 export const LOCATION_DETAILS = {
-  fetch_location_details: (id) => `${NEW_API_BASE_ENDPOINT}event-service/v1/type/locationdefault/${id}`,
-  edit_location_details: () => `${NEW_API_BASE_ENDPOINT}event-service/v1/type/locationdefault`,
-  edit_location_row_details: (payload) => `${NEW_API_BASE_ENDPOINT}event-service/v1/type/locationdefault`
+  fetch_location_details: (id) => `${API_BASE_ENDPOINT}event-service/v1/type/locationdefault/${id}`,
+  edit_location_details: () => `${API_BASE_ENDPOINT}event-service/v1/type/locationdefault`,
+  edit_location_row_details: (payload) => `${API_BASE_ENDPOINT}event-service/v1/type/locationdefault`
 };
 
 export const SAMPLE_CRUD = {
@@ -206,150 +179,150 @@ export const SAMPLE_CRUD = {
 
 export const DISCOUNT_CONFIG = {
   getLinkTypes: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/discount/link-types`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/discount/link-types`;
   },
   getMaxUse: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/discount/max-use`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/discount/max-use`;
   },
   generateDiscountLink: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/discount`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/discount`;
   }
 };
 
 export const USERS = {
   usersList: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}user-access-service/v1/user/1?locationId=${data}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/user/1?locationId=${data}`;
   },
   createUsers: () => {
-    return `${NEW_API_BASE_ENDPOINT}user-access-service/v1/user`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/user`;
   },
   updateUser: (userId) => {
-    return `${NEW_API_BASE_ENDPOINT}user-access-service/v1/user`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/user`;
   },
   deleteUser: (userId) => {
-    return `${NEW_API_BASE_ENDPOINT}user-access-service/v1/user/${userId}?applicationId=1`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/user/${userId}?applicationId=1`;
   },
   userRoles: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}user-access-service/v1/roles/${data}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/roles/${data}`;
   }
 };
 
 export const CUSTOMAVAIABLITY = {
   customAvaiablityList: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/custom-availability/employee/${data.employeeId}/location/${data.locationId}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/custom-availability/employee/${data.employeeId}/location/${data.locationId}`;
   },
   calanderNotesList: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/custom-availability/${data.year}/${data.month}/employeeId/${data.employeeId}/locationId/${data.locationId}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/custom-availability/${data.year}/${data.month}/employeeId/${data.employeeId}/locationId/${data.locationId}`;
   },
   create: () => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/custom-availability`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/custom-availability`;
   },
   update: () => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/custom-availability`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/custom-availability`;
   },
   delete: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/custom-availability?availabilityId=${data.availabilityId}&employeeId=${data.employeeId}&locationId=${data.locationId}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/custom-availability?availabilityId=${data.availabilityId}&employeeId=${data.employeeId}&locationId=${data.locationId}`;
   }
 };
 
 export const STANDARDAVAILABILITY = {
   standardAvailabilityList: (data) => {
     if (data) {
-      return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability/employee/${data.employeeId}`;
+      return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability/employee/${data.employeeId}`;
     }
   },
   create: () => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability`;
   },
   update: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability`;
   },
   delete: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability?day=${data.slotDate}&employeeId=${data.userId}&locationId=${data.locationId}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability?day=${data.slotDate}&employeeId=${data.userId}&locationId=${data.locationId}`;
   }
 };
 
 export const UNIVERSAL_CALENDAR = {
   getResourcesList: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`;
+    return `${API_BASE_ENDPOINT_OLD}event-manager-service/events/eventDetails`;
   },
   getOtherAppointmentOptions: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/others`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/others`;
   },
   getResourcesListV2: (data) => {
     if (!isEmpty(data.endDate)) {
-      return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/event/employee/${data.date}/${data.locationId}?employeeId=${data?.employeeId}&endTimeLocal=${data?.endDate}`;
+      return `${API_BASE_ENDPOINT}event-manager-service/v1/events/event/employee/${data.date}/${data.locationId}?employeeId=${data?.employeeId}&endTimeLocal=${data?.endDate}`;
     } else if (!isEmpty(data?.employeeId)) {
-      return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/event/employee/${data.date}/${data.locationId}?employeeId=${data?.employeeId}`;
+      return `${API_BASE_ENDPOINT}event-manager-service/v1/events/event/employee/${data.date}/${data.locationId}?employeeId=${data?.employeeId}`;
     } else {
-      return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/event/employee/${data.date}/${data.locationId}`;
+      return `${API_BASE_ENDPOINT}event-manager-service/v1/events/event/employee/${data.date}/${data.locationId}`;
     }
   },
   getAvailableSlots: (data) => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/timeslotdetails/${data}`;
+    return `${API_BASE_ENDPOINT_OLD}event-manager-service/events/timeslotdetails/${data}`;
   },
   getEventList: () => {
     return `${BASE_URI_LOCAL_TEST}/eventList`;
   },
   getEventDetails: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/appointmentdetails/${data?.appointmentId}/${data?.clientId}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/appointmentdetails/${data?.appointmentId}/${data?.clientId}`;
   },
   updateMarkAsPaid: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/markaspaid`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/markaspaid`;
   },
   updateEvent: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/quickappointment/tooltip/rescheduleEvent`;
+    return `${API_BASE_ENDPOINT_OLD}event-manager-service/events/quickappointment/tooltip/rescheduleEvent`;
   },
   updateCheckIn: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}/${data?.updatedBy}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}/${data?.updatedBy}`;
   },
   updateGratuity: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/payment/${data?.eventInstanceId}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/payment/${data?.eventInstanceId}`;
   },
   cancelEvent: (eventInstanceId) => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/${eventInstanceId}/cancel`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${eventInstanceId}/cancel`;
   },
   getCancelReasons: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/cancellation-reasons`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/cancellation-reasons`;
   },
   weekAppointments: (locationId, start, end, practitionerId) => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/${locationId}/${start}/${end}/${practitionerId}`;
+    return `${API_BASE_ENDPOINT_OLD}event-manager-service/events/${locationId}/${start}/${end}/${practitionerId}`;
   },
   calendarFilter: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`;
+    return `${API_BASE_ENDPOINT_OLD}event-manager-service/events/eventDetails`;
   },
   addOtherAppointment: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/timeslot/calendar/save`;
+    return `${API_BASE_ENDPOINT_OLD}event-manager-service/events/timeslot/calendar/save`;
   }
 };
 export const PERMISSIONS = {
-  getPermissionsData: () => `${NEW_API_BASE_ENDPOINT}user-access-service/v1/access?applicationId=1`
+  getPermissionsData: () => `${API_BASE_ENDPOINT}user-access-service/v1/access?applicationId=1`
 };
 
 export const ROLES = {
   getRoleData: (data) => {
-    if (data) return `${NEW_API_BASE_ENDPOINT}user-access-service/v1/role/${data}`;
-    else return `${NEW_API_BASE_ENDPOINT}user-access-service/v1/roles`;
+    if (data) return `${API_BASE_ENDPOINT}user-access-service/v1/role/${data}`;
+    else return `${API_BASE_ENDPOINT}user-access-service/v1/roles`;
   },
 
   createRole: () => {
-    return `${NEW_API_BASE_ENDPOINT}user-access-service/v1/role`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/role`;
   },
 
   deleteRole: (roleId) => {
-    return `${NEW_API_BASE_ENDPOINT}user-access-service/v1/role/${roleId}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/role/${roleId}`;
   },
 
   updateRole: (roleId) => {
-    return `${NEW_API_BASE_ENDPOINT}user-access-service/v1/role`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/role`;
   }
 };
 
 // LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
-    if (data) return `${NEW_API_BASE_ENDPOINT}location-manager-service/v1/location?name_like=${data}`;
-    else return `${NEW_API_BASE_ENDPOINT}location-manager-service/v1/location`;
+    if (data) return `${API_BASE_ENDPOINT}location-manager-service/v1/location?name_like=${data}`;
+    else return `${API_BASE_ENDPOINT}location-manager-service/v1/location`;
   },
   countryList: (data) => {
     if (data) return `${BASE_URL_LOCATION}/countries/${data}`;
@@ -362,13 +335,13 @@ export const LOCATIONS = {
     return `${BASE_URL_LOCATION}/cities`;
   },
   createLocation: () => {
-    return `${NEW_API_BASE_ENDPOINT}location-manager-service/v1/location`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location`;
   },
   updateLocation: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}location-manager-service/v1/location`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location`;
   },
   deleteLocation: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}location-manager-service/v1/location/${id}`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location/${id}`;
   }
 };
 
@@ -387,71 +360,71 @@ export const EVENTTYPEEAPI = {
 
 export const SERVICEGROUP = {
   getServiceGroup: (data = "") => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/group${data}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/group${data}`;
   },
   createServiceGroup: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/group`;
+    return `${API_BASE_ENDPOINT}event-service/v1/group`;
   },
   updateServiceGroup: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/group`;
+    return `${API_BASE_ENDPOINT}event-service/v1/group`;
   },
   deleteServiceGroup: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/group/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/group/${id}`;
   },
   getAllServiceGroups: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/group/findAllGroups`;
+    return `${API_BASE_ENDPOINT}event-service/v1/group/findAllGroups`;
   }
 };
 
 export const SERVICES = {
   getServicesData: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/group`;
+    return `${API_BASE_ENDPOINT}event-service/v1/group`;
   },
   addServices: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/addonOrComplementory`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/addonOrComplementory`;
   }
 };
 
 export const MASTER = {
   masterList: () => {
-    return `${NEW_API_BASE_ENDPOINT}location-manager-service/v1/location/getAllCountriesStatesCities`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location/getAllCountriesStatesCities`;
   },
   masterLocationList: () => {
-    return `${NEW_API_BASE_ENDPOINT}location-manager-service/v1/location`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location`;
   },
   masterLocationsById: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/client/appointment-line/select-location/${id}`;
+    return `${API_BASE_ENDPOINT}client-manager-service/v1/client/appointment-line/select-location/${id}`;
   },
   masterAllLocations: () => {
-    return `${NEW_API_BASE_ENDPOINT}location-manager-service/v1/location`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location`;
   }
 };
 export const CLIENTLISTDETAILS = {
   fetchClientList: (paginationData) => {
     if (paginationData)
-      return `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/client/find/${paginationData.searchData}/${paginationData.page}/${paginationData.pageSize}?isClientSearch=${paginationData.isClientSearch}`; // Search
-    else return `${API_BASE_ENDPOINT}client-manager-service/client/`; // initial loading it call
+      return `${API_BASE_ENDPOINT}client-manager-service/v1/client/find/${paginationData.searchData}/${paginationData.page}/${paginationData.pageSize}?isClientSearch=${paginationData.isClientSearch}`; // Search
+    else return `${API_BASE_ENDPOINT_OLD}client-manager-service/client/`; // initial loading it call
   },
   fetchPageClientList: (paginationData) => {
-    return `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/client/find/${paginationData.searchData}/${paginationData.page}/${paginationData.pageSize}`;
+    return `${API_BASE_ENDPOINT}client-manager-service/v1/client/find/${paginationData.searchData}/${paginationData.page}/${paginationData.pageSize}`;
   }
 };
 
 export const POSTCLIENTDETAILS = {
   postClientList: () => {
-    return `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/client`;
+    return `${API_BASE_ENDPOINT}client-manager-service/v1/client`;
   }
 };
 
 export const SERVICEDETAILS = {
   getServiceDetailsById: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/${id}`;
   },
   createServiceDetails: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type`;
   },
   updateServiceDetails: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type`;
   },
   getServiceDetails: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
@@ -459,42 +432,42 @@ export const SERVICEDETAILS = {
   },
 
   deleteServiceDetails: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/${id}`;
   },
   refreshServiceCategoryById: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/sync/sku/facilities?eventGroupId=${id}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/sync/sku/facilities?eventGroupId=${id}`;
   }
 };
 
 export const TECHNICIANS = {
   getTechniciansData: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/practitioners?locationId=${data}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/practitioners?locationId=${data}`;
   },
   getTechniciansDetails: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/employee/${id}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee/${id}`;
   },
   getSelectedServices: () => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/employee`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee`;
   },
   updateSelectedServices: () => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/employee/location/services`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee/location/services`;
   },
   updateTechnicianData: () => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/employee`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee`;
   },
   updateTechnicianDetailsServices: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/employee/service-profile/${id}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee/service-profile/${id}`;
   },
   getPractitionerByServiceId: (data) => {
-    let url = `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/practioner/${data.locationId}/${data.serviceId}`;
+    let url = `${API_BASE_ENDPOINT}staff-manager-service/v1/practioner/${data.locationId}/${data.serviceId}`;
     if (data.clientId) url += `?clientId=${data.clientId}`;
     return url;
   },
   getServicesByLocation: (locatinId) => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/servicesByLocation/${locatinId}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/servicesByLocation/${locatinId}`;
   },
   fetchPractitionerSlots: (payload) => {
-    let url = `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/practitioners/availability/location/${payload.locationId}?startDate=${payload.startDate}`;
+    let url = `${API_BASE_ENDPOINT}staff-manager-service/v1/practitioners/availability/location/${payload.locationId}?startDate=${payload.startDate}`;
 
     if (payload.endDate) {
       url += `&endDate=${payload.endDate}`;
@@ -505,65 +478,65 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/appointment-history/${data.clientId}?isFromAppointmentLine=${data.flag}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/appointment-history/${data.clientId}?isFromAppointmentLine=${data.flag}`;
   },
   purchaseHistoryList: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/client/purchase_history/${data}`;
+    return `${API_BASE_ENDPOINT}client-manager-service/v1/client/purchase_history/${data}`;
   }
 };
 
 export const SERVICE_PACKAGE = {
   getServicePackage: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/service-packages/getAll/${data}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/service-packages/getAll/${data}`;
   },
   getServicePackagesByLocationAndClientIds: (data) => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/service-packages/${data.clientId}/${data.locationId}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/service-packages/${data.clientId}/${data.locationId}`;
   }
 };
 // CLIENT DETAILS PAGE WITH TABS
 export const CLIENT = {
   preferences: (prefID) =>
     prefID
-      ? `${NEW_API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/${prefID}`
-      : `${NEW_API_BASE_ENDPOINT}client-preferences-manager/v1/preferences`,
-  addEditPreferences: (methodStr) => `${NEW_API_BASE_ENDPOINT}client-preferences-manager/v1/preferences`,
-  groupwisePractitioners: (data) => `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/location/${data}/practioners`,
+      ? `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/${prefID}`
+      : `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences`,
+  addEditPreferences: (methodStr) => `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences`,
+  groupwisePractitioners: (data) => `${API_BASE_ENDPOINT}staff-manager-service/v1/location/${data}/practioners`,
   // NOTE: can remove this and use locations api directly later.
   prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
   getClientsData: (id) => {
-    return `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/client/${id}`;
+    return `${API_BASE_ENDPOINT}client-manager-service/v1/client/${id}`;
   },
   updateClientData: () => {
-    return `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/client`;
+    return `${API_BASE_ENDPOINT}client-manager-service/v1/client`;
   },
   deletePreferences: (data) =>
-    `${NEW_API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/location/${data.locationId}/client/${data.clientId}`,
-  refreshClient: () => `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/client/refreshDetails`
+    `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/location/${data.locationId}/client/${data.clientId}`,
+  refreshClient: () => `${API_BASE_ENDPOINT}client-manager-service/v1/client/refreshDetails`
 };
 
 export const AUTO_PURCHASE = {
-  pausePullJob: (eventInstanceId) => `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/pause/${eventInstanceId}`
+  pausePullJob: (eventInstanceId) => `${API_BASE_ENDPOINT}event-manager-service/v1/events/pause/${eventInstanceId}`
 };
 
 // CLIENT NOTES PAGE WITH TABS
 export const NOTES = {
-  getSharingOption: () => `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/notes/getSharingOption`,
-  getNoteType: () => `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/notes/getNoteType`,
-  getNotesByClientId: (clientId) => `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/notes/${clientId}`,
-  createNote: () => `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/notes`,
-  updateNote: () => `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/notes`,
-  deleteNote: (noteId) => `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/notes/${noteId}`,
+  getSharingOption: () => `${API_BASE_ENDPOINT}client-manager-service/v1/notes/getSharingOption`,
+  getNoteType: () => `${API_BASE_ENDPOINT}client-manager-service/v1/notes/getNoteType`,
+  getNotesByClientId: (clientId) => `${API_BASE_ENDPOINT}client-manager-service/v1/notes/${clientId}`,
+  createNote: () => `${API_BASE_ENDPOINT}client-manager-service/v1/notes`,
+  updateNote: () => `${API_BASE_ENDPOINT}client-manager-service/v1/notes`,
+  deleteNote: (noteId) => `${API_BASE_ENDPOINT}client-manager-service/v1/notes/${noteId}`,
   updateAppointmentNote: (eventInstanceId) =>
-    `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/${eventInstanceId}/note`
+    `${API_BASE_ENDPOINT}event-manager-service/v1/events/${eventInstanceId}/note`
 };
 export const NAVIGATIONS = {
   getNavigations: (id) => {
-    const baseUrl = `${NEW_API_BASE_ENDPOINT}user-access-service/v1/navigation/${id?.mail}`;
+    const baseUrl = `${API_BASE_ENDPOINT}user-access-service/v1/navigation/${id?.mail}`;
     const locationQuery = id?.selectedSpaLocation ? `?locationId=${id.selectedSpaLocation}` : "";
     return `${baseUrl}${locationQuery}`;
   },
   getUserDetails: (username) => {
-    const url = `${NEW_API_BASE_ENDPOINT}msal-security-service/msal/user`;
+    const url = `${API_BASE_ENDPOINT}msal-security-service/msal/user`;
     if (username) return `${url}?userName=${username}`;
     return url;
   }
@@ -571,14 +544,14 @@ export const NAVIGATIONS = {
 
 export const APPOINTMENTS = {
   getPractitionerTImeslots: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/practitioner/timeslots`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/practitioner/timeslots`;
     // return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/practitioner/timeslotdetails`;
   },
   createAppointment: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events`;
   },
   zeroDollarTransaction: () => {
-    return `${NEW_API_BASE_ENDPOINT}client-manager-service/v1/client/zero-dollar-transaction`;
+    return `${API_BASE_ENDPOINT}client-manager-service/v1/client/zero-dollar-transaction`;
   },
   getAddCardToken: () => {
     return `${EQUINOX_API_HOST_ENDPOINT}/v6/acq/payment/token`;
@@ -587,44 +560,44 @@ export const APPOINTMENTS = {
   //   return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
   // },
   fetchAddonsByServices: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/Add-on`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/Add-on`;
   },
   fetchCheckAvailiblityServices: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events`;
   },
   fetchServicesByLocation: (locationId) => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/servicesByLocation/${locationId}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/servicesByLocation/${locationId}`;
   },
   fetchServicesByLocationAndTrainer: (locationId, trainerId) => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/servicesByLocation/${locationId}?employeeId=${trainerId}`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/servicesByLocation/${locationId}?employeeId=${trainerId}`;
   },
   updateAppointment: (appointmentId) => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}/reschedule`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}/reschedule`;
   },
   getIntakeFormStatus: (userId) => {
-    return `${NEW_API_BASE_ENDPOINT}global-assessments/v2/assessments/user/${userId}/summary?source=Spa`;
+    return `${API_BASE_ENDPOINT}global-assessments/v2/assessments/user/${userId}/summary?source=Spa`;
   },
   editAppointmentServicesOrAddons: (appointmentId) => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/${appointmentId}`;
   },
   practionerServices: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/practitioner/services`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/practitioner/services`;
   },
   getAddonsByService: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/practitioner/services`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/practitioner/services`;
   },
   getServiceDiscounts: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-service/v1/type/spaDiscounts`;
+    return `${API_BASE_ENDPOINT}event-service/v1/type/spaDiscounts`;
   },
   reBookValidationURL: () => {
-    return `${NEW_API_BASE_ENDPOINT}event-manager-service/v1/events/rebook/validation`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/rebook/validation`;
   }
 };
 
 export const User = {};
 export const PRACTITIONER = {
   fetch_practitioner_slots: (payload) => {
-    let url = `${NEW_API_BASE_ENDPOINT}staff-manager-service/v1/practitioners/availability/location/${payload.locationId}?startDate=${payload.startDate}`;
+    let url = `${API_BASE_ENDPOINT}staff-manager-service/v1/practitioners/availability/location/${payload.locationId}?startDate=${payload.startDate}`;
 
     if (payload.endDate) {
       url += `&endDate=${payload.endDate}`;
