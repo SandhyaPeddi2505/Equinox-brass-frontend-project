@@ -6,3 +6,33 @@ launch_type: EC2
 region: us-east-1
 host_name: spa
 lb_reference: "private_alb_arn"
+container_environmental_variables:
+  - name: NODE_ENV
+    value: development
+  - name: CALENDAR_URL
+    value: http://localhost:3004/EVENTS
+  - name: RESOURCE_URL
+    value: http://localhost:3005/RESOURCES
+  - name: API_ENDPOINT
+    value: https://api.brass.equinox.com
+  - name: API_BASE_ENDPOINT_OLD
+    value: https://qa-gateway.equinox.com/spa/
+  - name: API_BASE_ENDPOINT
+    value: https://gateway.develop.equinox.com/spa/
+  - name: API_EVENT_TYPE
+    value: http://localhost:3000/eventTypes
+  - name: LOCATION_TAX
+    value: http://localhost:3000/locationTax
+  - name: PAYMENT_APP_HOST
+    value: https://qa-payment.equinox.com/
+  - name: EQUINOX_API_HOST
+    value: https://qa-api.equinox.com
+  - name: ASSESSMENT_APP
+    value: https://assessment.develop.equinox.com
+container_secrets:
+  - name: MSAL_AUTH_AUTHORITY
+    valueFrom: msal_auth_authority
+  - name: MSAL_AUTH_CLIENT_ID
+    valueFrom: msal_auth_client_id
+  - name: CRYPTO_SECRET_KEY
+    valueFrom: crypto_secret_key

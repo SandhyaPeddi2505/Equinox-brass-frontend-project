@@ -1,8 +1,8 @@
 const path = require("path");
-const webpack = require("webpack");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 
 module.exports = {
+  mode: "production",
   target: "node",
   entry: {
     server: path.resolve(__dirname, "../../src/server/")
@@ -10,7 +10,7 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, "../../dist"),
     filename: "[name].js",
-    publicPath: process.env.APP_HOST
+    publicPath: "/"
   },
   module: {
     rules: [
@@ -25,9 +25,6 @@ module.exports = {
   plugins: [
     new CleanWebpackPlugin({
       cleanOnceBeforeBuildPatterns: [".env", "server.js"]
-    }),
-    new webpack.DefinePlugin({
-      "process.env.NODE_ENV": process.env.NODE_ENV || JSON.stringify("production")
     })
   ],
   resolve: {
