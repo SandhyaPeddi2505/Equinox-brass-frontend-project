@@ -206,6 +206,9 @@ pipeline {
                     echo "Calling terraformDeployV2 to deploy application"
                     generateJenkinsYaml("$stateFile","$appName","$awsRole")
                     terraformDeployV2(stateFile, deployEnvironment, awsRole, version)
+                    echo "Configure apm alerts"
+                    def alertStateFile = stateFile.replaceAll('terraform.tfstate','alert.tfstate');
+                    terraformAlerts(alertStateFile)
                 }
             }
         }

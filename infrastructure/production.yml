@@ -9,3 +9,23 @@ launch_type: EC2
 region: us-east-1
 lb_reference: public_alb_arn
 hosted_zone_name: spa.equinox.com
+container_environmental_variables:
+  - name: NODE_ENV
+    value: production
+  - name: API_BASE_ENDPOINT_OLD
+    value: https://gateway.equinox.com/spa/
+  - name: API_BASE_ENDPOINT
+    value: https://gateway.production.equinox.com/spa/
+  - name: PAYMENT_APP_HOST
+    value: https://payment.equinox.com
+  - name: EQUINOX_API_HOST
+    value: https://api.equinox.com
+  - name: ASSESSMENT_APP
+    value: https://assessment.equinox.com
+container_secrets:
+  - name: MSAL_AUTH_AUTHORITY
+    valueFrom: msal_auth_authority
+  - name: MSAL_AUTH_CLIENT_ID
+    valueFrom: msal_auth_client_id
+  - name: CRYPTO_SECRET_KEY
+    valueFrom: crypto_secret_key
