@@ -11,6 +11,7 @@ import { first as _first, isEmpty } from "lodash";
 import { convertDateToUTC, getMomentDate } from "@utils/date";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
+import PropTypes from 'prop-types';
 
 import Availabilities from "./availabilities";
 import Backdrop from "@components/loader";
@@ -369,4 +370,12 @@ const RescheduleAppointment = ({
     </>
   );
 };
+
+RescheduleAppointment.propTypes = {
+  appointmentDetails: PropTypes.shape({
+    appointmentId: PropTypes.number.isRequired,
+    isRebookEvent: PropTypes.bool,
+  })
+};
+
 export default RescheduleAppointment;

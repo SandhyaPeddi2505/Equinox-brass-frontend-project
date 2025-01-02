@@ -4,6 +4,7 @@ import { Box, Paper, Switch, Typography } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import EmailIcon from "@assets/images/svg/email-icon.svg";
 import { locales } from "@translations";
+import PropTypes from 'prop-types';
 
 const EmailSettings = ({ onChange, isQuickReschedule }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -76,6 +77,11 @@ const EmailSettings = ({ onChange, isQuickReschedule }) => {
         </Box>
     </Paper>
   );
+};
+
+EmailSettings.propTypes = {
+  onChange: PropTypes.func.isRequired,
+  isQuickReschedule: PropTypes.bool.isRequired,
 };
 
 export default EmailSettings;

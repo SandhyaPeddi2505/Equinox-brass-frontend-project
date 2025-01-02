@@ -17,6 +17,7 @@ import Backdrop from "@components/loader";
 import { showSnackBar } from "@redux/slices/global";
 import { editAppointmentServices } from "@redux/slices/appointmentSlice";
 import { isDisableGratuitySave } from "@utils/appointmentTabs";
+import PropTypes from 'prop-types';
 
 function EditExistingServices({
   appointmentDetails,
@@ -312,5 +313,11 @@ function EditExistingServices({
     </Dialog>
   );
 }
+
+EditExistingServices.propTypes = {
+  appointmentDetails: PropTypes.shape({
+    isRebookEvent: PropTypes.bool,
+  }),
+};
 
 export default EditExistingServices;

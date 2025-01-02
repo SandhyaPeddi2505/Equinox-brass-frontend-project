@@ -515,14 +515,11 @@ const BookingSummaryDialog = ({
                     homeFacilityId={clientDetailsData?.clientHomeExternalFaicilityId || location?.locationExternalId}
                   />
                 </Grid>
-                {recurringDetails?.length === 0 ?
-                <>
+                {recurringDetails?.length === 0 && (
                   <Grid item lg={7} md={12}>
-                   <EmailSettings onChange={handleEmailSettingChange} />
+                    <EmailSettings onChange={handleEmailSettingChange} />
                   </Grid>
-                </>
-                : ""
-                }
+                )}
                 <Grid item lg={12} md={12}>
                   <Notes onChange={(e) => setNotes(e.target.value)} notesValue={notes} />
                 </Grid>

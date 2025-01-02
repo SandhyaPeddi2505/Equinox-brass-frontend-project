@@ -13,8 +13,9 @@ import EditGratuity from "./editGratuity";
 import { getServicePackageNote } from "@utils/appointmentTabs";
 import { isEmpty } from "lodash";
 import EmailIcon from "@assets/images/svg/email-icon.svg";
+import PropTypes from 'prop-types';
 
-export default function EditBookingSummary({
+function EditBookingSummary({
   selectedServiceData,
   serviceAddOns,
   setServiceAddOns,
@@ -450,3 +451,10 @@ export default function EditBookingSummary({
     </Box>
   );
 }
+
+EditBookingSummary.propTypes = {
+  setInitialDiscountValue: PropTypes.func.isRequired,
+  handleEmailSettingChange: PropTypes.func.isRequired,
+};
+
+export default EditBookingSummary;
