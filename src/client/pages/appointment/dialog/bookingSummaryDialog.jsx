@@ -20,6 +20,7 @@ import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
 import Notes from "../components/notes";
+import EmailSettings from "../components/emailSettings";
 import PaymentDetails from "./paymentDetails";
 import { convertDateToUTC } from "@utils/date";
 import { locales } from "@translations";
@@ -73,6 +74,16 @@ const BookingSummaryDialog = ({
   const [grandTotalValue, setGrandTotalValue] = useState(null);
   const [discountDetails, setDiscountDetails] = useState([]);
   const [totalServiceAmountForSingleOccurance, setTotalServiceAmountForSingleOccurance] = useState(null);
+  const [emailSettingValues, setEmailSettingValues] = useState({
+    sendConfirmation: true,
+    sendReminder: true,
+  });
+  const handleEmailSettingChange = (emailSettingName, value) => {
+    setEmailSettingValues((prevState) => ({
+      ...prevState,
+      [emailSettingName]: value,
+    }));
+  };
   const currencyCode = getCurrencyByLocationId(location?.id, true);
   const handleCardChange = (event) => {
     if (event?.target?.value) {
@@ -353,7 +364,9 @@ const BookingSummaryDialog = ({
           return eventDetails;
         })
       : "",
-    isRebookEvent: !!isRebookAppointment
+    isRebookEvent: !!isRebookAppointment,
+    sendConfirmation: emailSettingValues?.sendConfirmation,
+    sendReminder: emailSettingValues?.sendReminder
   };
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {
@@ -502,6 +515,11 @@ const BookingSummaryDialog = ({
                     homeFacilityId={clientDetailsData?.clientHomeExternalFaicilityId || location?.locationExternalId}
                   />
                 </Grid>
+                {recurringDetails?.length === 0 && (
+                  <Grid item lg={7} md={12}>
+                    <EmailSettings onChange={handleEmailSettingChange} />
+                  </Grid>
+                )}
                 <Grid item lg={12} md={12}>
                   <Notes onChange={(e) => setNotes(e.target.value)} notesValue={notes} />
                 </Grid>
