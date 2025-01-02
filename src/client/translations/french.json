@@ -144,6 +144,10 @@
   "DURATION_REQUIRE": "Preparation Time is required",
   "CLEANUP_TIME_REQUIRED": "Clean Up Time is required",
   "INSTRUCTION_REQUIRED": "Instructions is required",
+  "INSTRUCTIONS": "Instructions",
+  "GRATUITY_US": "Pourboire États-Unis",
+  "GRATUITY_CAN": "Pourboire CAN",
+  "GRATUITY_UK": "Pourboire Royaume-Uni",
   "GROUP_REQUIRE": "Group is required",
   "AVAILABLE_TIME": "Temps disponible",
   "ICON_SELECT": "Veuillez sélectionner l'icône",
@@ -588,5 +592,7 @@
   "LINK_TYPE":"Type de lien",
   "GENERATE_LINK":"Générer un lien",
   "VALIDATION_MSG_LINK_EXPIRATION":"La date d'expiration du lien doit être comprise entre demain et deux mois à compter de demain",
-  "GENERATED_LINK_COPIED": "Lien généré copié dans le presse-papier !"
+  "GENERATED_LINK_COPIED": "Lien généré copié dans le presse-papier !",
+  "SEND_CONFIRMATION": "Envoyer une confirmation",
+  "SEND_REMINDER": "Envoyer un rappel"
 }

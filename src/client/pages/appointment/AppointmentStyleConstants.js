@@ -493,6 +493,16 @@ const AppointmentStyles = () => {
       pointerEvents: "unset"
     }
   };
+  const emailSettingPaper = {
+    ...notesSummaryPaper
+  };
+  const emailSettingWrapper = {
+    display: "flex", flexDirection: "row", gap: 2, padding: 2, justifyContent: "space-between"
+  };
+  const emailSettingPopupWrapper = {
+    display: "flex", flexDirection: "row", gap: 1, padding: 1, justifyContent: "space-between"
+  };
+  const emailSettingBlocks = { display: "flex", alignItems: "center", gap: 1 };
   const locationRadioInfo = {
     fontWeight: "400",
     fontSize: "12px",
@@ -1001,6 +1011,10 @@ const AppointmentStyles = () => {
     addNewGiftCard,
     notesSummaryPaper,
     notesTitle,
+    emailSettingPaper,
+    emailSettingWrapper,
+    emailSettingPopupWrapper,
+    emailSettingBlocks,
     memberChip,
     nonMemberChip,
     expiredChip,
