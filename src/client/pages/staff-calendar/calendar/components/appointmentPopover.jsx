@@ -17,6 +17,7 @@ import { cancelEvent, updateCheckIn } from "@redux/slices/universalCalendar.slic
 import { convertTime12to24, getFullName, getFullServiceName, getInitials, getSumOfDuration } from "@utils/appointment";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
+import EmailSettings from "../../../appointment/components/emailSettings";
 
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import Backdrop from "@components/loader";
@@ -65,6 +66,16 @@ function AppointmentPopover({
   const [isSaveDisabled, setIsSaveDisabled] = useState(true);
   const [timeRange, setTimeRange] = useState([]);
   const totalDateCount = 14;
+  const [emailSettingValues, setEmailSettingValues] = useState({
+    sendConfirmation: true,
+    sendReminder: true,
+  });
+  const handleEmailSettingChange = (emailSettingName, value) => {
+    setEmailSettingValues((prevState) => ({
+      ...prevState,
+      [emailSettingName]: value,
+    }));
+  };
 
   const _selectedDate = selectedEvent?.start ?? undefined;
 
@@ -212,7 +223,9 @@ function AppointmentPopover({
         event: {
           startDate: moment(selectedDate, dateFormat).format(DATE_CONFIG.YEAR_DATE_FORMAT),
           startTime: timeSlot ? convertTime12to24(_first(timeSlot?.split("-"))?.trim()) : ""
-        }
+        },
+        sendConfirmation: emailSettingValues?.sendConfirmation,
+        sendReminder: emailSettingValues?.sendReminder
       }
     };
     rescheduleEvent(reschedulePayload);
@@ -559,6 +572,9 @@ function AppointmentPopover({
               </>
             )}
           </Grid>
+        </Box>
+        <Box sx={CalendarStyles().serviceContainer}>
+          <EmailSettings onChange={handleEmailSettingChange} isQuickReschedule={true}/>
         </Box>
         <Box sx={CalendarStyles().serviceContainer}>
           {selectedEvent?.otherAppointmentTypeId === 0 && (
