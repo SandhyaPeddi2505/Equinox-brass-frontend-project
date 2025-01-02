@@ -341,11 +341,10 @@ const RescheduleAppointment = ({
             </>
             { 
               !isRecurringReschedule ? 
-              <>
                 <Grid item md={12} sx={{ paddingTop: "20px" }}>
                   <EmailSettings onChange={handleEmailSettingChange} />
                 </Grid>
-              </> : ""
+              : ""
             }
             <Grid item md={12} sx={{ paddingTop: "20px" }}>
               <Notes
