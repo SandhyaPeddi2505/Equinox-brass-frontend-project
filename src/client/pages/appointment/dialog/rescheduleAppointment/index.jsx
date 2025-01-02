@@ -251,7 +251,6 @@ const RescheduleAppointment = ({
       : isVisible;
   };
   return (
-    <>
       <Dialog
         PaperProps={dialogStyle().dialogBoxPaperProps}
         fullWidth
@@ -292,7 +291,6 @@ const RescheduleAppointment = ({
                 </Typography>
               </Typography>
               {!isEditPractitioner && (
-                <>
                   <Typography mt={2} sx={RescheduleStyles().captionSpan}>
                     {locales[language].SELECTED_PRACTITIONER} :{" "}
                     <Typography variant="span" sx={RescheduleStyles().captionSpanData}>
@@ -307,7 +305,6 @@ const RescheduleAppointment = ({
                       {locales[language].EDIT}
                     </Typography>
                   </Typography>
-                </>
               )}
             </Grid>
             {isLoading && <Backdrop open={isLoading} />}
@@ -367,7 +364,6 @@ const RescheduleAppointment = ({
           </Grid>
         </form>
       </Dialog>
-    </>
   );
 };
 
