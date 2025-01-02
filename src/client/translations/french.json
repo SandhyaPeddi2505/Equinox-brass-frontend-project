@@ -592,5 +592,7 @@
   "LINK_TYPE":"Type de lien",
   "GENERATE_LINK":"Générer un lien",
   "VALIDATION_MSG_LINK_EXPIRATION":"La date d'expiration du lien doit être comprise entre demain et deux mois à compter de demain",
-  "GENERATED_LINK_COPIED": "Lien généré copié dans le presse-papier !"
+  "GENERATED_LINK_COPIED": "Lien généré copié dans le presse-papier !",
+  "SEND_CONFIRMATION": "Envoyer une confirmation",
+  "SEND_REMINDER": "Envoyer un rappel"
 }
