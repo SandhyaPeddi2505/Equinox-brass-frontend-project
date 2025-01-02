@@ -5,6 +5,7 @@ import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/servi
 import { useDispatch, useSelector } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
 import PercentIcon from "@mui/icons-material/Percent";
+import PropTypes from "prop-types";
 
 import AddNewServiceDialog from "../dialog/addNewService";
 import CommonStyleConstants from "@components/CommonStyleConstants";
@@ -104,7 +105,7 @@ const ServiceProfile = ({
       isServiceGroup: serviceGrpCheck,
       showInMemberApp: Profile?.showInMemberApp,
       gratuityUS: Profile?.gratuityUS,
-      gratuityCAN: Profile?.gratuityCAN,
+      gratuityCA: Profile?.gratuityCA,
       gratuityUK: Profile?.gratuityUK
     }
   });
@@ -432,7 +433,7 @@ const ServiceProfile = ({
                 <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                   <TextFieldInput
-                        id="gratuityCAN"
+                        id="gratuityCA"
                         InputProps={{
                           endAdornment: (
                             <InputAdornment position="end">
@@ -584,7 +585,7 @@ const ServiceProfile = ({
               <Grid item xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].GRATUITY_CAN}</Typography>
-                  <Typography sx={ServiceStyles().profileContent}>{Profile?.gratuityCAN ? `${Profile?.gratuityCAN} %`: ""}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.gratuityCA ? `${Profile?.gratuityCA} %`: ""}</Typography>
                 </Item>
               </Grid>
               <Grid item xs={2} sm={4} md={4} p={0}>
@@ -633,6 +634,58 @@ const ServiceProfile = ({
       />
     </Box>
   );
+};
+
+ServiceProfile.propTypes = {
+  Profile: PropTypes.shape({
+    id: PropTypes.number,
+    name: PropTypes.string,
+    description: PropTypes.string,
+    isActive: PropTypes.bool,
+    orgClientId: PropTypes.number,
+    eventServiceType: PropTypes.string,
+    displayName: PropTypes.string,
+    maxClient: PropTypes.number,
+    minClient: PropTypes.number,
+    createdBy: PropTypes.number,
+    modifiedBy: PropTypes.number,
+    basePrice: PropTypes.number,
+    eventCode: PropTypes.string,
+    duration: PropTypes.number,
+    prepTime: PropTypes.number,
+    cleanupTime: PropTypes.number,
+    instructions: PropTypes.string,
+    isServiceGroup: PropTypes.bool,
+    showInMemberApp: PropTypes.bool,
+    gratuityUS: PropTypes.number,
+    gratuityCA: PropTypes.number,
+    gratuityUK: PropTypes.number,
+    parentServiceId: PropTypes.number,
+    isPricingByLocation: PropTypes.bool
+  }),
+  ServiceType: PropTypes.string,
+  selectedGroupName: PropTypes.string,
+  EditModeAttr: PropTypes.object,
+  formRef: PropTypes.object,
+  selectedGroupId: PropTypes.number,
+  serviceGroupData: PropTypes.array,
+  selectedServiceData: PropTypes.object,
+  selectedServiceId: PropTypes.number,
+  setIsAddOn: PropTypes.func,
+  isAddOn: PropTypes.bool,
+  setRefreshParent: PropTypes.func,
+  setNewlyAddedServiceId: PropTypes.func,
+  setRecodeAddedSuccessfully: PropTypes.func,
+  setNewRecordDetails: PropTypes.func,
+  setSelectedGroupId: PropTypes.func,
+  setGroupData: PropTypes.func,
+  setDataForGroupDetails: PropTypes.func,
+  setIsLoading: PropTypes.func,
+  servicesListData: PropTypes.array,
+  subServiceGroupCheckbox: PropTypes.bool,
+  setSubServiceGroupCheckbox: PropTypes.func,
+  serviceGrpCheck: PropTypes.bool,
+  setRefreshServiceGroup: PropTypes.func
 };
 
 export default ServiceProfile;

@@ -167,7 +167,7 @@ const AddNewServiceDialog = ({
       minClient: 1,
       maxClient: 1,
       gratuityUS: data?.gratuityUS,
-      gratuityCAN: data?.gratuityCAN,
+      gratuityCA: data?.gratuityCA,
       gratuityUK: data?.gratuityUK,
       isPricingByLocation: true,
       addOnEventTypeIds: isAddOn ? [] : data?.addOnEventTypeIds,

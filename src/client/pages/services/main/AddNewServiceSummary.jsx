@@ -133,7 +133,7 @@ const AddNewServiceSummary = ({
               {locales[language].GRATUITY_CAN}
             </FormLabel>
             <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
-              {summary?.gratuityCAN ? `${summary.gratuityCAN} %` : ''}
+              {summary?.gratuityCA ? `${summary.gratuityCA} %` : ''}
             </Typography>
           </Item>
           <Item>
