@@ -460,6 +460,7 @@ const BookingSummaryDialog = ({
               <Grid container spacing={3}>
                 <Grid item lg={7} md={12}>
                   <BookingSummaryRightPanel
+                    selectedLocation={bookingSummaryData?.location}
                     gratuityType={gratuityType}
                     setGratuityType={setGratuityType}
                     recurringCharges={recurringCharges}

@@ -2,14 +2,10 @@ import {
   Box,
   Button,
   Collapse,
-  FormControl,
   Grid,
   IconButton,
-  InputAdornment,
   MenuItem,
   Paper,
-  Select,
-  TextField,
   Typography,
   Menu
 } from "@mui/material";
@@ -19,7 +15,6 @@ import { find as _find, first as _first, get as _get, isEmpty } from "lodash";
 import { getFullServiceName, getPriceFormat } from "@utils/appointment";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import CommonStyleConstants from "@components/CommonStyleConstants";
 import InfoIcon from "@assets/images/svg/info-icon.svg";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
@@ -28,10 +23,12 @@ import { locales } from "@translations";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { useSelector } from "react-redux";
 import { getServicePackageNote } from "@utils/appointmentTabs";
-import { getSelectedCountryCode } from "@utils/common";
+import { getSelectedCountryCode, getCountryCodeByLocationId } from "@utils/common";
 import moment from "moment";
+import GratuityCollapse from "./GratuityCollapse";
 
 function BookingSummaryRightPanel({
+  selectedLocation,
   recurringCharges,
   setIsShowRecurringCharges,
   isShowRecurringCharges,
@@ -70,6 +67,7 @@ function BookingSummaryRightPanel({
   const open = Boolean(anchorEl);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const countryCode = getCountryCodeByLocationId(selectedLocation?.locationId);
   const CUSTOM_GRATUITY_OPTIONS = [
     { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
     _get(CUSTOM_GRATUITY, `[1]`)
@@ -102,8 +100,6 @@ function BookingSummaryRightPanel({
     if (isValidInput) {
       if (gratuityType === GRATUITY.PERCENT) {
         setGratuityPercent(inputValue);
-      } else if (gratuityType === GRATUITY.DOLLAR) {
-        setGratuityPercent(0);
       }
       setCustomGratuityValue(inputValue);
     }
@@ -145,6 +141,10 @@ function BookingSummaryRightPanel({
       ? getPriceFormat(servicesTotalAmount) - calculatedDiscountAmount?.toFixed(2)
       : getPriceFormat(servicesTotalAmount) || 0;
 
+      console.log("Services ",services)
+      console.log("Services 1 ",selectedLocation)
+      console.log("Services 2 ",countryCode)
+      
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
@@ -548,96 +548,14 @@ function BookingSummaryRightPanel({
                 </IconButton>
               </Box>
             </Box>
-            <Collapse in={isOpenGratuity} timeout="auto" unmountOnExit>
-              <Box sx={{ display: "flex", gap: "12px" }}>
-                {GRATUITY_PERCENTAGES.map((item) => {
-                  return (
-                    <Box
-                      sx={
-                        gratuityPercent === item
-                          ? AppointmentStyles().gratuitySelected
-                          : AppointmentStyles().gratuityCollapseBox
-                      }
-                      key={item}
-                      onClick={() => {
-                        setGratuityType(GRATUITY.PERCENT);
-                        setGratuityPercent(item);
-                        setCustomGratuityValue("");
-                      }}
-                    >
-                      <Typography>{item}%</Typography>
-                    </Box>
-                  );
-                })}
-                <TextField
-                  value={customGratuityValue}
-                  type="number"
-                  placeholder={locales[language].CUSTOM}
-                  onChange={handleCustomGratuityChange}
-                  onFocus={() => {
-                    switch (gratuityType) {
-                      case GRATUITY.DOLLAR:
-                        return setGratuityType(GRATUITY.DOLLAR);
-                      case GRATUITY.PERCENT:
-                        return setGratuityType(GRATUITY.PERCENT);
-                      case GRATUITY.CASH:
-                        return setGratuityType(GRATUITY.PERCENT);
-                    }
-                  }}
-                  InputProps={{
-                    sx: { padding: "0px", height: "33px", maxWidth: "180px" },
-                    min: "0",
-                    step: "0.01",
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <FormControl>
-                          <Select
-                            labelId="select-label"
-                            value={getDefaultSelection(gratuityType)}
-                            onChange={(e) => {
-                              if (e.target.value) {
-                                setCustomGratuityValue(10);
-                                setGratuityPercent(10);
-                                if (e.target.value === GRATUITY.CUSTOM_PERCENTAGE) {
-                                  setGratuityType(GRATUITY.PERCENT);
-                                } else {
-                                  setGratuityType(GRATUITY.DOLLAR);
-                                }
-                              }
-                            }}
-                            sx={AppointmentStyles().customGratuityDropdown}
-                            MenuProps={CommonStyleConstants().selectDropDownBG}
-                          >
-                            {CUSTOM_GRATUITY_OPTIONS.map((item) => {
-                              return (
-                                <MenuItem key={item.value} value={item.key}>
-                                  {item.key}
-                                </MenuItem>
-                              );
-                            })}
-                          </Select>
-                        </FormControl>
-                      </InputAdornment>
-                    )
-                  }}
-                />
-
-                <Box
-                  sx={
-                    gratuityType === GRATUITY.CASH
-                      ? AppointmentStyles().gratuitySelected
-                      : AppointmentStyles().gratuityCollapseBox
-                  }
-                  onClick={() => {
-                    setGratuityType(GRATUITY.CASH);
-                    setGratuityPercent(0);
-                    setCustomGratuityValue(0);
-                  }}
-                >
-                  <Typography sx={AppointmentStyles().descriptionLabel}> {locales[language].CASH}</Typography>
-                </Box>
-              </Box>
-            </Collapse>
+            {isOpenGratuity && (
+              <GratuityCollapse
+                services={services}
+                countryCode={countryCode}
+                setGratuityPercent={setGratuityPercent}
+                language={language}
+              />
+            )}
           </Box>
         </Box>
         <Box
