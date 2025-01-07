@@ -313,8 +313,8 @@ const CalenderView = ({
               doesExist ? setShowAddEvent(true) : setShowAddEvent(false);
             }
             const position = {
-              x: event?.box?.x,
-              y: event?.box?.y
+              x: event?.box?.x || event?.bounds?.x,
+              y: event?.box?.y || event?.bounds?.y
             };
             setPopOverPosition(position);
             setSelectedEmptySlot(event);
