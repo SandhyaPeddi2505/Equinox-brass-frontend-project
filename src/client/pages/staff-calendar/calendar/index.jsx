@@ -54,6 +54,7 @@ import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { fetchPractitionersAvailability } from "@redux/slices/practitioner.slice";
+import PropTypes from 'prop-types';
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -1583,6 +1584,19 @@ const CalenderView = ({
       </Box>
     </>
   );
+};
+
+CalenderView.propTypes = {
+  event: PropTypes.shape({
+    bounds: PropTypes.shape({
+      x: PropTypes.number,
+      y: PropTypes.number,
+    }),
+    box: PropTypes.shape({
+      x: PropTypes.number,
+      y: PropTypes.number,
+    }),
+  }),
 };
 
 export default CalenderView;
