@@ -688,7 +688,11 @@ module.exports = {
     { id: "LE", name: "LE" },
     { id: "LMT", name: "LMT" },
     { id: "D", name: "D" },
-    { id: "WS", name: "WS" }
+    { id: "WS", name: "WS" },
+    { id: "ST", name: "ST" },
+    { id: "RMT", name: "RMT" },
+    { id: "BW", name: "BW" },
+    { id: "CMT", name: "CMT" }
   ],
   // sunday as 1
   RECURRENT_WEEK_VALUES: { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 1 },
