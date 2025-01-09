@@ -119,7 +119,7 @@ const AddNewServiceSummary = ({
             </Typography>
           </Item>}
         </Grid>
-        <Grid item xs={12} container spacing={2}>
+        {!isAddOn && <Grid item xs={12} container spacing={2}>
           <Item>
             <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].GRATUITY_US}
@@ -145,6 +145,7 @@ const AddNewServiceSummary = ({
             </Typography>
           </Item>
         </Grid>
+        }
         <Grid item xs={12} container spacing={2}>
           <Item>
             <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
