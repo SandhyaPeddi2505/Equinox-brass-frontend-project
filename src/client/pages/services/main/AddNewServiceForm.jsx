@@ -281,6 +281,7 @@ const AddNewServiceForm = ({
                     }}
                     variant="outlined"
                     fullWidth
+                    defaultValue={20}
                     {...register("gratuityUS", { min: 0 })}
                     onKeyDown={(event) => {
                       const key = event.key;
@@ -298,6 +299,7 @@ const AddNewServiceForm = ({
                     label={locales[language].GRATUITY_CAN}
                     variant="outlined"
                     fullWidth
+                    defaultValue={20}
                     {...register("gratuityCA", { min: 0 })}
                     onKeyDown={(event) => {
                       const key = event.key;
@@ -315,6 +317,7 @@ const AddNewServiceForm = ({
                     label={locales[language].GRATUITY_UK}
                     variant="outlined"
                     fullWidth
+                    defaultValue={12.5}
                     {...register("gratuityUK", { min: 0 })}
                     onKeyDown={(event) => {
                       const key = event.key;
