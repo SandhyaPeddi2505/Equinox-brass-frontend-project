@@ -237,6 +237,7 @@ const AddNewServiceForm = ({
               )}
             </Grid>
             {!isAddOn && (
+              <>
               <Grid item lg={6} md={6} mb={2}>
                 <TextField
                   label={locales[language].CLEANUP_TIME}
@@ -264,7 +265,6 @@ const AddNewServiceForm = ({
                   <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
                 )}
               </Grid>
-            )}
             <Grid item lg={6} md={6} mb={2}>
             </Grid>
             <Grid item lg={12} md={12} mb={2}>
@@ -332,6 +332,8 @@ const AddNewServiceForm = ({
                 </Grid>
               </Grid>
             </Grid>
+            </>
+            )}
             <Grid item lg={12} md={12} mb={2}>
               <TextField
                 label={locales[language].INSTRUCTIONS}

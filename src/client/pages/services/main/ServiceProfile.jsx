@@ -132,6 +132,12 @@ const ServiceProfile = ({
     obj.parentServiceId = Profile?.parentServiceId || 0;
     obj.displayName = obj.name;
     const duration = parseInt(obj.duration);
+    if (obj.eventServiceType === SERVICE_TYPES.ADDONS) {
+      delete obj.gratuityCA;
+      delete obj.gratuityUS;
+      delete obj.gratuityUK;
+    }
+
     /* commenting as per Brass-1049
     if (!serviceGrpCheck && duration < 15 && eventServiceType === SERVICE_TYPES.REGULAR) {
       dispatch(
@@ -386,7 +392,8 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid> */}
-                {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && (
+                {eventServiceType === SERVICE_TYPES.REGULAR && (
+                  <>
                   <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                     <Item sx={{ padding: "16px" }}>
                       <TextFieldInput
@@ -400,12 +407,12 @@ const ServiceProfile = ({
                       />
                     </Item>
                   </Grid>
-                )}
                 <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}></Grid>
                 <Grid item xs={2} sm={4} md={4} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                   <TextFieldInput
                         id="gratuityUS"
+                        defaultValue={20}
                         InputProps={{
                           endAdornment: (
                             <InputAdornment position="end">
@@ -434,6 +441,7 @@ const ServiceProfile = ({
                   <Item sx={{ padding: "16px" }}>
                   <TextFieldInput
                         id="gratuityCA"
+                        defaultValue={20}
                         InputProps={{
                           endAdornment: (
                             <InputAdornment position="end">
@@ -462,6 +470,7 @@ const ServiceProfile = ({
                   <Item sx={{ padding: "16px" }}>
                   <TextFieldInput
                         id="gratuityUK"
+                        defaultValue={12.5}
                         InputProps={{
                           endAdornment: (
                             <InputAdornment position="end">
@@ -486,6 +495,8 @@ const ServiceProfile = ({
                       />
                   </Item>
                 </Grid>
+                </>
+                )}
                 <Grid item xs={12} sm={12} md={12} sx={{ padding: 0 }}>
                   <Item sx={{ padding: "16px" }}>
                     <TextField
@@ -569,13 +580,13 @@ const ServiceProfile = ({
                 </Item>
               </Grid> */}
               {selectedServiceData?.eventServiceType === SERVICE_TYPES.REGULAR && (
+                <>
                 <Grid item xs={2} sm={4} md={4} p={0}>
                   <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                     <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME}</Typography>
                     <Typography sx={ServiceStyles().profileContent}>{Profile?.cleanupTime || "NA"}</Typography>
                   </Item>
                 </Grid>
-              )}
               <Grid item xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].GRATUITY_US}</Typography>
@@ -594,6 +605,8 @@ const ServiceProfile = ({
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.gratuityUK ? `${Profile?.gratuityUK} %`: ""}</Typography>
                 </Item>
               </Grid>
+              </>
+              )}
               <Grid item xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].INSTRUCTIONS}</Typography>
