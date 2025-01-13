@@ -237,6 +237,7 @@ const AddNewServiceForm = ({
               )}
             </Grid>
             {!isAddOn && (
+              <>
               <Grid item lg={6} md={6} mb={2}>
                 <TextField
                   label={locales[language].CLEANUP_TIME}
@@ -264,7 +265,6 @@ const AddNewServiceForm = ({
                   <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
                 )}
               </Grid>
-            )}
             <Grid item lg={6} md={6} mb={2}>
             </Grid>
             <Grid item lg={12} md={12} mb={2}>
@@ -281,6 +281,7 @@ const AddNewServiceForm = ({
                     }}
                     variant="outlined"
                     fullWidth
+                    defaultValue={20}
                     {...register("gratuityUS", { min: 0 })}
                     onKeyDown={(event) => {
                       const key = event.key;
@@ -298,6 +299,7 @@ const AddNewServiceForm = ({
                     label={locales[language].GRATUITY_CAN}
                     variant="outlined"
                     fullWidth
+                    defaultValue={20}
                     {...register("gratuityCA", { min: 0 })}
                     onKeyDown={(event) => {
                       const key = event.key;
@@ -315,6 +317,7 @@ const AddNewServiceForm = ({
                     label={locales[language].GRATUITY_UK}
                     variant="outlined"
                     fullWidth
+                    defaultValue={12.5}
                     {...register("gratuityUK", { min: 0 })}
                     onKeyDown={(event) => {
                       const key = event.key;
@@ -329,6 +332,8 @@ const AddNewServiceForm = ({
                 </Grid>
               </Grid>
             </Grid>
+            </>
+            )}
             <Grid item lg={12} md={12} mb={2}>
               <TextField
                 label={locales[language].INSTRUCTIONS}
