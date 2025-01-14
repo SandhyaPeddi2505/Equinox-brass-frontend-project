@@ -167,6 +167,25 @@ const BookingSummaryDialog = ({
   };
 
   const recurringDetails = multiRecurringPayload?.data;
+  useEffect(() => {
+    let gratuitySum = 0;
+    services.map((item, index) => {
+      switch (countryCode) {
+        case "US":
+          gratuitySum += item?.gratuityUS || 0;
+          break;
+        case "UK":
+          gratuitySum += item?.gratuityUK || 0;
+          break;
+        case "CA":
+          gratuitySum += item?.gratuityCA || 0;
+          break;
+      }
+    });
+    if(gratuitySum > 0){
+      setGratuityPercent(gratuitySum);
+    }
+  }, []);
   // calculating gratuity
   useEffect(() => {
     if (gratuityType === GRATUITY.CASH) {

@@ -9,18 +9,18 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 const GratuityCollapse = ({
   services,
   countryCode,
+  setGratuityType,
+  gratuityType,
   setGratuityPercent,
   language
 }) => {
   const [gratuityPercentages, setGratuityPercentages] = useState(
-    services.map(() => 0)
+    services.map(() => {})
   );
   const [customGratuityValues, setCustomGratuityValues] = useState(
     services.map(() => "")
   );
-  const [gratuityTypes, setGratuityTypes] = useState(
-    services.map(() => 'PERCENT')
-  );
+ 
 
   const handleGratuityPercentChange = (index, value) => {
     const newGratuityPercentages = [...gratuityPercentages];
@@ -47,10 +47,8 @@ const GratuityCollapse = ({
     updateTotalGratuity(gratuityPercentages, newCustomGratuityValues);
   };
 
-  const handleGratuityTypeChange = (index, type) => {
-    const newGratuityTypes = [...gratuityTypes];
-    newGratuityTypes[index] = type;
-    setGratuityTypes(newGratuityTypes);
+  const handleGratuityTypeChange = () => {
+    setGratuityType(GRATUITY.PERCENT);
   };
   const updateTotalGratuity = (percentages, customValues) => {
     const totalGratuity = percentages.reduce((acc, val) => acc + val, 0) + customValues.reduce((acc, val) => acc + parseFloat(val || 0), 0);
@@ -77,7 +75,6 @@ const GratuityCollapse = ({
             gratuity = item.gratuityCA;
             break;
         }
-        console.log("GratuityCollapse 3", gratuity);
         return (
           <div key={item.id}>
             <Typography sx={{ paddingTop: "5px", paddingBottom: "5px" }}>
@@ -88,12 +85,12 @@ const GratuityCollapse = ({
                 <Box
                   key={`${percentage}_${index}`}
                   sx={
-                    gratuityPercentages[index] === percentage
+                    gratuityPercentages[index] === percentage && gratuityType === GRATUITY.PERCENT
                       ? AppointmentStyles().gratuitySelected
                       : AppointmentStyles().gratuityCollapseBox
                   }
                   onClick={() => {
-                    handleGratuityTypeChange(index, GRATUITY.PERCENT);
+                    handleGratuityTypeChange();
                     handleGratuityPercentChange(index, percentage);
                   }}
                 >
@@ -101,11 +98,14 @@ const GratuityCollapse = ({
                 </Box>
               ))}
               <TextField
-                value={customGratuityValues[index]}
+                value={customGratuityValues[index] || gratuity}
                 type="number"
                 placeholder={locales[language].CUSTOM}
                 onChange={(event) => handleCustomGratuityChange(index, event)}
-                onFocus={() => handleGratuityTypeChange(index, GRATUITY.PERCENT)}
+                onFocus={(event) => {
+                  handleGratuityTypeChange();
+                  handleCustomGratuityChange(index, event);
+                }}
                 InputProps={{
                   sx: { padding: "2px", height: "33px", maxWidth: "180px" },
                   min: "0",
@@ -117,22 +117,6 @@ const GratuityCollapse = ({
                   )
                 }}
               />
-              <Box
-                sx={
-                  gratuityTypes[index] === 'CASH'
-                    ? AppointmentStyles().gratuitySelected
-                    : AppointmentStyles().gratuityCollapseBox
-                }
-                onClick={() => {
-                  handleGratuityTypeChange(index, 'CASH');
-                  handleGratuityPercentChange(index, 0);
-                  handleCustomGratuityChange(index, { target: { value: 0 } });
-                }}
-              >
-                <Typography sx={AppointmentStyles().descriptionLabel}>
-                  {locales[language].CASH}
-                </Typography>
-              </Box>
             </Box>
           </div>
         );

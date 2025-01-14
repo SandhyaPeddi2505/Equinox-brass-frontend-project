@@ -141,9 +141,8 @@ function BookingSummaryRightPanel({
       ? getPriceFormat(servicesTotalAmount) - calculatedDiscountAmount?.toFixed(2)
       : getPriceFormat(servicesTotalAmount) || 0;
 
-      console.log("Services ",services)
-      console.log("Services 1 ",selectedLocation)
-      console.log("Services 2 ",countryCode)
+      console.log("Services ",gratuityType);
+      console.log("Services 1 ",gratuityPercent);
       
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
@@ -529,9 +528,25 @@ function BookingSummaryRightPanel({
               }}
             >
               <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].GRATUITY}</Typography>
+              <Box
+                sx={
+                  gratuityType === GRATUITY.CASH
+                    ? AppointmentStyles().gratuityInCashSelected
+                    : AppointmentStyles().gratuityInCashCollapseBox
+                }
+                onClick={() => {
+                  setGratuityType(GRATUITY.CASH);
+                  // handleGratuityPercentChange(index, 0);
+                  // handleCustomGratuityChange(index, { target: { value: 0 } });
+                }}
+              >
+                <Typography sx={AppointmentStyles().descriptionLabel}>
+                  {locales[language].GRATUITY_IN_CASH}
+                </Typography>
+              </Box>
               <Box sx={{ display: "flex", gap: "12px" }}>
                 <Typography>
-                  {GRATUITY_PERCENTAGES.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
+                  {gratuityType === GRATUITY.PERCENT
                     ? `(${gratuityPercent}%)`
                     : ""}{" "}
                   {currencyCode}
@@ -552,6 +567,8 @@ function BookingSummaryRightPanel({
               <GratuityCollapse
                 services={services}
                 countryCode={countryCode}
+                setGratuityType={setGratuityType}
+                gratuityType={gratuityType}
                 setGratuityPercent={setGratuityPercent}
                 language={language}
               />

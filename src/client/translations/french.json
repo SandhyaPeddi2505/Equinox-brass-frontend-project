@@ -397,6 +397,8 @@
   "SELECT_DATE_TIME": "Sélectionnez la date et l'heure",
   "ADD_MORE": "Ajouter plus",
   "SUB_TOTAL": "Sous-total",
+  "CASH": "Espèces",
+  "GRATUITY_IN_CASH": "Pourboire en espèces",
   "RECURRING_EVENT": "Événement récurrent",
   "PRACTITIONERS": "Praticiennes",
   "PRACTITIONER_NAME": "Nom du praticien",
