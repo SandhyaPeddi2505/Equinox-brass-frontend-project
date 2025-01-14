@@ -28,8 +28,7 @@ function EditBookingSummary({
   selectedDiscount,
   setSelectedDiscount,
   taxWithDiscount,
-  setInitialDiscountValue,
-  handleEmailSettingChange
+  setInitialDiscountValue
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
@@ -57,18 +56,7 @@ function EditBookingSummary({
   const [subTotal, setSubTotal] = useState(0);
   const [grandTotal, setGrandTotal] = useState(0);
   const [totalTax, setTotalTax] = useState(0);
-  const [sendConfirmation, setSendConfirmation] = useState(true);
-  const [sendReminder, setSendReminder] = useState(true);
-
-  const handleSendConfirmationChange = (event) => {
-    setSendConfirmation(event.target.checked);
-    handleEmailSettingChange('sendConfirmation', event.target.checked);
-  };
-
-  const handleSendReminderChange = (event) => {
-    setSendReminder(event.target.checked);
-    handleEmailSettingChange('sendReminder', event.target.checked);
-  };
+ 
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -408,53 +396,13 @@ function EditBookingSummary({
         <Grid item lg={12}>
           <Divider></Divider>
         </Grid>
-        <Grid item lg={12}>
-          <Box sx={AppointmentStyles().emailSettingWrapper}>
-              <Box sx={AppointmentStyles().emailSettingBlocks}>
-                  <img src={EmailIcon} alt="email icon" />
-                  <Typography sx={AppointmentStyles().notesTitle}>{locales[language].EMAIL}</Typography>
-              </Box>
-              <Box sx={AppointmentStyles().emailSettingBlocks}>
-                  <Typography>{locales[language].SEND_CONFIRMATION}</Typography>
-                  <Switch  
-                  sx={{
-                      ".Mui-checked": {
-                          ".MuiSwitch-thumb": {
-                          color: "#8C71DF"
-                          },
-                          ".MuiSwitch-track": {
-                          backgroundColor: "rgba(132, 133, 143, 0.8)"
-                          }
-                      }
-                  }} 
-                  checked={sendConfirmation} onChange={handleSendConfirmationChange}
-                  />
-              </Box>
-              <Box sx={AppointmentStyles().emailSettingBlocks}>
-                  <Typography>{locales[language].SEND_REMINDER}</Typography>
-                  <Switch sx={{
-                      ".Mui-checked": {
-                          ".MuiSwitch-thumb": {
-                          color: "#8C71DF"
-                          },
-                          ".MuiSwitch-track": {
-                          backgroundColor: "rgba(132, 133, 143, 0.8)"
-                          }
-                      }
-                  }} 
-                  checked={sendReminder} onChange={handleSendReminderChange} 
-                  />
-              </Box>
-          </Box>
-        </Grid>
       </Grid>
     </Box>
   );
 }
 
 EditBookingSummary.propTypes = {
-  setInitialDiscountValue: PropTypes.func.isRequired,
-  handleEmailSettingChange: PropTypes.func.isRequired,
+  setInitialDiscountValue: PropTypes.func.isRequired
 };
 
 export default EditBookingSummary;
