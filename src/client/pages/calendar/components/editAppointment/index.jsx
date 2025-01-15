@@ -96,7 +96,9 @@ function EditExistingServices({
       },
       modifiedBy: createdBy,
       appointmentId: appointmentDetails?.appointmentId,
-      isRebookEvent: appointmentDetails?.isRebookEvent
+      isRebookEvent: appointmentDetails?.isRebookEvent,
+      sendConfirmation: appointmentDetails?.sendConfirmation ?? true,
+      sendReminder: appointmentDetails?.sendReminder ?? true,
     };
     setIsLoading(true);
     dispatch(editAppointmentServices(payload))
@@ -301,6 +303,8 @@ function EditExistingServices({
 EditExistingServices.propTypes = {
   appointmentDetails: PropTypes.shape({
     isRebookEvent: PropTypes.bool,
+    sendConfirmation: PropTypes.bool,
+    sendReminder: PropTypes.bool,
   }),
 };
 
