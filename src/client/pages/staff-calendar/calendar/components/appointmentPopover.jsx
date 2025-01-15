@@ -67,8 +67,8 @@ function AppointmentPopover({
   const [timeRange, setTimeRange] = useState([]);
   const totalDateCount = 14;
   const [emailSettingValues, setEmailSettingValues] = useState({
-    sendConfirmation: true,
-    sendReminder: true,
+    sendConfirmation: selectedEvent?.sendConfirmation ?? true,
+    sendReminder: selectedEvent?.sendReminder ?? true,
   });
   const handleEmailSettingChange = (emailSettingName, value) => {
     setEmailSettingValues((prevState) => ({
@@ -574,7 +574,7 @@ function AppointmentPopover({
           </Grid>
         </Box>
         <Box sx={CalendarStyles().serviceContainer}>
-          <EmailSettings onChange={handleEmailSettingChange} isQuickReschedule={true}/>
+          <EmailSettings onChange={handleEmailSettingChange} isQuickReschedule={true} defaultValues={emailSettingValues}/>
         </Box>
         <Box sx={CalendarStyles().serviceContainer}>
           {selectedEvent?.otherAppointmentTypeId === 0 && (
