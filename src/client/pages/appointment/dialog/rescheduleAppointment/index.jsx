@@ -68,8 +68,8 @@ const RescheduleAppointment = ({
   const [reccuringData, setReccuringData] = useState(null);
   const [selectedReccuringValues, setSelectedReccuringValues] = useState(null);
   const [emailSettingValues, setEmailSettingValues] = useState({
-    sendConfirmation: true,
-    sendReminder: true,
+    sendConfirmation: appointmentDetails?.sendConfirmation ?? true,
+    sendReminder: appointmentDetails?.sendReminder ?? true,
   });
 
   useEffect(() => {
@@ -342,7 +342,7 @@ const RescheduleAppointment = ({
             { 
               !isRecurringReschedule ? 
                 <Grid item md={12} sx={{ paddingTop: "20px" }}>
-                  <EmailSettings onChange={handleEmailSettingChange} />
+                  <EmailSettings onChange={handleEmailSettingChange} defaultValues={emailSettingValues} />
                 </Grid>
               : ""
             }
@@ -370,6 +370,8 @@ RescheduleAppointment.propTypes = {
   appointmentDetails: PropTypes.shape({
     appointmentId: PropTypes.number.isRequired,
     isRebookEvent: PropTypes.bool,
+    sendConfirmation: PropTypes.bool,
+    sendReminder: PropTypes.bool,
   })
 };
 
