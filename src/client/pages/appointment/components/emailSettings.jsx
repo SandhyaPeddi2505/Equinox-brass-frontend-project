@@ -6,11 +6,11 @@ import EmailIcon from "@assets/images/svg/email-icon.svg";
 import { locales } from "@translations";
 import PropTypes from 'prop-types';
 
-const EmailSettings = ({ onChange, isQuickReschedule }) => {
+const EmailSettings = ({ onChange, isQuickReschedule, defaultValues }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [sendConfirmation, setSendConfirmation] = useState(true);
-  const [sendReminder, setSendReminder] = useState(true);
+  const [sendConfirmation, setSendConfirmation] = useState(defaultValues?.sendConfirmation ?? true);
+  const [sendReminder, setSendReminder] = useState(defaultValues?.sendReminder ?? true);
 
   const handleSendConfirmationChange = (event) => {
     setSendConfirmation(event.target.checked);
@@ -21,7 +21,6 @@ const EmailSettings = ({ onChange, isQuickReschedule }) => {
     setSendReminder(event.target.checked);
     onChange('sendReminder', event.target.checked);
   };
-
   const renderEmaiIcon = () => {
     if(isQuickReschedule)
     {
@@ -82,6 +81,9 @@ const EmailSettings = ({ onChange, isQuickReschedule }) => {
 EmailSettings.propTypes = {
   onChange: PropTypes.func.isRequired,
   isQuickReschedule: PropTypes.bool.isRequired,
+  defaultValues: PropTypes.shape({
+    sendConfirmation: PropTypes.bool,
+    sendReminder: PropTypes.bool,
+  }),
 };
-
 export default EmailSettings;
