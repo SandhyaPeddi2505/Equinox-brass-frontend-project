@@ -365,6 +365,39 @@ const AppointmentStyles = () => {
     border: "1px solid rgba(0, 0, 0, 0.12)",
     height: "33px"
   };
+
+  const gratuitySelected = {
+    width: "10%",
+    paddingLeft: "12px",
+    paddingRight: "40px",
+    paddingTop: "6px",
+    paddingBottom: "6px",
+    border: "1px solid #6391FC",
+    height: "33px"
+  };
+
+  const gratuityInCashCollapseBox = {
+    width: "25%",
+    paddingLeft: "0px",
+    paddingRight: "0px",
+    paddingTop: "2px",
+    paddingBottom: "2px",
+    border: "1px solid rgba(0, 0, 0, 0.12)",
+    height: "23px",
+    textAlign: "center",
+    cursor: "pointer"
+  };
+  const gratuityInCashSelected = {
+    width: "25%",
+    paddingLeft: "0px",
+    paddingRight: "0px",
+    paddingTop: "2px",
+    paddingBottom: "2px",
+    border: "1px solid #6391FC",
+    height: "23px",
+    textAlign: "center",
+    cursor: "pointer"
+  };
   const gratuityCustomBox = {
     width: "10%",
     paddingLeft: "5px",
@@ -766,15 +799,6 @@ const AppointmentStyles = () => {
       color: "#6391FC"
     }
   };
-  const gratuitySelected = {
-    width: "10%",
-    paddingLeft: "12px",
-    paddingRight: "40px",
-    paddingTop: "6px",
-    paddingBottom: "6px",
-    border: "1px solid #6391FC",
-    height: "33px"
-  };
   const appointmentDialogContent = { paddingLeft: "0px", paddingTop: "0px" };
   const appointmentBox = { backgroundColor: "#FAFAFA", borderRadius: 10 };
   const appointmentDialogWrapper = {
@@ -1066,6 +1090,8 @@ const AppointmentStyles = () => {
     deactiveTabGroup,
     activeSlotButton,
     gratuitySelected,
+    gratuityInCashCollapseBox,
+    gratuityInCashSelected,
     appointmentDialogContent,
     appointmentBox,
     appointmentDialogWrapper,
