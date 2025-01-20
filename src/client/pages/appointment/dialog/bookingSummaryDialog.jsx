@@ -61,7 +61,6 @@ const BookingSummaryDialog = ({
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const [servicesTotalAmount, setServicesTotalAmount] = useState(0);
-  const [customGratuityValue, setCustomGratuityValue] = useState(0);
   const [servicesWithRecurring, setServicesWithRecurring] = useState([]);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const [cardSelected, setCardSelected] = useState(null);
@@ -78,6 +77,7 @@ const BookingSummaryDialog = ({
     sendConfirmation: true,
     sendReminder: true,
   });
+  const [gratuityComponentMeta, setGratuityComponentMeta] = useState(services.map(() => []));
   const handleEmailSettingChange = (emailSettingName, value) => {
     setEmailSettingValues((prevState) => ({
       ...prevState,
@@ -167,45 +167,18 @@ const BookingSummaryDialog = ({
   };
 
   const recurringDetails = multiRecurringPayload?.data;
-  useEffect(() => {
-    let gratuitySum = 0;
-    services.map((item, index) => {
-      switch (countryCode) {
-        case "US":
-          gratuitySum += item?.gratuityUS || 0;
-          break;
-        case "UK":
-          gratuitySum += item?.gratuityUK || 0;
-          break;
-        case "CA":
-          gratuitySum += item?.gratuityCA || 0;
-          break;
-      }
-    });
-    if(gratuitySum > 0){
-      setGratuityPercent(gratuitySum);
-    }
-  }, []);
   // calculating gratuity
   useEffect(() => {
     if (gratuityType === GRATUITY.CASH) {
       setGratuityAmount(0);
     } else if (servicesTotalAmount > 0 && gratuityType === GRATUITY.PERCENT && gratuityPercent) {
-      setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
-    } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
-      let totalAppointmentCount = 0;
-      services.map((service) => {
-        if (recurringDetails?.length) {
-          totalAppointmentCount = totalAppointmentCount + (getAppointmentCount(service.id) || 1);
-        } else {
-          totalAppointmentCount++;
-        }
-      });
-      setGratuityAmount(getPriceFormat(Number(customGratuityValue)) * totalAppointmentCount);
+      // Sum up the amountWithGratuity from gratuityComponentMeta
+      const totalGratuityAmount = gratuityComponentMeta.reduce((acc, curr) => acc + curr.amountWithGratuity, 0);
+      setGratuityAmount(totalGratuityAmount);
     } else {
       setGratuityAmount(0);
     }
-  }, [gratuityPercent, gratuityType, customGratuityValue, servicesTotalAmount]);
+  }, [gratuityPercent, gratuityType, gratuityComponentMeta, servicesTotalAmount]);
 
   // calculating total recurring charges for services
   useEffect(() => {
@@ -328,6 +301,7 @@ const BookingSummaryDialog = ({
     events: services?.length
       ? services.map((service) => {
           const serviceId = service.id;
+          const gratuityCompoentMetaService = gratuityComponentMeta.find(service => service.serviceId === serviceId);
           const serviceRecurring =
             multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
           const recurringData = serviceRecurring?.recurring;
@@ -356,7 +330,7 @@ const BookingSummaryDialog = ({
                   paySourceId,
                   gratuity: {
                     typeId: getGratuityType(gratuityType?.toLowerCase()),
-                    value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
+                    value: getGratuityType(gratuityType?.toLowerCase()) === 1 ? 0 : gratuityCompoentMetaService?.customGratuityPercent.toString() || gratuityCompoentMetaService?.gratuityPercent.toString()
                   },
                   discountCode: Number(selectedDiscount?.discountCodeId) || null
                 }
@@ -495,8 +469,6 @@ const BookingSummaryDialog = ({
                     isOpenGratuity={isOpenGratuity}
                     setIsOpenGratuity={setIsOpenGratuity}
                     services={services}
-                    setCustomGratuityValue={setCustomGratuityValue}
-                    customGratuityValue={customGratuityValue}
                     handleAddOnChange={handleAddOnChange}
                     recurringDetails={recurringDetails}
                     gratuityPercent={gratuityPercent}
@@ -512,6 +484,8 @@ const BookingSummaryDialog = ({
                     grandTotalValue={grandTotalValue}
                     totalServiceAmountForSingleOccurance={totalServiceAmountForSingleOccurance}
                     discountData={discountDetails}
+                    gratuityComponentMeta={gratuityComponentMeta}
+                    setGratuityComponentMeta={setGratuityComponentMeta}
                   />
                 </Grid>
                 <Grid item lg={5} md={12}>
