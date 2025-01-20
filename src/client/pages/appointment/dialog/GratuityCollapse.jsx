@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import { Box, InputAdornment, TextField, Typography } from "@mui/material";
 import { GRATUITY, GRATUITY_PERCENTAGES } from "@config/app-config";
 import { getFullServiceName, calculateGratuityAmount } from "@utils/appointment";
@@ -93,6 +94,17 @@ const GratuityCollapse = ({
       })}
     </>
   );
+};
+
+GratuityCollapse.propTypes = {
+  services: PropTypes.array.isRequired,
+  setGratuityType: PropTypes.func.isRequired,
+  gratuityType: PropTypes.string.isRequired,
+  setGratuityPercent: PropTypes.func.isRequired,
+  language: PropTypes.string.isRequired,
+  gratuityComponentMeta: PropTypes.array.isRequired,
+  setGratuityComponentMeta: PropTypes.func.isRequired,
+  servicesWithRecurring: PropTypes.array.isRequired
 };
 
 export default GratuityCollapse;

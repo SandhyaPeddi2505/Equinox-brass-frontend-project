@@ -26,6 +26,7 @@ import { getServicePackageNote } from "@utils/appointmentTabs";
 import { getSelectedCountryCode, getCountryCodeByLocationId } from "@utils/common";
 import moment from "moment";
 import GratuityCollapse from "./GratuityCollapse";
+import PropTypes from 'prop-types';
 
 function BookingSummaryRightPanel({
   selectedLocation,
@@ -546,8 +547,6 @@ function BookingSummaryRightPanel({
                 }
                 onClick={() => {
                   setGratuityType(GRATUITY.CASH);
-                  // handleGratuityPercentChange(index, 0);
-                  // handleCustomGratuityChange(index, { target: { value: 0 } });
                 }}
               >
                 <Typography sx={AppointmentStyles().descriptionLabel}>
@@ -612,5 +611,42 @@ function BookingSummaryRightPanel({
     </Paper>
   );
 }
+
+BookingSummaryRightPanel.propTypes = {
+  selectedLocation: PropTypes.shape({
+    locationId: PropTypes.string,
+  }),
+  discountData: PropTypes.shape({
+    discounts: PropTypes.arrayOf(PropTypes.shape({
+      discountCodeId: PropTypes.string,
+      name: PropTypes.string,
+    })),
+  }),
+  gratuityComponentMeta: PropTypes.arrayOf(PropTypes.shape({
+    serviceId: PropTypes.string,
+    basePrice: PropTypes.number,
+    customGratuityPercent: PropTypes.number,
+    gratuityPercent: PropTypes.number,
+    amountWithGratuity: PropTypes.number,
+  })),
+  setGratuityComponentMeta: PropTypes.func,
+  services: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.string,
+    basePrice: PropTypes.number,
+    gratuityUS: PropTypes.number,
+    gratuityUK: PropTypes.number,
+    gratuityCA: PropTypes.number,
+    addOns: PropTypes.arrayOf(PropTypes.shape({
+      id: PropTypes.string,
+      name: PropTypes.string,
+      isPackageAddon: PropTypes.bool,
+      quantity: PropTypes.number,
+      rate: PropTypes.number,
+      tax: PropTypes.shape({
+        tax: PropTypes.number,
+      }),
+    })),
+  })),
+};
 
 export default BookingSummaryRightPanel;

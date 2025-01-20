@@ -26,6 +26,7 @@ import { convertDateToUTC } from "@utils/date";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import axios from "axios";
+import PropTypes from 'prop-types';
 
 const BookingSummaryDialog = ({
   open,
@@ -546,4 +547,14 @@ const BookingSummaryDialog = ({
     </Dialog>
   );
 };
+
+BookingSummaryDialog.propTypes = {
+  bookingSummaryData: PropTypes.shape({
+    location: PropTypes.object,
+  }),
+  services: PropTypes.arrayOf(PropTypes.shape({
+    map: PropTypes.func,
+  }))
+};
+
 export default BookingSummaryDialog;
