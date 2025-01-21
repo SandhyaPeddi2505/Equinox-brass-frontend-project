@@ -13,7 +13,7 @@ import React, { useEffect, useState } from "react";
 import { CUSTOM_GRATUITY, GRATUITY } from "@config/app-config";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 import { find as _find, first as _first, get as _get, isEmpty } from "lodash";
-import { getFullServiceName, getPriceFormat, calculateGratuityAmount } from "@utils/appointment";
+import { getFullServiceName, getPriceFormat } from "@utils/appointment";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
 import InfoIcon from "@assets/images/svg/info-icon.svg";
@@ -45,7 +45,6 @@ function BookingSummaryRightPanel({
   services,
   handleAddOnChange,
   gratuityPercent,
-  setGratuityPercent,
   gratuityType,
   setGratuityType,
   recurringDetails,
@@ -128,33 +127,6 @@ function BookingSummaryRightPanel({
     discountAmount > 0
       ? getPriceFormat(servicesTotalAmount) - calculatedDiscountAmount?.toFixed(2)
       : getPriceFormat(servicesTotalAmount) || 0;
-
-  
-  useEffect(() => {
-    const serviceWithGratuity = [];
-    const gratuityValues = services.map((item) => {
-      let amountWithGratuity = 0   
-      switch (countryCode) {
-        case "US":
-          amountWithGratuity = calculateGratuityAmount(item?.gratuityUS, item?.basePrice, servicesWithRecurring, item?.id);
-          serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityUS || 0, gratuityPercent: 0, amountWithGratuity });
-          return item?.gratuityUS || 0;
-        case "UK":
-          amountWithGratuity = calculateGratuityAmount(item?.gratuityUK, item?.basePrice, servicesWithRecurring, item?.id);
-          serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityUK || 0, gratuityPercent: 0, amountWithGratuity });
-          return item?.gratuityUK || 0;
-        case "CA":
-          amountWithGratuity = calculateGratuityAmount(item?.gratuityCA, item?.basePrice, servicesWithRecurring, item?.id);
-          serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityCA || 0, gratuityPercent: 0, amountWithGratuity });
-          return item?.gratuityCA || 0;
-        default:
-          return serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: 0, gratuityPercent: 0, amountWithGratuity });;
-      }
-    });
-    setGratuityComponentMeta(serviceWithGratuity);
-    const gratuitySum = gratuityValues.reduce((acc, val) => acc + val, 0);
-    setGratuityPercent(gratuitySum);
-  }, [isOpenGratuity, services, servicesWithRecurring]);
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
@@ -559,7 +531,7 @@ function BookingSummaryRightPanel({
                     ? `(${gratuityPercent}%)`
                     : ""}{" "}
                   {currencyCode}
-                  {gratuityAmount}
+                  {gratuityAmount.toFixed(2)}
                 </Typography>
 
                 <IconButton
@@ -577,7 +549,6 @@ function BookingSummaryRightPanel({
                 services={services}
                 setGratuityType={setGratuityType}
                 gratuityType={gratuityType}
-                setGratuityPercent={setGratuityPercent}
                 language={language}
                 gratuityComponentMeta={gratuityComponentMeta}
                 setGratuityComponentMeta={setGratuityComponentMeta}

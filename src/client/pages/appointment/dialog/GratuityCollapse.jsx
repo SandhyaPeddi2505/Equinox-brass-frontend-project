@@ -11,36 +11,32 @@ const GratuityCollapse = ({
   services,
   setGratuityType,
   gratuityType,
-  setGratuityPercent,
   language,
   gratuityComponentMeta,
   setGratuityComponentMeta,
   servicesWithRecurring
 }) => {
-  const handleGratuityCalculationChange = (index, gratuityPercent, isCustom) => {
+  const handleGratuityCalculationChange = (index, gratuityPercent, isCustom, addOns) => {
     const newGratuityComponent = [...gratuityComponentMeta];
     const service = newGratuityComponent[index];
-    if(isCustom){
+    if (isCustom) {
       service.customGratuityPercent = gratuityPercent;
       service.gratuityPercent = '';
-    }else{
+    } else {
       service.customGratuityPercent = '';
       service.gratuityPercent = gratuityPercent;
     }
-    service.amountWithGratuity = calculateGratuityAmount(gratuityPercent, service?.basePrice, servicesWithRecurring, service?.serviceId); 
+    const recurringService = servicesWithRecurring.find(recurring => recurring.serviceId === service?.serviceId);
+    let totalRecuringAppointments = 0;
+    if (recurringService && Object.keys(recurringService).length > 0) {
+      totalRecuringAppointments = recurringService.appointmentCount;
+    }
+    service.amountWithGratuity = calculateGratuityAmount(gratuityPercent, service?.basePrice, totalRecuringAppointments, addOns);
     setGratuityComponentMeta(newGratuityComponent);
-    updateTotalGratuity(newGratuityComponent);
   };
 
   const handleGratuityTypeChange = () => {
     setGratuityType(GRATUITY.PERCENT);
-  };
-  const updateTotalGratuity = (gratuityComponentMeta) => {
-    const totalGratuity = gratuityComponentMeta.reduce((acc, service) => {
-      const gratuityValue = Number(service.customGratuityPercent) || Number(service.gratuityPercent);
-      return acc + gratuityValue;
-    }, 0);
-    setGratuityPercent(totalGratuity);
   };
   return (
     <>
@@ -62,7 +58,7 @@ const GratuityCollapse = ({
                   }
                   onClick={() => {
                     handleGratuityTypeChange();
-                    handleGratuityCalculationChange(index, percentage, false);
+                    handleGratuityCalculationChange(index, percentage, false, item?.addOns);
                   }}
                 >
                   <Typography>{percentage}%</Typography>
@@ -72,15 +68,16 @@ const GratuityCollapse = ({
                 value={gratuityCompoentMetaService?.customGratuityPercent}
                 type="number"
                 placeholder={locales[language].CUSTOM}
-                onChange={(event) => handleGratuityCalculationChange(index, event.target.value, true)}
+                onChange={(event) => handleGratuityCalculationChange(index, event.target.value, true, item?.addOns)}
                 onFocus={(event) => {
                   handleGratuityTypeChange();
-                  handleGratuityCalculationChange(index, event.target.value, true);
+                  handleGratuityCalculationChange(index, event.target.value, true, item?.addOns);
                 }}
                 InputProps={{
                   sx: { padding: "2px", height: "33px", maxWidth: "180px" },
                   min: "0",
                   step: "0.01",
+                  inputProps: { min: 0 },
                   endAdornment: (
                     <InputAdornment position="end">
                       <PercentIcon />
@@ -100,7 +97,6 @@ GratuityCollapse.propTypes = {
   services: PropTypes.array.isRequired,
   setGratuityType: PropTypes.func.isRequired,
   gratuityType: PropTypes.string.isRequired,
-  setGratuityPercent: PropTypes.func.isRequired,
   language: PropTypes.string.isRequired,
   gratuityComponentMeta: PropTypes.array.isRequired,
   setGratuityComponentMeta: PropTypes.func.isRequired,
