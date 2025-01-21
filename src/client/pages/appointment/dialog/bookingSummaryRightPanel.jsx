@@ -9,7 +9,7 @@ import {
   Typography,
   Menu
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { CUSTOM_GRATUITY, GRATUITY } from "@config/app-config";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 import { find as _find, first as _first, get as _get, isEmpty } from "lodash";
@@ -618,6 +618,7 @@ BookingSummaryRightPanel.propTypes = {
       }),
     })),
   })),
+  gratuityAmount: PropTypes.number, 
 };
 
 export default BookingSummaryRightPanel;
