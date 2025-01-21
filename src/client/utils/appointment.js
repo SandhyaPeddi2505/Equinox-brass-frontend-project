@@ -602,3 +602,11 @@ export const calculateDiscount = (discount, amount, recurring) => {
     return { discountedTotal: 0, discountedAmount: 0 };
   }
 };
+export const calculateGratuityAmount = (gratuity, basePrice, servicesWithRecurring, serviceId) => {
+    const recurringService = servicesWithRecurring.find(recurring => recurring.serviceId === serviceId);
+    if (recurringService && Object.keys(recurringService).length > 0) {
+      return (gratuity * basePrice * recurringService.appointmentCount) / 100;
+    }
+    return (gratuity * basePrice) / 100;
+  };
+  

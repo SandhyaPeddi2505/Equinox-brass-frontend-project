@@ -24,12 +24,12 @@ const EmailSettings = ({ onChange, isQuickReschedule, defaultValues }) => {
   const renderEmaiIcon = () => {
     if(isQuickReschedule)
     {
-        return <Typography sx={{fontSize: "12px"}}>{locales[language].EMAIL}</Typography>;
+        return <Typography sx={{fontSize: "12px"}}>{locales[language].EMAILS}</Typography>;
     } else {
         return (
             <>
                 <img src={EmailIcon} alt="email icon" />
-                <Typography sx={AppointmentStyles().notesTitle}>{locales[language].EMAIL}</Typography>
+                <Typography sx={AppointmentStyles().notesTitle}>{locales[language].EMAILS}</Typography>
             </>
         )
     }
