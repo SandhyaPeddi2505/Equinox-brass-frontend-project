@@ -602,11 +602,13 @@ export const calculateDiscount = (discount, amount, recurring) => {
     return { discountedTotal: 0, discountedAmount: 0 };
   }
 };
-export const calculateGratuityAmount = (gratuity, basePrice, servicesWithRecurring, serviceId) => {
-    const recurringService = servicesWithRecurring.find(recurring => recurring.serviceId === serviceId);
-    if (recurringService && Object.keys(recurringService).length > 0) {
-      return (gratuity * basePrice * recurringService.appointmentCount) / 100;
-    }
-    return (gratuity * basePrice) / 100;
-  };
-  
+export const calculateGratuityAmount = (gratuity, basePrice, totalRecuringAppointments, addons) => {
+  if (addons && addons.length > 0) {
+    const addonsTotalRate = addons.reduce((sum, addon) => sum + addon.rate, 0);
+    basePrice += addonsTotalRate;
+  }
+  if (totalRecuringAppointments > 0) {
+    return (gratuity * basePrice * totalRecuringAppointments) / 100;
+  }
+  return (gratuity * basePrice) / 100;
+};
