@@ -1005,6 +1005,9 @@ PaymentDetails.propTypes = {
   isPenaltyChecked: PropTypes.bool.isRequired,
   servicePackageData: PropTypes.array.isRequired,
   setIsGratuityUpdated: PropTypes.func.isRequired,
-  countryCode: PropTypes.string.isRequired
+  countryCode: PropTypes.string.isRequired,
+  isCheckIn: PropTypes.bool.isRequired,
+  setGratuityPercent: PropTypes.func.isRequired,
+  gratuityPercent: PropTypes.number.isRequired
 };
 export default PaymentDetails;
