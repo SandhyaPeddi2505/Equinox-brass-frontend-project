@@ -22,7 +22,7 @@ import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import Notes from "./tabs/notes";
-import { PERMISSIONS, TIME_FORMAT } from "@config/app-config";
+import { PERMISSIONS, TIME_FORMAT, GRATUITY } from "@config/app-config";
 import PaymentDetails from "./paymentDetails";
 import ProfileDetails from "./tabs/profileDetails";
 import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
@@ -84,6 +84,7 @@ const AppointmentDetails = () => {
   const [servicePackageData, setServicePackageData] = useState(null);
   const [taxWithDiscount, setTaxWithDiscount] = useState(null);
   const [taxWithDiscountDetails, setTaxWithDiscountDetails] = useState(null);
+  const [gratuityPercent, setGratuityPercent] = useState(0);
   const [bookedBy, setBookedBy] = useState(null);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
@@ -167,6 +168,8 @@ const AppointmentDetails = () => {
           setDiscountAmountDetail(resp?.customer?.servicePaymentDetails?.discounts?.discountAmount);
           setSelectedDiscount(resp?.customer?.servicePaymentDetails?.discounts);
           setSelectedDiscountDetails(resp?.customer?.servicePaymentDetails?.discounts);
+          const gratuityData = resp?.customer?.servicePaymentDetails?.gratuity;
+          setGratuityPercent(gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT ? gratuityData?.percentage : 0);
         }
         setIsLoading(false);
       })
@@ -553,6 +556,8 @@ const AppointmentDetails = () => {
             // taxWithDiscount={taxWithDiscount} //Keeping this commented as required in upcomming feature
             taxWithDiscount={taxWithDiscountDetails}
             isCheckIn={isCheckIn}
+            setGratuityPercent={setGratuityPercent}
+            gratuityPercent={gratuityPercent}
           />
         </Grid>
       </Grid>

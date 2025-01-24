@@ -72,7 +72,9 @@ function PaymentDetails({
   setSelectedDiscount,
   selectedServiceData,
   taxWithDiscount,
-  isCheckIn
+  isCheckIn,
+  setGratuityPercent,
+  gratuityPercent
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -130,9 +132,6 @@ function PaymentDetails({
     gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT
       ? GRATUITY.PERCENT
       : (gratuityData?.paymentType?.toUpperCase() === GRATUITY.CASH && GRATUITY.CASH) || GRATUITY.DOLLAR
-  );
-  const [gratuityPercent, setGratuityPercent] = useState(
-    gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT ? gratuityData?.percentage : 0
   );
   const [gratuityDetails, setGratuityDetails] = useState(null);
 
