@@ -172,8 +172,10 @@ const BookingSummaryDialog = ({
   useEffect(() => {
     if (gratuityType === GRATUITY.CASH) {
       setGratuityAmount(0);
+    }else if(servicesTotalAmount === 0 && gratuityType === GRATUITY.PERCENT){
+      setGratuityAmount(0);
+      setGratuityPercent(0);
     } else if (servicesTotalAmount > 0 && gratuityType === GRATUITY.PERCENT) {
-      // Sum up the amountWithGratuity from gratuityComponentMeta
       const totalGratuityAmount = gratuityComponentMeta.reduce((acc, curr) => acc + curr.amountWithGratuity, 0);
       setGratuityAmount(totalGratuityAmount);
       const gratuityPercent = (totalGratuityAmount / servicesTotalAmount) * 100;
@@ -436,28 +438,28 @@ const BookingSummaryDialog = ({
   useEffect(() => {
     const serviceWithGratuity = [];
     services.map((item) => {
-      const recuringService = recurringDetails.find((e) => e.serviceId === item.id);
-      let amountWithGratuity = 0;
-      let totalRecuringAppointments = 0;
-      if (recuringService) {
-        totalRecuringAppointments = Number(getNumberOfAppointments(recuringService.recurring));
-      }
-      switch (countryCode) {
-        case "US":
-          amountWithGratuity = calculateGratuityAmount(item?.gratuityUS, item?.basePrice, totalRecuringAppointments, item?.addOns);
-          serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityUS || 0, gratuityPercent: 0, amountWithGratuity });
-          return item?.gratuityUS || 0;
-        case "UK":
-          amountWithGratuity = calculateGratuityAmount(item?.gratuityUK, item?.basePrice, totalRecuringAppointments, item?.addOns);
-          serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityUK || 0, gratuityPercent: 0, amountWithGratuity });
-          return item?.gratuityUK || 0;
-        case "CA":
-          amountWithGratuity = calculateGratuityAmount(item?.gratuityCA, item?.basePrice, totalRecuringAppointments, item?.addOns);
-          serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityCA || 0, gratuityPercent: 0, amountWithGratuity });
-          return item?.gratuityCA || 0;
-        default:
-          return serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: 0, gratuityPercent: 0, amountWithGratuity });;
-      }
+        const recuringService = recurringDetails.find((e) => e.serviceId === item.id);
+        let amountWithGratuity = 0;
+        let totalRecuringAppointments = 0;
+        if (recuringService) {
+          totalRecuringAppointments = Number(getNumberOfAppointments(recuringService.recurring));
+        }
+        switch (countryCode) {
+          case "US":
+            amountWithGratuity = calculateGratuityAmount(item?.gratuityUS, item?.basePrice, totalRecuringAppointments, item?.addOns);
+            serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityUS || 0, gratuityPercent: 0, amountWithGratuity });
+            return item?.gratuityUS || 0;
+          case "UK":
+            amountWithGratuity = calculateGratuityAmount(item?.gratuityUK, item?.basePrice, totalRecuringAppointments, item?.addOns);
+            serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityUK || 0, gratuityPercent: 0, amountWithGratuity });
+            return item?.gratuityUK || 0;
+          case "CA":
+            amountWithGratuity = calculateGratuityAmount(item?.gratuityCA, item?.basePrice, totalRecuringAppointments, item?.addOns);
+            serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityCA || 0, gratuityPercent: 0, amountWithGratuity });
+            return item?.gratuityCA || 0;
+          default:
+            return serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: 0, gratuityPercent: 0, amountWithGratuity });;
+        }
     });
     setGratuityComponentMeta(serviceWithGratuity);
   }, []);
