@@ -17,6 +17,7 @@ import Backdrop from "@components/loader";
 import { showSnackBar } from "@redux/slices/global";
 import { editAppointmentServices } from "@redux/slices/appointmentSlice";
 import { isDisableGratuitySave } from "@utils/appointmentTabs";
+import PropTypes from 'prop-types';
 
 function EditExistingServices({
   appointmentDetails,
@@ -43,7 +44,7 @@ function EditExistingServices({
   const appointmentDate = appointmentDetails?.appointmentDate;
   const customerData = appointmentDetails?.customer;
   const practitionerData = appointmentDetails?.customer?.serviceDetail?.practitioner;
-  const { control, handleSubmit, watch, setValue } = useForm({ mode: "onChange" });
+  const { control, handleSubmit, watch, setValue } = useForm({ mode: "onChange"});
   const navigations = useSelector((state) => state.navigationMenus);
   const createdBy = navigations?.data?.userId;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
@@ -95,7 +96,9 @@ function EditExistingServices({
       },
       modifiedBy: createdBy,
       appointmentId: appointmentDetails?.appointmentId,
-      isRebookEvent: appointmentDetails?.isRebookEvent
+      isRebookEvent: appointmentDetails?.isRebookEvent,
+      sendConfirmation: appointmentDetails?.sendConfirmation ?? true,
+      sendReminder: appointmentDetails?.sendReminder ?? true,
     };
     setIsLoading(true);
     dispatch(editAppointmentServices(payload))
@@ -296,5 +299,13 @@ function EditExistingServices({
     </Dialog>
   );
 }
+
+EditExistingServices.propTypes = {
+  appointmentDetails: PropTypes.shape({
+    isRebookEvent: PropTypes.bool,
+    sendConfirmation: PropTypes.bool,
+    sendReminder: PropTypes.bool,
+  }),
+};
 
 export default EditExistingServices;

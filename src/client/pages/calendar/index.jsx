@@ -201,6 +201,8 @@ const CalenderView = ({
             locationId: resource.locationId,
             locationName: resource.locationName,
             isRecurring: resource.isRecurring,
+            sendReminder: resource?.sendReminder,
+            sendConfirmation: resource?.sendConfirmation,
             isRebookEvent: resource?.isRebookEvent || false,
             otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
             eventInstanceStatus: resource.eventInstanceStatus,
@@ -228,6 +230,8 @@ const CalenderView = ({
             locationId: resource.locationId,
             locationName: resource.locationName,
             isRecurring: resource.isRecurring,
+            sendReminder: resource?.sendReminder,
+            sendConfirmation: resource?.sendConfirmation,
             isRebookEvent: resource?.isRebookEvent || false,
             otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
             otherAppointmentName: resource.otherAppointmentName,
@@ -313,8 +317,8 @@ const CalenderView = ({
               doesExist ? setShowAddEvent(true) : setShowAddEvent(false);
             }
             const position = {
-              x: event?.box?.x,
-              y: event?.box?.y
+              x: event?.box?.x || event?.bounds?.x,
+              y: event?.box?.y || event?.bounds?.y
             };
             setPopOverPosition(position);
             setSelectedEmptySlot(event);
@@ -783,6 +787,8 @@ const CalenderView = ({
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
+                sendReminder: resource?.sendReminder,
+                sendConfirmation: resource?.sendConfirmation,
                 isRebookEvent: resource?.isRebookEvent || false,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
                 eventInstanceStatus: resource.eventInstanceStatus,
@@ -810,6 +816,8 @@ const CalenderView = ({
                 locationId: resource.locationId,
                 locationName: resource.locationName,
                 isRecurring: resource.isRecurring,
+                sendReminder: resource?.sendReminder,
+                sendConfirmation: resource?.sendConfirmation,
                 isRebookEvent: resource?.isRebookEvent || false,
                 otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
                 otherAppointmentName: resource.otherAppointmentName,

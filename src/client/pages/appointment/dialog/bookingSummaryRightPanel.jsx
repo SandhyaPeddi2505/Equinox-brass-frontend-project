@@ -2,36 +2,34 @@ import {
   Box,
   Button,
   Collapse,
-  FormControl,
   Grid,
   IconButton,
-  InputAdornment,
   MenuItem,
   Paper,
-  Select,
-  TextField,
   Typography,
   Menu
 } from "@mui/material";
-import { CUSTOM_GRATUITY, GRATUITY, GRATUITY_PERCENTAGES, REGEX } from "@config/app-config";
+import React, { useState } from "react";
+import { CUSTOM_GRATUITY, GRATUITY } from "@config/app-config";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 import { find as _find, first as _first, get as _get, isEmpty } from "lodash";
 import { getFullServiceName, getPriceFormat } from "@utils/appointment";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import CommonStyleConstants from "@components/CommonStyleConstants";
 import InfoIcon from "@assets/images/svg/info-icon.svg";
-import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import { getDateFormatByCountry } from "@utils/date";
 import { locales } from "@translations";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { useSelector } from "react-redux";
 import { getServicePackageNote } from "@utils/appointmentTabs";
-import { getSelectedCountryCode } from "@utils/common";
+import { getSelectedCountryCode, getCountryCodeByLocationId } from "@utils/common";
 import moment from "moment";
+import GratuityCollapse from "./GratuityCollapse";
+import PropTypes from 'prop-types';
 
 function BookingSummaryRightPanel({
+  selectedLocation,
   recurringCharges,
   setIsShowRecurringCharges,
   isShowRecurringCharges,
@@ -45,16 +43,12 @@ function BookingSummaryRightPanel({
   isOpenGratuity,
   setIsOpenGratuity,
   services,
-  setCustomGratuityValue,
-  customGratuityValue,
   handleAddOnChange,
   gratuityPercent,
-  setGratuityPercent,
   gratuityType,
   setGratuityType,
   recurringDetails,
   servicesWithRecurring,
-  isDisableFormValues,
   isUpdateAppointment,
   currencyCode,
   discountAmount,
@@ -64,12 +58,15 @@ function BookingSummaryRightPanel({
   calculateDiscount,
   grandTotalValue,
   totalServiceAmountForSingleOccurance,
-  discountData
+  discountData,
+  gratuityComponentMeta,
+  setGratuityComponentMeta
 }) {
-  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const countryCode = getCountryCodeByLocationId(selectedLocation?.locationId);
   const CUSTOM_GRATUITY_OPTIONS = [
     { key: currencyCode, value: _first(CUSTOM_GRATUITY)?.value },
     _get(CUSTOM_GRATUITY, `[1]`)
@@ -91,38 +88,24 @@ function BookingSummaryRightPanel({
     });
     return count;
   };
-  const regularServices =
-    serviceSelection?.length &&
-    serviceSelection.filter((item) => !item.isPackage)?.length + getServicePackagesPayable();
+  //const regularServices = serviceSelection?.length && serviceSelection.filter((item) => !item.isPackage)?.length + getServicePackagesPayable();
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
-  const handleCustomGratuityChange = (event) => {
-    const inputValue = event.target.value;
-    // Validate the input using a regular expression
-    const isValidInput = REGEX.CUSTOM_GRATUITY.test(inputValue);
-    if (isValidInput) {
-      if (gratuityType === GRATUITY.PERCENT) {
-        setGratuityPercent(inputValue);
-      } else if (gratuityType === GRATUITY.DOLLAR) {
-        setGratuityPercent(0);
-      }
-      setCustomGratuityValue(inputValue);
-    }
-  };
   const getAddonCount = services.reduce((count, service) => {
     const packageAddons = service.addOns.filter((addon) => addon?.isPackageAddon);
     return count + packageAddons.length;
   }, 0);
 
-  const getDefaultSelection = (gratuity) => {
-    switch (gratuity) {
-      case GRATUITY.DOLLAR:
-        return GRATUITY.CUSTOM_DOLLAR;
-      case GRATUITY.PERCENT:
-        return GRATUITY.CUSTOM_PERCENTAGE;
-      case GRATUITY.CASH:
-        return GRATUITY.CUSTOM_PERCENTAGE;
-    }
-  };
+  // This will be needed in case of adding the doller selection for gratuity input
+  // const getDefaultSelection = (gratuity) => {
+  //   switch (gratuity) {
+  //     case GRATUITY.DOLLAR:
+  //       return GRATUITY.CUSTOM_DOLLAR;
+  //     case GRATUITY.PERCENT:
+  //       return GRATUITY.CUSTOM_PERCENTAGE;
+  //     case GRATUITY.CASH:
+  //       return GRATUITY.CUSTOM_PERCENTAGE;
+  //   }
+  // };
 
   const handleClickDiscount = (event) => {
     setAnchorEl(event.currentTarget);
@@ -144,7 +127,6 @@ function BookingSummaryRightPanel({
     discountAmount > 0
       ? getPriceFormat(servicesTotalAmount) - calculatedDiscountAmount?.toFixed(2)
       : getPriceFormat(servicesTotalAmount) || 0;
-
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
@@ -169,119 +151,119 @@ function BookingSummaryRightPanel({
             {" "}
             {services?.length
               ? services.map((item, index) => {
-                  if (
-                    index < 6 &&
-                    serviceSelection?.length &&
-                    serviceSelection.find((e) => e.id === item?.id) &&
-                    item?.trainerPref
-                  ) {
-                    const appointmentsCount = getAppointmentCount(item?.id) || 1;
-                    const selectedItemCount = appointmentsCount > item?.quantity ? item?.quantity : appointmentsCount;
-                    const isShowPricing = item?.isPackage ? appointmentsCount > item?.quantity : true;
-                    return (
-                      <div key={item.id}>
-                        {" "}
-                        <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                          <Grid container spacing={1}>
-                            <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
-                              <Typography sx={AppointmentStyles().descriptionTitle}>
-                                {getFullServiceName(item)}
-                                {item?.isPackage && (
-                                  <>
-                                    {" "}
-                                    <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
-                                    <span style={{ marginLeft: "8px", fontSize: "12px" }}>
-                                      {`(${selectedItemCount}/${item?.quantity})`}{" "}
-                                    </span>
-                                  </>
-                                )}
-                              </Typography>
-                            </Grid>
-
-                            <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
-                              <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                {item.taxdetails?.tax && isShowPricing
-                                  ? `${getPriceFormat(item?.taxdetails?.tax)} %`
-                                  : "0 %"}
-                              </Typography>
-                            </Grid>
-                            <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
-                              <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                {currencyCode}
-                                {isShowPricing ? getPriceFormat(item?.basePrice) : 0}
-                              </Typography>
-                            </Grid>
+                if (
+                  index < 6 &&
+                  serviceSelection?.length &&
+                  serviceSelection.find((e) => e.id === item?.id) &&
+                  item?.trainerPref
+                ) {
+                  const appointmentsCount = getAppointmentCount(item?.id) || 1;
+                  const selectedItemCount = appointmentsCount > item?.quantity ? item?.quantity : appointmentsCount;
+                  const isShowPricing = item?.isPackage ? appointmentsCount > item?.quantity : true;
+                  return (
+                    <div key={item.id}>
+                      {" "}
+                      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+                        <Grid container spacing={1}>
+                          <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
+                            <Typography sx={AppointmentStyles().descriptionTitle}>
+                              {getFullServiceName(item)}
+                              {item?.isPackage && (
+                                <>
+                                  {" "}
+                                  <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
+                                  <span style={{ marginLeft: "8px", fontSize: "12px" }}>
+                                    {`(${selectedItemCount}/${item?.quantity})`}{" "}
+                                  </span>
+                                </>
+                              )}
+                            </Typography>
                           </Grid>
-                          <Box sx={{ display: "flex", gap: 1 }}>
-                            {!isUpdateAppointment && (
-                              <Close
-                                sx={AppointmentStyles().rateCloseButton}
-                                onClick={() => handleRemoveService(item)}
-                              />
-                            )}
-                          </Box>
+
+                          <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
+                            <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                              {item.taxdetails?.tax && isShowPricing
+                                ? `${getPriceFormat(item?.taxdetails?.tax)} %`
+                                : "0 %"}
+                            </Typography>
+                          </Grid>
+                          <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
+                            <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                              {currencyCode}
+                              {isShowPricing ? getPriceFormat(item?.basePrice) : 0}
+                            </Typography>
+                          </Grid>
+                        </Grid>
+                        <Box sx={{ display: "flex", gap: 1 }}>
+                          {!isUpdateAppointment && (
+                            <Close
+                              sx={AppointmentStyles().rateCloseButton}
+                              onClick={() => handleRemoveService(item)}
+                            />
+                          )}
                         </Box>
-                        {item.addOns?.length
-                          ? item.addOns.map((eachAddOn) => {
-                              const isShowAddOnPricing = eachAddOn?.isPackageAddon
-                                ? appointmentsCount > eachAddOn?.quantity
-                                : true;
-                              const selectedAddonCount =
-                                appointmentsCount > eachAddOn.quantity ? eachAddOn?.quantity : appointmentsCount;
-                              return (
-                                <Box
-                                  sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
-                                  key={eachAddOn.id}
-                                >
-                                  <Grid container spacing={1}>
-                                    <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
-                                      <Typography sx={AppointmentStyles().addonTitle}>
-                                        {locales[language].ADD_ON} {eachAddOn.name}
-                                        {eachAddOn?.isPackageAddon && (
-                                          <>
-                                            {" "}
-                                            <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
-                                            <span style={{ marginLeft: "8px", fontSize: "12px" }}>
-                                              {`(${selectedAddonCount}/${eachAddOn?.quantity})`}{" "}
-                                            </span>
-                                          </>
-                                        )}
-                                      </Typography>
-                                    </Grid>
-                                    <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
-                                      <Typography
-                                        sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
-                                      >
-                                        {isShowAddOnPricing && eachAddOn?.tax?.tax
-                                          ? `${getPriceFormat(eachAddOn?.tax?.tax)} %`
-                                          : "0 %"}
-                                      </Typography>
-                                    </Grid>
-                                    <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
-                                      <Typography
-                                        sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
-                                      >
-                                        {currencyCode}
-                                        {isShowAddOnPricing ? getPriceFormat(eachAddOn?.rate) : "0"}
-                                      </Typography>
-                                    </Grid>
-                                  </Grid>
-                                  <Box sx={{ display: "flex", gap: 1 }}>
-                                    {!isUpdateAppointment && (
-                                      <Close
-                                        sx={AppointmentStyles().rateCloseButton}
-                                        onClick={() => handleAddOnChange({ ...eachAddOn, serviceId: item.id }, true)}
-                                      />
+                      </Box>
+                      {item.addOns?.length
+                        ? item.addOns.map((eachAddOn) => {
+                          const isShowAddOnPricing = eachAddOn?.isPackageAddon
+                            ? appointmentsCount > eachAddOn?.quantity
+                            : true;
+                          const selectedAddonCount =
+                            appointmentsCount > eachAddOn.quantity ? eachAddOn?.quantity : appointmentsCount;
+                          return (
+                            <Box
+                              sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
+                              key={eachAddOn.id}
+                            >
+                              <Grid container spacing={1}>
+                                <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
+                                  <Typography sx={AppointmentStyles().addonTitle}>
+                                    {locales[language].ADD_ON} {eachAddOn.name}
+                                    {eachAddOn?.isPackageAddon && (
+                                      <>
+                                        {" "}
+                                        <img src={ServicePackagesIcon} style={{ marginLeft: "8px" }} />
+                                        <span style={{ marginLeft: "8px", fontSize: "12px" }}>
+                                          {`(${selectedAddonCount}/${eachAddOn?.quantity})`}{" "}
+                                        </span>
+                                      </>
                                     )}
-                                  </Box>
-                                </Box>
-                              );
-                            })
-                          : ""}
-                      </div>
-                    );
-                  }
-                })
+                                  </Typography>
+                                </Grid>
+                                <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
+                                  <Typography
+                                    sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
+                                  >
+                                    {isShowAddOnPricing && eachAddOn?.tax?.tax
+                                      ? `${getPriceFormat(eachAddOn?.tax?.tax)} %`
+                                      : "0 %"}
+                                  </Typography>
+                                </Grid>
+                                <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
+                                  <Typography
+                                    sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
+                                  >
+                                    {currencyCode}
+                                    {isShowAddOnPricing ? getPriceFormat(eachAddOn?.rate) : "0"}
+                                  </Typography>
+                                </Grid>
+                              </Grid>
+                              <Box sx={{ display: "flex", gap: 1 }}>
+                                {!isUpdateAppointment && (
+                                  <Close
+                                    sx={AppointmentStyles().rateCloseButton}
+                                    onClick={() => handleAddOnChange({ ...eachAddOn, serviceId: item.id }, true)}
+                                  />
+                                )}
+                              </Box>
+                            </Box>
+                          );
+                        })
+                        : ""}
+                    </div>
+                  );
+                }
+              })
               : ""}
           </Box>
           {(servicePackages > 0 || getAddonCount > 0) && (
@@ -350,12 +332,12 @@ function BookingSummaryRightPanel({
                       <Typography sx={AppointmentStyles().summarySubTitle}>{getFullServiceName(service)}</Typography>
                       {service?.addOns?.length
                         ? service?.addOns?.map((item) => {
-                            return (
-                              <Typography key={item?.id} sx={AppointmentStyles().addonTitle}>
-                                {item?.name}
-                              </Typography>
-                            );
-                          })
+                          return (
+                            <Typography key={item?.id} sx={AppointmentStyles().addonTitle}>
+                              {item?.name}
+                            </Typography>
+                          );
+                        })
                         : ""}
                       <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                         <Typography sx={AppointmentStyles().recurringCollapseText}>
@@ -413,10 +395,10 @@ function BookingSummaryRightPanel({
                           {currencyCode}
                           {servicesWithRecurring?.length
                             ? getPriceFormat(
-                                servicesWithRecurring.find((e) => e?.serviceId === item?.serviceId)?.recurringCharges +
-                                  servicesWithRecurring.find((e) => e?.serviceId === item?.serviceId)
-                                    ?.addOnRecurringTotalAmount
-                              )
+                              servicesWithRecurring.find((e) => e?.serviceId === item?.serviceId)?.recurringCharges +
+                              servicesWithRecurring.find((e) => e?.serviceId === item?.serviceId)
+                                ?.addOnRecurringTotalAmount
+                            )
                             : 0}
                         </Typography>
                       </Box>
@@ -529,13 +511,27 @@ function BookingSummaryRightPanel({
               }}
             >
               <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].GRATUITY}</Typography>
+              <Box
+                sx={
+                  gratuityType === GRATUITY.CASH
+                    ? AppointmentStyles().gratuityInCashSelected
+                    : AppointmentStyles().gratuityInCashCollapseBox
+                }
+                onClick={() => {
+                  setGratuityType(GRATUITY.CASH);
+                }}
+              >
+                <Typography sx={AppointmentStyles().descriptionLabel}>
+                  {locales[language].GRATUITY_IN_CASH}
+                </Typography>
+              </Box>
               <Box sx={{ display: "flex", gap: "12px" }}>
                 <Typography>
-                  {GRATUITY_PERCENTAGES.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
+                  {gratuityType === GRATUITY.PERCENT
                     ? `(${gratuityPercent}%)`
                     : ""}{" "}
                   {currencyCode}
-                  {gratuityAmount}
+                  {gratuityAmount.toFixed(2)}
                 </Typography>
 
                 <IconButton
@@ -548,96 +544,17 @@ function BookingSummaryRightPanel({
                 </IconButton>
               </Box>
             </Box>
-            <Collapse in={isOpenGratuity} timeout="auto" unmountOnExit>
-              <Box sx={{ display: "flex", gap: "12px" }}>
-                {GRATUITY_PERCENTAGES.map((item) => {
-                  return (
-                    <Box
-                      sx={
-                        gratuityPercent === item
-                          ? AppointmentStyles().gratuitySelected
-                          : AppointmentStyles().gratuityCollapseBox
-                      }
-                      key={item}
-                      onClick={() => {
-                        setGratuityType(GRATUITY.PERCENT);
-                        setGratuityPercent(item);
-                        setCustomGratuityValue("");
-                      }}
-                    >
-                      <Typography>{item}%</Typography>
-                    </Box>
-                  );
-                })}
-                <TextField
-                  value={customGratuityValue}
-                  type="number"
-                  placeholder={locales[language].CUSTOM}
-                  onChange={handleCustomGratuityChange}
-                  onFocus={() => {
-                    switch (gratuityType) {
-                      case GRATUITY.DOLLAR:
-                        return setGratuityType(GRATUITY.DOLLAR);
-                      case GRATUITY.PERCENT:
-                        return setGratuityType(GRATUITY.PERCENT);
-                      case GRATUITY.CASH:
-                        return setGratuityType(GRATUITY.PERCENT);
-                    }
-                  }}
-                  InputProps={{
-                    sx: { padding: "0px", height: "33px", maxWidth: "180px" },
-                    min: "0",
-                    step: "0.01",
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <FormControl>
-                          <Select
-                            labelId="select-label"
-                            value={getDefaultSelection(gratuityType)}
-                            onChange={(e) => {
-                              if (e.target.value) {
-                                setCustomGratuityValue(10);
-                                setGratuityPercent(10);
-                                if (e.target.value === GRATUITY.CUSTOM_PERCENTAGE) {
-                                  setGratuityType(GRATUITY.PERCENT);
-                                } else {
-                                  setGratuityType(GRATUITY.DOLLAR);
-                                }
-                              }
-                            }}
-                            sx={AppointmentStyles().customGratuityDropdown}
-                            MenuProps={CommonStyleConstants().selectDropDownBG}
-                          >
-                            {CUSTOM_GRATUITY_OPTIONS.map((item) => {
-                              return (
-                                <MenuItem key={item.value} value={item.key}>
-                                  {item.key}
-                                </MenuItem>
-                              );
-                            })}
-                          </Select>
-                        </FormControl>
-                      </InputAdornment>
-                    )
-                  }}
-                />
-
-                <Box
-                  sx={
-                    gratuityType === GRATUITY.CASH
-                      ? AppointmentStyles().gratuitySelected
-                      : AppointmentStyles().gratuityCollapseBox
-                  }
-                  onClick={() => {
-                    setGratuityType(GRATUITY.CASH);
-                    setGratuityPercent(0);
-                    setCustomGratuityValue(0);
-                  }}
-                >
-                  <Typography sx={AppointmentStyles().descriptionLabel}> {locales[language].CASH}</Typography>
-                </Box>
-              </Box>
-            </Collapse>
+            {isOpenGratuity && (
+              <GratuityCollapse
+                services={services}
+                setGratuityType={setGratuityType}
+                gratuityType={gratuityType}
+                language={language}
+                gratuityComponentMeta={gratuityComponentMeta}
+                setGratuityComponentMeta={setGratuityComponentMeta}
+                servicesWithRecurring={servicesWithRecurring}
+              />
+            )}
           </Box>
         </Box>
         <Box
@@ -665,5 +582,43 @@ function BookingSummaryRightPanel({
     </Paper>
   );
 }
+
+BookingSummaryRightPanel.propTypes = {
+  selectedLocation: PropTypes.shape({
+    locationId: PropTypes.string,
+  }),
+  discountData: PropTypes.shape({
+    discounts: PropTypes.arrayOf(PropTypes.shape({
+      discountCodeId: PropTypes.string,
+      name: PropTypes.string,
+    })),
+  }),
+  gratuityComponentMeta: PropTypes.arrayOf(PropTypes.shape({
+    serviceId: PropTypes.string,
+    basePrice: PropTypes.number,
+    customGratuityPercent: PropTypes.number,
+    gratuityPercent: PropTypes.number,
+    amountWithGratuity: PropTypes.number,
+  })),
+  setGratuityComponentMeta: PropTypes.func,
+  services: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.string,
+    basePrice: PropTypes.number,
+    gratuityUS: PropTypes.number,
+    gratuityUK: PropTypes.number,
+    gratuityCA: PropTypes.number,
+    addOns: PropTypes.arrayOf(PropTypes.shape({
+      id: PropTypes.string,
+      name: PropTypes.string,
+      isPackageAddon: PropTypes.bool,
+      quantity: PropTypes.number,
+      rate: PropTypes.number,
+      tax: PropTypes.shape({
+        tax: PropTypes.number,
+      }),
+    })),
+  })),
+  gratuityAmount: PropTypes.number, 
+};
 
 export default BookingSummaryRightPanel;

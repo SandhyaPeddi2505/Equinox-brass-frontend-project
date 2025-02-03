@@ -4,7 +4,7 @@ import React from "react";
 import { TextField } from "@mui/material";
 import { errorMessage } from "@config/app-config";
 
-const TextFieldInput = ({ id, type, label, control, multiline, pattern, isRequired, hidden, disabled }) => {
+const TextFieldInput = ({ id, type, label, control, multiline, pattern, isRequired, hidden, disabled, InputProps, defaultValue }) => {
   return (
     <Controller
       name={id}
@@ -13,7 +13,9 @@ const TextFieldInput = ({ id, type, label, control, multiline, pattern, isRequir
       render={({ field, fieldState: { error } }) => (
         <TextField
           hidden={hidden}
+          defaultValue={defaultValue}
           fullWidth
+          InputProps={InputProps}
           multiline={multiline}
           label={label}
           error={!!error}
@@ -38,18 +40,29 @@ TextFieldInput.defaultProps = {
   multiline: false,
   pattern: null,
   value: "",
-  isRequired: false
+  isRequired: false,
+  hidden: false,
+  disabled: false,
+  InputProps: {},
+  defaultValue: ""
 };
 
-TextFieldInput.prototype = {
+TextFieldInput.propTypes = {
   id: PropTypes.string,
   type: PropTypes.string,
   label: PropTypes.string,
   control: PropTypes.object,
   multiline: PropTypes.bool,
-  pattern: PropTypes.string,
+  pattern: PropTypes.shape({
+    value: PropTypes.any,
+    message: PropTypes.string
+  }),
   value: PropTypes.string,
-  isRequired: PropTypes.bool
+  isRequired: PropTypes.bool,
+  hidden: PropTypes.bool,
+  disabled: PropTypes.bool,
+  InputProps: PropTypes.object,
+  defaultValue: PropTypes.any
 };
 
 export default TextFieldInput;

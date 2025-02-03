@@ -212,7 +212,7 @@ const Users = () => {
           <Box>
             {!params.row.accessLocked && (
               <ActionMenu
-                options={[ACTION_OPTIONS.EDIT, ACTION_OPTIONS.DELETE]}
+                options={[ACTION_OPTIONS.EDIT]}
                 handleAction={handleAction}
                 rowData={params.row}
                 isIconMenu={true}

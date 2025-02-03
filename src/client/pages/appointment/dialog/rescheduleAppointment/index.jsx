@@ -11,6 +11,7 @@ import { first as _first, isEmpty } from "lodash";
 import { convertDateToUTC, getMomentDate } from "@utils/date";
 import { getPractitionersAvailabilities, updateAppointment } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
+import PropTypes from 'prop-types';
 
 import Availabilities from "./availabilities";
 import Backdrop from "@components/loader";
@@ -28,6 +29,7 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import stepperStyle from "@components/CommonStyleConstants";
 import { useForm } from "react-hook-form";
+import EmailSettings from "../../components/emailSettings";
 
 const RescheduleAppointment = ({
   appointmentDetails,
@@ -65,6 +67,10 @@ const RescheduleAppointment = ({
   const [practitionerData, setPractitionerData] = useState([]);
   const [reccuringData, setReccuringData] = useState(null);
   const [selectedReccuringValues, setSelectedReccuringValues] = useState(null);
+  const [emailSettingValues, setEmailSettingValues] = useState({
+    sendConfirmation: appointmentDetails?.sendConfirmation ?? true,
+    sendReminder: appointmentDetails?.sendReminder ?? true,
+  });
 
   useEffect(() => {
     watch("appointmentDate");
@@ -160,6 +166,13 @@ const RescheduleAppointment = ({
     addons
   ]);
 
+  const handleEmailSettingChange = (emailSettingName, value) => {
+    setEmailSettingValues((prevState) => ({
+      ...prevState,
+      [emailSettingName]: value,
+    }));
+  };
+
   const onSubmit = (data) => {
     const reschedulePayload = {
       appointmentId: appointmentDetails?.appointmentId,
@@ -174,7 +187,9 @@ const RescheduleAppointment = ({
           startDate: convertDateToUTC(data.appointmentDate, true),
           startTime: selectedTimeSlot?.startTime,
           employees: [selectedTimeSlot.employeeId]
-        }
+        },
+        sendConfirmation: emailSettingValues?.sendConfirmation,
+        sendReminder: emailSettingValues?.sendReminder
       }
     };
     if (reccuringData) {
@@ -236,7 +251,6 @@ const RescheduleAppointment = ({
       : isVisible;
   };
   return (
-    <>
       <Dialog
         PaperProps={dialogStyle().dialogBoxPaperProps}
         fullWidth
@@ -277,7 +291,6 @@ const RescheduleAppointment = ({
                 </Typography>
               </Typography>
               {!isEditPractitioner && (
-                <>
                   <Typography mt={2} sx={RescheduleStyles().captionSpan}>
                     {locales[language].SELECTED_PRACTITIONER} :{" "}
                     <Typography variant="span" sx={RescheduleStyles().captionSpanData}>
@@ -292,7 +305,6 @@ const RescheduleAppointment = ({
                       {locales[language].EDIT}
                     </Typography>
                   </Typography>
-                </>
               )}
             </Grid>
             {isLoading && <Backdrop open={isLoading} />}
@@ -327,6 +339,13 @@ const RescheduleAppointment = ({
                 />
               )}
             </>
+            { 
+              !isRecurringReschedule ? 
+                <Grid item md={12} sx={{ paddingTop: "20px" }}>
+                  <EmailSettings onChange={handleEmailSettingChange} defaultValues={emailSettingValues} />
+                </Grid>
+              : ""
+            }
             <Grid item md={12} sx={{ paddingTop: "20px" }}>
               <Notes
                 defaultNotes={decryptData(appointmentDetails?.customer?.appointmentNotes?.notes) || ""}
@@ -344,7 +363,16 @@ const RescheduleAppointment = ({
           </Grid>
         </form>
       </Dialog>
-    </>
   );
 };
+
+RescheduleAppointment.propTypes = {
+  appointmentDetails: PropTypes.shape({
+    appointmentId: PropTypes.number.isRequired,
+    isRebookEvent: PropTypes.bool,
+    sendConfirmation: PropTypes.bool,
+    sendReminder: PropTypes.bool,
+  })
+};
+
 export default RescheduleAppointment;

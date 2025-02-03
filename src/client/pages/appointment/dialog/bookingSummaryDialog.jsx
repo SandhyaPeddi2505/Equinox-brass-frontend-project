@@ -11,7 +11,7 @@ import {
 } from "@redux/slices/appointmentSlice";
 import { encryptData, getCurrencyByLocationId, getCountryCodeByLocationId } from "@utils/common";
 import { getNumberOfAppointments, getRecurringTypeData } from "@utils/recurringAppointment";
-import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax, calculateDiscount } from "@utils/appointment";
+import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax, calculateDiscount, calculateGratuityAmount } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -20,11 +20,13 @@ import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
 import Notes from "../components/notes";
+import EmailSettings from "../components/emailSettings";
 import PaymentDetails from "./paymentDetails";
 import { convertDateToUTC } from "@utils/date";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import axios from "axios";
+import PropTypes from 'prop-types';
 
 const BookingSummaryDialog = ({
   open,
@@ -60,7 +62,6 @@ const BookingSummaryDialog = ({
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const [servicesTotalAmount, setServicesTotalAmount] = useState(0);
-  const [customGratuityValue, setCustomGratuityValue] = useState(0);
   const [servicesWithRecurring, setServicesWithRecurring] = useState([]);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const [cardSelected, setCardSelected] = useState(null);
@@ -73,6 +74,17 @@ const BookingSummaryDialog = ({
   const [grandTotalValue, setGrandTotalValue] = useState(null);
   const [discountDetails, setDiscountDetails] = useState([]);
   const [totalServiceAmountForSingleOccurance, setTotalServiceAmountForSingleOccurance] = useState(null);
+  const [emailSettingValues, setEmailSettingValues] = useState({
+    sendConfirmation: true,
+    sendReminder: true,
+  });
+  const [gratuityComponentMeta, setGratuityComponentMeta] = useState(services.map(() => []));
+  const handleEmailSettingChange = (emailSettingName, value) => {
+    setEmailSettingValues((prevState) => ({
+      ...prevState,
+      [emailSettingName]: value,
+    }));
+  };
   const currencyCode = getCurrencyByLocationId(location?.id, true);
   const handleCardChange = (event) => {
     if (event?.target?.value) {
@@ -160,22 +172,18 @@ const BookingSummaryDialog = ({
   useEffect(() => {
     if (gratuityType === GRATUITY.CASH) {
       setGratuityAmount(0);
-    } else if (servicesTotalAmount > 0 && gratuityType === GRATUITY.PERCENT && gratuityPercent) {
-      setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
-    } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
-      let totalAppointmentCount = 0;
-      services.map((service) => {
-        if (recurringDetails?.length) {
-          totalAppointmentCount = totalAppointmentCount + (getAppointmentCount(service.id) || 1);
-        } else {
-          totalAppointmentCount++;
-        }
-      });
-      setGratuityAmount(getPriceFormat(Number(customGratuityValue)) * totalAppointmentCount);
+    }else if(servicesTotalAmount === 0 && gratuityType === GRATUITY.PERCENT){
+      setGratuityAmount(0);
+      setGratuityPercent(0);
+    } else if (servicesTotalAmount > 0 && gratuityType === GRATUITY.PERCENT) {
+      const totalGratuityAmount = gratuityComponentMeta.reduce((acc, curr) => acc + curr.amountWithGratuity, 0);
+      setGratuityAmount(totalGratuityAmount);
+      const gratuityPercent = (totalGratuityAmount / servicesTotalAmount) * 100;
+      setGratuityPercent(gratuityPercent.toFixed(2));
     } else {
       setGratuityAmount(0);
     }
-  }, [gratuityPercent, gratuityType, customGratuityValue, servicesTotalAmount]);
+  }, [gratuityType, gratuityComponentMeta, servicesTotalAmount]);
 
   // calculating total recurring charges for services
   useEffect(() => {
@@ -219,8 +227,8 @@ const BookingSummaryDialog = ({
           const totalAppointmentsForEachService = Number(getNumberOfAppointments(item.recurring));
           const paymentApplicableAppointmentsCount = service.isPackage
             ? (totalAppointmentsForEachService > service?.quantity &&
-                totalAppointmentsForEachService - service?.quantity) ||
-              0
+              totalAppointmentsForEachService - service?.quantity) ||
+            0
             : totalAppointmentsForEachService;
 
           const addOns = services.length ? services.find((e) => e.id === item.serviceId)?.addOns : [];
@@ -229,8 +237,8 @@ const BookingSummaryDialog = ({
           addOns.forEach((eachAddon) => {
             const paymentAppointmentsCountForAddons = eachAddon.isPackageAddon
               ? (totalAppointmentsForEachService > eachAddon?.quantity &&
-                  totalAppointmentsForEachService - eachAddon?.quantity) ||
-                0
+                totalAppointmentsForEachService - eachAddon?.quantity) ||
+              0
               : totalAppointmentsForEachService;
             addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * paymentAppointmentsCountForAddons;
             addOnRecurringTotalTax +=
@@ -247,8 +255,8 @@ const BookingSummaryDialog = ({
             addOnRecurringTotalAmount,
             recurringTax: service?.basePrice
               ? ((Number(service?.basePrice) * Number(service?.taxdetails?.tax || 0)) / 100) *
-                  paymentApplicableAppointmentsCount +
-                Number(addOnRecurringTotalTax || 0)
+              paymentApplicableAppointmentsCount +
+              Number(addOnRecurringTotalTax || 0)
               : 0
           });
         }
@@ -263,9 +271,9 @@ const BookingSummaryDialog = ({
     if (discountAmount) {
       return getPriceFormat(
         Number(servicesTotalAmount) +
-          Number(tax) +
-          Number(gratuityAmount) -
-          calculateDiscount(discountAmount, servicesTotalAmount, totalServiceAmountForSingleOccurance)?.discountedAmount
+        Number(tax) +
+        Number(gratuityAmount) -
+        calculateDiscount(discountAmount, servicesTotalAmount, totalServiceAmountForSingleOccurance)?.discountedAmount
       );
     } else {
       return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
@@ -297,63 +305,66 @@ const BookingSummaryDialog = ({
     createdBy,
     events: services?.length
       ? services.map((service) => {
-          const serviceId = service.id;
-          const serviceRecurring =
-            multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
-          const recurringData = serviceRecurring?.recurring;
-          const addons = service.addOns?.length ? service.addOns.map((eachItem) => eachItem.id) : [];
-          const startDate = recurringData
-            ? convertDateToUTC(getRecurringTypeData(recurringData)?.startDate, true)
-            : convertDateToUTC(appointmentDate, true);
-          const paySourceId =
-            isSkipCard || !clientDetailsData?.cardOnFile?.length
-              ? null
-              : clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))
-                  ?.paySourceId ?? null;
+        const serviceId = service.id;
+        const gratuityCompoentMetaService = gratuityComponentMeta.find(service => service.serviceId === serviceId);
+        const serviceRecurring =
+          multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
+        const recurringData = serviceRecurring?.recurring;
+        const addons = service.addOns?.length ? service.addOns.map((eachItem) => eachItem.id) : [];
+        const startDate = recurringData
+          ? convertDateToUTC(getRecurringTypeData(recurringData)?.startDate, true)
+          : convertDateToUTC(appointmentDate, true);
+        const paySourceId =
+          isSkipCard || !clientDetailsData?.cardOnFile?.length
+            ? null
+            : clientDetailsData?.cardOnFile?.find((card) => card?.paySourceId === Number(cardSelected))
+              ?.paySourceId ?? null;
 
-          const eventDetails = {
-            eventTypeId: serviceId,
-            serviceProviderPref: service.trainerPref,
-            addons,
-            startDate,
-            startTime: service.timeSlots?.start,
-            employees: [service.selectedPractitioner?.id],
-            clients: [
-              {
-                clientId: customerDetails.clientId,
-                notes: "",
-                payment: {
-                  paySourceId,
-                  gratuity: {
-                    typeId: getGratuityType(gratuityType?.toLowerCase()),
-                    value: gratuityPercent ? gratuityPercent.toString() : customGratuityValue?.toString()
-                  },
-                  discountCode: Number(selectedDiscount?.discountCodeId) || null
-                }
+        const eventDetails = {
+          eventTypeId: serviceId,
+          serviceProviderPref: service.trainerPref,
+          addons,
+          startDate,
+          startTime: service.timeSlots?.start,
+          employees: [service.selectedPractitioner?.id],
+          clients: [
+            {
+              clientId: customerDetails.clientId,
+              notes: "",
+              payment: {
+                paySourceId,
+                gratuity: {
+                  typeId: getGratuityType(gratuityType?.toLowerCase()),
+                  value: getGratuityType(gratuityType?.toLowerCase()) === 1 ? 0 : gratuityCompoentMetaService?.customGratuityPercent.toString() || gratuityCompoentMetaService?.gratuityPercent.toString()
+                },
+                discountCode: Number(selectedDiscount?.discountCodeId) || null
               }
-            ]
-          };
-          if (recurringData) {
-            eventDetails.recurrenceType = recurringData ? getRecurringTypeData(recurringData)?.recurrenceType : null;
-          }
-          successDataServices.push({
-            name: service.name,
-            parentServiceName: service.parentServiceName,
-            appointmentDate: startDate,
-            isReccuring: Boolean(recurringData),
-            startTime: service.timeSlots?.start,
-            endTime: service.timeSlots?.end,
-            addOns: service.addOns?.length
-              ? service.addOns.map((eachItem) => {
-                  return { name: eachItem.name };
-                })
-              : [],
-            practitionerName: service?.selectedPractitioner?.name
-          });
-          return eventDetails;
-        })
+            }
+          ]
+        };
+        if (recurringData) {
+          eventDetails.recurrenceType = recurringData ? getRecurringTypeData(recurringData)?.recurrenceType : null;
+        }
+        successDataServices.push({
+          name: service.name,
+          parentServiceName: service.parentServiceName,
+          appointmentDate: startDate,
+          isReccuring: Boolean(recurringData),
+          startTime: service.timeSlots?.start,
+          endTime: service.timeSlots?.end,
+          addOns: service.addOns?.length
+            ? service.addOns.map((eachItem) => {
+              return { name: eachItem.name };
+            })
+            : [],
+          practitionerName: service?.selectedPractitioner?.name
+        });
+        return eventDetails;
+      })
       : "",
-    isRebookEvent: !!isRebookAppointment
+    isRebookEvent: !!isRebookAppointment,
+    sendConfirmation: emailSettingValues?.sendConfirmation,
+    sendReminder: emailSettingValues?.sendReminder
   };
   const handleApiResponse = (resp, isUpdate) => {
     if (resp?.eventSeriesId?.length) {
@@ -424,6 +435,35 @@ const BookingSummaryDialog = ({
     isAdyenPilotPayment(clientDetailsData?.clientHomeExternalFaicilityId || location?.locationExternalId);
   }, []);
 
+  useEffect(() => {
+    const serviceWithGratuity = [];
+    services.map((item) => {
+        const recuringService = recurringDetails.find((e) => e.serviceId === item.id);
+        let amountWithGratuity = 0;
+        let totalRecuringAppointments = 0;
+        if (recuringService) {
+          totalRecuringAppointments = Number(getNumberOfAppointments(recuringService.recurring));
+        }
+        switch (countryCode) {
+          case "US":
+            amountWithGratuity = calculateGratuityAmount(item?.gratuityUS, item?.basePrice, totalRecuringAppointments, item?.addOns);
+            serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityUS || 0, gratuityPercent: 0, amountWithGratuity });
+            return item?.gratuityUS || 0;
+          case "UK":
+            amountWithGratuity = calculateGratuityAmount(item?.gratuityUK, item?.basePrice, totalRecuringAppointments, item?.addOns);
+            serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityUK || 0, gratuityPercent: 0, amountWithGratuity });
+            return item?.gratuityUK || 0;
+          case "CA":
+            amountWithGratuity = calculateGratuityAmount(item?.gratuityCA, item?.basePrice, totalRecuringAppointments, item?.addOns);
+            serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: item?.gratuityCA || 0, gratuityPercent: 0, amountWithGratuity });
+            return item?.gratuityCA || 0;
+          default:
+            return serviceWithGratuity.push({ serviceId: item?.id, basePrice: item?.basePrice, customGratuityPercent: 0, gratuityPercent: 0, amountWithGratuity });;
+        }
+    });
+    setGratuityComponentMeta(serviceWithGratuity);
+  }, []);
+
   return (
     <Dialog disableEscapeKeyDown open={open} onClose={onClose} fullWidth maxWidth="xl">
       <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px" }}>
@@ -447,6 +487,7 @@ const BookingSummaryDialog = ({
               <Grid container spacing={3}>
                 <Grid item lg={7} md={12}>
                   <BookingSummaryRightPanel
+                    selectedLocation={bookingSummaryData?.location}
                     gratuityType={gratuityType}
                     setGratuityType={setGratuityType}
                     recurringCharges={recurringCharges}
@@ -462,12 +503,9 @@ const BookingSummaryDialog = ({
                     isOpenGratuity={isOpenGratuity}
                     setIsOpenGratuity={setIsOpenGratuity}
                     services={services}
-                    setCustomGratuityValue={setCustomGratuityValue}
-                    customGratuityValue={customGratuityValue}
                     handleAddOnChange={handleAddOnChange}
                     recurringDetails={recurringDetails}
                     gratuityPercent={gratuityPercent}
-                    setGratuityPercent={setGratuityPercent}
                     servicesWithRecurring={servicesWithRecurring}
                     isUpdateAppointment={isUpdateAppointment}
                     currencyCode={currencyCode}
@@ -479,6 +517,8 @@ const BookingSummaryDialog = ({
                     grandTotalValue={grandTotalValue}
                     totalServiceAmountForSingleOccurance={totalServiceAmountForSingleOccurance}
                     discountData={discountDetails}
+                    gratuityComponentMeta={gratuityComponentMeta}
+                    setGratuityComponentMeta={setGratuityComponentMeta}
                   />
                 </Grid>
                 <Grid item lg={5} md={12}>
@@ -502,6 +542,11 @@ const BookingSummaryDialog = ({
                     homeFacilityId={clientDetailsData?.clientHomeExternalFaicilityId || location?.locationExternalId}
                   />
                 </Grid>
+                {recurringDetails?.length === 0 && (
+                  <Grid item lg={7} md={12}>
+                    <EmailSettings onChange={handleEmailSettingChange} />
+                  </Grid>
+                )}
                 <Grid item lg={12} md={12}>
                   <Notes onChange={(e) => setNotes(e.target.value)} notesValue={notes} />
                 </Grid>
@@ -534,4 +579,14 @@ const BookingSummaryDialog = ({
     </Dialog>
   );
 };
+
+BookingSummaryDialog.propTypes = {
+  bookingSummaryData: PropTypes.shape({
+    location: PropTypes.object,
+  }),
+  services: PropTypes.arrayOf(PropTypes.shape({
+    map: PropTypes.func,
+  }))
+};
+
 export default BookingSummaryDialog;

@@ -72,7 +72,9 @@ function PaymentDetails({
   setSelectedDiscount,
   selectedServiceData,
   taxWithDiscount,
-  isCheckIn
+  isCheckIn,
+  setGratuityPercent,
+  gratuityPercent
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -130,9 +132,6 @@ function PaymentDetails({
     gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT
       ? GRATUITY.PERCENT
       : (gratuityData?.paymentType?.toUpperCase() === GRATUITY.CASH && GRATUITY.CASH) || GRATUITY.DOLLAR
-  );
-  const [gratuityPercent, setGratuityPercent] = useState(
-    gratuityData?.paymentType?.toLowerCase() === GRATUITY.PERCENT ? gratuityData?.percentage : 0
   );
   const [gratuityDetails, setGratuityDetails] = useState(null);
 
@@ -289,11 +288,9 @@ function PaymentDetails({
             message: successMessage.paymentUpdated,
             type: "success"
           })
-        );
-        if (isMarkAsPaid) {
-          setIsLoading(false);
-        }
+        );  
         handleUpdateClose();
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -303,8 +300,8 @@ function PaymentDetails({
             type: "error"
           })
         );
-        setIsLoading(false);
         handleUpdateClose();
+        setIsLoading(false);
       });
   };
   const options = ["Desk Staff", "Practitioner", "Others"];
@@ -1008,6 +1005,9 @@ PaymentDetails.propTypes = {
   isPenaltyChecked: PropTypes.bool.isRequired,
   servicePackageData: PropTypes.array.isRequired,
   setIsGratuityUpdated: PropTypes.func.isRequired,
-  countryCode: PropTypes.string.isRequired
+  countryCode: PropTypes.string.isRequired,
+  isCheckIn: PropTypes.bool.isRequired,
+  setGratuityPercent: PropTypes.func.isRequired,
+  gratuityPercent: PropTypes.number.isRequired
 };
 export default PaymentDetails;

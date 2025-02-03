@@ -143,7 +143,7 @@ const AddNewServiceDialog = ({
   const createdBy = navigations?.data?.userId;
   const currentFormValues = watch();
   const onSubmit = (data) => {
-    const payLoad = {
+    let payLoad = {
       eventGroupId: data?.serviceGroupId || selectedGroupId,
       parentServiceId: selectedServiceId || 0,
       name: data?.name || "",
@@ -171,6 +171,15 @@ const AddNewServiceDialog = ({
       complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds,
       isServiceGroup: subServiceGroupCheckbox
     };
+
+    if (!isAddOn) {
+      payLoad = {
+        ...payLoad,
+        gratuityUS: data?.gratuityUS,
+        gratuityCA: data?.gratuityCA,
+        gratuityUK: data?.gratuityUK
+      };
+    }
 
     /* commenting as per Brass-1049
     if (

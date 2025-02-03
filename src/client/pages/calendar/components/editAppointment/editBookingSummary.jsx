@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Box, Divider, Grid, Typography, Collapse, Menu, IconButton, MenuItem } from "@mui/material";
+import { Box, Divider, Grid, Typography, Collapse, Menu, IconButton, MenuItem, Switch } from "@mui/material";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import InfoIcon from "@assets/images/svg/info-icon.svg";
 import { Close, KeyboardArrowDown } from "@mui/icons-material";
@@ -12,8 +12,10 @@ import { getPriceFormat, getGratuityType, getFullServiceName, calculateDiscount 
 import EditGratuity from "./editGratuity";
 import { getServicePackageNote } from "@utils/appointmentTabs";
 import { isEmpty } from "lodash";
+import EmailIcon from "@assets/images/svg/email-icon.svg";
+import PropTypes from 'prop-types';
 
-export default function EditBookingSummary({
+function EditBookingSummary({
   selectedServiceData,
   serviceAddOns,
   setServiceAddOns,
@@ -54,6 +56,7 @@ export default function EditBookingSummary({
   const [subTotal, setSubTotal] = useState(0);
   const [grandTotal, setGrandTotal] = useState(0);
   const [totalTax, setTotalTax] = useState(0);
+ 
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -390,7 +393,16 @@ export default function EditBookingSummary({
           {grandTotal}
         </Grid>
         <Grid item lg={1}></Grid>
+        <Grid item lg={12}>
+          <Divider></Divider>
+        </Grid>
       </Grid>
     </Box>
   );
 }
+
+EditBookingSummary.propTypes = {
+  setInitialDiscountValue: PropTypes.func.isRequired
+};
+
+export default EditBookingSummary;

@@ -6,6 +6,7 @@
   "BIRTHDAY": "Birthday",
   "BIRTH_DATE": "Birth Date",
   "EMAIL": "Email",
+  "EMAILS": "Emails",
   "EMAIL_ID": "Email ID",
   "COUNTRY": "Country",
   "STATE": "State",
@@ -141,6 +142,9 @@
   "DURATION_TIME": "Duration must be greater than or Equal to 15 min",
   "CLEANUP_TIME": "Clean-up Time",
   "INSTRUCTIONS": "Instructions",
+  "GRATUITY_US": "Gratuity US",
+  "GRATUITY_CAN": "Gratuity CAN",
+  "GRATUITY_UK": "Gratuity UK",
   "BEST_PRICE": "Best Price",
   "SERVICE_CODE": "Service Code",
   "PRICING_BY_LOCATION": "Pricing by Location",
@@ -416,6 +420,7 @@
   "SELECT_DATE_TIME": "Select Date & Time",
   "SUB_TOTAL": "Sub Total",
   "CASH": "Cash",
+  "GRATUITY_IN_CASH": "Gratuity In Cash",
   "CUSTOM": "Custom",
   "ADD_MORE": "Add More",
   "PLEASE_SELECT_CARD": "Please select to card to make payment of",
@@ -622,5 +627,7 @@
   "LINK_TYPE":"Link Type",
   "GENERATE_LINK":"Generate Link",
   "VALIDATION_MSG_LINK_EXPIRATION":"Link Expiration Date must be between tomorrow and two months from tomorrow",
-  "GENERATED_LINK_COPIED": "Generated link copied to clipboard!"
+  "GENERATED_LINK_COPIED": "Generated link copied to clipboard!",
+  "SEND_CONFIRMATION": "Send Confirmation",
+  "SEND_REMINDER": "Send Reminder"
 }
