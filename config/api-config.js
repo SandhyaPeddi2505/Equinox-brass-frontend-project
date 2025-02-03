@@ -67,7 +67,7 @@ export const getMsalStaticTokens = () => {
     case "production":
       return MSAL_STATIC_TOKENS.PROD;
     default:
-      return MSAL_STATIC_TOKENS.TOKEN;
+      return MSAL_STATIC_TOKENS.PROD;
   }
 };
 export const getDiscountLink = () => {
@@ -79,7 +79,7 @@ export const getDiscountLink = () => {
     case "production":
       return DISCOUNT_LINK.PROD;
     default:
-      return DISCOUNT_LINK.DEV;
+      return DISCOUNT_LINK.PROD;
   }
 };
 const BASE_URI_EVENT_TYPE_TEST = `${getEventTypePath()}`;
