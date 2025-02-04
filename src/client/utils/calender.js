@@ -184,7 +184,6 @@ export const eventStyleGetter = (event) => {
       background: getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).primaryColor,
       borderRadius: "4px",
       zIndex: 2,
-      // border: "none",
       cursor: "pointer",
       padding: "0px 6px 4px 0px",
       border: `3px solid ${getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).secondaryColor}`
