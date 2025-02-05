@@ -55,7 +55,8 @@ export default function AppointmentCardOnFile({
     let payload = {
       facilityId: appointmentDetails?.locationId, // -- -> Location Id
       memberId: appointmentDetails?.customer?.externalId, // ---> Member Id / external Id
-      paySourceId: _first(clientCardsList?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId
+      paySourceId: _first(clientCardsList?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId,
+      isStaffFacing: true
     };
     if (isAdyenPilot) {
       payload = {
