@@ -1,5 +1,5 @@
+import { DISCOUNT_LINK, MSAL_STATIC_TOKENS } from "@config/app-config";
 import { isEmpty } from "lodash";
-import { MSAL_STATIC_TOKENS, DISCOUNT_LINK } from "@config/app-config";
 
 export function getServicePath() {
   return process.env.API_ENDPOINT;
@@ -59,7 +59,7 @@ export const BYPASS_MSAL = {
 };
 
 export const getMsalStaticTokens = () => {
-  switch (getNodeEnv()) {
+  switch (getNodeEnv().trim()) {
     case "development":
       return MSAL_STATIC_TOKENS.DEV;
     case "staging":
@@ -71,7 +71,7 @@ export const getMsalStaticTokens = () => {
   }
 };
 export const getDiscountLink = () => {
-  switch (getNodeEnv()) {
+  switch (getNodeEnv().trim()) {
     case "development":
       return DISCOUNT_LINK.DEV;
     case "staging":
