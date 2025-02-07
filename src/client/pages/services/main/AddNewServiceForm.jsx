@@ -152,12 +152,7 @@ const AddNewServiceForm = ({
           {errors.name && <Typography sx={ServiceStyles().errorMessage}>{locales[language].NAME_REQUIRE}</Typography>}
         </Grid>
         <Grid item lg={12} md={12} mb={2}>
-          <TextField
-            label={locales[language].DESCRIPTION}
-            variant="outlined"
-            fullWidth
-            {...register("description")}
-          />
+          <TextField label={locales[language].DESCRIPTION} variant="outlined" fullWidth {...register("description")} />
         </Grid>
         {!subServiceGroupCheckbox && (
           <>
@@ -238,51 +233,19 @@ const AddNewServiceForm = ({
             </Grid>
             {!isAddOn && (
               <>
-              <Grid item lg={6} md={6} mb={2}>
-                <TextField
-                  label={locales[language].CLEANUP_TIME}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <AccessTimeIcon />
-                      </InputAdornment>
-                    )
-                  }}
-                  variant="outlined"
-                  fullWidth
-                  {...register("cleanUpTime", { required: false, min: 0 })}
-                  onKeyDown={(event) => {
-                    const key = event.key;
-                    if (key === "Backspace" || key === "Delete") {
-                      return;
-                    }
-                    if (!REGEX.ONLY_NUMBER.test(key)) {
-                      event.preventDefault();
-                    }
-                  }}
-                />
-                {errors.cleanUpTime && (
-                  <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
-                )}
-              </Grid>
-            <Grid item lg={6} md={6} mb={2}>
-            </Grid>
-            <Grid item lg={12} md={12} mb={2}>
-              <Grid container spacing={2}>
-                <Grid item lg={4} md={4} mb={2}>
+                <Grid item lg={6} md={6} mb={2}>
                   <TextField
-                    label={locales[language].GRATUITY_US}
+                    label={locales[language].CLEANUP_TIME}
                     InputProps={{
                       endAdornment: (
                         <InputAdornment position="end">
-                          <PercentIcon />
+                          <AccessTimeIcon />
                         </InputAdornment>
                       )
                     }}
                     variant="outlined"
                     fullWidth
-                    defaultValue={20}
-                    {...register("gratuityUS", { min: 0 })}
+                    {...register("cleanUpTime", { required: false, min: 0 })}
                     onKeyDown={(event) => {
                       const key = event.key;
                       if (key === "Backspace" || key === "Delete") {
@@ -293,46 +256,81 @@ const AddNewServiceForm = ({
                       }
                     }}
                   />
+                  {errors.cleanUpTime && (
+                    <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
+                  )}
                 </Grid>
-                <Grid item lg={4} md={4} mb={2}>
-                  <TextField
-                    label={locales[language].GRATUITY_CAN}
-                    variant="outlined"
-                    fullWidth
-                    defaultValue={20}
-                    {...register("gratuityCA", { min: 0 })}
-                    onKeyDown={(event) => {
-                      const key = event.key;
-                      if (key === "Backspace" || key === "Delete") {
-                        return;
-                      }
-                      if (!REGEX.ONLY_NUMBER.test(key)) {
-                        event.preventDefault();
-                      }
-                    }}
-                  />
+                <Grid item lg={6} md={6} mb={2}></Grid>
+                <Grid item lg={12} md={12} mb={2}>
+                  <Grid container spacing={2}>
+                    <Grid item lg={4} md={4} mb={2}>
+                      <TextField
+                        label={locales[language].GRATUITY_US}
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <PercentIcon />
+                            </InputAdornment>
+                          )
+                        }}
+                        variant="outlined"
+                        fullWidth
+                        defaultValue={20}
+                        {...register("gratuityUS", { min: 0 })}
+                        onKeyDown={(event) => {
+                          const key = event.key;
+                          if (key === "Backspace" || key === "Delete" || key === "ArrowLeft" || key === "ArrowRight") {
+                            return;
+                          }
+                          if (REGEX.ONLY_NUMBER.test(key) || (key === "." && !event.target.value.includes("."))) {
+                            return;
+                          }
+                          event.preventDefault();
+                        }}
+                      />
+                    </Grid>
+                    <Grid item lg={4} md={4} mb={2}>
+                      <TextField
+                        label={locales[language].GRATUITY_CAN}
+                        variant="outlined"
+                        fullWidth
+                        defaultValue={20}
+                        {...register("gratuityCA", { min: 0 })}
+                        onKeyDown={(event) => {
+                          const key = event.key;
+                          if (key === "Backspace" || key === "Delete" || key === "ArrowLeft" || key === "ArrowRight") {
+                            return;
+                          }
+                          if (REGEX.ONLY_NUMBER.test(key) || (key === "." && !event.target.value.includes("."))) {
+                            return;
+                          }
+
+                          event.preventDefault();
+                        }}
+                      />
+                    </Grid>
+                    <Grid item lg={4} md={4} mb={2}>
+                      <TextField
+                        label={locales[language].GRATUITY_UK}
+                        variant="outlined"
+                        fullWidth
+                        defaultValue={12.5}
+                        {...register("gratuityUK", { min: 0 })}
+                        onKeyDown={(event) => {
+                          const key = event.key;
+                          if (key === "Backspace" || key === "Delete" || key === "ArrowLeft" || key === "ArrowRight") {
+                            return;
+                          }
+                          if (REGEX.ONLY_NUMBER.test(key) || (key === "." && !event.target.value.includes("."))) {
+                            return;
+                          }
+                          event.preventDefault();
+                        }}
+                      />
+                    </Grid>
+                  </Grid>
                 </Grid>
-                <Grid item lg={4} md={4} mb={2}>
-                  <TextField
-                    label={locales[language].GRATUITY_UK}
-                    variant="outlined"
-                    fullWidth
-                    defaultValue={12.5}
-                    {...register("gratuityUK", { min: 0 })}
-                    onKeyDown={(event) => {
-                      const key = event.key;
-                      if (key === "Backspace" || key === "Delete") {
-                        return;
-                      }
-                      if (!REGEX.ONLY_NUMBER.test(key)) {
-                        event.preventDefault();
-                      }
-                    }}
-                  />
-                </Grid>
-              </Grid>
-            </Grid>
-            </>
+              </>
             )}
             <Grid item lg={12} md={12} mb={2}>
               <TextField
