@@ -109,7 +109,8 @@ const BookingSummaryDialog = ({
     let payload = {
       facilityId: location?.id, // -- -> Location Id
       memberId: customerDetails?.externalId, // ---> Member Id / external Id
-      paySourceId: _first(clientCardsListData?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId
+      paySourceId: _first(clientCardsListData?.filter((x) => x.paySourceId === Number(selectedCardNumber)))?.paySourceId,
+      isStaffFacing: true
     };
     if (isAdyenPilot) {
       payload = {
