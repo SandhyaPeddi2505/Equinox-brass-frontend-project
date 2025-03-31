@@ -212,18 +212,5 @@ pipeline {
                 }
             }
         }
-
-        stage('Github Tag') {
-            agent { label 'linux' }
-            when {
-                beforeAgent true
-                anyOf { branch 'main'; branch 'master' }
-            }
-            steps {
-                script {
-                    githubPush(version)
-                }
-           }
-        }
     }
 }
