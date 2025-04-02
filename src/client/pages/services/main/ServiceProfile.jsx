@@ -104,9 +104,9 @@ const ServiceProfile = ({
       instructions: Profile?.instructions,
       isServiceGroup: serviceGrpCheck,
       showInMemberApp: Profile?.showInMemberApp,
-      gratuityUS: Profile?.gratuityUS || 20,
-      gratuityCA: Profile?.gratuityCA || 20,
-      gratuityUK: Profile?.gratuityUK || 12.5
+      gratuityUS: Profile?.gratuityUS || 0,
+      gratuityCA: Profile?.gratuityCA || 0,
+      gratuityUK: Profile?.gratuityUK || 0
     }
   });
 
@@ -412,7 +412,7 @@ const ServiceProfile = ({
                       <Item sx={{ padding: "16px" }}>
                         <TextFieldInput
                           id="gratuityUS"
-                          defaultValue={20}
+                          defaultValue={0}
                           InputProps={{
                             endAdornment: (
                               <InputAdornment position="end">
@@ -441,7 +441,7 @@ const ServiceProfile = ({
                       <Item sx={{ padding: "16px" }}>
                         <TextFieldInput
                           id="gratuityCA"
-                          defaultValue={20}
+                          defaultValue={0}
                           InputProps={{
                             endAdornment: (
                               <InputAdornment position="end">
@@ -470,7 +470,7 @@ const ServiceProfile = ({
                       <Item sx={{ padding: "16px" }}>
                         <TextFieldInput
                           id="gratuityUK"
-                          defaultValue={12.5}
+                          defaultValue={0}
                           InputProps={{
                             endAdornment: (
                               <InputAdornment position="end">
@@ -591,7 +591,7 @@ const ServiceProfile = ({
                     <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                       <Typography sx={ServiceStyles().profileTitle}>{locales[language].GRATUITY_US}</Typography>
                       <Typography sx={ServiceStyles().profileContent}>
-                        {Profile?.gratuityUS ? `${Profile?.gratuityUS} %` : ""}
+                        {Profile?.gratuityUS ? `${Profile?.gratuityUS} %` : "0"}
                       </Typography>
                     </Item>
                   </Grid>
@@ -599,7 +599,7 @@ const ServiceProfile = ({
                     <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                       <Typography sx={ServiceStyles().profileTitle}>{locales[language].GRATUITY_CAN}</Typography>
                       <Typography sx={ServiceStyles().profileContent}>
-                        {Profile?.gratuityCA ? `${Profile?.gratuityCA} %` : ""}
+                        {Profile?.gratuityCA ? `${Profile?.gratuityCA} %` : "0"}
                       </Typography>
                     </Item>
                   </Grid>
@@ -607,7 +607,7 @@ const ServiceProfile = ({
                     <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                       <Typography sx={ServiceStyles().profileTitle}>{locales[language].GRATUITY_UK}</Typography>
                       <Typography sx={ServiceStyles().profileContent}>
-                        {Profile?.gratuityUK ? `${Profile?.gratuityUK} %` : ""}
+                        {Profile?.gratuityUK ? `${Profile?.gratuityUK} %` : "0"}
                       </Typography>
                     </Item>
                   </Grid>
