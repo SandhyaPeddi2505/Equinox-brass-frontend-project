@@ -603,12 +603,15 @@ export const calculateDiscount = (discount, amount, recurring) => {
   }
 };
 export const calculateGratuityAmount = (gratuity, basePrice, totalRecuringAppointments, addons) => {
+  // Default gratuity to 0 if it's undefined
+  const gratuityValue = gratuity || 0;
+  
   if (addons && addons.length > 0) {
     const addonsTotalRate = addons.reduce((sum, addon) => sum + addon.rate, 0);
     basePrice += addonsTotalRate;
   }
   if (totalRecuringAppointments > 0) {
-    return (gratuity * basePrice * totalRecuringAppointments) / 100;
+    return (gratuityValue * basePrice * totalRecuringAppointments) / 100;
   }
-  return (gratuity * basePrice) / 100;
+  return (gratuityValue * basePrice) / 100;
 };
