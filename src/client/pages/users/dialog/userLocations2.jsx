@@ -753,81 +753,57 @@ const userLocations2 = (props) => {
                 </Box>
               </FormControl>
             )}
-            {!isSetupNewLocation && (
+            {!isSetupNewLocation && currentLocation && (
               <>
-                {currentLocation && assignedLoc.length > 0 && (
-                  <>
-                    <Box sx={{ display: "flex", marginBottom: "12px", justifyContent: "space-between" }}>
-                      <Box sx={{ display: "flex" }}>
-                        <Typography sx={UserStyles().locationDetailTitle}>
-                          {locales[language].LOCATION_NAME}{" "}
-                        </Typography>
-                        <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
-                      </Box>
+                <Box sx={{ display: "flex", marginBottom: "12px", justifyContent: "space-between" }}>
+                  <Box sx={{ display: "flex" }}>
+                    <Typography sx={UserStyles().locationDetailTitle}>
+                      {locales[language].LOCATION_NAME}{" "}
+                    </Typography>
+                    <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
+                  </Box>
 
-                      {currentLocation?.isDefault && (
-                        <FormControlLabel
-                          control={
-                            <Checkbox
-                              sx={UserStyles().checkBoxStyleLocation}
-                              id={currentLocation?.id}
-                              onChange={handleChange}
-                              defaultChecked={currentLocation?.isDefault}
-                            />
-                          }
-                          label={locales[language].ADD_AS_HOME_LOCATION}
-                          sx={{
-                            ".MuiFormControlLabel-label": {
-                              color: "#D0D1D6",
-                              fontWeight: "400",
-                              fontSize: "14px",
-                              marginBottom: "8px"
-                            }
-                          }}
-                        />
-                      )}
-                      {!currentLocation?.isDefault && (
-                        <FormControlLabel
-                          control={
-                            <Checkbox
-                              id={currentLocation?.id}
-                              onChange={handleChange}
-                              sx={UserStyles().checkBoxStyleLocation}
-                            />
-                          }
-                          label={locales[language].ADD_AS_HOME_LOCATION}
-                          sx={{
-                            ".MuiFormControlLabel-label": {
-                              color: "#D0D1D6",
-                              fontWeight: "400",
-                              fontSize: "14px",
-                              marginBottom: "8px"
-                            }
-                          }}
-                        />
-                      )}
-                    </Box>
-                    <Box sx={UserStyles().locationsMetaData}>
-                      <Typography sx={UserStyles().locationDetailTitle}>{locales[language].ADDRESS}</Typography>
-                      <Typography sx={UserStyles().userAddress}>
-                        {currentLocation?.address ? currentLocation?.address : "--"}
-                      </Typography>
-                    </Box>
-                    <SelectUnselectChips
-                      assignedText={locales[language].ASSIGNED_ROLES}
-                      selectText={locales[language].SELECTED_ROLES}
-                      assignedData={currentLocation.roles}
-                      selectData={filterRoles(currentLocation?.roles, allRoles)}
-                      addForm={true}
-                      setSelectedData={handleSelectRoles}
-                      setFormChipsState={setFormChipsState}
-                      formChipsState={formChipsState}
-                      assignButtonText="Assign roles"
-                      showSave={showSave}
-                      setShowSave={setShowSave}
-                      currentLocation={currentLocation}
-                    />
-                  </>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        sx={UserStyles().checkBoxStyleLocation}
+                        id={currentLocation?.id?.toString()}
+                        onChange={handleChange}
+                        checked={Boolean(currentLocation?.isDefault)}
+                      />
+                    }
+                    label={locales[language].ADD_AS_HOME_LOCATION}
+                    sx={{
+                      ".MuiFormControlLabel-label": {
+                        color: "#D0D1D6",
+                        fontWeight: "400",
+                        fontSize: "14px",
+                        marginBottom: "8px"
+                      }
+                    }}
+                  />
+                </Box>
+                <Box sx={UserStyles().locationsMetaData}>
+                  <Typography sx={UserStyles().locationDetailTitle}>{locales[language].ADDRESS}</Typography>
+                  <Typography sx={UserStyles().userAddress}>
+                    {currentLocation?.address ? currentLocation.address : "--"}
+                  </Typography>
+                </Box>
+                {currentLocation?.roles && (
+                  <SelectUnselectChips
+                    assignedText={locales[language].ASSIGNED_ROLES}
+                    selectText={locales[language].SELECTED_ROLES}
+                    assignedData={currentLocation.roles}
+                    selectData={filterRoles(currentLocation.roles, allRoles)}
+                    addForm={true}
+                    setSelectedData={handleSelectRoles}
+                    setFormChipsState={setFormChipsState}
+                    formChipsState={formChipsState}
+                    assignButtonText="Assign roles"
+                    showSave={showSave}
+                    setShowSave={setShowSave}
+                    currentLocation={currentLocation}
+                  />
                 )}
               </>
             )}
