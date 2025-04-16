@@ -108,7 +108,7 @@ const PractitionerEdit = () => {
         setTechnicianDetails(response.data);
         setSelectedLocation(selectedLocation || _first(response?.data?.locations)?.id);
         setSelectedLocationTZ(response?.data?.locations[0]?.timezone);
-        dispatch(getServicesByLocationId(response?.data?.locations[0]?.id))
+        dispatch(getServicesByLocationId(selectedLocation || _first(response?.data?.locations)?.id))
           .unwrap()
           .then((resp) => {
             setData(resp);
@@ -408,15 +408,15 @@ const PractitionerEdit = () => {
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
                     <PractitionerAddons
-                        sx={{ padding: "0" }}
-                        technicianDetails={technicianDetails}
-                        selectedLocation={selectedLocation}
-                        setSelectedLocation={setSelectedLocation}
-                        getTechniciansData={getTechniciansData}
-                        isLoading={isLoading}
-                        setIsLoading={setIsLoading}
-                        data={data}
-                      />
+                      sx={{ padding: "0" }}
+                      technicianDetails={technicianDetails}
+                      selectedLocation={selectedLocation}
+                      setSelectedLocation={setSelectedLocation}
+                      getTechniciansData={getTechniciansData}
+                      isLoading={isLoading}
+                      setIsLoading={setIsLoading}
+                      data={data}
+                    />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     <StandardAvaliablity
