@@ -1,6 +1,12 @@
 import "./react-big-calendar.scss";
 
-import { APPOINTMENT_SORTING, DATE_CONFIG, EVENTINSTANCESTATUS, CALENDAR_TIMINGS, CALENDER_VIEWS } from "@config/app-config";
+import {
+  APPOINTMENT_SORTING,
+  DATE_CONFIG,
+  EVENTINSTANCESTATUS,
+  CALENDAR_TIMINGS,
+  CALENDER_VIEWS
+} from "@config/app-config";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
@@ -98,6 +104,8 @@ const CalenderView = ({
   const [createAppointmentAvailableDates, setCreateAppointmentAvailableDates] = useState([]);
   const [selectedPractitionerSlots, setSelectedPractitionerSlots] = useState(null);
   const [isStretchEnable, setIsStretchEnable] = useState(false);
+  const [showAllPractitioner, setShowAllPractitioner] = useState(false);
+
   let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
@@ -170,7 +178,8 @@ const CalenderView = ({
               ...employee,
               count:
                 resource?.eventInstanceId !== 0 &&
-                (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
+                (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED ||
+                  resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
                 resource?.otherAppointmentTypeId === 0
                   ? (resoMap[employee?.employeeId]?.count || 0) + 1
                   : resoMap[employee?.employeeId]?.count,
@@ -181,7 +190,8 @@ const CalenderView = ({
           } else {
             resoMap[employee?.employeeId].count =
               resource?.eventInstanceId !== 0 &&
-              (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
+              (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED ||
+                resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
               resource?.otherAppointmentTypeId === 0
                 ? (resoMap[employee?.employeeId]?.count || 0) + 1
                 : resoMap[employee?.employeeId]?.count;
@@ -220,7 +230,11 @@ const CalenderView = ({
             tempCancelledEvents.push(tempResourceObj);
           }
         }
-        if (resource.eventInstanceId !== 0 && (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus ===  EVENTINSTANCESTATUS.CHECKEDIN)) {
+        if (
+          resource.eventInstanceId !== 0 &&
+          (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED ||
+            resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)
+        ) {
           const tempResourceObj = {
             startTime: resource.startTime,
             start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
@@ -255,8 +269,9 @@ const CalenderView = ({
       const availableSlotEmployeeIds = Array.from(
         new Set(getByAvailableSlots(practitionerSlotAvailabilities).map((item) => item.employeeId))
       );
-      const resourceWithAvailability = reso.filter((itemA) =>
-        availableSlotEmployeeIds.includes(parseInt(itemA.employeeId)) && itemA.stretchTechnician === isStretchEnable
+      const resourceWithAvailability = reso.filter(
+        (itemA) =>
+          availableSlotEmployeeIds.includes(parseInt(itemA.employeeId)) && itemA.stretchTechnician === isStretchEnable
       );
       setResourceMap(resourceWithAvailability);
       setPractitionerEvents(flatten(tempEvents));
@@ -298,10 +313,12 @@ const CalenderView = ({
   const handleSelectSlot = (event) => {
     if (event) {
       const employeeData = availabilityData[Number(event.resourceId)];
-      if(calendarView !== CALENDER_VIEWS.WEEK){
+      if (calendarView !== CALENDER_VIEWS.WEEK) {
         setSelectedPractitionerSlots(_get(employeeData.availability, "[0].slots"));
-      }else{
-        const slotsForDate = employeeData?.availability.find(availability => availability.date === moment(event?.start).format(DATE_CONFIG.YEAR_FORMAT))?.slots;
+      } else {
+        const slotsForDate = employeeData?.availability.find(
+          (availability) => availability.date === moment(event?.start).format(DATE_CONFIG.YEAR_FORMAT)
+        )?.slots;
         setSelectedPractitionerSlots(slotsForDate);
       }
       if (employeeData?.availability?.length) {
@@ -490,12 +507,7 @@ const CalenderView = ({
                     : CalendarStyles().clientDetailsBox
                 }
               >
-                {event?.isCheckedIn && ( 
-                  <Box
-                    component="div"
-                    sx={CalendarStyles().isCheckedInOverlay}
-                  />
-                )}
+                {event?.isCheckedIn && <Box component="div" sx={CalendarStyles().isCheckedInOverlay} />}
                 {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
                   <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
                 )}
@@ -555,10 +567,12 @@ const CalenderView = ({
                   {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
                 </Typography>
                 {event?.otherAppointmentTypeId && event?.eventNote ? (
-                <Typography sx={{...CalendarStyles().eventDurationText, lineHeight:"normal"}}>
-                  Note: {event?.eventNote || ""}
-                </Typography>
-                ) : ("")}
+                  <Typography sx={{ ...CalendarStyles().eventDurationText, lineHeight: "normal" }}>
+                    Note: {event?.eventNote || ""}
+                  </Typography>
+                ) : (
+                  ""
+                )}
                 <Typography sx={CalendarStyles().eventServiceText}>
                   {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
                 </Typography>
@@ -756,7 +770,8 @@ const CalenderView = ({
                   ...employee,
                   count:
                     resource?.eventInstanceId !== 0 &&
-                    (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
+                    (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED ||
+                      resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
                     resource?.otherAppointmentTypeId === 0
                       ? (resoMap[employee?.employeeId]?.count || 0) + 1
                       : resoMap[employee?.employeeId]?.count,
@@ -767,7 +782,8 @@ const CalenderView = ({
               } else {
                 resoMap[employee?.employeeId].count =
                   resource?.eventInstanceId !== 0 &&
-                  (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus ===  EVENTINSTANCESTATUS.CHECKEDIN) &&
+                  (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED ||
+                    resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
                   resource?.otherAppointmentTypeId === 0
                     ? (resoMap[employee?.employeeId]?.count || 0) + 1
                     : resoMap[employee?.employeeId]?.count;
@@ -806,7 +822,11 @@ const CalenderView = ({
                 tempCancelledEvents.push(tempResourceObj);
               }
             }
-            if (resource.eventInstanceId !== 0 && (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)) {
+            if (
+              resource.eventInstanceId !== 0 &&
+              (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED ||
+                resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)
+            ) {
               const tempResourceObj = {
                 startTime: resource.startTime,
                 start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
@@ -887,6 +907,9 @@ const CalenderView = ({
   };
   const showStretchTechnician = () => {
     setIsStretchEnable(!isStretchEnable);
+  };
+  const showAllTechnician = () => {
+    setShowAllPractitioner(!showAllPractitioner);
   };
   const [serviceSelection, setServiceSelection] = useState([]);
   const calendarEvents = filterApplied
@@ -990,18 +1013,36 @@ const CalenderView = ({
         </Popover>
         <Box sx={CalendarStyles().filterContainer}>
           <Box sx={CalendarStyles().filterContainer}>
-          <Button
-            id="basic-button"
-            size="medium"
-            sx={
-              isStretchEnable
-                ? CommonStyleConstants().stretchCalendarButton
-                : CalendarStyles().stretchCalendarButtonUnselected
-            }
-            onClick={() => showStretchTechnician()}
-          >
-            {locales[language].STRETCH}<img src={isStretchEnable? stretchIcon : nonStretchIcon} style={CalendarStyles().tuneIcon} alt="stretch-img" />
-          </Button>
+            <Button
+              id="basic-button"
+              size="medium"
+              sx={
+                isStretchEnable
+                  ? CommonStyleConstants().stretchCalendarButton
+                  : CalendarStyles().stretchCalendarButtonUnselected
+              }
+              onClick={() => showStretchTechnician()}
+            >
+              {locales[language].STRETCH}
+              <img
+                src={isStretchEnable ? stretchIcon : nonStretchIcon}
+                style={CalendarStyles().tuneIcon}
+                alt="stretch-img"
+              />
+            </Button>
+            <Button
+              id="basic-button"
+              size="medium"
+              sx={
+                showAllPractitioner
+                  ? CommonStyleConstants().stretchCalendarButton
+                  : CalendarStyles().stretchCalendarButtonUnselected
+              }
+              onClick={() => showAllTechnician()}
+            >
+              {locales[language].VIEW_ALL}
+            </Button>
+
             <Button
               id="basic-button"
               size="medium"
@@ -1084,7 +1125,7 @@ const CalenderView = ({
             <img src={rightScroll} />
           </Button>
         )}
-        <div className="universalCalendar">
+        <div className={`universalCalendar${showAllPractitioner ? " viewAllCalendar" : ""}`}>
           {calendarEvents.length > 0 ? (
             <DragAndDropCalendar
               defaultDate={defaultDate}
