@@ -27,7 +27,7 @@ container_environmental_variables:
   - name: LOCATION_TAX
     value: http://localhost:3000/locationTax
   - name: PAYMENT_APP_HOST
-    value: https://stag-payment.equinox.com
+    value: https://payment.staging.equinox.com/
   - name: EQUINOX_API_HOST
     value: https://stag-api.equinox.com
   - name: ASSESSMENT_APP
