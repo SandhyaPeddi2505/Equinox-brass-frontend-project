@@ -962,3 +962,8 @@ button.rbc-input::-moz-focus-inner {
   min-width: 18.2vw !important;
 }
 }
+.viewAllCalendar .rbc-time-header-content,
+.viewAllCalendar .rbc-day-slot.rbc-time-column,
+.viewAllCalendar .rbc-time-content  {
+  min-width: 2.4vw !important; // 15 * 200px, adjust as needed
+}
