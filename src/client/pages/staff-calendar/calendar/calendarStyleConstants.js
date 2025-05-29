@@ -1013,6 +1013,24 @@ const CalendarStyles = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
+  const viewAllUnSelected = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize"
+  };
+  const viewAllSelected = {
+    color: (theme) => theme.palette.background.filterColor,
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+    border: 1,
+    borderColor: (theme) => theme.palette.primary.main
+  };
   const clientDetailsBox = {
     paddingLeft: "10px"
   };
@@ -1228,7 +1246,9 @@ const CalendarStyles = () => {
     recurringIcon,
     leftScrollButton,
     rightScrollButton,
-    serviceTextWithWidth
+    serviceTextWithWidth,
+    viewAllSelected,
+    viewAllUnSelected
   };
 };
 

@@ -54,7 +54,7 @@ import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { fetchPractitionersAvailability } from "@redux/slices/practitioner.slice";
-import PropTypes from 'prop-types';
+import PropTypes from "prop-types";
 
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -136,6 +136,7 @@ const CalenderView = ({
     }
   );
   const [onlyMyFilteredEvents, setOnlyMyFilteredEvents] = useState([]);
+  const [showAllPractitioner, setShowAllPractitioner] = useState(false);
 
   useEffect(() => {
     if (staffCalenderState !== undefined) {
@@ -175,12 +176,15 @@ const CalenderView = ({
     setDefaultDate(date);
     handleClose();
   };
-
+  const showAllTechnician = () => {
+    setShowAllPractitioner(!showAllPractitioner);
+  };
   const calculateCount = (selectedLocation, resource, employee, resoMap) => {
     const isLocationMatch = selectedLocation?.locationId === resource?.locationId || showMyCalendar;
     const isEventScheduled =
       resource?.eventInstanceId !== 0 &&
-      (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
+      (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED ||
+        resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN) &&
       resource?.otherAppointmentTypeId === 0;
     const employeeId = employee?.employeeId;
     const employeeCount = resoMap[employeeId]?.count || 0;
@@ -288,7 +292,7 @@ const CalenderView = ({
               sendConfirmation: resource?.sendConfirmation,
               isRebookEvent: resource?.isRebookEvent || false,
               otherAppointmentTypeId: resource.otherAppointmentTypeId || 0,
-              eventNote: resource?.eventNote || "",
+              eventNote: resource?.eventNote || ""
             };
 
             if (isFromSelectedLocation(resource, selectedLocation)) {
@@ -305,7 +309,11 @@ const CalenderView = ({
               }
             }
           }
-          if (resource.eventInstanceId !== 0 && (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)) {
+          if (
+            resource.eventInstanceId !== 0 &&
+            (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED ||
+              resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)
+          ) {
             const tempResourceObj = {
               startTime: resource.startTime,
               start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
@@ -393,7 +401,11 @@ const CalenderView = ({
         if (resp?.payload?.result?.length) {
           setScrollWidth(resp?.payload?.result?.length > 5 ? 1 : 0);
           resp?.payload?.result?.forEach((resource) => {
-            if (resource.eventInstanceId !== 0 && (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)) {
+            if (
+              resource.eventInstanceId !== 0 &&
+              (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED ||
+                resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)
+            ) {
               const tempResourceObj = {
                 startTime: resource.startTime,
 
@@ -615,12 +627,7 @@ const CalenderView = ({
                   : CalendarStyles().clientDetailsBox
               }
             >
-              {event?.isCheckedIn && (
-                <Box
-                  component="div"
-                  sx={CalendarStyles().isCheckedInOverlay}
-                />
-              )}
+              {event?.isCheckedIn && <Box component="div" sx={CalendarStyles().isCheckedInOverlay} />}
               {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
                 <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
               )}
@@ -680,10 +687,12 @@ const CalenderView = ({
                 {getTimeDurationFormatted(event?.start, event?.end, service?.cleanupTime)}
               </Typography>
               {event?.otherAppointmentTypeId && event?.eventNote ? (
-                <Typography sx={{...CalendarStyles().eventDurationText, lineHeight:"normal"}}>
+                <Typography sx={{ ...CalendarStyles().eventDurationText, lineHeight: "normal" }}>
                   Note: {event?.eventNote || ""}
                 </Typography>
-              ) : ("")}
+              ) : (
+                ""
+              )}
               <Typography sx={CalendarStyles().eventServiceText}>
                 {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
               </Typography>
@@ -848,12 +857,14 @@ const CalenderView = ({
       const employeeData = !event.resourceId
         ? availabilityData[Number(currentUserId)]
         : availabilityData[Number(event.resourceId)];
-        if(calendarView !== CALENDER_VIEWS.WEEK){
-          setSelectedPractitionerSlots(_get(employeeData.availability, "[0].slots"));
-        }else{
-          const slotsForDate = employeeData?.availability.find(availability => availability.date === moment(event?.start).format(DATE_CONFIG.YEAR_FORMAT))?.slots;
-          setSelectedPractitionerSlots(slotsForDate);
-        }
+      if (calendarView !== CALENDER_VIEWS.WEEK) {
+        setSelectedPractitionerSlots(_get(employeeData.availability, "[0].slots"));
+      } else {
+        const slotsForDate = employeeData?.availability.find(
+          (availability) => availability.date === moment(event?.start).format(DATE_CONFIG.YEAR_FORMAT)
+        )?.slots;
+        setSelectedPractitionerSlots(slotsForDate);
+      }
       if (employeeData?.availability?.length) {
         const slotData = employeeData.availability.find((item) =>
           moment(item?.date).isSame(moment(event?.start), "day")
@@ -989,7 +1000,11 @@ const CalenderView = ({
                   tempCancelledEvents.push(tempResourceObj);
                 }
               }
-              if (resource.eventInstanceId !== 0 && (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED || resource?.eventInstanceStatus ===  EVENTINSTANCESTATUS.CHECKEDIN)) {
+              if (
+                resource.eventInstanceId !== 0 &&
+                (resource?.eventInstanceStatus === EVENTINSTANCESTATUS.SCHEDULED ||
+                  resource?.eventInstanceStatus === EVENTINSTANCESTATUS.CHECKEDIN)
+              ) {
                 const tempResourceObj = {
                   startTime: resource.startTime,
                   start: moment(resource.startTime, DATE_CONFIG.DATETIME_FORMAT).toDate(),
@@ -1281,6 +1296,16 @@ const CalenderView = ({
           >
             {locales[language].ONLY_MY_CALENDAR} <img src={calendarIconBlue} style={CalendarStyles().tuneIcon} />
           </Button>
+          {calendarEvents?.length > 0 && (
+            <Button
+              id="basic-button"
+              size="medium"
+              sx={showAllPractitioner ? CalendarStyles().viewAllSelected : CalendarStyles().viewAllUnSelected}
+              onClick={() => showAllTechnician()}
+            >
+              {locales[language].VIEW_ALL}
+            </Button>
+          )}
           <Box sx={CalendarStyles().filterContainer}>
             <Button
               id="basic-button"
@@ -1423,34 +1448,36 @@ const CalenderView = ({
               )}
             </Box>
             {calendarEvents.length > 0 ? (
-              <DragAndDropCalendar
-                defaultDate={defaultDate}
-                defaultView={Views.DAY}
-                // onEventDrop={moveEvent} // this event we will be used for drag and drop
-                onEventResize={resizeEvent}
-                views={views}
-                events={calendarEvents}
-                localizer={localizer}
-                resourceIdAccessor={"employeeId"}
-                resources={resourcesData}
-                resourceTitleAccessor={resourceTitleAccessor}
-                startAccessor="start"
-                endAccessor="end"
-                toolbar={false}
-                formats={formats}
-                scrollToTime={new Date()}
-                selectable
-                resizable
-                onSelectSlot={(event) => handleSelectSlot(event)}
-                onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-                components={{
-                  event: CustomEvent // Override the default Event component
-                }}
-                step={30}
-                eventPropGetter={eventStyleGetter}
-                min={CALENDAR_TIMINGS.MIN}
-                max={CALENDAR_TIMINGS.MAX}
-              />
+              <div className={showAllPractitioner ? "viewAllCalendar" : ""}>
+                <DragAndDropCalendar
+                  defaultDate={defaultDate}
+                  defaultView={Views.DAY}
+                  // onEventDrop={moveEvent} // this event we will be used for drag and drop
+                  onEventResize={resizeEvent}
+                  views={views}
+                  events={calendarEvents}
+                  localizer={localizer}
+                  resourceIdAccessor={"employeeId"}
+                  resources={resourcesData}
+                  resourceTitleAccessor={resourceTitleAccessor}
+                  startAccessor="start"
+                  endAccessor="end"
+                  toolbar={false}
+                  formats={formats}
+                  scrollToTime={new Date()}
+                  selectable
+                  resizable
+                  onSelectSlot={(event) => handleSelectSlot(event)}
+                  onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+                  components={{
+                    event: CustomEvent // Override the default Event component
+                  }}
+                  step={30}
+                  eventPropGetter={eventStyleGetter}
+                  min={CALENDAR_TIMINGS.MIN}
+                  max={CALENDAR_TIMINGS.MAX}
+                />
+              </div>
             ) : (
               <DragAndDropCalendar
                 defaultDate={defaultDate}
@@ -1601,13 +1628,13 @@ CalenderView.propTypes = {
   event: PropTypes.shape({
     bounds: PropTypes.shape({
       x: PropTypes.number,
-      y: PropTypes.number,
+      y: PropTypes.number
     }),
     box: PropTypes.shape({
       x: PropTypes.number,
-      y: PropTypes.number,
-    }),
-  }),
+      y: PropTypes.number
+    })
+  })
 };
 
 export default CalenderView;
