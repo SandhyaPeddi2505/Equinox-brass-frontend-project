@@ -145,8 +145,7 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
-      payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -473,6 +472,9 @@ export const TECHNICIANS = {
       url += `&endDate=${payload.endDate}`;
     }
     return url;
+  },
+  saveSortOrder: () => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/practitioners/sort-order`;
   }
 };
 

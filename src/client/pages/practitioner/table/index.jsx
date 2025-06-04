@@ -84,7 +84,7 @@ const PractitionerGridTable = (props) => {
   };
   const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
   const handleRowClick = (e) => {
-    rowClickAction(e?.row);
+    rowClickAction(e);
   };
   return (
     <>

@@ -10,7 +10,8 @@ const initialState = {
   success: "",
   data: [],
   technicianData: [],
-  updateTechnicianData: []
+  updateTechnicianData: [],
+  sortOrder: []
 };
 
 export const technicians = createSlice({
@@ -137,6 +138,22 @@ export const technicians = createSlice({
       state.error = ""; // action.error.message;
       state.technicianData = [];
     });
+    builder.addCase(saveSortOrder.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+    });
+    builder.addCase(saveSortOrder.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.sortOrder = action.payload;
+      state.error = "";
+    });
+    builder.addCase(saveSortOrder.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = "";
+    });
   }
 });
 
@@ -171,6 +188,10 @@ export const getPractitionerByServiceId = createAsyncThunk("getPractitionerBySer
 
 export const getServicesByLocationId = createAsyncThunk("getPractitionerByServiceId", (id) => {
   return apiCall({ url: `${TECHNICIANS.getServicesByLocation(id)}`, method: "GET" }).then((response) => response);
+});
+
+export const saveSortOrder = createAsyncThunk("saveSortOrder", (data) => {
+  return apiCall({ url: `${TECHNICIANS.saveSortOrder(data)}`, method: "PUT", data }).then((response) => response);
 });
 
 export default technicians.reducer;

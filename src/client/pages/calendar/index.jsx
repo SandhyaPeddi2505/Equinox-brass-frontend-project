@@ -903,6 +903,9 @@ const CalenderView = ({
     if (selectedSortId === 3) {
       dataSorted = orderBy(tempData, ["count"], ["desc"]);
     }
+    if (selectedSortId === null) {
+      dataSorted = orderBy(tempData, ["sortOrder"], ["asc"]);
+    }
     return dataSorted;
   };
   const showStretchTechnician = () => {
