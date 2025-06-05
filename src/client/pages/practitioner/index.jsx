@@ -1,20 +1,21 @@
-import { Box, TextField, Typography } from "@mui/material";
+import { Box, TextField, Typography, Button } from "@mui/material";
 import React, { lazy, useEffect, useState } from "react";
 import { columnsData, filterTechnicianList } from "./utility";
 import { useDispatch, useSelector } from "react-redux";
 
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
-import { getAllTechnicians } from "@redux/slices/technicianSlice";
+import { getAllTechnicians, saveSortOrder } from "@redux/slices/technicianSlice";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { locales } from "@translations";
 import { practitioner } from "@config/app-config";
 import { useNavigate } from "react-router-dom";
 import Backdrop from "@components/loader";
 import { emitter } from "@utils/emitter";
+import { showSnackBar } from "@redux/slices/global";
 import "./index.scss";
 import { styleData } from "./practitionerStyles";
-
+import UserStyles from "@pages/users/dialog/userStyleConstants";
 const Table = lazy(() => import("@pages/practitioner/table"));
 
 const Practitioners = () => {
@@ -24,7 +25,12 @@ const Practitioners = () => {
   const [filteredList, setFilteredList] = useState(technicianList);
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedNumbers, setSelectedNumbers] = useState("");
+  const [isEditing, setIsEditing] = useState(false);
+  const [isDuplicate, setIsDuplicate] = useState(false);
   const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  const navigations = useSelector((state) => state.navigationMenus);
+  const createdBy = navigations?.data?.userId;
   const dispatch = useDispatch();
   useEffect(() => {
     setIsLoading(true);
@@ -44,12 +50,16 @@ const Practitioners = () => {
       });
   }, []);
   const navigate = useNavigate();
-
+  const handleEditClick = () => {
+    setIsEditing(true);
+  };
   const viewDetails = (id) => {
     const params = { employeeId: id };
-    navigate({
-      pathname: `${practitioner.details}/${id.employeeId}`
-    });
+    if (!id.field == "dropdown") {
+      navigate({
+        pathname: `${practitioner.details}/${id.row?.employeeId}`
+      });
+    }
   };
 
   const searchValue = (event) => {
@@ -62,6 +72,41 @@ const Practitioners = () => {
     } else if (searchedValue !== "" && filteredList.length < 1) {
       return [];
     } else return technicianList;
+  };
+  const handleCancelSort = () => {
+    setIsEditing(false);
+    setSelectedNumbers([]); // Reset selected numbers
+  };
+  const handleSaveSort = () => {
+    if (isDuplicate) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: "Duplicate selected values are not allowed!",
+          type: "error"
+        })
+      );
+    } else {
+      setIsLoading(true);
+      const payload = {
+        practitionerSortOrders: selectedNumbers,
+        locationId: selectedSpaLocation?.locationId,
+        modifiedBy: createdBy
+      };
+      dispatch(saveSortOrder(payload)).then((res) => {
+        setIsLoading(false);
+        if (res.payload.success) {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: "Successfully Updated Practitioner Sort Order",
+              type: "success"
+            })
+          );
+        }
+      });
+      setIsEditing(false);
+    }
   };
   return !isLoading ? (
     <>
@@ -83,7 +128,55 @@ const Practitioners = () => {
       {techniciansList().length === 0 ? (
         <Typography sx={styleData.noDataText}>{locales[language].NO_DATA}</Typography>
       ) : (
-        <Table rows={techniciansList()} rowClickAction={viewDetails} columns={columnsData(locales, language)} />
+        <>
+          <Table
+            rows={techniciansList()}
+            rowClickAction={viewDetails}
+            columns={columnsData(
+              locales,
+              language,
+              setSelectedNumbers,
+              selectedNumbers,
+              handleEditClick,
+              isEditing,
+              setIsDuplicate,
+              setTechnicianList,
+              technicianList
+            )}
+          />
+          {isEditing && (
+            <div style={{ display: "flex", flexDirection: "row-reverse", alignItems: "end" }}>
+              <Box>
+                <Button
+                  type="submit"
+                  onClick={() => handleSaveSort()}
+                  sx={UserStyles().proceedButton}
+                  style={{ margin: "2px", minWidth: "100px" }}
+                >
+                  {locales[language].SAVE}
+                </Button>
+              </Box>
+              <Box>
+                <Button
+                  onClick={() => handleCancelSort()}
+                  sx={{
+                    color: (theme) => theme.palette.button.main,
+                    bgackgroundColor: (theme) => theme.palette.button.contrastText,
+                    border: 1,
+                    padding: "8px 28px",
+                    borderColor: (theme) => theme.palette.button.main,
+                    textTransform: "capitalize",
+                    mr: 1
+                  }}
+                  color="info"
+                  type="button"
+                >
+                  {locales[language].CANCEL}
+                </Button>
+              </Box>
+            </div>
+          )}
+        </>
       )}
     </>
   ) : (

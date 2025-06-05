@@ -1,8 +1,10 @@
 import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
+import UsersEditIcon from "@assets/images/svg/usersEditIcon.svg";
+import PropTypes from "prop-types";
 
-import React from "react";
+import React, { useState } from "react";
 
 // get data for selected location
 export const getDataBasedOnLocations = (technicianDetails, selectedLocation) => {
@@ -17,7 +19,104 @@ export const getDataBasedOnLocations = (technicianDetails, selectedLocation) => 
   }
   return locationObject;
 };
+export const DropdownCell = ({
+  params,
+  setIsDuplicate,
+  setSelectedNumbers,
+  isEditing,
+  technicianList,
+  setTechnicianList
+}) => {
+  const [selectedValue, setSelectedValue] = useState(params.row.sortOrder || "");
+  const handleDropdownChange = (event) => {
+    const value = +event.target.value;
+    const previousValue = selectedValue; // Store the old value
 
+    const isSortOrderAlreadySelected = technicianList.some((technician) => {
+      const isDuplicate = technician.sortOrder === value && technician.employeeId !== params.row.employeeId;
+      return isDuplicate;
+    });
+
+    setIsDuplicate(isSortOrderAlreadySelected);
+
+    if (isSortOrderAlreadySelected) {
+      setSelectedValue(previousValue); // Reset to the old value
+    }
+    setSelectedValue(value);
+    setSelectedNumbers((prev) => {
+      const previousArray = Array.isArray(prev) ? prev : [];
+      const isDuplicateSortOrder = previousArray.some(
+        (item) => item.sortOrder === value && item.practitionerId !== params.row.employeeId
+      );
+
+      if (isDuplicateSortOrder) {
+        return previousArray;
+      }
+      const existingIndex = previousArray.findIndex((item) => item.practitionerId === params.row.employeeId);
+
+      if (existingIndex > -1) {
+        const updatedNumbers = [...previousArray];
+        updatedNumbers[existingIndex] = {
+          ...updatedNumbers[existingIndex],
+          sortOrder: value
+        };
+        return updatedNumbers;
+      }
+      return [...previousArray, { practitionerId: params.row.employeeId, sortOrder: value }];
+    });
+
+    const existingIndex = technicianList.findIndex((item) => item.employeeId === params.row.employeeId);
+    if (existingIndex > -1) {
+      setTechnicianList((prev) => {
+        const updatedNumbers = [...prev];
+        updatedNumbers[existingIndex] = {
+          ...updatedNumbers[existingIndex],
+          sortOrder: value
+        };
+        return updatedNumbers;
+      });
+    }
+  };
+
+  return (
+    <div style={{ display: "flex", alignItems: "center" }}>
+      {isEditing ? (
+        <select
+          onChange={handleDropdownChange}
+          value={selectedValue}
+          style={{ borderRadius: "5px", border: "1px solid #ccc", width: "70px", height: "25px" }}
+        >
+          <option value="" disabled></option>
+          {technicianList?.map((_, index) => (
+            <option key={index} value={index + 1}>
+              {index + 1}
+            </option>
+          ))}
+        </select>
+      ) : (
+        <span>{selectedValue || " "}</span>
+      )}
+    </div>
+  );
+};
+DropdownCell.propTypes = {
+  params: PropTypes.shape({
+    row: PropTypes.shape({
+      sortOrder: PropTypes.number,
+      employeeId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired
+    }).isRequired
+  }).isRequired,
+  setIsDuplicate: PropTypes.func.isRequired,
+  setSelectedNumbers: PropTypes.func.isRequired,
+  isEditing: PropTypes.bool.isRequired,
+  technicianList: PropTypes.arrayOf(
+    PropTypes.shape({
+      employeeId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      sortOrder: PropTypes.number
+    })
+  ).isRequired,
+  setTechnicianList: PropTypes.func.isRequired
+};
 // method to filter technicians list based on name and ID
 export const filterTechnicianList = (event, setsearchedValue, setFilteredList, technicianList) => {
   const searchVal = event.target.value;
@@ -46,7 +145,17 @@ const CustomTooltip = styled(({ className, ...props }) => <Tooltip {...props} cl
     }
   })
 );
-export const columnsData = (locales, language) => {
+export const columnsData = (
+  locales,
+  language,
+  setSelectedNumbers,
+  selectedNumbers,
+  handleEditClick,
+  isEditing,
+  setIsDuplicate,
+  setTechnicianList,
+  technicianList
+) => {
   return [
     {
       field: "employeeExternalId",
@@ -112,6 +221,47 @@ export const columnsData = (locales, language) => {
           </>
         );
       }
+    },
+    {
+      field: "dropdown",
+      headerName: "SortOder",
+      renderHeader: () => (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <span>SortOrder</span>
+          <button
+            onClick={handleEditClick}
+            style={{
+              marginLeft: "8px",
+              background: "none",
+              border: "none",
+              borderRadius: "4px",
+              padding: "4px 8px",
+              cursor: "pointer"
+            }}
+          >
+            <img
+              src={UsersEditIcon}
+              fontSize="inherit"
+              style={{ marginLeft: "7px", cursor: "pointer" }}
+              // onClick={onEditUkgIdIconClick}
+            />
+          </button>
+        </div>
+      ),
+      headerAlign: "left",
+      flex: 2,
+      align: "left",
+      renderCell: (params) => (
+        <DropdownCell
+          isEditing={isEditing}
+          params={params}
+          selectedNumbers={selectedNumbers}
+          setSelectedNumbers={setSelectedNumbers}
+          setTechnicianList={setTechnicianList}
+          technicianList={technicianList}
+          setIsDuplicate={setIsDuplicate}
+        />
+      )
     }
   ];
 };

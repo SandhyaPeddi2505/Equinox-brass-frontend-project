@@ -1149,6 +1149,14 @@ const CalenderView = ({
   const resourcesData = filterApplied
     ? filteredResources
     : (resourceMap?.length && resourceMap) || availablePractitioners;
+  const sortedResourcesData = resourcesData.sort((a, b) => {
+    if (a.sortOrder && b.sortOrder) {
+      return a.sortOrder - b.sortOrder; // Numeric comparison
+    }
+    if (a.sortOrder) return -1;
+    if (b.sortOrder) return 1;
+    return 0;
+  });
   return isLoading || isPractitionerAvailabilitiesLoading ? (
     <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
   ) : (
@@ -1458,7 +1466,7 @@ const CalenderView = ({
                   events={calendarEvents}
                   localizer={localizer}
                   resourceIdAccessor={"employeeId"}
-                  resources={resourcesData}
+                  resources={sortedResourcesData}
                   resourceTitleAccessor={resourceTitleAccessor}
                   startAccessor="start"
                   endAccessor="end"
