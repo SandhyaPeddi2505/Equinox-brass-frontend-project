@@ -91,7 +91,10 @@ export const styleData = {
     overflowWrap: "break-word"
   },
   noDataText: { fontWeight: "bold", ml: "15px", p: 2 },
-  dataGridHeightWidth: { height: "80%", width: "100%" },
+  dataGridHeightWidth: {
+    height: "80%",
+    width: "100%"
+  },
   checkBoxLabel: {
     fontWeight: "400",
     alignItems: "center",

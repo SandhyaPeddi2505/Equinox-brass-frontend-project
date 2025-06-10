@@ -20,14 +20,15 @@ const propTypes = {
   hideFooter: PropTypes.bool,
   emptyData: PropTypes.string,
   hiddenColumnData: PropTypes.object,
-  rowClickAction: PropTypes.func
+  rowClickAction: PropTypes.func,
+  isSortingDisabled: PropTypes.bool
 };
 
 const defaultProps = {
   columns: [],
   rows: [],
   id: "id",
-  paginationModel: { page: 0, pageSize: 15 },
+  paginationModel: { page: 0, pageSize: 20 },
   rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
   height: 372,
   autoHeight: false,
@@ -59,7 +60,8 @@ const PractitionerGridTable = (props) => {
     hiddenColumnData,
     hideFooter,
     hideFooterPagination,
-    rowClickAction
+    rowClickAction,
+    isSortingDisabled
   } = props;
   const [pageSize, setPageSize] = useState(paginationModel);
   const Toolbar = () => {
@@ -88,12 +90,13 @@ const PractitionerGridTable = (props) => {
   };
   return (
     <>
-      <Box component="div" sx={styleData.dataGridHeightWidth}>
+      <Box component="div" sx={styleData.dataGridHeightWidth} style={{ maxHeight: "500px", overflowY: "auto" }}>
         <DataGrid
           rows={rows}
-          columns={columns}
-          pageSize={9}
-          rowsPerPageOptions={[10]}
+          columns={columns.map((column) => ({
+            ...column,
+            sortable: !isSortingDisabled
+          }))}
           sx={{
             borderLeft: "0",
             borderRight: "0",
@@ -105,21 +108,16 @@ const PractitionerGridTable = (props) => {
             }
           }}
           getRowId={(row) => (row.employeeId ? row.employeeId : row.id)}
-          onPaginationModelChange={(model) => setPageSize(model)}
-          pageSizeOptions={rowsPerPageOptions}
-          paginationModel={pageSize}
-          autoHeight={autoHeight}
+          autoHeight={true}
           initialState={{
             sorting: {
               sortModel: [{ field: sortColumn, sort: sortBy }]
-            },
-            pagination: { paginationModel: { pageSize: 5 } }
+            }
           }}
           slots={{
             toolbar: Toolbar
           }}
-          hideFooter={hideFooter}
-          hideFooterPagination={hideFooterPagination}
+          hideFooter={true}
           disableRowSelectionOnClick
           onCellClick={handleRowClick}
           columnVisibilityModel={columnVisibilityModel}

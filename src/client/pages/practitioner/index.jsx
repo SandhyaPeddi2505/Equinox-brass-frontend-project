@@ -55,7 +55,7 @@ const Practitioners = () => {
   };
   const viewDetails = (id) => {
     const params = { employeeId: id };
-    if (!id.field == "dropdown") {
+    if (id.field != "sortOrder") {
       navigate({
         pathname: `${practitioner.details}/${id.row?.employeeId}`
       });
@@ -71,18 +71,26 @@ const Practitioners = () => {
       return filteredList;
     } else if (searchedValue !== "" && filteredList.length < 1) {
       return [];
-    } else return technicianList;
+    } else {
+      if (isEditing) {
+        return technicianList;
+      }
+      return [
+        ...technicianList.filter((technician) => technician.sortOrder !== 0).sort((a, b) => a.sortOrder - b.sortOrder),
+        ...technicianList.filter((technician) => technician.sortOrder === 0)
+      ];
+    }
   };
   const handleCancelSort = () => {
     setIsEditing(false);
-    setSelectedNumbers([]); // Reset selected numbers
+    location.reload();
   };
   const handleSaveSort = () => {
     if (isDuplicate) {
       dispatch(
         showSnackBar({
           open: true,
-          message: "Duplicate selected values are not allowed!",
+          message: "Multiple practitioners have the same number",
           type: "error"
         })
       );
@@ -143,9 +151,10 @@ const Practitioners = () => {
               setTechnicianList,
               technicianList
             )}
+            isSortingDisabled={isEditing}
           />
           {isEditing && (
-            <div style={{ display: "flex", flexDirection: "row-reverse", alignItems: "end" }}>
+            <div style={{ display: "flex", flexDirection: "row-reverse", alignItems: "end", position: "relative" }}>
               <Box>
                 <Button
                   type="submit"
