@@ -52,6 +52,8 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
+import stretchIcon from "@assets/images/svg/stretch.svg";
+import nonStretchIcon from "@assets/images/svg/non-stretch.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { fetchPractitionersAvailability } from "@redux/slices/practitioner.slice";
 import PropTypes from "prop-types";
@@ -137,7 +139,10 @@ const CalenderView = ({
   );
   const [onlyMyFilteredEvents, setOnlyMyFilteredEvents] = useState([]);
   const [showAllPractitioner, setShowAllPractitioner] = useState(false);
-
+  const [isStretchEnable, setIsStretchEnable] = useState(false);
+  const showStretchTechnician = () => {
+    setIsStretchEnable(!isStretchEnable);
+  };
   useEffect(() => {
     if (staffCalenderState !== undefined) {
       setShowMyCalendar(staffCalenderState);
@@ -164,7 +169,7 @@ const CalenderView = ({
     } else {
       fetchDayEvents();
     }
-  }, []);
+  }, [isStretchEnable]);
 
   useEffect(() => {
     if (!showMyCalendar || staffCalendarView !== CALENDER_VIEWS.WEEK) {
@@ -350,8 +355,9 @@ const CalenderView = ({
       const availableSlotEmployeeIds = Array.from(
         new Set(getByAvailableSlots(practitionerSlotAvailabilities).map((item) => item.employeeId))
       );
-      const resourceWithAvailability = reso.filter((itemA) =>
-        availableSlotEmployeeIds.includes(parseInt(itemA.employeeId))
+      const resourceWithAvailability = reso.filter(
+        (itemA) =>
+          availableSlotEmployeeIds.includes(parseInt(itemA.employeeId)) && itemA.stretchTechnician === isStretchEnable
       );
       const flattenEvents = flatten(tempEvents);
       setResourceMap(resourceWithAvailability);
@@ -1035,7 +1041,7 @@ const CalenderView = ({
               }
             }
           });
-          reso = resoIds.map((resoId) => resoMap[resoId]);
+          reso = resoIds.map((resoId) => resoMap[resoId]).filter((item) => item?.stretchTechnician === isStretchEnable);
           setFilteredResources(reso);
           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
             if (Number(eve.resourceId) === Number(currentUserId)) return eve;
@@ -1288,6 +1294,23 @@ const CalenderView = ({
           )}
         </Popover>
         <Box sx={CalendarStyles().filterContainer}>
+          <Button
+            id="basic-button"
+            size="medium"
+            sx={
+              isStretchEnable
+                ? CommonStyleConstants().stretchCalendarButton
+                : CalendarStyles().stretchCalendarButtonUnselected
+            }
+            onClick={() => showStretchTechnician()}
+          >
+            {locales[language].STRETCH}
+            <img
+              src={isStretchEnable ? stretchIcon : nonStretchIcon}
+              style={CalendarStyles().tuneIcon}
+              alt="stretch-img"
+            />
+          </Button>
           <Button
             id="basic-button"
             size="medium"
