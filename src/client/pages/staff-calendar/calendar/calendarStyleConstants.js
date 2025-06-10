@@ -1013,6 +1013,15 @@ const CalendarStyles = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
+  const stretchCalendarButtonUnselected = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    width: "100px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize"
+  };
   const viewAllUnSelected = {
     backgroundColor: (theme) => theme.palette.background.backgroundFilter,
     color: (theme) => theme.palette.background.filterColor,
@@ -1235,6 +1244,7 @@ const CalendarStyles = () => {
     dateTimeText,
     invoiceText,
     updateYesButton,
+    stretchCalendarButtonUnselected,
     updateNoButton,
     paymentSummaryContainer,
     grandTotalDivider,
