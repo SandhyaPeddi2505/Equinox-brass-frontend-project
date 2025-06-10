@@ -187,7 +187,7 @@ export const columnsData = (
       headerName: locales[language].LOCATION,
       headerAlign: "left",
 
-      flex: 6,
+      flex: 3,
       align: "left",
       renderCell: (params) => {
         const locations = params?.row?.locations;
@@ -223,13 +223,16 @@ export const columnsData = (
       }
     },
     {
-      field: "dropdown",
-      headerName: "SortOder",
+      field: "sortOrder",
+      headerName: "Sort Order",
       renderHeader: () => (
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <span>SortOrder</span>
+        <div style={{ display: "flex", alignItems: "center", fontWeight: "600" }}>
+          <span>Sort Order</span>
           <button
-            onClick={handleEditClick}
+            onClick={(event) => {
+              event.stopPropagation(); // Prevent triggering column sorting
+              handleEditClick(); // Call the edit button handler
+            }}
             style={{
               marginLeft: "8px",
               background: "none",
@@ -239,17 +242,12 @@ export const columnsData = (
               cursor: "pointer"
             }}
           >
-            <img
-              src={UsersEditIcon}
-              fontSize="inherit"
-              style={{ marginLeft: "7px", cursor: "pointer" }}
-              // onClick={onEditUkgIdIconClick}
-            />
+            <img alt="" src={UsersEditIcon} fontSize="inherit" style={{ marginLeft: "7px", cursor: "pointer" }} />
           </button>
         </div>
       ),
       headerAlign: "left",
-      flex: 2,
+      flex: 4,
       align: "left",
       renderCell: (params) => (
         <DropdownCell
