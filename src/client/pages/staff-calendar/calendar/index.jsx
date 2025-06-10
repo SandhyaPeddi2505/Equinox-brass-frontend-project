@@ -1294,23 +1294,25 @@ const CalenderView = ({
           )}
         </Popover>
         <Box sx={CalendarStyles().filterContainer}>
-          <Button
-            id="basic-button"
-            size="medium"
-            sx={
-              isStretchEnable
-                ? CommonStyleConstants().stretchCalendarButton
-                : CalendarStyles().stretchCalendarButtonUnselected
-            }
-            onClick={() => showStretchTechnician()}
-          >
-            {locales[language].STRETCH}
-            <img
-              src={isStretchEnable ? stretchIcon : nonStretchIcon}
-              style={CalendarStyles().tuneIcon}
-              alt="stretch-img"
-            />
-          </Button>
+          {!showMyCalendar && (
+            <Button
+              id="basic-button"
+              size="medium"
+              sx={
+                isStretchEnable
+                  ? CommonStyleConstants().stretchCalendarButton
+                  : CalendarStyles().stretchCalendarButtonUnselected
+              }
+              onClick={() => showStretchTechnician()}
+            >
+              {locales[language].STRETCH}
+              <img
+                src={isStretchEnable ? stretchIcon : nonStretchIcon}
+                style={CalendarStyles().tuneIcon}
+                alt="stretch-img"
+              />
+            </Button>
+          )}
           <Button
             id="basic-button"
             size="medium"
@@ -1327,7 +1329,7 @@ const CalenderView = ({
           >
             {locales[language].ONLY_MY_CALENDAR} <img src={calendarIconBlue} style={CalendarStyles().tuneIcon} />
           </Button>
-          {calendarEvents?.length > 0 && (
+          {calendarEvents?.length > 0 && !showMyCalendar && (
             <Button
               id="basic-button"
               size="medium"
