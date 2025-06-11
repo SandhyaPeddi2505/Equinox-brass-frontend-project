@@ -60,7 +60,8 @@ const SelectLocation = ({
     ) {
       const userLocation = {
         id: selectedSPALocation?.locationId,
-        name: selectedSPALocation?.locationName
+        name: selectedSPALocation?.locationName,
+        notes: allMasterLocations.filter((r) => r.id === selectedSPALocation?.locationId).map((r) => r.notes)
       };
       setSelectedStates({ location: { ...selectedSPALocation, ...userLocation } });
       setPreferredLocationName(userLocation);
