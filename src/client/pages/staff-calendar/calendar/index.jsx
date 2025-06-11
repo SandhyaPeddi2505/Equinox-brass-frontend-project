@@ -1316,23 +1316,6 @@ const CalenderView = ({
           <Button
             id="basic-button"
             size="medium"
-            sx={
-              isStretchEnable
-                ? CommonStyleConstants().stretchCalendarButton
-                : CalendarStyles().stretchCalendarButtonUnselected
-            }
-            onClick={() => showStretchTechnician()}
-          >
-            {locales[language].STRETCH}
-            <img
-              src={isStretchEnable ? stretchIcon : nonStretchIcon}
-              style={CalendarStyles().tuneIcon}
-              alt="stretch-img"
-            />
-          </Button>
-          <Button
-            id="basic-button"
-            size="medium"
             aria-controls=""
             aria-haspopup="true"
             aria-expanded=""
