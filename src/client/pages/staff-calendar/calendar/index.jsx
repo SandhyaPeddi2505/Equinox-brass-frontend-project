@@ -183,6 +183,10 @@ const CalenderView = ({
   };
   const showAllTechnician = () => {
     setShowAllPractitioner(!showAllPractitioner);
+    if (showAllPractitioner) {
+      setScrollToLeft(0);
+      setScrollWidth(1);
+    }
   };
   const calculateCount = (selectedLocation, resource, employee, resoMap) => {
     const isLocationMatch = selectedLocation?.locationId === resource?.locationId || showMyCalendar;

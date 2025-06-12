@@ -914,6 +914,10 @@ const CalenderView = ({
   };
   const showAllTechnician = () => {
     setShowAllPractitioner(!showAllPractitioner);
+    if (showAllPractitioner) {
+      setScrollToLeft(0);
+      setScrollWidth(1);
+    }
   };
   const [serviceSelection, setServiceSelection] = useState([]);
   const calendarEvents = filterApplied
