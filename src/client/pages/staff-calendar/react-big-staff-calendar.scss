@@ -943,11 +943,16 @@ button.rbc-input::-moz-focus-inner {
 	border-right: none;
 }
 
+.viewAllCalendar .rbc-time-header-content,
+.viewAllCalendar .rbc-day-slot.rbc-time-column,
+.viewAllCalendar .rbc-time-content  {
+  min-width: 5.3vw !important; // 15 * 200px, adjust as needed
+}
 
 /*# sourceMappingURL=react-big-calendar.scss.map */
 @media screen and (min-width: 744px) and (max-width: 1249px) {
   .staffDayView .rbc-day-slot.rbc-time-column, .staffDayView .rbc-time-header-content {
-  min-width: 17.6vw !important;
+  min-width: 6vw !important;
 }
 }
 
@@ -961,9 +966,4 @@ button.rbc-input::-moz-focus-inner {
   .staffDayView .rbc-day-slot.rbc-time-column, .staffDayView .rbc-time-header-content {
   min-width: 18.2vw !important;
 }
-}
-.viewAllCalendar .rbc-time-header-content,
-.viewAllCalendar .rbc-day-slot.rbc-time-column,
-.viewAllCalendar .rbc-time-content  {
-  min-width: 2.4vw !important; // 15 * 200px, adjust as needed
 }
