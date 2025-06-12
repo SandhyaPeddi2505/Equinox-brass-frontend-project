@@ -943,27 +943,11 @@ button.rbc-input::-moz-focus-inner {
 	border-right: none;
 }
 
-.viewAllCalendar .rbc-time-header-content,
 .viewAllCalendar .rbc-day-slot.rbc-time-column,
-.viewAllCalendar .rbc-time-content  {
-  min-width: 5.3vw !important; // 15 * 200px, adjust as needed
+.viewAllCalendar .rbc-time-header-content {
+  min-width: 75px !important;
 }
 
-/*# sourceMappingURL=react-big-calendar.scss.map */
-@media screen and (min-width: 744px) and (max-width: 1249px) {
-  .staffDayView .rbc-day-slot.rbc-time-column, .staffDayView .rbc-time-header-content {
-  min-width: 6vw !important;
-}
-}
-
-
-@media screen and (min-width: 1856px) {
-  .staffDayView .rbc-day-slot.rbc-time-column, .staffDayView .rbc-time-header-content {
-  min-width: 16.5vw !important;
-}
-}
-@media screen and (min-width: 3072px) {
-  .staffDayView .rbc-day-slot.rbc-time-column, .staffDayView .rbc-time-header-content {
-  min-width: 18.2vw !important;
-}
+.viewAllCalendar .rbc-time-content {
+  overflow-x: auto;
 }
