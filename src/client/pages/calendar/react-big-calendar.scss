@@ -844,11 +844,15 @@ scrollbar-width: none;
   border-right: none;
 }
 /*# sourceMappingURL=react-big-calendar.css.map */
-
+.universalCalendar.viewAllCalendar .rbc-time-header-content,
+.universalCalendar.viewAllCalendar .rbc-day-slot.rbc-time-column,
+.universalCalendar.viewAllCalendar .rbc-time-content  {
+  min-width: 5.3vw !important; // 15 * 200px, adjust as needed
+}
 // Responsive calendar view
 @media screen and (min-width: 744px) and (max-width: 1249px) {
  .universalCalendar .rbc-day-slot.rbc-time-column, .universalCalendar .rbc-time-header-content {
-  min-width: 17.6vw !important;
+  min-width: 6vw !important;
 }
 }
 
@@ -862,10 +866,4 @@ scrollbar-width: none;
   .universalCalendar .rbc-day-slot.rbc-time-column, .universalCalendar .rbc-time-header-content {
   min-width: 18.2vw !important;
 }
-}
-
-.universalCalendar.viewAllCalendar .rbc-time-header-content,
-.universalCalendar.viewAllCalendar .rbc-day-slot.rbc-time-column,
-.universalCalendar.viewAllCalendar .rbc-time-content  {
-  min-width: 2.4vw !important; // 15 * 200px, adjust as needed
 }

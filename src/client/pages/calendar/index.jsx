@@ -908,6 +908,7 @@ const CalenderView = ({
     }
     return dataSorted;
   };
+  const sortedData = getSortedData();
   const showStretchTechnician = () => {
     setIsStretchEnable(!isStretchEnable);
   };
@@ -1124,7 +1125,15 @@ const CalenderView = ({
           </Button>
         )}
         {Math.ceil(scrollToLeft) < scrollWidth && (
-          <Button onClick={handleScrollRight} disableRipple disableElevation sx={CalendarStyles().rightScrollButton}>
+          <Button
+            onClick={handleScrollRight}
+            disableRipple
+            disableElevation
+            sx={CalendarStyles().rightScrollButton}
+            style={{
+              display: showAllPractitioner && sortedData.length <= 15 ? "none" : "block"
+            }}
+          >
             <img src={rightScroll} />
           </Button>
         )}
