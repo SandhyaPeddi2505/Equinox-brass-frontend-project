@@ -22,6 +22,7 @@ const Practitioners = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [technicianList, setTechnicianList] = useState([]);
+  const [editTechnicianList, setEditTechnicianList] = useState([]);
   const [filteredList, setFilteredList] = useState(technicianList);
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -42,7 +43,7 @@ const Practitioners = () => {
     dispatch(getAllTechnicians(selectedSpaLocation?.locationId))
       .unwrap()
       .then((response) => {
-        setTechnicianList(response.data);
+        setTechnicianList(JSON.parse(JSON.stringify(response.data)));
         setIsLoading(false);
       })
       .catch(() => {
@@ -51,6 +52,12 @@ const Practitioners = () => {
   }, []);
   const navigate = useNavigate();
   const handleEditClick = () => {
+    // Sort by sortOrder (non-zero first, ascending), then zero sortOrder at the end
+    const sorted = [
+      ...technicianList.filter((t) => t.sortOrder !== 0).sort((a, b) => a.sortOrder - b.sortOrder),
+      ...technicianList.filter((t) => t.sortOrder === 0)
+    ];
+    setEditTechnicianList(JSON.parse(JSON.stringify(sorted)));
     setIsEditing(true);
   };
   const viewDetails = (id) => {
@@ -63,34 +70,38 @@ const Practitioners = () => {
   };
 
   const searchValue = (event) => {
-    filterTechnicianList(event, setsearchedValue, setFilteredList, technicianList);
+    filterTechnicianList(event, setsearchedValue, setFilteredList, isEditing ? editTechnicianList : technicianList);
   };
 
   const techniciansList = () => {
+    const list = isEditing ? editTechnicianList : technicianList;
     if (filteredList.length > 0) {
       return filteredList;
     } else if (searchedValue !== "" && filteredList.length < 1) {
       return [];
     } else {
       if (isEditing) {
-        return technicianList;
+        return list;
       }
       return [
-        ...technicianList.filter((technician) => technician.sortOrder !== 0).sort((a, b) => a.sortOrder - b.sortOrder),
-        ...technicianList.filter((technician) => technician.sortOrder === 0)
+        ...list.filter((technician) => technician.sortOrder !== 0).sort((a, b) => a.sortOrder - b.sortOrder),
+        ...list.filter((technician) => technician.sortOrder === 0)
       ];
     }
   };
   const handleCancelSort = () => {
     setIsEditing(false);
-    location.reload();
+    setEditTechnicianList([]);
+    setSelectedNumbers("");
+    setIsDuplicate(false);
+    setFilteredList([]);
   };
   const handleSaveSort = () => {
     if (isDuplicate) {
       dispatch(
         showSnackBar({
           open: true,
-          message: "Multiple practitioners have the same number",
+          message: locales[language].PRACTITIONER_SORT_ORDER_ERROR,
           type: "error"
         })
       );
@@ -104,6 +115,10 @@ const Practitioners = () => {
       dispatch(saveSortOrder(payload)).then((res) => {
         setIsLoading(false);
         if (res.payload.success) {
+          setTechnicianList(JSON.parse(JSON.stringify(editTechnicianList)));
+          setEditTechnicianList([]);
+          setIsEditing(false);
+          setFilteredList([]);
           dispatch(
             showSnackBar({
               open: true,
@@ -113,11 +128,10 @@ const Practitioners = () => {
           );
         }
       });
-      setIsEditing(false);
     }
   };
   return !isLoading ? (
-    <>
+    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', minHeight: 0 }}>
       <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
@@ -136,7 +150,7 @@ const Practitioners = () => {
       {techniciansList().length === 0 ? (
         <Typography sx={styleData.noDataText}>{locales[language].NO_DATA}</Typography>
       ) : (
-        <>
+        <Box sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
           <Table
             rows={techniciansList()}
             rowClickAction={viewDetails}
@@ -148,46 +162,55 @@ const Practitioners = () => {
               handleEditClick,
               isEditing,
               setIsDuplicate,
-              setTechnicianList,
-              technicianList
+              isEditing ? setEditTechnicianList : setTechnicianList,
+              isEditing ? editTechnicianList : technicianList
             )}
             isSortingDisabled={isEditing}
           />
-          {isEditing && (
-            <div style={{ display: "flex", flexDirection: "row-reverse", alignItems: "end", position: "relative" }}>
-              <Box>
-                <Button
-                  type="submit"
-                  onClick={() => handleSaveSort()}
-                  sx={UserStyles().proceedButton}
-                  style={{ margin: "2px", minWidth: "100px" }}
-                >
-                  {locales[language].SAVE}
-                </Button>
-              </Box>
-              <Box>
-                <Button
-                  onClick={() => handleCancelSort()}
-                  sx={{
-                    color: (theme) => theme.palette.button.main,
-                    bgackgroundColor: (theme) => theme.palette.button.contrastText,
-                    border: 1,
-                    padding: "8px 28px",
-                    borderColor: (theme) => theme.palette.button.main,
-                    textTransform: "capitalize",
-                    mr: 1
-                  }}
-                  color="info"
-                  type="button"
-                >
-                  {locales[language].CANCEL}
-                </Button>
-              </Box>
-            </div>
-          )}
-        </>
+        </Box>
       )}
-    </>
+      <Box sx={{
+        height: 64,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        p: 2,
+        borderTop: '1px solid #eee',
+        background: '#fff',
+        position: 'sticky',
+        bottom: 0,
+        zIndex: 10
+      }}>
+        {isEditing && (
+          <>
+            <Button
+              type="submit"
+              onClick={handleSaveSort}
+              sx={UserStyles().proceedButton}
+              style={{ margin: "2px", minWidth: "100px" }}
+            >
+              {locales[language].SAVE}
+            </Button>
+            <Button
+              onClick={handleCancelSort}
+              sx={{
+                color: (theme) => theme.palette.button.main,
+                backgroundColor: (theme) => theme.palette.button.contrastText,
+                border: 1,
+                padding: "8px 28px",
+                borderColor: (theme) => theme.palette.button.main,
+                textTransform: "capitalize",
+                mr: 1
+              }}
+              color="info"
+              type="button"
+            >
+              {locales[language].CANCEL}
+            </Button>
+          </>
+        )}
+      </Box>
+    </Box>
   ) : (
     <Backdrop open={isLoading} />
   );

@@ -92,8 +92,11 @@ export const styleData = {
   },
   noDataText: { fontWeight: "bold", ml: "15px", p: 2 },
   dataGridHeightWidth: {
-    height: "80%",
-    width: "100%"
+    width: "100%",
+    flex: 1,
+    minHeight: 0,
+    display: 'flex',
+    flexDirection: 'column'
   },
   checkBoxLabel: {
     fontWeight: "400",

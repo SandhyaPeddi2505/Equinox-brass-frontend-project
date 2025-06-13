@@ -599,5 +599,6 @@
   "GENERATED_LINK_COPIED": "Lien généré copié dans le presse-papier !",
   "SEND_CONFIRMATION": "Envoyer une confirmation",
   "SEND_REMINDER": "Envoyer un rappel",
-  "NO_STRETCH_TECHNICIANS_AVAILABLE": "Aucun technicien stretch disponible"
+  "NO_STRETCH_TECHNICIANS_AVAILABLE": "Aucun technicien stretch disponible",
+  "PRACTITIONER_SORT_ORDER_ERROR": "Plusieurs praticiens ont le même numéro de tri"
 }

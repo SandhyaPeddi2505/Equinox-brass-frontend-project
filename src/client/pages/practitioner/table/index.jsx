@@ -89,42 +89,44 @@ const PractitionerGridTable = (props) => {
     rowClickAction(e);
   };
   return (
-    <>
-      <Box component="div" sx={styleData.dataGridHeightWidth} style={{ maxHeight: "500px", overflowY: "auto" }}>
-        <DataGrid
-          rows={rows}
-          columns={columns.map((column) => ({
-            ...column,
-            sortable: !isSortingDisabled
-          }))}
-          sx={{
-            borderLeft: "0",
-            borderRight: "0",
-            borderRadius: "0",
-            borderBottom: "0",
-            ".MuiDataGrid-main": {
-              display: "block !important",
-              overflowY: "scroll"
-            }
-          }}
-          getRowId={(row) => (row.employeeId ? row.employeeId : row.id)}
-          autoHeight={true}
-          initialState={{
-            sorting: {
-              sortModel: [{ field: sortColumn, sort: sortBy }]
-            }
-          }}
-          slots={{
-            toolbar: Toolbar
-          }}
-          hideFooter={true}
-          disableRowSelectionOnClick
-          onCellClick={handleRowClick}
-          columnVisibilityModel={columnVisibilityModel}
-          onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
-        />
-      </Box>
-    </>
+    <Box component="div" sx={{ ...styleData.dataGridHeightWidth, flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+      <DataGrid
+        rows={rows}
+        columns={columns.map((column) => ({
+          ...column,
+          sortable: !isSortingDisabled
+        }))}
+        sx={{
+          borderLeft: "0",
+          borderRight: "0",
+          borderRadius: "0",
+          borderBottom: "0",
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          '.MuiDataGrid-main': {
+            display: 'block !important',
+            overflowY: 'auto',
+            height: '100%'
+          }
+        }}
+        getRowId={(row) => (row.employeeId ? row.employeeId : row.id)}
+        autoHeight={false}
+        initialState={{
+          sorting: {
+            sortModel: [{ field: sortColumn, sort: sortBy }]
+          }
+        }}
+        slots={{
+          toolbar: Toolbar
+        }}
+        hideFooter={true}
+        disableRowSelectionOnClick
+        onCellClick={handleRowClick}
+        columnVisibilityModel={columnVisibilityModel}
+        onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
+      />
+    </Box>
   );
 };
 

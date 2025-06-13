@@ -27,10 +27,8 @@ export const DropdownCell = ({
   technicianList,
   setTechnicianList
 }) => {
-  const [selectedValue, setSelectedValue] = useState(params.row.sortOrder || "");
   const handleDropdownChange = (event) => {
     const value = +event.target.value;
-    const previousValue = selectedValue; // Store the old value
 
     const isSortOrderAlreadySelected = technicianList.some((technician) => {
       const isDuplicate = technician.sortOrder === value && technician.employeeId !== params.row.employeeId;
@@ -39,10 +37,6 @@ export const DropdownCell = ({
 
     setIsDuplicate(isSortOrderAlreadySelected);
 
-    if (isSortOrderAlreadySelected) {
-      setSelectedValue(previousValue); // Reset to the old value
-    }
-    setSelectedValue(value);
     setSelectedNumbers((prev) => {
       const previousArray = Array.isArray(prev) ? prev : [];
       const isDuplicateSortOrder = previousArray.some(
@@ -83,7 +77,7 @@ export const DropdownCell = ({
       {isEditing ? (
         <select
           onChange={handleDropdownChange}
-          value={selectedValue}
+          value={params.row.sortOrder || ""}
           style={{ borderRadius: "5px", border: "1px solid #ccc", width: "70px", height: "25px" }}
         >
           <option value="" disabled></option>
@@ -94,7 +88,7 @@ export const DropdownCell = ({
           ))}
         </select>
       ) : (
-        <span>{selectedValue || " "}</span>
+        <span>{params.row.sortOrder || " "}</span>
       )}
     </div>
   );
