@@ -403,7 +403,6 @@ const CalenderView = ({
     const tempCancelledEvents = [];
     dispatch(getResourcesListV2(data))
       .then((resp) => {
-        console.log("result 2", resp?.payload?.result);
         fetchAvailableSlots(data.startDate, data.endDate);
         resp?.payload?.createAppointmentAvailableDates?.length > 0
           ? setCreateAppointmentAvailableDates(resp?.payload?.createAppointmentAvailableDates)
@@ -961,7 +960,6 @@ const CalenderView = ({
           const resoIds = [];
           const resoMap = {};
           const tempCancelledEvents = [];
-          console.log("result 3", resp?.result);
           resp?.result?.forEach((resource) => {
             resource.employees.forEach((employee) => {
               if (!resoMap[employee?.employeeId]) {
@@ -1081,7 +1079,16 @@ const CalenderView = ({
     } else if (!showMyCalendar) {
       const resources = filterApplied ? filteredResources : resourceMap;
       const modifiedData = {};
-      if (!isEmpty(resources)) {
+      if(isStretchEnable && isEmpty(resourceMap)){
+        setAvailablePractitioners([]);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].NO_STRETCH_TECHNICIANS_AVAILABLE,
+            type: "info"
+          })
+        );
+      } else if (!isEmpty(resources)) {
         resources.forEach((item) => {
           const employeeId = Number(item.employeeId);
           if (

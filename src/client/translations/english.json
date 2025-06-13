@@ -630,5 +630,6 @@
   "VALIDATION_MSG_LINK_EXPIRATION": "Link Expiration Date must be between tomorrow and two months from tomorrow",
   "GENERATED_LINK_COPIED": "Generated link copied to clipboard!",
   "SEND_CONFIRMATION": "Send Confirmation",
-  "SEND_REMINDER": "Send Reminder"
+  "SEND_REMINDER": "Send Reminder",
+  "NO_STRETCH_TECHNICIANS_AVAILABLE": "No stretch technicians available"
 }

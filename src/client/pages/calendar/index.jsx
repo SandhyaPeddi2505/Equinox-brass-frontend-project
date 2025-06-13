@@ -680,7 +680,11 @@ const CalenderView = ({
     setFilters(req);
     fetchFilteredEvents(req);
   };
-
+  function areAllAvailabilitiesEmpty(data) {
+    return Object.values(data).every(entry =>
+      Array.isArray(entry.availability) && entry.availability.length === 0
+    );
+  }
   useEffect(() => {
     const modifiedData = {};
     if (filteredResources?.length || resourceMap?.length) {
@@ -708,6 +712,15 @@ const CalenderView = ({
           (e) => e.employeeId === currentUserPractitionerId
         );
       }
+    }
+    if(isStretchEnable && areAllAvailabilitiesEmpty(modifiedData)){
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: locales[language].NO_STRETCH_TECHNICIANS_AVAILABLE,
+          type: "info"
+        })
+      );
     }
     setAvailabilityData(modifiedData);
   }, [practitionerAvailabilities, filteredResources, resourceMap, currentUserId]);
@@ -923,7 +936,6 @@ const CalenderView = ({
   const calendarEvents = filterApplied
     ? getAllEvents(filteredData, unAvailableDummyEvents)
     : getAllEvents(practitionerEvents, unAvailableDummyEvents);
-
   return isLoading || isPractitionerAvailabilitiesLoading ? (
     <Backdrop open={isLoading || isPractitionerAvailabilitiesLoading} />
   ) : (
