@@ -184,14 +184,6 @@ const Practitioners = () => {
         {isEditing && (
           <>
             <Button
-              type="submit"
-              onClick={handleSaveSort}
-              sx={UserStyles().proceedButton}
-              style={{ margin: "2px", minWidth: "100px" }}
-            >
-              {locales[language].SAVE}
-            </Button>
-            <Button
               onClick={handleCancelSort}
               sx={{
                 color: (theme) => theme.palette.button.main,
@@ -206,6 +198,14 @@ const Practitioners = () => {
               type="button"
             >
               {locales[language].CANCEL}
+            </Button>
+            <Button
+              type="submit"
+              onClick={handleSaveSort}
+              sx={UserStyles().proceedButton}
+              style={{ margin: "2px", minWidth: "100px" }}
+            >
+              {locales[language].SAVE}
             </Button>
           </>
         )}
