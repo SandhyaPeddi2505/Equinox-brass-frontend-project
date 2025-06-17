@@ -852,3 +852,13 @@ scrollbar-width: none;
 .universalCalendar.viewAllCalendar .rbc-time-content {
   overflow-x: auto;
 }
+.universalCalendar.viewAllCalendar {
+	.hideTrainerPrefText{
+		display: none !important;
+	}
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hideTrainerPrefText{
+		display: none !important;
+	}
+}

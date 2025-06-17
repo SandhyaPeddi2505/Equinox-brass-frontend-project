@@ -540,7 +540,11 @@ const CalenderView = ({
                     {!event?.otherAppointmentTypeId ? getFullName(event?.firstName, event?.lastName) : otherServiceName}
                   </Typography>
                   {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
-                    <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                    <Typography
+                      component="span"
+                      sx={CalendarStyles().trainerPrefText}
+                      className={sortedData.length > 7 ? "hideTrainerPrefText" : ""}
+                    >
                       {event?.trainerPref.replace(/_/g, " ").toLowerCase().toUpperCase()}
                     </Typography>
                   ) : (
@@ -681,9 +685,7 @@ const CalenderView = ({
     fetchFilteredEvents(req);
   };
   function areAllAvailabilitiesEmpty(data) {
-    return Object.values(data).every(entry =>
-      Array.isArray(entry.availability) && entry.availability.length === 0
-    );
+    return Object.values(data).every((entry) => Array.isArray(entry.availability) && entry.availability.length === 0);
   }
   useEffect(() => {
     const modifiedData = {};
@@ -713,7 +715,7 @@ const CalenderView = ({
         );
       }
     }
-    if(isStretchEnable && areAllAvailabilitiesEmpty(modifiedData)){
+    if (isStretchEnable && areAllAvailabilitiesEmpty(modifiedData)) {
       dispatch(
         showSnackBar({
           open: true,

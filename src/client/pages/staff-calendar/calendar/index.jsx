@@ -670,7 +670,11 @@ const CalenderView = ({
                   {!event?.otherAppointmentTypeId ? getFullName(event?.firstName, event?.lastName) : otherServiceName}
                 </Typography>
                 {event?.trainerPref && event?.otherAppointmentTypeId === 0 ? (
-                  <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                  <Typography
+                    component="span"
+                    sx={CalendarStyles().trainerPrefText}
+                    className={sortedResourcesData.length > 7 ? "hideTrainerPrefText" : ""}
+                  >
                     {event?.trainerPref.replace(/_/g, " ").toLowerCase().toUpperCase()}
                   </Typography>
                 ) : (
@@ -1079,7 +1083,7 @@ const CalenderView = ({
     } else if (!showMyCalendar) {
       const resources = filterApplied ? filteredResources : resourceMap;
       const modifiedData = {};
-      if(isStretchEnable && isEmpty(resourceMap)){
+      if (isStretchEnable && isEmpty(resourceMap)) {
         setAvailablePractitioners([]);
         dispatch(
           showSnackBar({
