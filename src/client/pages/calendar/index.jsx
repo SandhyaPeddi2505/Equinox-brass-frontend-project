@@ -1138,6 +1138,9 @@ const CalenderView = ({
             disableRipple
             disableElevation
             sx={CalendarStyles().leftScrollButton}
+            style={{
+              display: showAllPractitioner && sortedData.length <= 15 ? "none" : "block"
+            }}
           >
             <img src={leftScroll} />
           </Button>
