@@ -126,12 +126,17 @@ const Practitioners = () => {
               type: "success"
             })
           );
+          dispatch(getAllTechnicians(selectedSpaLocation?.locationId))
+            .unwrap()
+            .then((response) => {
+              setTechnicianList(JSON.parse(JSON.stringify(response.data)));
+            });
         }
       });
     }
   };
   return !isLoading ? (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', minHeight: 0 }}>
+    <Box sx={{ display: "flex", flexDirection: "column", height: "100vh", minHeight: 0 }}>
       <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
@@ -150,7 +155,7 @@ const Practitioners = () => {
       {techniciansList().length === 0 ? (
         <Typography sx={styleData.noDataText}>{locales[language].NO_DATA}</Typography>
       ) : (
-        <Box sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+        <Box sx={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>
           <Table
             rows={techniciansList()}
             rowClickAction={viewDetails}
@@ -169,18 +174,20 @@ const Practitioners = () => {
           />
         </Box>
       )}
-      <Box sx={{
-        height: 64,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'flex-end',
-        p: 2,
-        borderTop: '1px solid #eee',
-        background: '#fff',
-        position: 'sticky',
-        bottom: 0,
-        zIndex: 10
-      }}>
+      <Box
+        sx={{
+          height: 64,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-end",
+          p: 2,
+          borderTop: "1px solid #eee",
+          background: "#fff",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 10
+        }}
+      >
         {isEditing && (
           <>
             <Button

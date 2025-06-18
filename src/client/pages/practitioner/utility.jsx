@@ -29,9 +29,9 @@ export const DropdownCell = ({
 }) => {
   const handleDropdownChange = (event) => {
     const value = +event.target.value;
-
     const isSortOrderAlreadySelected = technicianList.some((technician) => {
-      const isDuplicate = technician.sortOrder === value && technician.employeeId !== params.row.employeeId;
+      const isDuplicate =
+        value === 0 ? false : technician.sortOrder === value && technician.employeeId !== params.row.employeeId;
       return isDuplicate;
     });
 
@@ -39,24 +39,24 @@ export const DropdownCell = ({
 
     setSelectedNumbers((prev) => {
       const previousArray = Array.isArray(prev) ? prev : [];
-      const isDuplicateSortOrder = previousArray.some(
-        (item) => item.sortOrder === value && item.practitionerId !== params.row.employeeId
-      );
 
-      if (isDuplicateSortOrder) {
-        return previousArray;
-      }
-      const existingIndex = previousArray.findIndex((item) => item.practitionerId === params.row.employeeId);
+      if (value === 0) {
+        const allZeroSortOrderRecords = previousArray.filter((item) => item.sortOrder === 0);
+        return [...allZeroSortOrderRecords, { practitionerId: params.row.employeeId, sortOrder: value }];
+      } else {
+        const existingIndex = previousArray.findIndex((item) => item.practitionerId === params.row.employeeId);
 
-      if (existingIndex > -1) {
-        const updatedNumbers = [...previousArray];
-        updatedNumbers[existingIndex] = {
-          ...updatedNumbers[existingIndex],
-          sortOrder: value
-        };
-        return updatedNumbers;
+        if (existingIndex > -1) {
+          const updatedNumbers = [...previousArray];
+          updatedNumbers[existingIndex] = {
+            ...updatedNumbers[existingIndex],
+            sortOrder: value
+          };
+          return updatedNumbers;
+        }
+
+        return [...previousArray, { practitionerId: params.row.employeeId, sortOrder: value }];
       }
-      return [...previousArray, { practitionerId: params.row.employeeId, sortOrder: value }];
     });
 
     const existingIndex = technicianList.findIndex((item) => item.employeeId === params.row.employeeId);
@@ -80,7 +80,7 @@ export const DropdownCell = ({
           value={params.row.sortOrder || ""}
           style={{ borderRadius: "5px", border: "1px solid #ccc", width: "70px", height: "25px" }}
         >
-          <option value="" disabled></option>
+          <option value="0"></option>
           {technicianList?.map((_, index) => (
             <option key={index} value={index + 1}>
               {index + 1}
