@@ -921,6 +921,11 @@ const CalenderView = ({
     if (selectedSortId === null) {
       dataSorted = orderBy(tempData, ["sortOrder"], ["asc"]);
     }
+    dataSorted = dataSorted.sort((a, b) => {
+      if (a.employeeId === currentUserId) return -1;
+      if (b.employeeId === currentUserId) return 1;
+      return 0;
+    });
     return dataSorted;
   };
   const sortedData = getSortedData();

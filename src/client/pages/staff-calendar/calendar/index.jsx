@@ -1171,6 +1171,8 @@ const CalenderView = ({
     ? filteredResources
     : (resourceMap?.length && resourceMap) || availablePractitioners;
   const sortedResourcesData = resourcesData.sort((a, b) => {
+    if (a.employeeId === currentUserId) return -1;
+    if (b.employeeId === currentUserId) return 1;
     if (a.sortOrder && b.sortOrder) {
       return a.sortOrder - b.sortOrder; // Numeric comparison
     }
