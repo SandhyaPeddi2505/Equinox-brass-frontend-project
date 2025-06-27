@@ -122,7 +122,22 @@ function ServicesTreeView({
       defaultExpandIcon={<ChevronRight />}
       selected={serviceSelection}
       expanded={expanded}
-      sx={{ maxHeight: "270px", overflow: "auto" }}
+      sx={{
+        maxHeight: "270px",
+        overflow: "auto",
+        WebkitOverflowScrolling: "touch", // Enable smooth scrolling for Safari on iOS
+        "&::-webkit-scrollbar": {
+          width: "8px", // Set the width of the scrollbar
+          height: "8px" // Set the height of the scrollbar
+        },
+        "&::-webkit-scrollbar-thumb": {
+          backgroundColor: "#ccc", // Style the scrollbar thumb
+          borderRadius: "4px" // Add rounded corners to the scrollbar thumb
+        },
+        "&::-webkit-scrollbar-track": {
+          backgroundColor: "#f0f0f0" // Style the scrollbar track
+        }
+      }}
     >
       {treeData?.length ? (
         treeData.map((node) => {
