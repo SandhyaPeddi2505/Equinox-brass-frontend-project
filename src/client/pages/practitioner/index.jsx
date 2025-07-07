@@ -136,7 +136,7 @@ const Practitioners = () => {
     }
   };
   return !isLoading ? (
-    <Box sx={{ display: "flex", flexDirection: "column", height: "100vh", minHeight: 0 }}>
+    <Box sx={{ display: "flex", flexDirection: "column", height: "auto" }}>
       <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"

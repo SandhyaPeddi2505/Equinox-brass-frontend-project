@@ -111,7 +111,7 @@ const PractitionerGridTable = (props) => {
           }
         }}
         getRowId={(row) => (row.employeeId ? row.employeeId : row.id)}
-        autoHeight={false}
+        autoHeight={true}
         initialState={{
           sorting: {
             sortModel: [{ field: sortColumn, sort: sortBy }]
