@@ -22,6 +22,7 @@ const Practitioners = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [technicianList, setTechnicianList] = useState([]);
+  const [duplicateTechnicianList, setDuplicateTechnicianList] = useState([]);
   const [editTechnicianList, setEditTechnicianList] = useState([]);
   const [filteredList, setFilteredList] = useState(technicianList);
   const [searchedValue, setsearchedValue] = useState("");
@@ -44,6 +45,7 @@ const Practitioners = () => {
       .unwrap()
       .then((response) => {
         setTechnicianList(JSON.parse(JSON.stringify(response.data)));
+        setDuplicateTechnicianList(JSON.parse(JSON.stringify(response.data)));
         setIsLoading(false);
       })
       .catch(() => {
@@ -97,6 +99,12 @@ const Practitioners = () => {
     setFilteredList([]);
   };
   const handleSaveSort = () => {
+    const isDuplicate = duplicateTechnicianList.some((technician) => {
+      return (
+        technician.sortOrder !== 0 &&
+        duplicateTechnicianList.filter((t) => t.sortOrder === technician.sortOrder).length > 1
+      );
+    });
     if (isDuplicate) {
       dispatch(
         showSnackBar({
@@ -116,6 +124,7 @@ const Practitioners = () => {
         setIsLoading(false);
         if (res.payload.success) {
           setTechnicianList(JSON.parse(JSON.stringify(editTechnicianList)));
+          setDuplicateTechnicianList(JSON.parse(JSON.stringify(editTechnicianList)));
           setEditTechnicianList([]);
           setIsEditing(false);
           setFilteredList([]);
@@ -130,6 +139,7 @@ const Practitioners = () => {
             .unwrap()
             .then((response) => {
               setTechnicianList(JSON.parse(JSON.stringify(response.data)));
+              setDuplicateTechnicianList(JSON.parse(JSON.stringify(response.data)));
             });
         }
       });
@@ -168,7 +178,9 @@ const Practitioners = () => {
               isEditing,
               setIsDuplicate,
               isEditing ? setEditTechnicianList : setTechnicianList,
-              isEditing ? editTechnicianList : technicianList
+              isEditing ? editTechnicianList : technicianList,
+              duplicateTechnicianList,
+              setDuplicateTechnicianList
             )}
             isSortingDisabled={isEditing}
           />
