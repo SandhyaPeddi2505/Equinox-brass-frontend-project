@@ -487,7 +487,6 @@ const CalenderView = ({
     const otherServiceName = !isEmpty(event?.otherAppointmentName) ? event?.otherAppointmentName : "-";
     const widths = calculateTypographyWidth(event.trainerPref);
     return (
-      <>
         <Box
         /* For Hover Effect
             // component="div"
@@ -511,7 +510,7 @@ const CalenderView = ({
                 {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
                   <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
                 )}
-                {event?.isFirstAppointment && event?.otherAppointmentTypeId === 0 ? (
+                {event?.isWaiverSigned && event?.otherAppointmentTypeId === 0 ? (
                   <Box sx={CalendarStyles().redFlag}>
                     <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
                   </Box>
@@ -592,7 +591,6 @@ const CalenderView = ({
             </>
           )}
         </Box>
-      </>
     );
   };
 
