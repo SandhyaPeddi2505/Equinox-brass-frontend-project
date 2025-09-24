@@ -506,6 +506,7 @@ const CalendarStyles = () => {
     color: "#A1A2AE"
   };
   const textAlignEnd = { textAlign: "end" };
+  const waiverFlag = { color: "#DF4970" };
   const redFlag = { position: "absolute", right: "5px", top: "0px", zIndex: "400" };
   const clientNameText = {
     display: "flex",
@@ -1617,6 +1618,7 @@ const CalendarStyles = () => {
     profileDataContainer,
     emailDataContainer,
     dateAndTimeText,
+    waiverFlag,
     redFlag,
     calendarContainer,
     markAsPaidButton,

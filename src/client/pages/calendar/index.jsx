@@ -510,9 +510,9 @@ const CalenderView = ({
                 {event?.isPaid && event?.otherAppointmentTypeId === 0 && (
                   <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
                 )}
-                {event?.isWaiverSigned && event?.otherAppointmentTypeId === 0 ? (
+                {!event?.isWaiverSigned && event?.otherAppointmentTypeId === 0 ? (
                   <Box sx={CalendarStyles().redFlag}>
-                    <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
+                    <CustomFirstFlag color={CalendarStyles().waiverFlag.color} />
                   </Box>
                 ) : (
                   ""
