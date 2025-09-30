@@ -228,6 +228,7 @@ module.exports = {
     CUSTOM_AVAIABLITY: "customAvaiablity",
     STANDARD_AVAILABILITY: "standardAvailability",
     UNIVERSAL_CALENDAR: "universalCalendar",
+    WAIVER_FORM: "waiverForm",
     SERVICES: "services",
     TECHNICIANS: "technicians",
     CLIENT_HISTORY: "clientHistorySlice",
@@ -749,5 +750,10 @@ module.exports = {
     DEV: "https://spamember.develop.equinox.com/?codeId=",
     STAG: "https://spamember.staging.equinox.com/?codeId=",
     PROD: "https://equinox-spa.com/?codeId="
+  },
+  WAIVER_LINK: {
+    DEV: "https://spamember.develop.equinox.com/",
+    STAG: "https://spamember.staging.equinox.com/",
+    PROD: "https://equinox-spa.com/"
   }
 };

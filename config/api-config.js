@@ -1,4 +1,4 @@
-import { DISCOUNT_LINK, MSAL_STATIC_TOKENS } from "@config/app-config";
+import { DISCOUNT_LINK, MSAL_STATIC_TOKENS, WAIVER_LINK } from "@config/app-config";
 import { isEmpty } from "lodash";
 
 export function getServicePath() {
@@ -83,6 +83,19 @@ export const getDiscountLink = () => {
   }
 };
 const BASE_URI_EVENT_TYPE_TEST = `${getEventTypePath()}`;
+
+export const getWaiverLink = () => {
+  switch (getNodeEnv().trim()) {
+    case "development":
+      return WAIVER_LINK.DEV;
+    case "staging":
+      return WAIVER_LINK.STAG;
+    case "production":
+      return WAIVER_LINK.PROD;
+    default:
+      return WAIVER_LINK.DEV;
+  }
+};
 
 export const UPDATE_REGISTER_MEMBER = () => `${BASE_URI}/member/registerMember/put/`; // register member API
 
@@ -238,6 +251,12 @@ export const STANDARDAVAILABILITY = {
   },
   delete: (data) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/working-hours/standard-availability?day=${data.slotDate}&employeeId=${data.userId}&locationId=${data.locationId}`;
+  }
+};
+
+export const WAIVER_FORM = {
+  sendSpaWaiverEmail: ({eventInstanceId, clientId}) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/waiver-mail?eventInstanceId=${eventInstanceId}&clientId=${clientId}`;
   }
 };
 

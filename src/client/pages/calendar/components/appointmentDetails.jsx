@@ -40,7 +40,7 @@ import { renderMemberStatus } from "@utils/calender";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "@pages/practitioner/practitionerStyles";
 import moment from "moment";
-import IntakeForm from "./intakeForm";
+import SpaWaiverForm from "./spaWaiverForm";
 import EditExistingServices from "./editAppointment";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 import { getServiceDiscounts } from "@redux/slices/appointmentSlice";
@@ -86,6 +86,7 @@ const AppointmentDetails = () => {
   const [taxWithDiscountDetails, setTaxWithDiscountDetails] = useState(null);
   const [gratuityPercent, setGratuityPercent] = useState(0);
   const [bookedBy, setBookedBy] = useState(null);
+  const [waiverDetails,setWaiverDetails]=useState(null);
   const navigate = useNavigate();
   const open = Boolean(anchorEl);
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
@@ -156,6 +157,7 @@ const AppointmentDetails = () => {
       .then(async (resp) => {
         if (resp) {
           setCustomerData(resp?.customer);
+          setWaiverDetails(resp?.spaWaiverDetails);
           setBookedBy(resp?.bookedBy);
           await getServicePackageDetails(resp?.locationId, resp?.customer?.externalId);
           setAppointmentDetails(resp);
@@ -184,7 +186,6 @@ const AppointmentDetails = () => {
         );
       });
   };
-
   useEffect(() => {
     let subTotal = 0;
     let totalTax = 0;
@@ -482,7 +483,7 @@ const AppointmentDetails = () => {
                     <Tab label={locales[language].SERVICE_DETAILS} value="1" />
                     <Tab label={locales[language].PROFILE_DETAILS} value="2" />
                     <Tab label={locales[language].NOTES} value="3" />
-                    <Tab label={locales[language].INTAKE_FORM} value="4" />
+                    <Tab label={locales[language].SPA_WAIVER} value="4" />
                   </Tabs>
                 </Box>
                 <TabPanel value="1">
@@ -518,7 +519,7 @@ const AppointmentDetails = () => {
                 </TabPanel>
                 <TabPanel value="4">
                   <div>
-                    <IntakeForm customerData={customerData}></IntakeForm>
+                    <SpaWaiverForm waiverMetaData={waiverDetails} eventInstanceId={appointmentDetails?.appointmentId} clientId={customerData?.customerId} onRefresh={() => fetchEventDetails(appointmentDetails?.appointmentId)}/>
                   </div>
                 </TabPanel>
               </TabContext>

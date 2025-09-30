@@ -1439,6 +1439,69 @@ const CalendarStyles = () => {
     textAlign: "end"
   };
   const editBookingTextEnd = { textAlign: "end" };
+
+  const spaWaiverLabelStyle = {
+    fontSize: "14px",
+    color: (theme) => theme.palette.text.primary,
+    mb: 1
+  };
+
+  const spaWaiverHeadingStyle = {
+    fontWeight: 700,
+    fontSize: "14px",
+    color: (theme) => theme.palette.text.primary,
+  };
+
+  const spaWaiverLabelKey = {
+    fontSize: "12px",
+    color: "#737485",
+    fontWeight: 500,
+    textTransform: "capitalize"
+  };
+
+  const spaWaiverLabelValue = {
+    fontSize: "12px",
+    color: "#1a1a1a",
+    fontWeight: 400,
+    wordBreak: "break-word",
+    mt: "4px"
+  };
+
+  const spaWaiverWrapperBox = {
+    p: 3,
+    bgcolor: "#fff",
+    borderRadius: 2,
+    boxShadow: 2
+  };
+
+  const spaWaiverButtonStyle = {
+    padding: "6px 16px",
+    fontSize: "13px",
+    fontWeight: 500,
+    minWidth: "120px",
+    height: "36px",
+    borderRadius: "4px",
+    color: (theme) => theme.palette.primary.main,
+    border: (theme) => `1px solid ${theme.palette.primary.main}`,
+    textTransform: "capitalize",
+    transition: "all 0.3s ease",
+    "&:hover": {
+      backgroundColor: (theme) => theme.palette.primary.main,
+      color: (theme) => theme.palette.primary.contrastText,
+    },
+    "&:disabled": {
+      opacity: 0.6,
+      cursor: "not-allowed"
+    }
+  };
+
+  const spaWaiverButtonContainer = {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 2,
+    mt: 2
+  };
+
   return {
     notesDescription,
     editBookingInfoText,
@@ -1688,7 +1751,14 @@ const CalendarStyles = () => {
     addNewCard,
     saveCardButton,
     paymentCardContainer,
-    cardTypeImg
+    cardTypeImg,
+    spaWaiverLabelStyle,
+    spaWaiverHeadingStyle,
+    spaWaiverButtonStyle,
+    spaWaiverWrapperBox,
+    spaWaiverButtonContainer,
+    spaWaiverLabelValue,
+    spaWaiverLabelKey
   };
 };
 

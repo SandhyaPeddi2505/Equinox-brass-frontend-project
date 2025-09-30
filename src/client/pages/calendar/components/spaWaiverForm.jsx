@@ -1,0 +1,188 @@
+import React, { useState, useMemo } from "react";
+import PropTypes from 'prop-types';
+import { Button, Typography, Box, Grid } from "@mui/material";
+import { sendSpaWaiverEmail } from "@redux/slices/waverForm.slice";
+import { useDispatch, useSelector } from "react-redux";
+import { locales } from "@translations";
+import { TIME_FORMAT } from "@config/app-config";
+import { showSnackBar } from "@redux/slices/global";
+import { getWaiverLink } from "../../../../../config/api-config";
+import CalendarStyles from "../calendarStyleConstants";
+import refresh from "@assets/images/svg/refresh.svg";
+import dayjs from "dayjs";
+import { getDateFormatByCountry } from "@utils/date";
+import { getSelectedCountryCode } from "@utils/common";
+
+const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const localizedText = useMemo(() => locales[language] || {}, [language]);
+  const styles = CalendarStyles();
+
+  const handleRefresh = () => {
+    if (!onRefresh) return;
+    setRefreshing(true);
+    onRefresh()
+      .catch((err) => {
+        console.error("Refresh failed:", err);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      })
+      .finally(() => setRefreshing(false));
+  };
+
+  const handleOpenWaiver = () => {
+    const token = waiverMetaData?.token;
+    const baseUrl = getWaiverLink();
+    const waiverUrl = `${baseUrl}waiver?metaToken=${token}`;
+    window.open(waiverUrl, "_blank");
+  };
+
+  const handleEmailWaiver = () => {
+    if (!clientId || !eventInstanceId) return;
+    setLoading(true);
+    dispatch(sendSpaWaiverEmail({ eventInstanceId, clientId }))
+      .unwrap()
+      .then((res) => {
+        setLoading(false);
+        if (res?.success) {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: localizedText.WAIVER_EMAIL_SENT,
+              type: "success"
+            })
+          );
+        } else {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: res?.message,
+              type: "error"
+            })
+          );
+        }
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
+  };
+
+  const renderSignedWaiverUI = () => {
+    const countryCode = getSelectedCountryCode();
+    const dateFormat = getDateFormatByCountry(countryCode)?.format1;
+    const formattedDateTime = waiverMetaData?.signedDate
+      ? dayjs(waiverMetaData.signedDate).format(`${dateFormat} ${TIME_FORMAT.TIME}`)
+      : "-";
+
+    const waiverDetails = [
+      { label: localizedText.NAME, value: waiverMetaData?.name },
+      { label: localizedText.DATE_TIME, value: formattedDateTime },
+      { label: localizedText.IP_ADDRESS, value: waiverMetaData?.ipAddress },
+      { label: localizedText.EMAIL, value: waiverMetaData?.email },
+      { label: localizedText.VERSION, value: waiverMetaData?.version }
+    ];
+
+    return (
+      <Box>
+        <Typography sx={styles.spaWaiverHeadingStyle}>
+          {localizedText.SPA_WAIVER_SIGNATURE}
+        </Typography>
+
+        <Grid container spacing={2} sx={{ mt: 1 }}>
+          {waiverDetails.map(({ label, value }) => (
+            <Grid item xs={12} sm={6} md={4} key={label}>
+              <Typography sx={styles.spaWaiverLabelKey}>{label}</Typography>
+              <Typography sx={styles.spaWaiverLabelValue}>
+                {value || "-"}
+              </Typography>
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
+    );
+  };
+
+  const renderUnSignedWaiverUI = () => (
+    <Box>
+      <Typography
+        sx={{ ...styles.spaWaiverLabelStyle, fontWeight: 700, mb: 3 }}
+      >
+        {localizedText.SPA_SIGNATURE_NOT_FOUND}
+      </Typography>
+
+      <Box sx={styles.spaWaiverButtonContainer}>
+        <Button
+          onClick={handleOpenWaiver}
+          disabled={loading}
+          sx={styles.spaWaiverButtonStyle}
+        >
+          {loading ? "Signing..." : localizedText.SPA_SIGN_WAIVER}
+        </Button>
+
+        <Button
+          onClick={handleEmailWaiver}
+          disabled={loading}
+          sx={styles.spaWaiverButtonStyle}
+        >
+          {localizedText.SPA_EMAIL_WAIVER}
+        </Button>
+        <Button
+          onClick={handleRefresh}
+          disabled={loading || refreshing}
+          sx={{
+            minWidth: 40,
+            padding: 1,
+            borderRadius: 1,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center"
+          }}
+        >
+          <img src={refresh} alt="Refresh" style={{ width: 20, height: 20 }} />
+        </Button>
+      </Box>
+    </Box>
+  );
+
+  return (
+    <Box sx={styles.spaWaiverWrapperBox}>
+      {waiverMetaData?.signed === true ? renderSignedWaiverUI() : renderUnSignedWaiverUI()}
+    </Box>
+  );
+};
+
+SpaWaiverForm.propTypes = {
+  waiverMetaData: PropTypes.shape({
+    token: PropTypes.string,
+    signed: PropTypes.bool,
+    name: PropTypes.string,
+    signedDate: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.instanceOf(Date)
+    ]),
+    ipAddress: PropTypes.string,
+    email: PropTypes.string,
+    version: PropTypes.string
+  }),
+  eventInstanceId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+  clientId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+  onRefresh: PropTypes.func.isRequired
+};
+
+export default SpaWaiverForm;
