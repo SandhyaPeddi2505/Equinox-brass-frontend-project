@@ -25,6 +25,7 @@ import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
 import IntakeForm from "./intakeForm";
 import RefreshClientInfo from "@pages/appointment/components/refreshClientInfo";
+import SpaWaiverForm from "../../calendar/components/spaWaiverForm";
 
 const Client = () => {
   const navigate = useNavigate();
@@ -33,6 +34,7 @@ const Client = () => {
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
   const [isLoading, setIsLoading] = useState(false);
+  const [clientData, setClientData] = useState(null);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
 
   const dispatch = useDispatch();
@@ -73,7 +75,9 @@ const Client = () => {
   useEffect(() => {
     setIsLoading(true);
     dispatch(getClientDetails(clientId))
-      .then(() => {
+      .then((res) => {
+        const updatedData= res.payload?.data;
+        setClientData(updatedData);
         setIsLoading(false);
       })
       .catch(() => {
@@ -173,7 +177,7 @@ const Client = () => {
                       <Tab label={locales[language].PREFERENCES} value="2" />
                       <Tab label={locales[language].HISTORY} value="3" />
                       <Tab label={locales[language].SERVICE_PACKAGES} value="4" />
-                      <Tab label={locales[language].INTAKE_FORM} value="5" />
+                      <Tab label={locales[language].SPA_WAIVER} value="5" />
                       <Tab label={locales[language].NOTES} value="6" />
                     </Tabs>
                   </Box>
@@ -190,7 +194,11 @@ const Client = () => {
                     <ServicePackage setIsLoading={setIsLoading} />
                   </TabPanel>
                   <TabPanel value="5">
-                    <IntakeForm />
+                    <SpaWaiverForm waiverMetaData={clientData}
+                      clientId={clientId}
+                      onRefresh={() => dispatch(getClientDetails(clientId))}
+                      isClientDetailsPage={true}
+                      showEmailButton={false} />
                   </TabPanel>
                   <TabPanel value="6">{renderNotesAsPermission()}</TabPanel>
                 </TabContext>

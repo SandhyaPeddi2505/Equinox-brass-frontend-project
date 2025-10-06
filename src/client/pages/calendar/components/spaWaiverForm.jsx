@@ -10,10 +10,11 @@ import { getWaiverLink } from "../../../../../config/api-config";
 import CalendarStyles from "../calendarStyleConstants";
 import refresh from "@assets/images/svg/refresh.svg";
 import dayjs from "dayjs";
+import Backdrop from "@components/loader";
 import { getDateFormatByCountry } from "@utils/date";
 import { getSelectedCountryCode } from "@utils/common";
 
-const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh }) => {
+const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, showEmailButton = true, isClientDetailsPage = false }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -53,7 +54,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh })
       .unwrap()
       .then((res) => {
         setLoading(false);
-        if (res?.success) {
+        if (res && (res.success === true || Object.keys(res).length === 0)) {
           dispatch(
             showSnackBar({
               open: true,
@@ -65,7 +66,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh })
           dispatch(
             showSnackBar({
               open: true,
-              message: res?.message,
+              message: res?.message || localizedText.WAIVER_EMAIL_ERROR,
               type: "error"
             })
           );
@@ -90,18 +91,25 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh })
       ? dayjs(waiverMetaData.signedDate).format(`${dateFormat} ${TIME_FORMAT.TIME}`)
       : "-";
 
+    const formattedAppointmentDateTime = waiverMetaData?.appointmentDate
+      ? dayjs(waiverMetaData.appointmentDate).format(`${dateFormat} ${TIME_FORMAT.TIME}`)
+      : "-";
+
     const waiverDetails = [
       { label: localizedText.NAME, value: waiverMetaData?.name },
       { label: localizedText.DATE_TIME, value: formattedDateTime },
       { label: localizedText.IP_ADDRESS, value: waiverMetaData?.ipAddress },
       { label: localizedText.EMAIL, value: waiverMetaData?.email },
-      { label: localizedText.VERSION, value: waiverMetaData?.version }
+      { label: localizedText.VERSION, value: waiverMetaData?.version },
+      { label: localizedText.APPOINTMENT_DATE_TIME, value: formattedAppointmentDateTime }
     ];
 
     return (
       <Box>
         <Typography sx={styles.spaWaiverHeadingStyle}>
-          {localizedText.SPA_WAIVER_SIGNATURE}
+          {isClientDetailsPage
+            ? localizedText.MOST_RECENT_SPA_WAIVER_SIGNATURE
+            : localizedText.SPA_WAIVER_SIGNATURE}
         </Typography>
 
         <Grid container spacing={2} sx={{ mt: 1 }}>
@@ -114,6 +122,11 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh })
             </Grid>
           ))}
         </Grid>
+        {isClientDetailsPage === true && (
+          <Typography sx={{ fontSize: "12px", mt: 2 }}>
+            {localizedText.SPA_WAIVER_SIGNATURE_INFO_TEXT}
+          </Typography>
+        )}
       </Box>
     );
   };
@@ -134,14 +147,15 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh })
         >
           {loading ? "Signing..." : localizedText.SPA_SIGN_WAIVER}
         </Button>
-
-        <Button
-          onClick={handleEmailWaiver}
-          disabled={loading}
-          sx={styles.spaWaiverButtonStyle}
-        >
-          {localizedText.SPA_EMAIL_WAIVER}
-        </Button>
+        {showEmailButton && (
+          <Button
+            onClick={handleEmailWaiver}
+            disabled={loading}
+            sx={styles.spaWaiverButtonStyle}
+          >
+            {localizedText.SPA_EMAIL_WAIVER}
+          </Button>
+        )}
         <Button
           onClick={handleRefresh}
           disabled={loading || refreshing}
@@ -157,13 +171,19 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh })
           <img src={refresh} alt="Refresh" style={{ width: 20, height: 20 }} />
         </Button>
       </Box>
+      {isClientDetailsPage === true && (<Typography sx={{ fontSize: "12px", mt: 2 }}>
+        {localizedText.SPA_WAIVER_SIGNATURE_INFO_TEXT}
+      </Typography>)}
+
     </Box>
   );
 
   return (
-    <Box sx={styles.spaWaiverWrapperBox}>
-      {waiverMetaData?.signed === true ? renderSignedWaiverUI() : renderUnSignedWaiverUI()}
-    </Box>
+    <><Backdrop open={refreshing || loading} />
+      <Box sx={styles.spaWaiverWrapperBox}>
+        {waiverMetaData?.signed === true ? renderSignedWaiverUI() : renderUnSignedWaiverUI()}
+      </Box>
+    </>
   );
 };
 
@@ -178,11 +198,17 @@ SpaWaiverForm.propTypes = {
     ]),
     ipAddress: PropTypes.string,
     email: PropTypes.string,
-    version: PropTypes.string
+    version: PropTypes.string,
+    appointmentDate: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.instanceOf(Date)
+    ])
   }),
   eventInstanceId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   clientId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-  onRefresh: PropTypes.func.isRequired
+  onRefresh: PropTypes.func.isRequired,
+  showEmailButton: PropTypes.bool,
+  isClientDetailsPage: PropTypes.bool
 };
 
 export default SpaWaiverForm;

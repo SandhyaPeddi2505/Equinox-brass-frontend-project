@@ -519,7 +519,7 @@ const AppointmentDetails = () => {
                 </TabPanel>
                 <TabPanel value="4">
                   <div>
-                    <SpaWaiverForm waiverMetaData={waiverDetails} eventInstanceId={appointmentDetails?.appointmentId} clientId={customerData?.customerId} onRefresh={() => fetchEventDetails(appointmentDetails?.appointmentId)}/>
+                    <SpaWaiverForm waiverMetaData={waiverDetails} eventInstanceId={appointmentDetails?.appointmentId} clientId={customerData?.customerId} onRefresh={() => fetchEventDetails(appointmentDetails?.appointmentId)} isClientDetailsPage={false}/>
                   </div>
                 </TabPanel>
               </TabContext>

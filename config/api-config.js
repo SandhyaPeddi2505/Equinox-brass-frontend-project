@@ -256,7 +256,7 @@ export const STANDARDAVAILABILITY = {
 
 export const WAIVER_FORM = {
   sendSpaWaiverEmail: ({eventInstanceId, clientId}) => {
-    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/waiver-mail?eventInstanceId=${eventInstanceId}&clientId=${clientId}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/v1/events/waiver-email?eventInstanceId=${eventInstanceId}&clientId=${clientId}`;
   }
 };
 
