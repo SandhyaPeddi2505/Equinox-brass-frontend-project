@@ -90,18 +90,19 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
     const formattedDateTime = waiverMetaData?.signedDate
       ? dayjs(waiverMetaData.signedDate).format(`${dateFormat} ${TIME_FORMAT.TIME}`)
       : "-";
-
-    const formattedAppointmentDateTime = waiverMetaData?.appointmentDate
-      ? dayjs(waiverMetaData.appointmentDate).format(`${dateFormat} ${TIME_FORMAT.TIME}`)
-      : "-";
-
     const waiverDetails = [
       { label: localizedText.NAME, value: waiverMetaData?.name },
       { label: localizedText.DATE_TIME, value: formattedDateTime },
       { label: localizedText.IP_ADDRESS, value: waiverMetaData?.ipAddress },
       { label: localizedText.EMAIL, value: waiverMetaData?.email },
-      { label: localizedText.VERSION, value: waiverMetaData?.version },
-      { label: localizedText.APPOINTMENT_DATE_TIME, value: formattedAppointmentDateTime }
+      { label: localizedText.VERSION, value: waiverMetaData?.waiverVersion },
+
+      ...(isClientDetailsPage && waiverMetaData?.appointmentDateTime
+        ? [{
+            label: localizedText.APPOINTMENT_DATE_TIME,
+            value: dayjs(waiverMetaData.appointmentDateTime).format(`${dateFormat} ${TIME_FORMAT.TIME}`)
+          }]
+        : [])
     ];
 
     return (
@@ -189,6 +190,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
 
 SpaWaiverForm.propTypes = {
   waiverMetaData: PropTypes.shape({
+    appointmentDateTime: PropTypes.string,
     token: PropTypes.string,
     signed: PropTypes.bool,
     name: PropTypes.string,
@@ -202,7 +204,8 @@ SpaWaiverForm.propTypes = {
     appointmentDate: PropTypes.oneOfType([
       PropTypes.string,
       PropTypes.instanceOf(Date)
-    ])
+    ]),
+    waiverVersion: PropTypes.string
   }),
   eventInstanceId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   clientId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,

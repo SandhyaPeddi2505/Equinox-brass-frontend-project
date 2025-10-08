@@ -194,8 +194,9 @@ const Client = () => {
                     <ServicePackage setIsLoading={setIsLoading} />
                   </TabPanel>
                   <TabPanel value="5">
-                    <SpaWaiverForm waiverMetaData={clientData}
-                      clientId={clientId}
+                    <SpaWaiverForm waiverMetaData={clientData?.spaWaiverDetails}
+                      clientId={clientData?.clientId}
+                      eventInstanceId={clientData?.spaWaiverDetails?.appointmentId}
                       onRefresh={() => dispatch(getClientDetails(clientId))}
                       isClientDetailsPage={true}
                       showEmailButton={false} />
