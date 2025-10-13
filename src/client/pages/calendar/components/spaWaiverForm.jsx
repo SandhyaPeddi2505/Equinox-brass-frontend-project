@@ -10,9 +10,10 @@ import { getWaiverLink } from "../../../../../config/api-config";
 import CalendarStyles from "../calendarStyleConstants";
 import refresh from "@assets/images/svg/refresh.svg";
 import dayjs from "dayjs";
+import moment from "moment";
 import Backdrop from "@components/loader";
-import { getDateFormatByCountry } from "@utils/date";
-import { getSelectedCountryCode } from "@utils/common";
+import { getDateFormatByCountry, getDateTime } from "@utils/date";
+import { getSelectedCountryCode, decryptBase64ToJSONArray } from "@utils/common";
 
 const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, showEmailButton = true, isClientDetailsPage = false }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -21,7 +22,12 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const localizedText = useMemo(() => locales[language] || {}, [language]);
+  const  defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   const styles = CalendarStyles();
+  const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
+  const apptDate = moment.tz(waiverMetaData.appointmentDateTime, defaultLocation?.timezone).format(dateFormat);
+  const apptTime = moment.tz(waiverMetaData.appointmentDateTime, defaultLocation?.timezone).format(TIME_FORMAT.TIME);
+  const appointmentDateTime = `${apptDate} | ${apptTime}`;
 
   const handleRefresh = () => {
     if (!onRefresh) return;
@@ -85,10 +91,8 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
   };
 
   const renderSignedWaiverUI = () => {
-    const countryCode = getSelectedCountryCode();
-    const dateFormat = getDateFormatByCountry(countryCode)?.format1;
     const formattedDateTime = waiverMetaData?.signedDate
-      ? dayjs(waiverMetaData.signedDate).format(`${dateFormat} ${TIME_FORMAT.TIME}`)
+      ? getDateTime(waiverMetaData?.signedDate, true)
       : "-";
     const waiverDetails = [
       { label: localizedText.NAME, value: waiverMetaData?.name },
@@ -100,7 +104,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
       ...(isClientDetailsPage && waiverMetaData?.appointmentDateTime
         ? [{
             label: localizedText.APPOINTMENT_DATE_TIME,
-            value: dayjs(waiverMetaData.appointmentDateTime).format(`${dateFormat} ${TIME_FORMAT.TIME}`)
+            value: appointmentDateTime || "--"
           }]
         : [])
     ];
@@ -110,7 +114,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
         <Typography sx={styles.spaWaiverHeadingStyle}>
           {isClientDetailsPage
             ? localizedText.MOST_RECENT_SPA_WAIVER_SIGNATURE
-            : localizedText.SPA_WAIVER_SIGNATURE}
+            : localizedText.SPA_WAIVER_SIGNATURE}:
         </Typography>
 
         <Grid container spacing={2} sx={{ mt: 1 }}>
