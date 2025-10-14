@@ -24,8 +24,8 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, i
   const  defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   const styles = CalendarStyles();
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
-  const apptDate = moment.tz(waiverMetaData.appointmentDateTime, defaultLocation?.timezone).format(dateFormat);
-  const apptTime = moment.tz(waiverMetaData.appointmentDateTime, defaultLocation?.timezone).format(TIME_FORMAT.TIME);
+  const apptDate = moment.tz(waiverMetaData?.appointmentDateTime, defaultLocation?.timezone).format(dateFormat);
+  const apptTime = moment.tz(waiverMetaData?.appointmentDateTime, defaultLocation?.timezone).format(TIME_FORMAT.TIME);
   const appointmentDateTime = `${apptDate} | ${apptTime}`;
 
   const handleRefresh = () => {
@@ -144,7 +144,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, i
       </Typography>
 
       <Box sx={styles.spaWaiverButtonContainer}>
-      { hasClientAppointmentHistory && ( 
+      { hasClientAppointmentHistory && waiverMetaData?.token && ( 
         <>
           <Button
             onClick={handleOpenWaiver}
