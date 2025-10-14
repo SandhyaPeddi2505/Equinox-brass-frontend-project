@@ -9,13 +9,12 @@ import { showSnackBar } from "@redux/slices/global";
 import { getWaiverLink } from "../../../../../config/api-config";
 import CalendarStyles from "../calendarStyleConstants";
 import refresh from "@assets/images/svg/refresh.svg";
-import dayjs from "dayjs";
 import moment from "moment";
 import Backdrop from "@components/loader";
 import { getDateFormatByCountry, getDateTime } from "@utils/date";
 import { getSelectedCountryCode, decryptBase64ToJSONArray } from "@utils/common";
 
-const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, showEmailButton = true, isClientDetailsPage = false }) => {
+const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, isClientDetailsPage = false, hasClientAppointmentHistory = false }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -136,7 +135,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
     );
   };
 
-  const renderUnSignedWaiverUI = () => (
+  const renderClientDetailsWaiverUI = () => (
     <Box>
       <Typography
         sx={{ ...styles.spaWaiverLabelStyle, fontWeight: 700, mb: 3 }}
@@ -145,6 +144,43 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
       </Typography>
 
       <Box sx={styles.spaWaiverButtonContainer}>
+      { hasClientAppointmentHistory && ( 
+        <>
+          <Button
+            onClick={handleOpenWaiver}
+            disabled={loading}
+            sx={styles.spaWaiverButtonStyle}
+          >
+            {loading ? "Signing..." : localizedText.SPA_SIGN_WAIVER}
+          </Button>
+          <Button
+            onClick={handleRefresh}
+            disabled={loading || refreshing}
+            sx={{
+              minWidth: 40,
+              padding: 1,
+              borderRadius: 1,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center"
+            }}
+          >
+            <img src={refresh} alt="Refresh" style={{ width: 20, height: 20 }} />
+          </Button>
+        </>
+      )}
+      </Box>
+      <Typography sx={{ fontSize: "12px", mt: 2 }}>
+        {localizedText.SPA_WAIVER_SIGNATURE_INFO_TEXT}
+      </Typography>
+    </Box>
+  );
+  const renderClientDetailsSignedWaiverUI = () => (
+    <Box>
+      <Typography sx={{ ...styles.spaWaiverLabelStyle, fontWeight: 700, mb: 3 }}>
+        {localizedText.SPA_SIGNATURE_NOT_FOUND}
+      </Typography>
+      <Box sx={styles.spaWaiverButtonContainer}> 
         <Button
           onClick={handleOpenWaiver}
           disabled={loading}
@@ -152,7 +188,6 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
         >
           {loading ? "Signing..." : localizedText.SPA_SIGN_WAIVER}
         </Button>
-        {showEmailButton && (
           <Button
             onClick={handleEmailWaiver}
             disabled={loading}
@@ -160,7 +195,6 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
           >
             {localizedText.SPA_EMAIL_WAIVER}
           </Button>
-        )}
         <Button
           onClick={handleRefresh}
           disabled={loading || refreshing}
@@ -175,13 +209,14 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, s
         >
           <img src={refresh} alt="Refresh" style={{ width: 20, height: 20 }} />
         </Button>
-      </Box>
-      {isClientDetailsPage === true && (<Typography sx={{ fontSize: "12px", mt: 2 }}>
-        {localizedText.SPA_WAIVER_SIGNATURE_INFO_TEXT}
-      </Typography>)}
-
     </Box>
+  </Box>
   );
+  const renderUnSignedWaiverUI = () => {
+    return isClientDetailsPage
+    ? renderClientDetailsWaiverUI()
+    : renderClientDetailsSignedWaiverUI();
+  };
 
   return (
     <><Backdrop open={refreshing || loading} />
@@ -214,8 +249,8 @@ SpaWaiverForm.propTypes = {
   eventInstanceId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   clientId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   onRefresh: PropTypes.func.isRequired,
-  showEmailButton: PropTypes.bool,
-  isClientDetailsPage: PropTypes.bool
+  isClientDetailsPage: PropTypes.bool,
+  hasClientAppointmentHistory: PropTypes.bool
 };
 
 export default SpaWaiverForm;

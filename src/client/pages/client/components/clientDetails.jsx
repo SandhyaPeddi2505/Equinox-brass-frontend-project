@@ -1,5 +1,5 @@
 import { Box, Button, Paper, Tab, Tabs, Typography } from "@mui/material";
-import { Permission, constants } from "@config/app-config";
+import { Permission, constants, REDUX_KEYS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { fetchAllnotes, fetchGetNoteType, fetchSharingOptionsListing } from "@redux/slices/notesSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -23,7 +23,7 @@ import { isEmpty } from "lodash";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { renderMemberStatus } from "@utils/calender";
-import IntakeForm from "./intakeForm";
+import { appointmentHistoryList } from "@redux/slices/client/clientHistory.slice";
 import RefreshClientInfo from "@pages/appointment/components/refreshClientInfo";
 import SpaWaiverForm from "../../calendar/components/spaWaiverForm";
 
@@ -38,6 +38,7 @@ const Client = () => {
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
 
   const dispatch = useDispatch();
+  const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data;
   const sharingOptions = useSelector((state) => state.notesReducer.SharingOptionsListing.data.data);
   const noteTypes = useSelector((state) => state.notesReducer.NoteTypeListing.data.data);
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
@@ -69,7 +70,6 @@ const Client = () => {
       disabled: isEmpty(detailsData),
       isVisible: true
     };
-
     emitter.setHeaderButtonAttr(btnAttr);
   }, []);
   useEffect(() => {
@@ -86,6 +86,7 @@ const Client = () => {
     dispatch(fetchSharingOptionsListing());
     dispatch(fetchGetNoteType());
     dispatch(fetchAllnotes(clientId));
+    dispatch(appointmentHistoryList({ clientId, flag: true }));
   }, []);
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -199,7 +200,7 @@ const Client = () => {
                       eventInstanceId={clientData?.spaWaiverDetails?.appointmentId}
                       onRefresh={() => dispatch(getClientDetails(clientId))}
                       isClientDetailsPage={true}
-                      showEmailButton={false} />
+                      hasClientAppointmentHistory={appointmentHistoryData?.data?.length > 0} />
                   </TabPanel>
                   <TabPanel value="6">{renderNotesAsPermission()}</TabPanel>
                 </TabContext>
