@@ -152,3 +152,14 @@ export const isPhoneNumber = (num) => {
   const phonePattern = REGEX.PHONE_NUMBER;
   return phonePattern.test(numStr);
 };
+
+export const isRunningInReactNativeWebView = () => {
+  return typeof window !== "undefined" && !!window.ReactNativeWebView;
+};
+export const openExternalUrl = (url) => {
+  if (isRunningInReactNativeWebView()) {
+    window.ReactNativeWebView.postMessage(JSON.stringify({ url, appUrlHandler: 'webview'}));
+  } else if (typeof window !== "undefined" && typeof window.open === "function") {
+    window.open(url, '_blank');
+  }
+};

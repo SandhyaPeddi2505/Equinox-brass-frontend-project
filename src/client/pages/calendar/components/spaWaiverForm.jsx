@@ -12,7 +12,7 @@ import refresh from "@assets/images/svg/refresh.svg";
 import moment from "moment";
 import Backdrop from "@components/loader";
 import { getDateFormatByCountry, getDateTime } from "@utils/date";
-import { getSelectedCountryCode, decryptBase64ToJSONArray } from "@utils/common";
+import { getSelectedCountryCode, decryptBase64ToJSONArray, isRunningInReactNativeWebView, openExternalUrl } from "@utils/common";
 
 const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, isClientDetailsPage = false, hasClientAppointmentHistory = false }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -46,10 +46,11 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, i
   };
 
   const handleOpenWaiver = () => {
-    const token = waiverMetaData?.token;
-    const baseUrl = getWaiverLink();
-    const waiverUrl = `${baseUrl}waiver?metaToken=${token}`;
-    window.open(waiverUrl, "_blank");
+    if (isRunningInReactNativeWebView()) {
+      openExternalUrl(`${getWaiverLink()}waiver?metaToken=${waiverMetaData?.token}`);
+      return;
+    }
+    window.open(`${getWaiverLink()}waiver?metaToken=${waiverMetaData?.token}`, "_blank");
   };
 
   const handleEmailWaiver = () => {
