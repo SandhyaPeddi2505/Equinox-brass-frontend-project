@@ -34,7 +34,6 @@ const Client = () => {
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
   const [isLoading, setIsLoading] = useState(false);
-  const [clientData, setClientData] = useState(null);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
 
   const dispatch = useDispatch();
@@ -75,19 +74,13 @@ const Client = () => {
   useEffect(() => {
     setIsLoading(true);
     dispatch(getClientDetails(clientId))
-      .then((res) => {
-        const updatedData= res.payload?.data;
-        setClientData(updatedData);
-        setIsLoading(false);
-      })
-      .catch(() => {
-        setIsLoading(false);
-      });
+    .finally(() => setIsLoading(false));
     dispatch(fetchSharingOptionsListing());
     dispatch(fetchGetNoteType());
     dispatch(fetchAllnotes(clientId));
     dispatch(appointmentHistoryList({ clientId, flag: true }));
-  }, []);
+  }, [dispatch, clientId]);
+  
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
   };
@@ -195,9 +188,9 @@ const Client = () => {
                     <ServicePackage setIsLoading={setIsLoading} />
                   </TabPanel>
                   <TabPanel value="5">
-                    <SpaWaiverForm waiverMetaData={clientData?.spaWaiverDetails}
-                      clientId={clientData?.clientId}
-                      eventInstanceId={clientData?.spaWaiverDetails?.appointmentId}
+                    <SpaWaiverForm waiverMetaData={ detailsData?.spaWaiverDetails}
+                      clientId={detailsData?.clientId}
+                      eventInstanceId={detailsData?.spaWaiverDetails?.appointmentId}
                       onRefresh={() => dispatch(getClientDetails(clientId))}
                       isClientDetailsPage={true}
                       hasClientAppointmentHistory={appointmentHistoryData?.data?.length > 0} />
