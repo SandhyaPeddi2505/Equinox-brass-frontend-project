@@ -455,6 +455,8 @@
   "TOTAL_APPOINTMENTS": "Total number of appointments",
   "MARK_AS_PAID": "Mark as paid",
   "PAUSE_AUTO_JOBS": "Pause Auto-Jobs",
+  "CHARGE_CARD_NOW": "Charge Card Now",
+  "CHARGE_CARD_NOW_SUCCESS": "Inventory purchased successfully.",
   "JOBS_PAUSED": "Jobs Paused",
   "ORDER_ID": "Order ID",
   "APPOINTMENT_ID": "Appointment Id",

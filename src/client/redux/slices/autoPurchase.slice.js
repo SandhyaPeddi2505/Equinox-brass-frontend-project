@@ -45,6 +45,24 @@ export const autoPurchase = createSlice({
       state.error = ""; // action.error.message;
       state.data = {};
     });
+    builder.addCase(chargeCardNow.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = false;
+      state.data = {};
+    });
+    builder.addCase(chargeCardNow.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = true;
+      state.error = "";
+      state.data = action.payload;
+    });
+    builder.addCase(chargeCardNow.rejected, (state, action) => {
+      state.loading = false;
+      state.success = false; 
+      state.error = ""; 
+      state.data = {};
+    });
   }
 });
 
@@ -54,6 +72,17 @@ export const updateAutoPurhase = createAsyncThunk("updateAutoPurhase", (payload)
     pausedBy: payload?.pausedBy,
   }
   return apiCall({ url: `${AUTO_PURCHASE.pausePullJob(payload?.eventInstanceId)}`, method: "PUT", data: payloadBody}).then((response) => response);
+});
+
+export const chargeCardNow = createAsyncThunk("chargeCardNow", (payload) => {
+ const payloadBody = {
+    appointmentId: payload?.appointmentId,
+    clientId: payload?.clientId,
+    purchasedBy: payload?.purchasedBy,
+    facilityId: payload?.facilityId,
+    amount: payload?.amount
+  };
+  return apiCall({ url: `${AUTO_PURCHASE.chargeCardNow()}`, method: "POST", data: payloadBody}).then((response) => response);
 });
 
 

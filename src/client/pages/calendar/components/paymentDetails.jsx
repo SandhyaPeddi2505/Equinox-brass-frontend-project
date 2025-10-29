@@ -32,7 +32,7 @@ import { getFullName, getSelectedServicePackage, calculateDiscount } from "@util
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { updateMarkAsPaid, updateGratuity } from "@redux/slices/universalCalendar.slice";
-import { updateAutoPurhase } from "@redux/slices/autoPurchase.slice";
+import { updateAutoPurhase, chargeCardNow } from "@redux/slices/autoPurchase.slice";
 import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { first as _first, isEmpty } from "lodash";
@@ -87,6 +87,8 @@ function PaymentDetails({
   const [gratuityAmount, setGratuityAmount] = useState(servicePaymentDetails?.gratuity?.gratuityAmount);
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
+  const [cardCharged, setCardCharged] = useState(false);
+  const [chargeError, setChargeError] = useState(null);
   const [isMarkAsPaid, setIsMarkAsPaid] = useState(customerDetails?.isPaid);
   const [isEdit, setIsEdit] = useState(false);
   const [cardSelected, setCardSelected] = useState(null);
@@ -139,6 +141,7 @@ function PaymentDetails({
   const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   const navigations = useSelector((state) => state.navigationMenus);
   const currentUserId = navigations?.data?.practitionerId;
+  const purchasedBy = navigations?.data?.userId;
 
   const getAddOnsRate = () => {
     if (serviceDetails?.addons) {
@@ -402,6 +405,13 @@ function PaymentDetails({
     }
   }, [updatedBy, invoiceId]);
 
+  useEffect(() => {
+  const purchased = localStorage.getItem(`purchased_${appointmentDetails?.appointmentId}`);
+  if (purchased === "true") {
+    setCardCharged(true);
+  }
+}, [appointmentDetails?.appointmentId]);
+
   const handleClickDiscount = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -452,6 +462,45 @@ function PaymentDetails({
           })
         );
         handleClickCloseIsPauseAutoJob();
+        setIsLoading(false);
+      });
+  };
+
+  const handleChargeCardNow = () => {
+    const payload = {
+      appointmentId: appointmentDetails?.appointmentId,
+      clientId: appointmentDetails?.customer?.customerId,
+      purchasedBy: purchasedBy,
+      facilityId: appointmentDetails?.locationId,
+      amount: calculateGrandTotal() || 0
+    };
+
+    setIsLoading(true);
+    setChargeError(null);
+    dispatch(chargeCardNow(payload))
+      .unwrap()
+      .then((resp) => {
+        localStorage.setItem(`purchased_${appointmentDetails?.appointmentId}`, "true");
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].INVENTORY_PURCHASED_SUCCESSFULLY || "Inventory purchased successfully.",
+            type: "success"
+          })
+        );
+        setCardCharged(true);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setCardCharged(false);
+        setChargeError("Error in completing the Payment: " + (err.message || ""));
         setIsLoading(false);
       });
   };
@@ -675,6 +724,37 @@ function PaymentDetails({
                   {locales[language].JOBS_PAUSED}
                 </Button>
               )}
+            </Box>
+            <Box sx={CalendarStyles().paymentSummaryContainer}>
+              <Typography sx={CalendarStyles().collapseTableBody}>
+              </Typography>
+              <Box sx={CalendarStyles().chargeCardNowContainer}>
+                <Button onClick={() => { handleChargeCardNow()}} sx={CalendarStyles().pauseJobButton} disabled={isMarkAsPaid || cardCharged || isLoading}>
+                  {isLoading ? (
+                    <CircularProgress size={20} color="inherit" />
+                  ) : (
+                    locales[language].CHARGE_CARD_NOW
+                  )}
+                </Button>
+
+                {cardCharged && (
+                  <Typography sx={{ ...CalendarStyles().chargeCardNowMessage, color: "green" }}>
+                    {locales[language].CHARGE_CARD_NOW_SUCCESS || "Inventory purchased successfully."}
+                  </Typography>
+                )}
+
+
+                {chargeError && (
+                  <Typography sx={{ ...CalendarStyles().chargeCardNowMessage, color: "red" }}>
+                    {chargeError}
+                  </Typography>
+                )}
+                {isMarkAsPaid && (
+                  <Typography sx={CalendarStyles().chargeCardNowMessage}>
+                    {locales[language].CHARGE_CARD_NOW_SUCCESS}
+                  </Typography>
+                )}
+              </Box>
             </Box>
           </>
         )}

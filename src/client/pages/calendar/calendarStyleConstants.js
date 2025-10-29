@@ -59,6 +59,12 @@ const CalendarStyles = () => {
     fontWeight: "400",
     fontSize: "12px"
   };
+  const chargeCardNowMessage = {
+    color: "#4caf50", // Green color for success message
+    fontWeight: "400",
+    fontSize: "12px",
+    textAlign: "start"
+  };
   const textCaptilize = {
     textTransform: "capitalize"
   };
@@ -72,6 +78,12 @@ const CalendarStyles = () => {
     fontWeight: "700",
     fontSize: "12px"
   };
+  const chargeCardNowContainer = {
+    display: 'flex', 
+    flexDirection: 'column', 
+    alignItems: 'flex-end', 
+    gap: 1 
+  }
   const gratuityText = {
     color: (theme) => theme.palette.header.groupText,
     fontWeight: "500",
@@ -1555,6 +1567,8 @@ const CalendarStyles = () => {
     collapseTablePurchaseBold,
     collapseTablePurchaseText,
     collapseTablePurchaseTotal,
+    chargeCardNowContainer,
+    chargeCardNowMessage,
     notesDialogText,
     noteButtonSection,
     anyPractitioner,

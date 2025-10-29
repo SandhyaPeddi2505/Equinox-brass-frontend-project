@@ -536,7 +536,8 @@ export const CLIENT = {
 };
 
 export const AUTO_PURCHASE = {
-  pausePullJob: (eventInstanceId) => `${API_BASE_ENDPOINT}event-manager-service/v1/events/pause/${eventInstanceId}`
+  pausePullJob: (eventInstanceId) => `${API_BASE_ENDPOINT}event-manager-service/v1/events/pause/${eventInstanceId}`,
+  chargeCardNow: () => `${API_BASE_ENDPOINT}event-manager-service/v1/events/purchase-now`
 };
 
 // CLIENT NOTES PAGE WITH TABS
