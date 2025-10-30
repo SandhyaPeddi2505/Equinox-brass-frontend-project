@@ -23,6 +23,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, i
   const localizedText = useMemo(() => locales[language] || {}, [language]);
   const  defaultLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   const styles = CalendarStyles();
+  const isReactNativeApp = isRunningInReactNativeWebView();
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
   const apptDate = moment.tz(waiverMetaData?.appointmentDateTime, defaultLocation?.timezone).format(dateFormat);
   const apptTime = moment.tz(waiverMetaData?.appointmentDateTime, defaultLocation?.timezone).format(TIME_FORMAT.TIME);
@@ -145,7 +146,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, i
       </Typography>
 
       <Box sx={styles.spaWaiverButtonContainer}>
-      { hasClientAppointmentHistory && waiverMetaData?.token && ( 
+      { hasClientAppointmentHistory && waiverMetaData?.token && !isReactNativeApp && ( 
         <>
           <Button
             onClick={handleOpenWaiver}
@@ -182,6 +183,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, i
         {localizedText.SPA_SIGNATURE_NOT_FOUND}
       </Typography>
       <Box sx={styles.spaWaiverButtonContainer}> 
+      {!isReactNativeApp && (
         <Button
           onClick={handleOpenWaiver}
           disabled={loading}
@@ -189,6 +191,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, i
         >
           {loading ? "Signing..." : localizedText.SPA_SIGN_WAIVER}
         </Button>
+      )}
           <Button
             onClick={handleEmailWaiver}
             disabled={loading}
