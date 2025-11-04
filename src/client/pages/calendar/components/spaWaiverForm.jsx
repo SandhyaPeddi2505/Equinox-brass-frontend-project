@@ -13,6 +13,7 @@ import moment from "moment";
 import Backdrop from "@components/loader";
 import { getDateFormatByCountry, getDateTime } from "@utils/date";
 import { getSelectedCountryCode, decryptBase64ToJSONArray, isRunningInReactNativeWebView, openExternalUrl } from "@utils/common";
+import useDeviceType from "@hooks/useDeviceType";
 
 const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, isClientDetailsPage = false, hasClientAppointmentHistory = false }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -28,6 +29,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, i
   const apptDate = moment.tz(waiverMetaData?.appointmentDateTime, defaultLocation?.timezone).format(dateFormat);
   const apptTime = moment.tz(waiverMetaData?.appointmentDateTime, defaultLocation?.timezone).format(TIME_FORMAT.TIME);
   const appointmentDateTime = `${apptDate} | ${apptTime}`;
+  const isDesktop = useDeviceType();
 
   const handleRefresh = () => {
     if (!onRefresh) return;
@@ -146,7 +148,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, i
       </Typography>
 
       <Box sx={styles.spaWaiverButtonContainer}>
-      { hasClientAppointmentHistory && waiverMetaData?.token && !isReactNativeApp && ( 
+      { hasClientAppointmentHistory && waiverMetaData?.token && !isReactNativeApp && isDesktop && ( 
         <>
           <Button
             onClick={handleOpenWaiver}
@@ -183,7 +185,7 @@ const SpaWaiverForm = ({ waiverMetaData, eventInstanceId, clientId, onRefresh, i
         {localizedText.SPA_SIGNATURE_NOT_FOUND}
       </Typography>
       <Box sx={styles.spaWaiverButtonContainer}> 
-      {!isReactNativeApp && (
+      {!isReactNativeApp && isDesktop && (
         <Button
           onClick={handleOpenWaiver}
           disabled={loading}

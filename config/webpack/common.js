@@ -85,7 +85,8 @@ module.exports = {
       "@assets": path.resolve(__dirname, "../../src/client/assets"),
       "@utils": path.resolve(__dirname, "../../src/client/utils"),
       "@appStyles": path.resolve(__dirname, "../../src/client/app.styles"),
-      "@translations": path.resolve(__dirname, "../../src/client/translations")
+      "@translations": path.resolve(__dirname, "../../src/client/translations"),
+      "@hooks": path.resolve(__dirname, "../../src/client/hooks")
     }
   },
   performance: {
