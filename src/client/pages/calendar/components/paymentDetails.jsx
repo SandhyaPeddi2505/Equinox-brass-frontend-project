@@ -488,6 +488,8 @@ function PaymentDetails({
             type: "success"
           })
         );
+        setIsMarkAsPaid(true);
+        setIsPaid(true);
         setCardCharged(true);
         setIsLoading(false);
       })
@@ -499,6 +501,8 @@ function PaymentDetails({
             type: "error"
           })
         );
+        setIsMarkAsPaid(false);
+        setIsPaid(false);
         setCardCharged(false);
         setChargeError("Error in completing the Payment: " + (err.message || ""));
         setIsLoading(false);
