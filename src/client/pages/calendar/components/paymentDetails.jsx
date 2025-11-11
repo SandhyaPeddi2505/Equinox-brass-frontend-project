@@ -491,7 +491,6 @@ function PaymentDetails({
         setIsMarkAsPaid(true);
         setIsPaid(true);
         setCardCharged(true);
-        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(

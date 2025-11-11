@@ -141,6 +141,7 @@ const AppointmentDetails = () => {
       });
   }, []);
   const fetchEventDetails = async (appointmentId) => {
+    setIsLoading(true);
     setIsGratuityUpdated(false);
     const params = {
       appointmentId: appointmentId || selectedEvent?.eventInstanceId,
