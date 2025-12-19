@@ -189,7 +189,8 @@ const RescheduleAppointment = ({
           employees: [selectedTimeSlot.employeeId]
         },
         sendConfirmation: emailSettingValues?.sendConfirmation,
-        sendReminder: emailSettingValues?.sendReminder
+        sendReminder: emailSettingValues?.sendReminder,
+        shopperReference: appointmentDetails?.shopperReference || null
       }
     };
     if (reccuringData) {
@@ -372,6 +373,7 @@ RescheduleAppointment.propTypes = {
     isRebookEvent: PropTypes.bool,
     sendConfirmation: PropTypes.bool,
     sendReminder: PropTypes.bool,
+    shopperReference: PropTypes.string,
   })
 };
 

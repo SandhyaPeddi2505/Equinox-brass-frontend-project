@@ -63,7 +63,8 @@ const AppointmentCancelDialog = ({ open, onClose, setAppointmentSuccess, cancell
       notes: data?.notes,
       clientIds: [customerData?.customerId],
       cancelledBy: currentUserId,
-      eligibleForPenalty: isLessThan24Check
+      eligibleForPenalty: isLessThan24Check,
+      shopperReference: appointmentDetails?.shopperReference || null
     };
     const eventInstanceId = appointmentDetails?.appointmentId; // appointmentID
     const payload = {
