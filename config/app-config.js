@@ -464,7 +464,8 @@ module.exports = {
     VISA: "VISA",
     MASTER: "MASTERCARD",
     DISCOVER: "DISCOVER",
-    AMEX: "AmericanExpress"
+    AMERICANEXPRESS: "AMERICANEXPRESS",
+    AMEX: "AMEX"
   },
   ERROR_STATUS_CODE: {
     CODE_400: 400,

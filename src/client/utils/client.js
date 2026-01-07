@@ -16,6 +16,7 @@ export const renderCardIcon = (type) => {
     case CARD_TYPES.DISCOVER?.toUpperCase():
       return discoverIcon;
     case CARD_TYPES.AMEX?.toUpperCase():
+    case CARD_TYPES.AMERICANEXPRESS?.toUpperCase():
       return amexIcon;
   }
 };
@@ -46,4 +47,12 @@ export const modifyNotesList = (notesList) => {
 
 export const calculateNetPrice = (unitPrice, quantity) => {
   return unitPrice * (quantity || 0);
+};
+
+export const getLastFourDigits = (card) => {
+  const selectedCardNumber = card?.cardNumber || card?.displayMask || "";
+  if (!selectedCardNumber || selectedCardNumber.length <= 4) {
+    return selectedCardNumber;
+  }
+  return selectedCardNumber.slice(-4);
 };

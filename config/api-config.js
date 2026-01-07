@@ -530,6 +530,9 @@ export const CLIENT = {
   updateClientData: () => {
     return `${API_BASE_ENDPOINT}client-manager-service/v1/client`;
   },
+  getCardsData: (id) => {
+    return `${API_BASE_ENDPOINT}v2/spa/client/${id}/us/cards`;
+  },
   deletePreferences: (data) =>
     `${API_BASE_ENDPOINT}client-preferences-manager/v1/preferences/location/${data.locationId}/client/${data.clientId}`,
   refreshClient: () => `${API_BASE_ENDPOINT}client-manager-service/v1/client/refreshDetails`

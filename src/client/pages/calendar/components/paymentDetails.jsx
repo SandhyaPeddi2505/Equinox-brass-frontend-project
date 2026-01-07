@@ -38,8 +38,8 @@ import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { first as _first, isEmpty } from "lodash";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentCardOnFile from "../components/collapse/appointmentCardOnFile";
-import { getClientDetails } from "@redux/slices/client/details.slice";
-import { renderCardIcon, hasAccess } from "@utils/client";
+import { getClientDetails, getCardsDetails } from "@redux/slices/client/details.slice";
+import { renderCardIcon, hasAccess, getLastFourDigits } from "@utils/client";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import MarkAsPaidDetails from "./markAsPaidDetails";
 import AutoJobPauseDetails from "./autoJobPausedDetails";
@@ -49,6 +49,7 @@ import { isDisableGratuitySave } from "@utils/appointmentTabs";
 import { getAddOnsPackageData } from "../../../utils/appointment";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import moment from "moment";
+
 function PaymentDetails({
   appointmentDetails,
   servicePaymentDetails,
@@ -174,28 +175,56 @@ function PaymentDetails({
     }
   }, [gratuityPercent, gratuityType, customGratuityValue, subTotal]);
 
-  useEffect(() => {
-    if (!clientData && customerDetails && customerDetails?.externalId) {
-      dispatch(getClientDetails(customerDetails?.externalId))
-        .unwrap()
-        .then((resp) => {
-          setClientData(resp);
-          setCardSelected(
-            _first(resp?.data?.cardOnFile?.filter((x) => x.paySourceId === Number(appointmentDetails?.paysourceId)))
+useEffect(() => {
+  if (!clientData && customerDetails && customerDetails?.externalId) {
+    setIsLoading(true);
+
+    dispatch(getClientDetails(customerDetails?.externalId))
+      .unwrap()
+      .then((resp) => {
+        setClientData(resp);
+
+        if (
+          !appointmentDetails?.shopperReference &&
+          appointmentDetails?.paysourceId
+        ) {
+          const selectedLoggedInCard = _first(
+            resp?.data?.cardOnFile?.filter(
+              (x) =>
+                x.paySourceId === Number(appointmentDetails?.paysourceId)
+            )
           );
-          setIsLoading(false);
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err?.message,
-              type: STATUS_CHECKS.ERROR
-            })
-          );
-        });
-    }
-  }, []);
+
+          if (selectedLoggedInCard) {
+            setCardSelected(selectedLoggedInCard);
+          }
+        }
+
+        if (appointmentDetails?.shopperReference) {
+          return dispatch(
+            getCardsDetails(appointmentDetails.shopperReference)
+          ).unwrap();
+        }
+      })
+      .then((resp) => {
+         if (Array.isArray(resp.data) && !isEmpty(resp.data)) {
+          setCardSelected(_first(resp.data));
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: STATUS_CHECKS.ERROR
+          })
+        );
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  }
+}, []);
 
   useEffect(() => {
     setGratuityDetails(getGratuityType(gratuityType, gratuityPercent, customGratuityValue, gratuityAmount));
@@ -1038,7 +1067,7 @@ function PaymentDetails({
                 </Box>
               )}
               <Typography sx={{ ...CalendarStyles().selectedCardText }}>
-                {cardSelected?.cardNumber?.substring(cardSelected.cardNumber?.length - 4)}
+                {getLastFourDigits(cardSelected)}
               </Typography>
             </Grid>
             <Grid item lg={12} md={12} sx={CalendarStyles().gridAlignStart}>

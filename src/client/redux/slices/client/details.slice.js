@@ -73,7 +73,9 @@ export const getClientDetails = createAsyncThunk("getClientDetails", (id) => {
 export const updateClientDetails = createAsyncThunk("updateClientDetails", (data) => {
   return apiCall({ url: `${CLIENT.updateClientData()}`, method: "PUT", data }).then((response) => response);
 });
-
+export const getCardsDetails = createAsyncThunk("getCardsDetails", (id) => {
+  return apiCall({ url: `${CLIENT.getCardsData(id)}`, method: "GET" }).then((response) => response);
+});
 export const { registerUser, clearRegisterUser } = clientDetails.actions;
 
 export default clientDetails.reducer;
