@@ -205,9 +205,14 @@ useEffect(() => {
             getCardsDetails(appointmentDetails.shopperReference)
           ).unwrap();
         }
+        return null;
       })
       .then((resp) => {
-         if (Array.isArray(resp.data) && !isEmpty(resp.data)) {
+         if (
+          resp &&
+          Array.isArray(resp.data) &&
+          !isEmpty(resp.data)
+        ) {
           setCardSelected(_first(resp.data));
         }
       })
