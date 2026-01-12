@@ -4,6 +4,7 @@ import { decryptData } from "./common";
 import discoverIcon from "@assets/images/svg/Discover.svg";
 import masterIcon from "@assets/images/svg/Mastercard.svg";
 import visaIcon from "@assets/images/svg/visa.svg";
+import dinersIcon from "@assets/images/svg/DinersClub.svg";
 
 export const renderCardIcon = (type) => {
   const cardType = type?.toUpperCase();
@@ -12,12 +13,16 @@ export const renderCardIcon = (type) => {
     case CARD_TYPES.VISA?.toUpperCase():
       return visaIcon;
     case CARD_TYPES.MASTER?.toUpperCase():
+    case CARD_TYPES.MC?.toUpperCase():
       return masterIcon;
     case CARD_TYPES.DISCOVER?.toUpperCase():
       return discoverIcon;
     case CARD_TYPES.AMEX?.toUpperCase():
-    case CARD_TYPES.AMERICANEXPRESS?.toUpperCase():
+    case CARD_TYPES.AMERICAN_EXPRESS?.toUpperCase():
       return amexIcon;
+    case CARD_TYPES.DINERS_CLUB?.toUpperCase():
+    case CARD_TYPES.DINERS?.toUpperCase():
+      return dinersIcon;
   }
 };
 export const hasAccess = (accessId, userLocations, locationId=null) => {
@@ -50,9 +55,9 @@ export const calculateNetPrice = (unitPrice, quantity) => {
 };
 
 export const getLastFourDigits = (card) => {
-  const selectedCardNumber = card?.cardNumber || card?.displayMask || "";
-  if (!selectedCardNumber || selectedCardNumber.length <= 4) {
-    return selectedCardNumber;
+  if(card?.displayMask) {
+    return card?.displayMask;
+  }else{
+    return card?.cardNumber?.slice(-4);
   }
-  return selectedCardNumber.slice(-4);
 };

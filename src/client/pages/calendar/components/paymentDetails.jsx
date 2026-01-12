@@ -176,45 +176,42 @@ function PaymentDetails({
   }, [gratuityPercent, gratuityType, customGratuityValue, subTotal]);
 
 useEffect(() => {
-  if (!clientData && customerDetails && customerDetails?.externalId) {
+  if (!clientData && customerDetails && customerDetails?.externalId) {  
     setIsLoading(true);
-
     dispatch(getClientDetails(customerDetails?.externalId))
       .unwrap()
       .then((resp) => {
         setClientData(resp);
-
-        if (
-          !appointmentDetails?.shopperReference &&
-          appointmentDetails?.paysourceId
-        ) {
-          const selectedLoggedInCard = _first(
-            resp?.data?.cardOnFile?.filter(
-              (x) =>
-                x.paySourceId === Number(appointmentDetails?.paysourceId)
-            )
+        if (resp?.data?.cardOnFile && resp?.data?.cardOnFile?.length > 0) {
+          setCardSelected(
+            _first(resp?.data?.cardOnFile?.filter((x) => x.paySourceId === Number(appointmentDetails?.paysourceId)))
           );
-
-          if (selectedLoggedInCard) {
-            setCardSelected(selectedLoggedInCard);
-          }
-        }
-
-        if (appointmentDetails?.shopperReference) {
-          return dispatch(
-            getCardsDetails(appointmentDetails.shopperReference)
-          ).unwrap();
+        } else if (appointmentDetails?.shopperReference) {
+          return dispatch(getCardsDetails(appointmentDetails.shopperReference))
+          .unwrap()
+          .then((resp) => {
+            if (
+             resp &&
+             Array.isArray(resp.data) &&
+             !isEmpty(resp.data)
+           ) {
+             setCardSelected(_first(resp.data));
+           }
+         })
+         .catch((err) => {
+           dispatch(
+             showSnackBar({
+               open: true,
+               message: err?.message,
+               type: STATUS_CHECKS.ERROR
+             })
+           );
+         })
+         .finally(() => {
+            setIsLoading(false);
+          });
         }
         return null;
-      })
-      .then((resp) => {
-         if (
-          resp &&
-          Array.isArray(resp.data) &&
-          !isEmpty(resp.data)
-        ) {
-          setCardSelected(_first(resp.data));
-        }
       })
       .catch((err) => {
         dispatch(
