@@ -30,14 +30,39 @@ instance.addEventCallback((event) => {
   }
 });
 
+const getApiScope = () => {
+  const env = process.env.NODE_ENV?.trim().toLowerCase() || "development";
+
+  // Environment-specific scope paths
+  const scopePaths = {
+    production: "apigw_production_spa",
+    development: "apigw_develop_spa",
+    staging: "apigw_staging_spa"
+  };
+
+  const clientId = process.env.MSAL_AUTH_CLIENT_ID;
+
+  if (!clientId) {
+    console.warn(`MSAL_AUTH_CLIENT_ID environment variable not found for environment: ${env}`);
+    return null;
+  }
+
+  // Get scope path for current environment, default to development
+  const scopePath = scopePaths[env] || scopePaths.development;
+
+  // Construct the API scope
+  return `api://${clientId}/${scopePath}/access`;
+};
+
+const apiScope = getApiScope();
 export const loginRequest = {
-  scopes: ["User.Read"]
+  scopes: apiScope ? ["User.Read", apiScope] : ["User.Read"]
 };
 
 export async function callMsGraph(accessToken) {
   const headers = new Headers();
   const bearer = `Bearer ${accessToken}`;
-  headers.append("authorizationtoken", bearer);
+  headers.append("Authorization", bearer);
   const options = {
     method: "GET",
     headers
@@ -47,6 +72,27 @@ export async function callMsGraph(accessToken) {
     .then((response) => response.json())
     .catch((error) => console.log(error));
 }
+
+// Get Graph token specifically for Graph API calls (with User.Read scope)
+export const fetchGraphToken = async () => {
+  if (instance) {
+    const allAccounts = instance.getAllAccounts();
+    const account = allAccounts[0] || {};
+    const graphRequest = {
+      scopes: ["User.Read"],
+      account
+    };
+    return await instance
+      .acquireTokenSilent(graphRequest)
+      .then(async (response) => {
+        return response.accessToken;
+      })
+      .catch(() => {
+        return null;
+      });
+  }
+  return null;
+};
 
 export const triggerLogin = () => {
   if (instance) {
@@ -83,12 +129,23 @@ export const getCachedUser = () => {
   return null;
 };
 
+// Get API scope token for backend API calls
 export const fetchAccessToken = async () => {
   if (instance) {
     const allAccounts = instance.getAllAccounts();
     const account = allAccounts[0] || {};
+    const apiScope = getApiScope();
+
+     if (!apiScope) {
+       return null;
+     }
+    // Request only the API scope for backend calls
+    const apiRequest = {
+      scopes: [apiScope],
+      account
+    };
     return await instance
-      .acquireTokenSilent({ ...loginRequest, account })
+      .acquireTokenSilent(apiRequest)
       .then(async (response) => {
         return response.accessToken;
       })

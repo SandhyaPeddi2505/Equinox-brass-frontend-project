@@ -9,7 +9,7 @@ import { locales } from "@translations";
 import { API_RESPONSE_TYPE } from "@config/app-config";
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 import { isEmpty, first as _first, get as _get } from "lodash";
-import { fetchNavigationMenu, getUserDataMSALBypass } from "@redux/slices/navigationMenuSlice";
+import { fetchNavigationMenu, getUserDataMSAL } from "@redux/slices/navigationMenuSlice";
 import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
 import dtLogo from "@assets/images/equinoxlogo.svg";
 
@@ -45,7 +45,7 @@ const MSALByPass = () => {
   };
   const getUserDetails = async (token) => {
     localStorage.removeItem("bypassUser");
-   const userDetails =  await dispatch(getUserDataMSALBypass({token, username}))
+   const userDetails =  await dispatch(getUserDataMSAL({token, username}))
         .then(({ payload }) => {
           if(payload && payload.status === 200 || payload.status === 201) {
             return payload;
