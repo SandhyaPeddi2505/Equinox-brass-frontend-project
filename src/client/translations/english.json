@@ -118,6 +118,7 @@
   "SEARCH_EMPLOYEE_AND_ID": "Search employee ID, Name",
   "SERVICE_CREATED": "Service created Successfully",
   "SERVICE_UPDATED": "Service updated Successfully",
+  "SERVICE_DATA_NOT_AVAILABLE": "Service data not available",
   "LOCATION_SUCCESS_MESSAGE": "Record edited Successfully !",
   "LOCATION_ERROR_MESSAGE": "Error something went wrong.",
   "ADD_NEW_ROLE_SUCCESS_MESSAGE": "Role Registered Successfully!",

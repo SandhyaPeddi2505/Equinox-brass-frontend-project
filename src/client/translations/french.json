@@ -105,6 +105,7 @@
   "SEARCH_EMPLOYEE_AND_ID": "Rechercher l'ID de l'employé, le nom",
   "SERVICE_CREATED": "Service créé avec succès",
   "SERVICE_UPDATED": "Service mis à jour avec succès",
+  "SERVICE_DATA_NOT_AVAILABLE": "Données de service non disponibles",
   "DAYS": "Jours",
   "START_TIME": "Heure de début",
   "END_TIME": "Heure de fin",

@@ -26,6 +26,7 @@ import { PERMISSIONS, TIME_FORMAT, GRATUITY } from "@config/app-config";
 import PaymentDetails from "./paymentDetails";
 import ProfileDetails from "./tabs/profileDetails";
 import RescheduleAppointment from "@pages/appointment/dialog/rescheduleAppointment";
+import RebookAppointmentDialog from "@pages/appointment/dialog/rebookAppointmentDialog";
 import ServiceDetails from "../components/tabs/serviceDetails";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import TabContext from "@mui/lab/TabContext";
@@ -43,7 +44,7 @@ import moment from "moment";
 import SpaWaiverForm from "./spaWaiverForm";
 import EditExistingServices from "./editAppointment";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
-import { getServiceDiscounts } from "@redux/slices/appointmentSlice";
+import { getServiceDiscounts, reBookValidation } from "@redux/slices/appointmentSlice";
 import { getDateFormatByCountry } from "@utils/date";
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -63,6 +64,7 @@ const AppointmentDetails = () => {
   const [appointmentCancel, setAppointmentCancel] = useState(false);
   const [appointmentSuccess, setAppointmentSuccess] = useState(false);
   const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
+  const [isOpenRebookDialog, setIsOpenRebookDialog] = useState(false);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
@@ -309,6 +311,53 @@ const AppointmentDetails = () => {
     setIsRecurringReschedule(value);
   };
 
+  const handleRebook = () => {
+    const serviceData = customerData?.serviceDetail;
+    if (!serviceData?.id) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: locales[language].SERVICE_DATA_NOT_AVAILABLE || "Service data not available",
+          type: "error"
+        })
+      );
+      return;
+    }
+
+    const rebookValidationPayload = {
+      locationId: selectedEvent?.locationId,
+      eventTypeId: serviceData?.id,
+      addons: serviceData?.addons?.length ? serviceData.addons.map((item) => item.id) : [],
+      employees: [Number(serviceData?.practitioner?.id)]
+    };
+
+    setIsLoading(true);
+    dispatch(reBookValidation(rebookValidationPayload))
+      .unwrap()
+      .then((resp) => {
+        if (resp) {
+          setIsOpenRebookDialog(true);
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message || locales[language].DEFAULT_ERROR_MESSAGE || "An unexpected error occurred",
+            type: "error"
+          })
+        );
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
+
+  const handleRebookSuccess = () => {
+    setIsOpenSuccessPopup(true);
+    setIsOpenRebookDialog(false);
+  };
+
   const navigateToClient = (clientId) => {
     navigate(`/client/details/${clientId}`);
   };
@@ -359,6 +408,15 @@ const AppointmentDetails = () => {
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={(data) => setSuccessData(data)}
           isRecurringReschedule={isRecurringReschedule}
+        />
+      )}
+      {isOpenRebookDialog && (
+        <RebookAppointmentDialog
+          appointmentDetails={appointmentDetails}
+          isOpen={isOpenRebookDialog}
+          onClose={() => setIsOpenRebookDialog(false)}
+          handleAppointmentSuccess={handleRebookSuccess}
+          setSuccessData={(data) => setSuccessData(data)}
         />
       )}
       <Box sx={CalendarStyles().backButtonContainer}>
@@ -567,9 +625,19 @@ const AppointmentDetails = () => {
         sx={{
           display: "flex",
           justifyContent: "end",
-          paddingBottom: { md: "70px" }
+          paddingBottom: { md: "70px" },
+          gap: 2
         }}
       >
+        {/* Rebook button - always visible */}
+        <Button
+          onClick={handleRebook}
+          sx={DialogStyles().proceedButtons}
+        >
+          {locales[language].REBOOK_BUTTON}
+        </Button>
+
+        {/* Cancel and Reschedule buttons - conditionally visible */}
         {!isEmpty(customerData) && !isPaid && !isPastAppointment && !isPauseAutoJob ? (
           !isCheckIn && (
           <>
