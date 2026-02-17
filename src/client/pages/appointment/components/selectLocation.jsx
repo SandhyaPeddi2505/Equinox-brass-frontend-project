@@ -138,7 +138,15 @@ const SelectLocation = ({
               disabled={isDisableFormValues || isLoading}
               options={allMasterLocations || []}
               isOptionEqualToValue={isOptionEqualToValue}
-              getOptionLabel={(option) => option?.name}
+              getOptionLabel={(option) => {
+                if (typeof option === "string") {
+                  return option;
+                }
+                if (option?.inputValue) {
+                  return option.inputValue;
+                }
+                return option?.name || option?.locationName || "";
+              }}
               ListboxProps={AppointmentStyles().dropdownItem}
               sx={{ width: 540, marginRight: "12px" }}
               value={preferredLocationName}
@@ -205,7 +213,7 @@ const SelectLocation = ({
                             checked={item.id === selectedStates?.location?.id}
                             onChange={() => {
                               setSelectedStates({ ...selectedStates, location: item });
-                              setPreferredLocationName(null);
+                              setPreferredLocationName(item);
                               handleLocationChange();
                             }}
                           />
