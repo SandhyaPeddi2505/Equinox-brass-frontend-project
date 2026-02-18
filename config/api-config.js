@@ -560,11 +560,7 @@ export const NAVIGATIONS = {
     const locationQuery = id?.selectedSpaLocation ? `?locationId=${id.selectedSpaLocation}` : "";
     return `${baseUrl}${locationQuery}`;
   },
-  getUserDetails: (username) => {
-    const url = `${API_BASE_ENDPOINT}msal-security-service/msal/user`;
-    if (username) return `${url}?userName=${username}`;
-    return url;
-  }
+  getUserDetails: () => `${API_BASE_ENDPOINT}user-access-service/v1/users/login`
 };
 
 export const APPOINTMENTS = {

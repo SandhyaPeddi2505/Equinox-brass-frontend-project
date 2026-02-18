@@ -30,8 +30,28 @@ instance.addEventCallback((event) => {
   }
 });
 
+// API scope for backend (gateway): api://{clientId}/apigw_{env}_spa/access
+const getApiScope = () => {
+  const clientId = process.env.MSAL_AUTH_CLIENT_ID;
+  const nodeEnv = (process.env.NODE_ENV || "development").trim().toLowerCase();
+  const envSegment = nodeEnv 
+  const scope = `api://${clientId}/apigw_${envSegment}_spa/access`;
+  return scope;
+};
+
+// Login requests both Graph and API scope so both tokens are issued and cached
 export const loginRequest = {
-  scopes: ["User.Read"]
+  scopes: ["User.Read", "email", getApiScope()]
+};
+
+// Request for API scope token (backend / gateway calls, e.g. user details)
+export const apiScopeRequest = {
+  scopes: [getApiScope()]
+};
+
+// Request for Graph token (Microsoft Graph API, e.g. /me)
+export const graphScopeRequest = {
+  scopes: ["User.Read", "email"]
 };
 
 export async function callMsGraph(accessToken) {
@@ -83,18 +103,28 @@ export const getCachedUser = () => {
   return null;
 };
 
+// Acquires the API scope token for backend (user-access-service, user details, etc.)
 export const fetchAccessToken = async () => {
   if (instance) {
     const allAccounts = instance.getAllAccounts();
     const account = allAccounts[0] || {};
     return await instance
-      .acquireTokenSilent({ ...loginRequest, account })
-      .then(async (response) => {
-        return response.accessToken;
-      })
-      .catch(() => {
-        return null;
-      });
+      .acquireTokenSilent({ ...apiScopeRequest, account })
+      .then((response) => response.accessToken)
+      .catch(() => null);
+  }
+  return null;
+};
+
+// Acquires the Graph token for Microsoft Graph API (e.g. callMsGraph)
+export const fetchGraphToken = async () => {
+  if (instance) {
+    const allAccounts = instance.getAllAccounts();
+    const account = allAccounts[0] || {};
+    return await instance
+      .acquireTokenSilent({ ...graphScopeRequest, account })
+      .then((response) => response.accessToken)
+      .catch(() => null);
   }
   return null;
 };
