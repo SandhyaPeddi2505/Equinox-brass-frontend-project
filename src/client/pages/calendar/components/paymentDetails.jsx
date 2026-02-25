@@ -106,7 +106,6 @@ function PaymentDetails({
   if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
     userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
   }
-
   useEffect(()=> {
     const hasPermission = hasAccess(PERMISSIONS.MarkAsPaid, userLocations, selectedEvent?.locationId);
     setHasMarkAsPaidPermission(hasPermission);
@@ -451,11 +450,10 @@ useEffect(() => {
   }, [updatedBy, invoiceId]);
 
   useEffect(() => {
-  const purchased = localStorage.getItem(`purchased_${appointmentDetails?.appointmentId}`);
-  if (purchased === "true") {
+  if (appointmentDetails?.invoiceId) {
     setCardCharged(true);
   }
-}, [appointmentDetails?.appointmentId]);
+}, [appointmentDetails?.invoiceId]);
 
   const handleClickDiscount = (event) => {
     setAnchorEl(event.currentTarget);
@@ -525,7 +523,6 @@ useEffect(() => {
     dispatch(chargeCardNow(payload))
       .unwrap()
       .then((resp) => {
-        localStorage.setItem(`purchased_${appointmentDetails?.appointmentId}`, "true");
         dispatch(
           showSnackBar({
             open: true,

@@ -94,6 +94,8 @@ const AppointmentDetails = () => {
   const currencyCode = getCurrencyByLocationId(selectedEvent?.locationId, true);
   const countryCode = getCountryCodeByLocationId(selectedEvent?.locationId);
   const dateFormat = getDateFormatByCountry(getSelectedCountryCode()).format1;
+  const isPaidAppointment = Boolean(appointmentDetails?.invoiceId) || customerData?.isPaid;
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -638,7 +640,7 @@ const AppointmentDetails = () => {
         </Button>
 
         {/* Cancel and Reschedule buttons - conditionally visible */}
-        {!isEmpty(customerData) && !isPaid && !isPastAppointment && !isPauseAutoJob ? (
+        {!isEmpty(customerData) && !isPaidAppointment && !isPastAppointment && !isPauseAutoJob ? (
           !isCheckIn && (
           <>
             {" "}

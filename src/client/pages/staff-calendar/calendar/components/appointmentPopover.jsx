@@ -70,6 +70,7 @@ function AppointmentPopover({
     sendConfirmation: selectedEvent?.sendConfirmation ?? true,
     sendReminder: selectedEvent?.sendReminder ?? true,
   });
+  const isPaidAppointment = selectedEvent?.isPaid || selectedEvent?.isCardCharged;
   const handleEmailSettingChange = (emailSettingName, value) => {
     setEmailSettingValues((prevState) => ({
       ...prevState,
@@ -395,7 +396,7 @@ function AppointmentPopover({
               render={({ field: { onChange } }) => (
                 <Autocomplete
                   freeSolo
-                  disabled={isCheckIn ? true : selectedEvent?.otherAppointmentTypeId !== 0}
+                  disabled={isCheckIn ? true : selectedEvent?.otherAppointmentTypeId !== 0 || isPaidAppointment}
                   options={dateOptions}
                   sx={{}}
                   value={selectedDate}
@@ -409,8 +410,8 @@ function AppointmentPopover({
                       {...params}
                       label={locales[language].DATE}
                       variant="outlined"
-                      disabled={selectedEvent?.otherAppointmentTypeId !== 0}
-                      sx={isCheckIn ? CalendarStyles().autoCompleteTextDisabled : CalendarStyles().autoCompleteText}
+                      disabled={isCheckIn || selectedEvent?.otherAppointmentTypeId !== 0 || isPaidAppointment}
+                      sx={isCheckIn || isPaidAppointment ? CalendarStyles().autoCompleteTextDisabled : CalendarStyles().autoCompleteText}
                       InputProps={{
                         ...params.InputProps,
                         endAdornment: (
@@ -437,7 +438,7 @@ function AppointmentPopover({
               render={({ field: { onChange } }) => (
                 <Autocomplete
                   freeSolo
-                  disabled={isCheckIn ? true : selectedEvent?.otherAppointmentTypeId !== 0}
+                  disabled={isCheckIn || selectedEvent?.otherAppointmentTypeId !== 0 || isPaidAppointment}
                   options={timeRange?.map((option) => option.title) ?? []}
                   sx={CalendarStyles().autoCompleteTextFeild}
                   value={timeSlot}
@@ -451,8 +452,8 @@ function AppointmentPopover({
                       {...params}
                       label={locales[language].TIME_SLOTS}
                       variant="outlined"
-                      disabled={selectedEvent?.otherAppointmentTypeId !== 0}
-                      sx={isCheckIn ? CalendarStyles().autoCompleteTextDisabled : CalendarStyles().autoCompleteText}
+                      disabled={isCheckIn || selectedEvent?.otherAppointmentTypeId !== 0 || isPaidAppointment}
+                      sx={isCheckIn || isPaidAppointment ? CalendarStyles().autoCompleteTextDisabled : CalendarStyles().autoCompleteText}
                       InputProps={{
                         ...params.InputProps,
                         endAdornment: (
@@ -595,7 +596,7 @@ function AppointmentPopover({
                 {locales[language].VIEW_DETAILS}
               </Button>
               <Button
-                disabled={isDisableReschedule()}
+                disabled={isDisableReschedule() || isPaidAppointment}
                 autoFocus
                 onClick={handleSubmit(onSubmit)}
                 sx={isDisableReschedule() ? CalendarStyles().disabledButton : CalendarStyles().saveButton}
